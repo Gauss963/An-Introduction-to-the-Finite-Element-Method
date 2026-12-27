@@ -1,0 +1,28 @@
+\begin{tikzpicture}[font=\small,spring/.style={decorate,decoration={zigzag,amplitude=4pt,segment length=5pt}}]
+\foreach \x/\y/\d in {0/0/-.32,8.9/0/.32,10.1/-3.24/.32}{
+ \path[support] (\x,\y-.87) rectangle ++(\d,1.74);
+ \draw[Ink,very thick] (\x,\y-.87)--++(0,1.74);}
+\draw[profile,fill=Light] (0,-.21) rectangle (6.91,.21);
+\foreach \x in {.1,1.8,3.5,5.2} \draw[load] (\x,0)--++(1.27,0);
+\draw[Guide] (1.3,.21)--(1.7,.89) node[above right=-1pt] {$E,A$}
+ (4,.02)--(4.52,.86) node[above] {$f$};
+\draw[thick] (6.91,0)--(7.2,0) [spring] --(8.68,0);
+\draw[thick] (8.68,0)--(8.9,0);
+\node at (7.9,.58) {$k$};
+\draw[measure] (0,-.64)--node[fill=white] {$L$} (6.91,-.64);
+\draw[Guide] (6.91,-.28)--(6.91,-.87);
+\draw[axis] (0,-1.21)--(1.86,-1.21) node[right] {$x$};
+\draw[axis] (0,-2.2)--(1.3,-2.2) node[right] {$u(L)$};
+\draw (0,-1.91)--(0,-2.52);
+\draw[guide] (6.88,0) ellipse (.5 and .87) (2.45,-2.74) rectangle (7.08,-4.99);
+\draw[Guide] (6.5,-.57)--(4.79,-2.74);
+\draw[profile,fill=Light] (-1.77,-3.45) rectangle (.43,-3.03);
+\draw[load,very thick] (.43,-3.24)--(1.95,-3.24) node[above] {$Q_b$};
+\draw[profile,fill=white] (4.73,-3.24) circle (.09);
+\draw[load,very thick] (4.61,-3.24)--(3,-3.24) node[below] {$Q_b$};
+\draw[load,very thick] (6.49,-3.24)--(4.85,-3.24) node[midway,below] {$ku(L)$};
+\node at (4.75,-4.49) {$Q_b+ku(L)=0$};
+\draw[load,very thick] (7.4,-3.24)--(8.75,-3.24) node[midway,above] {$ku(L)$};
+\draw[thick,spring] (8.75,-3.24)--(10.1,-3.24);
+\node at (9.43,-3.91) {$k$};
+\end{tikzpicture}

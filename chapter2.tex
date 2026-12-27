@@ -314,7 +314,7 @@ More specific functionals are considered in the next example.
 
 \examplehead{2.3.1}{}
 Consider the functionals in (2.2.34). We wish to find their first variations. We have
-\[\begin{aligned}\delta I(u) &= \int_a^b \left( p(x) \frac{d\delta u}{\dd x} + 2q(x)u\delta u \right) \dd x + P\delta u(a) \\ \delta I(u, v) &= \int_{\Omega} \left[ p(x, y) \left( \frac{d\delta u}{\dd x} \frac{\dd v}{\dd x} + \frac{\dd u}{\dd x} \frac{d\delta v}{\dd x} \right) + q(x, y)\delta v \right] \dd x \dd y \\ &\quad + \int_{\Gamma} Q \delta u \dd s\end{aligned}\tag{2.3.9}\]
+\[\begin{aligned}\delta I(u) &= \int_a^b \left( p(x) \frac{\dd \delta u}{\dd x} + 2q(x)u\delta u \right) \dd x + P\delta u(a) \\ \delta I(u, v) &= \int_{\Omega} \left[ p(x, y) \left( \frac{\dd \delta u}{\dd x} \frac{\dd v}{\dd x} + \frac{\dd u}{\dd x} \frac{\dd \delta v}{\dd x} \right) + q(x, y)\delta v \right] \dd x \dd y \\ &\quad + \int_{\Gamma} Q \delta u \dd s\end{aligned}\tag{2.3.9}\]
 Note that functions of position, $p$ and $q$, do not undergo variation because they are not functions of the dependent variables.
 % Source PDF 56
 \origpage{44}%
@@ -435,3 +435,192 @@ or
 \[\frac{\partial F}{\partial v_x} n_x + \frac{\partial F}{\partial v_y} n_y = 0 \quad \text{on } \Gamma\tag{2.3.34b}\]
 Equations (2.3.33a) and (2.3.33b) represent the essential boundary conditions and Eqs. (2.3.34a) and (2.3.34b) the natural boundary conditions. The pair of elements $(u, v)$ are called the \emph{primary variables} and
 \[Q_x \equiv \frac{\partial F}{\partial u_x} n_x + \frac{\partial F}{\partial u_y} n_y \quad \text{and} \quad Q_y \equiv \frac{\partial F}{\partial v_x} n_x + \frac{\partial F}{\partial v_y} n_y\]
+% Source PDF 61
+\origpage{49}%
+are called the \emph{secondary variables}. Thus, specification of the primary variables constitute essential boundary conditions and specification of the secondary variables constitute natural boundary conditions. In general, one element of each pair $(u, Q_v)$ and $(v, Q_y)$ (but not both elements of the same pair) may be specified at any point of the boundary. Thus, there are four possible combinations of natural and essential boundary conditions for the problem under discussion.
+
+\examplehead{2.3.2}{}
+Consider an elastic bar of length $L$, modulus of elasticity $E$, and area of cross section $A$. Assume that it is fixed at the left end, spring supported at the right end, and subjected to distributed axial load $f(x)$ (see Fig.~2.3.2). The total potential energy functional $\Pi = U + V$ of the bar is (here we assumed that one knows how to write the total potential energy of the bar)
+\[\Pi(u) = \int_0^L \left[ \frac{EA}{2} \left( \frac{\dd u}{\dd x} \right)^2 - fu \right] \dd x + \frac{k}{2} [u(L)]^2\tag{2.3.35}\]
+where $u$ denotes the axial displacement of the bar. The first term in $\Pi(u)$ represents the strain energy $U$ stored in the bar, the second term denotes the work done $V$ on the bar by the distributed load $f$, and the last term denotes the strain energy stored in the linear elastic spring. We wish to determine the Euler equation of the bar by requiring that $\Pi(u)$ be a minimum subject to the geometric boundary condition $u(0) = 0$. The statement $\delta\Pi = 0$ is known as \emph{the principle of minimum total potential energy}.
+
+The first variation of $\Pi$ is given by
+\[\delta\Pi(u) = \int_0^L \left( EA \frac{\dd u}{\dd x} \frac{\dd \delta u}{\dd x} - f\delta u \right) \dd x + ku(L)\delta u(L)\]
+where $\delta u$ is arbitrary in $0 < x < L$ and at $x = L$ but satisfies the condition $\delta u(0) = 0$. To use the fundamental lemma of variational calculus, we must relieve $\delta u$ of any differentiation.
+
+\bookfig{2.3.2}{Elastic bar problem discussed in Example 2.3.2.}
+% Source PDF 62
+\origpage{50}%
+Integrating the first term by parts, we get
+\[\begin{aligned}\delta\Pi(u) &= \int_0^L \left[ -\frac{\dd}{\dd x} \left( EA \frac{\dd u}{\dd x} \right) - f \right] \delta u \, \dd x + \left[ EA \frac{\dd u}{\dd x} \delta u \right]_0^L + ku(L) \delta u(L) \\ &= \int_0^L \delta u \left[ -\frac{\dd}{\dd x} \left( EA \frac{\dd u}{\dd x} \right) - f \right] \dd x + \delta u(L) \left[ EA \frac{\dd u}{\dd x} + ku(L) \right]_{x=L} \\ &\quad - \delta u(0) \left[ EA \frac{\dd u}{\dd x} \right]_{x=0}\end{aligned}\]
+The last term is zero because $\delta u(0) = 0$. Setting the coefficients of $\delta u$ in (0, $L$) and $\delta u$ at $x = L$ to zero separately, we obtain the Euler equation and the natural (or force) boundary condition of the problem:
+
+\textbf{Euler Equation:}
+\[-\frac{\dd}{\dd x} \left( EA \frac{\dd u}{\dd x} \right) - f = 0, \quad 0 < x < L\tag{2.3.36a}\]
+\textbf{Natural Boundary Condition:}
+\[EA \frac{\dd u}{\dd x} + ku(L) = 0 \text{ at } x = L\tag{2.3.36b}\]
+Thus, the solution $u$ of Eqs. (2.3.36a) and (2.3.36b) that satisfies $u(0) = 0$ is the minimizer of the energy functional $\Pi(u)$ in Eq. (2.3.35).
+
+Equations (2.3.36a) and (2.3.36b) can be obtained directly from Eq. (2.3.22) and (2) of Eq. (2.3.31) (with $Q_b = -ku(L)$ as shown in Fig.~2.3.2) by substituting
+\[F(x, u, u') = \frac{EA}{2} \left( \frac{\dd u}{\dd x} \right)^2 - f(x)u(x), \quad \frac{\partial F}{\partial u} = -f, \quad \frac{\partial F}{\partial u'} = EA \frac{\dd u}{\dd x}\tag{2.3.37}\]
+\examplehead{2.3.3}{}
+The total potential energy of a linear elastic body in three dimensions, subjected to body force $\mathbf{f}$ (measured per unit volume) and surface traction $\hat{\mathbf{t}}$ (measured per unit area) on portion $S_2$ of the surface [see Fig.~2.3.3(a)] is given by (summation on repeated indices is implied)
+\[\Pi(\mathbf{u}) = \int_V \left( \frac{1}{2} \sigma_{ij} \varepsilon_{ij} - f_i u_i \right) \dd V - \int_{S_2} \hat{t}_i u_i \, \dd S\tag{2.3.38}\]
+where $u_i$ denote the displacement components, $\sigma_{ij}$ are the stress components [see Fig.~2.3.3(b)], and $\varepsilon_{ij}$ are strain components. It is assumed that the body is subjected to specified displacements on the remaining portion $S_1$ of the surface, and therefore the virtual displacements vanish there:
+\[u_i = \hat{u}_i \quad \text{and} \quad \delta u_i = 0 \quad \text{on} \quad S_1\tag{2.3.39}\]
+% Source PDF 63
+\origpage{51}%
+\bookfig{2.3.3}{(a) An elastic body with specified displacements and tractions. (b) The stress components at a typical point inside the body and on the boundary.}
+
+In Eq. (2.3.38), and in the following discussion, summation on repeated indices is assumed. Use of the index notation and the summation convention in the 3-D case saves considerable space (i.e., the explicit form of Eq. (2.3.38) and subsequent manipulations would take considerably more space). The first term under the volume integral represents the strain energy density of the elastic body and the second term represents the work done by the body force $\mathbf{f}$ and the surface integral denotes the work done by the specified traction $\hat{\mathbf{t}}$.
+
+For an isotropic body the stress-strain relations are given by (the generalized Hooke's law)
+\[\sigma_{ij} = 2\mu \varepsilon_{ij} + \lambda \delta_{ij} \varepsilon_{kk}\tag{2.3.40}\]
+where $\mu$ and $\lambda$ are the Lamé (material) constants. Hence,
+\[\sigma_{ij} \varepsilon_{ij} = 2\mu \varepsilon_{ij} \varepsilon_{ij} + \lambda \varepsilon_{ii} \varepsilon_{kk}\tag{2.3.41}\]
+The linear strain-displacement relations of the linear theory are given by
+\[\varepsilon_{ij} = \frac{1}{2} (u_{i,j} + u_{j,i})\tag{2.3.42}\]
+where $u_{i,j} = (\partial u_i / \partial x_j)$.
+
+% Source PDF 64
+\origpage{52}%
+Substituting Eqs. (2.3.41) and (2.3.42) into Eq. (2.3.38), we obtain
+{\small \[\Pi(\mathbf{u}) = \int_V \left[ \frac{\mu}{4} (u_{i,j} + u_{j,i}) (u_{i,j} + u_{j,i}) + \frac{\lambda}{2} u_{i,i} u_{k,k} - f_i u_i \right] \dd V - \int_{S_2} \hat{t}_i u_i \dd S\tag{2.3.43}\]}
+Now we wish to derive the Euler equations associated with the functional in Eq. (2.3.43) using the principle of minimum total potential energy, $\delta\Pi = 0$ (i.e., minimize $\Pi$) and $\delta u_i = 0$ on $S_1$.
+
+Setting the first variation of $\Pi$ to zero, we obtain
+{\small \[0 = \int_V \left[ \frac{\mu}{2} (\delta u_{i,j} + \delta u_{j,i}) (u_{i,j} + u_{j,i}) + \lambda \delta u_{i,i} u_{k,k} - f_i \delta u_i \right] \dd V - \int_{S_2} \hat{t}_i \delta u_i \dd S\tag{2.3.44}\]}
+wherein the product rule of variation is used and similar terms are combined. Using integration by parts
+{\small \[\int_V \delta u_{i,j} (u_{i,j} + u_{j,i}) \dd V = - \int_V \delta u_i (u_{i,j} + u_{j,i})_{,j} \dd V + \oint_S \delta u_i (u_{i,j} + u_{j,i}) n_j \dd S\]}
+where $n_j$ denotes the $j$th direction cosine of the unit normal to the surface, we obtain
+\[\begin{aligned} 0 &= \int_V \left[ -\frac{\mu}{2} (u_{i,j} + u_{j,i})_{,j} \delta u_i - \frac{\mu}{2} (u_{i,j} + u_{j,i})_{,i} \delta u_j - \lambda u_{k,ki} \delta u_i - f_i \delta u_i \right] \dd V \\ &\quad + \oint_S \left[ \frac{\mu}{2} (u_{i,j} + u_{j,i}) (n_j \delta u_i + n_i \delta u_j) + \lambda u_{k,k} n_i \delta u_i \right] \dd S - \int_{S_2} \delta u_i \hat{t}_i \dd S \\ &= \int_V \left[ -\mu (u_{i,j} + u_{j,i})_{,j} - \lambda u_{k,ki} - f_i \right] \delta u_i \dd V \\ &\quad + \oint_S [\mu (u_{i,j} + u_{j,i}) + \lambda u_{k,k} \delta_{ij}] n_j \delta u_i \dd S - \int_{S_2} \delta u_i \hat{t}_i \dd S \end{aligned}\tag{2.3.45}\]
+In arriving at the last step, a change of dummy indices is made to combine terms. Recognizing that the expression inside the square brackets of the closed surface integral is nothing but $\sigma_{ij}$, and $\sigma_{ij} n_j = t_i$ by Cauchy's formula [which is nothing but a statement of the equilibrium of forces on the tetrahedral element; see Fig.~2.3.3(b)], we can write
+\[\oint_S t_i \delta u_i \dd S = \int_{S_1} t_i \delta u_i \dd S + \int_{S_2} t_i \delta u_i \dd S = \int_{S_2} t_i \delta u_i \dd S\]
+The integral over $S_1$ is zero by virtue of Eq. (2.3.39). Hence, we have
+{\small \[0 = \int_V \left[ -\mu (u_{i,j} + u_{j,i})_{,j} - \lambda u_{k,ki} - f_i \right] \delta u_i \dd V + \int_{S_2} \delta u_i (t_i - \hat{t}_i) \dd S\]}
+Using the fundamental lemma of calculus of variations, we set the coefficients of $\delta u_i$ in $V$ and $\delta u_i$ on $S_2$ to zero separately and obtain
+\[\mu (u_{i,jj} + u_{j,ij}) + \lambda u_{k,ki} + f_i = 0 \text{ in } V\tag{2.3.46}\]
+\[\sigma_{ij} n_j - \hat{t}_i = 0 \text{ on } S_2\tag{2.3.47}\]
+for $i = 1, 2, 3$.
+
+% Source PDF 65
+\origpage{53}%
+Equations (2.3.46) are the well-known Navier's equations of equilibrium of three-dimensional elasticity, and (2.3.47) are the traction boundary conditions. The explicit forms of Eqs. (2.3.40), (2.3.42), (2.3.46), and (2.3.47) in a rectangular Cartesian coordinate system $(x, y, z)$ are given below ($x_1 = x$, $x_2 = y$, $x_3 = z$, $f_1 = f_x$, $f_2 = f_y$, $f_3 = f_z$, $\sigma_{11} = \sigma_{xx}$, $\sigma_{13} = \sigma_{xz} = \sigma_{zx}$, and so on).
+
+\topic{Stress-Strain Relations (Hooke's Law for an Orthotropic Material):}
+\[\begin{Bmatrix}
+\sigma_{xx}\\ \sigma_{yy}\\ \sigma_{zz}\\ \sigma_{yz}\\ \sigma_{xz}\\ \sigma_{xy}
+\end{Bmatrix}
+=\begin{bmatrix}
+C_{11}&C_{12}&C_{13}&0&0&0\\
+C_{12}&C_{22}&C_{23}&0&0&0\\
+C_{13}&C_{23}&C_{33}&0&0&0\\
+0&0&0&C_{44}&0&0\\
+0&0&0&0&C_{55}&0\\
+0&0&0&0&0&C_{66}
+\end{bmatrix}
+\begin{Bmatrix}
+\varepsilon_{xx}\\ \varepsilon_{yy}\\ \varepsilon_{zz}\\ \gamma_{yz}\\ \gamma_{xz}\\ \gamma_{xy}
+\end{Bmatrix}\tag{2.3.48a}\]
+where $\gamma_{xy}=2\varepsilon_{xy}$, $\gamma_{xz}=2\varepsilon_{xz}$, and $\gamma_{yz}=2\varepsilon_{yz}$ are the engineering shear strains. The elastic material stiffness coefficients $C_{ij}$ are known in terms of the engineering material constants by
+\[\begin{aligned}
+ C_{11}&=\frac{1-\nu_{23}\nu_{32}}{E_2 E_3\Delta},\qquad
+ C_{12}=\frac{\nu_{21}+\nu_{31}\nu_{23}}{E_2 E_3\Delta}
+       =\frac{\nu_{12}+\nu_{32}\nu_{13}}{E_1 E_3\Delta}\\
+ C_{13}&=\frac{\nu_{31}+\nu_{21}\nu_{32}}{E_2 E_3\Delta}
+       =\frac{\nu_{13}+\nu_{12}\nu_{23}}{E_1 E_2\Delta}\\
+ C_{22}&=\frac{1-\nu_{13}\nu_{31}}{E_1 E_3\Delta},\qquad
+ C_{23}=\frac{\nu_{32}+\nu_{12}\nu_{31}}{E_1 E_3\Delta}
+       =\frac{\nu_{23}+\nu_{21}\nu_{13}}{E_1 E_2\Delta}\\
+ C_{33}&=\frac{1-\nu_{12}\nu_{21}}{E_1 E_2\Delta},\qquad
+ C_{44}=G_{23}\quad C_{55}=G_{31}\quad C_{66}=G_{12}\\
+ \Delta&=\frac{1-\nu_{12}\nu_{21}-\nu_{23}\nu_{32}-\nu_{31}\nu_{13}-2\nu_{21}\nu_{32}\nu_{13}}{E_1 E_2 E_3}
+\end{aligned}\tag{2.3.48b}\]
+Here $E_1$, $E_2$, and $E_3$ are Young's moduli in 1, 2, and 3 material directions, respectively; $\nu_{ij}$ are Poisson's ratios, defined as the ratio of transverse strain in the $j$th direction to the axial strain in the $i$th direction when stressed in the $i$th direction; and $G_{23}$, $G_{13}$, and $G_{12}$ are shear moduli in the 2-3, 1-3, and 1-2 planes, respectively. In addition, the following reciprocity relations among the engineering constants hold:
+\[\frac{\nu_{21}}{E_2} = \frac{\nu_{12}}{E_1}; \quad \frac{\nu_{31}}{E_3} = \frac{\nu_{13}}{E_1}; \quad \frac{\nu_{32}}{E_3} = \frac{\nu_{23}}{E_2}\tag{2.3.49}\]
+For the isotropic case, we have $E_1 = E_2 = E_3 = E$, $G_{12} = G_{13} = G_{23} = G$, and $\nu_{12} = \nu_{13} = \nu_{23} = \nu$ with $G = 0.5E/(1 + \nu)$. The Lamé constants are related to the engineering constants by
+\[\lambda = K - \frac{2}{3}G, \quad \mu = G\tag{2.3.50}\]
+where $K$ is the bulk modulus.
+% Source PDF 66
+\origpage{54}%
+\topic{Strain-Displacement Relations:}
+{\small \[\begin{aligned} \varepsilon_{xx} &= \frac{\partial u}{\partial x}; & \varepsilon_{yy} &= \frac{\partial v}{\partial y}; & \varepsilon_{zz} &= \frac{\partial w}{\partial z} \\ \varepsilon_{xy} &= \frac{1}{2} \left( \frac{\partial u}{\partial y} + \frac{\partial v}{\partial x} \right); &\varepsilon_{xz} &= \frac{1}{2} \left( \frac{\partial u}{\partial z} + \frac{\partial w}{\partial x} \right); &\varepsilon_{yz} &= \frac{1}{2} \left( \frac{\partial v}{\partial z} + \frac{\partial w}{\partial y} \right) \end{aligned}\tag{2.3.51}\]}
+where $(u, v, w)$ are the displacements of a point along the $(x, y, z)$ coordinates, respectively.
+
+\topic{Stress Equilibrium Equations:}
+\[\begin{aligned} \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z} + f_x &= 0 \\ \frac{\partial \sigma_{xy}}{\partial x} + \frac{\partial \sigma_{yy}}{\partial y} + \frac{\partial \sigma_{yz}}{\partial z} + f_y &= 0 \\ \frac{\partial \sigma_{xz}}{\partial x} + \frac{\partial \sigma_{yz}}{\partial y} + \frac{\partial \sigma_{zz}}{\partial z} + f_z &= 0 \end{aligned}\tag{2.3.52}\]
+\topic{Stress-Traction Relations (Cauchy's formula; see Fig. 2.3.3):}
+\[\begin{aligned} \sigma_{xx}n_x + \sigma_{xy}n_y + \sigma_{xz}n_z &= t_x \\ \sigma_{xy}n_x + \sigma_{yy}n_y + \sigma_{yz}n_z &= t_y \\ \sigma_{xz}n_x + \sigma_{yz}n_y + \sigma_{zz}n_z &= t_z \end{aligned}\tag{2.3.53}\]
+\subsection{Hamilton's Principle}
+
+The principle of minimum total potential energy is limited to static equilibrium of solids. Hamilton's principle is a generalization of the principle of virtual displacements (see Reddy, 2002) to dynamics (i.e., time-dependent response) of solids. The principle assumes that the system under consideration is characterized by two energy functions: \emph{kinetic energy} $K$ and \emph{potential energy} $\Pi$. For \emph{continuous} systems (i.e., systems that cannot be described by a finite number of generalized coordinates), the energies can be expressed in terms of the dependent variables (which are functions of position) of the problem.
+
+Newton's second law of motion for a continuous body can be written in general terms as
+\[\mathbf{F} - m\mathbf{a} = \mathbf{0}\tag{2.3.54}\]
+where $m$ is the mass, $\mathbf{a}$ the acceleration vector, and $\mathbf{F}$ is the resultant of \emph{all} forces acting on the body. The actual path $\mathbf{u} = \mathbf{u}(\mathbf{x}, t)$ followed by a material particle in position $\mathbf{x}$ in the body is varied, consistent with kinematic (essential) boundary conditions, to $\mathbf{u} + \delta\mathbf{u}$, where $\delta\mathbf{u}$ is the admissible variation (or virtual displacement) of the path. We suppose that the varied path differs from the actual path except at initial and final times, $t_1$ and $t_2$, respectively. Thus, an admissible variation $\delta\mathbf{u}$ satisfies the conditions,
+\[\delta\mathbf{u} = \mathbf{0} \text{ on } \Gamma_u \text{ for all } t\tag{2.3.55a}\]
+\[\delta\mathbf{u}(\mathbf{x}, t_1) = \delta\mathbf{u}(\mathbf{x}, t_2) = \mathbf{0} \text{ for all } \mathbf{x}\tag{2.3.55b}\]
+% Source PDF 67
+\origpage{55}%
+where $\Gamma_u$ denotes the portion of the boundary of the body where the displacement vector $\mathbf{u}$ is specified. Note that the scalar product of Eq. (2.3.54) with $\delta \mathbf{u}$ gives work done at point $\mathbf{x}$, because $\mathbf{F}$, $\mathbf{a}$, and $\mathbf{u}$ are vector functions of position (whereas the work is a scalar). Integration of the product over the volume (and surface) of the body gives the total work done by all points in moving through their respective displacements.
+
+The \emph{work done on the body} at time $t$ by the resultant force in moving through the virtual displacement $\delta \mathbf{u}$ is given by
+\[\int_V \mathbf{f} \cdot \delta \mathbf{u} \, \dd V + \int_{\Gamma_\sigma} \hat{\mathbf{t}} \cdot \delta \mathbf{u} \, \dd S - \int_V \overleftrightarrow{\sigma} : \delta \overleftrightarrow{\varepsilon} \, \dd V\tag{2.3.56}\]
+where $\mathbf{f}$ is the body force vector, $\hat{\mathbf{t}}$ the specified surface traction vector, and $\overleftrightarrow{\sigma}$ and $\overleftrightarrow{\varepsilon}$ are the stress and strain tensors. The “double-dot product” has the meaning $\overleftrightarrow{\sigma} : \delta \overleftrightarrow{\varepsilon} = \sigma_{ij} \varepsilon_{ji}$. The last term in Eq. (2.3.56) represents the \emph{virtual work} of internal forces \emph{stored in the body}. The strains $\delta \overleftrightarrow{\varepsilon}$ are assumed to be compatible in the sense that the strain-displacement relations (2.3.42) are satisfied. The work done by the inertia force $m\mathbf{a}$ in moving through the virtual displacement $\delta \mathbf{u}$ is given by
+\[\int_V \rho \frac{\partial^2 \mathbf{u}}{\partial t^2} \cdot \delta \mathbf{u} \, \dd V\tag{2.3.57}\]
+where $\rho$ is the mass density (can be a function of position) of the medium. We have the result
+\[\int_{t_1}^{t_2} \left\{ \int_V \rho \frac{\partial^2 \mathbf{u}}{\partial t^2} \cdot \delta \mathbf{u} \, \dd V - \left[ \int_V (\mathbf{f} \cdot \delta \mathbf{u} - \overleftrightarrow{\sigma} : \delta \overleftrightarrow{\varepsilon}) \, \dd V + \int_{\Gamma_\sigma} \hat{\mathbf{t}} \cdot \delta \mathbf{u} \, \dd S \right] \right\} \dd t = 0\]
+or
+\[\int_{t_1}^{t_2} \left[ \int_V \rho \frac{\partial \mathbf{u}}{\partial t} \cdot \frac{\partial \delta \mathbf{u}}{\partial t} \, \dd V + \int_V (\mathbf{f} \cdot \delta \mathbf{u} - \overleftrightarrow{\sigma} : \delta \overleftrightarrow{\varepsilon}) \, \dd V + \int_{\Gamma_\sigma} \hat{\mathbf{t}} \cdot \delta \mathbf{u} \, \dd S \right] \dd t = 0\tag{2.3.58}\]
+In arriving at the expression in Eq. (2.3.58), integration by parts is used on the first term; the integrated terms vanish because of the initial and final conditions in Eq. (2.3.55b). Equation (2.3.58) is known as the general form of Hamilton's principle for a continuous medium (conservative or not, and elastic or not).
+
+For an ideal elastic body, we recall from the previous discussions that the forces $\mathbf{f}$ and $\mathbf{t}$ are conservative,
+\[\delta V = - \left( \int_V \mathbf{f} \cdot \delta \mathbf{u} \, \dd V + \int_{\Gamma_\sigma} \hat{\mathbf{t}} \cdot \delta \mathbf{u} \, \dd S \right)\tag{2.3.59a}\]
+and that there exists a strain energy density function $U_0 = U_0(\varepsilon_{ij})$ such that
+\[\delta U_0(\varepsilon_{ij}) = \frac{\partial U_0}{\partial \varepsilon_{ij}} \delta \varepsilon_{ij} = \sigma_{ij} \delta \varepsilon_{ij}\tag{2.3.59b}\]
+Substituting Eqs. (2.3.59a) and (2.3.59b) into Eq. (2.3.58), we obtain
+\[\delta \int_{t_1}^{t_2} [K - (V + U)] \dd t = 0\tag{2.3.60}\]
+where $K$ and $U$ are the kinetic and strain energies:
+\[K = \int_V \frac{\rho}{2} \frac{\partial \mathbf{u}}{\partial t} \cdot \frac{\partial \mathbf{u}}{\partial t} \, \dd V, \quad U = \int_V U_0 \, \dd V\tag{2.3.61}\]
+% Source PDF 68
+\origpage{56}%
+Equation (2.3.60) represents Hamilton's principle for an elastic body. Recall that the sum of the strain energy and potential energy of external forces, $U + V$, is called the total potential energy, $\Pi$, of the body. For bodies involving no motion (i.e., forces are applied sufficiently slowly such that the motion is independent of time and the inertia forces are negligible), Hamilton's principle (2.3.60) reduces to the principle of minimum total potential energy:
+\[\delta(U + V) \equiv \delta\Pi = 0\tag{2.3.62}\]
+The Euler equations, known as the \emph{Euler-Lagrange equations}, associated with the Lagrangian $L = K - \Pi$, can be obtained from Eq. (2.3.60):
+\[\begin{aligned} 0 &= \delta \int_{t_1}^{t_2} L(\mathbf{u}, \nabla \mathbf{u}, \dot{\mathbf{u}}) \dd t \\ &= \int_{t_1}^{t_2} \left[ \int_V \left( \rho \frac{\partial^2 \mathbf{u}}{\partial t^2} - \nabla\cdot  \overleftrightarrow{\sigma} - \mathbf{f} \right) \cdot \delta \mathbf{u} \dd V + \int_{\Gamma_\sigma} (\mathbf{t} - \hat{\mathbf{t}}) \cdot \delta \mathbf{u} \dd S \right] \dd t \end{aligned}\tag{2.3.63}\]
+where integration by parts, gradient theorems, and Eqs. (2.3.55a) and (2.3.55b) were used in arriving at Eq. (2.3.63) from Eq. (2.3.60). Because $\delta \mathbf{u}$ is arbitrary for $t$, $t_1 < t < t_2$, for $\mathbf{x}$ in $V$, and also on $\Gamma_\sigma$, it follows that
+\[\begin{aligned} \rho \frac{\partial^2 \mathbf{u}}{\partial t^2} - \nabla\cdot  \overleftrightarrow{\sigma} - \mathbf{f} &= \mathbf{0} \quad \text{in } V \\ \mathbf{t} - \hat{\mathbf{t}} &= \mathbf{0} \quad \text{on } \Gamma_\sigma \end{aligned}\tag{2.3.64}\]
+Equations (2.3.64) are the Euler-Lagrange equations for an elastic body [cf.~Eq. (2.3.46)]. Next, we consider a specific example of application of Hamilton's principle [see Reddy (2002)].
+
+\examplehead{2.3.4}{}
+Consider the axial motion of an elastic bar of length $L$, area of cross section $A$, modulus of elasticity $E$, and mass density $\rho$, and subjected to distributed force $f$ per unit length and an end load $P$. We wish to determine the equations of motion for the bar. The kinetic and total potential energies of the system are
+\[K = \int_V \frac{\rho}{2} \left( \frac{\partial u}{\partial t} \right)^2 \dd V = \int_0^L \frac{\rho A}{2} \left( \frac{\partial u}{\partial t} \right)^2 \dd x\tag{2.3.65a}\]
+\[\begin{aligned} \Pi &= \int_V \frac{1}{2} \sigma_{ij} \varepsilon_{ij} \dd V - \int_0^L f u \dd x - P u(L) \\ &= \int_0^L \frac{A}{2} \sigma_{xx} \varepsilon_{xx} \dd x - \int_0^L f u \dd x - P u(L) \end{aligned}\tag{2.3.65b}\]
+wherein $u$, $\sigma_{xx}$, and $\varepsilon_{xx}$ are assumed to be functions of $x$ only, and
+\[u(0, t) = 0 \quad (\text{bar is fixed at } x = 0)\]
+\[\varepsilon_{xx} = \frac{\partial u}{\partial x} \quad (\text{strain-displacement relation})\tag{2.3.65c}\]
+% Source PDF 69
+\origpage{57}%
+Substituting for $K$ and $\Pi$ from Eqs. (2.3.65\emph{a}) and (2.3.65\emph{b}) into Eq. (2.3.60), we obtain
+\[\begin{aligned}
+0 &= \int_{t_1}^{t_2}\biggl\{\int_0^L\left[A\rho \frac{\partial u}{\partial t}\frac{\partial\delta u}{\partial t}
+ -A\sigma_{xx}\delta\left(\frac{\partial u}{\partial x}\right)+f\delta u\right]\dd x+P\delta u(L)\biggr\}\dd t\\
+ &=\int_0^L\left[\int_{t_1}^{t_2}-\frac{\partial}{\partial t}\left(\rho A\frac{\partial u}{\partial t}\right)\delta u\,\dd t
+ +\left.\rho A\frac{\partial u}{\partial t}\delta u\right|_{t_1}^{t_2}\right]\dd x\\
+ &\quad+\int_{t_1}^{t_2}\biggl\{\int_0^L\left[\frac{\partial}{\partial x}(A\sigma_{xx})+f\right]\delta u\,\dd x
+ -\left.(A\sigma_{xx}\delta u)\right|_0^L+P\delta u(L)\biggr\}\dd t\\
+ &=-\int_{t_1}^{t_2}\biggl\{\int_0^L\left[\frac{\partial}{\partial t}\left(\rho A\frac{\partial u}{\partial t}\right)
+ -\frac{\partial}{\partial x}(A\sigma_{xx})-f\right]\delta u\,\dd x\\
+ &\hspace{12em} -(A\sigma_{xx}-P)\big|_{x=L}\delta u(L)\biggr\}\dd t
+\end{aligned}\tag{2.3.66}\]
+where $\delta u(0, t) = 0$ and $\delta u(x, t_1) = \delta u(x, t_2) = 0$ are used to simplify the expression. The Euler-Lagrange equations are obtained by setting the coefficients of $\delta u$ in $(0, L)$ and at $x = L$ to zero separately:
+\[\frac{\partial}{\partial t} \left( \rho A \frac{\partial u}{\partial t} \right) - \frac{\partial}{\partial x} (A \sigma_{xx}) - f = 0, \quad 0 < x < L\tag{2.3.67a}\]
+\[(A \sigma_{xx}) \Big|_{x=L} - P = 0\tag{2.3.67b}\]
+for all $t, t_1 < t < t_2$. For linear elastic materials, we have $\sigma_{xx} = E \varepsilon_{xx} = E(\partial u / \partial x)$, and Eqs. (2.3.67\emph{a}) and (2.3.67\emph{b}) become
+\[\frac{\partial}{\partial t} \left( \rho A \frac{\partial u}{\partial t} \right) - \frac{\partial}{\partial x} \left( E A \frac{\partial u}{\partial x} \right) - f = 0, \quad 0 < x < L\tag{2.3.68a}\]
+\[\left( A E \frac{\partial u}{\partial x} \right) \Big|_{x=L} - P = 0\tag{2.3.68b}\]
+Now suppose that the bar also experiences a nonconservative (viscous damping) force proportional to the velocity,
+\[F^* = -\mu \frac{\partial u}{\partial t}\tag{2.3.69}\]
+where $\mu$ is the damping coefficient (a constant). Then the Euler-Lagrange equations from Eq. (2.3.58) are given by
+\[\frac{\partial}{\partial t} \left( \rho A \frac{\partial u}{\partial t} \right) - \frac{\partial}{\partial x} \left( E A \frac{\partial}{\partial x} \right) - f + \mu \frac{\partial u}{\partial t} = 0, \quad 0 < x < L\tag{2.3.70a}\]
+\[\left( A E \frac{\partial u}{\partial x} \right) \Big|_{x=L} - P = 0\tag{2.3.70b}\]

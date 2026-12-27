@@ -1,0 +1,51 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[axis] (0,0)--(2.9,0) node[right] {$x$};
+\draw[axis] (0,0)--(1.15,1.39) node[right] {$y$};
+\draw[axis] (0,0)--(0,3.1) node[left] {$z$};
+\foreach \a/\s/\p in {0/x/below,50/y/right,90/z/left}
+ \draw[load] (0,0)--(\a:1.03) node[\p] {$\hat{\mathbf e}_{\s}$};
+\draw[profile,fill=Light] (1.62,5.27)..controls(2.56,6.07) and (4.55,6.91)..(5.11,5.23)
+ ..controls(6.21,2.52) and (4.37,1.51)..(3.09,1.29)
+ ..controls(1.5,.93) and (.21,4.06)..cycle;
+\draw[FieldTeal,Stealth-Stealth] (1.5,5.44)..controls(-.44,3.65) and (1.56,-.86)..(4.39,1.51);
+\draw[Guide] (1,4.37)--(.62,5.07) node[left] {$S_1$} (2.91,6.05)--(3.2,6.73) node[above] {$S_2$};
+\node at (2.83,7.78) {$n_x=\hat{\mathbf e}_x\cdot\hat{\mathbf n},\enspace
+ n_y=\hat{\mathbf e}_y\cdot\hat{\mathbf n},\enspace n_z=\hat{\mathbf e}_z\cdot\hat{\mathbf n}$};
+\coordinate (P) at (5.24,4.83);
+\foreach \a/\n/\p in {0/x/below,48/y/above right,90/z/above}
+ \draw[axis,dashed] (P)--++(\a:1.46) node[\p] {$n_\n$};
+\draw[load] (P)--++(18:1.41) node[right] {$\hat{\mathbf n}$};
+\draw[profile] (2.87,3.1) rectangle (3.36,3.58) (2.87,3.58)--++(.16,.15)--++(.49,0)--++(0,-.48)--++(-.16,-.15) (3.36,3.58)--++(.16,.15);
+\draw[Guide,line width=2pt,-Stealth] (3.73,3.31)--(7,2.29);
+\draw[Guide,line width=2pt,-Stealth] (7.45,4.55)--(8.43,5.25);
+\begin{scope}[shift={(9.4,4.69)}]
+\draw[axis] (0,0)--(3.89,0) node[right] {$x$};
+\draw[axis] (0,0)--(0,4.03) node[left] {$z$};
+\draw[profile,fill=Light] (0,3.33)--(2.12,0)--(2.95,1.3)--cycle;
+\draw[axis] (2.95,1.3)--(3.96,1.99) node[right] {$y$};
+\foreach \a/\l/\p in {0/x/right,37/y/right,90/z/above}
+ \draw[axis,dashed] (1.69,1.64)--++(\a:1.22) node[\p] {$t_\l$};
+\draw[load,thick] (1.69,1.64)--++(59:1.59) node[above] {$\hat{\mathbf n}$};
+\node at (2.1,4.7) {$t_y=\sigma_{xy}n_x+\sigma_{yy}n_y+\sigma_{yz}n_z$};
+\draw[load] (.77,1.42)--(-.46,1.42) node[left] {$\sigma_{yx}=\sigma_{xy}$};
+\draw[load] (.77,1.42)--(-.24,.51) node[left] {$\sigma_{yy}$};
+\draw[load] (.77,1.42)--(.77,.25) node[below=4pt] {$\sigma_{yz}$};
+\draw[profile,fill=white] (.77,1.42) circle(.11);
+\end{scope}
+\begin{scope}[shift={(10.96,.40)},font=\scriptsize]
+\draw[profile,fill=Light] (-2.01,.92)--(0,1.7)--(2.01,.92)--(2.01,-.92)--(0,-1.7)--(-2.01,-.92)--cycle;
+\draw[profile] (-2.01,.92)--(0,.14)--(2.01,.92) (0,.14)--(0,-1.7);
+\draw[guide] (-2.01,-.92)--(0,-.14)--(2.01,-.92) (0,-.14)--(0,1.7);
+\foreach \x/\y/\a/\b/\c/\j/\k/\l in {-1/-.4/202/339/90/x/y/z,1/-.4/-22/201/90/y/x/z,0/.92/90/202/-22/z/x/y}{
+ \draw[load,thick] (\x,\y)--++(\a:1.69) node[pos=1.19,above right=0pt,fill=white,inner sep=.5pt] {$\sigma_{\j\j}$};
+ \draw[axis] (\x,\y)--++(\a:2.49) node[pos=1.12] {$\j$};
+ \foreach \ang/\sub in {\b/\k,\c/\l}{
+  \draw[FieldTeal,-Stealth,semithick] (\x,\y)--++(\ang:.73);
+  \draw[Guide] ($(\x,\y)+(\ang:.61)$)--++({\ang+38}:.55) node[pos=1.63,fill=white,inner sep=.45pt] {$\sigma_{\j\sub}$};}
+ \draw[ForceRed,densely dashed,-Stealth] (-\x,-\y)--++(\a:-1.6) node[pos=1.18] {$\sigma_{\j\j}$};
+ \foreach \ang/\sub in {\b/\k,\c/\l}
+  \draw[FieldTeal,densely dashed,-Stealth] (-\x,-\y)--++(\ang:-.71);}
+\end{scope}
+\node at (3,-2.95) {(a) A 3-D domain};
+\node at (10.96,-2.95) {(b) Stress components};
+\end{tikzpicture}
