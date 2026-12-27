@@ -1,0 +1,30 @@
+\begin{tikzpicture}[font=\small]
+\foreach \y/\l in {0/a,-4.65/b}{
+ \begin{scope}[yshift=\y cm]
+ \draw[profile,fill=Light] (0,.17)--(7.2,.87)--(7.2,-.87)--(0,-.17)--cycle;
+ \foreach \x in {.23,1.66,3.09,4.52,5.95} \draw[load] (\x,0)--++(1.03,0);
+ \draw[axis] (0,-.71)--(1.46,-.71) node[right] {$x$};
+ \draw[Guide] (0,-.38)--(0,-1.71) (7.2,-1.1)--(7.2,-1.71);
+ \draw[measure] (0,-1.44)--(7.2,-1.44) node[midway,fill=white] {$L$};
+ \node at (3.6,-2.13) {(\l)};
+ \draw[Guide] (.62,.06)--(.98,1.06);
+ \draw[Guide] (0,.17)--(-.57,.45);
+ \end{scope}}
+\node[align=left,anchor=east] at (-.62,.41) {Maintained at\\temperature, $u_0$};
+\node at (1.71,1.37) {Internal heat generation, $f(x)$};
+\draw[Guide] (5.89,.75)--(6.74,1.52) node[right,align=center] {Convection from lateral\\surface, $c(x)\,u(x)$};
+\draw[Guide] (7.2,.18)--(7.75,-.17) node[right,align=left] {Exposed to ambient\\temperature, $u_\infty$};
+\node[align=left,anchor=east] at (-.62,-4.21) {Specified\\displacement, $u_0$};
+\node at (1.22,-3.29) {Body force, $f(x)$};
+\draw[load,very thick] (7.2,-4.65)--(8.74,-4.65) node[right] {$P$};
+\draw[Guide] (8.7,-4.57)--(9.12,-3.74) node[above,align=left] {Subjected to axial\\load, $P$};
+\begin{scope}[yshift=-9.4cm]
+\draw[profile] (0,0) node[left] {$u(0)=u_0$}--(7.2,0) node[right] {$\displaystyle\left(a\frac{\dd u}{\dd x}\right)_{x=L}=Q_0$};
+\foreach \x in {0,1.2,...,6.01} \draw[load] (\x,.31)--++(1.03,0);
+\node at (3.6,.86) {$f(x)$};
+\draw[Guide] (0,-.11)--(0,-1.29) (7.2,-.11)--(7.2,-.77);
+\draw[measure] (0,-.51)--(7.2,-.51) node[midway,fill=white] {$L$};
+\draw[axis] (0,-1.06)--(1.46,-1.06) node[right] {$x$};
+\node at (3.6,-1.64) {(c)};
+\end{scope}
+\end{tikzpicture}

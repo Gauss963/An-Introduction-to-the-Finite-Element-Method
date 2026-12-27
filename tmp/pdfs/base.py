@@ -68,3 +68,8 @@ def figure(id,placement='htbp',caption=''):
   \centering\input{figures/fig%s}
   \caption{%s}\label{fig:%s}
 \end{figure}'''%(placement,id.replace('.','-'),caption,id)
+def vectors(s):
+ def repl(m):
+  t=m[1]
+  return m[0] if '&' in t or r'\\' not in t else r'\begin{Bmatrix}'+t+r'\end{Bmatrix}'
+ return re.sub(r'\\begin\{bmatrix\}(.*?)\\end\{bmatrix\}',repl,s,flags=re.S)
