@@ -1,0 +1,83 @@
+614 omitting title Chapter~11PLANE ELASTICITY
+614 Section-Header \section{Introduction}
+614 Section-Header \section{Governing Equations}
+614 Section-Header \subsection{Plane Strain}
+615 Section-Header \subsection{Plane Stress}
+616 Image 185 72 832 357 
+616 Caption 191 374 836 391 Figure 11.2.1 A hollow cylindrical member with internal and external applied loa
+617 Image 247 93 800 282 
+617 Caption 324 297 720 317 Figure 11.2.2 A thin plate in a state of plane stress.
+617 Section-Header \subsection{Summary of Equations}
+618 Section-Header \topic{\emph{Stress-Strain (or Constitutive) Relations}}
+618 Section-Header \topic{\emph{Boundary Conditions}}
+619 Section-Header \section{Weak Formulations}
+619 Section-Header \subsection{Preliminary Comments}
+619 Section-Header \subsection{Principle of Virtual Displacements in Vector Form}
+620 Image 271 76 759 303 
+620 Caption 140 317 898 351 \textbf{Figure 11.3.1} (a) Finite element discretization of a plane elastic doma
+620 Section-Header \subsection{Weak Form of the Governing Differential Equations}
+621 Section-Header \section{Finite Element Model}
+621 Section-Header \subsection{General Model}
+622 Image 202 663 839 879 
+622 Caption 141 894 900 928 \textbf{Figure 11.4.1} (a) Linear triangular element and (b) linear quadrilatera
+624 Section-Header \subsection{Eigenvalue and Transient Problems}
+624 Section-Header \section{Evaluation of Integrals}
+626 Figure 170 589 850 860 
+626 Caption 156 875 864 908 \textbf{Figure 11.5.1} Plane elasticity problem with (a) traction normal to the 
+627 Section-Header \section{Assembly of Finite Element Equations}
+628 Image 166 73 849 301 
+628 Caption 238 315 780 332 \textbf{Figure 11.6.1} Plane elasticity problem with global degrees of freedom.
+629 Section-Header \section{Examples}
+629 Figure 122 668 870 893 
+629 Caption 145 907 851 940 \textbf{Figure 11.7.1} Geometry and finite element mesh of a plane elasticity pr
+630 Caption 142 91 850 124 \textbf{Table~11.7.1} Correspondence between the global and element nodes of the
+630 Table 169 127 790 437 \begin{tabular}{cccc}
+Nodal correspondence & Stiffness correspondence \\
+
+Global
+631 Caption 155 104 863 137 \textbf{Table~11.7.2} Finite element results for a thin plate (plane stress assu
+631 Table 168 139 846 343 \begin{tabular}{cccccc}
+Mesh & Material & $U_3$ ($\times 10^{-4}$) & $U_4$ ($\ti
+631 Caption 155 549 863 582 \textbf{Table~11.7.3} Deflections and stresses in an isotropic plate subjected t
+631 Table 155 584 863 921 \begin{tabular}{ccccccc}
+Mesh & $u_x$ (120, 0) ($\times 10^{-4}$) & $u_y$ (120, 
+632 Figure 201 509 796 884 
+632 Caption 227 896 777 913 \textbf{Figure 11.7.2} Finite element meshes for an end-loaded cantilever beam.
+633 Caption 155 111 862 144 \textbf{Table~11.7.4} Comparison of the finite element solution with the elastic
+633 Table 180 145 840 350 \begin{tabular}{ccccccc}
+Number of nodes & Tip deflection, $-u_y \times 10^{-2}$
+634 Caption 147 107 855 155 \textbf{Table~11.7.5} Comparison of first ten frequencies of the cantilever beam
+634 Table 157 158 833 405 \begin{tabular}{ccccccccc}
+$\omega$ & Triangular elements & Rectangular elements
+634 Table 257 677 753 717 \begin{tabular}{cccc}
+-75.0 lb, & -150.0 lb, & -75 lb & for linear element mesh 
+635 Figure 252 109 735 413 
+635 Caption 134 426 856 477 \textbf{Figure 11.7.3} Stability of the finite element solutions predicted by tw
+635 Figure 252 510 740 818 
+635 Caption 134 831 856 900 \textbf{Figure 11.7.4} Tip deflection versus times, as predicted by various mesh
+636 Section-Header \section{Summary}
+636 Section-Header \backsection{Problems}
+636 Figure 287 428 710 614 
+636 Caption 443 631 551 647 Figure P11.1
+636 Figure 297 653 707 907 
+636 Caption 447 923 554 939 Figure P11.2
+637 Diagram 155 93 866 236 
+637 Caption 452 249 560 265 Figure P11.3
+637 Diagram 278 479 725 635 
+637 Caption 445 656 553 672 Figure P11.7
+638 Image 279 81 714 253 
+638 Caption 440 268 549 285 \textbf{Figure P11.8}
+638 Image 375 504 621 622 
+638 Caption 442 638 550 655 \textbf{Figure P11.9}
+638 Image 137 754 866 893 
+638 Caption 438 908 556 926 \textbf{Figure P11.10}
+639 Figure 129 97 884 295 
+639 Caption 443 309 561 327 Figure P11.11
+639 Figure 273 404 738 585 
+639 Caption 443 600 561 618 Figure P11.12
+639 Figure 140 673 871 875 
+639 Caption 443 889 561 907 Figure P11.13
+640 Image 135 78 796 378 
+640 Caption 407 392 524 408 Figure P11.14
+640 Section-Header \backsection{References for Additional Reading}
+11 through 640

@@ -1,0 +1,187 @@
+167 omitting title Chapter~4SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS
+167 Section-Header \section{Preliminary Comments}
+168 Section-Header \section{Discrete Systems}
+168 Section-Header \subsection{Linear Elastic Spring}
+169 Diagram 161 340 870 853 
+169 Caption 250 864 789 884 \textbf{Figure 4.2.1} (a) A spring finite element. (b) Three-spring assemblage.
+170 Section-Header \subsection{Torsion of Circular Shafts}
+171 Image 178 74 859 206 
+171 Caption 366 222 673 238 Figure 4.2.2 Torsion of a circular shaft.
+171 Section-Header \subsection{Electrical Resistor Circuits}
+171 Diagram 148 601 895 861 
+171 Caption 143 876 904 908 Figure 4.2.3 (a) Direct current electric element (current flows from high to low
+173 Diagram 335 573 702 745 
+173 Caption 165 760 866 778 \textbf{Figure 4.2.4} The solution for currents and voltages obtained with the f
+173 Section-Header \subsection{Fluid Flow through Pipes}
+174 Image 172 113 899 257 
+174 Caption 343 270 730 287 \textbf{Figure 4.2.5} Flow of viscous fluids through pipes.
+174 Section-Header \section{Heat Transfer}
+174 Section-Header \subsection{Governing Equations}
+176 Table 346 392 661 458 \begin{tabular}{cccc}
+$T$ & \textdegree{}C (celsius) & $k$ & W/(m · \textdegree{
+177 Image 157 78 895 650 
+177 Caption 187 661 860 682 \textbf{Figure 4.3.1} Heat transfer in (a) fins, (b) plane wall, and (c) radiall
+178 Image 144 114 875 382 
+178 Caption 149 400 874 417 Figure 4.3.2 One-dimensional heat transfer through composite walls and their the
+178 Section-Header \subsection{Finite Element Models}
+178 Section-Header \subsection{Numerical Examples}
+179 Figure 252 91 790 292 
+179 Caption 276 306 763 323 \textbf{Figure 4.3.3} Heat transfer problem discussed in Example~4.3.1.
+181 Section-Header \topic{Set 1 Boundary Conditions}
+181 Image 236 660 799 871 
+181 Caption 311 885 723 900 Figure 4.3.4 Finite element mesh of a rectangular fin.
+184 Section-Header \topic{Set 2 Boundary Conditions}
+185 Image 166 722 889 881 
+185 Caption 274 897 777 914 \textbf{Figure 4.3.5} (a) Heat transfer in a rod. (b) Finite difference mesh.
+186 Section-Header \topic{Finite Difference Solutions}
+187 Section-Header \topic{Finite Element Solutions}
+189 Caption 163 89 870 136 \textbf{Table~4.3.1} Comparison of finite difference and finite element solution
+189 Table 167 139 866 277 \begin{tabular}{cccccc}
+$x$ & Exact solution & FEM\textsuperscript{1} solution &
+191 Caption 166 595 876 643 \textbf{Table~4.3.2} Comparison of the finite element and exact solutions for he
+191 Table 227 647 817 867 \begin{tabular}{cccccc}
+$r/R_0$ & Temperature $T(r)^{\dagger}$ \\
+
+One element &
+191 Footnote 227 875 666 890 \textsuperscript{†} The underlined terms are nodal values and others are interpo
+191 Footnote \textsuperscript{†} The underlined terms are nodal values an
+192 Figure 278 124 750 457 
+192 Caption 161 466 873 504 \textbf{Figure 4.3.6} Comparison of the finite element solutions with the exact 
+192 Figure 274 528 750 859 
+192 Caption 159 868 868 906 \textbf{Figure 4.3.7} Comparison of the finite element solution with the exact s
+193 Section-Header \section{Fluid Mechanics}
+193 Section-Header \subsection{Governing Equations}
+193 Section-Header \subsection{Finite Element Model}
+195 Image 225 88 779 300 
+195 Caption 141 308 863 343 \textbf{Figure 4.4.1} (a) Flow between parallel plates, (b) Finite element mesh;
+195 Section-Header \section{Solid and Structural Mechanics}
+195 Section-Header \subsection{Preliminary Comments}
+196 Section-Header \subsection{Finite Element Model of Bars and Cables}
+197 Section-Header \subsection{Numerical Examples}
+198 Image 259 111 784 324 
+198 Caption 190 337 852 355 \textbf{Figure 4.5.1} The geometry and loading in the concrete pier problem of E
+200 Image 97 106 852 264 
+200 Caption 109 279 842 314 \textbf{Figure 4.5.2} Axial deformation of a composite member (a) Geometry and l
+203 Caption 170 104 877 137 \textbf{Table~4.5.1} Comparison of the finite element solutions with the exact s
+203 Table 170 141 877 356 \begin{tabular}{ccccccccc}
+$x$ (in.) & Exact & Linear & Quadratic \\
+
+(1, 1)\tex
+203 Image 170 670 870 859 
+203 Caption 170 872 874 905 \textbf{Figure 4.5.3} Axisymmetric deformation of a hollow cylinder fixed at the
+205 Figure 270 479 735 805 
+205 Caption 150 817 857 868 \textbf{Figure 4.5.4} Comparison of finite element solutions with the analytical
+206 Section-Header \section{Plane Trusses}
+206 Section-Header \subsection{Introduction}
+206 Section-Header \subsection{Basic Truss Element}
+206 Image 304 728 662 903 
+206 Caption 343 917 626 934 Figure 4.6.1 A plane truss structure.
+207 Image 144 97 875 284 
+207 Caption 132 296 889 347 \textbf{Figure 4.6.2} A bar element oriented at an angle with respect to the glo
+207 Section-Header \subsection{General Truss Element}
+208 Section-Header \topic{Finite Element Mesh}
+209 Image 138 93 889 370 
+209 Caption 161 382 870 417 \textbf{Figure 4.6.3} Geometry and finite element representation of a plane trus
+209 Table 198 525 856 629 \begin{tabular}{ccccc}
+Element number & Global nodes & Geometric properties & Ma
+209 Section-Header \topic{Element Matrices}
+210 Section-Header \topic{Assembly of Elements}
+211 Section-Header \topic{Boundary Conditions}
+211 Section-Header \topic{Condensed Equations}
+211 Section-Header \topic{Solution of the Finite Element Equations}
+211 Section-Header \topic{Postcomputation}
+212 Section-Header \topic{Interpretation and Verification of the Results}
+213 Image 170 103 862 529 
+213 Caption 267 542 767 559 \textbf{Figure 4.6.4} Method of sections to determine the member forces.
+214 Image 252 98 701 295 
+214 Caption 100 309 857 343 \textbf{Figure 4.6.5} Transformation of specified boundary conditions from a loc
+214 Section-Header \subsection{Constraint Equations: Penalty Approach}
+216 Caption 135 739 806 758 \textbf{Table~4.6.1} Convergence of penalty function solution with increasing pe
+216 Table 169 761 758 909 \begin{tabular}{ccccc}
+$\gamma$ & $x_\gamma$ & $y_\gamma$ & $\lambda_\gamma$ & $
+218 Diagram 127 353 853 866 
+218 Caption 139 878 847 913 \textbf{Figure 4.6.6} (a) Given structure. (b) Free-body diagram. (c) Finite ele
+221 Figure 136 590 864 878 
+221 Caption 294 887 703 906 Figure 4.6.7 (a) Given structure, (b) Reaction forces.
+223 Section-Header \subsection{Constraint Equations: A Direct Approach}
+226 Section-Header \section{Summary}
+227 Section-Header \backsection{Problems}
+227 Section-Header \topic{Discrete Elements}
+227 Diagram 175 697 817 876 
+227 Caption 442 889 540 905 Figure P4.1
+228 Diagram 183 129 833 305 
+228 Caption 455 318 554 336 Figure P4.2
+228 Diagram 290 438 693 561 
+228 Caption 453 577 553 594 Figure P4.3
+228 Diagram 342 661 662 894 
+228 Caption 450 909 549 927 Figure P4.4
+229 Diagram 176 174 843 328 
+229 Caption 456 342 556 359 Figure P4.5
+229 Diagram 164 459 847 839 
+229 Caption 454 852 554 870 Figure P4.6
+230 Image 147 86 506 192 
+230 Caption 274 208 373 224 Figure P4.7
+230 Image 549 84 870 192 
+230 Caption 656 208 757 224 Figure P4.8
+230 Section-Header \topic{Heat Transfer}
+230 Image 172 642 843 884 
+230 Caption 451 900 558 917 Figure P4.10
+231 Figure 234 294 794 531 
+231 Caption 455 550 562 566 Figure P4.12
+232 Image 383 96 629 169 
+232 Caption 448 187 558 202 Figure P4.14
+233 Image 278 272 744 554 
+233 Caption 455 568 563 584 Figure P4.16
+233 Section-Header \topic{Fluid Mechanics}
+234 Image 277 104 734 299 
+234 Caption 448 312 556 329 Figure P4.17
+235 Image 343 410 689 708 
+235 Caption 458 723 566 739 Figure P4.20
+236 Image 323 321 682 439 
+236 Caption 445 454 553 471 Figure P4.21
+236 Image 195 702 811 840 
+236 Caption 445 857 554 874 Figure P4.22
+237 Caption 269 189 775 208 \textbf{Table~P4.23:} Properties of the viscous substance of Problem 4.23.
+237 Table 231 210 827 345 \begin{tabular}{cccc}
+$y$ (m) & Temp. (\textdegree{}C) & Viscosity [kg/(m·s)] & 
+237 Section-Header \topic{Solid and Structural Mechanics}
+237 Image 286 649 747 818 
+237 Caption 457 836 564 852 \textbf{Figure P4.25}
+238 Image 322 95 694 208 
+238 Caption 451 224 560 241 Figure P4.26
+238 Image 281 382 725 503 
+238 Caption 451 519 553 536 Figure P4.27
+238 Image 337 664 660 824 
+238 Caption 439 839 547 856 Figure P4.28
+239 Image 176 99 508 296 
+239 Caption 283 310 391 326 Figure P4.29
+239 Image 538 99 906 300 
+239 Caption 662 312 771 329 Figure P4.30
+239 Image 158 618 513 778 
+239 Caption 276 794 383 811 Figure P4.31
+239 Image 557 586 876 779 
+239 Caption 655 797 764 813 Figure P4.32
+240 Diagram 148 100 830 417 
+240 Caption 430 430 540 448 Figure P4.34
+240 Diagram 155 660 450 785 
+240 Caption 245 795 355 815 Figure P4.35
+240 Diagram 510 645 860 785 
+240 Caption 625 795 740 815 Figure P4.36
+241 Figure 182 282 474 466 
+241 Caption 269 480 377 497 Figure P4.38
+241 Figure 529 282 884 467 
+241 Caption 648 481 757 498 Figure P4.39
+241 Figure 132 511 522 697 
+241 Caption 269 711 377 728 Figure P4.40
+241 Figure 550 529 860 697 
+241 Caption 648 711 756 728 Figure P4.41
+241 Figure 299 749 714 899 
+241 Caption 448 912 556 929 Figure P4.42
+242 Diagram 270 93 705 321 
+242 Caption 427 335 536 353 Figure P4.43
+242 Diagram 260 369 704 569 
+242 Caption 422 585 531 603 Figure P4.44
+242 Diagram 248 681 707 842 
+242 Caption 417 856 525 874 Figure P4.45
+243 Section-Header \backsection{References for Additional Reading}
+4 through 243

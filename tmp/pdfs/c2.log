@@ -1,0 +1,87 @@
+39 omitting title Chapter~2MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS
+39 Section-Header \section{General Introduction}
+39 Section-Header \subsection{Variational Principles and Methods}
+40 Section-Header \subsection{Variational Formulations}
+40 Section-Header \subsection{Need for Weighted-Integral Statements}
+43 Section-Header \section{Some Mathematical Concepts and Formulae}
+43 Section-Header \subsection{Coordinate Systems and the Del Operator}
+43 Footnote 148 895 603 911 *Vectors and matrices in this book are written with boldface letters.
+43 Footnote *Vectors and matrices in this book are written with boldface
+44 Image 311 105 700 354 
+44 Caption 130 372 886 409 \textbf{Figure 2.2.1} A rectangular Cartesian coordinate system, $(x_1, x_2, x_3
+45 Image 375 72 678 239 
+45 Caption 360 256 697 272 Figure 2.2.2 Cylindrical coordinate system.
+45 Section-Header \subsection{Boundary Value, Initial Value, and Eigenvalue Problems}
+47 Diagram 348 68 693 130 
+47 Caption 413 144 626 159 (a) A one-dimensional domain
+47 Image 295 189 744 427 
+47 Caption 385 437 600 452 (b) A two-dimensional domain
+47 Caption 250 466 811 483 \textbf{Figure 2.2.3} (a) One-dimensional domain. (b) Two-dimensional domain.
+48 Section-Header \subsection{Integral Identities}
+50 Section-Header \topic{Gradient Theorem}
+50 Section-Header \topic{Divergence Theorem}
+51 Section-Header \subsection{Linear and Bilinear Functionals}
+53 Section-Header \section{Elements of Calculus of Variations}
+53 Section-Header \subsection{Introduction}
+53 Section-Header \subsection{Variational Operator and First Variation}
+54 Figure 318 117 687 343 
+54 Caption 365 358 644 375 Figure 2.3.1 The variations of $u(x)$.
+56 Section-Header \subsection{Fundamental Lemma of Variational Calculus}
+56 Section-Header \subsection{The Euler Equations}
+59 Section-Header \subsection{Natural and Essential Boundary Conditions}
+60 Section-Header \topic{Essential Boundary Conditions:}
+60 Section-Header \topic{Natural Boundary Conditions:}
+61 Diagram 257 667 775 859 
+61 Caption 284 871 753 888 Figure 2.3.2 Elastic bar problem discussed in Example~2.3.2.
+63 Image 157 93 881 491 
+63 Caption 167 502 875 537 \textbf{Figure 2.3.3} (a) An elastic body with specified displacements and tract
+65 Section-Header \topic{Stress-Strain Relations (Hooke's Law for an Orthotropic Material):}
+66 Section-Header \topic{Strain-Displacement Relations:}
+66 Section-Header \topic{Stress Equilibrium Equations:}
+66 Section-Header \topic{Stress-Traction Relations (Cauchy's formula; see Fig. 2.3.3):}
+66 Section-Header \subsection{Hamilton's Principle}
+70 Section-Header \section{Integral Formulations}
+70 Section-Header \subsection{Introduction}
+70 Section-Header \subsection{Weighted-Integral and Weak Formulations}
+71 Caption 147 72 900 105 \textbf{Table~2.4.1} Some examples of engineering problems in which the second-o
+71 Table 147 148 900 376 \begin{tabular}{ccccc}
+Field & Primary variable $u$ & Coefficient\textsuperscrip
+71 Footnote 147 383 902 411 \textsuperscript{*}$E$ = Young's modulus; $A$ = area of cross section; $D$ = dia
+71 Footnote \textsuperscript{*}$E$ = Young's modulus; $A$ = area of cros
+76 Section-Header \subsection{Linear and Bilinear Forms and Quadratic Functionals}
+78 Section-Header \subsection{Examples}
+79 Image 160 674 877 862 
+79 Caption 329 876 706 892 Figure 2.4.1 Cantilever beam with a set of loads.
+83 Image 279 682 766 857 
+83 Caption 288 874 756 890 \textbf{Figure 2.4.2} A two-dimensional domain $\Omega$ with boundary $\Gamma$.
+85 Image 181 95 853 290 
+85 Caption 162 304 870 321 \textbf{Figure 2.4.3} A two-dimensional heat transfer problem with a variety of 
+86 Section-Header \section{Variational Methods}
+86 Section-Header \subsection{Introduction}
+86 Section-Header \subsection{The Ritz Method}
+88 Section-Header \subsection{Approximation Functions}
+89 Section-Header \subsection{Examples}
+92 Caption 145 103 686 120 \textbf{Table~2.5.1} Comparison of the Ritz and exact solutions of the equation
+92 Table 145 162 852 395 \begin{tabular}{ccccccc}
+Ritz coefficients\textsuperscript{†} & $x$ & Ritz solut
+93 Figure 273 86 756 419 
+93 Caption 163 433 871 484 \textbf{Figure 2.5.1} Comparison of the Ritz solution with the exact solution of
+94 Caption 157 107 699 126 \textbf{Table~2.5.2} Comparison of the Ritz and exact solutions of the equation
+94 Table 165 172 857 400 \begin{tabular}{ccccccc}
+Ritz coefficients\textsuperscript{†} & $x$ & Ritz solut
+98 Figure 284 288 766 627 
+98 Caption 173 641 880 674 \textbf{Figure 2.5.2} Comparison of the Ritz solutions with the analytical solut
+99 Image 321 87 714 176 
+99 Caption 338 188 700 205 \textbf{Figure 2.5.3} A uniform bar with an end spring.
+102 Figure 264 136 732 454 
+102 Caption 144 466 853 500 \textbf{Figure 2.5.4} First two mode shapes obtained by the Ritz method for the 
+103 Section-Header \subsection{The Method of Weighted Residuals}
+108 Caption 199 635 908 668 \textbf{Table~2.5.3} Comparison of the Ritz, weighted-residual, and exact soluti
+108 Table 199 670 910 877 \begin{tabular}{ccccccc}
+$x$ & $R_{\text{exact}}$ & $U_R$ & $U_{PG}$ & $U_G$ & $
+108 Footnote 209 887 824 902 \textsuperscript{1} Subscripts are as follows: R, Ritz; PG, Petrov--Galerkin; G,
+108 Footnote \textsuperscript{1} Subscripts are as follows: R, Ritz; PG, 
+109 Section-Header \section{Summary}
+110 Section-Header \backsection{Problems}
+114 Section-Header \backsection{References for Additional Reading}
+2 through 114

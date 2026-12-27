@@ -1,0 +1,89 @@
+641 omitting title Chapter~12BENDING OF ELASTIC PLATES
+641 Section-Header \section{Introduction}
+642 Image 240 94 814 501 
+642 Caption 272 519 786 536 Figure 12.1.1 A plate structure subjected to external applied loads.
+643 Section-Header \section{Classical Plate Theory}
+643 Section-Header \subsection{Displacement Field}
+644 Image 250 96 814 677 
+644 Caption 152 688 914 726 \textbf{Figure 12.2.1} (a) Undeformed and deformed geometries of an edge in CPT.
+644 Section-Header \subsection{Virtual Work Statement}
+648 Section-Header \subsection{Finite Element Model}
+649 Section-Header \subsection{Plate Bending Elements}
+650 Image 260 93 779 267 
+650 Caption 142 280 897 314 \textbf{Figure 12.2.2} A nonconforming triangular element with three degrees of 
+650 Section-Header \topic{Triangular Elements}
+651 Image 240 77 761 257 
+651 Caption 200 271 802 290 Figure 12.2.3 A conforming triangular element with three degrees of freedom.
+651 Section-Header \topic{Rectangular Elements}
+652 Image 142 94 825 450 
+652 Caption 106 464 863 515 \textbf{Figure 12.2.4} (a) A nonconforming rectangular element with three degree
+652 Section-Header \section{Shear Deformation Plate Theory}
+652 Section-Header \subsection{Displacement Field}
+653 Image 194 74 822 419 
+653 Caption 231 434 787 453 Figure 12.3.1 Undeformed and deformed geometries of an edge in SDT.
+654 Section-Header \subsection{Virtual Work Statement}
+656 Section-Header \subsection{Finite Element Model}
+658 Section-Header \subsection{Shear Locking and Reduced Integration}
+658 Image 228 562 756 908 
+658 Caption 113 922 871 958 \textbf{Figure 12.3.2} Linear and quadratic rectangular elements for SDT with th
+659 Section-Header \section{Eigenvalue and Time-Dependent Problems}
+659 Section-Header \topic{Static Analysis}
+659 Section-Header \topic{Natural Vibration}
+660 Image 283 92 737 341 
+660 Caption 291 355 731 374 Figure 12.4.1 Biaxial compression of a rectangular plate.
+660 Section-Header \topic{Buckling Analysis}
+661 Section-Header \topic{Transient Analysis}
+661 Section-Header \section{Examples}
+662 Figure 198 587 829 875 
+662 Caption 161 890 868 924 \textbf{Figure 12.5.1} Geometry and coordinate system used for a rectangular pla
+663 Caption 147 517 853 565 \textbf{Table~12.5.1} The effect of reduced integration, thickness, and mesh ref
+663 Table 147 567 853 831 \begin{tabular}{cccccccccccc}
+$a/h$ & Integ. & 1 \(\times\) 1 Linear & 2 \(\time
+664 Table 377 148 712 207 \begin{tabular}{ccc}
+$2 \times 2Q4$ & $4 \times 4Q4$ & $2 \times 2Q9$ \\
+0.125\e
+664 Table 302 806 804 934 \begin{tabular}{ccccc}
+Element type & Location A \\
+
+1 \(\times\) 1 & 2 \(\times
+665 Image 353 97 787 324 
+665 Caption 149 412 858 447 \textbf{Figure 12.5.2} Boundary and symmetry conditions in CPT and SDT for clamp
+665 Caption 149 595 858 643 \textbf{Table~12.5.2} Comparison of the center deflection and normal stress of a
+665 Table 225 646 803 889 \begin{tabular}{ccccc}
+Mesh & Displacement model (CPT) & Displacement model (SDT
+666 Caption 166 303 875 352 \textbf{Table~12.5.3} Comparison of the center deflection [$\bar{w} = w \times 1
+666 Table 286 357 745 622 \begin{tabular}{cccc}
+Mesh & Displacement model (CPT) & Displacement model (SDT;
+666 Footnote 289 629 527 644 \textsuperscript{†}From Reddy (2002); $H = D_{12} + 2D_{66}$.
+666 Footnote \textsuperscript{†}From Reddy (2002); $H = D_{12} + 2D_{66}$
+667 Caption 137 96 844 130 \textbf{Table~12.5.4} The first three symmetric vibrational frequencies ($\bar{\
+667 Table 210 131 772 375 \begin{tabular}{ccccc}
+Theory & Mesh & $\bar{\omega}_{11}$ & $\bar{\omega}_{13}$
+667 Footnote 214 384 349 399 \textsuperscript{1}$\bar{\omega} = \omega(\rho/E)^{1/2}a^2/h$.
+667 Footnote \textsuperscript{1}$\bar{\omega} = \omega(\rho/E)^{1/2}a^2/h
+667 Image 252 637 730 865 
+667 Caption 139 880 850 930 \textbf{Figure 12.5.3} Domain, boundary conditions, and finite element mesh for 
+668 Figure 209 132 797 827 
+668 Caption 155 840 866 910 \textbf{Figure 12.5.4} Comparison of the finite element solution with the analyt
+669 Section-Header \section{Summary}
+669 Section-Header \backsection{Problems}
+670 Diagram 254 89 771 261 
+670 Caption 455 277 563 295 Figure P12.2
+670 Diagram 215 312 464 561 
+670 Diagram 571 318 858 576 
+670 Caption 271 629 381 647 Figure P12.3
+670 Diagram 215 665 459 875 
+670 Caption 269 926 379 944 Figure P12.5
+670 Diagram 582 632 780 697 
+670 Diagram 585 703 832 875 
+670 Caption 648 928 760 946 Figure P12.6
+671 Image 145 75 490 385 
+671 Caption 260 400 368 417 Figure P12.7
+671 Image 532 75 870 383 
+671 Caption 638 400 750 416 Figure P12.8
+671 Image 190 457 447 726 
+671 Caption 262 743 370 760 Figure P12.9
+671 Image 532 487 866 724 
+671 Caption 636 742 756 759 Figure P12.10
+671 Section-Header \backsection{References for Additional Reading}
+12 through 672

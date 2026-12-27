@@ -1,0 +1,129 @@
+534 omitting title Chapter~9
+534 omitting title INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS
+534 Section-Header \section{Introduction}
+534 Section-Header \section{Element Library}
+534 Section-Header \subsection{Triangular Elements}
+535 Table 136 94 846 415 
+535 Caption 115 432 874 465 \textbf{Figure 9.2.1} Topmost six rows of Pascal's triangle for the generation o
+536 Figure 170 450 830 848 
+536 Caption 120 861 879 912 \textbf{Figure 9.2.2} Variation of a function along the interelement boundaries 
+537 Image 118 723 865 914 
+537 Caption 210 929 770 947 Figure 9.2.3 Definition of the natural coordinates of a triangular element.
+538 Figure 154 482 859 841 
+538 Caption 128 855 887 905 \textbf{Figure 9.2.4} Construction of the element interpolation functions of the
+541 Section-Header \subsection{Rectangular Elements}
+542 Diagram 240 70 750 870 
+542 Caption 760 260 785 700 \textbf{Figure 9.2.5} Lagrange and screendipity families of rectangular finite e
+543 Figure 164 102 856 500 
+543 Caption 129 512 887 545 \textbf{Figure 9.2.6} Node numbers and interpolation functions for the rectangul
+544 Figure 147 75 869 500 
+544 Caption 131 516 887 551 Figure 9.2.7 Geometric variation of the Lagrange interpolation functions at node
+545 Section-Header \topic{pth Order}
+546 Section-Header \subsection{The Serendipity Elements}
+546 Figure 156 568 887 866 
+546 Caption 145 880 903 913 \textbf{Figure 9.2.8} Node numbers and interpolation functions associated with t
+548 Figure 166 80 852 454 
+548 Caption 135 469 893 506 \textbf{Figure 9.2.9} Graphical representation of the interpolation functions as
+548 Section-Header \subsection{Hermite Cubic Interpolation Functions}
+549 Caption 95 102 866 137 \textbf{Table~9.2.1} Interpolation functions for the linear and quadratic Lagran
+549 Table 105 136 846 552 \begin{tabular}{ccc}
+Element type & Interpolation functions & Remarks \\
+\textbf
+549 Footnote 115 558 856 590 \textsuperscript{1} See Fig.~9.2.10 for the coordinate system; $(\xi_i, \eta_i)$
+549 Footnote \textsuperscript{1} See Fig.~9.2.10 for the coordinate syste
+549 Section-Header \section{Numerical Integration}
+549 Section-Header \subsection{Preliminary Comments}
+550 Figure 218 72 820 545 
+550 Caption 143 559 903 608 \textbf{Figure 9.2.10} Triangular and rectangular elements with the standard nod
+551 Image 253 108 785 446 
+551 Caption 137 463 894 495 \textbf{Figure 9.3.1} Mapping of a master rectangular element to an arbitrary qu
+552 Section-Header \subsection{Coordinate Transformations}
+555 Figure 126 93 879 490 
+555 Caption 198 504 812 522 Figure 9.3.2 Examples of transformations of the master rectangular element $\Ome
+557 Figure 165 94 842 493 
+557 Caption 274 509 729 526 Figure 9.3.3 Some restrictions on element transformations.
+558 Section-Header \subsection{Integration over a Master Rectangular Element}
+559 Image 207 108 804 639 
+559 Caption 129 653 886 687 \textbf{Figure 9.3.4} Linear and quadratic master finite elements and their typi
+560 Caption 139 75 896 108 \textbf{Table~9.3.1} Selection of the integration order and location of the Gaus
+560 Table 152 109 875 734 
+561 Table 381 596 625 714 \begin{tabular}{ccc}
+Node & $\xi_i$ & $\eta_i$ \\
+1 & -1 & -1 \\
+
+2 & 1 & -1 \\
+
+562 Figure 394 686 618 861 
+562 Caption 238 875 773 894 Figure 9.3.5 Geometry of the bilinear element used in Example~9.3.3.
+565 Table 345 621 636 686 \begin{tabular}{cccc}
+$\alpha = 0^\circ$ & $\alpha = 15^\circ$ & $\alpha = 30^\c
+565 Figure 243 710 743 937 
+566 Section-Header \subsection{Integration over a Master Triangular Element}
+567 Figure 183 109 418 272 
+567 Caption 476 280 502 296 (a)
+567 Figure 548 105 820 263 
+567 Figure 183 315 414 474 
+567 Caption 476 483 500 499 (b)
+567 Figure 543 308 770 464 
+567 Caption 120 511 879 547 \textbf{Figure 9.3.6} Triangular master finite element and its transformations: 
+568 Caption 261 363 772 381 \textbf{Table~9.3.2} Quadrature points and weights for triangular elements.
+568 Table 138 383 889 871 
+568 Footnote 136 878 753 907 \textsuperscript{†} $\alpha_1 = 0.797\ 426\ 985\ 353$; $\beta_1 = 0.101\ 286\ 50
+568 Footnote \textsuperscript{†} $\alpha_1 = 0.797\ 426\ 985\ 353$; $\bet
+569 Figure 402 705 653 867 
+569 Caption 175 879 883 912 \textbf{Figure 9.3.7} A quadratic triangular element in the global $(x, y)$ and 
+570 Section-Header \section{Modeling Considerations}
+570 Section-Header \subsection{Preliminary Comments}
+571 Section-Header \subsection{Element Geometries}
+572 Image 154 66 856 532 
+572 Caption 129 545 887 595 \textbf{Figure 9.4.1} Finite elements with unacceptable vertex angles: (a) linea
+572 Section-Header \subsection{Mesh Generation}
+573 Image 186 107 854 418 
+573 Caption 143 432 900 482 \textbf{Figure 9.4.2} Range of acceptable locations of the midside nodes for qua
+574 Image 185 73 821 365 
+574 Caption 128 378 887 429 \textbf{Figure 9.4.3} Connecting elements of the same order. The $C^0$ elements 
+574 Image 201 593 809 882 
+574 Caption 247 895 769 913 \textbf{Figure 9.4.4} The (a) $h$-version and (b) $p$-version mesh refinements.
+575 Image 205 106 862 399 
+575 Caption 152 407 914 444 \textbf{Figure 9.4.5} Finite element mesh refinements. Meshes shown in (a) and (
+575 Image 267 626 783 881 
+575 Caption 145 891 907 944 \textbf{Figure 9.4.6} Combining different order elements: (a) use of a transitio
+576 Figure 145 72 865 627 
+576 Caption 128 642 887 676 \textbf{Figure 9.4.7} Various types of incompatible connections of finite elemen
+576 Section-Header \subsection{Load Representation}
+577 Image 213 105 822 396 
+577 Caption 139 408 900 493 \textbf{Figure 9.4.8} Some examples of local mesh refinements; (a) with compatib
+577 Image 156 680 875 844 
+577 Caption 138 857 900 940 \textbf{Figure 9.4.9} Approximation of the boundary fluxes in the finite element
+578 Image 255 72 740 563 
+578 Caption 122 578 884 646 \textbf{Figure 9.4.10} Representation of contact pressure developed between two 
+578 Section-Header \section{Summary}
+579 Section-Header \backsection{Problems}
+579 Figure 311 364 707 525 
+579 Caption 458 541 556 558 Figure P9.1
+579 Figure 405 752 618 911 
+579 Caption 460 926 560 943 Figure P9.2
+580 Figure 398 144 635 289 
+580 Caption 465 304 562 320 Figure P9.3
+580 Figure 254 469 424 594 
+580 Caption 286 610 384 627 Figure P9.4
+580 Figure 608 440 823 595 
+580 Caption 665 610 764 626 Figure P9.6
+581 Figure 148 128 504 261 
+581 Caption 270 277 369 294 Figure P9.8
+581 Figure 561 101 850 265 
+581 Caption 649 280 750 297 Figure P9.9
+581 Figure 183 318 460 482 
+581 Caption 263 497 371 514 Figure P9.10
+581 Figure 550 337 854 485 
+581 Caption 642 500 752 516 Figure P9.12
+581 Figure 390 760 603 914 
+581 Caption 438 930 547 947 Figure P9.13
+582 Figure 391 242 642 398 
+582 Caption 459 414 567 430 Figure P9.14
+583 Image 382 580 637 738 
+583 Caption 453 753 561 770 Figure P9.18
+584 Figure 381 73 640 225 
+584 Caption 455 238 562 255 Figure P9.19
+584 Section-Header \backsection{References for Additional Reading}
+9 through 584
