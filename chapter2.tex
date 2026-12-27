@@ -126,10 +126,10 @@ When the dependent variables are functions of one independent variable (say, $x$
 
 As discussed in Section~1.2, a differential equation is said to describe a \emph{boundary value problem} over the domain $\Omega$ if the dependent variable and possibly its derivatives are required to take specified values on the boundary $\Gamma$ of $\Omega$. An \emph{initial value problem} is one in which the dependent variable and possibly its derivatives are specified initially (i.e., at time $t = 0$). Initial value problems are generally time-dependent problems. Examples of boundary and initial value problems were discussed in Section~1.2. A problem can be both a boundary value and initial value problem if the dependent variable is subject to both boundary and initial conditions. Another type of problem we encounter is one in which a differential equation governing the dependent unknown also contains an unknown parameter and we are required to find both the dependent variable and the parameter such that the differential equation and associated boundary conditions are satisfied. Such problems are called \emph{eigenvalue problems}. Examples of various types of problems we encounter in science and engineering are given below (the mathematical classification of differential equations into elliptic, parabolic, and hyperbolic is of no interest at the moment).
 
-\textbf{Boundary Value Problems.} \emph{Steady State Heat Transfer in a Fin and Axial Deformation of a Bar} [Fig.~2.2.3(a)]: Find $u(x)$ that satisfies the second-order differential equation and boundary conditions:
+\textbf{Boundary Value Problems.} \emph{Steady State Heat Transfer in a Fin and Axial Deformation of a Bar} [Fig.~2.2.3(a)]: Find $u(x)$ that satisfies the second-order differential equation and \emph{boundary conditions}:
 \[-\frac{\dd}{\dd x} \left( a \frac{\dd u}{\dd x} \right) + cu = f \quad \text{for } 0 < x < L\tag{2.2.13a}\]
 \[u(0) = u_0, \quad \left( a \frac{\dd u}{\dd x} \right)_{x=L} = q_0\tag{2.2.13b}\]
-\emph{Bending of Elastic Beams under Transverse Load:} Find $u(x)$ that satisfies the fourth-order differential equation and boundary conditions:
+\emph{Bending of Elastic Beams under Transverse Load:} Find $u(x)$ that satisfies the fourth-order differential equation and \emph{boundary conditions}:
 \[\frac{\dd^2}{\dd x^2} \left( b \frac{\dd^2 u}{\dd x^2} \right) + cu = f \quad \text{for } 0 < x < L\tag{2.2.14a}\]
 \[u(0) = u_0, \quad \left( \frac{\dd u}{\dd x} \right)_{x=0} = d_0\]
 \[\left[ \frac{\dd}{\dd x} \left( b \frac{\dd^2 u}{\dd x^2} \right) \right]_{x=L} = m_0, \quad \left( b \frac{\dd^2 u}{\dd x^2} \right)_{x=L} = v_0\tag{2.2.14b}\]
@@ -205,8 +205,8 @@ and, finally, replacing $u$ by its actual value $u = \dd^2 w / \dd x^2$, we arri
 where $\hat{\mathbf{e}}_x$ and $\hat{\mathbf{e}}_y$ denote the unit basis vectors along the $x$ and $y$ coordinates, respectively. If $F(x, y)$ and $G(x, y)$ are scalar functions of class $C^0(\Omega)$ in the two-dimensional domain $\Omega$ shown in Fig.~2.2.3(b), the following gradient and divergence theorems hold.
 
 \topic{Gradient Theorem}
-\[\int_{\Omega} \nabla F \dd x \dd y = \oint_{\Gamma} \hat{\mathbf{n}} \cdot F \dd s\tag{2.2.27a}\]
-\[\int_{\Omega} \left( \hat{\mathbf{e}}_x \frac{\partial F}{\partial x} + \hat{\mathbf{e}}_y \frac{\partial F}{\partial y} \right) \dd x \dd y = \oint_{\Gamma} (n_x \hat{\mathbf{e}}_x + n_y \hat{\mathbf{e}}_y) \cdot F \dd s\]
+\[\int_{\Omega} \nabla F \dd x \dd y = \oint_{\Gamma} \hat{\mathbf{n}} F\,\dd s\tag{2.2.27a}\]
+\[\int_{\Omega} \left( \hat{\mathbf{e}}_x \frac{\partial F}{\partial x} + \hat{\mathbf{e}}_y \frac{\partial F}{\partial y} \right) \dd x \dd y = \oint_{\Gamma} (n_x \hat{\mathbf{e}}_x + n_y \hat{\mathbf{e}}_y) F\,\dd s\]
 The second equation implies, because two vectors are equal if and only if their components are equal, that the following relations hold:
 \[\int_{\Omega} \frac{\partial F}{\partial x} \dd x \dd y = \oint_{\Gamma} n_x F \dd s, \quad \int_{\Omega} \frac{\partial F}{\partial y} \dd x \dd y = \oint_{\Gamma} n_y F \dd s\tag{2.2.27b}\]
 \topic{Divergence Theorem}
@@ -236,7 +236,7 @@ Consider the integral expression of the form
 \[I(u) = \int_a^b F(x, u, u') \, \dd x, \quad u = u(x), \quad u' = \frac{\dd u}{\dd x}\tag{2.2.33}\]
 where the integrand $F(x, u, u')$ is a given function of the coordinate $x$ (independent variable), dependent variable $u$, and its derivative $\dd u/\dd x$. For a given real function $u = u(x)$, $I(u)$ is a real number. Therefore, $I$ can be viewed as an operator that transforms functions $u(x)$ into real numbers, and such operators are called \emph{functionals}. We shall use the term “functional” to describe functions defined by integrals whose arguments themselves are functions. Thus, loosely speaking, a functional is a “function of functions.” A formal definition from functional analysis is that a functional is an operator $I$ mapping functions $u$ from a linear vector space into real number field. The following integrals qualify as functionals:
 \[I(u) = \int_a^b \left( p(x) \frac{\dd u}{\dd x} + q(x) u^2 \right) \dd x + Pu(a)\]
-\[I(u, v) = \int_{\Omega} \left( p(x, y) \frac{\dd u}{\dd x} \frac{\dd v}{\dd x} + q(x, y) v \right) \dd x \dd y + \oint_{\Gamma} Q u \, \dd s\tag{2.2.34}\]
+\[I(u, v) = \int_{\Omega} \left( p(x, y) \frac{\dd u}{\dd x} \frac{\dd v}{\dd x} + q(x, y) v \right) \dd x \dd y + \int_{\Gamma} Q u \, \dd s\tag{2.2.34}\]
 % Source PDF 52
 \origpage{40}%
 where $u$ and $v$ are the dependent variables and all other parameters are either constants or functions of position.
@@ -261,3 +261,177 @@ are not linear in their arguments.
 A bilinear form $B(u, v)$ is said to be \emph{symmetric} in its arguments $u$ and $v$ if
 \[B(u, v) = B(v, u)\tag{2.2.39}\]
 for all $u$ and $v$. Examples of symmetric bilinear forms are provided by $B_1(u, v)$ and $B_3(\mathbf{u}, \mathbf{v})$ listed above. Note that $B_2(\mathbf{u}, \mathbf{v})$ is not symmetric.
+
+% Source PDF 53
+\origpage{41}%
+A \emph{quadratic} functional $Q(u)$ is one that satisfies the relation
+\[Q(\alpha u) = \alpha^2 Q(u)\tag{2.2.40}\]
+for all real numbers $\alpha$.
+
+\section{Elements of Calculus of Variations}
+
+\subsection{Introduction}
+
+Calculus of variations is a branch of mathematics that deals with extrema and stationary behavior of functionals. As discussed in the introduction to this chapter, there are many problems that can be posed only as finding the extremum of functionals [see, for example, the \emph{Brachistochrone problem}, \emph{geodesic problem}, and \emph{isoperimetric problem} discussed on pages 129 and 130 of Reddy (2002)]. The field of solid and structural mechanics heavily depends on the use of energy principles that are stated in terms of finding the extrema or stationary values of functionals to construct finite element models (e.g., the principle of minimum total potential energy, the principle of maximum total complementary energy, and the Hu--Washizu and Hellinger--Reissner mixed variational principles). The direct variational methods like the Ritz method use variational principles to obtain approximate solutions directly, bypassing the derivation of the governing equations.
+
+In this section we study the concept of variational operator and its properties, first variation of functionals, and Euler equations resulting from the condition of vanishing of the first variation of a functional. In the interest of keeping the scope of the study within reasonable limits, only necessary concepts are covered.
+
+Although the material covered in this section is not absolutely necessary for an understanding of the finite element method, it is deemed useful, at least for those readers who have solid and structural mechanics background, to understand the concepts from calculus of variations. Other readers may skip the section and go directly to Section~2.4.
+
+\subsection{Variational Operator and First Variation}
+
+Consider the function $F(x, u, u')$. For an arbitrarily fixed value of the independent variable $x$, $F$ depends on $u$ and $u'$. The change $\epsilon v$ in $u$, where $\epsilon$ is a constant and $v$ is a function, is called the \emph{variation} of $u$ and is denoted by $\delta u$ (see Fig.~2.3.1):
+\[\delta u \equiv \epsilon v\tag{2.3.1}\]
+The operator $\delta$ is called the \emph{variational operator}. The variation $\delta u$ of a function $u$ represents an admissible change in the function $u(x)$ at a \emph{fixed} value of the independent variable $x$. If $u$ is specified at a point (usually on the boundary), the variation of $u$ is zero there because the specified value cannot be varied. Thus, the variation of a function $u$ should satisfy the homogeneous form of the boundary conditions for $u$. The variation $\delta u$ represents a \emph{virtual} but admissible change in $u$. Associated with this change in $u$ (i.e., when $u$ is changed to $u + \epsilon v$), there is a change in $F$,
+\[\Delta F = F(x, u + \epsilon v, u' + \epsilon v') - F(x, u, u')\]
+% Source PDF 54
+\origpage{42}%
+\bookfig{2.3.1}{The variations of $u(x)$.}
+
+Expanding in powers of $\epsilon$ gives (treating $u + \epsilon v$ and $u' + \epsilon v'$ as dependent functions)
+\[\begin{aligned}\Delta F &= F(x, u, u') + \epsilon v \frac{\partial F}{\partial u} + \epsilon v' \frac{\partial F}{\partial u'} + \frac{(\epsilon v)^2}{2!} \frac{\partial^2 F}{\partial u^2} \\ &\quad + \frac{(\epsilon v)(\epsilon v')}{2!} \frac{\partial^2 F}{\partial u \partial u'} + \frac{(\epsilon v')^2}{2!} \frac{\partial^2 F}{\partial {u'}^2} + \dots - F(x, u, u') \\ &= \epsilon v \frac{\partial F}{\partial u} + \epsilon v' \frac{\partial F}{\partial u'} + \epsilon R_1(\epsilon)\end{aligned}\tag{2.3.2}\]
+where $\lim_{\epsilon \rightarrow 0} R_1(\epsilon) = 0$. The \emph{first variation} of $F$ is defined by
+\[\begin{aligned}\delta F &= \epsilon \left[ \lim_{\epsilon \rightarrow 0} \frac{F(x, u + \epsilon v, u' + \epsilon v') - F(x, u, u')}{\epsilon} \right] = \epsilon \left[ \lim_{\epsilon \rightarrow 0} \frac{\Delta F}{\epsilon} \right] \\ &\equiv \epsilon \left[ \frac{\dd}{\dd \epsilon} (F(u + \epsilon v)) \right]_{\epsilon=0} \\ &= \epsilon \left( v \frac{\partial F}{\partial u} + v' \frac{\partial F}{\partial u'} \right) = \frac{\partial F}{\partial u} \delta u + \frac{\partial F}{\partial u'} \delta u'\end{aligned}\tag{2.3.3}\]
+Thus, the first variation of $F$ can be written in terms of the variations of the dependent variable $u$ and its derivatives. Note that in the special case when $F = u$, Eq. (2.3.3) gives the result in Eq. (2.3.1). Further, note the analogy between the first variation, (2.3.3), and the total differential of $F$,
+\[\dd F = \frac{\partial F}{\partial x} \dd x + \frac{\partial F}{\partial u} \dd u + \frac{\partial F}{\partial u'} \dd u'\tag{2.3.4}\]
+Since $x$ is \emph{not varied} during the variation of $u$ to $u + \delta u$, $\dd x = 0$ and the analogy between $\delta F$ and $\dd F$ becomes apparent, i.e., $\delta$ acts as a differential operator with respect to dependent variables.
+
+The above discussion can be extended to two dimensions and to functions $F$ that depend on more than one dependent variable in two or more dimensions. Let $F = F(x, y, u, v, u_x, v_x, u_y, v_y)$, where $u = u(x, y)$ and $v = v(x, y)$ are dependent variables,
+% Source PDF 55
+\origpage{43}%
+and $u_x = \partial u / \partial x$, $u_y = \partial u / \partial y$, and so on. The first variation of $F$ is given by
+\[\delta F = \frac{\partial F}{\partial u} \delta u + \frac{\partial F}{\partial v} \delta v + \frac{\partial F}{\partial u_x} \delta u_x + \frac{\partial F}{\partial v_x} \delta v_x + \frac{\partial F}{\partial u_y} \delta u_y + \frac{\partial F}{\partial v_y} \delta v_y\]
+It can easily be verified that the laws of variation of sums, products, ratios, powers, and so forth are completely analogous to the corresponding laws of differentiation. For example, if $F_1 = F_1(u)$ and $F_2 = F_2(u)$, then
+\[\begin{aligned}\delta(F_1 \pm F_2) &= \delta F_1 \pm \delta F_2 \\ \delta(F_1 F_2) &= \delta F_1 F_2 + F_1 \delta F_2 \\ \delta \left( \frac{F_1}{F_2} \right) &= \frac{\delta F_1 F_2 - F_1 \delta F_2}{F_2^2} \\ \delta(F_1)^n &= n(F_1)^{n-1} \delta F_1\end{aligned}\tag{2.3.5}\]
+If $G = G(u, v, w)$ is function of several dependent variables $u, v$, and $w$ (and possibly their derivatives), the total variation is the sum of the partial variations:
+\[\delta G = \delta_u G + \delta_v G + \delta_w G\tag{2.3.6}\]
+Furthermore, the variational operator can commute with differential and integral operators (as long as the coordinates $x$ and $y$ are the fixed coordinates):
+\[\frac{\dd}{\dd x}(\delta u) = \frac{\dd}{\dd x}(\epsilon v) = \epsilon \frac{\dd v}{\dd x} = \epsilon v' = \delta u' = \delta \left( \frac{\dd u}{\dd x} \right)\tag{2.3.7a}\]
+\[\delta \int_a^b u(x) \dd x = \int_a^b \delta u(x) \dd x\tag{2.3.7b}\]
+The first variation of a functional can now be computed readily. Consider the functional in Eq. (2.2.33). The first variation of $I(u)$ is
+\[\begin{aligned}\delta I(u) &= \delta \int_a^b F(x, u, u') \dd x = \int_a^b \delta F(x, u, u') \dd x \\ &= \int_a^b \left( \frac{\partial F}{\partial u} \delta u + \frac{\partial F}{\partial u'} \delta u' \right) \dd x\end{aligned}\tag{2.3.8}\]
+More specific functionals are considered in the next example.
+
+\examplehead{2.3.1}{}
+Consider the functionals in (2.2.34). We wish to find their first variations. We have
+\[\begin{aligned}\delta I(u) &= \int_a^b \left( p(x) \frac{d\delta u}{\dd x} + 2q(x)u\delta u \right) \dd x + P\delta u(a) \\ \delta I(u, v) &= \int_{\Omega} \left[ p(x, y) \left( \frac{d\delta u}{\dd x} \frac{\dd v}{\dd x} + \frac{\dd u}{\dd x} \frac{d\delta v}{\dd x} \right) + q(x, y)\delta v \right] \dd x \dd y \\ &\quad + \int_{\Gamma} Q \delta u \dd s\end{aligned}\tag{2.3.9}\]
+Note that functions of position, $p$ and $q$, do not undergo variation because they are not functions of the dependent variables.
+% Source PDF 56
+\origpage{44}%
+\subsection{Fundamental Lemma of Variational Calculus}
+
+The \emph{fundamental lemma of calculus of variations} can be stated as follows: \emph{for any integrable function $G(x)$, if the statement}
+\[\int_a^b G(x) \eta(x) \dd x = 0\tag{2.3.10}\]
+\emph{holds for any arbitrary continuous function $\eta(x)$, for all $x$ in $(a, b)$, then it follows that $G(x) = 0$ in $(a, b)$.} A simple proof of the lemma follows from setting $\eta(x)$, which is arbitrary, equal to $G$. We have
+\[\int_a^b [G(x)]^2 \dd x = 0\]
+Since an integral of a positive function, $G^2$, is positive, the above statement implies that $G(x) = 0$ in the domain $\Omega = (a, b)$.
+
+A more general statement of the fundamental lemma is as follows: If $\eta(x)$ is arbitrary in $a < x < b$ and $\eta(a)$ is arbitrary, then the statement
+\[\int_a^b G \eta \dd x + B(a) \eta(a) = 0\tag{2.3.11a}\]
+implies that
+\[G = 0 \text{ in } a < x < b \text{ and } B(a) = 0\tag{2.3.11b}\]
+because $\eta(x)$ is independent of $\eta(a)$.
+
+\subsection{The Euler Equations}
+
+As stated in the introduction, certain problems are formulated as one of seeking the extremum of functionals (i.e., functions of dependent unknowns of the problem). For example, problems of solid mechanics can be formulated as one of minimizing the total potential energy of the system (Reddy, 2002). Typically, the total potential energy (functional) is written in terms of the displacement field and applied loads. Then it is useful to derive the differential equations that govern the displacement field from this minimum principle. Here we outline the steps in obtaining such equations.
+
+Consider, for example, the problem of finding a function $u = u(x)$ such that
+\[u(a) = u_a, \quad u(b) = u_b\tag{2.3.12a}\]
+and
+\[I(u) = \int_a^b F(x, u(x), u'(x)) \dd x\tag{2.3.12b}\]
+is a minimum. In analyzing the problem, we are not interested in all functions $u$ but only in those functions that satisfy the stated boundary (or end) conditions. The set of all such functions is called, for obvious reasons, the \emph{set of competing functions} (or set of admissible functions). We shall denote the set by $\mathcal{C}$. The problem is to seek an element $u$ from $\mathcal{C}$ that renders $I$ a minimum. If $u \in \mathcal{C}$ (the symbol $\in$ means 'an element of'), then $(u + \epsilon v) \in \mathcal{C}$ for every $v$ satisfying the conditions $v(a) = v(b) = 0$. The space of all such elements is called the space of admissible variations, as already mentioned. Figure 2.3.1 shows a typical competing function $\tilde{u}(x) = u(x) + \epsilon v(x)$ and a typical admissible variation $v(x)$.
+
+% Source PDF 57
+\origpage{45}%
+Let $I(u)$ be a differentiable functional in the sense that
+\[\frac{\dd I(u + \epsilon v, u' + \epsilon v')}{\dd \epsilon}\]
+exists, and let $\mathcal{C}$ denote the space of competing functions. Then, an element $u$ in $\mathcal{C}$ is said to yield a \emph{relative minimum (maximum)} for $I(\bar{u})$ in $\mathcal{C}$ if
+\[I(\bar{u}) - I(u) \geq 0 \quad (\leq 0)\tag{2.3.13}\]
+If $I(\bar{u})$ assumes a relative minimum (maximum) at $u \in \mathcal{C}$ relative to elements $\bar{u} \in \mathcal{C}$, then it follows from the definition of the space of admissible variations $\mathcal{H}$ and Eq. (2.3.13) that
+\[I(u + \epsilon v) - I(u) \geq 0 \quad (\leq 0)\tag{2.3.14}\]
+for all $v \in \mathcal{H}$, $\|v\| < \epsilon$, and $\epsilon$ a real number. Since $u$ is the minimizer, any other function $u \in \mathcal{C}$ is of the form $\bar{u} = u + \epsilon v$, and the actual minimizer is determined by setting $\epsilon = 0$. Once $u(x)$ and $v(x)$ are assigned, $I(\bar{u})$ is a function of $\epsilon$ alone, say $\bar{I}(\epsilon)$. Now a necessary condition for $I(\bar{u}) = \bar{I}(\epsilon)$ to attain a minimum is that
+\[\frac{\dd \bar{I}(\epsilon)}{\dd \epsilon} = \frac{\dd}{\dd \epsilon} [I(u + \epsilon v)] = 0\tag{2.3.15}\]
+On the other hand, $I(\bar{u})$ attains its minimum at $u$, i.e., $\epsilon = 0$. These two conditions together imply $(\dd \bar{I}(\epsilon)/\dd \epsilon)|_{\epsilon=0} = 0$, which is nothing but
+\[\delta I(u) = 0\tag{2.3.16}\]
+Analogous to the sufficient condition for ordinary functions, the sufficient condition for a functional to assume a relative minimum (maximum) is that the second variation $\delta^2 I(u)$ is greater (less) than zero. The second variation $\delta^2 I(u)$ of a functional $I(u)$ is given by
+\[\delta^2 I(u) \equiv \frac{\epsilon^2}{2} \left[ \frac{\dd^2}{\dd \epsilon^2} I(u + \epsilon v) \right]_{\epsilon=0}\tag{2.3.17}\]
+for all $v \in \mathcal{C}$ and real number $\epsilon$.
+
+It is clear that any candidate for the minimizing functional should satisfy the end conditions in Eq. (2.3.12a) and be sufficiently differentiable (twice in the present case, as we shall see shortly). The set of all such functions is the set of admissible functions or competing functions for the present case. Functions from the admissible set can be viewed as smooth (i.e., differentiable twice) functions passing through points $(a, u_a)$ and $(b, u_b)$, as shown in Fig.~2.3.1. Clearly, any element $\bar{u}$ in $\mathcal{C}$ (the set of competing functions) has the form
+\[\bar{u} = u + \epsilon v\tag{2.3.18}\]
+where $\epsilon$ is a small number and $v$ is a sufficiently differentiable function that satisfies the homogeneous form of the end conditions (because $\bar{u}$ must satisfy the specified end conditions) in Eq. (2.3.12a)
+\[v(a) = v(b) = 0\tag{2.3.19}\]
+and $u$ is the function that minimizes the functional in Eq. (2.3.12b). The set of all functions $v$ is the set of admissible variations, $\mathcal{H}$. Now assuming that, for each admissible function $\bar{u}$, $F(x, \bar{u}, \bar{u}')$ exists and is continuously differentiable with respect to its arguments, and $I(\bar{u})$ takes one and only one real value, we seek the particular function $u(x)$ that makes the integral a minimum.
+
+% Source PDF 58
+\origpage{46}%
+The necessary condition (2.3.15) for $I$ to attain a minimum gives
+\[\begin{gathered} 0 = \left. \frac{\dd I(u + \epsilon v)}{\dd \epsilon} \right|_{\epsilon=0} = \left[ \frac{\dd}{\dd \epsilon} \int_a^b F(x, \bar{u}, \bar{u}') \dd x \right]_{\epsilon=0} \\ = \int_a^b \left( \frac{\partial F}{\partial \bar{u}} \frac{\partial \bar{u}}{\partial \epsilon} + \frac{\partial F}{\partial \bar{u}'} \frac{\partial \bar{u}'}{\partial \epsilon} \right) \Big|_{\epsilon=0} \dd x = \int_a^b \left( \frac{\partial F}{\partial u} v + \frac{\partial F}{\partial u'} v' \right) \dd x \end{gathered}\tag{2.3.20}\]
+where $\bar{u} = u + \epsilon v$. Integrating the second term in the last equation by parts to transfer differentiation from $v$ to $u$, we obtain
+\[0 = \int_a^b v \left[ \frac{\partial F}{\partial u} - \frac{\dd}{\dd x} \left( \frac{\partial F}{\partial u'} \right) \right] \dd x + \left( \frac{\partial F}{\partial u'} v \right) \Big|_a^b\tag{2.3.21}\]
+The boundary term vanishes because $v$ is zero at $x = a$ and $x = b$ [see Eq. (2.3.19)]. The fact that $v$ is arbitrary inside the interval $(a, b)$ and yet the equation should hold implies, by the fundamental lemma of the calculus of variations, that the expression in the square brackets is zero identically:
+\[\frac{\partial F}{\partial u} - \frac{\dd}{\dd x} \left( \frac{\partial F}{\partial u'} \right) = 0 \text{ in } a < x < b\tag{2.3.22}\]
+Equation (2.3.22) is called the \emph{Euler equation} of the functional in Eq. (2.3.12b). Of all the admissible functions, the one that satisfies (i.e., the solution of) Eq. (2.3.22) is the true minimizer of the functional $I$.
+
+Next consider the problem of finding $(u, v)$, defined on a two-dimensional region $\Omega$, such that the following functional is to be minimized:
+\[I(u, v) = \int_{\Omega} F(x, y, u, v, u_x, v_x, u_y, v_y) \dd x \dd y\tag{2.3.23}\]
+where $u_x = \partial u / \partial x$, $u_y = \partial u / \partial y$, and so on. For the moment we assume that $u$ and $v$ are specified on the boundary $\Gamma$ of $\Omega$. The vanishing of the first variation of $I(u, v)$ is written as
+\[\delta I(u, v) = \delta_u I(u, v) + \delta_v I(u, v) = 0\]
+Here $\delta_u$ and $\delta_v$ denote (partial) variations with respect to $u$ and $v$, respectively. We have
+\[\delta I = \int_{\Omega} \left( \frac{\partial F}{\partial u} \delta u + \frac{\partial F}{\partial u_x} \delta u_x + \frac{\partial F}{\partial u_y} \delta u_y + \frac{\partial F}{\partial v} \delta v + \frac{\partial F}{\partial v_x} \delta v_x + \frac{\partial F}{\partial v_y} \delta v_y \right) \dd x \dd y\tag{2.3.24}\]
+The next step in the development involves the use of integration by parts, or the gradient theorem on the second, third, fifth, and sixth terms in Eq. (2.3.24). Consider the second term. We have
+\[\begin{gathered} \int_{\Omega} \frac{\partial F}{\partial u_x} \frac{\partial \delta u}{\partial x} \dd x \dd y = \int_{\Omega} \left[ \frac{\partial}{\partial x} \left( \frac{\partial F}{\partial u_x} \delta u \right) - \frac{\partial}{\partial x} \left( \frac{\partial F}{\partial u_x} \right) \delta u \right] \dd x \dd y \\ = \oint_{\Gamma} \frac{\partial F}{\partial u_x} \delta u n_x \dd s - \int_{\Omega} \frac{\partial}{\partial x} \left( \frac{\partial F}{\partial u_x} \right) \delta u \dd x \dd y \end{gathered}\tag{2.3.25}\]
+Using a similar procedure on the other terms and collecting the coefficients of $\delta u$ and $\delta v$ separately, we obtain
+
+% Source PDF 59
+\origpage{47}%
+\[\begin{aligned}
+0=\int_{\Omega}&\biggl\{\left[\frac{\partial F}{\partial u}-\frac{\partial}{\partial x}
+ \left(\frac{\partial F}{\partial u_x}\right)-\frac{\partial}{\partial y}
+ \left(\frac{\partial F}{\partial u_y}\right)\right]\delta u\\
+ &+\left[\frac{\partial F}{\partial v}-\frac{\partial}{\partial x}
+ \left(\frac{\partial F}{\partial v_x}\right)-\frac{\partial}{\partial y}
+ \left(\frac{\partial F}{\partial v_y}\right)\right]\delta v\biggr\}\,\dd x\,\dd y\\
+ {}+\oint_\Gamma &\left[\left(\frac{\partial F}{\partial u_x}n_x+\frac{\partial F}{\partial u_y}n_y\right)\delta u
+ +\left(\frac{\partial F}{\partial v_x}n_x+\frac{\partial F}{\partial v_y}n_y\right)\delta v\right]\,\dd s
+\end{aligned}\tag{2.3.26}\]
+Since $(u, v)$ are specified on $\Gamma$, $\delta u = \delta v = 0$ and the boundary expressions vanish. Then, since $\delta u$ and $\delta v$ are arbitrary and independent of each other in $\Omega$, the fundamental lemma yields the Euler equations
+\[\delta u: \quad \frac{\partial F}{\partial u} - \frac{\partial}{\partial x} \left( \frac{\partial F}{\partial u_x} \right) - \frac{\partial}{\partial y} \left( \frac{\partial F}{\partial u_y} \right) = 0\tag{2.3.27a}\]
+\[\delta v: \quad \frac{\partial F}{\partial v} - \frac{\partial}{\partial x} \left( \frac{\partial F}{\partial v_x} \right) - \frac{\partial}{\partial y} \left( \frac{\partial F}{\partial v_y} \right) = 0\tag{2.3.27b}\]
+\subsection{Natural and Essential Boundary Conditions}
+
+First, consider the problem of minimizing the functional in Eq. (2.3.12b) subject to \emph{no} end conditions [hence, an element $v$ of the set of admissible variation is arbitrary even at the end points, i.e., $v(a) \neq 0$ and $v(b) \neq 0$]. Then the functional $I(u)$ has the form
+\[I(u) = \int_a^b F(x, u(x), u'(x)) \dd x - Q_a u(a) - Q_b u(b)\tag{2.3.28}\]
+where $Q_a$ and $Q_b$ are known values. The necessary condition for $I$ to attain a minimum yields [cf.~Eq. (2.3.21)]
+\[0 = \int_a^b v \left[ \frac{\partial F}{\partial u} - \frac{\dd}{\dd x} \left( \frac{\partial F}{\partial u'} \right) \right] \dd x + \left( \frac{\partial F}{\partial u'} v \right) \Big|_a^b - Q_a v(a) - Q_b v(b)\tag{2.3.29}\]
+Now suppose that $\frac{\partial F}{\partial u'}$ and $v$ are selected such that
+\[\left( -\frac{\partial F}{\partial u'} - Q_a \right) v = 0 \text{ for } x = a, \quad \left( \frac{\partial F}{\partial u'} - Q_b \right) v = 0 \text{ for } x = b\tag{2.3.30}\]
+Then using the fundamental lemma of the calculus of variations, we obtain the same Euler equation as in Eq. (2.3.22).
+
+Equations in (2.3.30) are satisfied identically for any of the following combinations:
+\[(1) \quad v(a) = 0, \quad v(b) = 0\]
+\[(2) \quad v(a) = 0, \quad \left. \frac{\partial F}{\partial u'} \right|_b - Q_b = 0\]
+\[(3) \quad -\frac{\partial F}{\partial u'} \Big|_a - Q_a = 0, \quad v(b) = 0\]
+\[(4) \quad -\frac{\partial F}{\partial u'} \Big|_a - Q_a = 0, \quad \left. \frac{\partial F}{\partial u'} \right|_b - Q_b = 0\tag{2.3.31}\]
+The requirement that $v = 0$ at an end point is equivalent to the requirement that $u$ is specified (to be some value) at that point. The end conditions in (2.3.31) are classified into two types:
+% Source PDF 60
+\origpage{48}%
+\emph{essential boundary conditions}, which require $v$ (and possibly its derivatives) to vanish at the boundary, and \emph{natural boundary conditions}, which require the specification of the \emph{coefficient of $v$} (and possibly its derivatives). Thus, we have
+
+\topic{Essential Boundary Conditions:}
+\[\text{specify } v = 0 \text{ or } u = \hat{u} \text{ on the boundary}\tag{2.3.32a}\]
+\topic{Natural Boundary Conditions:}
+\[\text{specify } \frac{\partial F}{\partial u'} = Q \text{ on the boundary}\tag{2.3.32b}\]
+where $Q = -Q_a$ at $x = a$ and $Q = Q_b$ at $x = b$. In a given problem, only one of the four combinations given in Eq. (2.3.31) can be specified. Problems in which all of the boundary conditions are of the essential type are called \emph{Dirichlet boundary-value problems}, and those in which all of the boundary conditions are of the natural type are called \emph{Neumann boundary-value problems}. \emph{Mixed boundary-value problems} are those in which both essential and natural boundary conditions are specified. Essential boundary conditions are also known as \emph{Dirichlet or geometric boundary conditions}, and natural boundary conditions are known as \emph{Neumann or dynamic boundary conditions}.
+
+As a general rule, the vanishing of the variation $v$ (or $\delta u$) at a point implies that $u$ is specified there (in general, to be nonzero). The specification of $u$ on the boundary constitutes the essential boundary condition. Vanishing of the coefficient of the variation $v$ in the boundary expression constitutes the natural boundary condition. This rule applies to any functional in one, two, and three dimensions, and to integrands that are functions of one or more dependent variables and their derivatives of any order.
+
+Next consider the functional in Eq. (2.3.23), and suppose that $(u, v)$ are arbitrary on $\Gamma$ for the moment. It is easy to identify the natural and essential boundary conditions of the problem from Eq. (2.3.26): In each of the pairings on boundary $\Gamma$, specifying the first element (which contains no variations of the dependent variables) constitutes the natural boundary condition, and vanishing of the second element (or, equivalently, specifying the quantity in front of the variational operator) constitutes the essential boundary condition. Thus, we have either
+\[u = \hat{u} \text{ (specified) so that } \delta u = 0 \quad \text{on } \Gamma\tag{2.3.33a}\]
+\[v = \hat{v} \text{ (specified) so that } \delta v = 0 \quad \text{on } \Gamma\tag{2.3.33b}\]
+or
+\[\frac{\partial F}{\partial u_x} n_x + \frac{\partial F}{\partial u_y} n_y = 0 \quad \text{on } \Gamma\tag{2.3.34a}\]
+\[\frac{\partial F}{\partial v_x} n_x + \frac{\partial F}{\partial v_y} n_y = 0 \quad \text{on } \Gamma\tag{2.3.34b}\]
+Equations (2.3.33a) and (2.3.33b) represent the essential boundary conditions and Eqs. (2.3.34a) and (2.3.34b) the natural boundary conditions. The pair of elements $(u, v)$ are called the \emph{primary variables} and
+\[Q_x \equiv \frac{\partial F}{\partial u_x} n_x + \frac{\partial F}{\partial u_y} n_y \quad \text{and} \quad Q_y \equiv \frac{\partial F}{\partial v_x} n_x + \frac{\partial F}{\partial v_y} n_y\]
