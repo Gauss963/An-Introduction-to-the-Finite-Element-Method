@@ -849,7 +849,7 @@ The next example is concerned with the weak-form development of a pair of second
 \examplehead{2.4.3}{(Timoshenko Beam)}
 Consider the following pair of coupled differential equations governing bending of the Timoshenko beam:
 \[-\frac{\dd}{\dd x} \left[ S \left( \frac{\dd w}{\dd x} + \phi_x \right) \right] + c_f w = q\tag{2.4.32a}\]
-\[-\frac{\dd}{\dd x} \left( D \frac{d\phi_x}{\dd x} \right) + S \left( \frac{\dd w}{\dd x} + \phi_x \right) = 0\tag{2.4.32b}\]
+\[-\frac{\dd}{\dd x} \left( D \frac{\dd \phi_x}{\dd x} \right) + S \left( \frac{\dd w}{\dd x} + \phi_x \right) = 0\tag{2.4.32b}\]
 where $S$ is the shear stiffness ($S = K_s G A$; $K_s$ is the shear correction coefficient, $G$ is the shear modulus, and $A$ is the area of the cross section), $D = EI$ is the bending stiffness, $w$ is the transverse deflection, $\phi_x$ is the rotation, $k$ is the foundation modulus, and $q$ is the distributed transverse load. We shall develop the weak form of the above equations using the three-step procedure.
 
 \emph{Steps 1 and 2:} Multiply the first equation with weight function $v_1$ and the second one with weight function $v_2$ and integrate over the length of the beam:
@@ -858,31 +858,31 @@ where $S$ is the shear stiffness ($S = K_s G A$; $K_s$ is the shear correction c
 % Source PDF 82
 \origpage{70}%
 \[\begin{aligned}
- \text{Step 1b: } 0 &= \int_0^L v_2 \left[ -\frac{\dd}{\dd x} \left( D \frac{d\phi_x}{\dd x} \right) + S \left( \frac{\dd w}{\dd x} + \phi_x \right) \right] \dd x \\
- \text{Step 2b: } 0 &= \int_0^L \left[ D \frac{\dd v_2}{\dd x} \frac{d\phi_x}{\dd x} + v_2 S \left( \frac{\dd w}{\dd x} + \phi_x \right) \right] \dd x - \left[ v_2 D \frac{d\phi_x}{\dd x} \right]_0^L \\
- &= \int_0^L \left[ D \frac{\dd v_2}{\dd x} \frac{d\phi_x}{\dd x} + v_2 S \left( \frac{\dd w}{\dd x} + \phi_x \right) \right] \dd x \\
- &\quad - v_2(L) \left[ D \frac{d\phi_x}{\dd x} \right]_{x=L} + v_2(0) \left[ D \frac{d\phi_x}{\dd x} \right]_{x=0} \end{aligned}\tag{2.4.33b}\]
+ \text{Step 1b: } 0 &= \int_0^L v_2 \left[ -\frac{\dd}{\dd x} \left( D \frac{\dd \phi_x}{\dd x} \right) + S \left( \frac{\dd w}{\dd x} + \phi_x \right) \right] \dd x \\
+ \text{Step 2b: } 0 &= \int_0^L \left[ D \frac{\dd v_2}{\dd x} \frac{\dd \phi_x}{\dd x} + v_2 S \left( \frac{\dd w}{\dd x} + \phi_x \right) \right] \dd x - \left[ v_2 D \frac{\dd \phi_x}{\dd x} \right]_0^L \\
+ &= \int_0^L \left[ D \frac{\dd v_2}{\dd x} \frac{\dd \phi_x}{\dd x} + v_2 S \left( \frac{\dd w}{\dd x} + \phi_x \right) \right] \dd x \\
+ &\quad - v_2(L) \left[ D \frac{\dd \phi_x}{\dd x} \right]_{x=L} + v_2(0) \left[ D \frac{\dd \phi_x}{\dd x} \right]_{x=0} \end{aligned}\tag{2.4.33b}\]
 Note that integration-by-parts was used such that the expression $w_{,x} + \phi_x$ is preserved, as it enters the boundary term representing the shear force. Such considerations can only be used by knowing the mechanics of the problem at hand. Also, note that the pair of weight functions $(v_1, v_2)$ satisfy the homogeneous form of specified essential boundary conditions on the pair $(w, \phi_x)$ (with the correspondence $v_1 \sim w$ and $v_2 \sim \phi_x$).
 
 \emph{Steps 3:} An examination of the boundary terms shows that $w \sim v_1$ and $\phi_x \sim v_2$ are the primary variables, and the secondary variables are given by [cf.~Eq. (2.4.28a)]
 \[S \left( \frac{\dd w}{\dd x} + \phi_x \right) \quad (\text{shear force})\tag{2.4.34a}\]
-\[D \frac{d\phi_x}{\dd x} \quad (\text{bending moment})\tag{2.4.34b}\]
+\[D \frac{\dd \phi_x}{\dd x} \quad (\text{bending moment})\tag{2.4.34b}\]
 To finalize the weak forms, we must take care of the boundary terms by considering a specific beam problem. Using the beam of Fig.~2.4.1, we see that
-\[w(0) = 0, \quad \phi_x(0) = 0, \quad \left[ S \left( \frac{\dd w}{\dd x} + \phi_x \right) \right]_{x=L} = F_0, \quad \left[ D \frac{d\phi_x}{\dd x} \right]_{x=L} = M_0\tag{2.4.35}\]
+\[w(0) = 0, \quad \phi_x(0) = 0, \quad \left[ S \left( \frac{\dd w}{\dd x} + \phi_x \right) \right]_{x=L} = F_0, \quad \left[ D \frac{\dd \phi_x}{\dd x} \right]_{x=L} = M_0\tag{2.4.35}\]
 and hence, $v_1(0) = 0$ and $v_2(0) = 0$. Consequently, the weak forms (2.4.33a) and (2.4.33b) become
 \[0 = \int_0^L \left[ \frac{\dd v_1}{\dd x} S \left( \frac{\dd w}{\dd x} + \phi_x \right) + c_f v_1 w - v_1 q \right] \dd x - v_1(L) F_0\tag{2.4.36a}\]
-\[0 = \int_0^L \left[ \frac{\dd v_2}{\dd x} D \frac{d\phi_x}{\dd x} + v_2 S \left( \frac{\dd w}{\dd x} + \phi_x \right) \right] \dd x - v_2(L) M_0\tag{2.4.36b}\]
+\[0 = \int_0^L \left[ \frac{\dd v_2}{\dd x} D \frac{\dd \phi_x}{\dd x} + v_2 S \left( \frac{\dd w}{\dd x} + \phi_x \right) \right] \dd x - v_2(L) M_0\tag{2.4.36b}\]
 \emph{Variational Problem and Quadratic Functional:} To write the variational problem of finding $(w, \phi_x)$ such that
 \[B((v_1, v_2), (w, \phi_x)) = l((v_1, v_2))\tag{2.4.37}\]
 holds for all $(v_1, v_2)$, we must combine the two weak forms into a single expression
-\[\begin{aligned}0 &= \int_0^L \left[ \left( \frac{\dd v_1}{\dd x} + v_2 \right) S \left( \frac{\dd w}{\dd x} + \phi_x \right) + \frac{\dd v_2}{\dd x} D \frac{d\phi_x}{\dd x} + c_f v_1 w - v_1 q \right] \dd x \\&\quad- v_1(L) F_0 - v_2(L) M_0\end{aligned}\tag{2.4.38}\]
+\[\begin{aligned}0 &= \int_0^L \left[ \left( \frac{\dd v_1}{\dd x} + v_2 \right) S \left( \frac{\dd w}{\dd x} + \phi_x \right) + \frac{\dd v_2}{\dd x} D \frac{\dd \phi_x}{\dd x} + c_f v_1 w - v_1 q \right] \dd x \\&\quad- v_1(L) F_0 - v_2(L) M_0\end{aligned}\tag{2.4.38}\]
 % Source PDF 83
 \origpage{71}%
 Thus, the bilinear and linear forms of the problem are given by
-\[B((v_1, v_2), (w, \phi_x)) = \int_0^L \left[ S \left( \frac{\dd v_1}{\dd x} + v_2 \right) \left( \frac{\dd w}{\dd x} + \phi_x \right) + D \frac{\dd v_2}{\dd x} \frac{d\phi_x}{\dd x} + c_f v_1 w \right] \dd x\tag{2.4.39a}\]
+\[B((v_1, v_2), (w, \phi_x)) = \int_0^L \left[ S \left( \frac{\dd v_1}{\dd x} + v_2 \right) \left( \frac{\dd w}{\dd x} + \phi_x \right) + D \frac{\dd v_2}{\dd x} \frac{\dd \phi_x}{\dd x} + c_f v_1 w \right] \dd x\tag{2.4.39a}\]
 \[l((v_1, v_2)) = \int_0^L v_1 q \dd x + v_1(L) F_0 + v_2(L) M_0\tag{2.4.39b}\]
 Clearly, $B((v_1, v_2), (w, \phi_x))$ is symmetric in its arguments (i.e. interchange of $v_1$ with $w$ and $v_2$ with $\phi_x$ yields the same expression). Hence the functional is given by
-\[\begin{aligned} I((w, \phi_x)) = & \frac{1}{2} \int_0^L \left[ S \left( \frac{\dd w}{\dd x} + \phi_x \right)^2 + D \left( \frac{d\phi_x}{\dd x} \right)^2 + \frac{c_f}{2} w^2 \right] \dd x \\ & - \left( \int_0^L w q \dd x + w(L) F_0 + \phi_x(L) M_0 \right) \end{aligned}\tag{2.4.40}\]
+\[\begin{aligned} I((w, \phi_x)) = & \frac{1}{2} \int_0^L \left[ S \left( \frac{\dd w}{\dd x} + \phi_x \right)^2 + D \left( \frac{\dd \phi_x}{\dd x} \right)^2 + \frac{c_f}{2} w^2 \right] \dd x \\ & - \left( \int_0^L w q \dd x + w(L) F_0 + \phi_x(L) M_0 \right) \end{aligned}\tag{2.4.40}\]
 The last example of this section is concerned with a second-order differential equation in two dimensions. The equation arises in a number of fields, including heat transfer, stream function or velocity potential formulation of inviscid flows, transverse deflections of a membrane, torsion of a cylindrical member, and others.
 
 \examplehead{2.4.4}{(Poisson's Equation in Two Dimensions)}
@@ -1017,13 +1017,13 @@ We consider two sets of boundary conditions:
 % Source PDF 90
 \origpage{78}%
 and $K_{ij}$ and $F_j$ are given by
-\[K_{ij} = B(\phi_i, \phi_j) = \int_0^1 \left( \frac{d\phi_i}{\dd x} \frac{d\phi_j}{\dd x} - \phi_i \phi_j \right) \dd x, \quad l(\phi_i) = - \int_0^1 \phi_i x^2 \dd x\tag{2.5.11}\]
+\[K_{ij} = B(\phi_i, \phi_j) = \int_0^1 \left( \frac{\dd \phi_i}{\dd x} \frac{\dd \phi_j}{\dd x} - \phi_i \phi_j \right) \dd x, \quad l(\phi_i) = - \int_0^1 \phi_i x^2 \dd x\tag{2.5.11}\]
 The same result as in (2.5.11) can be obtained by minimizing the quadratic functional [set $a = 1, c = -1, f = -x^2, L = 1$, and $u(1) = 0$ in Eq. (2.4.24)]
 \[I(u) = \frac{1}{2} \int_0^1 \left[ \left( \frac{\dd u}{\dd x} \right)^2 - u^2 + 2x^2u \right] \dd x\]
 Substituting for $u \approx U_N$ from (2.5.3), with $\phi_0 = 0$, into the above functional, we obtain
-\[I(c_1, c_2, \dots, c_N) = \frac{1}{2} \int_0^1 \left[ \left( \sum_{j=1}^N c_j \frac{d\phi_j}{\dd x} \right)^2 - \left( \sum_{j=1}^N c_j \phi_j \right)^2 + 2x^2 \left( \sum_{j=1}^N c_j \phi_j \right) \right] \dd x\]
+\[I(c_1, c_2, \dots, c_N) = \frac{1}{2} \int_0^1 \left[ \left( \sum_{j=1}^N c_j \frac{\dd \phi_j}{\dd x} \right)^2 - \left( \sum_{j=1}^N c_j \phi_j \right)^2 + 2x^2 \left( \sum_{j=1}^N c_j \phi_j \right) \right] \dd x\]
 The necessary condition for the minimum of $I$ is that
-\[\begin{aligned} \frac{\partial I}{\partial c_i} &= 0 = \int_0^1 \left[ \frac{d\phi_i}{\dd x} \left( \sum_{j=1}^N c_j \frac{d\phi_j}{\dd x} \right) - \phi_i \left( \sum_{j=1}^N c_j \phi_j \right) + \phi_i x^2 \right] \dd x \\ &= \sum_{j=1}^N \left[ \int_0^1 \left( \frac{d\phi_i}{\dd x} \frac{d\phi_j}{\dd x} - \phi_i \phi_j \right) \dd x \right] c_j + \int_0^1 \phi_i x^2 \dd x \\ &= \sum_{j=1}^N K_{ij} c_j - F_i \quad \text{for } i = 1, 2, \dots, N \end{aligned}\tag{2.5.12}\]
+\[\begin{aligned} \frac{\partial I}{\partial c_i} &= 0 = \int_0^1 \left[ \frac{\dd \phi_i}{\dd x} \left( \sum_{j=1}^N c_j \frac{\dd \phi_j}{\dd x} \right) - \phi_i \left( \sum_{j=1}^N c_j \phi_j \right) + \phi_i x^2 \right] \dd x \\ &= \sum_{j=1}^N \left[ \int_0^1 \left( \frac{\dd \phi_i}{\dd x} \frac{\dd \phi_j}{\dd x} - \phi_i \phi_j \right) \dd x \right] c_j + \int_0^1 \phi_i x^2 \dd x \\ &= \sum_{j=1}^N K_{ij} c_j - F_i \quad \text{for } i = 1, 2, \dots, N \end{aligned}\tag{2.5.12}\]
 Clearly, $K_{ij}$ and $F_j$ are the same as those defined in Eq. (2.5.11). Equations (2.5.12) hold for any choice of admissible approximation functions $\phi_i$.
 
 Next, we discuss the choice of $\phi_i$ and $\phi_0$. Since both boundary conditions $u(0) = u(1) = 0$ are homogeneous and of the essential type, we take $\phi_0 = 0$ and select $\phi_i$ in the $N$-parameter Ritz approximation to satisfy the conditions $\phi_i(0) = \phi_i(1) = 0$. Clearly, the function $(0 - x)(1 - x)$ vanishes at $x = 0$ and $x = 1$, and its first derivative is nonzero. Hence, we take $\phi_1 = x(1 - x)$. The next function in the sequence is obviously $\phi_2 = x^2(1 - x)$ (or $\phi_2 = x(1 - x)^2$). Thus, the following set of functions are admissible:
@@ -1255,20 +1255,20 @@ The essential boundary condition is $u_0(0) = 0$. Conversely, we can use the thr
 Next, we seek a $N$-parameter Ritz approximation (obviously, $\phi_0 = 0$)
 \[u_0(x) \approx U_N(x) = \sum_{i=1}^N c_i \phi_i(x)\]
 Substituting into Eq. (2.5.45), we obtain
-\[0 = \sum_{i=1}^N \left\{ \sum_{j=1}^N \left[ \lambda \int_0^L \rho A \phi_i \phi_j \dd x - \left( \int_0^L EA \frac{d\phi_i}{\dd x} \frac{d\phi_j}{\dd x} \dd x + k\phi_i(L)\phi_j(L) \right) \right] c_j \right\} \delta c_i\]
+\[0 = \sum_{i=1}^N \left\{ \sum_{j=1}^N \left[ \lambda \int_0^L \rho A \phi_i \phi_j \dd x - \left( \int_0^L EA \frac{\dd \phi_i}{\dd x} \frac{\dd \phi_j}{\dd x} \dd x + k\phi_i(L)\phi_j(L) \right) \right] c_j \right\} \delta c_i\]
 where $\lambda = \omega^2$. Because of the independent nature of $\delta c_i$, we obtain
-\[0 = \sum_{j=1}^N \left[ \lambda \int_0^L \rho A \phi_i \phi_j \dd x - \left( \int_0^L EA \frac{d\phi_i}{\dd x} \frac{d\phi_j}{\dd x} \dd x + k\phi_i(L)\phi_j(L) \right) \right] c_j\tag{2.5.47a}\]
+\[0 = \sum_{j=1}^N \left[ \lambda \int_0^L \rho A \phi_i \phi_j \dd x - \left( \int_0^L EA \frac{\dd \phi_i}{\dd x} \frac{\dd \phi_j}{\dd x} \dd x + k\phi_i(L)\phi_j(L) \right) \right] c_j\tag{2.5.47a}\]
 and in matrix form
 \[[[A] - \lambda[M]] \{c\} = \{0\} \quad \text{or} \quad (\mathbf A - \lambda \mathbf M)\mathbf c = \mathbf 0\tag{2.5.47b}\]
 where
-\[a_{ij} = \int_0^L EA \frac{d\phi_i}{\dd x} \frac{d\phi_j}{\dd x} \dd x + k\phi_i(L)\phi_j(L), \quad m_{ij} = \int_0^L \rho A \phi_i \phi_j \dd x\tag{2.5.47c}\]
+\[a_{ij} = \int_0^L EA \frac{\dd \phi_i}{\dd x} \frac{\dd \phi_j}{\dd x} \dd x + k\phi_i(L)\phi_j(L), \quad m_{ij} = \int_0^L \rho A \phi_i \phi_j \dd x\tag{2.5.47c}\]
 Equation (2.5.47b) represents a matrix eigenvalue problem, and we obtain $N$ eigenvalues, $\lambda_i$, $i = 1, 2, \dots, N$.
 
 For the problem at hand, the approximation functions $\phi_i(x)$ are required to be differentiable once with respect to $x$ and vanish at $x = 0$. Hence, we choose
 \[\phi_i(x) = \left( \frac{x}{L} \right)^i\tag{2.5.48a}\]
 Substituting $\phi_i$ from (2.5.48a) into (2.5.47c), we obtain
 \[m_{ij} = \int_0^L \rho A \phi_i \phi_j \dd x = \rho AL \frac{1}{i+j+1}\]
-\[a_{ij} = \int_0^L EA \frac{d\phi_i}{\dd x} \frac{d\phi_j}{\dd x} \dd x + k\phi_i(L)\phi_j(L) = \frac{EA}{L} \frac{ij}{i+j-1} + k\tag{2.5.48b}\]
+\[a_{ij} = \int_0^L EA \frac{\dd \phi_i}{\dd x} \frac{\dd \phi_j}{\dd x} \dd x + k\phi_i(L)\phi_j(L) = \frac{EA}{L} \frac{ij}{i+j-1} + k\tag{2.5.48b}\]
 % Source PDF 101
 \origpage{89}%
 Since we wish to determine two eigenvalues, we take $N=2$ and obtain
@@ -1424,8 +1424,7 @@ or
 The least-squares solution is given by (with $c_1 = \frac{1292}{9935}$, $c_2 = \frac{991}{19870}$).
 \[U_{LS} = 1.2601x - 0.08017x^2 - 0.03325x^3\tag{2.5.72}\]
 \textbf{The Collocation Method.} Choosing the points $x = \frac{1}{3}$ and $x = \frac{2}{3}$ as the collocation points, we evaluate the residuals at these points and set them equal to zero:
-\[R\left(\frac{1}{3}\right) = 0: \quad 117c_1 - 61c_2 = 18\tag{2.5.73}\]
-\[R\left(\frac{2}{3}\right) = 0: \quad 90c_1 - 34c_2 = 18\]
+\[\begin{gathered}R\left(\frac{1}{3}\right) = 0: \quad 117c_1 - 61c_2 = 18\\ R\left(\frac{2}{3}\right) = 0: \quad 90c_1 - 34c_2 = 18\end{gathered}\tag{2.5.73}\]
 The solution is given by ($c_1 = 1710/9468$, $c_2 = 486/9468$)
 \[U_C = 1.3612x - 0.12927x^2 - 0.03422x^3\tag{2.5.74}\]
 The four approximate solutions are compared in Table~2.5.3 with the exact solution (2.5.21). For this problem, the Petrov--Galerkin method gives the most accurate solution.
@@ -1469,7 +1468,6 @@ In studying the two topics, a three-step procedure for developing the weak form 
 \item The main limitation of classical variational methods that prevents them from being competitive with traditional finite difference methods is the difficulty encountered in constructing the approximation functions. The construction process becomes more difficult when the domain is geometrically complex. The so-called “meshless methods” are a return to the classical variational methods but with a procedure to construct the approximation functions.
 \item From the preceding discussion, it is apparent that the variational methods can provide a powerful means of finding approximate solutions, provided one can find a way to systematically construct approximation functions, for almost any geometry, that depend only on the differential equation being solved and not on the boundary conditions of the problem. This property enables one to develop a computer program for a particular class of problem (each problem in the class differs from the others only in the data), i.e., a \emph{general-purpose} computer program. Since the functions must be constructed for a geometrically complex domain, it seems that (recall the discussion of the method of composites for the determination of the center of mass of an irregular shape from Chapter~1) the region must be represented (or approximated if required) as an assemblage of simple geometric shapes for which the construction of approximation functions becomes simpler. The finite element method to be discussed in the forthcoming chapters is based on these ideas.
 \item In the finite element method, a given domain is represented (discretized) by a collection of geometrically simple shapes (elements), and on each element of the collection, the governing equation is \emph{formulated} using any one of the variational methods. The approximation functions are systematically generated for each (typical) element using the
-
 % Source PDF 110
 \origpage{98}%
 essential boundary conditions. The elements are \emph{connected} together by imposing the continuity of the dependent variables across the interelement boundaries.
@@ -1548,7 +1546,7 @@ using a one-parameter Ritz approximation of the form
 \problem{2.15} Consider the (Neumann) boundary value problem
 \[-\frac{\dd^2 u}{\dd x^2} = f \quad \text{for } 0 < x < L\]
 \[\left( \frac{\dd u}{\dd x} \right) \Big|_{x=0} = \left( \frac{\dd u}{\dd x} \right) \Big|_{x=L} = 0\]
-Find a two-parameter Galerkin approximation of the problem using trigonometric approximation functions, when (a) $f = f_0 \cos(\pi x/L)$ and (b) $f = f_0$. \emph{Answer:} (a) $\phi_i = \cos(\ii \pi x/L)$, $c_1 = f_0 L^2 / \pi^2$, $c_2 = 0$ for $i \neq 1$.
+Find a two-parameter Galerkin approximation of the problem using trigonometric approximation functions, when (a) $f = f_0 \cos(\pi x/L)$ and (b) $f = f_0$. \emph{Answer:} (a) $\phi_i = \cos(i\pi x/L)$, $c_1 = f_0 L^2 / \pi^2$, $c_i = 0$ for $i \neq 1$.
 
 \problem{2.16} Find a one-parameter approximate solution of the nonlinear equation
 \[-2u \frac{\dd^2 u}{\dd x^2} + \left( \frac{\dd u}{\dd x} \right)^2 = 4 \quad \text{for } 0 < x < 1\]
@@ -1587,7 +1585,7 @@ Determine a three-parameter solution, with trigonometric functions, using (a) th
 
 \emph{Answer:} (1a) $c_i = \frac{4}{\pi^3 i(i^2-1)}$.
 
-\problem{2.20} Consider a cantilever beam of variable flexural rigidity, $EI = a_0[2 - (x/L)^2]$ and carrying a distributed load, $q = q_0[1 - (x/L)]$. Find a three-parameter solution using $\phi_i = X^{(i+1)}$ and the collocation method. \emph{Answer:} $c_1 = -\frac{q_0 L^2}{4a_0}, c_2 = \frac{q_0 L}{12a_0}$, and $c_3 = 0$.
+\problem{2.20} Consider a cantilever beam of variable flexural rigidity, $EI = a_0[2 - (x/L)^2]$ and carrying a distributed load, $q = q_0[1 - (x/L)]$. Find a three-parameter solution using $\phi_j = X^{(j+1)}$ and the collocation method. \emph{Answer:} $c_1 = -\frac{q_0 L^2}{4a_0}, c_2 = \frac{q_0 L}{12a_0}$, and $c_3 = 0$.
 
 \problem{2.21} Consider the problem of finding the fundamental frequency of a circular membrane of radius $a$, fixed at its edge. The governing equation for axisymmetric vibration is
 \[-\frac{1}{r} \frac{\dd}{\dd r} \left( r \frac{\dd u}{\dd r} \right) - \lambda u = 0, \quad 0 < r < a\]

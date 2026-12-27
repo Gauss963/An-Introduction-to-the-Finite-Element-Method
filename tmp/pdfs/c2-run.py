@@ -215,6 +215,10 @@ page(113,lambda s:re.sub(r'\\item \([123]\)',r'\\item',s.replace(r'\begin{enumer
 edit(114,(')e^{',r')\e^{'))
 for i in range(110,115):
  page(i,lambda s:re.sub(r'(?m)^ *(?:\\textbf\{)?(2\.\d+)\}? ',r'\\problem{\1} ',re.sub(r'(?<!\{)Answer:',r'\\emph{Answer:}',s)))
+edit(112,(r'\cos(\ii \pi',r'\cos(i\pi'),(r'$c_2 = 0$ for $i',r'$c_i = 0$ for $i'))
+edit(113,(r'\phi_i = X^{(i+1)}',r'\phi_j = X^{(j+1)}'))
+page(109,lambda s:s.rstrip()+'\n')
+edit(108,('\\tag{2.5.73}\\]\n\\[R',r'\\ R'),(r'\[R\left(\frac{1}{3}\right) = 0:',r'\[\begin{gathered}R\left(\frac{1}{3}\right) = 0:'),(r'34c_2 = 18\]',r'34c_2 = 18\end{gathered}\tag{2.5.73}\]'))
 for i in list(pages):
  if i>114:del pages[i]
 from finalize import finish
