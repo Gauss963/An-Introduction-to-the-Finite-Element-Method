@@ -1,0 +1,42 @@
+<div data-bbox="112 53 496 69" data-label="Page-Header">
+<p>648 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="112 89 395 106" data-label="Section-Header">
+<h3>12.3.2 Virtual Work Statement</h3>
+</div>
+<div data-bbox="112 117 868 154" data-label="Text">
+<p>Substituting the displacement field (12.3.1) and strains (12.3.2) into the statement of the principle of virtual displacements, we obtain</p>
+</div>
+<div data-bbox="184 166 793 311" data-label="Equation-Block">
+<math display="block">0 = \int_{V_c} \left( \rho z^2 \delta \phi_x \frac{\partial^2 \phi_x}{\partial t^2} + \rho z^2 \delta \phi_y \frac{\partial^2 \phi_y}{\partial t^2} + \rho \delta w \frac{\partial^2 w}{\partial t^2} + \delta \varepsilon_{xx} \sigma_{xx} + \delta \varepsilon_{yy} \sigma_{yy} + 2 \delta \varepsilon_{xy} \sigma_{xy} + 2 \delta \varepsilon_{xz} \sigma_{xz} + 2 \delta \varepsilon_{yz} \sigma_{yz} \right) dV - \int_{\Omega_c} \delta w q \, dx \, dy - \oint_{\Gamma_c} (\delta \phi_n M_{nn} + \delta \phi_s M_{ns} + \delta w Q_n) \, ds</math>
+</div>
+<div data-bbox="112 327 600 345" data-label="Text">
+<p>Carrying out the integration with respect to <math>z</math>, we arrive at</p>
+</div>
+<div data-bbox="216 361 868 564" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_c} \left[ I_0 \delta w \frac{\partial^2 w}{\partial t^2} + I_2 \left( \delta \phi_x \frac{\partial^2 \phi_x}{\partial t^2} + \delta \phi_y \frac{\partial^2 \phi_y}{\partial t^2} \right) + M_{xx} \frac{\partial \delta \phi_x}{\partial x} + M_{yy} \frac{\partial \delta \phi_y}{\partial y} + M_{xy} \left( \frac{\partial \delta \phi_x}{\partial y} + \frac{\partial \delta \phi_y}{\partial x} \right) + Q_x \left( \delta \phi_x + \frac{\partial \delta w}{\partial x} \right) + Q_y \left( \delta \phi_y + \frac{\partial \delta w}{\partial y} \right) - \delta w q \right] dx \, dy - \oint_{\Gamma_c} (\delta \phi_n M_{nn} + \delta \phi_s M_{ns} + \delta w Q_n) \, ds \quad (12.3.3)</math>
+</div>
+<div data-bbox="112 580 600 598" data-label="Text">
+<p>where <math>M_{nn}</math>, <math>M_{ns}</math>, and <math>Q_n</math> are defined in Eq. (12.2.9a) with</p>
+</div>
+<div data-bbox="297 612 868 706" data-label="Equation-Block">
+<math display="block">Q_x = K_s \int_{-h/2}^{h/2} \sigma_{xz} \, dz = K_s A_{55} \left( \phi_x + \frac{\partial w}{\partial x} \right) \quad (12.3.4)</math>
+</div>
+<div data-bbox="297 665 678 706" data-label="Equation-Block">
+<math display="block">Q_y = K_s \int_{-h/2}^{h/2} \sigma_{yz} \, dz = K_s A_{44} \left( \phi_y + \frac{\partial w}{\partial y} \right)</math>
+</div>
+<div data-bbox="243 717 868 798" data-label="Equation-Block">
+<math display="block">M_{xx} = D_{11} \frac{\partial \phi_x}{\partial x} + D_{12} \frac{\partial \phi_y}{\partial y}, \quad M_{yy} = D_{12} \frac{\partial \phi_x}{\partial x} + D_{22} \frac{\partial \phi_y}{\partial y} \quad (12.3.5)</math>
+</div>
+<div data-bbox="374 762 601 800" data-label="Equation-Block">
+<math display="block">M_{xy} = D_{66} \left( \frac{\partial \phi_x}{\partial y} + \frac{\partial \phi_y}{\partial x} \right)</math>
+</div>
+<div data-bbox="218 811 868 855" data-label="Equation-Block">
+<math display="block">Q_n = Q_x n_x + Q_y n_y, \quad \phi_n = \phi_x n_x + \phi_y n_y, \quad \phi_s = \phi_y n_x - \phi_x n_y \quad (12.3.6)</math>
+</div>
+<div data-bbox="371 838 603 855" data-label="Equation-Block">
+<math display="block">A_{44} = G_{23} h, \quad A_{55} = G_{13} h</math>
+</div>
+<div data-bbox="112 869 868 924" data-label="Text">
+<p>Here <math>K_s</math> denotes the shear correction coefficient. This coefficient is introduced to account for the discrepancy between the distribution of transverse shear stresses in SDT and the actual distribution (see Section 5.3 on the Timoshenko beam element).</p>
+</div>

@@ -1,0 +1,119 @@
+<div data-bbox="470 43 904 58" data-label="Page-Header">CHAPTER 13: COMPUTER IMPLEMENTATION OF 2-D PROBLEMS 691</div>
+<div data-bbox="171 93 881 144" data-label="Text">
+<p>Box 13.4.5 contains the input data for the <math>8 \times 8</math> mesh of linear rectangular elements. The output for this problem is not included here, but the results are included in the form of figures. Plots of temperature variations and heat flow</p>
+</div>
+<div data-bbox="404 154 639 188" data-label="Equation-Block">
+<math display="block">q_t = -k_x \frac{\partial T}{\partial x}, \quad q_y = -k_y \frac{\partial T}{\partial y}</math>
+</div>
+<div data-bbox="169 195 881 261" data-label="Text">
+<p>along the boundaries are shown in Fig 13.4.4 and 13.4.5, respectively. Note that <math>q_x</math> is linear in <math>x</math> and constant in <math>y</math>, and <math>q_y</math> is linear in <math>y</math> and constant in <math>x</math> (for constant <math>k_x</math> and <math>k_y</math>). A nonuniform mesh with smaller elements in the high-gradient region gives more accurate results:</p>
+</div>
+<div data-bbox="206 271 840 292" data-label="Equation-Block">
+<math display="block">\{DY(I)\} = \{DX(I)\} = (0.25, 0.125, 0.125, 0.125, 0.125, 0.125, 0.0625, 0.0625)</math>
+</div>
+<div data-bbox="187 313 857 347" data-label="Text">
+<p><b>Box 13.4.5</b> The input data to program <b>FEM2D</b> for the convective heat transfer problem of Example 13.4.2.</p>
+</div>
+<div data-bbox="156 352 875 907" data-label="Table">
+<table border="1">
+<tbody>
+<tr>
+<td colspan="12">Example 13.4.2: Convective heat transfer in a square region</td>
+</tr>
+<tr>
+<td>0</td><td>1</td><td>0</td><td>0</td><td colspan="7">ITYPE, IGRAD, ITEM, NEIGN</td>
+</tr>
+<tr>
+<td>1</td><td>4</td><td>1</td><td>0</td><td colspan="7">IELTYP, NPE, MESH, NPRNT</td>
+</tr>
+<tr>
+<td>8</td><td>8</td><td colspan="10">NX, NY</td>
+</tr>
+<tr>
+<td>0.0</td><td>0.125</td><td>0.125</td><td>0.125</td><td>0.125</td><td>0.125</td><td>0.125</td><td>0.125</td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td></td><td>0.125</td><td>0.125</td><td colspan="8"></td>
+<td>X0, DX (I)</td>
+</tr>
+<tr>
+<td>0.0</td><td>0.125</td><td>0.125</td><td>0.125</td><td>0.125</td><td>0.125</td><td>0.125</td><td>0.125</td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td></td><td>0.125</td><td>0.125</td><td colspan="8"></td>
+<td>Y0, DY (I)</td>
+</tr>
+<tr>
+<td colspan="12">17</td>
+</tr>
+<tr>
+<td>1</td><td>1</td><td>10</td><td>1</td><td>19</td><td>1</td><td>28</td><td>1</td><td>37</td><td>1</td><td>46</td><td>1</td><td>55</td><td>1</td><td>64</td><td>1</td><td>73</td><td>1</td>
+</tr>
+<tr>
+<td>74</td><td>1</td><td>75</td><td>1</td><td>76</td><td>1</td><td>77</td><td>1</td><td>78</td><td>1</td><td>79</td><td>1</td><td>80</td><td>1</td><td>81</td><td>1</td><td>ISPV (I, J)</td>
+</tr>
+<tr>
+<td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td>500.0</td><td>500.0</td><td>500.0</td><td>500.0</td><td>500.0</td><td>500.0</td><td>500.0</td><td>500.0</td><td>500.0</td><td>500.0</td><td>500.0</td><td>500.0</td><td>500.0</td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td>0</td><td colspan="10"></td>
+<td>NSSV</td>
+</tr>
+<tr>
+<td colspan="12">12.5</td>
+</tr>
+<tr>
+<td>12.5</td><td>0.0</td><td>0.0</td><td>0.0</td><td colspan="8"></td>
+<td>A10, A1X, A1Y</td>
+</tr>
+<tr>
+<td>12.5</td><td>0.0</td><td>0.0</td><td>0.0</td><td colspan="8"></td>
+<td>A20, A2X, A2Y</td>
+</tr>
+<tr>
+<td>0.0</td><td colspan="10"></td>
+<td>A00</td>
+</tr>
+<tr>
+<td colspan="12">16</td>
+</tr>
+<tr>
+<td>1</td><td colspan="10"></td>
+<td>ICONV</td>
+</tr>
+<tr>
+<td>16</td><td colspan="10"></td>
+<td>NBE; IBN, BETA, TINF</td>
+</tr>
+<tr>
+<td>1</td><td>10.0</td><td>100.0</td><td>2</td><td>10.0</td><td>100.0</td><td>3</td><td>10.0</td><td>100.0</td><td>4</td><td>10.0</td><td>100.0</td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td>5</td><td>10.0</td><td>100.0</td><td>6</td><td>10.0</td><td>100.0</td><td>7</td><td>10.0</td><td>100.0</td><td>8</td><td>10.0</td><td>100.0</td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td>8</td><td>10.0</td><td>100.0</td><td>16</td><td>10.0</td><td>100.0</td><td>24</td><td>10.0</td><td>100.0</td><td>32</td><td>10.0</td><td>100.0</td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td>40</td><td>10.0</td><td>100.0</td><td>48</td><td>10.0</td><td>100.0</td><td>56</td><td>10.0</td><td>100.0</td><td>64</td><td>10.0</td><td>100.0</td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td>1</td><td>2</td><td>1</td><td>2</td><td>1</td><td>2</td><td>1</td><td>2</td><td>1</td><td>2</td><td>1</td><td>2</td><td>2</td><td>3</td><td>2</td><td>3</td><td></td>
+</tr>
+<tr>
+<td>2</td><td>3</td><td>2</td><td>3</td><td>2</td><td>3</td><td>2</td><td>3</td><td>2</td><td>3</td><td></td><td></td><td></td><td></td><td></td>
+</tr>
+<tr>
+<td></td><td colspan="10"></td>
+<td>INOD (I, J)</td>
+</tr>
+<tr>
+<td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td colspan="8"></td>
+<td>F0, FX, FY</td>
+</tr>
+</tbody>
+</table>
+</div>

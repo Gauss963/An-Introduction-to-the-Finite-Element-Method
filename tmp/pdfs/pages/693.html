@@ -1,0 +1,32 @@
+<div data-bbox="449 34 884 48" data-label="Page-Header">CHAPTER 13: COMPUTER IMPLEMENTATION OF 2-D PROBLEMS <b>687</b></div>
+<div data-bbox="184 105 827 330" data-label="Diagram"><img/></div>
+<div data-bbox="186 343 827 360" data-label="Caption">
+<p><b>Figure 13.4.3</b> Finite element meshes of (a) linear triangles and (b) linear rectangles.</p>
+</div>
+<div data-bbox="154 400 757 417" data-label="Text">
+<p><b>Triangular elements.</b> We use the <math>2 \times 2</math> mesh shown in Fig. 13.4.3(a). We have</p>
+</div>
+<div data-bbox="269 432 745 472" data-label="Equation-Block">
+<math display="block">\begin{aligned} \text{ITYPE} &amp;= 0, &amp; \text{IGRAD} &amp;= 1, &amp; \text{ITEM} &amp;= 0, &amp; \text{NEIGN} &amp;= 0 \\ \text{IELTYP} &amp;= 0, &amp; \text{NPE} &amp;= 3, &amp; \text{MESH} &amp;= 1, &amp; \text{NPRNT} &amp;= 0 \end{aligned}</math>
+</div>
+<div data-bbox="154 487 862 521" data-label="Text">
+<p>Note that we chose to generate the mesh using the subroutine <b>MESH2DR</b>. Therefore, we must specify the number of subdivisions and their lengths along each direction:</p>
+</div>
+<div data-bbox="270 538 743 578" data-label="Equation-Block">
+<math display="block">\begin{aligned} \text{NX} &amp;= 2, &amp; \text{NY} &amp;= 2, &amp; \text{X0} &amp;= 0.0, &amp; \text{Y0} &amp;= 0.0 \\ \text{DX}(1) &amp;= 0.5, &amp; \text{DX}(2) &amp;= 0.5, &amp; \text{DY}(1) &amp;= 0.5, &amp; \text{DY}(2) &amp;= 0.5 \end{aligned}</math>
+</div>
+<div data-bbox="154 595 862 663" data-label="Text">
+<p>The number of specified primary variables (NSPV), the node numbers and the specified local degree of freedom (ISPV), and their specified values (VSPV) for the problem are: <math>\text{NSPV} = 5</math>, <math>\text{ISPV}(1, 1) = (3, 1; 6, 1; 7, 1; 8, 1; 9, 1)</math>, and <math>\text{VSPV}(1) = (0.0, 0.0, 0.0, 0.0, 0.0)</math>. There are no specified secondary variables, <math>\text{NSSV} = 0</math>.</p>
+</div>
+<div data-bbox="154 664 862 697" data-label="Text">
+<p>The coefficients <math>a_i</math> and <math>a_j</math> of the differential equation (13.4.1a) are unity, <math>a_0 = 0</math>, the source term <math>f</math> is unity, and there is no convection:</p>
+</div>
+<div data-bbox="229 714 787 756" data-label="Equation-Block">
+<math display="block">\begin{aligned} A10 &amp;= 1.0, &amp; A1X &amp;= 0.0, &amp; A1Y &amp;= 0.0, &amp; A20 &amp;= 1.0, &amp; A2X &amp;= 0.0 \\ A2Y &amp;= 0.0, &amp; A00 &amp;= 0.0, &amp; \text{ICONV} &amp;= 0, &amp; \text{FO} &amp;= 1.0, &amp; \text{FX} &amp;= 0.0, &amp; \text{FY} &amp;= 0.0 \end{aligned}</math>
+</div>
+<div data-bbox="154 769 862 819" data-label="Text">
+<p><b>Rectangular elements.</b> For the <math>2 \times 2</math> (four-element) mesh of rectangular elements [see Fig. 13.4.3(b)], the data input to the program differ only in the specification of the element type and the number of nodes per element: <math>\text{IELTYP} = 1</math> and <math>\text{NPE} = 4</math>.</p>
+</div>
+<div data-bbox="154 819 862 871" data-label="Text">
+<p>The input data to <b>FEM2D</b> for these two meshes are presented in Box 13.4.3, and the corresponding (edited) output in Box 13.4.4. The numerical results of this problem were discussed in Example 8.3.1.</p>
+</div>

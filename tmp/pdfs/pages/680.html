@@ -1,0 +1,61 @@
+<div data-bbox="115 57 500 74" data-label="Page-Header">674 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="115 94 770 112" data-label="Text">
+<p>which is a set of four equations in four unknowns. In expanded form, we have</p>
+</div>
+<div data-bbox="332 124 870 226" data-label="Equation-Block">
+<math display="block">
+ \begin{aligned}
+ S_{11}^{11}u_1 + S_{12}^{11}u_2 + S_{11}^{12}v_1 + S_{12}^{12}v_2 &amp;= F_1^1 \\
+ S_{21}^{11}u_1 + S_{22}^{11}u_2 + S_{21}^{12}v_1 + S_{22}^{12}v_2 &amp;= F_2^1 \\
+ S_{21}^{21}u_1 + S_{12}^{21}u_2 + S_{11}^{22}v_1 + S_{12}^{22}v_2 &amp;= F_1^2 \\
+ S_{21}^{21}u_1 + S_{22}^{21}u_2 + S_{21}^{22}v_1 + S_{22}^{22}v_2 &amp;= F_2^2
+ \end{aligned}
+ \tag{13.3.5b}
+ </math>
+</div>
+<div data-bbox="115 262 870 293" data-label="Text">
+<p><b>Box 13.3.3</b> Fortran statements to rearrange the degrees of freedom to reduce the bandwidth of the coefficient matrix.</p>
+</div>
+<div data-bbox="115 298 862 925" data-label="Table">
+<table border="1">
+<tbody>
+<tr>
+<td style="vertical-align: top;">
+<p>Rearrangement of element equations for problems with multiple degrees of freedom per node (Illustrated using plane elasticity model, NDF = 2).</p>
+<p>NDF = Number of degrees of freedom per node<br/>
+                NPE = Number of nodes per element<br/>
+                CMAT(I, J) = Matrix of elastic coefficients<br/>
+                ELK(I, J) = Element stiffness matrix coefficients</p>
+</td>
+</tr>
+<tr>
+<td style="vertical-align: top;">
+<p>Dimension the arrays: ELK(NN, NN) and CMAT(3, 3), where<br/>
+                NN = NPE*NDF</p>
+<p>Computation of coefficients ELK11(I, J), ELK12(I, J), ELK21(I, J), and ELK22(I, J) of Eqs. (11.4.5) and (11.4.6) using numerical integration.</p>
+<p>Initialize arrays ELK11(I, J), ELK12(I, J), ELK21(I, J) and ELK22(I, J).<br/>
+                Initialization loops are not included here. The following statements go inside the Gauss-Legendre quadrature loops; see Box 13.3.2 for evaluation of <math>S_{ij}^{ag}</math>:</p>
+<p>DO 1401 = 1, NPE<br/>
+                DO 120 J = 1, NPE<br/>
+                ELK11(I, J) = ELK11(I, J) + CMAT(1, 1)*S11(I, J) + CMAT(3, 3)*S22(I, J)<br/>
+                ELK12(I, J) = ELK12(I, J) + CMAT(1, 2)*S12(I, J) + CMAT(3, 3)*S21(I, J)<br/>
+                ELK21(I, J) = ELK21(I, J) + CMAT(1, 2)*S21(I, J) + CMAT(3, 3)*S12(I, J)<br/>
+                ELK22(I, J) = ELK22(I, J) + CMAT(3, 3)*S11(I, J) + CMAT(2, 2)*S22(I, J)</p>
+<p>120 CONTINUE<br/>
+                140 CONTINUE</p>
+<p>Rearrange the coefficients</p>
+<p>II = 1<br/>
+                DO 1801 = 1, NN<br/>
+                JJ = 1<br/>
+                DO 160 J = 1, NN<br/>
+                ELK(II, JJ) = ELK11(I, J)<br/>
+                ELK(II, JJ+1) = ELK12(I, J)<br/>
+                ELK(II+1, JJ) = ELK21(I, J)<br/>
+                ELK(II+1, JJ+1) = ELK22(I, J)</p>
+<p>160 JJ = NDF*J+1<br/>
+                180 II = NDF*I+1</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>

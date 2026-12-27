@@ -1,0 +1,28 @@
+<div data-bbox="551 39 871 53" data-label="Page-Header">CHAPTER 12: BENDING OF ELASTIC PLATES 643</div>
+<div data-bbox="115 74 631 93" data-label="Text">
+<p>where [see Eq. (12.2.17) for the definitions of <math>\mathbf{D}_1</math>, <math>\mathbf{D}_2</math>, and <math>\mathbf{C}</math>]</p>
+</div>
+<div data-bbox="252 96 875 452" data-label="Equation-Block">
+<math display="block">\begin{aligned}\mathbf{M}^e &amp;= \int_{\Omega_e} (I_0 \Phi \Phi^T + I_2 \mathbf{B}_1^T \mathbf{B}_1) d\mathbf{x} \\ \mathbf{K}^e &amp;= \int_{\Omega_e} \mathbf{B}_2^T \mathbf{C} \mathbf{B}_2 d\mathbf{x}, \quad \mathbf{F}^e = \int_{\Omega_e} \Phi q d\mathbf{x} \\ \mathbf{Q}^e &amp;= \oint_{\Gamma_e} (-\Phi_{,n} M_n + \Phi V_n) ds \\ \mathbf{B}_1 &amp;= \mathbf{D}_1 \Phi^T = \begin{bmatrix} \frac{\partial \varphi_1}{\partial x} &amp; \frac{\partial \varphi_2}{\partial x} &amp; \cdots &amp; \frac{\partial \varphi_n}{\partial x} \\ \frac{\partial \varphi_1}{\partial y} &amp; \frac{\partial \varphi_2}{\partial y} &amp; \cdots &amp; \frac{\partial \varphi_n}{\partial y} \end{bmatrix}_{(2 \times n)} \\ \mathbf{B}_2 &amp;= \mathbf{D}_2 \Phi^T = \begin{bmatrix} \frac{\partial^2 \varphi_1}{\partial x^2} &amp; \frac{\partial^2 \varphi_2}{\partial x^2} &amp; \cdots &amp; \frac{\partial^2 \varphi_n}{\partial x^2} \\ \frac{\partial^2 \varphi_1}{\partial y^2} &amp; \frac{\partial^2 \varphi_2}{\partial y^2} &amp; \cdots &amp; \frac{\partial^2 \varphi_n}{\partial y^2} \\ 2 \frac{\partial^2 \varphi_1}{\partial x \partial y} &amp; 2 \frac{\partial^2 \varphi_2}{\partial x \partial y} &amp; \cdots &amp; 2 \frac{\partial^2 \varphi_n}{\partial x \partial y} \end{bmatrix}_{(3 \times n)}\end{aligned} \quad (12.2.23)</math>
+</div>
+<div data-bbox="115 473 397 491" data-label="Section-Header">
+<h3>12.2.4 Plate Bending Elements</h3>
+</div>
+<div data-bbox="115 500 876 575" data-label="Text">
+<p>A number of <math>C^1</math> rectangular and triangular plate bending elements with <math>(w, \partial w / \partial x, \partial w / \partial y)</math> or with <math>(w, \partial w / \partial x, \partial w / \partial y, \partial^2 w / \partial x \partial y)</math> as the degrees of freedom at each node exist in the literature. A rectangular element with four nodes, with <math>(w, \partial w / \partial x, \partial w / \partial y)</math> at each node, requires the 12-term (<math>n = 12</math>) polynomial approximation of <math>w</math></p>
+</div>
+<div data-bbox="270 578 876 625" data-label="Equation-Block">
+<math display="block">\begin{aligned}w &amp;= a_1 + a_2 x + a_3 y + a_4 x y + a_5 x^2 + a_6 y^2 + a_7 x^2 y \\ &amp;\quad + a_8 x y^2 + a_9 x^3 + a_{10} y^3 + a_{11} x^3 y + a_{12} x y^3\end{aligned} \quad (12.2.24)</math>
+</div>
+<div data-bbox="115 635 876 691" data-label="Text">
+<p>The polynomial is <i>not</i> a complete fourth-order polynomial; it is a complete third-order polynomial. For a three-node triangular element with <math>(w, \partial w / \partial x, \partial w / \partial y)</math> at each node, the following nine-term (<math>n = 9</math>) polynomial is selected</p>
+</div>
+<div data-bbox="132 693 876 716" data-label="Equation-Block">
+<math display="block">w = a_1 + a_2 x + a_3 y + a_4 x y + a_5 x^2 + a_6 y^2 + a_7 (x^2 y + x y^2) + a_8 x^3 + a_9 y^3 \quad (12.2.25)</math>
+</div>
+<div data-bbox="115 720 876 758" data-label="Text">
+<p>This is an incomplete third-order polynomial because <math>x^2 y</math> and <math>y^2 x</math> do not vary independently.</p>
+</div>
+<div data-bbox="115 759 876 944" data-label="Text">
+<p>Some comments are in order on the interelement continuity of <math>w</math> and <math>\partial w / \partial n</math> for the four-node rectangular element (<math>n = 12</math>) and three-node triangular element (<math>n = 9</math>). We note from (12.2.24) that <math>w</math> varies as a cubic along any line <math>x = \text{constant}</math> or <math>y = \text{constant}</math>. Along a given side, there are two nodes and two values (<math>w</math> and its normal derivative) per node to define the cubic variation uniquely. Hence, <math>w</math> is uniquely defined along the element boundary and is continuous along interelement boundaries. The normal derivative, say, <math>\partial w / \partial x</math> on a line <math>x = \text{constant}</math>, also varies as a cubic function of <math>y</math> along the side. Since only two values of <math>\partial w / \partial x</math> are available on the side, the cubic variation cannot be uniquely defined and the normal slope continuity is not satisfied. In addition, <math>\partial^2 w / \partial x \partial y</math> is not single-valued at the corner points of the element. Elements that violate any of the continuity conditions are known as</p>
+</div>

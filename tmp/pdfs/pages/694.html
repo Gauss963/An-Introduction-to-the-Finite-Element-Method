@@ -1,0 +1,92 @@
+<div data-bbox="115 50 500 67" data-label="Page-Header">688 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="144 102 843 121" data-label="Caption"><b>Box 13.4.3</b> The input data to program <b>FEM2D</b> for the Poisson equation of Example 13.4.1.</div>
+<div data-bbox="129 135 819 151" data-label="Text">Example 13.4.1: Solution of the Poisson equation (mesh of triangles)</div>
+<div data-bbox="144 149 849 358" data-label="Text">
+<pre>
+0  1      0      0
+0  3      1      0
+2      2
+0.0   0.5   0.5
+0.0  0.5   0.5
+5
+3 1     6 1     7 1     8 1     9 1
+0.0   0.0   0.0   0.0   0.0   0.0
+0
+1.0  0.0   0.0
+1.0  0.0   0.0
+0.0
+0
+1.0  0.0   0.0
+</pre>
+</div>
+<div data-bbox="605 151 849 358" data-label="Text">
+<pre>
+ITYPE,IGRAD,ITEM,NEIGN
+IELTYP,NPE,MESH,NPRNT
+NX,NY
+X0,DX(I)
+Y0,DY(I)
+NSPV
+ISPV(I,J)
+VSPV(I)
+NSSV
+A10, A1X, A1Y
+A20, A2X, A2Y
+A00
+ICONV
+F0,  FX,  FY
+</pre>
+</div>
+<div data-bbox="129 372 827 389" data-label="Text">Example 13.4.1: Solution of the Poisson equation (mesh of rectangles)</div>
+<div data-bbox="139 387 847 596" data-label="Text">
+<pre>
+0  1      0      0
+1  4      1      0
+2      2
+0.0  0.5   0.5
+0.0  0.5   0.5
+5
+3 1     6 1     7 1     8 1     9 1
+0.0   0.0   0.0   0.0   0.0   0.0
+0
+1.0  0.0   0.0
+1.0  0.0   0.0
+0.0
+0
+1.0  0.0   0.0
+</pre>
+</div>
+<div data-bbox="605 389 847 596" data-label="Text">
+<pre>
+ITYPE,IGRAD,ITEM,NEIGN
+IELTYP,NPE,MESH,NPRNT
+NX,NY
+X0,DX(I)
+Y0,DY(I)
+NSPV
+ISPV(I,J)
+VSPV(I)
+NSSV
+A10, A1X, A1Y
+A20, A2X, A2Y
+A00
+ICONV
+F0,  FX,  FY
+</pre>
+</div>
+<div data-bbox="144 633 836 651" data-label="Caption"><b>Box 13.4.4</b> The output from program <b>FEM2D</b> for the Poisson equation of Example 13.4.1.</div>
+<div data-bbox="137 667 819 684" data-label="Text">Example 13.4.1: Solution of the Poisson equation on a square domain</div>
+<div data-bbox="235 713 726 728" data-label="Text">OUTPUT from program <b>FEM2D</b>V2.5 by J. N. REDDY</div>
+<div data-bbox="275 757 716 772" data-label="Section-Header">ANALYSIS OF A POISSON/LAPLACE EQUATION</div>
+<div data-bbox="166 786 585 801" data-label="Section-Header">COEFFICIENTS OF THE DIFFERENTIAL EQUATION</div>
+<div data-bbox="195 814 744 919" data-label="Text">
+<pre>
+Coefficient, A10 .....= 0.1000E+01
+Coefficient, A1X .....= 0.0000E+00
+Coefficient, A1Y .....= 0.0000E+00
+Coefficient, A20 .....= 0.1000E+01
+Coefficient, A2X .....= 0.0000E+00
+Coefficient, A2Y .....= 0.0000E+00
+Coefficient, A00 .....= 0.0000E+00
+</pre>
+</div>

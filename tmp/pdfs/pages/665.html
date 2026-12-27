@@ -1,0 +1,78 @@
+<div data-bbox="558 39 879 54" data-label="Page-Header">CHAPTER 12: BENDING OF ELASTIC PLATES 659</div>
+<div data-bbox="353 97 787 324" data-label="Image"><img/></div>
+<div data-bbox="216 333 700 397" data-label="Equation-Block">
+<p>Symmetry conditions:</p>
+<math display="block">\begin{cases} \text{CPT} : \frac{\partial w}{\partial x} = 0 \text{ at } x = 0; \quad \frac{\partial w}{\partial y} = 0 \text{ at } y = 0 \\ \text{SDT} : \phi_x = 0 \text{ at } x = 0; \quad \phi_y = 0 \text{ at } y = 0 \end{cases}</math>
+</div>
+<div data-bbox="149 412 858 447" data-label="Caption">
+<p><b>Figure 12.5.2</b> Boundary and symmetry conditions in CPT and SDT for clamped rectangular plates.</p>
+</div>
+<div data-bbox="149 480 858 565" data-label="Text">
+<p>The distance is measured from the center of the plate. The mesh SDT(L) refers to four-node linear elements and SDT(Q) refers to the nine-node quadratic elements used in the SDT model. Clearly, both finite element models exhibit good convergence characteristics. The difference between the CPT and SDT is attributed to the inclusion of transverse shear strains in SDT.</p>
+</div>
+<div data-bbox="149 595 858 643" data-label="Caption">
+<p><b>Table 12.5.2</b> Comparison of the center deflection and normal stress of a clamped square plate under a uniformly distributed load as obtained using various finite element meshes.</p>
+</div>
+<div data-bbox="225 646 803 889" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th rowspan="2">Mesh</th>
+<th rowspan="2">Displacement model (CPT)</th>
+<th colspan="2">Displacement model (SDT; <math>a/h = 10</math>)</th>
+</tr>
+<tr>
+<th>Linear</th>
+<th>Quadratic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="4" style="text-align: center;">Center deflection <math>\bar{w}</math></td>
+</tr>
+<tr>
+<td><math>1 \times 1</math></td>
+<td>0.1943</td>
+<td>0.0357</td>
+<td>—</td>
+</tr>
+<tr>
+<td><math>2 \times 2</math></td>
+<td>0.1265</td>
+<td>0.1459</td>
+<td>0.1757</td>
+</tr>
+<tr>
+<td><math>4 \times 4</math></td>
+<td>0.1266</td>
+<td>0.1495</td>
+<td>0.1586</td>
+</tr>
+<tr>
+<td rowspan="2">Analytical</td>
+<td rowspan="2">0.1266</td>
+<td colspan="2" style="text-align: center;">Center stress <math>\sigma_{xx}^{analytical}</math></td>
+</tr>
+<tr>
+<td><math>1 \times 1</math></td>
+<td>2.443</td>
+<td>0.000</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><math>1 \times 2</math></td>
+<td>1.142</td>
+<td>1.321</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><math>4 \times 4</math></td>
+<td>1.381</td>
+<td>1.345</td>
+</tr>
+</tbody>
+</table>
+</div>

@@ -1,0 +1,90 @@
+<div data-bbox="454 42 887 56" data-label="Page-Header">CHAPTER 13: COMPUTER IMPLEMENTATION OF 2-D PROBLEMS <b>679</b></div>
+<div data-bbox="132 77 328 93" data-label="Text">(Table 13.4.1 continued)</div>
+<div data-bbox="149 95 267 110" data-label="Section-Header"><b>• Data Card 14</b></div>
+<div data-bbox="182 110 591 141" data-label="Text">
+<p>Y0 The <math>y</math> coordinate of global node 1<br/>
+  DY(I) The <math>y</math> dimension of the <math>I</math>th element (<math>I = 1, NY</math>)</p>
+</div>
+<div data-bbox="149 142 267 156" data-label="Section-Header"><b>• Data Card 15</b></div>
+<div data-bbox="182 156 556 172" data-label="Text">
+<p>NSPV The number of specified primary variables</p>
+</div>
+<div data-bbox="149 177 330 192" data-label="Text">
+<p>Skip card 16 if NSPV = 0</p>
+</div>
+<div data-bbox="149 195 267 210" data-label="Section-Header"><b>• Data Card 16</b></div>
+<div data-bbox="182 211 724 288" data-label="Text">
+<p>ISPV(I, J) Node number and local degree of freedom (DOF) number of the <math>I</math>th specified primary variable<br/>
+  ISPV(I, 1) = Node number<br/>
+  ISPV(I, 2) = Local DOF number<br/>
+  The do-loops on I and J are: <math>[(J = 1, 2), I = 1, NSPV]</math></p>
+</div>
+<div data-bbox="149 293 440 309" data-label="Text">
+<p>Skip card 17 if NSPV = 0 or NEIGN <math>\neq 0</math>.</p>
+</div>
+<div data-bbox="149 311 267 326" data-label="Section-Header"><b>• Data Card 17</b></div>
+<div data-bbox="182 329 658 345" data-label="Text">
+<p>VSPV(I) Specified value of the <math>I</math>th primary variable (<math>I = 1, NSPV</math>)</p>
+</div>
+<div data-bbox="149 350 344 366" data-label="Text">
+<p>Skip card 18 if NEIGN <math>\neq 0</math>.</p>
+</div>
+<div data-bbox="149 368 267 384" data-label="Section-Header"><b>• Data Card 18</b></div>
+<div data-bbox="182 387 616 402" data-label="Text">
+<p>NSSV Number of (nonzero) specified secondary variables</p>
+</div>
+<div data-bbox="149 407 440 423" data-label="Text">
+<p>Skip card 19 if NSSV = 0 or NEIGN <math>\neq 0</math>.</p>
+</div>
+<div data-bbox="149 426 267 441" data-label="Section-Header"><b>• Data Card 19</b></div>
+<div data-bbox="182 441 782 503" data-label="Text">
+<p>ISSV(I, J) Node number and local DOF number of the <math>I</math>th specified secondary variable<br/>
+  ISSV(I, 1) = Node number<br/>
+  ISSV(I, 2) = Local DOF number<br/>
+  The loops on I and J are: <math>((J = 1, 2), I = 1, NSSV)</math></p>
+</div>
+<div data-bbox="149 508 440 523" data-label="Text">
+<p>Skip card 20 if NSSV = 0 or NEIGN <math>\neq 0</math>.</p>
+</div>
+<div data-bbox="149 533 267 548" data-label="Section-Header"><b>• Data Card 20</b></div>
+<div data-bbox="182 551 674 566" data-label="Text">
+<p>VSSV(I) Specified value of the <math>I</math>th secondary variable (<math>I = 1, NSSV</math>)</p>
+</div>
+<div data-bbox="149 570 617 587" data-label="Text">
+<p>Data Cards 21–27 are for the single variable problems (ITYPE = 0).</p>
+</div>
+<div data-bbox="149 590 267 605" data-label="Section-Header"><b>• Data Card 21</b></div>
+<div data-bbox="182 605 538 651" data-label="Text">
+<p>A10 Coefficients of the differential equation<br/>
+  A1X<br/>
+  A1Y <math>a11 = A10 + A1X*X + A1Y*Y</math></p>
+</div>
+<div data-bbox="149 652 267 667" data-label="Section-Header"><b>• Data Card 22</b></div>
+<div data-bbox="182 668 538 713" data-label="Text">
+<p>A20 Coefficients of the differential equation<br/>
+  A2X<br/>
+  A2Y <math>a22 = A20 + A2X*X + A2Y*Y</math></p>
+</div>
+<div data-bbox="149 714 267 728" data-label="Section-Header"><b>• Data Card 23</b></div>
+<div data-bbox="182 731 532 747" data-label="Text">
+<p>A00 Coefficient of the differential equation</p>
+</div>
+<div data-bbox="149 750 267 765" data-label="Section-Header"><b>• Data Card 24</b></div>
+<div data-bbox="182 766 644 812" data-label="Text">
+<p>ICONV Indicator for convection boundary conditions<br/>
+  ICONV = 0 No convection boundary conditions<br/>
+  ICONV &gt; 0 Convection boundary conditions present</p>
+</div>
+<div data-bbox="149 812 267 827" data-label="Section-Header"><b>• Data Card 25</b></div>
+<div data-bbox="182 830 505 846" data-label="Text">
+<p>NBE Number elements with convection</p>
+</div>
+<div data-bbox="149 849 267 864" data-label="Section-Header"><b>• Data Card 26</b></div>
+<div data-bbox="182 865 541 881" data-label="Text">
+<p>The following cards are read for each <math>I, I = 1, NBE</math>:</p>
+</div>
+<div data-bbox="182 883 584 930" data-label="Text">
+<p>IBN(I) <math>I</math>th element number with convection<br/>
+  BETA(I) Film coefficient for convection on <math>I</math>th element<br/>
+  TINF(I) Ambient temperature of the <math>I</math>th element</p>
+</div>

@@ -1,0 +1,59 @@
+<div data-bbox="576 46 900 60" data-label="Page-Header">CHAPTER 12: BENDING OF ELASTIC PLATES 641</div>
+<div data-bbox="219 76 900 227" data-label="Equation-Block">
+<math display="block">
+\begin{aligned}
+&amp; -\oint_{\Gamma_e} v \left[ \left( \frac{\partial M_{xx}}{\partial x} + \frac{\partial M_{xy}}{\partial y} \right) n_x + \left( \frac{\partial M_{xy}}{\partial x} + \frac{\partial M_{yy}}{\partial y} \right) n_y \right. \\
+&amp; \quad \left. + I_2 \left( \frac{\partial^3 w}{\partial x \partial t^2} n_x + \frac{\partial^3 w}{\partial y \partial t^2} n_y \right) \right] ds \\
+&amp; \quad + \oint_{\Gamma_e} \left[ \frac{\partial v}{\partial x} (M_{xx} n_x + M_{xy} n_y) + \frac{\partial v}{\partial y} (M_{xy} n_x + M_{yy} n_y) \right] ds
+\end{aligned} \tag{12.2.13}
+</math>
+</div>
+<div data-bbox="139 236 898 308" data-label="Text">
+<p>where <math>v</math> denotes the weight function, which can be interpreted as the first variation, <math>\delta w = v</math>. Next, we convert the derivatives of <math>w</math> with respect to the rectangular coordinates <math>(x, y)</math> to those with respect to the local (normal and tangential) coordinates <math>(n, s)</math>. We use the identities</p>
+</div>
+<div data-bbox="327 317 898 357" data-label="Equation-Block">
+<math display="block">
+\frac{\partial}{\partial x} = n_x \frac{\partial}{\partial n} - n_y \frac{\partial}{\partial s}, \quad \frac{\partial}{\partial y} = n_x \frac{\partial}{\partial s} + n_y \frac{\partial}{\partial n} \tag{12.2.14}
+</math>
+</div>
+<div data-bbox="139 365 772 387" data-label="Text">
+<p>and the definitions (12.2.9) to rewrite the boundary integrals of (12.2.13) as</p>
+</div>
+<div data-bbox="323 395 704 437" data-label="Equation-Block">
+<math display="block">
+-\oint_{\Gamma_e} v \hat{Q}_n ds + \oint_{\Gamma_e} \left( \frac{\partial v}{\partial n} M_{nn} + \frac{\partial v}{\partial s} M_{ns} \right) ds
+</math>
+</div>
+<div data-bbox="136 443 838 466" data-label="Text">
+<p>The second term in the second integral is integrated by parts to yield the expression</p>
+</div>
+<div data-bbox="343 473 896 514" data-label="Equation-Block">
+<math display="block">
+-\oint_{\Gamma_e} \left[ v \left( \hat{Q}_n + \frac{\partial M_{ns}}{\partial s} \right) - \frac{\partial v}{\partial n} M_{nn} \right] ds \tag{12.2.15}
+</math>
+</div>
+<div data-bbox="134 520 896 598" data-label="Text">
+<p>The expression in parenthesis (·) is denoted by <math>V_n</math>, and its specification is known as the <i>Kirchhoff free-edge condition</i>. We have made the assumption that <math>[v M_n]_s = 0</math>, which holds only when the boundary is smooth. It is clear that the weak form in (12.2.13), with the boundary integrals replaced by (12.2.15), is the same as that in (12.2.10).</p>
+</div>
+<div data-bbox="166 595 863 617" data-label="Text">
+<p>The weak form (12.2.10) can be expressed in vector form as (<math>\mathbf{w} = w</math> and <math>\delta \mathbf{w} = \delta w</math>)</p>
+</div>
+<div data-bbox="196 622 894 710" data-label="Equation-Block">
+<math display="block">
+\begin{aligned}
+0 &amp;= \int_{\hat{\Omega}_e} [I_0(\delta \mathbf{w})^T \ddot{\mathbf{w}} + I_2(\mathbf{D}_1 \delta \mathbf{w})^T (\mathbf{D}_1 \ddot{\mathbf{w}}) + (\mathbf{D}_2 \delta \mathbf{w})^T \mathbf{C} (\mathbf{D}_2 \mathbf{w}) - (\delta \mathbf{w})^T q] d\mathbf{x} \\
+&amp;\quad - \oint_{\Gamma_e} [-(\delta \mathbf{w}_{,n})^T M_{nn} + (\delta \mathbf{w})^T V_n] ds
+\end{aligned} \tag{12.2.16}
+</math>
+</div>
+<div data-bbox="133 720 357 738" data-label="Text">
+<p>where <math>\mathbf{w}_{,n} = (\partial \mathbf{w} / \partial n)</math> and</p>
+</div>
+<div data-bbox="196 749 892 882" data-label="Equation-Block">
+<math display="block">
+\mathbf{D}_1 = \left\{ \frac{\partial}{\partial x}, \frac{\partial}{\partial y} \right\}, \quad \mathbf{D}_2 = \left\{ \begin{array}{c} \frac{\partial^2}{\partial x^2} \\ \frac{\partial^2}{\partial y^2} \\ 2 \frac{\partial^2}{\partial x \partial y} \end{array} \right\}, \quad \mathbf{C} = \begin{bmatrix} D_{11} &amp; D_{12} &amp; 0 \\ D_{12} &amp; D_{22} &amp; 0 \\ 0 &amp; 0 &amp; D_{66} \end{bmatrix} \tag{12.2.17}
+</math>
+</div>
+<div data-bbox="129 889 888 930" data-label="Text">
+<p>This completes the development of the CPT and its variational (or weak) form. Next, we develop the finite element model based on Eqs. (12.2.10) and (12.2.16).</p>
+</div>

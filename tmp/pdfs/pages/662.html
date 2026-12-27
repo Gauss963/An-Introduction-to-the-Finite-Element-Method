@@ -1,0 +1,27 @@
+<div data-bbox="137 59 521 75" data-label="Page-Header">656 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="161 114 287 130" data-label="Section-Header"><b>Example 12.5.1</b></div>
+<div data-bbox="161 140 868 227" data-label="Text">
+<p>Consider a simply supported, isotropic (<math>v = 0.25</math>), square plate subjected to a uniformly distributed transverse load of intensity <math>q_0</math>. We shall solve the problem using CPT and SDT plate bending elements. Owing to the biaxial symmetry, we need to model only a quadrant of the plate. The essential (i.e., geometric) boundary conditions at simply supported edges (<math>x = \frac{1}{2}a</math> and <math>y = \frac{1}{2}a</math>), for SDT, are (see Fig. 12.5.1)</p>
+</div>
+<div data-bbox="393 244 863 282" data-label="Equation-Block">
+<math display="block">\begin{aligned} w = 0, \quad \phi_x = 0 \quad \text{at } x = a/2 \\ w = 0, \quad \phi_y = 0 \quad \text{at } y = a/2 \end{aligned} \quad (12.5.1)</math>
+</div>
+<div data-bbox="161 298 780 315" data-label="Text">
+<p>The essential boundary conditions along the symmetry lines (<math>x = 0</math> and <math>y = 0</math>) are</p>
+</div>
+<div data-bbox="422 333 863 351" data-label="Equation-Block">
+<math display="block">\phi_x(0, y) = \phi_y(x, 0) = 0 \quad (12.5.2)</math>
+</div>
+<div data-bbox="161 369 868 403" data-label="Text">
+<p>The natural (i.e., force) boundary conditions, which enter the finite element equations through the forces <math>\{F\}</math>, are</p>
+</div>
+<div data-bbox="354 423 863 497" data-label="Equation-Block">
+<math display="block">\begin{aligned} Q_x = 0 \quad \text{along } x = 0 \quad \text{and} \quad y = 0 \\ M_{xx} = 0 \quad \text{along } y = 0 \quad \text{and} \quad x = a/2 \\ M_{yy} = 0 \quad \text{along } x = 0 \quad \text{and} \quad y = a/2 \end{aligned} \quad (12.5.3)</math>
+</div>
+<div data-bbox="161 516 868 550" data-label="Text">
+<p>The essential boundary conditions for a quadrant, when using the CPT element, are shown in Fig. 12.5.1.</p>
+</div>
+<div data-bbox="198 587 829 875" data-label="Figure"><img/></div>
+<div data-bbox="161 890 868 924" data-label="Caption">
+<p><b>Figure 12.5.1</b> Geometry and coordinate system used for a rectangular plate. Boundary and symmetry conditions in CPT and SDT for simply supported plates.</p>
+</div>

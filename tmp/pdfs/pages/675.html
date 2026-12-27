@@ -1,0 +1,61 @@
+<div data-bbox="439 36 875 50" data-label="Page-Header">CHAPTER 13: COMPUTER IMPLEMENTATION OF 2-D PROBLEMS <b>669</b></div>
+<div data-bbox="149 69 760 88" data-label="Text">
+<p><b>CONCTVTY:</b> Subroutine called from the mesh generator <b>MESH2DG</b>.</p>
+</div>
+<div data-bbox="149 92 876 129" data-label="Text">
+<p><b>DATAECHO:</b> Subroutine to echo the input data to the program (to facilitate the user to check the input data).</p>
+</div>
+<div data-bbox="149 133 876 169" data-label="Text">
+<p><b>EGNBNDRY:</b> Subroutine to impose specified homogeneous (essential and mixed) boundary conditions on the primary variables when an eigenvalue problem is solved.</p>
+</div>
+<div data-bbox="149 173 740 191" data-label="Text">
+<p><b>EGNSOLVR:</b> Subroutine to determine eigenvalues and eigenvectors.</p>
+</div>
+<div data-bbox="149 194 876 231" data-label="Text">
+<p><b>ELKMFRCT:</b> Subroutine to compute the element matrices <math>[K]</math>, <math>[M]</math>, and <math>\{F\}</math> for various field problems when rectangular elements are used.</p>
+</div>
+<div data-bbox="149 234 876 271" data-label="Text">
+<p><b>ELKMFTRI:</b> Subroutine to compute the element matrices <math>[K]</math>, <math>[M]</math>, and <math>\{F\}</math> for various field problems when triangular elements are used.</p>
+</div>
+<div data-bbox="149 274 876 311" data-label="Text">
+<p><b>EQNSOLVR:</b> Subroutine to solve a banded, symmetric system of algebraic equations using the Gauss elimination method.</p>
+</div>
+<div data-bbox="149 314 643 333" data-label="Text">
+<p><b>INVERSE:</b> Subroutine to invert a <math>3 \times 3</math> matrix explicitly.</p>
+</div>
+<div data-bbox="149 336 576 354" data-label="Text">
+<p><b>JACOBI:</b> Subroutine called inside <b>EGNSOLVR</b>.</p>
+</div>
+<div data-bbox="149 357 754 376" data-label="Text">
+<p><b>MESH2DG:</b> Subroutine to generate mesh for nonrectangular domains.</p>
+</div>
+<div data-bbox="149 379 763 398" data-label="Text">
+<p><b>MESH2DR:</b> Subroutine to generate mesh for rectangular domains only.</p>
+</div>
+<div data-bbox="149 401 876 438" data-label="Text">
+<p><b>POSTPROC:</b> Subroutine to postcompute the solution, gradient of solution, and stresses for various field problems.</p>
+</div>
+<div data-bbox="149 441 876 477" data-label="Text">
+<p><b>QUADRTRI:</b> Subroutine to generate the quadrature points and weights for triangular elements.</p>
+</div>
+<div data-bbox="149 481 876 519" data-label="Text">
+<p><b>SHAPERCT:</b> Subroutine to compute the shape (interpolation) functions for linear and quadratic (eight- and nine-node) rectangular elements.</p>
+</div>
+<div data-bbox="149 522 876 559" data-label="Text">
+<p><b>SHAPETRI:</b> Subroutine to compute the shape (interpolation) functions for linear and quadratic triangular elements.</p>
+</div>
+<div data-bbox="149 561 876 618" data-label="Text">
+<p><b>TEMPORAL:</b> Subroutine to compute the equivalent coefficient matrices and column vectors for parabolic and hyperbolic equations when time-dependent analysis is carried (matrices of fully discretized system).</p>
+</div>
+<div data-bbox="118 644 381 663" data-label="Section-Header">
+<h2>13.2 PREPROCESSOR</h2>
+</div>
+<div data-bbox="118 674 878 822" data-label="Text">
+<p>In the preprocessor unit, the program <b>MESH2DR</b> is used to generate triangular- and rectangular-element meshes of rectangular domains. The subroutine requires minimal input but is not general enough to generate finite element meshes of arbitrary domains. The subroutine <b>MESH2DG</b> is more general and can be used to generate meshes for nonrectangular domains. Of course, we can use any other mesh generation program in place of <b>MESH2DR</b> or <b>MESH2DG</b>. The subroutines <b>MESH2DR</b> and <b>MESH2DG</b> generate the connectivity matrix (array NOD) and the global coordinates of the nodes (array GLXY). When the mesh generators cannot be used, the mesh information should be read in.</p>
+</div>
+<div data-bbox="118 855 689 876" data-label="Section-Header">
+<h2>13.3 ELEMENT COMPUTATIONS (PROCESSOR)</h2>
+</div>
+<div data-bbox="118 886 878 923" data-label="Text">
+<p>The two-dimensional problems of interest in this book require the evaluation of element matrices that involve products of interpolation functions and their derivatives with respect</p>
+</div>
