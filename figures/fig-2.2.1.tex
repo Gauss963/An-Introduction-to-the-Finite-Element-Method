@@ -1,0 +1,5 @@
+\begin{tikzpicture}[font=\small]
+\foreach \a/\l/\j/\s/\anchor in {-17/6/1/x/below,32/5.1/2/y/right,90/4.4/3/z/left}{
+ \draw[axis] (0,0)--(\a:\l) node[above right=-1pt] {$x_\j=\s$};
+ \draw[load,very thick] (0,0)--(\a:1.65) node[\anchor] {$\hat{\mathbf e}_\j=\hat{\mathbf e}_\s$};}
+\end{tikzpicture}

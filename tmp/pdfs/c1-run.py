@@ -56,8 +56,20 @@ T_N(r) &= \sum_{j=1}^n T_j^{(N)} \psi_j^{(N)}(r), & R_i + h_1 + \cdots + h_{N-1}
 \end{aligned}\tag{1.4.13}\]''')
 edit(33,('T_j(r)','T_e(r)'),('_{T_0}^{T_0}','_{r_a}^{r_b}'))
 edit(34,('"Accuracy"','“Accuracy”'),('"convergence"','“convergence”'))
+line(356,'')
+line(360,'')
+line(388,'')
+line(391,'')
+line(407,r'\problem{1.1} Newton’s second law can be expressed as')
+for i in [37,38]:
+ page(i,lambda s:re.sub(r'\\quad \((\d)\)\\\]',r'\\tag{\1}\\]',s))
+page(38,lambda s:re.sub(r'\n1\.(\d) ',r'\n\\problem{1.\1} ',s))
+edit(38,('1.3,4','1.3.4'),('Shanrock','Shamrock'),('], u_',r'],\qquad u_'),(r'\begin{enumerate}',r'\begingroup\small\begin{enumerate}[nosep,leftmargin=2em]'),(r'\end{enumerate}',r'\end{enumerate}\endgroup'))
+page(38,lambda s:re.sub(r'"(.*?)"',r'“\1”',s))
+edit(32,(', & R_i',r',\quad R_i'))
+page(32,lambda s:s.replace(r'\le r \le',r'\le r \le'))
 for i in list(pages):
- if i>34:del pages[i]
+ if i>38:del pages[i]
 for i in pages:
  page(i,lambda s:s.replace(r'\dd }',r'\dd}').replace(r'\dd ^',r'\dd^').replace(r'\mathbf R',r'\mathbf{R}'))
 save()

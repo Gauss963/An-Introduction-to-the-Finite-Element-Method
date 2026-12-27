@@ -1,0 +1,120 @@
+% Source PDF 39
+\chapter{Mathematical Preliminaries, Integral Formulations, and Variational Methods}
+\origpage{27}%
+\section{General Introduction}
+
+\subsection{Variational Principles and Methods}
+
+This chapter is devoted to a review of some mathematical preliminaries that prove to be useful in the sequel and to a study of integral formulations and more commonly used variational methods such as the Ritz, Galerkin, collocation, and least-squares methods. Since the finite element method can be viewed as an elementwise application of a variational method (see Section~1.4), it is useful to learn how variational methods work. We begin with a discussion of the general meaning of the phrases “variational methods” and “variational formulations” used in the context of finite element formulations.
+
+The phrase “direct variational methods” refers to methods that make use of variational principles, such as the principles of virtual work and the principle of minimum total potential energy in solid and structural mechanics, to determine approximate solutions of problems [see Oden and Reddy (1983) and Reddy (2002)]. In the classical sense, a \emph{variational principle} has to do with finding the extremum (i.e., minimum or maximum) or stationary values of a functional with respect to the variables of the problem. The functional includes all the intrinsic features of the problem, such as the governing equations, boundary and/or initial conditions, and constraint conditions, if any. In solid and structural mechanics problems, the functional represents the total energy of the system, and in other problems, it is simply an integral representation of the governing equations.
+
+Variational principles have always played an important role in mechanics (see the references at the end of the chapter). First, many problems of mechanics are posed in terms of finding the extremum (i.e., minima or maxima) and thus, by their nature, can be formulated in terms of variational statements. Second, there are problems that can be formulated by other means, such as the conservation laws (as illustrated in Chapter~1), but these can also be formulated by means of variational principles. Third, variational formulations form a powerful basis for obtaining approximate solutions to practical problems, many of which
+% Source PDF 40
+\origpage{28}%
+are intractable otherwise. The principle of minimum total potential energy, for example, can be regarded as a substitute to the equations of equilibrium of an elastic body as well as a basis for the development of displacement finite element models that can be used to determine approximate displacement and stress fields in the body [Reddy (2002)]. Variational formulations can also serve to unify diverse fields, suggest new theories, and provide a powerful means to study the existence and uniqueness of solutions to problems. Similarly, Hamilton's principle [see Reddy (2002)] can be used in lieu of the equations governing dynamical systems, and the variational forms presented by Biot (1972) replace certain equations in linear continuum thermodynamics.
+
+\subsection{Variational Formulations}
+
+The classical use of the phrase “variational formulations” refers to the construction of a functional (whose meaning will be made clear shortly) or a variational principle that is equivalent to the governing equations of the problem. The modern use of the phrase refers to the formulation in which the governing equations are translated into equivalent weighted-integral statements that are not necessarily equivalent to a variational principle. Even those problems that do not admit variational principles in the classical sense (e.g., the Navier--Stokes equations governing the flow of viscous or inviscid fluids) can now be formulated using weighted-integral statements.
+
+The importance of variational formulations of physical laws, in the modern or general sense of the phrase, goes far beyond its use as simply an alternate to other formulations [Oden and Reddy (1983)]. In fact, variational forms of the laws of continuum physics may be the only natural and rigorously correct way to think of them. While all sufficiently smooth fields lead to meaningful variational forms, the converse is not true: There exist physical phenomena which can be adequately modeled mathematically only in a variational setting; they are nonsensical when viewed locally.
+
+The starting point for the discussion of the finite element method is differential equations governing the physical phenomena under study. As such, we shall first discuss why integral statements of the differential equations are needed.
+
+\subsection{Need for Weighted-Integral Statements}
+
+In almost all approximate methods used to determine the solution of differential and/or integral equations, we seek a solution in the form
+\[u(\mathbf{x}) \approx U_N(\mathbf{x}) = \sum_{j=1}^N c_j \phi_j(\mathbf{x})\tag{2.1.1}\]
+where $u$ represents the solution of a particular differential equation and associated boundary conditions, and $U_N$ is its approximation that is represented as a linear combination of unknown parameters $c_j$ and known functions $\phi_j$ of position $\mathbf{x}$ in the domain $\Omega$ on which the problem is posed. We shall shortly discuss the conditions on $\phi_j$. The approximate solution $U_N$ is completely known only when $c_j$ are known. Thus, we must find a means to determine $c_j$ such that $U_N$ satisfies the equations governing $u$. If somehow we can find $U_N$ that satisfies the differential equation at every point $\mathbf{x}$ of the domain $\Omega$
+% Source PDF 41
+\origpage{29}%
+and conditions on the boundary $\Gamma$ of $\Omega$, then $U_N(\mathbf{x}) = u(\mathbf{x})$, which is the exact solution of the problem. Of course, approximate methods are not about problems for which exact solutions can be determined by some methods of mathematical analysis; the role of approximate methods is to find an approximate solution of problems that do not admit analytical solutions. When the exact solution cannot be determined, the alternative is to find a solution $U_N$ that satisfies the governing equations in an approximate way. In the process of satisfying the governing equations approximately, we obtain (not accidentally but by planning) $N$ algebraic relations among the $N$ parameters $c_1, c_2, \dots, c_N$. A detailed discussion of these ideas is given in the next few paragraphs in connection with a specific problem.
+
+Consider the problem of solving the differential equation
+\[-\frac{\dd}{\dd x} \left[ a(x) \frac{\dd u}{\dd x} \right] + c(x)u = f(x) \quad \text{for } 0 < x < L\tag{2.1.2a}\]
+subjected to the boundary conditions
+\[u(0) = u_0, \quad \left[ a(x) \frac{\dd u}{\dd x} \right]_{x=1} = Q_0\tag{2.1.2b}\]
+where $a(x), c(x)$, and $f(x)$ are known functions, $u_0$ and $Q_0$ are known parameters, and $u(x)$ is the function to be determined. The set $a(x), c(x), f(x), u_0$, and $Q_0$ is called the problem \emph{data}. An example of the above problem is given by the heat transfer in an uninsulated rod (see Example~1.2.2): here $u$ denotes the temperature ($\theta$), $f(x)$ is the internal heat generation per unit length ($Ag$), $a(x)$ is the thermal resistance ($kA$), $c = \beta P$, $u_0$ is the specified temperature ($\theta_0$), and $Q_0$ is the specified heat.
+
+We seek an approximate solution over the entire domain $\Omega = (0, L)$ in the form
+\[U_N \equiv \sum_{j=1}^N c_j \phi_j(x) + \phi_0(x)\tag{2.1.3}\]
+where the $c_j$ are coefficients to be determined and $\phi_j(x)$ and $\phi_0(x)$ are functions chosen such that the specified boundary conditions of the problem are satisfied by the $N$-parameter approximate solution $U_N$. Note that the particular form in (2.1.3) has two parts: one containing the unknowns ($\sum c_j \phi_j$) that is termed the homogeneous part and the other is the nonhomogeneous part ($\phi_0$) that has the sole purpose of satisfying the specified boundary conditions of the problem. Since $\phi_0$ satisfies the boundary conditions, the sum $\sum c_j \phi_j$ must satisfy, for arbitrary $c_j$, the homogeneous form of the boundary conditions ($Bu = \hat{u}$ is said to be a nonhomogeneous boundary condition when $\hat{u} \neq 0$, and it is termed a homogeneous boundary condition when $\hat{u} = 0$; here $B$ denotes some operator). Thus, in the present case, the actual boundary conditions are both nonhomogeneous ($B = 1$ and $\hat{u} = u_0$ at $x = 0$, and $B = a(x)(\dd /\dd x)$ and $\hat{u} = Q_0$ at $x = L$). The particular form (2.1.3) is convenient in selecting $\phi_0$ and $\phi_j$. Thus, $\phi_0$ and $\phi_j$ satisfy the conditions
+\[B\phi_0 = \hat{u}, \quad B\phi_j = 0 \quad \text{for all } j = 1, 2, \dots, n\tag{2.1.4}\]
+To be more specific, let $L = 1, u_0 = 1, Q_0 = 0, a(x) = x, c(x) = 1, f(x) = 0$, and $N = 2$. Then we choose the approximate solution in the form
+\[U_2 = c_1 \phi_1 + c_2 \phi_2 + \phi_0 \quad \text{with } \phi_0 = 1, \phi_1(x) = x^2 - 2x, \phi_2 = x^3 - 3x\]
+% Source PDF 42
+\origpage{30}%
+that satisfies the boundary conditions (2.1.2b) of the problem for any values of $c_1$ and $c_2$ because
+\[\phi_0(0) = 1, \quad \left( x\frac{d\phi_0}{\dd x} \right)_{x=1} = 0; \quad \phi_j(0) = 0, \quad \left( \frac{d\phi_j}{\dd x} \right)_{x=1} = 0 \text{ for } j = 1, 2\tag{2.1.5}\]
+To make $U_2$ satisfy the differential equation (2.1.2a), we must have
+\[\begin{aligned} -\frac{\dd U_2}{\dd x} - x \frac{\dd^2 U_2}{\dd x^2} + U_2 &= -2c_1(x-1) - 3c_2(x^2-1) - 2c_1x - 6c_2x^2 \\ & + c_1(x^2-2x) + c_2(x^3-3x) + 1 = 0 \end{aligned}\tag{2.1.6}\]
+Since this expression must be zero for any value of $x$, the coefficients of the various powers of $x$ must be zero:
+\[\begin{aligned} 1 + 2c_1 + 3c_2 &= 0 \\ -(6c_1 + 3c_2) &= 0 \\ c_1 - 9c_2 &= 0 \\ c_2 &= 0 \end{aligned}\]
+The above relations are inconsistent; hence, there is \emph{no solution} to the equations. On the other hand, we can require the approximate solution $U_N$ to satisfy the differential equation (2.1.2a) in the weighted-integral sense,
+\[\int_0^1 w(x) R \dd x = 0\tag{2.1.7}\]
+where $R$ denotes the left side of the equality in (2.1.6) and is called the \emph{residual},
+\[R \equiv -\frac{\dd U_N}{\dd x} - x \frac{\dd^2 U_N}{\dd x^2} + U_N\]
+and $w(x)$ is called a \emph{weight function}. From (2.1.7), we obtain as many linearly independent equations as there are linearly independent functions for $w(x)$. The number of linearly independent choices of $w$ must be restricted to $N=2$ so that we have exactly the same number of equations as the number of unknown coefficients, $c_j$. For example, in the present example, if we take $w=1$ and $w=x$, we obtain
+{\small \[\begin{aligned} 0 &= \int_0^1 1 \cdot R \dd x = (1 + 2c_1 + 3c_2) + \frac{1}{2}(-6c_1 - 3c_2) + \frac{1}{3}(c_1 - 9c_2) + \frac{1}{4}c_2 \\ 0 &= \int_0^1 x \cdot R \dd x = \frac{1}{2}(1 + 2c_1 + 3c_2) + \frac{1}{3}(-6c_1 - 3c_2) + \frac{1}{4}(c_1 - 9c_2) + \frac{1}{5}c_2 \end{aligned}\]}
+or
+\[\frac{2}{3}c_1 + \frac{5}{4}c_2 = 1, \quad \frac{3}{4}c_1 + \frac{31}{20}c_2 = \frac{1}{2}\tag{2.1.8}\]
+which provides two linearly independent equations for $c_1$ and $c_2$ (whose solution is $c_1 = \frac{222}{23}$ and $c_2 = -\frac{100}{23}$).
+
+The above discussion clearly demonstrates the need for weighted-integral statements of the type in (2.1.7); they provide the means for obtaining as many algebraic equations
+% Source PDF 43
+\origpage{31}%
+as there are unknown coefficients in the approximate solution. This chapter deals with the construction of different types of integral statements used in different variational methods. The variational methods differ from each other in the choice of the weight function $w$ and/or the integral statement used, which in turn dictates the choice of the approximation functions $\phi_j$. In the finite element method, a given domain is viewed as an assemblage of subdomains (i.e., finite elements), and an approximate solution is sought over each subdomain in the same way as in variational methods. Therefore, it is informative to study variational methods before we study the finite element method.
+
+Our goal in this chapter is to illustrate the basic steps in the weighted-integral formulations and associated approximations of boundary value, eigenvalue, and initial value problems. Toward this goal, we first introduce the necessary terminology and notation.
+
+\section{Some Mathematical Concepts and Formulae}
+
+\subsection{Coordinate Systems and the Del Operator}
+
+In the analytical description of physical phenomena, a coordinate system in the chosen frame of reference is introduced, and various physical quantities involved in the description are expressed in terms of measurements made in that system. The vector and tensor quantities are expressed in terms of their components in that coordinate system. For example, a vector $\mathbf{A}$ in a three-dimensional space may be expressed in terms of its components $(a_1, a_2, a_3)$ and \emph{basis vectors} $(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$ ($\mathbf{e}_i$ are not necessarily unit vectors) as\footnote{Vectors and matrices in this book are written with boldface letters.}
+\[\mathbf{A} = a_1 \mathbf{e}_1 + a_2 \mathbf{e}_2 + a_3 \mathbf{e}_3\tag{2.2.1}\]
+When the basis vectors of a coordinate system are constants, i.e., with fixed lengths and directions, the coordinate system is called a \emph{Cartesian coordinate system}. The general Cartesian system is oblique. When the Cartesian system is orthogonal, it is called \emph{rectangular Cartesian}. The rectangular Cartesian coordinates are denoted by
+\[(x_1, x_2, x_3) \text{ or } (x, y, z)\tag{2.2.2}\]
+The familiar rectangular Cartesian coordinate system is shown in Fig.~2.2.1. We shall always use a right-hand coordinate system. When the basis vectors are of unit lengths and mutually orthogonal, they are called \emph{orthonormal}. In many situations an \emph{orthonormal basis} simplifies calculations. We denote an orthonormal Cartesian basis by
+\[(\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \hat{\mathbf{e}}_3) \text{ or } (\hat{\mathbf{x}}_1, \hat{\mathbf{x}}_2, \hat{\mathbf{x}}_3)\tag{2.2.3}\]
+For an orthonormal basis, the vector $\mathbf{A}$ can be written as
+\[\mathbf{A} = A_1 \hat{\mathbf{e}}_1 + A_2 \hat{\mathbf{e}}_2 + A_3 \hat{\mathbf{e}}_3\]
+\bookfig{2.2.1}{A rectangular Cartesian coordinate system, $(x_1, x_2, x_3) = (x, y, z)$; $(\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2, \hat{\mathbf{e}}_3) = (\hat{\mathbf{e}}_x, \hat{\mathbf{e}}_y, \hat{\mathbf{e}}_z)$ are the unit basis vectors.}
+where $\hat{\mathbf{e}}_i$ ($i = 1, 2, 3$) is the orthonormal basis and $A_i$ are the corresponding \emph{physical components} (i.e., the components have the same physical dimensions as the vector). Although the analytical description depends upon the chosen coordinate system and may appear different
+% Source PDF 44
+\origpage{32}%
+in another type of coordinate system, one must keep in mind that \emph{the laws of nature are independent of the choice of coordinate system}.
+
+It is useful to abbreviate a summation of terms by understanding that a repeated index means summation over all values of that index. Thus, the summation
+\[\mathbf{A} = \sum_{i=1}^3 A_i \mathbf{e}_i\]
+can be shortened to
+\[\mathbf{A} = A_i \mathbf{e}_i\tag{2.2.4}\]
+The repeated index is a \emph{dummy index} and thus can be replaced by \emph{any other symbol that has not already been used}. Thus, we can also write
+\[\mathbf{A} = A_i \mathbf{e}_i = A_m \mathbf{e}_m\]
+and so on.
+
+The “dot product” $\hat{\mathbf{e}}_i \cdot \hat{\mathbf{e}}_j$ and “cross product” $\hat{\mathbf{e}}_i \times \hat{\mathbf{e}}_j$ of base vectors in a right-handed system are defined by
+\[\hat{\mathbf{e}}_i \cdot \hat{\mathbf{e}}_j \equiv \delta_{ij} = \begin{cases} 0, & \text{if } i \neq j \\ 1, & \text{if } i = j \end{cases}\tag{2.2.5}\]
+\[\hat{\mathbf{e}}_i \times \hat{\mathbf{e}}_j \equiv \varepsilon_{ijk} \hat{\mathbf{e}}_k\tag{2.2.6}\]
+where $\delta_{ij}$ is the \emph{Kronecker delta} and $\varepsilon_{ijk}$ is the \emph{alternating symbol or permutation symbol}
+\[\varepsilon_{ijk} = \begin{cases} 1, & \text{if } i, j, k \text{ are in cyclic order} \\ & \text{and not repeated } (i \neq j \neq k) \\ -1, & \text{if } i, j, k \text{ are not in cyclic order} \\ & \text{and not repeated } (i \neq j \neq k) \\ 0, & \text{if any of } i, j, k \text{ are repeated} \end{cases}\tag{2.2.7}\]
+% Source PDF 45
+\origpage{33}%
+\bookfig{2.2.2}{Cylindrical coordinate system.}
+
+Differentiation of vector functions with respect to the coordinates is common in science and engineering. Most of the operations involve the “del operator,” denoted by $\nabla$. In a rectangular Cartesian system, it has the form
+\[\nabla \equiv \hat{\mathbf{e}}_x \frac{\partial}{\partial x} + \hat{\mathbf{e}}_y \frac{\partial}{\partial y} + \hat{\mathbf{e}}_z \frac{\partial}{\partial z}\tag{2.2.8}\]
+It is important to note that the del operator has some of the properties of a vector, but it does not have them all because it is an operator. The operation $\nabla\phi(\mathbf{x})$ is called the \emph{gradient} of a scalar function $\phi$ whereas $\nabla \times \mathbf{A}(\mathbf{x})$ is called the \emph{curl} of a vector function $\mathbf{A}$. The operator $\nabla^2 \equiv \nabla \cdot \nabla$ is called the Laplace operator. In a 3-D rectangular Cartesian coordinate system, it has the form
+\[\nabla^2 = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}\tag{2.2.9}\]
+We have the following relations between the rectangular Cartesian coordinates $(x, y, z)$ and cylindrical coordinates $(r, \theta, z)$ (see Fig.~2.2.2):
+\[x = r \cos \theta, \quad y = r \sin \theta, \quad z = z\tag{2.2.10}\]
+\[\hat{\mathbf{e}}_r = \cos \theta \hat{\mathbf{e}}_x + \sin \theta \hat{\mathbf{e}}_y, \quad \hat{\mathbf{e}}_\theta = -\sin \theta \hat{\mathbf{e}}_x + \cos \theta \hat{\mathbf{e}}_y, \quad \hat{\mathbf{e}}_z = \hat{\mathbf{e}}_z\tag{2.2.11}\]
+\[\frac{\partial \hat{\mathbf{e}}_r}{\partial \theta} = -\sin \theta \hat{\mathbf{e}}_x + \cos \theta \hat{\mathbf{e}}_y = \hat{\mathbf{e}}_\theta, \quad \frac{\partial \hat{\mathbf{e}}_\theta}{\partial \theta} = -\cos \theta \hat{\mathbf{e}}_x - \sin \theta \hat{\mathbf{e}}_y = -\hat{\mathbf{e}}_r\tag{2.2.12}\]
+and all other derivatives of the base vectors are zero. For more on vector calculus, see Reddy and Rasmussen (1982) and Reddy (2002), among other references.
+
+\subsection{Boundary Value, Initial Value, and Eigenvalue Problems}
+
+The objective of most analyses is to determine unknown functions, called \emph{dependent variables}, that are governed by a set of differential equations posed in a given domain $\Omega$ and some conditions on the boundary $\Gamma$ of the domain. Often, a domain not including its boundary is called an open domain. A domain $\Omega$ with its boundary $\Gamma$ is called a closed domain and is denoted by $\bar{\Omega} = \Omega \cup \Gamma$.
+
+A function $u$ of several variables $(x, y, \dots)$ is said to be of class $C^m(\Omega)$ in a domain $\Omega$ if all its partial derivatives with respect to $(x, y, \dots)$ of order up to and including $m$ exist

@@ -311,10 +311,10 @@ Equation (1.4.11) is subject to appropriate boundary conditions, for example, in
 \[kr \frac{\dd T}{\dd r} = 0 \quad \text{at} \quad r = R_i; \quad T(r) = T_0 \quad \text{at} \quad r = R_0\tag{1.4.12}\]
 Here $k$ denotes the thermal conductivity, which varies from layer to layer, $R_i$ and $R_0$ are the inner and outer radii of the cylinder [Fig.~1.4.6(b)], and $g$ is the rate of energy generation in the medium. When it is difficult to obtain an exact solution of Eqs. (1.4.11) and (1.4.12), either because of complex geometry and material properties or because $g(r)$ is a complicated function that does not allow exact evaluation of its integral, we seek an approximate one. In the finite element method, the domain $(R_i, R_0)$ is divided into $N$ subintervals [Fig.~1.4.6(c)], and the approximate solution is sought in the form
 \[\begin{aligned}
-T_1(r) &= \sum_{j=1}^n T_j^{(1)} \psi_j^{(1)}(r), & R_i &\le r \le R_i + h_1 \quad \text{(first interval)} \\
-T_2(r) &= \sum_{j=1}^n T_j^{(2)} \psi_j^{(2)}(r), & R_i + h_1 &\le r \le R_i + h_1 + h_2 \quad \text{(second interval)} \\
+T_1(r) &= \sum_{j=1}^n T_j^{(1)} \psi_j^{(1)}(r),\quad R_i &\le r \le R_i + h_1 \quad \text{(first interval)} \\
+T_2(r) &= \sum_{j=1}^n T_j^{(2)} \psi_j^{(2)}(r),\quad R_i + h_1 &\le r \le R_i + h_1 + h_2 \quad \text{(second interval)} \\
 &\vdots \\
-T_N(r) &= \sum_{j=1}^n T_j^{(N)} \psi_j^{(N)}(r), & R_i + h_1 + \cdots + h_{N-1} &\le r \le R_0 \quad \text{($N$th interval)}
+T_N(r) &= \sum_{j=1}^n T_j^{(N)} \psi_j^{(N)}(r),\quad R_i + h_1 + \cdots + h_{N-1} &\le r \le R_0 \quad \text{($N$th interval)}
 \end{aligned}\tag{1.4.13}\]
 \bookfig{1.4.7}{(a) Linear approximation $T_e(r)$ of a function $T(r)$ over an element. (b) Quadratic approximation $T_e(r)$ of $T(r)$.}
 
@@ -366,4 +366,105 @@ Although the above examples illustrate the basic idea of the finite element meth
 \item There are three sources of error in a finite element solution: (a) those due to the approximation of the domain (this was the only error present in the first two examples); (b) those due to the approximation of the solution; and (c) those due to numerical computation (e.g., numerical integration and round-off errors in a computer). The estimation of these errors, in general, is not simple. However, under certain conditions, they can be estimated for an element and problem.
 
 \item The accuracy and convergence of the finite element solution depends on the differential equation, its integral form, and the element used. “Accuracy” refers to the difference between the exact solution and the finite element solution, while “convergence” refers to the accuracy as the number of elements in the mesh is increased.
+
+% Source PDF 35
+\origpage{23}%
+\bookfig{1.4.8}{Finite element discretization of a connecting rod and piston.}
+
+\item For time-dependent problems, a two-stage formulation is usually followed. In the first stage, the differential equations are approximated by the finite element method to obtain a set of ordinary differential equations in time. In the second, the differential equations in time are solved exactly or further approximated by either variational methods or finite difference methods to obtain algebraic equations, which are then solved for the nodal values (see Chapter~6).
+
+\item The desktop computers of today are more powerful than the supercomputers that existed when the finite element method was first implemented. Consequently, the analysis time is considerably reduced, provided the mesh used to model the problem is adequate (a finite element mesh of a connecting rod and piston is shown in Fig.~1.4.8). Even the automatic mesh generation programs cannot guarantee meshes that are free of irregularly shaped elements or have sufficient number of elements in a region containing high gradients in the solution, both of which result in loss of accuracy or, in the case of nonlinear problems, nonconvergence of solutions.
+
+\item Element-free methods that require no assembly (because there are no elements) are being developed. Such methods have applications in fracture mechanics and wave propagation problems where re-meshing is necessary.
 \end{enumerate}
+
+\subsection{A Brief Review of History and Recent Developments}
+
+The idea of representing a given domain as a collection of discrete parts is not unique to the finite element method. It was recorded that ancient mathematicians estimated the value of $\pi$ by noting that the perimeter of a polygon inscribed in a circle approximates the circumference of the latter. They predicted the value of $\pi$ to accuracy of almost 40 significant digits by representing the circle as a polygon of a finitely large number of sides (Reddy, 1978, 1993). In modern times, the idea found a home in aircraft structural analysis, where, for example, wings and fuselages are treated as assemblages of stringers, skins, and shear panels. In 1941, Hrenikoff [1941] introduced the so-called framework method in which a plane elastic medium was represented as a collection of bars and beams. The use of piecewise-continuous functions defined over a subdomain to approximate an unknown function can be found in the work of Courant (1943), who used an assemblage of triangular elements and the principle of minimum total potential energy to study the St. Venant torsion problem. Although certain key features of the finite element method can be found in
+% Source PDF 36
+\origpage{24}%
+the works of Hrenikoff (1941) and Courant (1943), its formal presentation is attributed to Turner, Clough, Martin, and Topp (1956) and Argyris and Kelsey (1960). The term “finite element” was first used by Clough (1960). Since its inception, the literature on finite element applications has grown exponentially, and today there are numerous journals that are primarily devoted to the theory and application of the method. Additional information on the history of the finite element method can be found in the review article by Babuska (1994) and in the early books on the finite element method [e.g., Zienkiewicz and Cheung (1967), Oden (1972), Strang and Fix (1973), and Oden and Reddy (1976)].
+
+In recent years, extensions and modifications of the finite element method have been proposed. These include the \emph{partition of unity method} (PUM) of Melenk and Babuska (1996), the \emph{h-p Cloud method} of Duarte and Oden (1996) and \emph{meshless methods} advanced by Belytschko and his colleagues (1996). All of these methods and numerous other methods not named here are very closely related.
+
+\section{The Present Study}
+
+This is a book on the finite element method and its application to linear problems in engineering and applied sciences. Most introductory finite element textbooks written for use in engineering schools are intended for students of solid and structural mechanics, and these introduce the method as an offspring of matrix methods of structural analysis. A few texts that treat the method as a variationally based technique leave the variational formulations and the associated methods of approximation to an appendix. The approach taken in this book is one in which the finite element method is introduced as a numerical technique of solving classes of problems, each class having a common mathematical structure in the form of governing differential equations. This approach makes the student understand the generality of the finite element method, irrespective of the student’s subject background. It also enables the student to see the mathematical structure common to various physical problems, and thereby to gain additional insight into various engineering problems.
+
+\section{Summary}
+
+Scientists and engineers develop conceptual and mathematical models of phenomena and systems that they wish to understand. The understanding may be used to develop and improve systems that contribute to human convenience and comfort. Mathematical models are developed using axioms or laws of nature that govern the phenomena. Mathematical models consist of algebraic, differential, and/or integral equations, which are often difficult to solve for the desired variables of the system for a variety of input parameters (called data), necessitating the use of numerical simulations of the phenomena.
+
+In a numerical simulation of physical processes, we employ a numerical method and computer to evaluate the mathematical model of the process. The finite element method is a powerful numerical method of solving algebraic, differential, and integral equations, and it is devised to study complex physical processes. The method is characterized by three features:
+\begin{enumerate}
+\item The domain of the problem is represented by a collection of simple subdomains, called finite elements. The collection of finite elements is called the finite element mesh.
+
+% Source PDF 37
+\origpage{25}%
+
+\item Over each finite element, the physical process is approximated by functions of the desired type (polynomials or otherwise), and algebraic equations relating physical quantities at selective points, called nodes, of the element are developed.
+
+\item The element equations are assembled using continuity and/or “balance” of physical quantities.
+\end{enumerate}
+
+In the finite element method, we seek an approximation $u_h$ of $u$ in the form
+\[u \approx u_h = \sum_{j=1}^n u_j \psi_j + \sum_{j=1}^m c_j \phi_j\]
+where $u_j$ are the values of $u_h$ at the element nodes, $\psi_j$ are the interpolation functions, $c_j$ are coefficients that are \emph{not} associated with nodes, and $\phi_j$ are the associated approximation functions. Direct substitution of such approximations into the governing differential equations does not always result, for an arbitrary choice of the data of the problem, in a necessary and sufficient number of equations for the undetermined coefficients $u_j$ and $c_j$. Therefore, a procedure whereby a necessary and sufficient number of equations can be obtained is needed. One such procedure is provided by a weighted-integral form of the governing differential equation. Chapter~2 is devoted to the study of weighted-integral formulations of differential equations and their solution by variational methods of approximation.
+
+There is only one method of finite elements that is characterized by the three features stated above. Of course, there can be more than one \emph{finite element model} of the same problem (i.e., governing equations). The type of model depends on the differential equations, methods used to derive the algebraic equations (i.e., the weighted-integral form used) for the undetermined coefficients over an element, and nature of the approximation functions used. Although the Ritz-Galerkin methods and polynomial approximations are used frequently to generate the finite element equations, any appropriate method and approximations can be used, in principle, to generate the algebraic equations. In this spirit, the collocation method, subdomain method, boundary integral methods, etc., can be used to generate the algebraic equations among discrete values of the primary and secondary variables (see Chapter~14).
+
+The basic theory of the finite element method can be found in more than three dozen textbooks. For the beginner, it is not necessary to consult any of the other books on the finite element method as the present book provides complete details of the method as applied to linear field problems, with examples drawn from fluid mechanics, heat transfer, and solid and structural mechanics.
+
+\backsection{Problems}
+
+\problem{1.1} Newton’s second law can be expressed as
+\[\mathbf{F} = m\mathbf{a} \tag{1}\]
+where $\mathbf{F}$ is the net force acting on the body, $m$ mass of the body, and $\mathbf{a}$ is the acceleration of the body in the direction of the net force. Use Eq. (1) to determine the mathematical model, i.e., governing equation, of a free-falling body. Consider only the forces due to gravity and the air resistance. Assume that the air resistance is linearly proportional to the velocity of the falling body.
+% Source PDF 38
+\origpage{26}%
+\problem{1.2} A cylindrical storage tank of diameter $D$ contains a liquid at depth (or head) $h(x, t)$. Liquid is supplied to the tank at a rate of $q_i$ ($\text{m}^3/\text{day}$) and drained at a rate of $q_0$ ($\text{m}^3/\text{day}$). Use the principle of conservation of mass to arrive at the governing equation of the flow problem.
+
+
+\problem{1.3} Consider the simple pendulum (Example~1.3.1). Write a computer program to numerically solve the nonlinear equation (1.2.3) using the Euler method. Tabulate the numerical results for two different time steps $\Delta t = 0.05$ and $\Delta t = 0.025$ along with the exact linear solution.
+
+
+\problem{1.4} An improvement of Euler's method is provided by Heun's method, which uses the average of the derivatives at the two ends of the interval to estimate the slope. Applied to the equation
+\[\frac{\dd u}{\dd t} = f(t, u) \tag{1}\]
+Heun's scheme has the form
+\[u_{i+1} = u_i + \frac{\Delta t}{2} \left[ f(t_i, u_i) + f(t_{i+1}, u_{i+1}^0) \right],\qquad u_{i+1}^0 = u_i + \Delta t f(t_i, u_i) \tag{2}\]
+Equation (2) is called the \emph{predictor} equation, and Eq. (1) is called the \emph{corrector} equation. Apply Heun's method to Eqs. (1.3.4) and obtain the numerical solution for $\Delta t = 0.05$.
+
+\backsection{References for Additional Reading}
+\begingroup\small\begin{enumerate}[nosep,leftmargin=2em]
+\item \emph{Research Directions in Computational Mechanics}, National Academy Press, Washington, DC, 1991.
+
+\item Argyris, J. H. and Kelsey, S., \emph{Energy Theorems and Structural Analysis}, Butterworth, London, 1960; first appeared in \emph{Aircraft Engineering}, \textbf{26}, 1954 and \textbf{27}, 1955.
+
+\item Babuska, I., “Courant Element: Before and After,” Krizek, M. and Neittaanmäki, P. (eds.), \emph{In Finite Element Methods: Fifty Years of the Courant Element}, Marcel Dekker, 1994.
+
+\item Belytschko, T., Krongauz, Y., Organ, D., Fleming, M., and Krysl, P., “Meshless Methods: An Overview and Recent Developments,” \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{139}, 3--47, 1996.
+
+\item Clough, R. W., “The Finite Element Method in Plane Stress Analysis,” \emph{Journal of Structures Division, ASCE, Proceedings of 2nd Conference on Electronic Computation}, 345--378, 1960.
+
+\item Courant, R., “Variational Methods for the Solution of Problems of Equilibrium and Vibrations,” \emph{Bulletin of the American Mathematical Society}, \textbf{49}, 1--23, 1943.
+
+\item Duarte, C. A. and Oden, J. T., “An $h$-$p$ Adaptive Method Using Clouds,” \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{139}, 237--262, 1996.
+
+\item Hrenikoff, A., “Solution of Problems in Elasticity by the Frame Work Method,” \emph{Journal of Applied Mechanics, Transactions of the ASME}, \textbf{8}, 169--175, 1941.
+
+\item Melenk, J. M. and Babuska, I., “The Partition of Unity Finite Element Method: Basic Theory and Applications,” \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{139}, 289--314, 1996.
+
+\item Oden, J. T., \emph{Finite Elements of Nonlinear Continua}, McGraw-Hill, New York, 1972.
+
+\item Oden, J. T. and Reddy, J. N., \emph{An Introduction to the Mathematical Theory of Finite Elements}, John Wiley, New York, 1976.
+
+\item Reddy, J. N., “The Finite Element Method: A Child of the Computer Age,” \emph{Sooner Shamrock} (engineering student magazine at the University of Oklahoma), 23--26, Fall 1978.
+
+\item Reddy, J. N., \emph{An Introduction to the Finite Element Method}, 2nd ed., McGraw-Hill, New York, 1993 (see Chapter~1).
+
+\item Strang, G. and Fix, G., \emph{An Analysis of the Finite Element Method}, Prentice Hall, Englewood Cliffs, NJ, 1973.
+
+\item Turner, M. J., Clough, R. W., Martin, H. C., and Topp, L. J., “Stiffness and Deflection Analysis of Complex Structures,” \emph{Journal of Aeronautical Science}, \textbf{23}, 805--823, 1956.
+
+\item Zienkiewicz, O. C. and Cheung, Y. K., \emph{The Finite Element Method in Structural and Continuum Mechanics}, McGraw-Hill, London, 1967.
+\end{enumerate}\endgroup
