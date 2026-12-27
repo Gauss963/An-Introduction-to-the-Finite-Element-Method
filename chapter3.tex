@@ -774,6 +774,7 @@ A few remarks are in order on the steps described for the model equation.
 \textbf{Remark 3.} The finite element equations (3.2.33b) are derived for the linear operator equation
 \[A(u) = f, \quad \text{where} \quad A = -\frac{\dd}{\dd x} \left( a \frac{\dd}{\dd x} \right) + c\tag{3.3.1}\]
 Hence, they are valid for any physical problem that is described by the operator equation $A(u) = f$ or its special cases. One need only interpret the quantities appropriately. Examples of problems described by this operator are listed in Table~3.2.1. Thus, a computer program written for the finite element analysis of (3.2.1) can be used to analyze any of the problems in Table~3.2.1. Also, note that the data $a = a(x)$, $c = c(x)$, and $f = f(x)$ can be different in different elements.
+
 % Source PDF 154
 \origpage{142}%
 \textbf{Remark 4.} Integration of the element matrices in (3.2.31b) can be implemented on a computer using numerical integration. When these integrals are algebraically complicated, we have no other choice but numerical integration (see Chapter~7).
@@ -832,6 +833,7 @@ Equations of the type (3.3.5a) can also be derived for discrete systems (as oppo
 which are the same as (3.3.5a), with $u_1^e = u(x_e)$ and $u_2^e = u(x_{e+1})$. Note that no explicit approximation of $u(x)$ itself is assumed in writing (3.3.6a) and (3.3.6b), but the fact that we used values of the function from two consecutive points to define its slope implies that we assumed a linear approximation of the function. Thus, to compute the value of $u$ at a point other than the nodes (or mesh points), linear interpolation must be used.
 
 \textbf{Remark 9.} For the model problem considered, the element matrices $[K^e]$ in (3.2.31b) are symmetric: $K_{ij}^e = K_{ji}^e$. This enables one to compute $K_{ij}^e$ ($i = 1, 2, \dots, n$) for $j \leq i$ only. In other words, we need compute only the diagonal terms and the upper or lower diagonal terms. Because of the symmetry of the element matrices, the assembled global matrix will also be symmetric. Thus, we need to store only the upper triangle, including the diagonal, of the assembled matrix in a finite element computer program. Another property characteristic of the finite element method is the \emph{sparseness} of the assembled matrix. Since $K_{ij} = 0$, if global nodes $I$ and $J$ do not belong to the same finite element, the global coefficient matrix is \emph{banded}, i.e., all coefficients beyond a certain distance from the diagonal are zero. The maximum of the distances between the diagonal element, including the latter, of a row and the last nonzero coefficient in that row is called the \emph{half-bandwidth}. When a matrix is banded and symmetric, we need to store only entries in the upper or lower band of the matrix. Equation solvers written for the solution of banded symmetric equations are available for use in such cases (see Chapter~7 for additional discussion). The symmetry of the coefficient matrix depends on the type of the differential equation, its variational form, and the numbering of the finite element equations. The sparseness of the matrix is a result of the finite element interpolation functions, which have nonzero values only over an element of the domain (i.e., so-called “compactness” property of the approximation functions).
+
 % Source PDF 157
 \origpage{145}%
 \textbf{Remark 10.} The balance (or “equilibrium”) of the secondary variables $Q_i^e$ at the interelement boundaries is expressed by (3.2.43). This amounts to imposing the condition that the secondary variable $adu/\dd x$ at the node, where $u$ is the actual solution, be continuous. However, this does not imply continuity of $adu_h^e/\dd x$, where $u_h^e$ is the finite element solution. Thus, we have
@@ -872,3 +874,204 @@ Although this procedure, known as the \emph{direct stiffness method} in structur
 \subsection{Model Equation}
 
 The equations governing physical processes in a cylindrical geometry are described analytically in terms of cylindrical coordinates (see Fig.~3.4.1; also see Fig.~1.4.5). When the geometry, loading, and boundary conditions are independent of the circumferential direction (i.e., $\theta$-coordinate in Fig.~3.4.1), the problem is said to be axisymmetric and the governing equations become two-dimensional in terms of $r$ and $z$. The equations are functions of only
+% Source PDF 159
+\origpage{147}%
+the radial coordinate $r$ if the problem geometry and data are independent of $z$. Here, we consider a model second-order equation in a single variable and formulate its finite element model.
+
+\bookfig{3.4.1}{Volume element and computational domain of an axisymmetric problem.}
+
+Consider the differential equation [an analogue of (3.2.1)]
+\[-\frac{1}{r} \frac{\dd}{\dd r} \left[ a(r) \frac{\dd u}{\dd r} \right] = f(r) \quad \text{for } R_i < r < R_0\tag{3.4.1}\]
+where $r$ is the radial coordinate, $a$ and $f$ are known functions of $r$, and $u$ is the dependent variable. Such equations arise, for example, in connection with radial heat flow in a long circular cylinder of inner radius $R_i$ and outer radius $R_0$. The radially symmetric conditions require that both $a = kr$ ($k$ is the conductivity) and $f$ (internal heat generation) be functions of only $r$. Since the cylinder is long, the temperature distribution at any section along its length (except perhaps at the ends) is the same, and it is sufficient to consider any cross section away from the ends, i.e., the problem is reduced from a three-dimensional problem to a two-dimensional one. Since $a$ and $f$ are independent of the circumferential direction $\theta$, the temperature distribution along any radial line is the same, reducing the two-dimensional problem to a one-dimensional one, as described by (3.4.1).
+
+\subsection{Weak Form}
+
+In developing the weak form of (3.4.1), we multiply it with a weight function $w(r)$ and integrate over the volume of the cylinder of unit length (see Fig.~3.4.1)
+\[\begin{aligned} 0 &= \int_V w \left[ -\frac{1}{r} \frac{\dd}{\dd r} \left( a \frac{\dd u}{\dd r} \right) - f \right] \dd v \\ &= \int_0^1 \int_0^{2\pi} \int_{r_a}^{r_b} w \left[ -\frac{1}{r} \frac{\dd}{\dd r} \left( a \frac{\dd u}{\dd r} \right) - f \right] r \dd r \dd \theta \dd z \\ &= 2\pi \int_{r_a}^{r_b} w \left[ -\frac{1}{r} \frac{\dd}{\dd r} \left( a \frac{\dd u}{\dd r} \right) - f \right] r \dd r \end{aligned}\tag{3.4.2}\]
+% Source PDF 160
+\origpage{148}%
+where $(r_a, r_b)$ is the domain of a typical element along the radial direction. Next, we carry out the remaining two steps of the weak formulation:
+\[\begin{aligned} 0 &= 2\pi \int_{r_a}^{r_b} \left( a \frac{\dd w}{\dd r} \frac{\dd u}{\dd r} - r w f \right) \dd r - 2\pi \left[ w a \frac{\dd u}{\dd r} \right]_{r_a}^{r_b} \\ 0 &= 2\pi \int_{r_a}^{r_b} \left( a \frac{\dd w}{\dd r} \frac{\dd u}{\dd r} - r w f \right) \dd r - w(r_a) Q_1^e - w(r_b) Q_2^e \end{aligned}\tag{3.4.3a}\]
+where
+\[Q_1^e \equiv -2\pi \left( a \frac{\dd u}{\dd r} \right) \Big|_{r_a}, \quad Q_2^e \equiv 2\pi \left( a \frac{\dd u}{\dd r} \right) \Big|_{r_b}\tag{3.4.3b}\]
+\subsection{Finite Element Model}
+
+The finite element model is obtained by substituting the approximation
+\[u(r) \approx \sum_{j=1}^n u_j^e \psi_j^e(r)\tag{3.4.4}\]
+and $w = \psi_1, \psi_2, \dots, \psi_n$ into (3.4.3a). The finite-element model is given by
+\[[K^e]\{u^e\} = \{f^e\} + \{Q^e\}\tag{3.4.5a}\]
+where
+\[K_{ij}^e = 2\pi \int_{r_a}^{r_b} a \frac{\dd \psi_i^e}{\dd r} \frac{\dd \psi_j^e}{\dd r} \dd r, \quad f_i^e = 2\pi \int_{r_a}^{r_b} \psi_i^e f r \dd r\tag{3.4.5b}\]
+and $\psi_i^e$ are the interpolation functions expressed in terms of the radial coordinate $r$. For example, the linear interpolation functions are of the form $(h_e = r_b - r_a)$ [see Eq. (3.2.17)]
+\[\psi_1^e(r) = \frac{r_b - r}{h_e}, \quad \psi_2^e(r) = \frac{r - r_a}{h_e}\tag{3.4.6}\]
+The explicit forms of the coefficients $K_{ij}^e$ and $f_i^e$ for $a = a_e r$ and $f = f_e$ are given below ($r_a$ denotes the global coordinate of node 1 of the element).
+
+\topic{Linear Element}
+\[[K^e] = \frac{2\pi a_e}{h_e} (r_a + \frac{1}{2} h_e) \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}, \quad \{f^e\} = \frac{2\pi f_e h_e}{6} \begin{Bmatrix}3r_a+h_e\\3r_a+2h_e\end{Bmatrix}\tag{3.4.7}\]
+\topic{Quadratic Element}
+\[\begin{aligned} [K^e] &= \frac{2\pi a_e}{6h_e} \begin{bmatrix} 3h_e + 14r_a & -(4h_e + 16r_a) & h_e + 2r_a \\ -(4h_e + 16r_a) & 16h_e + 32r_a & -(12h_e + 16r_a) \\ h_e + 2r_a & -(12h_e + 16r_a) & 11h_e + 14r_a \end{bmatrix} \\ \{f^e\} &= \frac{2\pi f_e h_e}{6} \begin{Bmatrix}r_a\\4r_a+2h_e\\r_a+h_e\end{Bmatrix} \end{aligned}\tag{3.4.8}\]
+% Source PDF 161
+\origpage{149}%
+\examplehead{3.4.1}{}
+Equation (3.4.1) governs, for example, temperature distribution $u(r)$ in a \emph{long} solid cylindrical bar of radius $R$ and thermal conductivity $k$ (i.e., $a(r) = rk$) that is heated by the passage of an electric current, which generates heat energy $f_0$. Heat is dissipated from the surface of the bar by convection into the surrounding medium at an ambient temperature of $u_\infty$. We wish to determine the temperature distribution as a function of the radial distance. The boundary conditions for this case are
+\[\frac{\dd u}{\dd r} = 0 \text{ at } r = 0 \text{ (symmetry), } k \frac{\dd u}{\dd r} + \beta(u - u_\infty) = 0 \text{ at } r = R_0 \text{ (convection)}\tag{3.4.9}\]
+Let us consider the following data for numerical computations:
+\[\begin{gathered}R = 0.05 \text{ m, } k = 40 \text{ W/(m} \cdot ^\circ\text{C), } f_0 = 4 \times 10^6 \text{ W/m}^3,\\ \beta = 400 \text{ W/(m}^2 \cdot ^\circ\text{C), } u_\infty = 20^\circ\text{C}\end{gathered}\tag{3.4.10}\]
+For the uniform mesh of four linear elements ($h = 0.0125 \text{ m}$), we have (omitting the common factor $2\pi$) the following coefficient matrices.
+
+\textbf{Element 1.} ($r_a = 0$ and $r_b = h$):
+\[[K^1] = \frac{40}{2} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}, \quad \{f^1\} = \frac{4 \times 10^6 (0.0125)^2}{6} \begin{Bmatrix} 1 \\ 2 \end{Bmatrix}\]
+\textbf{Element 2.} ($r_a = h$ and $r_b = 2h$):
+\[[K^2] = \frac{40}{2} \begin{bmatrix} 3 & -3 \\ -3 & 3 \end{bmatrix}, \quad \{f^2\} = \frac{4 \times 10^6 (0.0125)^2}{6} \begin{Bmatrix} 4 \\ 5 \end{Bmatrix}\]
+\textbf{Element 3.} ($r_a = 2h$ and $r_b = 3h$):
+\[[K^3] = \frac{40}{2} \begin{bmatrix} 5 & -5 \\ -5 & 5 \end{bmatrix}, \quad \{f^3\} = \frac{4 \times 10^6 (0.0125)^2}{6} \begin{Bmatrix} 7 \\ 8 \end{Bmatrix}\]
+\textbf{Element 4.} ($r_a = 3h$ and $r_b = 4h$):
+\[[K^2] = \frac{40}{2} \begin{bmatrix} 7 & -7 \\ -7 & 7 \end{bmatrix}, \quad \{f^4\} = \frac{4 \times 10^6 (0.0125)^2}{6} \begin{Bmatrix} 10 \\ 11 \end{Bmatrix}\]
+The assembled equations are
+{\small\setlength{\arraycolsep}{2.8pt}\[\begin{bmatrix} 20 & -20 & 0 & 0 & 0 \\ -20 & 80 & -60 & 0 & 0 \\ 0 & -60 & 160 & -100 & 0 \\ 0 & 0 & -100 & 240 & -140 \\ 0 & 0 & 0 & -140 & 140 \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \end{Bmatrix} = 104.166 \begin{Bmatrix} 1 \\ 6 \\ 12 \\ 18 \\ 11 \end{Bmatrix} + \begin{Bmatrix} Q_1^1 \\ Q_2^1 + Q_1^2 \\ Q_2^2 + Q_1^3 \\ Q_2^3 + Q_1^4 \\ Q_2^4 \end{Bmatrix}\]}
+% Source PDF 162
+\origpage{150}%
+The boundary and balance conditions require
+{\small \[Q_1^1 = 0, \; Q_2^1 + Q_1^2 = 0, \; Q_2^2 + Q_1^3 = 0, \; Q_2^3 + Q_1^4 = 0, \; Q_2^4 = -R_0\beta(U_5 - u_\infty) = -20(U_5 - 20)\]}
+The condensed equations are (here, no equations are eliminated)
+{\small\setlength{\arraycolsep}{3pt}\[\begin{bmatrix} 20 & -20 & 0 & 0 & 0 \\ -20 & 80 & -60 & 0 & 0 \\ 0 & -60 & 160 & -100 & 0 \\ 0 & 0 & -100 & 240 & -140 \\ 0 & 0 & 0 & -140 & 160 \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \end{Bmatrix} = 104.166 \begin{Bmatrix} 1 \\ 6 \\ 12 \\ 18 \\ 11 \end{Bmatrix} + \begin{Bmatrix} 0 \\ 0 \\ 0 \\ 0 \\ 400 \end{Bmatrix}\]}
+The solution of these equations (with the help of a computer) is
+\[U_1 = 334.68, \quad U_2 = 329.47, \quad U_3 = 317.32, \quad U_4 = 297.53, \quad U_5 = 270.00\]
+The uniform mesh of two quadratic elements yields the nodal values
+\[U_1 = 332.50, \quad U_2 = 328.59, \quad U_3 = 316.87, \quad U_4 = 297.34, \quad U_5 = 270.00\]
+which coincide with the exact solution at the nodes
+\[u(r) = u_\infty + \frac{f_0 R_0}{2\beta} + \frac{f_0 R_0^2}{4k} \left( 1 - \frac{r^2}{R_0^2} \right)\tag{3.4.11}\]
+\section{Summary}
+
+A systematic study of the steps involved in the finite element formulation of a model second-order differential equation in single variable is presented. The basic steps of the formulation and analysis of a typical equation are outlined in Table~3.1.1. The model equation is representative of the equations arising in various fields of engineering (see Table~3.2.1). Couple of numerical examples are presented to illustrate the steps in the finite element analysis of second-order differential equations. Additional examples, especially those arising in heat transfer, fluid mechanics, and solid mechanics will be presented in Chapter~4.
+
+The finite element model is developed following three steps:
+\begin{enumerate}
+\item Weak (or variational) formulation of the differential equation over an element.
+
+\item Finite element interpolation of the primary variables of the weak formulation.
+
+\item Finite element model (i.e., a set of algebraic equations relating the “primary” and “secondary” variables) development over a typical element.
+\end{enumerate}
+
+The weak formulation itself involves a three-step procedure, which enables identification of primary and secondary variables. The primary variables are required to be continuous throughout the domain, including the nodes at which elements are connected. The secondary variables are included in the weak form. The finite element interpolation functions have been developed systematically on the basis of continuity, completeness, and linear independence. The finite element model has been developed by substituting appropriate interpolation of the primary variable into the weak form of the differential equation.
+% Source PDF 163
+\origpage{151}%
+\backsection{Problems}
+
+For Problems 3.1--3.4, carry out the following tasks:
+
+\begin{enumerate}[label=(\alph*)]\item Develop the \emph{weak forms} of the given differential equation(s) over a typical finite element, which is a geometric subdomain located between $x = x_a$ and $x = x_b$. Note that there are no “specified” boundary conditions at the element level. Therefore, in going from Step 2 to Step 3 of the weak-form development, one must identify the secondary variable(s) at the two ends of the domain by some symbols (like $Q_1^e$ and $Q_2^e$ for the first problem) and complete the weak form.
+
+\item Assume an approximation(s) of the form
+\[u(x) = \sum_{j=1}^n u_j^e \psi_j^e(x) \tag{1}\]
+where $u$ is a primary variable of the formulation, $\psi_j^e(x)$ are the interpolation functions, and $u_j^e$ are the values of the primary variable(s) at the $j$th node of the element. Substitute the expression in (1) for the primary variable and $\psi_i^e$ for the weight function into the weak form(s) and derive the finite element model. Be sure to define all coefficients of the model in terms of the problem data and $\psi_i^e$.
+
+\end{enumerate}
+\problem{3.1} Develop the weak form and the finite element model of the following differential equation over an element:
+\[-\frac{\dd}{\dd x} \left( a \frac{\dd u}{\dd x} \right) + \frac{\dd^2}{\dd x^2} \left( b \frac{\dd^2 u}{\dd x^2} \right) + cu = f \quad \text{for } x_a < x < x_b\]
+where $a$, $b$, $c$, and $f$ are known functions of position $x$. Ensure that the element coefficient matrix $[K^e]$ is symmetric. What is the nature of the interpolation functions for the problem?
+
+\problem{3.2} Construct the weak form and the finite element model of the differential equation
+\[-\frac{\dd}{\dd x} \left( a \frac{\dd u}{\dd x} \right) - b \frac{\dd u}{\dd x} = f \quad \text{for } 0 < x < L\]
+over a typical element $\Omega_e = (x_a, x_b)$. Here $a$, $b$, and $f$ are known functions of $x$, and $u$ is the dependent variable. The natural boundary condition should \emph{not} involve the function $b(x)$. What type of interpolation functions may be used for $u$?
+
+\problem{3.3} Develop the weak forms of the following pair of coupled second-order differential equations over a typical element $(x_a, x_b)$:
+\[-\frac{\dd}{\dd x} \left[ a(x) \left( u + \frac{\dd v}{\dd x} \right) \right] = f(x) \tag{1a}\]
+\[-\frac{\dd}{\dd x} \left( b(x) \frac{\dd u}{\dd x} \right) + a(x) \left( u + \frac{\dd v}{\dd x} \right) = q(x) \tag{1b}\]
+where $u$ and $v$ are the dependent variables, and $a$, $b$, $f$, and $q$ are known functions of $x$. Also identify the primary and secondary variables of the formulation.
+
+\problem{3.4} Consider the following weak forms of a pair of coupled differential equations:
+\[0 = \int_{x_a}^{x_b} \left( \frac{\dd w_1}{\dd x} \frac{\dd v}{\dd x} - w_1 f \right) \dd x - P_a w_1(x_a) - P_b w_1(x_b) \tag{1a}\]
+\[0 = \int_{x_a}^{x_b} \left( \frac{\dd w_2}{\dd x} \frac{\dd u}{\dd x} + c w_2 v - w_2 q \right) \dd x - Q_a w_2(x_a) - Q_b w_2(x_b) \tag{1b}\]
+% Source PDF 164
+\origpage{152}%
+where $c(x)$ is a known function, $w_1$ and $w_2$ are weight functions, $u$ and $v$ are dependent variables (primary variables), and $P_a$, $P_b$, $Q_a$, and $Q_b$ are the secondary variables of the formulation. Use the finite element approximations of the form
+\[u(x) = \sum_{j=1}^m u_j^e \psi_j^e(x), \quad v(x) = \sum_{j=1}^n v_j^e \varphi_j^e(x) \tag{2}\]
+and $w_1 = \psi_i$ and $w_2 = \varphi_i$ and derive the finite element equations from the weak forms. The finite element equations should be in the form
+\[0 = \sum_{j=1}^m K_{ij}^{11} u_j^e + \sum_{j=1}^n K_{ij}^{12} v_j^e - F_i^1 \tag{3a}\]
+\[0 = \sum_{j=1}^m K_{ij}^{21} u_j^e + \sum_{j=1}^n K_{ij}^{22} v_j^e - F_i^2 \tag{3b}\]
+Define the coefficients $K_{ij}^{11}$, $K_{ij}^{12}$, $K_{ij}^{21}$, $K_{ij}^{22}$, $F_i^1$, and $F_i^2$ in terms of the interpolation functions, known data, and secondary variables.
+
+\problem{3.5} Derive the Lagrange cubic interpolation functions for a four-node (one-dimensional) element (with equally spaced nodes) using the alternative procedure based on interpolation properties (3.2.18a) and (3.2.18b). Use the local coordinate $\bar{x}$ for simplicity.
+
+\problem{3.6} Evaluate the element matrices [$K^{11}$], [$K^{12}$], and [$K^{22}$] for the linear interpolation of $u(x)$ and $v(x)$ in Problem 3.4.
+
+\problem{3.7} Evaluate the following coefficient matrices and source vector using the linear Lagrange interpolation functions:
+\[K_{ij}^e = \int_{x_a}^{x_b} (a_0^e + a_1^e x) \frac{\dd \psi_i^e}{\dd x} \frac{\dd \psi_j^e}{\dd x} \dd x, \quad M_{ij}^e = \int_{x_a}^{x_b} (c_0^e + c_1^e x) \psi_i^e \psi_j^e \dd x\]
+\[f_i^e = \int_{x_a}^{x_b} (f_0^e + f_1^e x) \psi_i^e \dd x\]
+where $a_0^e$, $a_1^e$, $c_0^e$, $c_1^e$, $f_0^e$, and $f_1^e$ are constants.
+
+\problem{3.8} (Heat transfer in a rod) The governing differential equation and convection boundary condition are of the form:
+\[-\frac{\dd^2\theta}{\dd x^2} + c\theta = 0, \quad 0 < x < L \tag{1}\]
+\[\theta(0) = T_0 - T_\infty, \quad \left[ k \frac{\dd \theta}{\dd x} + \beta\theta \right]_{x=L} = 0 \tag{2}\]
+where $\theta = T - T_\infty$, $c = \beta P / (Ak)$, $\beta$ is the heat transfer coefficient, $P$ is the perimeter, $A$ is the area of cross section, and $k$ is the conductivity. For a mesh of two linear elements (of equal length), give (a) the boundary conditions on the nodal variables (primary as well as secondary variables) and (b) the final condensed finite element equations for the unknowns (both primary and secondary nodal variables). Use the following data: $T_0 = 120^\circ\text{C}$, $T_\infty = 20^\circ\text{C}$, $L = 0.25\text{ m}$, $c = 256$, $\beta = 64$, and $k = 50$ (with proper units).
+
+\problem{3.9} (Axial deformation of a bar) The governing differential equation is of the form ($E$ and $A$ are constant):
+\[-\frac{\dd}{\dd x} \left[ EA \frac{\dd u}{\dd x} \right] = 0, \quad 0 < x < L \tag{1}\]
+% Source PDF 165
+\origpage{153}%
+For the minimum number of linear elements, give (a) the boundary conditions on the nodal variables (primary as well as secondary variables) and (b) the final condensed finite element equations for the unknowns.
+
+\bookfig{P3.9}{}
+
+\problem{3.10} Resolve the problem in Example~3.2.1 using the uniform mesh of three linear finite elements.
+
+\noindent\emph{Answer:} $U_2 = -0.02999$, $U_3 = -0.04257$, $(Q_1^1)_{\mathrm{def}} = 0.08998$, $(Q_2^3)_{\mathrm{def}} = 0.12771$.
+
+\problem{3.11} Solve the differential equation in Example~3.2.1 for the mixed boundary conditions
+\[u(0) = 0, \quad \left( \frac{\dd u}{\dd x} \right) \Big|_{x=1} = 1\]
+Use the uniform mesh of three linear elements. The exact solution is
+\[u(x) = \frac{2 \cos(1-x) - \sin x}{\cos(1)} + x^2 - 2\]
+\noindent\emph{Answer:} $U_2 = 0.4134$, $U_3 = 0.7958$, $U_4 = 1.1420$, $(Q_1^1)_{\mathrm{def}} = -1.2402$.
+
+\problem{3.12} Solve the differential equation in Example~3.2.1 for the \emph{natural} (or Neumann) boundary conditions
+\[\left( \frac{\dd u}{\dd x} \right) \Big|_{x=0} = 1, \quad \left( \frac{\dd u}{\dd x} \right) \Big|_{x=1} = 0\]
+Use the uniform mesh of three linear finite elements to solve the problem. Verify your solution with the analytical solution
+\[u(x) = \frac{\cos(1-x) + 2 \cos x}{\sin(1)} + x^2 - 2\]
+\noindent\emph{Answer:} $U_1 = 1.0280$, $U_2 = 1.3002$, $U_4 = 1.4447$, $U_5 = 1.4821$.
+
+\problem{3.13} Solve the problem described by the following equations
+\[-\frac{\dd^2 u}{\dd x^2} = \cos \pi x, \quad 0 < x < 1; \quad u(0) = 0, \quad u(1) = 0\]
+Use the uniform mesh of three linear elements to solve the problem and compare against the exact solution
+\[u(x) = \frac{1}{\pi^2} (\cos \pi x + 2x - 1)\]
+% Source PDF 166
+\origpage{154}%
+\problem{3.14} Solve the differential equation in Problem 3.13 using the mixed boundary conditions
+\[u(0) = 0, \quad \left( \frac{\dd u}{\dd x} \right) \Big|_{x=1} = 0\]
+Use the uniform mesh of three linear elements to solve the problem and compare against the exact solution
+\[u(x) = \frac{1}{\pi^2} (\cos \pi x - 1)\]
+\problem{3.15} Solve the differential equation in Problem 3.13 using the Neumann boundary conditions
+\[\left( \frac{\dd u}{\dd x} \right) \Big|_{x=0} = 0, \quad \left( \frac{\dd u}{\dd x} \right) \Big|_{x=1} = 0\]
+Use the uniform mesh of three linear elements to solve the problem and compare against the exact solution
+\[u(x) = \frac{\cos \pi x}{\pi^2}\]
+\textbf{Note:} For Neumann boundary conditions, none of the primary dependent variables are specified, and therefore the solution can be determined within an arbitrary constant for this equation (i.e., when the \emph{cu} term is not present, the coefficient matrix is singular and cannot be inverted). In such cases, one of the $U_i$ should be set equal to a constant to remove the “rigid-body” mode (i.e., to determine the arbitrary constant in the solution).
+
+\backsection{References for Additional Reading}
+\begin{enumerate}
+\item Crandall, S. H., \emph{Engineering Analysis}, McGraw-Hill, New York, 1956.
+
+\item Holman, J. P., \emph{Heat Transfer}, 7th ed., McGraw-Hill, New York, 1990.
+
+\item Kreith, F. and Bohn, M. S., \emph{Principles of Heat Transfer}, 5th ed., West Publishing Company, St. Paul, MN, 1993.
+
+\item Mikhlin, S. G., \emph{Variational Methods in Mathematical Physics}, Pergamon Press, New York, 1964.
+
+\item Mikhlin, S. G., \emph{The Numerical Performance of Variational Methods}, Wolters-Noordhoff, Groningen, 1971.
+
+\item Oden, J. T. and Carey, G. F., \emph{Finite Elements. Mathematical Aspects. Volume IV}, Prentice-Hall, Englewood Cliffs, NJ, 1983.
+
+\item Oden, J. T. and Reddy, J. N., \emph{Variational Methods in Theoretical Mechanics}, Springer-Verlag, New York, 1976; 2d ed., 1983.
+
+\item Özisik, M. N., \emph{Heat Conduction}, 2nd ed., John Wiley, New York, 1993.
+
+\item Reddy, J. N., \emph{Energy Principles and Variational Methods in Applied Mechanics}, 2nd ed., John Wiley, New York, 2002.
+
+\item Reddy, J. N., \emph{Applied Functional Analysis and Variational Methods in Engineering}, McGraw-Hill, New York, 1986; Krieger, Melbourne, FL., 1991.
+
+\item Reddy, J. N. and Rasmussen, M. L., \emph{Advanced Engineering Analysis}, John Wiley, New York, 1982; Krieger, Melbourne, FL., 1990.
+
+\item Reddy, J. N., \emph{An Introduction to Nonlinear Finite Element Analysis}, Oxford University Press, Oxford, UK, 2004.
+
+\item Rektorys, K., \emph{Variational Methods in Mathematics, Science and Engineering}, Reidel, Boston, 1977.
+\end{enumerate}

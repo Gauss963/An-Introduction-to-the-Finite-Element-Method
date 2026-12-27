@@ -1,0 +1,201 @@
+% Source PDF 167
+\chapter{Second-Order Differential Equations in One Dimension: Applications}
+\origpage{155}%
+\section{Preliminary Comments}
+
+In Chapter~3 we developed weak forms and finite element models of continuum problems described by a fairly general second-order differential equation. For discrete systems, such as a network of springs or electrical circuits, no differential equations exist and the weak form concept is not applicable. Therefore, an alternate approach based on the laws of physics must be used to develop finite element models (i.e., relations between the cause and effect) of such systems. Physical principles can also be used to develop finite element models of continuum problems (as discussed in Remark 7 of Chapter~3) but the approach cannot be used to derive finite element models with higher-order approximation of the field variable.
+
+The objective of this chapter is two-fold. First, we derive finite element models of some typical discrete systems. Finite element models of discrete systems are developed using physical laws familiar to most engineering and applied science majors, and the approach requires no concept of weak form. Second, we present numerical examples of application of finite element models developed for both discrete systems and continuum systems. We will consider several examples to illustrate the steps involved in the finite element analysis of one-dimensional second-order differential equations arising in heat transfer, fluid mechanics, and solid mechanics. The examples presented here make use of the element equations already developed in Chapter~3. While the notation used for the dependent variables, independent coordinates, and data of problems from field to field is different, the reader should keep the common mathematical structure in mind and not get confused with the change of notation from problem to problem and field to field.
+% Source PDF 168
+\origpage{156}%
+\section{Discrete Systems}
+
+\subsection{Linear Elastic Spring}
+
+A linear elastic spring is a discrete element (i.e., not a continuum) whose load-displacement relationship can be expressed as
+\[F = k\delta\tag{4.2.1}\]
+where $F$ is the force (N) at the right end, $\delta$ is the displacement (m) of the right end of the spring relative to the left end in the direction of the force, and $k$ is the constant known as the \emph{spring constant} (N/m). The spring constant depends on the elastic modulus, area of cross section, and number of turns in the coil of the spring. Often a spring is used to characterize the elastic behavior of complex physical systems.
+
+A relationship between the end forces ($F_1^e, F_2^e$) and end displacements ($\delta_1^e, \delta_2^e$) of a typical spring element [see Fig.~4.2.1(a)] can be developed as discussed in Remark 7 for a bar element. The force $F_1^e$ at node 1 is equal to the spring constant multiplied by the relative displacement of node 1 with respect to node 2, $\delta_1^e - \delta_2^e$:
+\[F_1^e = k_e(\delta_1^e - \delta_2^e) = k_e\delta_1^e - k_e\delta_2^e\]
+Similarly, the force at node 2 is equal to
+\[F_2^e = k_e(\delta_2^e - \delta_1^e) = -k_e\delta_1^e + k_e\delta_2^e\]
+Note that the force equilibrium, $F_1^e + F_2^e = 0$, is automatically satisfied. The above equations can be written in matrix form as
+\[k_e \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} \begin{Bmatrix} \delta_1^e \\ \delta_2^e \end{Bmatrix} = \begin{Bmatrix} F_1^e \\ F_2^e \end{Bmatrix}\tag{4.2.2}\]
+Equation (4.2.2) is applicable to any spring element whose force-displacement relation is linear. Thus a typical spring in a network of springs of different spring constants obey Eq. (4.2.2).
+
+\examplehead{4.2.1}{}
+Consider the spring assemblage shown in Fig.~4.2.1(b). We wish to determine the displacement of the rigid block and forces in the springs. Assume that the rigid block is required to remain vertical (i.e., no tilting from its vertical position). Since the rigid block must remain vertical, all points on it will move horizontally by the same amount; hence, all global nodes on the block must have the same node number, say 2. Each spring in the assemblage has the same force-displacement relationship as in Eq. (4.2.2), except that element number will be different for different elements.
+
+The three elements are connected at node 2 through the rigid block. Hence, the continuity and equilibrium conditions at node 2 require
+\[\delta_2^{(1)} = \delta_1^{(2)} = \delta_1^{(3)} = U_2\tag{4.2.3a}\]
+\[F_2^{(1)} + F_1^{(2)} + F_1^{(3)} = F_2\tag{4.2.3b}\]
+% Source PDF 169
+\origpage{157}%
+The equilibrium condition (4.2.3b) suggests that we must add the second equation of element 1, the first equation of element 2, and the first equation of element 3 together to replace the sum of three unknowns forces $F_2^{(1)} + F_1^{(2)} + F_1^{(3)}$ with the known force $F_2$. Thus, we have four equations: the first equation of element 1, the sum of the three equations stated above, the second equation of element 2, and the second equation of element 3:
+\[\begin{aligned}
+ k_1 U_1 - k_1 U_2 &= F_1 \\
+ -k_1 U_1 + (k_1 + k_2 + k_3) U_2 - k_2 U_3 - k_3 U_4 &= F_2 \\
+ -k_2 U_2 + k_2 U_3 &= F_3 \\
+ -k_3 U_2 + k_3 U_4 &= F_4 
+ \end{aligned}\tag{4.2.4a}\]
+\bookfig{4.2.1}{(a) A spring finite element. (b) Three-spring assemblage.}
+% Source PDF 170
+\origpage{158}%
+In matrix form, the above equations can be expressed as
+\[\begin{bmatrix} k_1 & -k_1 & 0 & 0 \\ -k_1 & k_1 + k_2 + k_3 & -k_2 & -k_3 \\ 0 & -k_2 & k_2 & 0 \\ 0 & -k_3 & 0 & k_3 \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \end{Bmatrix} = \begin{Bmatrix} F_1 \\ F_2 \\ F_3 \\ F_4 \end{Bmatrix}\tag{4.2.4b}\]
+Next, we identify the boundary conditions and impose them on Eq. (4.2.4b). From Fig.~4.2.1, it is clear that the displacements of nodes 1, 3, and 4 are zero, and the force at node 2 is specified to be $P$:
+\[U_1 = U_3 = U_4 = 0, \quad F_2 = P\tag{4.2.5}\]
+Thus, there are four unknowns ($F_1 = F_1^{(1)}$, $U_2$, $F_3 = F_2^{(2)}$, $F_4 = F_2^{(3)}$) and four equations. Using the second equation in (4.2.4a), we determine $U_2$ (condensed equation for the displacement)
+\[(k_1 + k_2 + k_3)U_2 = P \text{ or } U_2 = \frac{P}{k_1 + k_2 + k_3}\tag{4.2.6}\]
+The forces $F_1$, $F_3$, and $F_4$ can be calculated using equations 1, 3, and 4 of (4.2.4a). The condensed equations for forces are
+\[\begin{aligned} F_1 &= F_1^{(1)} = -k_1 U_2 = -\frac{Pk_1}{k_1 + k_2 + k_3} \\ F_3 &= F_2^{(2)} = -k_2 U_2 = -\frac{Pk_2}{k_1 + k_2 + k_3} \\ F_4 &= F_2^{(3)} = -k_3 U_2 = -\frac{Pk_3}{k_1 + k_2 + k_3} \end{aligned}\tag{4.2.7}\]
+\subsection{Torsion of Circular Shafts}
+
+Another problem that can be directly formulated as a discrete element is the torsion of circular shafts. From a course on mechanics of deformable solids, the angle of twist $\theta$ of a constant cross-section circular cylindrical member is related to the torque $T$ (about the axis of the member) by [see Fig.~4.2.2(a)]
+\[T = \frac{GJ}{L}\theta\tag{4.2.8}\]
+where $J$ is the polar moment of area, $L$ is the length, and $G$ is the shear modulus of the material of the shaft. The above equation can be used to write a relationship between the end torques ($T_1^e$, $T_2^e$) and the end twists ($\theta_1^e$, $\theta_2^e$) of a circular cylindrical member of length $h_e$ [see Fig.~4.2.2(b)]:
+\[T_1^e = \frac{G_e J_e}{h_e} (\theta_1^e - \theta_2^e), \quad T_2^e = \frac{G_e J_e}{h_e} (\theta_2^e - \theta_1^e)\]
+% Source PDF 171
+\origpage{159}%
+\bookfig{4.2.2}{Torsion of a circular shaft.}
+
+or
+\[\frac{G_e J_e}{h_e} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} \begin{Bmatrix}\theta_1^e\\\theta_2^e\end{Bmatrix} = \begin{Bmatrix} T_1^e \\ T_2^e \end{Bmatrix}\tag{4.2.9}\]
+\subsection{Electrical Resistor Circuits}
+
+There is a direct analogy between a network of mechanical springs and a direct current electric resistor network. Ohm's law provides the relationship between flow of electric current $I$ (amperes) through an ideal resistor and voltage drop $V$ (volts) between the ends of the resistor
+\[V = IR\tag{4.2.10}\]
+where $R$ denotes the electric resistance (ohms) of the wire.
+
+\emph{Kirchhoff's voltage rule} states that the algebraic sum of the voltage changes in any loop must be equal to zero. Applied to a single resistor, the rule gives [see Fig.~4.2.3(a)]
+\[I_1^e R_e + V_2^e - V_1^e = 0, \quad I_2^e R_e + V_1^e - V_2^e = 0\]
+\bookfig{4.2.3}{(a) Direct current electric element (current flows from high to low voltage). (b) A resistor circuit. (c) Finite element mesh of the resistor circuit.}
+% Source PDF 172
+\origpage{160}%
+or in matrix form
+\[\frac{1}{R_e} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} \begin{Bmatrix} V_1^e \\ V_2^e \end{Bmatrix} = \begin{Bmatrix} I_1^e \\ I_2^e \end{Bmatrix}\tag{4.2.11}\]
+Thus, once again we have the same form of relationship between voltages and currents as in the case of springs. The quantity $1/R_e$ is known as the \emph{electrical conductance}.
+
+The assembly of resistor equations is based on the following rules:
+\begin{enumerate}
+\item Voltage is single-valued.
+
+\item \emph{Kirchhoff current rule}: The sum of all currents entering a node is equal to zero.
+\end{enumerate}
+
+\examplehead{4.2.2}{}
+Consider the resistor circuit shown in Fig.~4.2.3(b). We wish to determine the currents in the loops and voltage at the nodes. The element numbering, element node numbering, and global node numbering are indicated in Fig.~4.2.3(c). The element node numbering is important in assembling the element equations. From the element notation indicated in Fig.~4.2.3(a), it is clear that current flows from node 1 to node 2 of the element. The element node numbering in Fig.~4.2.3(c) indicates the assumed direction of the currents.
+
+The assembled coefficient matrix is given by
+{\small\setlength{\arraycolsep}{2.3pt}\renewcommand{\arraystretch}{1.32}
+\[\begin{aligned}
+[K]&=\left[\begin{array}{cccccc}
+\overset{\scriptstyle1}{K_{11}^1}&\overset{\scriptstyle2}{K_{12}^1}&\overset{\scriptstyle3}0&\overset{\scriptstyle4}0&\overset{\scriptstyle5}0&\overset{\scriptstyle6}0\\
+ &K_{22}^1+K_{22}^2+K_{22}^5&K_{21}^2&0&K_{21}^5&0\\
+ &&K_{11}^2+K_{22}^3&K_{21}^3&0&0\\
+ &&&K_{11}^3+K_{11}^4&K_{12}^4&0\\
+ \text{symm.}&&&&K_{22}^4+K_{11}^5+K_{11}^6&K_{12}^6\\
+ &&&&&K_{22}^6
+\end{array}\right]\begin{array}{c}\vphantom{\overset{1}{K_{11}^1}}1\\2\\3\\4\\5\\6\end{array}\\[6pt]
+&=\begin{bmatrix}
+0.2&-0.2&0&0&0&0\\
+&0.2+0.1+0.1&-0.1&0&-0.1&0\\
+&&0.1+0.2&-0.2&0&0\\
+&&&0.2+0.0667&-0.0667&0\\
+\text{symm.}&&&&0.0667+0.1+0.05&-0.05\\
+&&&&&0.05
+\end{bmatrix}
+\end{aligned}\tag{4.2.12}\]}
+The boundary conditions are $V_1 = 200$ V and $V_6 = 0$ V. The condensed equations for the nodal voltages are obtained by omitting the first row and last row of the system, and then moving
+% Source PDF 173
+\origpage{161}%
+the terms involving $V_1$ and $V_6$ to the right. We obtain
+\[\begin{bmatrix} 0.4 & -0.1 & 0.0 & -0.1 \\ -0.1 & 0.3 & -0.2 & 0.0 \\ 0.0 & -0.2 & 0.2667 & -0.0667 \\ -0.1 & 0.0 & -0.0667 & 0.2167 \end{bmatrix} \begin{Bmatrix} V_2 \\ V_3 \\ V_4 \\ V_5 \end{Bmatrix} = \begin{Bmatrix} 0.2V_1 \\ 0 \\ 0 \\ 0.05V_6 \end{Bmatrix}\]
+The solution of these equations is given by (obtained with the aid of a computer)
+\[V_2 = 169.23 \text{ V}, V_3 = 153.85 \text{ V}, V_4 = 146.15 \text{ V}, V_5 = 123.08 \text{ V}\]
+The condensed equations for the unknown currents at nodes 1 and 6 can be calculated from equations 1 and 6 of the system. We have
+\[I_1^{(1)} = 0.2V_1 - 0.2V_2 = 40 - 33.846 = 6.154 \text{ A}\]
+\[I_2^{(6)} = -0.05V_5 + 0.05V_6 = -6.154 \text{ A}\]
+The negative sign on $I_2^{(6)}$ indicates that the current is flowing out of global node 6.
+
+The currents through each element can be calculated using the element equations (4.2.11). For example, the nodal currents in resistor 5 are given by
+\[\begin{Bmatrix} I_1^{(5)} \\ I_2^{(5)} \end{Bmatrix} = \begin{bmatrix} 0.1 & -0.1 \\ -0.1 & 0.1 \end{bmatrix} \begin{Bmatrix} 123.08 \\ 169.23 \end{Bmatrix} = \begin{Bmatrix} -4.615 \\ 4.615 \end{Bmatrix}\]
+which indicates that the net current flow in resistor 5 is from its node 2 to node 1 (or global node 2 to global node 5), and its value is 4.615 amps (which is the same as 6.154 -- 1.539). The finite element solutions for the voltages and currents are shown in Figure 4.2.4.
+
+\bookfig{4.2.4}{The solution for currents and voltages obtained with the finite element method.}
+
+\subsection{Fluid Flow through Pipes}
+
+Another example of a discrete element is provided by steady, fully developed, flows of viscous incompressible fluids through circular pipes. The velocity of fully developed laminar
+% Source PDF 174
+\origpage{162}%
+flow of viscous fluids through circular pipes is given by
+\[v_x = -\frac{1}{4\mu} \frac{\dd P}{\dd x} \left[ 1 - \left( \frac{2r}{d} \right)^2 \right]\tag{4.2.13a}\]
+where $\dd P/\dd x$ is the pressure gradient, $d$ is the diameter of the pipe, and $\mu$ is the viscosity of the fluid [see Fig.~4.2.5(a)]. The volume rate of flow, $Q$, is obtained by integrating $v_x$ over the pipe cross section. Thus, the relationship between $Q$ and the pressure gradient $\dd P/\dd x$ is given by the equation
+\[Q = -\frac{\pi d^4}{128\mu} \frac{\dd P}{\dd x}\tag{4.2.13b}\]
+The negative sign indicates that the flow is in the direction of negative pressure gradient.
+
+\bookfig{4.2.5}{Flow of viscous fluids through pipes.}
+
+Equation (4.2.13b) can be used to develop a relationship between the nodal values of the volume rate of flow, $(Q_1^e, Q_2^e)$ and the pressure, $(P_1^e, P_2^e)$, of a pipe element of length $h_e$ and diameter $d_e$. The volume rate of flow entering node 1 is given by [see Fig.~4.2.5(b)]
+\[Q_1^e = -\frac{\pi d_e^4}{128\mu h_e} (P_2^e - P_1^e)\]
+Similarly, the volume rate of flow entering node 2 is
+\[Q_2^e = -\frac{\pi d^4}{128\mu h_e} (P_1^e - P_2^e)\]
+Thus, we have
+\[\frac{\pi d^4}{128\mu h_e} \left[ \begin{array}{cc} 1 & -1 \\ -1 & 1 \end{array} \right] \left\{ \begin{array}{c} P_1^e \\ P_2^e \end{array} \right\} = \left\{ \begin{array}{c} Q_1^e \\ Q_2^e \end{array} \right\}\tag{4.2.14}\]
+The constant, $R_e = 128\mu h_e / \pi d_e^4$ is called the \emph{pipe resistance}, in analogy with the electrical resistance [see Eq. (4.2.11)].
+
+\section{Heat Transfer}
+
+\subsection{Governing Equations}
+
+The equations governing conduction heat transfer were discussed in Example~1.2.2. Here we briefly-review the pertinent equations for our use.
+
+% Source PDF 175
+\origpage{163}%
+The Fourier heat conduction law for one-dimensional systems states that the heat flow $q(x)$ is relate the temperature gradient $\partial T / \partial x$ by the relation (with heat flow in the positive direction of $x$)
+\[q = -kA \frac{\partial T}{\partial x}\tag{4.3.1}\]
+where $k$ is the thermal conductivity of the material, $A$ the cross-sectional area, and $T$ the temperature. The negative sign in (4.3.1) indicates that heat flows downhill on the temperature scale. The balance of energy requires that
+\[\frac{\partial}{\partial x} \left( kA \frac{\partial T}{\partial x} \right) + Ag = \rho c A \frac{\partial T}{\partial t}\tag{4.3.2}\]
+where $g$ is the heat energy generated per unit volume, $\rho$ is the density, $c$ is the specific heat of the material, and $t$ is time. Equation (4.3.2) governs the transient heat conduction in a slab or fin (i.e., a one-dimensional system) when the heat flow in the normal to the $x$-direction is zero. For a plane wall, we take $A = 1$.
+
+In the case of radially symmetric problems with cylindrical geometries, (4.3.2) takes a different form. Consider a long cylinder of inner radius $R_1$, outer radius $R_0$, and length $L$. When $L$ is very large compared with the diameter, it is assumed that heat flows in the radial direction $r$. The transient radially symmetric heat flow in a cylinder is governed by
+\[\frac{1}{r} \frac{\partial}{\partial r} \left( kr \frac{\partial T}{\partial r} \right) + g = \rho c \frac{\partial T}{\partial t}\tag{4.3.3}\]
+A cylindrical fuel element of a nuclear reactor, a current-carrying electrical wire, and a thick-walled circular tube provide examples of one-dimensional radial systems.
+
+The boundary conditions for heat conduction involve specifying either the temperature $T$ or the heat flow $Q$ at a point:
+\[T = T_0 \quad \text{or} \quad Q \equiv -kA \frac{\partial T}{\partial x} = Q_0\tag{4.3.4}\]
+It is known that when a heated surface is exposed to a cooling medium, such as air or liquid, the surface will cool faster. We say that the heat is convected away. The \emph{convection heat transfer} between the surface and the medium in contact is given by \emph{Newton's law of cooling}:
+\[Q = \beta A(T_s - T_\infty)\tag{4.3.5}\]
+where $T_s$ is the surface temperature, $T_\infty$ is the temperature of the surrounding medium, called the \emph{ambient temperature}; and $\beta$ is the \emph{convection heat transfer coefficient} or \emph{film conductance} (or film coefficient). The heat flow due to conduction and convection at a boundary point must be in balance with the applied flow $Q_0$:
+\[\pm kA \frac{\partial T}{\partial x} + \beta A(T - T_\infty) + Q_0 = 0\tag{4.3.6}\]
+The sign of the first term in (4.3.6) is negative when the heat flow is from the fluid at $T_\infty$ to the surface at the left end of the element, and it is positive when the heat flow is from the fluid at $T_\infty$ to the surface at the right end.
+
+% Source PDF 176
+\origpage{164}%
+Convection of heat from a surface to the surrounding fluid can be increased by attaching thin strips of conducting metal to the surface. The metal strips are called \emph{fins}. For a fin with heat flow along its length, heat can convect across the lateral surface of the fin [see Fig.~4.3.1(a)]. To account for the convection of heat through the surface, we must add the rate of heat loss by convection to the right-hand side of (4.3.2):
+\[\frac{\partial}{\partial x} \left( Ak \frac{\partial T}{\partial x} \right) + Aq = \rho c A \frac{\partial T}{\partial t} + P\beta(T - T_\infty)\tag{4.3.7a}\]
+where $P$ is the perimeter and $\beta$ is the film coefficient. Equation (4.3.7a) can be expressed in the alternative form
+\[\rho c A \frac{\partial T}{\partial t} - \frac{\partial}{\partial x} \left( k A \frac{\partial T}{\partial x} \right) + P\beta T = Ag + P\beta T_\infty\tag{4.3.7b}\]
+The units of various quantities (in metric system) are as follows:
+\begin{tabular}{cccc}
+$T$ & \textdegree{}C (celsius) & $k$ & W/(m · \textdegree{}C) \\
+
+$g$ & W/m\textsuperscript{3} & $\rho$ & kg/m\textsuperscript{3} \\
+
+$c$ & J/(kg · \textdegree{}C) & $\beta$ & W/(m\textsuperscript{2} · \textdegree{}C) \\
+\end{tabular}
+
+For a steady state, we set the time derivatives in (4.3.2), (4.3.3), (4.3.7a), and (4.3.7b) equal to zero. The steady-state equations for various one-dimensional systems are summarized below [see Fig.~4.3.1(b) and (c); see Eqs. (1.2.14) and (1.2.17)].
+
+\textbf{Plane Wall} [$Q = k(\dd T/\dd x)$]
+\[-\frac{\dd}{\dd x} \left( k \frac{\dd T}{\dd x} \right) = Ag\tag{4.3.8}\]
+\textbf{Fin} [$Q = kA(\dd T/\dd x)$]
+\[-\frac{\dd}{\dd x} \left( k A \frac{\dd T}{\dd x} \right) + cT = Ag + cT_\infty, \quad c = P\beta\tag{4.3.9}\]
+\textbf{Cylindrical System} [$Q = k(\dd T/\dd r)$]
+\[-\frac{1}{r} \frac{\dd}{\dd r} \left( kr \frac{\dd T}{\dd r} \right) = g(r)\tag{4.3.10}\]
+The essential and natural boundary conditions associated with these equations are of the form
+\[T = T_0, \quad Q + \beta A(T - T_\infty) + Q_0 = 0\]
+Equations (4.3.8)--(4.3.10) are a special case of the model equation (3.2.1) discussed in Section~3.2, with $a = kA$, $c = P\beta$, and $f \rightarrow Ag + P\beta T_\infty$. We immediately have the finite element model of Eqs. (4.3.8) and (4.3.9) from (3.2.31a) and (3.2.31b):
+\[[K^e][T^e] = \{f^e\} + \{Q^e\}\tag{4.3.11a}\]

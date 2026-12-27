@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small]
+\draw[support](-.72,-1.46)--(-.72,.21)--(.74,1.56)--(.74,-.11)--cycle;
+\draw[profile,fill=Light](0,.43)--(3.8,.43)arc(90:-90:.18 and .43)--(0,-.43)arc(270:90:.18 and .43);
+\draw[profile,fill=white](3.8,0)ellipse(.18 and .43);
+\draw[FieldTeal](-.16,-.16)--(3.8,0)--(4.46,-.64)node[right]{$\theta$};
+\draw[load,very thick](3.79,-.62)arc(270:77:.5 and .68)node[right]{$T$};
+\draw[Guide](1.83,.2)--(1.48,1.02)node[above]{$d,G$}
+ (0,-.48)--(0,-1.07)(3.8,-.72)--(3.8,-1.07);
+\draw[measure](0,-.9)--node[below]{$L$}(3.8,-.9);
+\node at(5.4,.25){$J=\dfrac{\pi d^4}{32}$};
+\draw[Guide](7.55,0)--(13.38,0);
+\draw[profile,fill=Light](8.41,.29)--(12.38,.29)arc(90:-90:.16 and .29)--(8.41,-.29)arc(270:90:.16 and .29);
+\draw[profile,fill=white](12.38,0)ellipse(.16 and .29);
+\foreach \x/\k in {8.41/1,12.38/2}{
+ \draw[load,very thick](\x,-.67)arc(270:61:.6 and .67);
+ \node at(\x,1.14){$T_\k^e,\theta_\k^e$};
+ \draw[Guide](\x,-.35)--(\x,-1.37);}
+\draw[measure](8.41,-1.1)--node[fill=white]{$h_e$}(12.38,-1.1);
+\node at(1.9,-1.9){(a)};\node at(10.4,-1.9){(b)};
+\end{tikzpicture}

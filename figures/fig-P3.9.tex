@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small]
+\path[support](-.5,-1.47)rectangle(0,1.47);
+\draw[Ink,very thick](0,-1.47)--(0,1.47);
+\foreach \x/\t/\d/\n/\l/\col in {0/3.96/4/Steel/12/BodyBlue,3.96/6.6/2.5/Aluminum/8/FieldTeal,6.6/9.9/2/Steel/10/BodyBlue}{
+ \draw[\col,fill=\col!14](\x,-.22*\d) rectangle (\t,.22*\d);
+ \node at ({(\x+\t)/2},0){\n};
+ \draw[Guide]({(\x+\t)/2},.22*\d)--++(-.56,{1.38-.22*\d})node[above]{$d=\d$ in.};
+ \draw[Guide](\t,-.22*\d)--(\t,-1.59);
+ \draw[measure](\x,-1.3)--node[fill=white,inner sep=2pt]{\l\ in.}(\t,-1.3);}
+\draw[load,very thick](9.9,0)--(11.2,0)node[right]{500 kips};
+\draw[load,very thick](7.55,0)--(6.6,0);
+\draw[ForceRed](7.55,0)--(9.24,1.06)node[right]{200 kips};
+\node[align=left]at(8.86,-2.14){Steel, $E_s=30\times10^6$ psi\\Aluminum, $E_a=10\times10^6$ psi};
+\end{tikzpicture}

@@ -129,7 +129,22 @@ for i in [155,156]:page(i,vectors)
 block(837,839,lambda s:re.sub('(?<![a-zA-Z])l(?![a-zA-Z])','I',s))
 edit(158,('$Q_8$','$Q$s'),('cases','Bmatrix'),(r'\Phi_j',r'\Phi_J'),('U_j','U_J'),('j=1','J=1'))
 page(158,lambda s:re.sub(r'\\\[.*?\\\]',lambda m:r'{\small '+m[0]+'}' if len(m[0])>175 else m[0],s))
+for i in (154,157):page(i,lambda s:'\n'+s)
+move(159,r'\bookfig{3.4.1}','problem.}',159,'Consider the differential')
+page(159,lambda s:re.sub(r'%\n+the radial','%\nthe radial',s))
+edit(160,('[u^e]',r'\{u^e\}'),('a = a_e$','a = a_e r$'),(r'\left\{ \frac{3r_a + h_e}{3r_a + 2h_e} \right\}',r'\begin{Bmatrix}3r_a+h_e\\3r_a+2h_e\end{Bmatrix}'),(r'\left\{ \frac{r_a}{4r_a + 2h_e} \right\}',r'\begin{Bmatrix}r_a\\4r_a+2h_e\\r_a+h_e\end{Bmatrix}'))
+line(903,lambda s:s.replace(r'\[',r'\[\begin{gathered}').replace(r', \beta',r',\\ \beta').replace(r'\tag',r'\end{gathered}\tag'))
+for n in (907,909,911,913):
+ line(n,lambda s:re.sub(r'\[(f\^\d)\]',r'\\{\1\\}',vectors(s)).replace('[K^4]', '[K^2]'))
+line(915,lambda s:r'{\small\setlength{\arraycolsep}{2.8pt}'+vectors(s).replace('Q_2^1 + Q_3^1','Q_2^1 + Q_1^2').replace('Q_2^2 + Q_3^1','Q_2^2 + Q_1^3').replace('Q_2^3 + Q_3^1','Q_2^3 + Q_1^4')+'}')
+line(919,lambda s:r'{\small '+s.replace('Q_3^1','Q_2^3').replace('Q_3^2','Q_2^4').replace('U_3','U_5').replace(r'\quad',r'\;')+'}')
+line(921,lambda s:r'{\small\setlength{\arraycolsep}{3pt}'+vectors(s)+'}')
+for i in range(163,167):
+ page(i,lambda s:re.sub(r'\\quad \((\d[a-z]?)\)(?=\\\])',r'\\tag{\1}',re.sub(r'^(3\.\d+) ',r'\\problem{\1} ',s,flags=re.M)).replace(r'\epsilon','e').replace('_{def}',r'_{\mathrm{def}}').replace('Answer:',r'\noindent\emph{Answer:}'))
+edit(163,('(a) Develop',r'\begin{enumerate}[label=(\alph*)]\item Develop'),('(b) Assume',r'\item Assume'),(r'\problem{3.1}',r'\end{enumerate}'+'\n'+r'\problem{3.1}'),(r'$\psi_j^e$ for the weight',r'$\psi_i^e$ for the weight'))
+edit(164,(r'w_1 = \psi_1',r'w_1 = \psi_i'),(r'w_2 = \varphi_1',r'w_2 = \varphi_i'),('(E and A','($E$ and $A$'))
+edit(165,('Figure P3.9',r'\bookfig{P3.9}{}'),('U_3 = 1.4821','U_5 = 1.4821'))
 for i in list(pages):
- if i>158:del pages[i]
+ if i>166:del pages[i]
 from finalize import finish
 finish()

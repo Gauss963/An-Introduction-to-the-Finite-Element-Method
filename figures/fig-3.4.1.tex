@@ -1,0 +1,42 @@
+\begin{tikzpicture}[font=\footnotesize]
+\fill[Light](-1.43,0)rectangle(1.43,2.94);
+\draw[profile](-1.43,0)--(-1.43,2.94)(1.43,0)--(1.43,2.94);
+\draw[profile,pattern=dots,pattern color=FieldTeal,even odd rule](0,0)ellipse(1.43 and .47)(0,0)ellipse(.61 and .2);
+\draw[profile,fill=Light](0,2.94)ellipse(1.43 and .47);
+\draw[profile,fill=white](0,2.94)ellipse(.61 and .2);
+\draw[guide](-.61,0)--(-.61,2.94)(.61,0)--(.61,2.94);
+\draw[axis](0,0)--(0,4.38)node[right]{$z$};
+\draw[axis](0,0)--(2.12,0)node[right]{$r$};
+\draw[load](.15,2.17)to[out=0,in=-90](1.72,2.84)node[above]{$\theta$};
+\begin{scope}[shift={(2.04,1.96)}]
+\draw[guide](0,0)--(.49,.79)(0,0)--(1.03,.46);
+\draw[profile](.49,.79)--(.49,1.49) (1.03,.46)--(1.03,1.16)
+ (.49,.79)to[bend left=10](1.03,.46)--(1.35,.62)--(1.35,1.32)
+ (.49,.79)--(.64,1.07)to[bend left=10](1.35,.62);
+\draw[profile,fill=Light](.49,1.49)to[bend left=10](1.03,1.16)--(1.35,1.32)to[bend right=10](.64,1.77)--cycle;
+\draw[measure](1.62,.62)--node[right]{$\dd z$}(1.62,1.32)
+ (1.13,.22)--(1.46,.385)node[right]{$\dd r$};
+\node at(.62,.5){$\dd\theta$};
+\node at(.92,-.31){$\dd v=r\,\dd\theta\,\dd r\,\dd z$};
+\end{scope}
+\node at(3,.85){$\Longrightarrow$};
+\begin{scope}[xshift=5cm]
+\draw[axis](0,0)--(0,4.38)node[right]{$z$};
+\draw[axis](0,0)--(2.12,0)node[right]{$r$};
+\draw[profile,fill=Light](.65,0)rectangle(1.72,2.94);
+\draw[FieldTeal,pattern=dots,pattern color=FieldTeal](.65,1.42)rectangle(1.72,1.68);
+\draw[Guide](.65,3)--(.65,3.38)(1.72,3)--(1.72,3.91);
+\draw[axis](0,3.29)--node[below]{$R_i$}(.65,3.29);
+\draw[axis](0,3.79)--node[above]{$R_0$}(1.72,3.79);
+\node at (2.43,1.55){$\Longrightarrow$};
+\end{scope}
+\begin{scope}[shift={(8.12,1.55)}]
+\draw[axis](0,0)--(4.46,0)node[right]{$r$};
+\draw[Guide](0,-1.15)--(0,1.18);
+\path[draw=FieldTeal,pattern=dots,pattern color=FieldTeal](.85,-.13)rectangle(3.74,.13);
+\draw[FieldTeal,very thick](2.01,0)node[dot]{}--(2.96,0)node[dot]{};
+\foreach \x/\y/\k/\side in {.85/.52/R_i/above,3.74/1.08/R_0/above,2.01/-.48/r_a/below,2.96/-1.02/r_b/below}{
+ \draw[Guide](\x,.15*\y)--(\x,1.16*\y);
+ \draw[axis](0,\y)--node[\side]{$\k$}(\x,\y);}
+\end{scope}
+\end{tikzpicture}

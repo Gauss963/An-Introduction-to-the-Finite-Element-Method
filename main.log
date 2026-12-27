@@ -1058,9 +1058,20 @@ Chapter 2.
 (figures/fig-2.4.3) [70] [71] [72] [73] [74] [75] [76] [77] (figures/fig-2.5.1)
 [78] [79] [80] [81] (figures/fig-2.5.2) [82] (figures/fig-2.5.3) [83] [84]
 [85] (figures/fig-2.5.4 (figures/fig-2.5.3)) [86] [87] [88] [89] [90] [91]
-[92] [93] [94] [95] [96] [97] [98]) (chapter3) (chapter4) [99] (main.aux
-(cover.aux))
+[92] [93] [94] [95] [96] [97] [98]) (chapter3 [99]
+Chapter 3.
+[100
+
+] [101] [102] (figures/fig-3.2.1) [103] (figures/fig-3.2.2) [104]
+(figures/fig-3.2.3) [105] [106] [107] [108] [109] [110] (figures/fig-3.2.4)
+[111] (figures/fig-3.2.5) [112] [113] (figures/fig-3.2.6) [114] [115] [116]
+[117] [118] (figures/fig-3.2.7) [119] [120] [121] (figures/fig-3.2.8) [122]
+(figures/fig-3.2.9) [123] [124] (figures/fig-3.2.10) [125] [126] [127] [128]
+[129] (figures/fig-3.2.11) [130] [131] [132] (figures/fig-3.2.12)
+(figures/fig-3.2.13) [133] [134] [135] [136] [137] [138] [139] [140]
+(figures/fig-3.4.1) [141] [142] [143] [144] [145] [146] (figures/fig-P3.9)
+[147] [148]) (chapter4) [149] (main.aux (cover.aux))
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: CB4062C0BD1AE2239F2BA37247A8A5E6;8507.
+(rerunfilecheck)             Checksum: 5ECAC128F86387E3B38783A428F7421F;11898.
  )
-Output written on main.xdv (109 pages, 2970900 bytes).
+Output written on main.xdv (159 pages, 4444372 bytes).
