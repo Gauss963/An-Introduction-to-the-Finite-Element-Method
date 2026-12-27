@@ -911,12 +911,11 @@ The associated quadratic functional is
 \[\begin{aligned} I(u) &= \frac{1}{2} \int_{\Omega} \left[ a_1 \left( \frac{\partial u}{\partial x} \right)^2 + a_2 \left( \frac{\partial u}{\partial y} \right)^2 + a_0 u^2 \right] \dd x \dd y \\ &\quad - \int_{\Omega} u f \dd x \dd y - \int_{\Gamma_2} \hat{g} u \dd s. \end{aligned}\tag{2.4.46c}\]
 In the case of transverse deflections of a membrane, $I(u)$ represents the total potential energy.
 
-As a specific example of the Poisson equation, consider steady heat conduction in a two-dimensional domain $\Omega$, enclosed by lines AB, BC, CD, DE, EF, FG, GH, and HA, as indicated
+As a specific example of the Poisson equation, consider steady heat conduction in a two-dimensional domain $\Omega$, enclosed by lines AB, BC, CD, DE, EF, FG, GH, and HA, as indicated in Fig.~2.4.3. The governing equation is
 % Source PDF 85
 \origpage{73}%
 \bookfig{2.4.3}{A two-dimensional heat transfer problem with a variety of boundary conditions.}
 
-in Fig.~2.4.3. The governing equation is
 \[-k \left( \frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} \right) = g_0 \quad \text{in } \Omega\tag{2.4.47}\]
 where $g_0$ is the uniform heat generation, $k$ is the conductivity of the isotropic material of the domain, and $T$ is the temperature. At the second step of the weak-form development, we have
 \[\begin{aligned}0 &= \int_{\Omega} \left[ k \left( \frac{\partial w}{\partial x} \frac{\partial T}{\partial x} + \frac{\partial w}{\partial y} \frac{\partial T}{\partial y} \right) - w g_0 \right] \dd x \dd y \\&\quad - \oint_{\Gamma} w k \left( \frac{\partial T}{\partial x} n_x + \frac{\partial T}{\partial y} n_y \right) \dd s\end{aligned}\tag{2.4.48}\]
@@ -994,7 +993,7 @@ In summary, the approximation functions $\phi_i(x)$ and $\phi_0(x)$ are required
 \begin{enumerate}
 \item (a) $\phi_i$ must be such that $B(\phi_i, \phi_j)$ is defined and nonzero, i.e., $\phi_i$ are sufficiently differentiable and integrable as required in the evaluation of $B(\phi_i, \phi_j)$.
 
-\item (b) $\phi_i$ must satisfy the homogeneous form of the specified essential boundary conditions of the problem.
+\noindent(b) $\phi_i$ must satisfy the homogeneous form of the specified essential boundary conditions of the problem.
 
 \item For any $N$, the set $\{\phi_i\}_{i=1}^N$ along with the columns (and rows) of $B(\phi_i, \phi_j)$ must be \emph{linearly independent}.
 
@@ -1015,3 +1014,642 @@ We consider two sets of boundary conditions:
 \[\text{Set 2: } u(0) = 0, \quad \left. \frac{\dd u}{\dd x} \right|_{x=1} = 1\tag{2.5.9}\]
 \textbf{Boundary Conditions Set 1.} The bilinear form and the linear functional associated with Eqs. (2.5.7) and (2.5.8) are [see (2.4.23c)]
 \[B(w, u) = \int_0^1 \left( \frac{\dd w}{\dd x} \frac{\dd u}{\dd x} - wu \right) \dd x, \quad l(w) = - \int_0^1 w x^2 \dd x\tag{2.5.10}\]
+% Source PDF 90
+\origpage{78}%
+and $K_{ij}$ and $F_j$ are given by
+\[K_{ij} = B(\phi_i, \phi_j) = \int_0^1 \left( \frac{d\phi_i}{\dd x} \frac{d\phi_j}{\dd x} - \phi_i \phi_j \right) \dd x, \quad l(\phi_i) = - \int_0^1 \phi_i x^2 \dd x\tag{2.5.11}\]
+The same result as in (2.5.11) can be obtained by minimizing the quadratic functional [set $a = 1, c = -1, f = -x^2, L = 1$, and $u(1) = 0$ in Eq. (2.4.24)]
+\[I(u) = \frac{1}{2} \int_0^1 \left[ \left( \frac{\dd u}{\dd x} \right)^2 - u^2 + 2x^2u \right] \dd x\]
+Substituting for $u \approx U_N$ from (2.5.3), with $\phi_0 = 0$, into the above functional, we obtain
+\[I(c_1, c_2, \dots, c_N) = \frac{1}{2} \int_0^1 \left[ \left( \sum_{j=1}^N c_j \frac{d\phi_j}{\dd x} \right)^2 - \left( \sum_{j=1}^N c_j \phi_j \right)^2 + 2x^2 \left( \sum_{j=1}^N c_j \phi_j \right) \right] \dd x\]
+The necessary condition for the minimum of $I$ is that
+\[\begin{aligned} \frac{\partial I}{\partial c_i} &= 0 = \int_0^1 \left[ \frac{d\phi_i}{\dd x} \left( \sum_{j=1}^N c_j \frac{d\phi_j}{\dd x} \right) - \phi_i \left( \sum_{j=1}^N c_j \phi_j \right) + \phi_i x^2 \right] \dd x \\ &= \sum_{j=1}^N \left[ \int_0^1 \left( \frac{d\phi_i}{\dd x} \frac{d\phi_j}{\dd x} - \phi_i \phi_j \right) \dd x \right] c_j + \int_0^1 \phi_i x^2 \dd x \\ &= \sum_{j=1}^N K_{ij} c_j - F_i \quad \text{for } i = 1, 2, \dots, N \end{aligned}\tag{2.5.12}\]
+Clearly, $K_{ij}$ and $F_j$ are the same as those defined in Eq. (2.5.11). Equations (2.5.12) hold for any choice of admissible approximation functions $\phi_i$.
+
+Next, we discuss the choice of $\phi_i$ and $\phi_0$. Since both boundary conditions $u(0) = u(1) = 0$ are homogeneous and of the essential type, we take $\phi_0 = 0$ and select $\phi_i$ in the $N$-parameter Ritz approximation to satisfy the conditions $\phi_i(0) = \phi_i(1) = 0$. Clearly, the function $(0 - x)(1 - x)$ vanishes at $x = 0$ and $x = 1$, and its first derivative is nonzero. Hence, we take $\phi_1 = x(1 - x)$. The next function in the sequence is obviously $\phi_2 = x^2(1 - x)$ (or $\phi_2 = x(1 - x)^2$). Thus, the following set of functions are admissible:
+\[\phi_1 = x(1 - x), \quad \phi_2 = x^2(1 - x), \dots, \quad \phi_i = x^i(1 - x), \dots, \quad \phi_N = x^N(1 - x)\tag{2.5.13}\]
+The approximation
+\[U_N = c_1 x(1 - x) + c_2 x^2(1 - x) + \dots + c_N x^N(1 - x)\tag{2.5.14a}\]
+is equivalent to
+\[U_N = \hat{c}_1 x(1 - x) + \hat{c}_2 x(1 - x)^2 + \dots + \hat{c}_N x(1 - x)^N\tag{2.5.14b}\]
+It should be noted that if we select, for example, the functions $\phi_1 = x^2(1 - x)$, $\phi_2 = x^3(1 - x)$, and so on [not including $x(1 - x)$], the completeness requirement is violated, because the set cannot be used to generate the linear term $x$ of the exact solution, if the solution has such a term. As a rule, we must start with the lowest-order admissible function and include all admissible, higher-order functions up to the desired degree.
+
+% Source PDF 91
+\origpage{79}%
+For the choice of approximation functions in (2.5.13), the matrix coefficients $K_{ij} = B(\phi_i, \phi_j)$ and vector coefficients $F_i = l(\phi_i)$ can be computed as follows:
+\[\begin{aligned} K_{ij} &= \int_0^1 \bigl[ [ix^{i-1} - (i+1)x^i][jx^{j-1} - (j+1)x^j] \\&\qquad - (x^i - x^{i+1})(x^j - x^{j+1}) \bigr] \dd x \\ &= \frac{2ij}{(i+j)[(i+j)^2 - 1]} - \frac{2}{(i+j+1)(i+j+2)(i+j+3)} \end{aligned}\tag{2.5.15a}\]
+\[F_i = - \int_0^1 x^2(x^i - x^{i+1})\dd x = - \frac{1}{(i+3)(i+4)}\tag{2.5.15b}\]
+for $i, j = 1, 2, \dots, N$. We consider the one-, two- and three-parameter approximations to illustrate how the Ritz solution converges to the exact solution of the problem.
+\[u(x) = \frac{\sin x + 2 \sin(1-x)}{\sin 1} + x^2 - 2\tag{2.5.16}\]
+For $N = 1$, we have
+\[K_{11} = \frac{3}{10}, \quad F_1 = -\frac{1}{20} \rightarrow c_1 = -\frac{1}{6} = -0.1667\]
+The one-parameter Ritz solution is given by
+\[U_1 = c_1 \phi_1 = -\frac{1}{6}(x - x^2)\]
+For $N = 2$, we have
+\[\frac{1}{420} \begin{bmatrix} 126 & 63 \\ 63 & 52 \end{bmatrix} \begin{Bmatrix} c_1 \\ c_2 \end{Bmatrix} = -\frac{1}{60} \begin{Bmatrix} 3 \\ 2 \end{Bmatrix}\]
+Solving the linear equations using Cramer's rule, we obtain
+\[c_1 = -\frac{10}{123} = -0.0813, \quad c_2 = -\frac{21}{123} = -0.1707\]
+The two-parameter Ritz solution is given by
+\[\begin{aligned} U_2 &= c_1 \phi_1 + c_2 \phi_2 = -\frac{10}{123}(x - x^2) - \frac{21}{123}(x^2 - x^3) \\ &= -0.0813x - 0.0894x^2 + 0.1707x^3 \end{aligned}\]
+For $N = 3$, we have
+\[\frac{1}{2520} \begin{bmatrix} 756 & 378 & 228 \\ 378 & 312 & 237 \\ 228 & 237 & 206 \end{bmatrix} \begin{Bmatrix} c_1 \\ c_2 \\ c_3 \end{Bmatrix} = -\frac{1}{420} \begin{Bmatrix} 21 \\ 14 \\ 10 \end{Bmatrix}\]
+Note that the previously computed coefficients $K_{ij}$ and $F_i$ for $i, j = 1, 2$ remain unchanged and we only need to compute $K_{3i}$, $i = 1, 2, 3$, and $F_3$. The solution of the above equations is
+\[c_1 = -0.0952, \quad c_2 = -0.1005, \quad c_3 = -0.0702\]
+% Source PDF 92
+\origpage{80}%
+\begin{table}[htbp]
+\centering\small
+\tabcap{2.5.1}{Comparison of the Ritz and exact solutions of the equation}
+\[-\frac{\dd^2u}{\dd x^2} - u + x^2 = 0 \text{ for } 0 < x < 1; \quad u(0) = u(1) = 0\]
+\par\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccccc@{}}
+\toprule
+\multicolumn{2}{c}{Ritz coefficients$^\dagger$} & $x$ & \multicolumn{3}{c}{Ritz solution, $-10u$} & \shortstack{Exact\\solution}\\
+\cmidrule(lr){4-6}
+&&& $N=1$ & $N=2$ & $N=3$ &\\
+\midrule
+$N=1$ & $c_1=-0.1667$ & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+ &  & 0.1 & 0.1500 & 0.0885 & 0.0954 & 0.0955 \\
+ &  & 0.2 & 0.2667 & 0.1847 & 0.1890 & 0.1890 \\
+$N=2$ & $c_1=-0.0813$ & 0.3 & 0.3500 & 0.2783 & 0.2766 & 0.2764 \\
+ & $c_2=-0.1707$ & 0.4 & 0.4000 & 0.3590 & 0.3520 & 0.3518 \\
+ &  & 0.5 & 0.4167 & 0.4167 & 0.4076 & 0.4076 \\
+$N=3$ & $c_1=-0.0952$ & 0.6 & 0.4000 & 0.4410 & 0.4340 & 0.4342 \\
+ & $c_2=-0.1005$ & 0.7 & 0.3500 & 0.4217 & 0.4200 & 0.4203 \\
+ & $c_3=-0.0702$ & 0.8 & 0.2667 & 0.3486 & 0.3529 & 0.3530 \\
+ &  & 0.9 & 0.1500 & 0.2115 & 0.2183 & 0.2182 \\
+ &  & 1.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize
+$^\dagger$The four-parameter Ritz solution coincides with the exact solution up to four decimal places.
+\end{table}
+
+The three-parameter Ritz solution is given by
+\[\begin{aligned} U_3 &= c_1\phi_1 + c_2\phi_2 + c_3\phi_3 \\ &= -0.0952(x - x^2) - 0.1005(x^2 - x^3) - 0.0702(x^3 - x^4) \\ &= -0.0952x - 0.0053x^2 + 0.0303x^3 + 0.0702x^4 \end{aligned}\]
+The values of the Ritz coefficients $c_i$, $i = 1, 2, \dots, N$ for various values of $N$ can be obtained by solving the matrix equation $[K]\{c\} = \{F\}$ with the coefficients of $K_{ij}$ and $F_i$ given by (2.5.15a) and (2.5.15b). The Ritz coefficients and a comparison of the Ritz solution with the exact solution (2.5.16) is presented in Table~2.5.1 and Fig.~2.5.1. If the exact solution (2.5.16) is expanded in a series in terms of powers of $x$, we note that it is an infinite series. However, the three-parameter Ritz solution is already a good approximation of the exact solution, as can be seen from Fig.~2.5.1 and Table~2.5.1.
+
+\textbf{Boundary Conditions Set 2.} For the second set of boundary conditions (2.5.9), the bilinear form is the same as that given in (2.5.10). The linear form is given by
+\[l(w) = - \int_0^1 w x^2 \dd x + w(1)\tag{2.5.17}\]
+Therefore, we have
+\[F_i = - \int_0^1 x^2 \phi_i \dd x + \phi_i(1)\tag{2.5.18}\]
+As for the approximation functions, $\phi_0$ is still zero and the $\phi_i$ must be selected to satisfy the condition $\phi_i(0) = 0$. Clearly, $\phi_1(x) = x$, $\phi_2 = x^2$, and so on meet the requirement. Thus, we have
+\[U_N = c_1x + c_2x^2 + \dots + c_ix^i + \dots + c_Nx^N\tag{2.5.19}\]
+% Source PDF 93
+\origpage{81}%
+\bookfig{2.5.1}{Comparison of the Ritz solution with the exact solution of Eqs. (2.5.7) and (2.5.8). The three-parameter Ritz solution and the exact solution do not differ on the scale of the plot.}
+
+The coefficients $K_{ij}$ and $F_i$ can be computed using
+\[K_{ij} = \int_0^1 (ijx^{i+j-2} - x^{i+j}) \dd x = \frac{ij}{i+j-1} - \frac{1}{i+j+1}\]
+\[F_i = - \int_0^1 x^{i+2} \dd x + 1 = -\frac{1}{i+3} + 1\tag{2.5.20}\]
+For example, for $N=2$ we have
+\[\frac{1}{60} \begin{bmatrix} 40 & 45 \\ 45 & 68 \end{bmatrix} \begin{Bmatrix} c_1 \\ c_2 \end{Bmatrix} = \frac{1}{20} \begin{Bmatrix} 15 \\ 16 \end{Bmatrix}\]
+Solving the linear equations using Cramer's rule, we obtain
+\[c_1 = \frac{180}{139} = 1.2950, \quad c_2 = -\frac{21}{139} = -0.1511\]
+The two-parameter Ritz solution is given by
+\[U_2 = c_1\phi_1 + c_2\phi_2 = 1.2950x - 0.1511x^2\]
+The exact solution for this case is
+\[u(x) = \frac{2 \cos(1-x) - \sin x}{\cos 1} + x^2 - 2\tag{2.5.21}\]
+A comparison of the Ritz solutions with the exact solution is presented in Table~2.5.2.
+% Source PDF 94
+\origpage{82}%
+\begin{table}[htbp]
+\centering\small
+\tabcap{2.5.2}{Comparison of the Ritz and exact solutions of the equation}
+\[-\frac{\dd^2u}{\dd x^2} - u + x^2 = 0 \text{ for } 0 < x < 1; \quad u(0) = 0, \quad \left( \frac{\dd u}{\dd x} \right) \Big|_{x=1} = 1\]
+\par\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccccc@{}}
+\toprule
+\multicolumn{2}{c}{Ritz coefficients$^\dagger$} & $x$ & \multicolumn{3}{c}{Ritz solution, $u$} & \shortstack{Exact\\solution}\\
+\cmidrule(lr){4-6}
+&&& $N=1$ & $N=2$ & $N=3$ &\\
+\midrule
+$N=1$ & $c_1=1.1250$ & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+ &  & 0.1 & 0.1125 & 0.1280 & 0.1271 & 0.1262 \\
+ &  & 0.2 & 0.2250 & 0.2530 & 0.2519 & 0.2513 \\
+$N=2$ & $c_1=1.2950$ & 0.3 & 0.3375 & 0.3749 & 0.3740 & 0.3742 \\
+ & $c_2=-0.1511$ & 0.4 & 0.4500 & 0.4938 & 0.4934 & 0.4944 \\
+ &  & 0.5 & 0.5625 & 0.6097 & 0.6099 & 0.6112 \\
+$N=3$ & $c_1=1.2831$ & 0.6 & 0.6750 & 0.7226 & 0.7234 & 0.7244 \\
+ & $c_2=-0.1142$ & 0.7 & 0.7875 & 0.8325 & 0.8337 & 0.8340 \\
+ & $c_3=-0.0246$ & 0.8 & 0.9000 & 0.9393 & 0.9407 & 0.9402 \\
+ &  & 0.9 & 1.0125 & 1.0431 & 1.0443 & 1.0433 \\
+ &  & 1.0 & 1.1250 & 1.1439 & 1.1442 & 1.1442 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize
+$^\dagger$The four-parameter Ritz solution coincides with the exact solution up to four decimal places.
+\end{table}
+
+\examplehead{2.5.2}{}
+Consider the problem of finding the transverse deflection of a cantilever beam under a uniform transverse load of intensity $q_0$ per unit length and subjected to point load $F_0$ and bending moment $M_0$ at the free end (see Example~2.4.2). The governing equations according to the Euler-Bernoulli beam theory are
+\[\frac{\dd^2}{\dd x^2} \left( EI \frac{\dd^2w}{\dd x^2} \right) - q_0 = 0 \quad \text{for} \quad \begin{cases} 0 < x < L \\ EI > 0 \end{cases}\tag{2.5.22}\]
+\[\begin{gathered}w(0) = \left( \frac{\dd w}{\dd x} \right) \Big|_{x=0} = 0, \\ \left( EI \frac{\dd^2w}{\dd x^2} \right) \Big|_{x=L} = -M_0, \quad \left[ \frac{\dd}{\dd x} \left( EI \frac{\dd^2w}{\dd x^2} \right) \right] \Big|_{x=L} = F_0\end{gathered}\tag{2.5.23}\]
+The weak form of (2.5.22) and (2.5.23) (which includes the specified NBC) was derived in Example~2.4.2, and is given by (2.4.30a).
+
+We now construct an $N$-parameter Ritz solution using the variational form, (2.4.30b). Since the specified EBCs $w(0) = 0$ and $(\dd w/\dd x)|_{x=0}$ are homogeneous, we set $\phi_0 = 0$. Next, we select algebraic approximation functions $\phi_i$ that satisfy the continuity conditions and homogeneous form of the specified EBCs. The lowest-order algebraic function that meets these conditions is $\phi_1 = x^2$. The next function in the sequence is $\phi_2 = x^3$. Thus, we have
+\[\phi_1 = x^2, \quad \phi_2 = x^3, \dots, \quad \phi_i = x^{i+1}, \dots, \quad \phi_N = x^{N+1}\tag{2.5.24}\]
+% Source PDF 95
+\origpage{83}%
+The $N$-parameter Ritz approximation is
+\[W_N(x) = \sum_{j=1}^N c_j \phi_j, \quad \phi_j = x^{j+1}\tag{2.5.25}\]
+Substituting (2.5.25) for $w$ and $v = \phi_i$ into (2.4.30a) with $c_f = 0$, we obtain
+\[[K]\{c\} = \{F\}\tag{2.5.26a}\]
+\[\begin{aligned} K_{ij} &= B(\phi_i, \phi_j) = \int_0^L EI(i+1) i x^{i-1} (j+1) j x^{j-1} \dd x \\ &= EI(L)^{i+j-1} \frac{ij(i+1)(j+1)}{(i+j-1)} \end{aligned}\tag{2.5.26b}\]
+\[\begin{aligned} F_i &= l(\phi_i) = \int_0^L q_0 x^{i+1} \dd x + (L)^{i+1} F_0 - (i+1)(L)^i M_0 \\ &= q_0 (L)^{i+2} \frac{1}{i+2} + (L)^{i+1} F_0 - (i+1)(L)^i M_0 \end{aligned}\tag{2.5.26c}\]
+For $N = 1$, Eq. (2.5.26a) gives
+\[c_1 = \left( \frac{q_0 L^4}{12EI} + \frac{F_0 L^3}{4EI} - \frac{M_0 L}{2EI} \right)\]
+and the one-parameter Ritz solution is
+\[W_1(x) = \left( \frac{q_0 L^4}{12EI} + \frac{F_0 L^3}{4EI} - \frac{M_0 L}{2EI} \right) \frac{x^2}{L^2}\]
+For $N = 2$, we have
+\[EI\begin{bmatrix}4L&6L^2\\6L^2&12L^3\end{bmatrix}
+\begin{Bmatrix}c_1\\c_2\end{Bmatrix}
+=\frac{q_0L^3}{12}\begin{Bmatrix}4\\3L\end{Bmatrix}
++F_0L^2\begin{Bmatrix}1\\L\end{Bmatrix}
+-M_0L\begin{Bmatrix}2\\3L\end{Bmatrix}\tag{2.5.27}\]
+Solving for $c_1$ and $c_2$, we obtain
+\[c_1 = \frac{1}{24EI} (5q_0 L^2 + 12F_0 L - 12M_0), \quad c_2 = -\frac{1}{12EI} (q_0 L + 2F_0)\]
+and solution (2.5.25) becomes
+\[W_2(x) = \frac{q_0 L^4}{24EI} \left( 5 \frac{x^2}{L^2} - 2 \frac{x^3}{L^3} \right) + \frac{F_0 L^3}{6EI} \left( 3 \frac{x^2}{L^2} - \frac{x^3}{L^3} \right) - \frac{M_0 L^2}{2EI} \frac{x^2}{L^2}\tag{2.5.28}\]
+For $N = 3$, we obtain the matrix equation
+{\small\[\setlength{\arraycolsep}{3pt}
+EI\begin{bmatrix}4&6L&8L^2\\6L&12L^2&18L^3\\8L^2&18L^2&\frac{144}{5}L^4\end{bmatrix}
+\begin{Bmatrix}c_1\\c_2\\c_3\end{Bmatrix}
+=\frac{q_0L^3}{60}\begin{Bmatrix}20\\15L\\12L^2\end{Bmatrix}
++F_0L^2\begin{Bmatrix}1\\L\\L^2\end{Bmatrix}
+-M_0L\begin{Bmatrix}2\\3L\\4L^2\end{Bmatrix}\tag{2.5.29}\]}
+The solution of these equations when substituted into (2.5.25) for $N = 3$, gives
+\[W_3(x) = \frac{q_0 L^4}{24EI} \frac{x^2}{L^2} \left( 6 - 4 \frac{x}{L} + \frac{x^2}{L^2} \right) + \frac{FL^3}{6EI} \left( 3 \frac{x^2}{L^2} - \frac{x^3}{L^3} \right) - \frac{M_0 L^2}{2EI} \frac{x^2}{L^2}\tag{2.5.30}\]
+% Source PDF 96
+\origpage{84}%
+which coincides with the exact solution of Eqs. (2.5.22) and (2.5.23). Note that the one-parameter solution is exact when the beam is subjected to end moment $M_0$ only; the two-parameter solution is exact when the beam is subjected to both $F_0$ and $M_0$. If we try to compute the four-parameter solution without knowing that the three-parameter solution is exact for a beam subjected to distributed load $q_0$, point load $F_0$, and bending moment $M_0$, the parameters $c_j$ ($j > 3$) will be zero.
+
+The next example deals with two-dimensional heat conduction in a square region. Note that the dependent variable, namely the temperature, is denoted by $T$, consistent with the standard notation used in heat transfer books.
+
+\examplehead{2.5.3}{}
+Consider the Poisson equation governing two-dimensional heat transfer in a square region
+\[-k \left( \frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} \right) = g_0 \quad \text{in} \quad \Omega = \{(x, y) : 0 < (x, y) < 1\}\tag{2.5.31}\]
+with the following boundary conditions:
+\[T = 0 \quad \text{on sides } x = 1 \quad \text{and} \quad y = 1\tag{2.5.32a}\]
+\[\frac{\partial T}{\partial n} = 0 \quad \text{on sides } x = 0 \quad \text{and} \quad y = 0\tag{2.5.32b}\]
+where $g_0$ is the rate of uniform heat generation in the region. Equation (2.5.31) is called Poisson's equation ($-k \nabla^2 T = g_0$).
+
+The variational problem is of the form (see Example~2.4.4; set $u = T$, $a_1 = a_2 = k$, $a_0 = 0$, and $f = g_0$)
+\[B(w, T) = l(w)\tag{2.5.33a}\]
+where the bilinear and linear functionals are
+\[\begin{aligned} B(w, T) &= \int_0^1 \int_0^1 k \left( \frac{\partial w}{\partial x} \frac{\partial T}{\partial x} + \frac{\partial w}{\partial y} \frac{\partial T}{\partial y} \right) \dd x \dd y \\ l(w) &= \int_0^1 \int_0^1 w g_0 \dd x \dd y \end{aligned}\tag{2.5.33b}\]
+We consider an $N$-parameter approximation of the form
+\[T_N = \sum_{i,j=1}^N c_{ij} \cos \alpha_i x \cos \alpha_j y, \quad \alpha_i = \frac{1}{2}(2i-1)\pi\tag{2.5.34}\]
+Note that (2.5.34) involves a double summation. Since the boundary conditions are homogeneous, we have $\phi_0 = 0$. Incidentally, $\phi_i$ also satisfies the natural boundary conditions of the
+% Source PDF 97
+\origpage{85}%
+problem but that is not necessary to be admissible. While the choice $\hat{\phi}_{ij} = \sin i \pi x \sin j\pi y$ meets the essential boundary conditions, $\hat{\phi}_{ij}$ is not complete because it cannot be used to generate the solution that \emph{does not} vanish on the sides $x = 0$ and $y = 0$. Hence, $\hat{\phi}_{ij}$ are not admissible.
+
+The coefficients $K_{ij}$ and $F_i$ can be computed by substituting (2.5.34) into (2.5.33b). Since the double Fourier series has two summations, we introduce the notation
+\[\begin{aligned} K_{(ij)(kl)} &= k \int_0^1 \int_0^1 [(\alpha_i \sin \alpha_i x \cos \alpha_j y)(\alpha_k \sin \alpha_k x \cos \alpha_l y) \\ &\quad + (\alpha_j \cos \alpha_i x \sin \alpha_j y)(\alpha_l \cos \alpha_k x \sin \alpha_l y)] \dd x \dd y \\ &= \begin{cases} 0 & \text{if } i \neq k \text{ or } j \neq l \\ \frac{1}{4}k(\alpha_i^2 + \alpha_j^2) & \text{if } i = k \text{ and } j = l \end{cases} \end{aligned}\tag{2.5.35a}\]
+\[F_{ij} = g_0 \int_0^1 \int_0^1 \cos \alpha_i x \cos \alpha_j y \dd x \dd y = \frac{g_0}{\alpha_i \alpha_j} \sin \alpha_i \sin \alpha_j\tag{2.5.35b}\]
+In evaluating the integrals, the following orthogonality conditions were used
+\[\begin{aligned} \int_0^1 \sin \alpha_i x \sin \alpha_j x \dd x &= \begin{cases} 0 & \text{if } i \neq j \\ \frac{1}{2} & \text{if } i = j \end{cases} \\ \int_0^1 \cos \alpha_i x \cos \alpha_j x \dd x &= \begin{cases} 0 & \text{if } i \neq j \\ \frac{1}{2} & \text{if } i = j \end{cases} \end{aligned}\]
+Owing to the diagonal form of the coefficient matrix (2.5.35a), we can readily solve for the coefficients $c_{ij}$:
+\[c_{ij} = \frac{F_{ij}}{K_{(ij)(ij)}} = \frac{4g_0}{k} \frac{\sin \alpha_i \sin \alpha_j}{(\alpha_i^2 + \alpha_j^2)\alpha_i \alpha_j}\tag{2.5.36}\]
+The one- and two-parameter Ritz solutions are (the one-parameter solution has one term but the two-parameter solution has four terms)
+\[T_1 = \frac{32g_0}{k\pi^4} \cos \frac{1}{2}\pi x \cos \frac{1}{2}\pi y\tag{2.5.37}\]
+\[\begin{aligned} T_2 &= \frac{g_0}{k} [0.3285 \cos \frac{1}{2}\pi x \cos \frac{1}{2}\pi y - 0.0219(\cos \frac{1}{2}\pi x \cos \frac{3}{2}\pi y \\ &\quad + \cos \frac{3}{2}\pi x \cos \frac{1}{2}\pi y) + 0.0041 \cos \frac{3}{2}\pi x \cos \frac{3}{2}\pi y] \end{aligned}\tag{2.5.38}\]
+If algebraic polynomials are to be used in the approximation of $T$, we can choose $\phi_1 = (1-x)(1-y)$ or $\phi_1 = (1-x^2)(1-y^2)$, both of which satisfy the (homogeneous) essential boundary conditions. However, the choice $\phi_1 = (1-x^2)(1-y^2)$ also meets the natural boundary conditions of the problem. The one-parameter Ritz solution for the choice $\phi_1 = (1-x^2)(1-y^2)$ is
+\[T_1(x, y) = \frac{5g_0}{16k} (1-x^2)(1-y^2)\tag{2.5.39}\]
+% Source PDF 98
+\origpage{86}%
+The exact solution of Eqs. (2.5.31), (2.5.32a), and (2.5.32b) is
+\[T(x, y) = \frac{g_0}{2k} \left[ (1 - y^2) + 4 \sum_{n=1}^{\infty} \frac{(-1)^n \cos \alpha_n y \cosh \alpha_n x}{\alpha_n^3 \cosh \alpha_n} \right]\tag{2.5.40}\]
+where $\alpha_n = \frac{1}{2}(2n - 1)\pi$. The Ritz solutions (2.5.37), (2.5.38), and (2.5.39) are compared with the exact solution (2.5.40) in Fig.~2.5.2. The analytical solution is evaluated using 50 terms of the series in Eq. (2.5.40).
+
+\bookfig{2.5.2}{Comparison of the Ritz solutions with the analytical solution of the Poisson equations (2.5.31), (2.5.32a) and (2.5.32b) in two dimensions.}
+
+The next example deals with an eigenvalue problem, namely axial vibration of a bar [see Example~2.3.4 and Reddy (2002)].
+
+\examplehead{2.5.4}{}
+Consider a uniform cross-section bar of length $L$, with the left end fixed and the right end connected to a rigid support via a linear elastic spring (with spring constant $k$), as shown in Fig.~2.5.3. We wish to determine the first two natural axial frequencies of the bar using the Ritz method.
+% Source PDF 99
+\origpage{87}%
+\bookfig{2.5.3}{A uniform bar with an end spring.}
+
+The starting point is to construct the Lagrangian function $L = K - (U + V)$ (see Section~2.3.6). The kinetic energy $K$ and the strain energy $U$ associated with the axial motion of a bar are
+\[K = \int_0^L \frac{\rho A}{2} \left( \frac{\partial u}{\partial t} \right)^2 \dd x, \quad U = \int_0^L \frac{EA}{2} \left( \frac{\partial u}{\partial x} \right)^2 \dd x + \frac{k}{2} [u(L, t)]^2\tag{2.5.41}\]
+For potential energy due to applied loads, $V = 0$.
+
+Substituting for $K$ and $U$ from Eq. (2.5.41) and $V = 0$ in Hamilton's principle (2.3.60), we obtain $[\delta u(x, t_1) = \delta u(x, t_2) = 0$ and $\delta u(0, t) = 0]$
+\[\begin{aligned} 0 &= \int_{t_1}^{t_2} \delta(K - U) \dd t \\ &= \int_{t_1}^{t_2} \delta \left\{ \frac{1}{2} \int_0^L \left[ \rho A \left( \frac{\partial u}{\partial t} \right)^2 - EA \left( \frac{\partial u}{\partial x} \right)^2 \right] \dd x - \frac{k}{2} [u(L, t)]^2 \right\} \dd t \\ &= \int_{t_1}^{t_2} \left[ \int_0^L \left( \rho A \frac{\partial u}{\partial t} \frac{\partial \delta u}{\partial t} - EA \frac{\partial u}{\partial x} \frac{\partial \delta u}{\partial x} \right) \dd x - ku(L, t) \delta u(L, t) \right] \dd t \\ &= \int_{t_1}^{t_2} \left[ \int_0^L \left( -\rho A \frac{\partial^2 u}{\partial t^2} \delta u - EA \frac{\partial u}{\partial x} \frac{\partial \delta u}{\partial x} \right) \dd x - ku(L, t) \delta u(L, t) \right] \dd t \end{aligned}\tag{2.5.42}\]
+The Euler-Lagrange equations associated with (2.5.42) are given by
+\[\begin{aligned} -\rho A \frac{\partial^2 u}{\partial t^2} + \frac{\partial}{\partial x} \left( EA \frac{\partial u}{\partial x} \right) &= 0, \quad 0 < x < L \\ \left[ \left( EA \frac{\partial u}{\partial x} \right) + ku(x, t) \right]_{x=L} &= 0 \end{aligned}\tag{2.5.43}\]
+Natural vibration is nothing but the periodic motion of the form
+\[u(x, t) = u_0(x) \e^{\ii \omega t}, \quad \ii = \sqrt{-1}\tag{2.5.44}\]
+where $\omega$ is the frequency of natural vibration and $u_0(x)$ is the amplitude. Substituting Eq. (2.5.44) into Eq. (2.5.42), we obtain
+\[0 = \int_0^L \left( \rho A \omega^2 u_0 \delta u_0 - EA \frac{\dd u_0}{\dd x} \frac{\dd \delta u_0}{\dd x} \right) \dd x - ku_0(L) \delta u_0(L)\tag{2.5.45}\]
+% Source PDF 100
+\origpage{88}%
+where $(\ii \omega)^2 = -\omega^2$, and $\int_{t_1}^{t_2} \e^{2\ii \omega t} \dd t$, being nonzero, is factored out. Equation (2.5.45) is the weak form of the equations governing natural vibration of a bar with left end fixed and the right end spring supported. The Euler equation and natural boundary condition associated with Eq. (2.5.45) are
+\[-\frac{\dd}{\dd x} \left( EA \frac{\dd u_0}{\dd x} \right) - \rho A\omega^2 u_0 = 0, \quad 0 < x < L\tag{2.5.46a}\]
+\[EA \frac{\dd u_0}{\dd x} + ku_0 = 0 \quad \text{at } x = L\tag{2.5.46b}\]
+The essential boundary condition is $u_0(0) = 0$. Conversely, we can use the three step procedure to obtain the weak form (2.5.45) from Eqs. (2.5.46a) and (2.5.46b).
+
+Next, we seek a $N$-parameter Ritz approximation (obviously, $\phi_0 = 0$)
+\[u_0(x) \approx U_N(x) = \sum_{i=1}^N c_i \phi_i(x)\]
+Substituting into Eq. (2.5.45), we obtain
+\[0 = \sum_{i=1}^N \left\{ \sum_{j=1}^N \left[ \lambda \int_0^L \rho A \phi_i \phi_j \dd x - \left( \int_0^L EA \frac{d\phi_i}{\dd x} \frac{d\phi_j}{\dd x} \dd x + k\phi_i(L)\phi_j(L) \right) \right] c_j \right\} \delta c_i\]
+where $\lambda = \omega^2$. Because of the independent nature of $\delta c_i$, we obtain
+\[0 = \sum_{j=1}^N \left[ \lambda \int_0^L \rho A \phi_i \phi_j \dd x - \left( \int_0^L EA \frac{d\phi_i}{\dd x} \frac{d\phi_j}{\dd x} \dd x + k\phi_i(L)\phi_j(L) \right) \right] c_j\tag{2.5.47a}\]
+and in matrix form
+\[[[A] - \lambda[M]] \{c\} = \{0\} \quad \text{or} \quad (\mathbf A - \lambda \mathbf M)\mathbf c = \mathbf 0\tag{2.5.47b}\]
+where
+\[a_{ij} = \int_0^L EA \frac{d\phi_i}{\dd x} \frac{d\phi_j}{\dd x} \dd x + k\phi_i(L)\phi_j(L), \quad m_{ij} = \int_0^L \rho A \phi_i \phi_j \dd x\tag{2.5.47c}\]
+Equation (2.5.47b) represents a matrix eigenvalue problem, and we obtain $N$ eigenvalues, $\lambda_i$, $i = 1, 2, \dots, N$.
+
+For the problem at hand, the approximation functions $\phi_i(x)$ are required to be differentiable once with respect to $x$ and vanish at $x = 0$. Hence, we choose
+\[\phi_i(x) = \left( \frac{x}{L} \right)^i\tag{2.5.48a}\]
+Substituting $\phi_i$ from (2.5.48a) into (2.5.47c), we obtain
+\[m_{ij} = \int_0^L \rho A \phi_i \phi_j \dd x = \rho AL \frac{1}{i+j+1}\]
+\[a_{ij} = \int_0^L EA \frac{d\phi_i}{\dd x} \frac{d\phi_j}{\dd x} \dd x + k\phi_i(L)\phi_j(L) = \frac{EA}{L} \frac{ij}{i+j-1} + k\tag{2.5.48b}\]
+% Source PDF 101
+\origpage{89}%
+Since we wish to determine two eigenvalues, we take $N=2$ and obtain
+\[\begin{gathered}m_{11} = \frac{\rho AL}{3}, \quad m_{12} = \frac{\rho AL}{4}, \quad m_{22} = \frac{\rho AL}{5}, \\ a_{11} = \frac{EA}{L} + k, \quad a_{12} = \frac{EA}{L} + k, \quad a_{22} = \frac{4EA}{3L} + k\end{gathered}\]
+and the matrix eigenvalue problem (2.5.47b) becomes
+\[\left( \frac{EA}{3L} \begin{bmatrix} 3+3\alpha & 3+3\alpha \\ 3+3\alpha & 4+3\alpha \end{bmatrix} - \lambda \frac{\rho AL}{60} \begin{bmatrix} 20 & 15 \\ 15 & 12 \end{bmatrix} \right) \begin{Bmatrix} c_1 \\ c_2 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix}\tag{2.5.49}\]
+where $\alpha = kL/EA$. The algebraic eigenvalue problem (2.5.49) must be solved for $\lambda = \omega^2$ and $c_i$ [hence, for the mode shape $u_0(x)$].
+
+To carry out the remaining steps to obtain the numerical values for the natural frequencies, we take $\alpha = kL/EA = 1$. Then, for a nontrivial solution (i.e., $c_1 \neq 0$, $c_2 \neq 0$), we set the determinant of the coefficient matrix in Eq. (2.5.49) to zero:
+\[\begin{vmatrix} 2 - \frac{\bar{\lambda}}{3} & 2 - \frac{\bar{\lambda}}{4} \\ 2 - \frac{\bar{\lambda}}{4} & \frac{7}{3} - \frac{\bar{\lambda}}{5} \end{vmatrix} = 0, \quad \bar{\lambda} = \frac{\lambda \rho L^2}{E} = \frac{\omega^2 \rho L^2}{E}\tag{2.5.50a}\]
+or
+\[15\bar{\lambda}^2 - 640\bar{\lambda} + 2400 = 0\]
+The quadratic equation has two roots
+\[\bar{\lambda}_1 = 4.1545, \quad \bar{\lambda}_2 = 38.512 \rightarrow \omega_1 = \frac{2.038}{L} \sqrt{\frac{E}{\rho}}, \quad \omega_2 = \frac{6.206}{L} \sqrt{\frac{E}{\rho}}\tag{2.5.50b}\]
+The eigenvectors (or mode shapes) are given by
+\[U_2^{(i)} = c_1^{(i)} \frac{x}{L} + c_2^{(i)} \frac{x^2}{L^2}\]
+where $c_1^{(i)}$ and $c_2^{(i)}$ are calculated from the equations [see Eq. (2.5.49)]
+\[\begin{bmatrix} 2 - \frac{\bar{\lambda}_i}{3} & 2 - \frac{\bar{\lambda}_i}{4} \\ 2 - \frac{\bar{\lambda}_i}{4} & \frac{7}{3} - \frac{\bar{\lambda}_i}{5} \end{bmatrix} \begin{Bmatrix} c_1^{(i)} \\ c_2^{(i)} \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix}\]
+The above pair of equations is linearly dependent. Hence, one of the two equations can be used to determine $c_2$ in terms of $c_1$ (or vice versa) for each value of $\lambda$. We obtain
+\[\begin{aligned} \bar{\lambda}_1 &= 4.1545; \quad c_1^{(1)} = 1.0000, \quad c_2^{(1)} = -0.6399 \rightarrow U_2^{(1)}(x) = \frac{x}{L} - 0.6399 \frac{x^2}{L^2} \\ \bar{\lambda}_2 &= 38.512; \quad c_1^{(2)} = 1.0000, \quad c_2^{(2)} = -1.4207 \rightarrow U_2^{(2)}(x) = \frac{x}{L} - 1.4207 \frac{x^2}{L^2} \end{aligned}\]
+Plots of the two mode shapes are shown in Fig.~2.5.4.
+
+The exact values of $\lambda$ are the roots of the transcendental equation (the reader may verify this)
+\[\lambda + \tan \lambda = 0\tag{2.5.51a}\]
+% Source PDF 102
+\origpage{90}%
+\bookfig{2.5.4}{First two mode shapes obtained by the Ritz method for the natural longitudinal vibrations of a spring-supported bar.}
+
+whose first two roots are $(\omega^2 = \lambda)$
+\[\omega_1 = \frac{2.02875}{L} \sqrt{\frac{E}{\rho}}, \quad \omega_2 = \frac{4.91318}{L} \sqrt{\frac{E}{\rho}}\tag{2.5.51b}\]
+Note that the first approximate frequency is closer to the exact than the second.
+
+If we select $\phi_0$ and $\phi_1$ to satisfy the natural boundary condition also, the degree of polynomials will inevitably go up. For example, the lowest-order function that satisfies the homogeneous form (we still have $\phi_0 = 0$) of the natural boundary condition $u'(1) + u(1) = 0$ is
+\[\hat{\phi}_1 = 3x - 2x^2\]
+The one-parameter solution with the choice of $\hat{\phi}_1 = 3x - 2x^2$ gives $\lambda_1 = 50/12 = 4.1667$, which is no better than the two-parameter solution computed using $\phi_1 = x$ and $\phi_2 = x^2$. Of course, solution $c_1 \hat{\phi}_1$ would yield a more accurate value for $\lambda_1$ than the solution $c_1 \phi_1$. Although $c_1 \hat{\phi}_1$ and $c_1 \phi_1 + c_2 \phi_2$ are of the same degree (polynomials), the latter gives better accuracy for $\lambda_1$ because of the number of parameters is greater, which provides greater freedom to adjust the parameters $c_i$ in satisfying the weak form.
+
+The eigenvalues and mode shapes determined through eigenvalue analysis are also useful in determining the transient response. The general homogeneous solution to the transient problem is [see Eq. (2.5.44)]
+\[U_2(x, t) = (c_{11} \cos \omega_1 t + c_{12} \sin \omega_1 t) x + (c_{21} \cos \omega_2 t + c_{22} \sin \omega_2 t) x^2\]
+where $c_{1j}$ and $c_{2j}$ are constants to be determined using the initial conditions.
+% Source PDF 103
+\origpage{91}%
+\subsection{The Method of Weighted Residuals}
+
+As noted in Section~2.4.2, one can always write the weighted-integral form of a differential equation, whether the equation is linear or nonlinear (in the dependent variables). The weak form can be developed if the equations are second-order or higher, even if they are nonlinear. However, it is not always possible to construct a functional $I(u)$ whose first variation is equal to the variational form, $\delta I = B(\delta u, u) - l(\delta u) = 0$. The Ritz method can be applied to all problems, including nonlinear problems, that have weak forms.
+
+The weighted-residual method is a generalization of the Ritz method in that the weight functions can be chosen from an independent set of functions, and it requires only the weighted-integral form to determine the parameters. Since the latter form does not include any of the specified boundary conditions of the problem, the approximation functions must be selected such that the approximate solution satisfies both the natural and essential boundary conditions. In addition, the weight functions can be selected independently of the approximation functions, but are required to be linearly independent (so that the resulting algebraic equations are linearly independent).
+
+We discuss the general method of weighted residuals first, and then consider certain special cases that are known by specific names (e.g., the Galerkin method, the collocation method, the least-squares method, and so on). Although a limited use of the weighted-residual method is made in this book (see Chapter~14), it is informative to have a knowledge of this class of methods for use in the formulation of certain nonlinear problems and non-self-adjoint problems (i.e., which do not admit a functional formulation).
+
+The method of weighted residuals can be described in its generality by considering the operator equation
+\[A(u) = f \quad \text{in} \quad \Omega\tag{2.5.52}\]
+where $A$ is an operator (linear or nonlinear), often a differential operator, acting on the dependent variable $u$, and $f$ is a known function of the independent variables. Some examples of such operators are given below.
+\[\begin{aligned} (1) \quad A(u) &= -\frac{\dd}{\dd x} \left( a \frac{\dd u}{\dd x} \right) + cu \\ (2) \quad A(u) &= \frac{\dd^2}{\dd x^2} \left( b \frac{\dd^2u}{\dd x^2} \right) \\ (3) \quad A(u) &= - \left[ \frac{\partial}{\partial x} \left( k_x \frac{\partial u}{\partial x} \right) + \frac{\partial}{\partial y} \left( k_y \frac{\partial u}{\partial y} \right) \right] \\ (4) \quad A(u) &= -\frac{\dd}{\dd x} \left( u \frac{\dd u}{\dd x} \right) \\ (5) \quad A(u, v) &= u \frac{\partial u}{\partial x} + v \frac{\partial u}{\partial y} + \frac{\partial^2 u}{\partial x^2} + \frac{\partial}{\partial y} \left( \frac{\partial u}{\partial y} + \frac{\partial v}{\partial x} \right) \end{aligned}\tag{2.5.53}\]
+For an operator $A$ to be \emph{linear} in its arguments, it must satisfy the relation
+\[A(\alpha u + \beta v) = \alpha A(u) + \beta A(v)\tag{2.5.54}\]
+% Source PDF 104
+\origpage{92}%
+for any scalars $\alpha$ and $\beta$ and dependent variables $u$ and $v$. It can be easily verified that all operators in (2.5.53), except for 4 and 5, are linear. When an operator does not satisfy the condition (2.5.54), it is said to be \emph{nonlinear}.
+
+The function $u$ is not only required to satisfy the operator equation (2.5.52), it is also required to satisfy the boundary conditions associated with the operator equation. From the examples considered so far, the boundary conditions associated with the operators defined in 1, 2, and 3 of (2.5.53) are obvious (see Examples 2.4.1--2.4.3).
+
+In the weighted-residual method, the solution $u$ is approximated, in much the same way as in the Ritz method, by the expression
+\[U_N(\mathbf{x}) = \sum_{j=1}^N c_j \phi_j(\mathbf{x}) + \phi_0(\mathbf{x})\tag{2.5.55}\]
+except that the requirements on $\phi_0$ and $\phi_j$ for the weighted-residual method are more stringent than those for the Ritz method. Substitution of the approximate solution $U_N$ into the left-hand side of (2.5.52) gives a function $A(U_N)$ that, in general, is not equal to the specified function $f$. The difference $A(U_N) - f$, called the \emph{residual} of the approximation, is nonzero:
+\[R \equiv A(U_N) - f = A\left(\sum_{j=1}^N c_j \phi_j + \phi_0\right) - f \neq 0\tag{2.5.56a}\]
+Note that the residual $R$ is a function of position as well as of the parameters $c_j$. In the weighted-residual method, as the name suggests, the parameters $c_j$ are determined by requiring the residual $R$ to vanish in the weighted-integral sense:
+\[\int_{\Omega} \psi_i(\mathbf{x}) R(\mathbf{x}, c_j) \, \dd x \, \dd y = 0 \quad (i = 1, 2, \dots, N)\tag{2.5.56b}\]
+where $\Omega$ is a two-dimensional domain and $\psi_i$ are \emph{weight functions}, which, in general, are not the same as the approximation functions $\phi_i$. The set $\{\psi_i\}$ must be a linearly independent set; otherwise, the equations provided by (2.5.56b) will not be linearly independent and hence will not be solvable.
+
+The requirements on $\phi_0$ and $\phi_j$ for the weighted-residual method are different from those for the Ritz method, which is based on the weak (integral) form of the differential equation. The differentiability requirement on $\phi_j$ in the weighted-residual method is dictated by the integral statement (2.5.56b), as opposed to the weak form in the Ritz method. Thus, $\phi_j$ must have nonzero derivatives up to the order appearing in the operator equation (2.5.52). Since the weighted-integral form (2.5.56b) does not include any of the specified (either essential or natural) boundary conditions, we must also require $U_N$ in (2.5.55) to satisfy all specified boundary conditions of the problem. Consequently, $\phi_0$ is required to satisfy the homogeneous form of all specified boundary conditions of the problem. These requirements on $\phi_0$ and $\phi_j$ will increase the order of the polynomial expressions used for the weighted-residual method. In general, the $\phi_j$ used in this method are higher-order functions than those used in the Ritz method, and the functions used in the latter may not satisfy the continuity (i.e., differentiability) requirements of the weighted-residual method. Various special cases of the weighted-residual method are discussed in the following paragraphs.
+% Source PDF 105
+\origpage{93}%
+\textbf{The Petrov--Galerkin Method.} The weighted-residual method is referred to as the \emph{Petrov--Galerkin method} when $\psi_i \neq \phi_i$. When the operator $A$ is linear, (2.5.56b) can be simplified to the form
+\[\sum_{j=1}^N \left[ \int_{\Omega} \psi_i A(\phi_j) \, \dd \mathbf{x} \right] c_j = \int_{\Omega} \psi_i [f - A(\phi_0)] \, \dd \mathbf{x}\]
+or
+\[\sum_{j=1}^N A_{ij} c_j = F_i \quad (\mathbf{Ac} = \mathbf{F})\tag{2.5.57}\]
+Note that the coefficient matrix $[A]$ is not symmetric:
+\[A_{ij} = \int_{\Omega} \psi_i A(\phi_j) \, \dd \mathbf{x} \neq A_{ji}\tag{2.5.58}\]
+\textbf{The Galerkin Method.} If the weight function $\psi_i$ is chosen to be equal to the approximation function $\phi_i$, the weighted-residual method is better known as the Galerkin method. The algebraic equations of the Galerkin approximation are
+\[\mathbf{Ac} = \mathbf{F}\tag{2.5.59a}\]
+where
+\[A_{ij} = \int_{\Omega} \phi_i A(\phi_j) \, \dd \mathbf{x} \quad F_i = \int_{\Omega} \phi_i [f - A(\phi_0)] \, \dd \mathbf{x}\tag{2.5.59b}\]
+Once again, we note that $A_{ij}$ is not symmetric.
+
+In general, the Galerkin method is \emph{not} the same as the Ritz method. This should be clear from the fact that the former uses the weighted-integral form whereas the latter uses the weak (or variational) form to determine the coefficients $c_j$. Consequently, the approximation functions used in the Galerkin method are required to be of higher order than those in the Ritz method.
+
+If the equation permits, and one wishes, differentiation from the dependent variable(s) can be transferred to the weight function $w = \phi_i$, thereby obtaining the weak form. Then there is no difference between the Galerkin method and the Ritz method. Thus, Ritz and Galerkin methods yield the same solutions in two cases: (a) when the specified boundary conditions of the problem are all of the essential type, and therefore the requirements on $\phi_i$ in the two methods become the same and the weighted-integral form reduces to the weak form; and (b) when the approximation functions of the Galerkin method are used in the Ritz method.
+
+\textbf{The Least-Squares Method.} In least-squares method, we determine the parameters $c_j$ by minimizing the integral of the square of the residual (2.5.56a):
+\[\frac{\partial}{\partial c_i} \int_{\Omega} R^2(\mathbf{x}, c_j) \, \dd \mathbf{x} = 0\]
+or
+\[\int_{\Omega} \frac{\partial R}{\partial c_i} R \, \dd \mathbf{x} = 0\tag{2.5.60a}\]
+% Source PDF 106
+\origpage{94}%
+Comparison of (2.5.60a) with (2.5.56b) shows that $\psi_i = \partial R / \partial c_i$. If $A$ is a linear operator, $\psi_i = A(\phi_i)$, and (2.5.60a) becomes
+\[\sum_{j=1}^N \left[ \int_{\Omega} A(\phi_i) A(\phi_j) \dd \mathbf{x} \right] c_j = \int_{\Omega} A(\phi_i) [f - A(\phi_0)] \dd \mathbf{x}\]
+or
+\[\mathbf{Ac} = \mathbf{F}\tag{2.5.60b}\]
+where
+\[A_{ij} = \int_{\Omega} A(\phi_i) A(\phi_j) \dd \mathbf{x}, \quad F_i = A(\phi_i) [f - A(\phi_0)] \dd \mathbf{x}\tag{2.5.60c}\]
+Note that the coefficient matrix $A_{ij}$ is symmetric, but it involves the same order of differentiation as in the governing differential equation $A(u) - f = 0$.
+
+\textbf{The Collocation Method.} In the collocation method, we seek an approximate solution $U_N$ to (2.5.52) in the form of (2.5.55) by requiring the residual to vanish identically at $N$ selected points $\mathbf{x}^i = (x^i, y^i, z^i)$ ($i = 1, 2, \dots, N$) in the domain $\Omega$
+\[R(\mathbf{x}^i, c_j) = 0 \quad (i = 1, 2, \dots, N)\tag{2.5.61}\]
+The selection of the points $\mathbf{x}^i$ is crucial in obtaining a well-conditioned system of equations and ultimately in obtaining an accurate solution. The collocation method can be shown to be a special case of (2.5.56b) with $\psi_i = \delta(\mathbf{x} - \mathbf{x}^i)$, where $\delta(\mathbf{x})$ is the Dirac delta function, which is defined by
+\[\int_{\Omega} f(\mathbf{x}) \delta(\mathbf{x} - \xi) \dd \mathbf{x} = f(\xi)\tag{2.5.62}\]
+With this choice of weight functions, the weighted-residual statement (2.5.56b) becomes
+\[\int_{\Omega} \delta(\mathbf{x} - \mathbf{x}^i) R(\mathbf{x}, c_j) \dd \mathbf{x} = 0\]
+or
+\[R(\mathbf{x}^i, c_j) = 0\tag{2.5.63}\]
+We consider an example to illustrate the use of various types of weighted-residual methods.
+
+\examplehead{2.5.5}{}
+Consider the differential equation (see Example~2.5.1 with Set 2 boundary conditions):
+\[-\frac{\dd^2 u}{\dd x^2} - u + x^2 = 0, \quad u(0) = 0, \quad u'(1) = 1\tag{2.5.64}\]
+For a weighted-residual method, $\phi_0$ and $\phi_i$ should satisfy the following conditions:
+\[\phi_0(0) = 0, \quad \phi_0'(1) = 1 \quad (\text{satisfy actual boundary conditions})\]
+\[\phi_i(0) = 0, \quad \phi_i'(1) = 0 \quad (\text{satisfy homogeneous form of the specified boundary conditions})\]
+% Source PDF 107
+\origpage{95}%
+For a choice of algebraic polynomials, we assume $\phi_0(x) = a + bx$ and use the two conditions on $\phi_0$ to determine the constants $a$ and $b$. We obtain
+\[\phi_0(x) = x\]
+Since there are two homogeneous conditions, we must assume at least a three-parameter polynomial to obtain a nonzero function, $\phi_1 = a + bx + cx^2$. Using the conditions on $\phi_1$, we obtain
+\[\phi_1 = cx(2 - x)\]
+The constant $c$ can be set equal to unity because it will be absorbed into the parameter $c_1$. For $\phi_2$, we can assume one of the forms
+\[\phi_2 = a + bx + d x^3 \quad \text{or} \quad \phi_2 = a + cx^2 + d x^3\]
+with $d \neq 0$; $\phi_2$ does not contain all-order terms in either case, but the approximate solution is complete because $\{\phi_1, \phi_2\}$ contains all terms up to degree three. For the second choice of $\phi_2$, we obtain
+\[\phi_2 = x^2 \left( 1 - \frac{2}{3}x \right)\]
+The residual in the approximation of the equation is
+\[\begin{aligned} R &= - \left( 0 + \sum_{i=1}^N c_i \frac{\dd^2 \phi_i}{\dd x^2} \right) - \left( \phi_0 + \sum_{i=1}^N c_i \phi_i \right) + x^2 \\ &= c_1(2 - 2x + x^2) + c_2 \left( -2 + 4x - x^2 + \frac{2}{3}x^3 \right) - x + x^2 \end{aligned}\tag{2.5.65}\]
+We next consider various methods.
+
+\textbf{The Petrov--Galerkin Method.} Let the weight functions be
+\[\psi_1 = x, \quad \psi_2 = x^2\tag{2.5.66}\]
+Then
+\[\int_0^1 x R \dd x = 0, \quad \int_0^1 x^2 R \dd x = 0\]
+or
+\[\frac{7}{12}c_1 + \frac{13}{60}c_2 - \frac{1}{12} = 0, \quad \frac{11}{30}c_1 + \frac{11}{45}c_2 - \frac{1}{20} = 0\tag{2.5.67}\]
+Solving for $c_1$, we obtain $c_1 = \frac{103}{682}$ and $c_2 = -\frac{15}{682}$; the solution becomes
+\[U_{PG} = 1.302053x - 0.173021x^2 - 0.014663x^3\tag{2.5.68}\]
+\textbf{The Galerkin Method.} Taking $\psi_i = \phi_i$, we have
+\[\int_0^1 x(2 - x)R \dd x = 0, \quad \int_0^1 x^2 \left( 1 - \frac{2}{3}x \right) R \dd x = 0\]
+or
+\[\frac{4}{5}c_1 + \frac{28}{45}c_2 - \frac{7}{60} = 0, \quad \frac{17}{90}c_1 + \frac{29}{315}c_2 - \frac{1}{36} = 0\tag{2.5.69}\]
+% Source PDF 108
+\origpage{96}%
+Hence, the solution becomes (with $c_1 = \frac{623}{4306}$, $c_2 = \frac{21}{4306}$),
+\[U_G = 1.2894x - 0.1398x^2 - 0.00325x^3\tag{2.5.70}\]
+\textbf{The Least-Squares Method.} Taking $\psi_i = \frac{\partial R}{\partial c_i}$, we have
+\[\int_0^1 (2 - 2x + x^2) R \, \dd x = 0, \quad \int_0^1 \left( -2 + 4x - x^2 + \frac{2}{3}x^3 \right) R \, \dd x = 0\]
+or
+\[\frac{28}{15}c_1 - \frac{47}{90}c_2 - \frac{13}{60} = 0, \quad -\frac{47}{90}c_1 + \frac{253}{315}c_2 - \frac{1}{36} = 0\tag{2.5.71}\]
+The least-squares solution is given by (with $c_1 = \frac{1292}{9935}$, $c_2 = \frac{991}{19870}$).
+\[U_{LS} = 1.2601x - 0.08017x^2 - 0.03325x^3\tag{2.5.72}\]
+\textbf{The Collocation Method.} Choosing the points $x = \frac{1}{3}$ and $x = \frac{2}{3}$ as the collocation points, we evaluate the residuals at these points and set them equal to zero:
+\[R\left(\frac{1}{3}\right) = 0: \quad 117c_1 - 61c_2 = 18\tag{2.5.73}\]
+\[R\left(\frac{2}{3}\right) = 0: \quad 90c_1 - 34c_2 = 18\]
+The solution is given by ($c_1 = 1710/9468$, $c_2 = 486/9468$)
+\[U_C = 1.3612x - 0.12927x^2 - 0.03422x^3\tag{2.5.74}\]
+The four approximate solutions are compared in Table~2.5.3 with the exact solution (2.5.21). For this problem, the Petrov--Galerkin method gives the most accurate solution.
+
+\begin{table}[htbp]
+\centering\tabcap{2.5.3}{Comparison of the Ritz, weighted-residual, and exact solutions\textsuperscript{1} of the boundary value problem in Example~2.5.5.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{ccccccc}
+\toprule
+$x$ & $u_{\text{exact}}$ & $U_R$ & $U_{PG}$ & $U_G$ & $U_{LS}$ & $U_C$ \\
+\midrule
+0.0 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+0.1 & 0.1262 & 0.1280 & 0.1285 & 0.1275 & 0.1252 & 0.1348 \\
+0.2 & 0.2513 & 0.2529 & 0.2536 & 0.2523 & 0.2485 & 0.2668 \\
+0.3 & 0.3742 & 0.3749 & 0.3754 & 0.3741 & 0.3699 & 0.3958 \\
+0.4 & 0.4943 & 0.4938 & 0.4941 & 0.4932 & 0.4891 & 0.5216 \\
+0.5 & 0.6112 & 0.6097 & 0.6096 & 0.6093 & 0.6058 & 0.6440 \\
+0.6 & 0.7244 & 0.7226 & 0.7221 & 0.7226 & 0.7200 & 0.7628 \\
+0.7 & 0.8340 & 0.8324 & 0.8317 & 0.8329 & 0.8314 & 0.8778 \\
+0.8 & 0.9402 & 0.9393 & 0.9384 & 0.9404 & 0.9397 & 0.9887 \\
+0.9 & 1.0433 & 1.0431 & 1.0424 & 1.0448 & 1.0449 & 1.0954 \\
+1.0 & 1.1442 & 1.1439 & 1.1437 & 1.1463 & 1.1467 & 1.1977 \\
+\bottomrule
+\end{tabular}\par\smallskip\raggedright\footnotesize \textsuperscript{1} Subscripts are as follows: R, Ritz; PG, Petrov--Galerkin; G, Galerkin; LS, least-squares; C, collocation.
+\end{table}
+% Source PDF 109
+\origpage{97}%
+\section{Summary}
+
+In this chapter, we have studied two major topics that are of immediate interest in the study of finite element method in the forthcoming chapters:
+\begin{enumerate}
+\item Weighted-integral and weak formulations of differential equations
+\item Solution of boundary value problems by the Ritz and weighted-residual (e.g., the Galerkin, least-squares, and collocation) methods
+\end{enumerate}
+
+The weighted-integral statements are required in order to generate the necessary and sufficient number of algebraic equations to solve for the parameters $c_i$ in the approximate solution. Thus, the algebraic equations are equivalent to minimizing, in a weighted-integral sense, the error introduced in the approximation of the differential equation.
+
+In studying the two topics, a three-step procedure for developing the weak form of differential equations is presented, and methods for obtaining algebraic equations in terms of the unknown parameters in the approximate solution are developed. These topics are immediately applicable in the finite element method, which is an elementwise application of a variational method. Thus, the material covered in this chapter forms the core of the finite element method. A few remarks are in order on the classical variational methods studied here.
+\begin{itemize}
+\item The traditional variational methods (e.g., Ritz, Galerkin, and least-squares) presented in Section~2.5 provide a simple means of finding spatially continuous approximate solutions to physical problems. The approximate solutions obtained via these methods are continuous functions of position in the domain.
+\item The main limitation of classical variational methods that prevents them from being competitive with traditional finite difference methods is the difficulty encountered in constructing the approximation functions. The construction process becomes more difficult when the domain is geometrically complex. The so-called “meshless methods” are a return to the classical variational methods but with a procedure to construct the approximation functions.
+\item From the preceding discussion, it is apparent that the variational methods can provide a powerful means of finding approximate solutions, provided one can find a way to systematically construct approximation functions, for almost any geometry, that depend only on the differential equation being solved and not on the boundary conditions of the problem. This property enables one to develop a computer program for a particular class of problem (each problem in the class differs from the others only in the data), i.e., a \emph{general-purpose} computer program. Since the functions must be constructed for a geometrically complex domain, it seems that (recall the discussion of the method of composites for the determination of the center of mass of an irregular shape from Chapter~1) the region must be represented (or approximated if required) as an assemblage of simple geometric shapes for which the construction of approximation functions becomes simpler. The finite element method to be discussed in the forthcoming chapters is based on these ideas.
+\item In the finite element method, a given domain is represented (discretized) by a collection of geometrically simple shapes (elements), and on each element of the collection, the governing equation is \emph{formulated} using any one of the variational methods. The approximation functions are systematically generated for each (typical) element using the
+
+% Source PDF 110
+\origpage{98}%
+essential boundary conditions. The elements are \emph{connected} together by imposing the continuity of the dependent variables across the interelement boundaries.
+\end{itemize}
+
+The remaining chapters of this book are devoted to the introduction of the finite element method and its use in the analysis of several model differential equations representing mathematical models for many physical processes.
+
+\backsection{Problems}
+
+In Problems 2.1--2.5, construct the weak forms and, whenever possible, quadratic functionals.
+
+\problem{2.1} A nonlinear equation:
+\[-\frac{\dd}{\dd x} \left( u \frac{\dd u}{\dd x} \right) + f = 0 \quad \text{for } 0 < x < L\]
+\[\left( u \frac{\dd u}{\dd x} \right) \Big|_{x=0} = 0 \quad u(1) = \sqrt{2}\]
+\problem{2.2} The Euler-Bernoulli-von Kármán nonlinear theory of beams:
+\[-\frac{\dd}{\dd x} \left\{ EA \left[ \frac{\dd u}{\dd x} + \frac{1}{2} \left( \frac{\dd w}{\dd x} \right)^2 \right] \right\} = f \quad \text{for } 0 < x < L\]
+\[\frac{\dd^2}{\dd x^2} \left( EI \frac{\dd^2 w}{\dd x^2} \right) - \frac{\dd}{\dd x} \left\{ a \frac{\dd w}{\dd x} \left[ \frac{\dd u}{\dd x} + \frac{1}{2} \left( \frac{\dd w}{\dd x} \right)^2 \right] \right\} = q\]
+\[u = w = 0 \quad \text{at } x = 0, L; \quad \left( \frac{\dd w}{\dd x} \right) \Big|_{x=0} = 0; \quad \left( EI \frac{\dd^2 w}{\dd x^2} \right) \Big|_{x=L} = M_0\]
+where $EA$, $EI$, $f$, and $q$ are functions of $x$, and $M_0$ is a constant. Here $u$ denotes the axial displacement and $w$ the transverse deflection of the beam.
+
+\problem{2.3} A second-order equation:
+\[-\frac{\partial}{\partial x} \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) - \frac{\partial}{\partial y} \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right) + f = 0 \quad \text{in } \Omega\]
+\[u = u_0 \quad \text{on } \Gamma_1, \quad \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) n_x + \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right) n_y = t_0 \quad \text{on } \Gamma_2\]
+where $a_{ij} = a_{ji}$ ($i, j = 1, 2$) and $f$ are given functions of position $(x, y)$ in a two-dimensional domain $\Omega$, and $u_0$ and $t_0$ are known functions on portions $\Gamma_1$ and $\Gamma_2$ of the boundary $\Gamma$: $\Gamma_1 + \Gamma_2 = \Gamma$.
+
+\problem{2.4} Navier-Stokes equations for two-dimensional flow of viscous, incompressible fluids:
+\[\left. \begin{aligned} u \frac{\partial u}{\partial x} + v \frac{\partial u}{\partial y} &= -\frac{1}{\rho} \frac{\partial P}{\partial x} + \nu \left( \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \right) \\ u \frac{\partial v}{\partial x} + v \frac{\partial v}{\partial y} &= -\frac{1}{\rho} \frac{\partial P}{\partial y} + \nu \left( \frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2} \right)\\ \frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}&=0\end{aligned}\right\}\quad\text{in }\Omega\tag{1}\]
+% Source PDF 111
+\origpage{99}%
+\[u = u_0, \quad v = v_0 \quad \text{on } \Gamma_1 \tag{2}\]
+\[\left.\begin{aligned}
+\nu\left(\frac{\partial u}{\partial x}n_x+\frac{\partial u}{\partial y}n_y\right)-\frac1\rho Pn_x &=\hat t_x\\
+\nu\left(\frac{\partial v}{\partial x}n_x+\frac{\partial v}{\partial y}n_y\right)-\frac1\rho Pn_y &=\hat t_y
+\end{aligned}\right\}\quad\text{on }\Gamma_2\tag{3}\]
+\problem{2.5} Two-dimensional flow of viscous, incompressible fluids (stream function-vorticity formulation):
+\[\left. \begin{aligned} -\nabla^2 \psi - \zeta &= 0 \\ -\nabla^2 \zeta + \frac{\partial \psi}{\partial x} \frac{\partial \zeta}{\partial y} - \frac{\partial \psi}{\partial y} \frac{\partial \zeta}{\partial x} &= 0 \end{aligned} \right\} \text{ in } \Omega\]
+Assume that all essential boundary conditions are specified to be zero.
+
+\problem{2.6} Compute the coefficient matrix and the right-hand side of the $N$-parameter Ritz approximation of the equation
+\[-\frac{\dd}{\dd x} \left[ (1+x) \frac{\dd u}{\dd x} \right] = 0 \quad \text{for } 0 < x < 1\]
+\[u(0) = 0, \quad u(1) = 1\]
+Use algebraic polynomials for the approximation functions. Specialize your result for $N=2$ and compute the Ritz coefficients. \emph{Answer:} $c_1 = \frac{55}{131}$ and $c_2 = -\frac{20}{131}$.
+
+\problem{2.7} Use trigonometric functions for the two-parameter approximation of the equation in Problem 2.6 and obtain the Ritz coefficients.
+
+\problem{2.8} A steel rod of diameter $d = 2\text{ cm}$, length $L = 25\text{ cm}$, and thermal conductivity $k = 50\text{ W}/(\text{m} \cdot ^\circ\text{C})$ is exposed to ambient air $T_\infty = 20^\circ\text{C}$ with a heat-transfer coefficient $\beta = 64\text{ W}/(\text{m}^2 \cdot ^\circ\text{C})$. Given that the left end of the rod is maintained at a temperature of $T_0 = 120^\circ\text{C}$ and the other end is exposed to the ambient temperature, determine the temperature distribution in the rod using a two-parameter Ritz approximation with polynomial approximation functions. The equation governing the problem is given by
+\[-\frac{\dd^2\theta}{\dd x^2} + c\theta = 0 \quad \text{for } 0 < x < 25\text{ cm}\]
+where $\theta = T - T_\infty$, $T$ is the temperature, and $c$ is given by
+\[c = \frac{\beta P}{Ak} = \frac{\beta\pi D}{\frac{1}{4}\pi D^2k} = \frac{4\beta}{kD} = 256/\text{m}^2\]
+$P$ being the perimeter and $A$ the cross-sectional area of the rod. The boundary conditions are
+\[\theta(0) = T(0) - T_\infty = 100^\circ\text{C}, \quad \left( k \frac{\dd \theta}{\dd x} + \beta\theta \right) \Big|_{x=L} = 0\]
+\emph{Answer:} For $L = 0.25\text{ m}$, $\phi_0 = 100$, $\phi_i = x^i$, the Ritz coefficients are $c_1 = -1{,}033.385$ and $c_2 = 2{,}667.261$.
+% Source PDF 112
+\origpage{100}%
+\problem{2.9} Set up the equations for the $N$-parameter Ritz approximation of the following equations associated with a simply supported beam and subjected to a uniform transverse load $q = q_0$:
+\[\frac{\dd^2}{\dd x^2} \left( EI \frac{\dd^2 w}{\dd x^2} \right) = q_0 \quad \text{for } 0 < x < L\]
+\[w = EI \frac{\dd^2 w}{\dd x^2} = 0 \quad \text{at } x = 0, L\]
+(a) Use algebraic polynomials, 
+  (b) Use trigonometric functions.
+
+Compare the two-parameter Ritz solutions with the exact solution. \emph{Answer:} (a) $c_1 = q_0 L^2 / (24EI)$ and $c_2 = 0$.
+
+\problem{2.10} Repeat Problem 2.9 for $q = q_0 \sin(\pi x/L)$. \emph{Answer:} $N = 2$; $c_1 = c_2 L = 2q_0 L^2 / (3EI\pi^3)$. 
+\problem{2.11} Repeat Problem 2.9 for $q = Q_0 \delta(x - \frac{1}{2}L)$, where $\delta(x)$ is the Dirac delta function (i.e., a point load $Q_0$ is applied at the center of the beam). 
+\problem{2.12} Develop the $N$-parameter Ritz solution for a simply supported beam under uniform transverse load using Timoshenko beam theory. The governing equations are given in Eqs. (2.4.32a) and (2.4.32b). Use Trigonometric functions to approximate $w$ and $\Psi$. 
+\problem{2.13} Solve the Poisson equation governing heat conduction in a square region:
+\[-k\nabla^2 T = g_0\]
+\[T = 0 \quad \text{on sides } x = 1 \quad \text{and} \quad y = 1\]
+\[\frac{\partial T}{\partial n} = 0 \quad (\text{insulated}) \text{ on sides } x = 0 \quad \text{and} \quad y = 0\]
+using a one-parameter Ritz approximation of the form
+\[T_1(x, y) = c_1(1 - x^2)(1 - y^2)\]
+\emph{Answer:} $c_1 = \frac{5g_0}{16k}$.
+
+\problem{2.14} Determine $\phi_i$ for a two-parameter Galerkin approximation with algebraic approximation functions for Problem 2.8.
+
+\problem{2.15} Consider the (Neumann) boundary value problem
+\[-\frac{\dd^2 u}{\dd x^2} = f \quad \text{for } 0 < x < L\]
+\[\left( \frac{\dd u}{\dd x} \right) \Big|_{x=0} = \left( \frac{\dd u}{\dd x} \right) \Big|_{x=L} = 0\]
+Find a two-parameter Galerkin approximation of the problem using trigonometric approximation functions, when (a) $f = f_0 \cos(\pi x/L)$ and (b) $f = f_0$. \emph{Answer:} (a) $\phi_i = \cos(\ii \pi x/L)$, $c_1 = f_0 L^2 / \pi^2$, $c_2 = 0$ for $i \neq 1$.
+
+\problem{2.16} Find a one-parameter approximate solution of the nonlinear equation
+\[-2u \frac{\dd^2 u}{\dd x^2} + \left( \frac{\dd u}{\dd x} \right)^2 = 4 \quad \text{for } 0 < x < 1\]
+subject to the boundary conditions $u(0) = 1$ and $u(1) = 0$, and compare it with the exact solution $u_0 = 1 - x^2$. Use (a) the Galerkin method, (b) the least-squares method, and (c) the Petrov-Galerkin method with weight function $w = 1$. \emph{Answer:} (a) $(c_1)_1 = 1$, and $(c_1)_2 = -3$.
+% Source PDF 113
+\origpage{101}%
+\problem{2.17} Give a one-parameter Galerkin solution of the equation
+\[\begin{aligned} -\nabla^2 u &= 1 \quad \text{in } \Omega \quad (= \text{unit square}) \\ u &= 0 \quad \text{on } \Gamma \end{aligned}\]
+Use (a) algebraic and (b) trigonometric approximation functions.
+
+\emph{Answer:} (b) $c_{ij}=\frac{16}{\pi^4}\frac{1}{ij(i^2+j^2)}$, \quad $(i,j)$ odd, \quad $\phi_{ij}=\sin i\pi x\sin j\pi y$
+
+\problem{2.18} Repeat Problem 2.17(a) for an equilateral triangular domain. \emph{Hint:} Use the product of equations of the lines representing the sides of the triangle for the approximation function.
+
+\emph{Answer:} $c_1 = -\frac{1}{2}$.
+
+\problem{2.19} Consider the differential equation
+\[-\frac{\dd^2 u}{\dd x^2} = \cos \pi x \quad \text{for } 0 < x < 1\]
+subject to the following three sets of boundary conditions:
+\begin{enumerate}[label=(\arabic*)]
+\item $u(0) = 0, \quad u(1) = 0$
+
+\item $u(0) = 0, \quad \left(\frac{\dd u}{\dd x}\right) \Big|_{x=1} = 0$
+
+\item $\left(\frac{\dd u}{\dd x}\right) \Big|_{x=0} = 0, \quad \left(\frac{\dd u}{\dd x}\right) \Big|_{x=1} = 0$
+\end{enumerate}
+
+Determine a three-parameter solution, with trigonometric functions, using (a) the Ritz method, (b) the least-squares method, and (c) collocation at $x = \frac{1}{4}, \frac{1}{2}$, and $\frac{3}{4}$, and compare with the exact solutions:
+\begin{enumerate}[label=(\arabic*)]
+\item $u_0 = \pi^{-2}(\cos \pi x + 2x - 1)$
+
+\item $u_0 = \pi^{-2}(\cos \pi x - 1)$
+
+\item $u_0 = \pi^{-2} \cos \pi x$
+\end{enumerate}
+
+\emph{Answer:} (1a) $c_i = \frac{4}{\pi^3 i(i^2-1)}$.
+
+\problem{2.20} Consider a cantilever beam of variable flexural rigidity, $EI = a_0[2 - (x/L)^2]$ and carrying a distributed load, $q = q_0[1 - (x/L)]$. Find a three-parameter solution using $\phi_i = X^{(i+1)}$ and the collocation method. \emph{Answer:} $c_1 = -\frac{q_0 L^2}{4a_0}, c_2 = \frac{q_0 L}{12a_0}$, and $c_3 = 0$.
+
+\problem{2.21} Consider the problem of finding the fundamental frequency of a circular membrane of radius $a$, fixed at its edge. The governing equation for axisymmetric vibration is
+\[-\frac{1}{r} \frac{\dd}{\dd r} \left( r \frac{\dd u}{\dd r} \right) - \lambda u = 0, \quad 0 < r < a\]
+where $\lambda$ is the frequency parameter and $u$ is the deflection of the membrane. (a) Determine the trigonometric approximation functions for the Galerkin method, (b) use one-parameter Galerkin approximation to determine $\lambda$, and (c) use two-parameter Galerkin approximation to determine $\lambda$. \emph{Answer:} $\lambda = 5.832/a^2$.
+
+\problem{2.22} Find the first two eigenvalues associated with the differential equation
+\[\begin{aligned} -\frac{\dd^2 u}{\dd x^2} &= \lambda u, \quad 0 < x < 1 \\ u(0) &= 0, \quad u(1) + u'(1) = 0 \end{aligned}\]
+% Source PDF 114
+\origpage{102}%
+Use the least-squares method with algebraic polynomials. Use the operator definition to be $A = -(\dd^2/\dd x^2)$ to avoid increasing the degree of the characteristic polynomial for $\lambda$. \emph{Answer:} $\lambda_1 = 4.212$ and $\lambda_2 = 34.188$.
+
+\problem{2.23} Repeat Problem 2.22 using the Ritz method with algebraic polynomials. \emph{Answer:} $\lambda_1 = 4.1545$ and $\lambda_2 = 38.512$.
+
+\problem{2.24} Consider the Poisson equation
+\[\begin{aligned} -\nabla^2 u &= 0, \quad 0 < x < 1, \quad 0 < y < \infty \\ u(0, y) &= u(1, y) = 0 \quad \text{for } y > 0 \\ u(x, 0) &= x(1-x), \quad u(x, \infty) = 0, \quad 0 \leq x \leq 1 \end{aligned}\]
+Assuming an approximation of the form
+\[u(x, y) = c_1(y)x(1-x)\]
+find the differential equation for $c_1(y)$ and solve it exactly. \emph{Answer:} $U_1(x, y) = (x - x^2)\e^{-\sqrt{10}y}$.
+
+\backsection{References for Additional Reading}
+\begin{enumerate}
+\item Aris, R., \emph{Vectors, Tensors, and the Basic Equations of Fluid Mechanics}, Dover Publications, New York, 1989.
+
+\item Becker, M., \emph{The Principles and Applications of Variational Methods}, MIT Press, Cambridge, MA, 1964.
+
+\item Biot, M. A., \emph{Variational Principles in Heat Transfer}, Clarendon, London, 1972.
+
+\item Forray, M. J., \emph{Variational Calculus in Science and Engineering}, McGraw-Hill, New York, 1968.
+
+\item Gantmacher, F. R., \emph{The Theory of Matrices}, Chelsea, New York, 1959.
+
+\item Graham, A., \emph{Matrix Theory and Applications for Engineers and Mathematicians}, Halsted Press, New York, 1979.
+
+\item Hildebrand, F. B., \emph{Methods of Applied Mathematics}, 2nd ed., Prentice-Hall, New York, 1965.
+
+\item Jeffreys, H., \emph{Cartesian Tensors}, Cambridge University Press, London, 1965.
+
+\item Lanczos, C., \emph{The Variational Principles of Mechanics}, 4th ed., The University of Toronto Press, Toronto, 1970; reproduced by Dover Publications, New York, 1986.
+
+\item Langhaar, H. L., \emph{Energy Methods in Applied Mechanics}, John Wiley, New York, 1962.
+
+\item Leipholz, H., \emph{Direct Variational Methods and Eigenvalue Problems in Engineering}, Noordhoff, Leyden, 1977.
+
+\item Lippmann, H., \emph{Extremum and Variational Principles in Mechanics}, Springer-Verlag, New York, 1972.
+
+\item Mikhlin, S. G., \emph{Variational Methods in Mathematical Physics}, Pergamon Press, New York, 1964.
+
+\item Mikhlin, S. G., \emph{The Numerical Performance of Variational Methods}, Wolters-Noordhoff, Groningen, 1971.
+
+\item Oden, J. T. and Reddy, J. N., \emph{Variational Methods in Theoretical Mechanics}, 2nd ed., Springer-Verlag, New York, 1983.
+
+\item Reddy, J. N., \emph{Applied Functional Analysis and Variational Methods in Engineering}, McGraw-Hill, New York, 1986; Krieger, Melbourne, FL, 1991.
+
+\item Reddy, J. N., \emph{Energy Principles and Variational Methods in Applied Mechanics}, 2nd ed., John Wiley, New York, 2002.
+
+\item Reddy, J. N. and Rasmussen, M. L., \emph{Advanced Engineering Analysis}, John Wiley, New York, 1982; Krieger, Melbourne, FL, 1990.
+
+\item Rektorys, K., \emph{Variational Methods in Mathematics, Science and Engineering}, Reidel, Boston, 1977.
+
+\item Washizu, K., \emph{Variational Methods in Elasticity and Plasticity}, 3rd ed., Pergamon Press, New York, 1982.
+
+\item Weinstock, R., \emph{Calculus of Variations with Applications to Physics and Engineering}, McGraw-Hill, New York, 1952.
+
+\item Wrede, R. C., \emph{Introduction to Vector and Tensor Analysis}, Dover Publications, New York, 1972.
+\end{enumerate}

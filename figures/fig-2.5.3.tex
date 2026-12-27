@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small]
+\foreach \x/\d in {0/-.39,9.49/.39}{
+ \fill[support] (\x,-1.42) rectangle ++(\d,2.84);
+ \draw[very thick] (\x,-1.42)--(\x,1.42);}
+\draw[profile,fill=Light] (0,-.21) rectangle(7.2,.21);
+\draw[Guide] (1.53,.21) to[bend left] (2.1,.97) node[right] {$E,A$};
+\draw[thick,FieldTeal,decorate,decoration={zigzag,pre length=9pt,post length=9pt,segment length=9pt,amplitude=7pt}] (7.2,0)--(9.49,0);
+\node at (8.37,.69) {$k$};
+\draw[measure] (0,-.65)--(7.2,-.65) node[midway,fill=white] {$L$};
+\draw[Guide] (7.2,-.42)--(7.2,-.84);
+\draw[axis] (0,-1.17)--(1.96,-1.17) node[right] {$x$};
+\end{tikzpicture}

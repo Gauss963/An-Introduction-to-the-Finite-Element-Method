@@ -138,3 +138,80 @@ line(892,r'''{\small\[\begin{alignedat}{2}
 edit(85,(r'\quad (2.4.50) \end{aligned}',r'\end{aligned}\tag{2.4.50}'))
 edit(86,('l(T) =','I(T) ='))
 edit(87,('[K][c]',r'[K]\{c\}'),(r'\mathbf{K}c',r'\mathbf{K}\mathbf{c}'))
+edit(84,('HA, as indicated','HA, as indicated in Fig.~2.4.3. The governing equation is'))
+line(887,'')
+edit(89,(r'\item (b)',r'\noindent\phantom{1.}\hspace{-1em}(b)'))
+edit(90,(r'\frac{d\phi_j}{\dd x},',r'\frac{d\phi_i}{\dd x}'),(r'I(\phi_i)',r'l(\phi_i)'),('- F_j','- F_i'))
+line(1002,lambda s:s.replace('ix^{j-1} - (i+1)x^j','ix^{i-1} - (i+1)x^i').replace('(x^j - x^{j+1})','(x^i - x^{i+1})',1).replace(r'\left[ [',r'\bigl[ [').replace(r'\right] \dd',r'\bigr] \dd').replace('- (x^i',r'\\&\qquad - (x^i'))
+line(1003,lambda s:s.replace('x^j - x^{j+1}', 'x^i - x^{i+1}'))
+for k,start,end,vals in [(1,1022,1051,'-0.1667 -0.0813 -0.1707 -0.0952 -0.1005 -0.0702'),(2,1081,1110,'1.1250 1.2950 -0.1511 1.2831 -0.1142 -0.0246')]:
+ lines=raw.splitlines()[start-1:end]
+ t=r'''\begin{table}[htbp]
+\centering\small
+\tabcap{2.5.%s}{Comparison of the Ritz and exact solutions of the equation}
+%s
+\par\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccccc@{}}
+\toprule
+\multicolumn{2}{c}{Ritz coefficients$^\dagger$} & $x$ & \multicolumn{3}{c}{Ritz solution, $%s$} & \shortstack{Exact\\solution}\\
+\cmidrule(lr){4-6}
+&&& $N=1$ & $N=2$ & $N=3$ &\\
+\midrule
+'''%(k,lines[1],'-10u' if k==1 else 'u')
+ coef=dict(zip([0,3,4,6,7,8],vals.split()))
+ rows=[v for v in lines if re.search(r'0\.\d & |1\.0 & ',v)]
+ assert len(rows)==11
+ for j,v in enumerate(rows):
+  t+=('$N=%d$'%(j//3+1) if j in [0,3,6] else '')+' & '+('$c_%d=%s$'%(j%3+1,coef[j]) if j in coef else '')+' & '+' & '.join(v.split(' & ')[-5:])+'\n'
+ block(start,end,t+r'''\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize
+$^\dagger$The four-parameter Ritz solution coincides with the exact solution up to four decimal places.
+\end{table}''')
+for n in (1011,1017,1071,1239,1251):
+ line(n,lambda s:re.sub(r'\\begin\{bmatrix\}([^&]*?)\\end\{bmatrix\}',r'\\begin{Bmatrix}\1\\end{Bmatrix}',s))
+for i in [92,95]:edit(i,('[K][c]',r'[K]\{c\}'))
+line(1054,lambda s:s.replace('U_3 &=','U_3 &=').replace(r'\phi_3 =',r'\phi_3 \\ &='))
+line(1116,lambda s:s.replace(r'\[w(0)',r'\[\begin{gathered}w(0)').replace(r'\quad \left( EI',r'\\ \left( EI').replace(r'\tag',r'\end{gathered}\tag'))
+edit(95,('with $c_j = 0$', 'with $c_f = 0$'),(r'$v = \phi_j$',r'$v = \phi_i$'))
+line(1134,r'''\[EI\begin{bmatrix}4L&6L^2\\6L^2&12L^3\end{bmatrix}
+\begin{Bmatrix}c_1\\c_2\end{Bmatrix}
+=\frac{q_0L^3}{12}\begin{Bmatrix}4\\3L\end{Bmatrix}
++F_0L^2\begin{Bmatrix}1\\L\end{Bmatrix}
+-M_0L\begin{Bmatrix}2\\3L\end{Bmatrix}\tag{2.5.27}\]''')
+line(1140,r'''{\small\[\setlength{\arraycolsep}{3pt}
+EI\begin{bmatrix}4&6L&8L^2\\6L&12L^2&18L^3\\8L^2&18L^2&\frac{144}{5}L^4\end{bmatrix}
+\begin{Bmatrix}c_1\\c_2\\c_3\end{Bmatrix}
+=\frac{q_0L^3}{60}\begin{Bmatrix}20\\15L\\12L^2\end{Bmatrix}
++F_0L^2\begin{Bmatrix}1\\L\\L^2\end{Bmatrix}
+-M_0L\begin{Bmatrix}2\\3L\\4L^2\end{Bmatrix}\tag{2.5.29}\]}''')
+edit(97,('Couble','double'),(r'\sin \ii',r'\sin i'),(r'\alpha_l \sin \alpha_i',r'\alpha_i \sin \alpha_i'),(r'\alpha_l^2 + \alpha_i^2',r'\alpha_i^2 + \alpha_j^2'),('(ij)(aj)','(ij)(ij)'))
+edit(98,(r'\alpha_n^2 \cosh',r'\alpha_n^3 \cosh'),(r'\frac{1}{3}',r'\frac{1}{2}'))
+edit(99,(r'\quad i = \sqrt',r'\quad \ii = \sqrt'))
+line(1220,lambda s:s.replace(r'\left[ \sum',r'\left\{ \sum').replace(r'c_j \right]',r'c_j \right\}'))
+edit(100,('_{L_1}^{L_2}','_{t_1}^{t_2}'),(r'(A - \lambda M)c = 0',r'(\mathbf A - \lambda \mathbf M)\mathbf c = \mathbf 0'))
+line(1237,lambda s:s.replace(r'\[m_',r'\[\begin{gathered}m_').replace(r'\quad a_{11}',r'\\ a_{11}').replace(r'\]',r'\end{gathered}\]'))
+edit(101,(r'\tilde{\lambda}',r'\bar{\lambda}'),(r'and $c_1$ [hence',r'and $c_i$ [hence'))
+edit(89,(r'\noindent\phantom{1.}\hspace{-1em}(b)',r'\noindent(b)'))
+edit(90,(r'we take $\phi_i = x(1',r'we take $\phi_1 = x(1'))
+edit(94,(r'\phi_1 = x^3',r'\phi_1 = x^2'))
+edit(102,('parameters $c_1$','parameters $c_i$'))
+edit(103,('- I(\\delta u)',r'- l(\delta u)'),(r'k, \frac{\partial u}{\partial x}',r'k_x \frac{\partial u}{\partial x}'),(r'k, \frac{\partial u}{\partial y}',r'k_y \frac{\partial u}{\partial y}'))
+edit(107,(r'+ \dd x^3',r'+ d x^3'))
+block(1396,1422,lambda s:table('2.5.3',s.splitlines()[0].split('} ',1)[1],'ccccccc',r'$x$ & $u_{\text{exact}}$ & $U_R$ & $U_{PG}$ & $U_G$ & $U_{LS}$ & $U_C$','\n'.join(t.removesuffix(r'\\').strip() for t in s.splitlines()[3:] if t[:1].isdigit()),r'\small\setlength{\tabcolsep}{10pt}',r'\par\smallskip\raggedright\footnotesize '+s.splitlines()[-1]))
+edit(108,(r'\frac{R}{R_c}',r'\frac{\partial R}{\partial c_i}'),('{6015}','{9935}'),('{1987}','{19870}'))
+edit(109,('\\end{itemize}',''))
+edit(110,('interelement boundaries.',r'interelement boundaries.'+'\n'+r'\end{itemize}'))
+block(1467,1468,lambda s:s.split(r' \end{aligned}')[0].replace(r'+ v \left(',r'+ \nu \left(')+r'\\ \frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}&=0\end{aligned}\right\}\quad\text{in }\Omega\tag{1}\]')
+block(1472,1473,r'''\[\left.\begin{aligned}
+\nu\left(\frac{\partial u}{\partial x}n_x+\frac{\partial u}{\partial y}n_y\right)-\frac1\rho Pn_x &=\hat t_x\\
+\nu\left(\frac{\partial v}{\partial x}n_x+\frac{\partial v}{\partial y}n_y\right)-\frac1\rho Pn_y &=\hat t_y
+\end{aligned}\right\}\quad\text{on }\Gamma_2\tag{3}\]''')
+edit(111,(r'\quad (2)\]',r'\tag{2}\]'),(r'\phi_1 = x^t',r'\phi_i = x^i'),('-1, 0.333.385','-1{,}033.385'),('2, 667.261','2{,}667.261'))
+edit(112,('2AEI','24EI'))
+line(1529,r'''\emph{Answer:} (b) $c_{ij}=\frac{16}{\pi^4}\frac{1}{ij(i^2+j^2)}$, \quad $(i,j)$ odd, \quad $\phi_{ij}=\sin i\pi x\sin j\pi y$''')
+edit(113,(r'\pi^2 i(i^2',r'\pi^3 i(i^2'),('E1 =','EI ='),('{a_0 L^2}{4a_0}','{q_0 L^2}{4a_0}'),('{a_0 L}{[2a_0]}','{q_0 L}{12a_0}'))
+page(113,lambda s:re.sub(r'\\item \([123]\)',r'\\item',s.replace(r'\begin{enumerate}',r'\begin{enumerate}[label=(\arabic*)]')))
+edit(114,(')e^{',r')\e^{'))
+for i in range(110,115):
+ page(i,lambda s:re.sub(r'(?m)^ *(?:\\textbf\{)?(2\.\d+)\}? ',r'\\problem{\1} ',re.sub(r'(?<!\{)Answer:',r'\\emph{Answer:}',s)))
