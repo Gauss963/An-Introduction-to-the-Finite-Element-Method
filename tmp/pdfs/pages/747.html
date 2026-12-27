@@ -1,0 +1,118 @@
+<div data-bbox="547 42 882 56" data-label="Page-Header">CHAPTER 14: PRELUDE TO ADVANCED TOPICS 741</div>
+<div data-bbox="150 93 277 109" data-label="Section-Header"><b>Example 14.4.1</b></div>
+<div data-bbox="150 119 859 204" data-label="Text">
+<p>Consider a straight beam made of steel (<math>E = 30 \times 10^6</math> psi), of length <math>L = 100</math> in., width <math>B</math>, and height <math>H</math>, and subjected to uniformly distributed load of intensity <math>q_0</math> lb/in. The beam is assumed to be fixed at both ends. Noting the symmetry of the solution about <math>x = L/2</math>, one-half of the domain is used as the computational domain. The geometric boundary conditions for the computational domain of the problem are</p>
+</div>
+<div data-bbox="312 222 853 263" data-label="Equation-Block">
+<math display="block">u(0) = w(0) = \left. \frac{dw}{dx} \right|_{x=0} = u\left(\frac{L}{2}\right) = \left. \frac{dw}{dx} \right|_{x=\frac{L}{2}} = 0 \quad (14.4.19)</math>
+</div>
+<div data-bbox="150 279 857 331" data-label="Text">
+<p>The load increments of <math>\Delta q_0 = 1.0</math> lb/in., a tolerance of <math>\epsilon = 10^{-3}</math>, and maximum allowable iterations of 25 (per load step) are used in the analysis. The initial solution vector is chosen to be the zero vector. The exact solution to the linear problem is</p>
+</div>
+<div data-bbox="326 348 853 386" data-label="Equation-Block">
+<math display="block">u(x) = 0, \quad w(x) = \frac{q_0 L^4}{24D} \left( \frac{x}{L} - 2 \frac{x^3}{L^3} + \frac{x^4}{L^4} \right) \quad (14.4.20)</math>
+</div>
+<div data-bbox="150 400 853 436" data-label="Text">
+<p>and the maximum deflections occurs at <math>L/2</math>. For <math>q_0 = 1</math> lb/in., <math>L = 100</math> in., <math>B \times H = 1</math> in. <math>\times 1</math> in., and <math>E = 30 \times 10^6</math> psi, they are given by (<math>D = EH^3/12</math>, <math>H = 1</math>)</p>
+</div>
+<div data-bbox="382 448 853 484" data-label="Equation-Block">
+<math display="block">w\left(\frac{L}{2}\right) = \frac{q_0 L^4}{384D} = 0.1042 \text{ in.} \quad (14.4.21)</math>
+</div>
+<div data-bbox="150 496 856 580" data-label="Text">
+<p>Table 14.4.1 contains the results of the nonlinear analysis of the clamped-clamped beam; the results were obtained with both the direct and Newton-Raphson iteration methods. The two-point Gauss rule for the linear terms and one-point Gauss rule for nonlinear terms is used to eliminate the so-called membrane locking (Reddy, 2004). Figure 14.4.2 shows the load-deflection curve for the beam.</p>
+</div>
+<div data-bbox="150 629 855 660" data-label="Caption">
+<p><b>Table 14.4.1</b> Finite element results for the deflections of a clamped-clamped beam under uniform load.</p>
+</div>
+<div data-bbox="203 667 797 887" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th rowspan="2">Load <math>q_0</math></th>
+<th colspan="2">Direct iteration</th>
+<th colspan="2">Newton-Raphson iteration</th>
+</tr>
+<tr>
+<th>4 elements</th>
+<th>8 elements</th>
+<th>4 elements</th>
+<th>8 elements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>0.1033 (3)*</td>
+<td>0.1034 (3)</td>
+<td>0.1034 (3)</td>
+<td>0.1034 (3)</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>0.2022 (4)</td>
+<td>0.2023 (4)</td>
+<td>0.2022 (3)</td>
+<td>0.2023 (3)</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td>0.2938 (4)</td>
+<td>0.2939 (4)</td>
+<td>0.2939 (3)</td>
+<td>0.2939 (3)</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>0.3773 (5)</td>
+<td>0.3774 (5)</td>
+<td>0.3773 (3)</td>
+<td>0.3774 (3)</td>
+</tr>
+<tr>
+<td>5.0</td>
+<td>0.4529 (5)</td>
+<td>0.4531 (5)</td>
+<td>0.4528 (3)</td>
+<td>0.4530 (3)</td>
+</tr>
+<tr>
+<td>6.0</td>
+<td>0.5213 (6)</td>
+<td>0.5215 (6)</td>
+<td>0.5214 (3)</td>
+<td>0.5216 (3)</td>
+</tr>
+<tr>
+<td>7.0</td>
+<td>0.5840 (7)</td>
+<td>0.5842 (7)</td>
+<td>0.5839 (3)</td>
+<td>0.5841 (3)</td>
+</tr>
+<tr>
+<td>8.0</td>
+<td>0.6412 (8)</td>
+<td>0.6412 (8)</td>
+<td>0.6413 (3)</td>
+<td>0.6414 (3)</td>
+</tr>
+<tr>
+<td>9.0</td>
+<td>0.6945 (9)</td>
+<td>0.6944 (9)</td>
+<td>0.6943 (3)</td>
+<td>0.6943 (3)</td>
+</tr>
+<tr>
+<td>10.0</td>
+<td>0.7433 (10)</td>
+<td>0.7431 (10)</td>
+<td>0.7435 (3)</td>
+<td>0.7433 (3)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="203 893 447 907" data-label="Footnote">
+<p>* Number of iterations taken to converge.</p>
+</div>

@@ -1,0 +1,101 @@
+<div data-bbox="115 52 500 70" data-label="Page-Header">742 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="269 110 714 416" data-label="Figure"><img/></div>
+<div data-bbox="240 426 740 445" data-label="Caption">
+<p>Figure 14.4.2 Load versus deflection curves for a clamped beam.</p>
+</div>
+<div data-bbox="136 512 267 529" data-label="Section-Header">
+<h3>Example 14.4.2</h3>
+</div>
+<div data-bbox="134 538 845 694" data-label="Text">
+<p>Here, we consider the lid-driven cavity problem of Example 10.6.3 for nonlinear analysis (i.e., solve Navier–Stokes equations). For the problem at hand, the Reynolds number, <math>Re = \rho v_0 a / \mu</math>, can be varied by varying the density while keeping the viscosity constant. Thus, we take (<math>v_0 = 1</math> and <math>a = 1</math>) <math>\mu = 1</math> so that <math>Re = \rho</math>. The problem is solved using uniform <math>8 \times 8</math> mesh of linear elements as well as <math>4 \times 4</math> mesh of nine-node quadratic elements, and the results are presented in Table 14.4.2 for <math>Re = 100, 500</math>, and <math>700</math> (<math>\gamma = 10^8</math> and <math>\epsilon = 10^{-2}</math>). The converged nonlinear solution of the preceding Reynolds number, is used as the initial guess in the first iteration of the next Reynolds number. In general, for very high Reynolds numbers, underrelaxation must be used to accelerate the convergence by using the weighted average of velocities from two</p>
+</div>
+<div data-bbox="134 706 843 740" data-label="Caption">
+<p>Table 14.4.2 Velocity <math>v_i</math> (0.5, y) obtained with linear and quadratic elements and for various values of the Reynolds number.</p>
+</div>
+<div data-bbox="149 745 809 918" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th rowspan="2"><math>\gamma</math><br/><math>Re</math></th>
+<th colspan="3"><math>8 \times 8L</math></th>
+<th colspan="3"><math>4 \times 4Q9</math></th>
+</tr>
+<tr>
+<th>100(5)</th>
+<th>500(8)</th>
+<th>700(9)</th>
+<th>100(5)</th>
+<th>500(8)</th>
+<th>700(<math>10^5</math>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.125</td>
+<td>-0.0498</td>
+<td>-0.0242</td>
+<td>-0.0140</td>
+<td>-0.0554</td>
+<td>-0.0141</td>
+<td>-0.0106</td>
+</tr>
+<tr>
+<td>0.250</td>
+<td>-0.0870</td>
+<td>-0.0503</td>
+<td>-0.0345</td>
+<td>-0.0968</td>
+<td>-0.0540</td>
+<td>-0.0089</td>
+</tr>
+<tr>
+<td>0.375</td>
+<td>-0.1164</td>
+<td>-0.0733</td>
+<td>-0.0564</td>
+<td>-0.1313</td>
+<td>-0.1143</td>
+<td>-0.0672</td>
+</tr>
+<tr>
+<td>0.500</td>
+<td>-0.1231</td>
+<td>-0.0700</td>
+<td>-0.0586</td>
+<td>-0.1414</td>
+<td>-0.1252</td>
+<td>-0.1181</td>
+</tr>
+<tr>
+<td>0.625</td>
+<td>-0.0635</td>
+<td>0.0027</td>
+<td>0.0039</td>
+<td>-0.0814</td>
+<td>-0.0455</td>
+<td>-0.0831</td>
+</tr>
+<tr>
+<td>0.750</td>
+<td>0.0649</td>
+<td>0.0389</td>
+<td>0.0354</td>
+<td>0.0486</td>
+<td>0.1045</td>
+<td>0.0808</td>
+</tr>
+<tr>
+<td>0.875</td>
+<td>0.3750</td>
+<td>0.1761</td>
+<td>0.1241</td>
+<td>0.3629</td>
+<td>0.2113</td>
+<td>0.1628</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="149 924 627 940" data-label="Footnote">
+<p>* Number in parentheses denotes the number of iterations taken for convergence.</p>
+</div>

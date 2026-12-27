@@ -1,0 +1,58 @@
+<div data-bbox="107 55 491 71" data-label="Page-Header">
+<p>740 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="107 94 866 168" data-label="Text">
+<p>yield the linear solution of the problem at the end of the first iteration, <math>\Delta^1</math>. The iteration is continued [i.e., (14.4.13) is solved in each iteration] until the difference between <math>\Delta^r</math> and <math>\Delta^{r+1}</math> reduces to a preselected error tolerance. The <i>error criterion</i> is of the form (other criteria may also be used)</p>
+</div>
+<div data-bbox="355 176 866 218" data-label="Equation-Block">
+<math display="block">\frac{|\Delta^{r+1} - \Delta^r|}{|\Delta^{r+1}|} &lt; \epsilon \quad (\text{say, } 10^{-3}) \quad (14.4.14)</math>
+</div>
+<div data-bbox="107 224 866 276" data-label="Text">
+<p>where <math>|\cdot|</math> denotes the Euclidean norm (root-mean-square value) of <math>N</math> nodal values, where <math>N</math> is the total number of primary unknowns (i.e., generalized displacements) in the finite element mesh.</p>
+</div>
+<div data-bbox="107 278 866 333" data-label="Text">
+<p>The other iterative method is the <i>Newton-Raphson method</i>, which is based on the Taylor series expansion of the algebraic equations (14.4.11) about the known solution <math>\Delta^r</math>. To describe the method, we rewrite (14.4.11) in the form</p>
+</div>
+<div data-bbox="407 343 866 362" data-label="Equation-Block">
+<math display="block">\mathbf{R} \equiv \mathbf{K}\Delta - \mathbf{F} = \mathbf{0} \quad (14.4.15)</math>
+</div>
+<div data-bbox="107 371 866 405" data-label="Text">
+<p>where <math>\mathbf{R}</math> denotes the residual due to the linearization of <math>\mathbf{K}</math>. Expanding <math>\mathbf{R}</math> about <math>\Delta^r</math>, we obtain</p>
+</div>
+<div data-bbox="128 415 866 457" data-label="Equation-Block">
+<math display="block">\mathbf{0} = \mathbf{R} = \mathbf{R}^r + \left( \frac{\partial \mathbf{R}}{\partial \Delta} \right)_r (\Delta^{r+1} - \Delta^r) + \frac{1}{2!} \left( \frac{\partial^2 \mathbf{R}}{\partial \Delta^2} \right)_r (\Delta^{r+1} - \Delta^r)^2 + \dots \quad (14.4.16a)</math>
+</div>
+<div data-bbox="107 463 129 478" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="359 488 866 509" data-label="Equation-Block">
+<math display="block">\mathbf{0} \approx \mathbf{R}^r + \mathbf{K}_T^r \delta \Delta + O(\delta \Delta)^2 \quad (14.4.16b)</math>
+</div>
+<div data-bbox="107 517 764 536" data-label="Text">
+<p>where <math>\delta \Delta</math> denotes the increment in <math>\Delta</math> and <math>\mathbf{K}_T</math> is the <i>tangent (stiffness) matrix</i></p>
+</div>
+<div data-bbox="299 541 866 606" data-label="Equation-Block">
+<math display="block">\mathbf{K}_T^r \equiv \frac{\partial \mathbf{R}}{\partial \Delta} \quad \text{evaluated at } \Delta = \Delta^r</math>
+<math display="block">\delta \Delta = \Delta^{r+1} - \Delta^r \quad (\text{incremental solution}) \quad (14.4.17)</math>
+</div>
+<div data-bbox="107 616 866 652" data-label="Text">
+<p>For structural problems with variational principles, it can be shown that <math>\mathbf{K}_T</math> is symmetric even if <math>\mathbf{K}</math> is not. From (14.4.16b), we have</p>
+</div>
+<div data-bbox="264 661 866 681" data-label="Equation-Block">
+<math display="block">\delta \Delta = -(\mathbf{K}_T)^{-1} \mathbf{R}^r = (\mathbf{K}_T(\Delta^r))^{-1} (\mathbf{F} - \mathbf{K}(\Delta^r) \Delta^r) \quad (14.4.18a)</math>
+</div>
+<div data-bbox="107 690 588 709" data-label="Text">
+<p>and the total solution at the <math>(r + 1)</math>th iteration is given by</p>
+</div>
+<div data-bbox="402 717 866 737" data-label="Equation-Block">
+<math display="block">\Delta^{r+1} = \Delta^r + \delta \Delta \quad (14.4.18b)</math>
+</div>
+<div data-bbox="107 746 866 821" data-label="Text">
+<p>The iteration in (14.4.18a) is continued until the convergence criteria in (14.4.14) is satisfied or the residual <math>\mathbf{R}</math> [measured in the same way as the solution error in (14.4.14)] is less than a certain preselected value. For additional details on iterative methods, consult the references at the end of the chapter [e.g., Reddy (2004) and Reddy and Gartling (2001)].</p>
+</div>
+<div data-bbox="107 845 358 862" data-label="Section-Header">
+<h3>14.4.5 Numerical Examples</h3>
+</div>
+<div data-bbox="107 873 866 946" data-label="Text">
+<p>In this section we present some representative numerical examples of nonlinear bending of beams and fluid flow. A more complete discussion of the nonlinear formulations presented in Sections 14.4.2 and 14.4.3 as well as examples presented here can be found in Reddy (2004).</p>
+</div>
