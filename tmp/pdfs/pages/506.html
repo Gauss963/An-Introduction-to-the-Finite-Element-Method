@@ -1,0 +1,29 @@
+<div data-bbox="128 55 511 71" data-label="Page-Header">496 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="156 125 850 334" data-label="Figure"><img/></div>
+<div data-bbox="149 347 856 381" data-label="Caption">
+<p><b>Figure 8.6.1</b> (a) Domain, boundary conditions and (b) finite element mesh for the transient heat conduction problem of Example 8.6.2.</p>
+</div>
+<div data-bbox="147 402 856 503" data-label="Text">
+<p>We choose a <math>4 \times 4</math> mesh of linear triangular elements (see Fig. 8.6.1b) to model the domain, and investigate the stability and accuracy of the Crank–Nicolson method (i.e., <math>\alpha = 0.5</math>) and the forward difference scheme (<math>\alpha = 0.0</math>) for the temporal approximation. Since the Crank–Nicolson method is unconditionally stable, we can choose any value of <math>\Delta t</math>. However, for large values of <math>\Delta t</math> the solution may not be accurate. The forward difference scheme is conditionally stable; it is stable if <math>\Delta t &lt; \Delta t_{\text{cri}}</math>, where</p>
+</div>
+<div data-bbox="373 511 627 547" data-label="Equation-Block">
+<math display="block">\Delta t_{\text{cri}} = \frac{2}{\lambda_{\max}} = \frac{2}{386.4} = 0.00518</math>
+</div>
+<div data-bbox="147 554 787 571" data-label="Text">
+<p>where the maximum eigenvalue of (8.6.13a) for the <math>4 \times 4</math> mesh of triangles is 386.4.</p>
+</div>
+<div data-bbox="147 571 853 620" data-label="Text">
+<p>The element equations are given by (8.6.6b), with <math>[M^c]</math>, <math>[K^c]</math>, and <math>[f^c]</math> defined by (8.6.6c), wherein <math>c = 1</math>, <math>a_{11} = 1</math>, <math>a_{22} = 1</math>, <math>a_0 = 0</math>, and <math>f = 1</math>. The boundary conditions of the problem for the <math>4 \times 4</math> mesh are given by</p>
+</div>
+<div data-bbox="270 634 729 651" data-label="Equation-Block">
+<math display="block">U_5 = U_{10} = U_{15} = U_{20} = U_{21} = U_{22} = U_{23} = U_{24} = U_{25} = 0.0</math>
+</div>
+<div data-bbox="147 663 853 695" data-label="Text">
+<p>Beginning with the initial conditions <math>U_i = 0</math> (<math>i = 1, 2, \dots, 25</math>), we solve the assembled set of equations associated with (8.6.10).</p>
+</div>
+<div data-bbox="147 696 853 781" data-label="Text">
+<p>The forward difference scheme would be unstable for <math>\Delta t &gt; 0.00518</math>. To illustrate this point, the equations are solved using <math>\alpha = 0</math>, <math>\Delta t = 0.01</math> and <math>\alpha = 0.5</math>, <math>\Delta t = 0.01</math>. The Crank–Nicolson method gives stable and accurate solution, while the forward difference scheme yields unstable solution (i.e., the solution error grows unboundedly with time), as can be seen from Fig. 8.6.2. For <math>\Delta t = 0.005</math>, the forward difference scheme yields stable solution.</p>
+</div>
+<div data-bbox="147 781 853 917" data-label="Text">
+<p>The Crank–Nicolson method gives a stable and accurate solution for even <math>\Delta t = 0.05</math>. The temperature <math>T(x, 0, t)</math> versus <math>x</math> for various values of time are shown in Fig. 8.6.3(a). The steady state is reached at time <math>t = 1.0</math>. The temperature <math>T(0, 0, t)</math> versus time, predicted by the Crank–Nicolson method, is shown in Fig. 8.6.3(b), which indicates the evolution of the temperature from zero to the steady state. A comparison of the transient solution at <math>t = 1.0</math> is given in Table 8.6.2 with the steady-state finite element, the finite difference, and the analytical solutions. Table 8.6.3 contains the finite element solutions for temperature predicted by <math>4 \times 4</math> meshes of triangles and rectangles and various values of <math>\Delta t</math> and <math>\alpha = 0.5</math>.</p>
+</div>

@@ -1,0 +1,24 @@
+<div data-bbox="444 40 887 54" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 481</div>
+<div data-bbox="159 95 862 266" data-label="Figure"><img/></div>
+<div data-bbox="159 280 863 314" data-label="Caption">
+<p><b>Figure 8.5.10</b> Meshes used for inviscid flow around a cylinder. (a) Mesh of linear triangles. (b) Mesh of linear quadrilaterals.</p>
+</div>
+<div data-bbox="159 325 866 376" data-label="Text">
+<p>Although the secondary variable is specified to be zero at nodes 37 and 42, where the primary variable is also specified, we choose to impose the boundary conditions on the primary variable over the secondary variables.</p>
+</div>
+<div data-bbox="159 390 432 406" data-label="Section-Header">
+<h4>Velocity Potential Formulation (PF)</h4>
+</div>
+<div data-bbox="159 415 866 599" data-label="Text">
+<p>The boundary conditions on the velocity potential <math>\phi</math> can be derived as follows (see Fig. 8.5.11). The fact that <math>v_y = -\partial\phi/\partial y = 0</math> (no penetration) on the upper wall as well as on the horizontal line of symmetry gives the boundary conditions there. Along AE the velocity <math>v_x = -\partial\phi/\partial x</math> is specified to be <math>U_0</math>. On the surface of the cylinder the normal velocity, <math>v_n = -\partial\phi/\partial n</math>, is zero. Thus, all boundary conditions, so far, are of the flux type. On the boundary CD we must know either <math>\phi</math> or <math>\partial\phi/\partial n = \partial\phi/\partial x</math>. It is clear that <math>-\partial\phi/\partial x = v_x</math> is not known on CD. Therefore, we assume that <math>\phi</math> is known, and we set it equal to <math>\phi_0 = \text{constant}</math>. The constant <math>\phi_0</math> is arbitrary, and it does not contribute to the velocity field (because <math>-\partial\phi/\partial x = v_x</math> and <math>-\partial\phi/\partial y = v_y</math> are independent of the constant <math>\phi_0</math>). It should be noted that determining the constant part in the solution for <math>\phi</math> (i.e., eliminating the rigid body motion) requires knowledge of <math>\phi</math> at one or more points of the mesh. We take <math>\phi = \phi_0 = 0</math> on CD.</p>
+</div>
+<div data-bbox="159 599 866 633" data-label="Text">
+<p>The mathematical boundary conditions of the problem must be translated into finite element data. The boundary conditions on the primary variables come from the boundary CD. We have</p>
+</div>
+<div data-bbox="351 645 670 661" data-label="Equation-Block">
+<math display="block">U_{37} = U_{38} = U_{39} = U_{40} = U_{41} = U_{42} = 0.0</math>
+</div>
+<div data-bbox="244 677 777 851" data-label="Image"><img/></div>
+<div data-bbox="159 866 863 899" data-label="Caption">
+<p><b>Figure 8.5.11</b> Computational domain and boundary conditions for the velocity potential formulation of inviscid flow around a cylinder (see Fig. 8.5.8).</p>
+</div>

@@ -1,0 +1,24 @@
+<div data-bbox="450 36 894 50" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 461</div>
+<div data-bbox="143 70 334 88" data-label="Text">
+<p>element are defined by</p>
+</div>
+<div data-bbox="227 92 897 182" data-label="Equation-Block">
+<math display="block">H_{ij}^e = \beta_{12}^e \int_0^{h_{i2}^e} \psi_i^e \psi_j^e ds + \beta_{23}^e \int_0^{h_{23}^e} \psi_i^e \psi_j^e ds + \beta_{31}^e \int_0^{h_{31}^e} \psi_i^e \psi_j^e ds \quad (8.5.7)</math>
+<math display="block">P_i^e = \beta_{12}^e T_{\infty}^{12} \int_0^{h_{i2}^e} \psi_i^e ds + \beta_{23}^e T_{\infty}^{23} \int_0^{h_{23}^e} \psi_i^e ds + \beta_{31}^e T_{\infty}^{31} \int_0^{h_{31}^e} \psi_i^e ds</math>
+</div>
+<div data-bbox="143 186 899 263" data-label="Text">
+<p>where <math>\beta_{ij}^e</math> is the film coefficient (assumed to be constant) for the side connecting nodes <math>i</math> and <math>j</math> of element <math>\Omega_e</math>, <math>T_{\infty}^{ij}</math> is the ambient temperature on the side, and <math>h_{ij}^e</math> is the length of the side. For a rectangular element, expressions in (8.5.7) must be modified to account for four line integrals on four sides of the element.</p>
+</div>
+<div data-bbox="143 263 899 354" data-label="Text">
+<p>Only those line integrals that have a convection boundary condition need to be evaluated. The boundary integrals are line integrals involving the interpolation functions. The local coordinate <math>s</math> is taken along the side, with its origin at the first node of the side (see Fig. 8.5.1). As noted earlier, the interpolation functions on any given side are the one-dimensional interpolation functions. Therefore, the evaluation of integrals is made easy. Indeed, the integrals</p>
+</div>
+<div data-bbox="394 359 644 401" data-label="Equation-Block">
+<math display="block">\int_0^{h_{ij}^e} \psi_i^e \psi_j^e ds, \quad \int_0^{h_{ij}^e} \psi_i^e ds</math>
+</div>
+<div data-bbox="143 404 899 441" data-label="Text">
+<p>have been evaluated in Chapter 3 in connection with mass matrix coefficients and source vector coefficients for linear and quadratic elements. We summarize the results here.</p>
+</div>
+<div data-bbox="156 467 890 828" data-label="Image"><img/></div>
+<div data-bbox="146 845 903 896" data-label="Caption">
+<p><b>Figure 8.5.1</b> Triangular and quadrilateral elements, with node numbers and local coordinates for the evaluation of the boundary integrals. Also shown are the boundary approximation and flux representation using linear and quadratic elements.</p>
+</div>

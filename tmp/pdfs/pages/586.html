@@ -1,0 +1,46 @@
+<div data-bbox="125 48 508 66" data-label="Page-Header">578 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="122 85 883 194" data-label="Text">
+<p>Assume that one of the dimensions, say, along the <math>z</math> direction (into the plane of the paper) of the domain is very long and there is no flow along that direction, and the velocity components in the other two directions <math>(v_x</math> and <math>v_y)</math> do not vary with the <math>z</math> direction. Under these conditions, the flow can be approximated by a two-dimensional model. The governing equations of such flows in rectangular Cartesian coordinates <math>(x, y)</math> are summarized below.</p>
+</div>
+<div data-bbox="122 219 420 238" data-label="Section-Header">
+<h3>Conservation of Linear Momentum</h3>
+</div>
+<div data-bbox="358 260 879 299" data-label="Equation-Block">
+<math display="block">\rho \frac{\partial v_x}{\partial t} - \frac{\partial \sigma_{xx}}{\partial x} - \frac{\partial \sigma_{xy}}{\partial y} - f_x = 0 \quad (10.2.1)</math>
+</div>
+<div data-bbox="358 306 879 345" data-label="Equation-Block">
+<math display="block">\rho \frac{\partial v_y}{\partial t} - \frac{\partial \sigma_{xy}}{\partial x} - \frac{\partial \sigma_{yy}}{\partial y} - f_y = 0 \quad (10.2.2)</math>
+</div>
+<div data-bbox="120 362 520 383" data-label="Section-Header">
+<h3>Conservation of Mass (or Continuity Equation)</h3>
+</div>
+<div data-bbox="428 403 879 442" data-label="Equation-Block">
+<math display="block">\frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} = 0 \quad (10.2.3)</math>
+</div>
+<div data-bbox="118 464 314 483" data-label="Section-Header">
+<h3>Constitutive Equations</h3>
+</div>
+<div data-bbox="302 510 876 532" data-label="Equation-Block">
+<math display="block">\sigma_{xx} = \tau_{xx} - P, \quad \sigma_{xy} = \tau_{xy}, \quad \sigma_{yy} = \tau_{xy} - P \quad (10.2.4)</math>
+</div>
+<div data-bbox="251 542 876 585" data-label="Equation-Block">
+<math display="block">\tau_{xx} = 2\mu \frac{\partial v_x}{\partial x}, \quad \tau_{xy} = \mu \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right), \quad \tau_{yy} = 2\mu \frac{\partial v_y}{\partial y} \quad (10.2.5)</math>
+</div>
+<div data-bbox="115 607 874 645" data-label="Text">
+<p><b>Boundary Conditions.</b> Specify one element of each of the following pairs at each point on the boundary <math>\Gamma</math>:</p>
+</div>
+<div data-bbox="348 663 873 685" data-label="Equation-Block">
+<math display="block">(v_x, t_x), \quad (v_y, t_y) \quad \text{for any } t &gt; 0 \quad (10.2.6)</math>
+</div>
+<div data-bbox="311 689 873 711" data-label="Equation-Block">
+<math display="block">t_x = \sigma_{xx}n_x + \sigma_{xy}n_y, \quad t_y = \sigma_{xy}n_x + \sigma_{yy}n_y \quad (10.2.7)</math>
+</div>
+<div data-bbox="113 736 872 773" data-label="Text">
+<p><b>Initial Conditions.</b> Specify velocities at time <math>t = 0</math> at each point in the domain <math>\Omega</math> and on the boundary <math>\Gamma</math>:</p>
+</div>
+<div data-bbox="289 790 872 814" data-label="Equation-Block">
+<math display="block">v_x(x, y, 0) = v_x^0(x, y), \quad v_y(x, y, 0) = v_y^0(x, y) \quad (10.2.8)</math>
+</div>
+<div data-bbox="111 825 870 919" data-label="Text">
+<p>Here <math>(v_x, v_y)</math> are the velocity components, <math>(\sigma_{xx}, \sigma_{yy}, \sigma_{xy})</math> the Cartesian components of the total stress tensor <math>\sigma</math>, <math>P</math> the pressure, <math>(\tau_{xx}, \tau_{xy}, \tau_{yy})</math> the Cartesian components of the viscous stress tensor <math>\tau</math>, <math>\mu</math> the viscosity, <math>f_x</math> and <math>f_y</math> the components of body force vector, <math>(t_x, t_y)</math> the components of stress vector on the boundary, and <math>(v_x^0, v_y^0)</math> the specified initial values of the velocity components.</p>
+</div>

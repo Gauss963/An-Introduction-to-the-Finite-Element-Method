@@ -1,0 +1,123 @@
+<div data-bbox="95 69 487 86" data-label="Page-Header">
+<p>540 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="95 102 866 137" data-label="Caption">
+<p><b>Table 9.2.1</b> Interpolation functions for the linear and quadratic Lagrange rectangular elements, quadratic serendipity element, and Hermite cubic rectangular elements.<sup>1</sup></p>
+</div>
+<div data-bbox="105 136 846 552" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th>Element type</th>
+<th>Interpolation functions</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="3"><b>Lagrange element</b></td>
+</tr>
+<tr>
+<td><i>Linear</i></td>
+<td><math>\frac{1}{4}(1 + \xi_0)(1 + \eta_0)</math></td>
+<td>Node <math>i = 1, \dots, 4</math></td>
+</tr>
+<tr>
+<td><i>Quadratic</i></td>
+<td>
+<math>\psi_i = \frac{1}{2}\xi_0(1 + \xi_0)\eta_0(1 + \eta_0)</math><br/>
+<math>\psi_i = \frac{1}{2}\eta_0(1 + \eta_0)(1 - \xi^2)</math><br/>
+<math>\psi_i = \frac{1}{2}\xi_0(1 + \xi_0)(1 - \eta^2)</math><br/>
+<math>\psi_i = (1 - \xi^2)(1 - \eta^2)</math>
+</td>
+<td>Corner node <math>i</math><br/>Side node <math>i, \xi_i = 0</math><br/>Side node <math>i, \eta_i = 0</math><br/>Interior node <math>i</math></td>
+</tr>
+<tr>
+<td colspan="3"><b>Serendipity element</b></td>
+</tr>
+<tr>
+<td><i>Quadratic</i></td>
+<td>
+<math>\psi_i = \frac{1}{4}(1 + \xi_0)(1 + \eta_0)(\xi_0 + \eta_0 - 1)</math><br/>
+<math>\psi_i = \frac{1}{2}(1 - \xi^2)(1 + \eta_0)</math><br/>
+<math>\psi_i = \frac{1}{2}(1 + \xi_0)(1 - \eta^2)</math>
+</td>
+<td>Corner node <math>i</math><br/>Side node <math>i, \xi_i = 0</math><br/>Side node <math>i, \eta_i = 0</math></td>
+</tr>
+<tr>
+<td colspan="3"><b>Hermite cubic element</b></td>
+</tr>
+<tr>
+<td colspan="3"><i>Nonconforming element</i></td>
+</tr>
+<tr>
+<td>Variable <math>u</math></td>
+<td><math>[I = 4(i - 1) + 1, i = 1, \dots, 4]</math></td>
+<td></td>
+</tr>
+<tr>
+<td>Derivative <math>(\partial u / \partial x)</math></td>
+<td><math>\varphi_I = \frac{1}{16}(\xi + \xi_i)^2(\xi_0 - 2)(\eta + \eta_i)^2(\eta_0 - 2)</math></td>
+<td></td>
+</tr>
+<tr>
+<td>Derivative <math>(\partial u / \partial y)</math></td>
+<td><math>\varphi_{I+1} = -\frac{1}{16}\xi_i(\xi + \xi_i)^2(\xi_0 - 1)(\eta + \eta_i)^2(\eta_0 - 2)</math></td>
+<td></td>
+</tr>
+<tr>
+<td>Derivative <math>(\partial^2 u / \partial x \partial y)</math></td>
+<td><math>\varphi_{I+2} = -\frac{1}{16}(\xi + \xi_i)^2(\xi_0 - 2)\eta_i(\eta + \eta_i)^2(\eta_0 - 1)</math></td>
+<td></td>
+</tr>
+<tr>
+<td>Derivative <math>(\partial^2 u / \partial x \partial y)</math></td>
+<td><math>\varphi_{I+3} = \frac{1}{16}\xi_i(\xi + \xi_i)^2(\xi_0 - 1)\eta_i(\eta + \eta_i)^2(\eta_0 - 1)</math></td>
+<td></td>
+</tr>
+<tr>
+<td colspan="3"><i>Conforming element</i></td>
+</tr>
+<tr>
+<td>Variable <math>u</math></td>
+<td><math>[I = 3(i - 1) + 1, i = 1, \dots, 4]</math></td>
+<td></td>
+</tr>
+<tr>
+<td>Derivative <math>(\partial u / \partial x)</math></td>
+<td><math>\varphi_I = \frac{1}{8}(\xi_0 + 1)(\eta_0 + 1)(2 + \xi_0 + \eta_0 - \xi^2 - \eta^2)</math></td>
+<td></td>
+</tr>
+<tr>
+<td>Derivative <math>(\partial u / \partial y)</math></td>
+<td><math>\varphi_{I+1} = \frac{1}{8}\xi_i(\xi_0 + 1)^2(\xi_0 - 1)(\eta_0 + 1)</math></td>
+<td></td>
+</tr>
+<tr>
+<td>Derivative <math>(\partial u / \partial y)</math></td>
+<td><math>\varphi_{I+2} = \frac{1}{8}\eta_i(\xi_0 + 1)(\eta_0 + 1)^2(\eta_0 - 1)</math></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><math>\xi = (x - x_c)/a, \eta = (y - y_c)/b, \xi_0 = \xi\xi_i, \eta_0 = \eta\eta_i</math></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="115 558 856 590" data-label="Footnote">
+<p><sup>1</sup> See Fig. 9.2.10 for the coordinate system; <math>(\xi_i, \eta_i)</math> denote the natural coordinates of the <math>i</math>th node of the element; <math>(x_c, y_c)</math> are the global coordinates of the center of the element; and <math>2a</math> and <math>2b</math> are the sides of the rectangular element.</p>
+</div>
+<div data-bbox="101 608 873 648" data-label="Text">
+<p>of <math>(u, \partial u / \partial x, \partial u / \partial y)</math> at each node. The node numbering system in Table 9.2.1 refers to that used in Fig. 9.2.10.</p>
+</div>
+<div data-bbox="101 666 500 687" data-label="Section-Header">
+<h3>9.3 NUMERICAL INTEGRATION</h3>
+</div>
+<div data-bbox="101 697 375 715" data-label="Section-Header">
+<h4>9.3.1 Preliminary Comments</h4>
+</div>
+<div data-bbox="101 722 878 944" data-label="Text">
+<p>An accurate representation of irregular domains (i.e., domains with curved boundaries) can be accomplished by the use of refined meshes and/or irregularly shaped curvilinear elements. For example, a nonrectangular region cannot be represented accurately using rectangular elements; however, it can be represented by quadrilateral elements. Since the interpolation functions are easily derivable for a rectangular element and it is easier to evaluate integrals over rectangular geometries, we transform the finite element integral statements defined over quadrilaterals to a rectangle. The transformation results in complicated expressions in terms of the coordinates used for the rectangular element. Therefore, numerical integration is used to evaluate such complicated expressions. Numerical integration schemes, such as the Gauss–Legendre numerical integration scheme, require the integral to be evaluated on a specific domain or with respect to a specific coordinate system. The Gauss–Legendre quadrature, for example, requires the integral to be expressed over a square region <math>\hat{\Omega}</math> of</p>
+</div>

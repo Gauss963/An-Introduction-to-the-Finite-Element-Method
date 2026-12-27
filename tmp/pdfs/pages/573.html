@@ -1,0 +1,17 @@
+<div data-bbox="143 69 527 85" data-label="Page-Header">564 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="186 107 854 418" data-label="Image"><img/></div>
+<div data-bbox="143 432 900 482" data-label="Caption">
+<p><b>Figure 9.4.2</b> Range of acceptable locations of the midside nodes for quadratic elements: (a) eight-node quadratic element and six-node quadratic triangular element; and (b) the quarter-point quadrilateral element.</p>
+</div>
+<div data-bbox="143 512 900 569" data-label="List-Group">
+<ol>
+<li>2. The mesh should be such that large gradients in the solution are adequately represented.</li>
+<li>3. The mesh should not contain elements with unacceptable geometries, especially in regions of large gradients.</li>
+</ol>
+</div>
+<div data-bbox="143 579 902 779" data-label="Text">
+<p>Within the above guidelines, the mesh used can be <i>coarse</i> (i.e., have few elements) or <i>refined</i> (i.e., have many elements), and may consist of one or more orders and types of elements (e.g., linear and quadratic, triangular and quadrilateral). A judicious choice of element order and type could save computational cost while giving accurate results. It should be noted that the choice of elements and mesh is problem-dependent. What works well for one problem may not work well for another problem. An analyst with physical insight into the process being simulated can make a better choice of elements and mesh for the problem at hand. We should start with a coarse mesh that meets the three requirements listed above, exploit symmetries available in the problem, and evaluate the results thus obtained in light of physical understanding and approximate analytical and/or experimental information. These results can be used to guide subsequent mesh refinements and analyses.</p>
+</div>
+<div data-bbox="143 779 902 943" data-label="Text">
+<p>Generation of meshes of single element type is easy because elements of the same degree are compatible with each other (see Fig. 9.4.3). Mesh refinements involve several options. Refine the mesh by subdividing existing elements into two or more elements of the same type [see Fig. 9.4.4(a)]. This is called the <i>h-version mesh refinement</i>. Alternatively, existing elements can be replaced by elements of higher order [see Fig. 9.4.4(b)]. This type of refinement is called the <i>p-version mesh refinement</i>. The <i>h</i>, <i>p-version mesh refinement</i>, in which elements are subdivided into two or more elements in some places and replaced with higher-order elements in other places. Generally, local mesh refinements should be such that very small elements are not placed adjacent to very large ones (see Fig. 9.4.5).</p>
+</div>

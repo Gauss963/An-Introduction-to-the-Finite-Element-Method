@@ -1,0 +1,39 @@
+<div data-bbox="128 69 513 87" data-label="Page-Header">
+<p>486 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="128 106 677 126" data-label="Text">
+<p>three-dimensional equations of stress equilibrium in Eq. (2.3.52):</p>
+</div>
+<div data-bbox="392 139 884 281" data-label="Equation-Block">
+<math display="block">\begin{aligned}\frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z} &amp;= 0 \\ \frac{\partial \sigma_{xy}}{\partial x} + \frac{\partial \sigma_{yy}}{\partial y} + \frac{\partial \sigma_{yz}}{\partial z} &amp;= 0 \\ \frac{\partial \sigma_{xz}}{\partial x} + \frac{\partial \sigma_{yz}}{\partial y} + \frac{\partial \sigma_{zz}}{\partial z} &amp;= 0\end{aligned}\quad (8.5.52)</math>
+</div>
+<div data-bbox="125 294 882 347" data-label="Text">
+<p>and the stress boundary conditions on the lateral surface and at the end of the cylindrical bar. Calculation of strains and then stresses using the generalized Hooke's law gives the expressions,</p>
+</div>
+<div data-bbox="303 364 880 403" data-label="Equation-Block">
+<math display="block">\sigma_{xz} = G\theta \left( \frac{\partial \phi}{\partial x} - y \right), \quad \sigma_{yz} = G\theta \left( \frac{\partial \phi}{\partial y} + x \right) \quad (8.5.53)</math>
+</div>
+<div data-bbox="124 417 880 474" data-label="Text">
+<p>and all other stresses are identically zero. Here <math>G</math> denotes the shear modulus of the material of the bar. Substitution of these stresses into (8.5.52) yields [the first two equations in (8.5.52) are identically satisfied and the third one leads to the following equation]:</p>
+</div>
+<div data-bbox="353 487 879 526" data-label="Equation-Block">
+<math display="block">\frac{\partial}{\partial x} \left( G\theta \frac{\partial \phi}{\partial x} \right) + \frac{\partial}{\partial y} \left( G\theta \frac{\partial \phi}{\partial y} \right) = 0 \quad (8.5.54)</math>
+</div>
+<div data-bbox="122 540 877 577" data-label="Text">
+<p>throughout the cross section <math>\Omega</math> of the cylinder. The boundary conditions on the lateral surfaces <math>\Gamma</math> require that <math>\sigma_{xz}n_x + \sigma_{yz}n_y = 0</math>:</p>
+</div>
+<div data-bbox="259 592 877 631" data-label="Equation-Block">
+<math display="block">\left( \frac{\partial \phi}{\partial x} - y \right) n_x + \left( \frac{\partial \phi}{\partial y} + x \right) n_y = 0 \Rightarrow \frac{\partial \phi}{\partial n} = yn_x - xn_y \quad (8.5.55)</math>
+</div>
+<div data-bbox="122 645 766 666" data-label="Text">
+<p>Here <math>(n_x, n_y)</math> denote the direction cosines of the unit normal at a point on <math>\Gamma</math>.</p>
+</div>
+<div data-bbox="120 665 877 790" data-label="Text">
+<p>In summary, the torsion of a cylindrical bar is governed by the equations (8.5.54) and (8.5.55). The function <math>\phi(x, y)</math> is called the <i>torsion function</i> or <i>warping function</i>. Since the boundary condition in (8.5.55) is of the flux type, the function can be determined within an additive constant. The stresses in (8.5.53), however, are independent of this constant. The additive constant has the meaning of rigid body movement of the cylinder as a whole in the <math>z</math>-direction. For additional discussion of the topic the reader is referred to Timoshenko and Goodier (1970).</p>
+</div>
+<div data-bbox="119 792 875 883" data-label="Text">
+<p>The Laplace equation (8.5.54) and the Neumann boundary condition (8.5.55) governing <math>\phi</math> are not convenient in the analysis because of the nature and form of the boundary condition, especially for irregular cross-sectional members. The theory of analytic functions can be used to rewrite these equations in terms of the <i>stress function</i> <math>\Psi(x, y)</math>, which is related to the warping function <math>\phi(x, y)</math> by the equations</p>
+</div>
+<div data-bbox="346 896 872 936" data-label="Equation-Block">
+<math display="block">\frac{\partial \Psi}{\partial x} = -\frac{\partial \phi}{\partial y} - x, \quad \frac{\partial \Psi}{\partial y} = \frac{\partial \phi}{\partial x} - y \quad (8.5.56)</math>
+</div>

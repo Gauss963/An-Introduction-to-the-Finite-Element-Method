@@ -1,0 +1,44 @@
+<div data-bbox="447 41 890 56" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 445</div>
+<div data-bbox="192 102 833 315" data-label="Figure"><img/></div>
+<div data-bbox="192 330 839 348" data-label="Caption">
+<p><b>Figure 8.3.2</b> (a) Mesh T1 of triangular elements, (b) Mesh T2 of triangular elements.</p>
+</div>
+<div data-bbox="164 369 870 439" data-label="Text">
+<p>The element matrix in (8.3.4) is valid for the Laplace operator <math>-\nabla^2</math> on any right-angle triangle with sides <math>a</math> and <math>b</math> in which the right angle is at node 2, and the diagonal line of the triangle connects node 3 to node 1. Note that the off-diagonal coefficient associated with the nodes on the diagonal line is zero for a right-angled triangle.</p>
+</div>
+<div data-bbox="196 438 634 456" data-label="Text">
+<p>In summary, for the mesh shown in Fig. 8.3.2(a), we have</p>
+</div>
+<div data-bbox="295 465 738 484" data-label="Equation-Block">
+<math display="block">[K^1] = [K^2] = [K^3] = [K^4], \quad \{f^1\} = \{f^2\} = \{f^3\} = \{f^4\}</math>
+</div>
+<div data-bbox="166 500 204 513" data-label="Text">
+<p>with</p>
+</div>
+<div data-bbox="327 518 867 571" data-label="Equation-Block">
+<math display="block">[K^c] = \frac{1}{2} \begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; -1 \\ 0 &amp; -1 &amp; 1 \end{bmatrix}, \quad \{f^c\} = \frac{f_0}{24} \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} \quad (8.3.5)</math>
+</div>
+<div data-bbox="166 579 873 647" data-label="Text">
+<p>The assembled coefficient matrix for the finite element mesh is <math>6 \times 6</math>, because there are six global nodes with one unknown per node. The assembled matrix can be obtained directly by using the correspondence between the global nodes and the local nodes, expressed through the connectivity matrix,</p>
+</div>
+<div data-bbox="440 655 867 725" data-label="Equation-Block">
+<math display="block">[B] = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 5 &amp; 3 &amp; 2 \\ 2 &amp; 4 &amp; 5 \\ 3 &amp; 5 &amp; 6 \end{bmatrix} \quad (8.3.6)</math>
+</div>
+<div data-bbox="168 732 866 751" data-label="Text">
+<p>A few representative global coefficients are given below in terms of the element coefficients.</p>
+</div>
+<div data-bbox="187 765 757 800" data-label="Equation-Block">
+<math display="block">K_{11} = K_{11}^1 = \frac{1}{2}, \quad K_{12} = K_{12}^1 = -\frac{1}{2}, \quad K_{22} = K_{22}^1 + K_{33}^2 + K_{11}^3 = \frac{2}{2} + \frac{1}{2} + \frac{1}{2}</math>
+</div>
+<div data-bbox="187 807 757 834" data-label="Equation-Block">
+<math display="block">K_{13} = K_{13}^1 = 0, \quad K_{14} = 0, \quad K_{15} = 0, \quad K_{16} = 0, \quad K_{23} = K_{23}^1 + K_{32}^2 = -\frac{1}{2} - \frac{1}{2}</math>
+</div>
+<div data-bbox="187 837 870 871" data-label="Equation-Block">
+<math display="block">K_{33} = K_{33}^1 + K_{22}^2 + K_{11}^3 = \frac{1}{2} + \frac{2}{2} + \frac{1}{2}, \quad F_1 = F_1^1 = Q_1^1 + f_1^1 \quad (8.3.7)</math>
+</div>
+<div data-bbox="197 871 853 895" data-label="Equation-Block">
+<math display="block">F_2 = (Q_1^1 + Q_2^1 + Q_3^1) + (f_2^1 + f_3^1 + f_4^1), \quad F_3 = (Q_1^1 + Q_2^2 + Q_3^1) + (f_3^1 + f_2^2 + f_4^1)</math>
+</div>
+<div data-bbox="197 895 853 920" data-label="Equation-Block">
+<math display="block">F_4 = F_2^1 = Q_2^1 + f_2^1, \quad F_3 = (Q_1^1 + Q_3^1 + Q_2^1) + (f_1^2 + f_3^1 + f_2^1), \quad F_6 = F_4^1 = Q_3^1 + f_3^1</math>
+</div>

@@ -1,0 +1,58 @@
+<div data-bbox="479 53 920 68" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 499</div>
+<div data-bbox="167 83 418 101" data-label="Section-Header">
+<h3>8.6.3 Hyperbolic Equations</h3>
+</div>
+<div data-bbox="167 110 920 146" data-label="Text">
+<p>The transverse motion of a membrane, for example, is governed by the partial differential equation of the form,</p>
+</div>
+<div data-bbox="296 153 920 194" data-label="Equation-Block">
+<math display="block">c \frac{\partial^2 u}{\partial t^2} - \frac{\partial}{\partial x} \left( a_{11} \frac{\partial u}{\partial x} \right) - \frac{\partial}{\partial y} \left( a_{22} \frac{\partial u}{\partial y} \right) + a_0 u = f(x, y, t) \quad (8.6.14a)</math>
+</div>
+<div data-bbox="163 198 920 327" data-label="Text">
+<p>where <math>u(x, y, t)</math> denotes the transverse deflection, <math>c</math> the material density of the membrane, <math>a_{11}</math> and <math>a_{22}</math> are the tensions in the <math>x</math> and <math>y</math> directions of the membrane, <math>a_0</math> is the modulus of elastic foundation on which the membrane is stretched (often <math>a_0 = 0</math>, i.e., there is no foundation), and <math>f(x, y, t)</math> is the transversely distributed force. Equation (8.6.14a) is known as the <i>wave equation</i> and is classified mathematically as a hyperbolic equation. The function <math>u</math> must be determined such that it satisfies (8.6.14a) in a region <math>\Omega</math> and the following boundary and initial conditions:</p>
+</div>
+<div data-bbox="354 336 920 357" data-label="Equation-Block">
+<math display="block">u = \hat{u} \quad \text{on } \Gamma \quad \text{or} \quad q_n = \hat{q}_n \quad \text{on } \Gamma \quad (t \geq 0) \quad (8.6.14b)</math>
+</div>
+<div data-bbox="336 370 920 405" data-label="Equation-Block">
+<math display="block">u(x, y, 0) = u_0(x, y), \quad \frac{\partial u}{\partial t}(x, y, 0) = v_0(x, y) \quad (8.6.14c)</math>
+</div>
+<div data-bbox="161 407 917 447" data-label="Text">
+<p>where <math>\hat{u}</math> and <math>\hat{q}_n</math> are specified boundary values of <math>u</math> and <math>q_n</math> [see (8.6.2b)], and <math>u_0</math> and <math>v_0</math> are specified initial values of <math>u</math> and its time derivative, respectively.</p>
+</div>
+<div data-bbox="161 444 917 485" data-label="Text">
+<p>The weak form of (8.6.14a) and (8.6.14b) over a typical element <math>\Omega_e</math> is similar to that of (8.6.1) [see Eq. (8.6.4)], except that here we have the second time derivative of <math>u</math>:</p>
+</div>
+<div data-bbox="167 487 917 531" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_e} \left[ v \left( c \frac{\partial^2 u}{\partial t^2} + a_0 u - f \right) + a_{11} \frac{\partial v}{\partial x} \frac{\partial u}{\partial x} + a_{22} \frac{\partial v}{\partial y} \frac{\partial u}{\partial y} \right] dx dy - \oint_{\Gamma_e} q_n v ds \quad (8.6.15)</math>
+</div>
+<div data-bbox="161 533 506 552" data-label="Text">
+<p>where <math>v = v(x, y)</math> is the weight function.</p>
+</div>
+<div data-bbox="161 552 916 590" data-label="Text">
+<p>The semidiscrete finite element model is obtained by substituting the finite element approximation (8.6.5) for <math>u</math> and <math>v = \psi_i</math> into (8.6.15):</p>
+</div>
+<div data-bbox="356 595 916 643" data-label="Equation-Block">
+<math display="block">0 = \sum_{j=1}^n \left( M_{ij}^e \frac{d^2 u_j^e}{dt^2} + K_{ij}^e u_j^e \right) - f_i^e - Q_i^e \quad (8.6.16a)</math>
+</div>
+<div data-bbox="157 648 388 666" data-label="Text">
+<p>or, in matrix form, we have</p>
+</div>
+<div data-bbox="378 677 914 698" data-label="Equation-Block">
+<math display="block">[M^e][\ddot{u}^e] + [K^e][u^e] = \{f^e\} + \{Q^e\} \quad (8.6.16b)</math>
+</div>
+<div data-bbox="157 702 716 725" data-label="Text">
+<p>The coefficients <math>M_{ij}^e</math>, <math>K_{ij}^e</math>, and <math>f_i^e</math> are the same as those in (8.6.6c).</p>
+</div>
+<div data-bbox="155 748 338 766" data-label="Section-Header">
+<h3>Eigenvalue Analysis</h3>
+</div>
+<div data-bbox="153 775 911 831" data-label="Text">
+<p>The problem of finding <math>u_j(t) = U_j e^{-i\omega t}</math> (<math>i = \sqrt{-1}</math>) such that (8.6.16a) and (8.6.16b) hold for homogeneous boundary and initial conditions and <math>f = 0</math> is called an eigenvalue problem associated with (8.6.14a). We obtain,</p>
+</div>
+<div data-bbox="397 840 911 862" data-label="Equation-Block">
+<math display="block">(-\omega^2 [M^e] + [K^e])[u^e] = \{Q^e\} \quad (8.6.17)</math>
+</div>
+<div data-bbox="153 866 909 908" data-label="Text">
+<p>The eigenvalues <math>\omega^2</math> and eigenfunctions <math>\sum_j^n U_j \psi_j(x, y)</math> are determined from the assembled equations associated with (8.6.17), after imposing the homogeneous boundary conditions.</p>
+</div>

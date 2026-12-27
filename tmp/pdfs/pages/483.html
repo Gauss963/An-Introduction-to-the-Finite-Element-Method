@@ -1,0 +1,61 @@
+<div data-bbox="440 43 884 57" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 473</div>
+<div data-bbox="129 73 884 112" data-label="Text">
+<p>where <math>\mathbf{v}</math> is the velocity vector. A fluid is termed <i>inviscid</i> if the viscosity is zero, <math>\mu = 0</math>. A flow with negligible angular velocity is called <i>irrotational</i> if</p>
+</div>
+<div data-bbox="459 121 884 141" data-label="Equation-Block">
+<math display="block">\nabla \times \mathbf{v} = 0 \quad (8.5.34)</math>
+</div>
+<div data-bbox="127 145 884 182" data-label="Text">
+<p>The irrotational flow of an ideal fluid (i.e., <math>\rho = \text{constant}</math> and <math>\mu = 0</math>) is called a <i>potential flow</i>.</p>
+</div>
+<div data-bbox="127 184 884 219" data-label="Text">
+<p>For an ideal fluid, the continuity and the momentum equations can be written as [see Schlichting (1969)]</p>
+</div>
+<div data-bbox="463 238 884 258" data-label="Equation-Block">
+<math display="block">\nabla \cdot \mathbf{v} = 0 \quad (8.5.35a)</math>
+</div>
+<div data-bbox="340 267 884 302" data-label="Equation-Block">
+<math display="block">\frac{1}{2} \rho \nabla(\mathbf{v} \cdot \mathbf{v}) - \rho[\mathbf{v} \times (\nabla \times \mathbf{v})] = -\nabla \hat{P} \quad (8.5.35b)</math>
+</div>
+<div data-bbox="127 313 881 354" data-label="Text">
+<p>where <math>\nabla \hat{P} = \nabla P - \mathbf{f}</math>. For irrotational flow the velocity field <math>\mathbf{v}</math> satisfies (8.5.34). For two-dimensional irrotational flows, these equations have the form</p>
+</div>
+<div data-bbox="435 359 884 396" data-label="Equation-Block">
+<math display="block">\frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} = 0 \quad (8.5.35c)</math>
+</div>
+<div data-bbox="374 407 884 442" data-label="Equation-Block">
+<math display="block">\frac{1}{2} \rho (v_x^2 + v_y^2) + \hat{P} = \text{constant} \quad (8.5.35d)</math>
+</div>
+<div data-bbox="435 453 884 490" data-label="Equation-Block">
+<math display="block">\frac{\partial v_x}{\partial y} - \frac{\partial v_y}{\partial x} = 0 \quad (8.5.35e)</math>
+</div>
+<div data-bbox="125 498 614 519" data-label="Text">
+<p>These three equations are used to determine <math>v_x</math>, <math>v_y</math>, and <math>\hat{P}</math>.</p>
+</div>
+<div data-bbox="125 517 878 554" data-label="Text">
+<p>The problem of determining <math>v_x</math>, <math>v_y</math>, and <math>\hat{P}</math> is simplified by introducing a function <math>\psi(x, y)</math> such that the continuity equation is identically satisfied:</p>
+</div>
+<div data-bbox="395 559 880 596" data-label="Equation-Block">
+<math display="block">v_x = \frac{\partial \psi}{\partial y}, \quad v_y = -\frac{\partial \psi}{\partial x} \quad (8.5.36)</math>
+</div>
+<div data-bbox="125 601 670 620" data-label="Text">
+<p>Then the irrotational flow condition in terms of <math>\psi</math> takes the form,</p>
+</div>
+<div data-bbox="394 627 880 666" data-label="Equation-Block">
+<math display="block">\frac{\partial^2 \psi}{\partial y^2} + \frac{\partial^2 \psi}{\partial x^2} \equiv \nabla^2 \psi = 0 \quad (8.5.37)</math>
+</div>
+<div data-bbox="121 673 879 746" data-label="Text">
+<p>Equation (8.5.37) is used to determine <math>\psi</math>; then velocities <math>v_x</math> and <math>v_y</math> are determined from (8.5.36) and <math>\hat{P}</math> from (8.5.35d). The function <math>\psi</math> has the physical significance that lines of constant <math>\psi</math> are lines across which there is no flow, i.e., they are streamlines of the flow. Hence, <math>\psi(x, y)</math> is called the <i>stream function</i>.</p>
+</div>
+<div data-bbox="151 746 810 767" data-label="Text">
+<p>In the cylindrical coordinates, the continuity equation (8.5.35a) takes the form</p>
+</div>
+<div data-bbox="422 776 878 813" data-label="Equation-Block">
+<math display="block">\frac{\partial v_r}{\partial r} + \frac{1}{r} \frac{\partial v_\theta}{\partial \theta} = 0 \quad (8.5.38)</math>
+</div>
+<div data-bbox="121 821 876 857" data-label="Text">
+<p>where <math>v_r</math> and <math>v_\theta</math> are the radial and circumferential velocity components. The stream function <math>\psi(r, \theta)</math> is defined as</p>
+</div>
+<div data-bbox="385 868 876 905" data-label="Equation-Block">
+<math display="block">v_r = \frac{1}{r} \frac{\partial \psi}{\partial \theta}, \quad v_\theta = -\frac{\partial \psi}{\partial r} \quad (8.5.39)</math>
+</div>

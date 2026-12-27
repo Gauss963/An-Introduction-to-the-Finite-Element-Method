@@ -1,0 +1,27 @@
+<div data-bbox="452 43 837 57" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS</div>
+<div data-bbox="858 40 897 56" data-label="Page-Header">437</div>
+<div data-bbox="192 80 845 421" data-label="Figure"><img/></div>
+<div data-bbox="143 437 902 504" data-label="Caption">
+<p><b>Figure 8.2.17</b> Assembly of finite element coefficient matrices using the correspondence between global and element nodes (one unknown per node): (a) assembly of two elements; and (b) assembly of several elements. Single primary degree of freedom per node is assumed.</p>
+</div>
+<div data-bbox="143 555 902 609" data-label="Text">
+<p>where <math>s</math> is the local coordinate with its origin at global node 2 and <math>h</math> is the length of the side 2–3 (or side 2). Similarly, the finite element solution along the same line but from element 2 is</p>
+</div>
+<div data-bbox="398 619 643 657" data-label="Equation-Block">
+<math display="block">u_h^2(s) = u_1^2 \left( 1 - \frac{s}{h} \right) + u_4^2 \frac{s}{h}</math>
+</div>
+<div data-bbox="143 672 902 711" data-label="Text">
+<p>Since <math>u_1^2 = u_2^1</math> and <math>u_4^2 = u_3^1</math>, it follows that <math>u_h^1(s) = u_h^2(s)</math> for every value of <math>s</math> along the interface of the two elements.</p>
+</div>
+<div data-bbox="143 710 904 803" data-label="Text">
+<p>Next we use the balance of secondary variables. At the interface between the two elements, the flux from the two elements should be equal in magnitude and opposite in sign. For the two elements in Fig. 8.2.17(a), the interface is along the side connecting global nodes 2 and 3. Hence, the internal flux <math>q_n^1</math> on side 2–3 of element 1 should balance the flux <math>q_n^2</math> on side 4–1 of element 2 (recall the sign convention on <math>q_n^e</math>):</p>
+</div>
+<div data-bbox="345 814 904 840" data-label="Equation-Block">
+<math display="block">(q_n^1)_{2-3} = (q_n^2)_{4-1} \text{ or } (q_n^1)_{2-3} = (-q_n^2)_{1-4} \quad (8.2.61)</math>
+</div>
+<div data-bbox="143 853 879 871" data-label="Text">
+<p>In the finite element method we impose the above relation in a weighted integral sense:</p>
+</div>
+<div data-bbox="227 876 904 918" data-label="Equation-Block">
+<math display="block">\int_{h_{2,3}^1} q_n^1 \psi_2^1 ds = - \int_{h_{1,4}^1} q_n^2 \psi_1^1 ds, \quad \int_{h_{2,3}^1} q_n^1 \psi_3^1 ds = - \int_{h_{1,4}^1} q_n^2 \psi_4^2 ds \quad (8.2.62a)</math>
+</div>

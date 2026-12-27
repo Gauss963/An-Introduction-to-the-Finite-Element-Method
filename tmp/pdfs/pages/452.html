@@ -1,0 +1,46 @@
+<div data-bbox="108 75 491 92" data-label="Page-Header">442 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="108 111 583 130" data-label="Text">
+<p>where <math>w</math> is the weight function and <math>q_h</math> is the normal flux</p>
+</div>
+<div data-bbox="358 136 863 174" data-label="Equation-Block">
+<math display="block">q_h = \left( \hat{a}_{11} \frac{\partial u}{\partial r} n_r + \hat{a}_{22} \frac{\partial u}{\partial z} n_z \right) \quad (8.2.71)</math>
+</div>
+<div data-bbox="105 179 863 255" data-label="Text">
+<p>Note that the weak form (8.2.70) does not differ significantly from that developed for model (8.2.1) when <math>a_{12} = a_{21} = 0</math>. The only difference is the presence of <math>r</math> in the integrand. Consequently, (8.2.70) can be obtained as a special case of (8.2.10) for <math>a_{00} = \hat{a}_{00}x</math>, <math>a_{11} = \hat{a}_{11}x</math>, <math>a_{22} = \hat{a}_{22}x</math>, and <math>f = \hat{f}x</math>; the coordinates <math>r</math> and <math>z</math> are treated like <math>x</math> and <math>y</math>, respectively.</p>
+</div>
+<div data-bbox="105 272 304 289" data-label="Section-Header">
+<h3>Finite Element Model</h3>
+</div>
+<div data-bbox="105 299 862 335" data-label="Text">
+<p>Let us assume that <math>u(r, z)</math> is approximated by the finite element interpolation <math>u_h^e</math> over the element <math>\Omega_e</math></p>
+</div>
+<div data-bbox="356 337 863 383" data-label="Equation-Block">
+<math display="block">u \approx u_h^e(r, z) = \sum_{j=1}^n u_j^e \psi_j^e(r, z) \quad (8.2.72)</math>
+</div>
+<div data-bbox="103 384 862 455" data-label="Text">
+<p>The interpolation functions <math>\psi_j^e(r, z)</math> are the same as those developed in (8.2.25a) and (8.2.32a) for linear triangular and rectangular elements, with <math>x = r</math> and <math>y = z</math>. Substitution of (8.2.72) for <math>u</math> and <math>\psi_j^e</math> for <math>w</math> into the weak form gives the <math>i</math>th equation of the finite element model</p>
+</div>
+<div data-bbox="192 460 860 552" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 = &amp; \sum_{j=1}^n \left[ \int_{\Omega_e} \left( \hat{a}_{11} \frac{\partial \psi_j^e}{\partial r} \frac{\partial \psi_j^e}{\partial r} + \hat{a}_{22} \frac{\partial \psi_j^e}{\partial z} \frac{\partial \psi_j^e}{\partial z} + \hat{a}_{00} \psi_j^e \psi_j^e \right) r dr dz \right] u_j^e \\ &amp; - \int_{\Omega_e} \psi_j^e \hat{f} r dr dz - \oint_{\Gamma_i} \psi_j^e q_n ds \end{aligned} \quad (8.2.73)</math>
+</div>
+<div data-bbox="103 554 127 568" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="368 570 860 614" data-label="Equation-Block">
+<math display="block">0 = \sum_{j=1}^n K_{ij}^e u_j^e - f_i^e - Q_i^e \quad (8.2.74a)</math>
+</div>
+<div data-bbox="103 616 160 632" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="221 637 860 726" data-label="Equation-Block">
+<math display="block">\begin{aligned} K_{ij}^e &amp;= \int_{\Omega_e} \left( \hat{a}_{11} \frac{\partial \psi_j^e}{\partial r} \frac{\partial \psi_j^e}{\partial r} + \hat{a}_{22} \frac{\partial \psi_j^e}{\partial z} \frac{\partial \psi_j^e}{\partial z} + a_{00} \psi_j^e \psi_j^e \right) r dr dz \\ f_i^e &amp;= \int_{\Omega_e} \psi_j^e \hat{f} r dr dz, \quad Q_i^e = \oint_{\Gamma_i} \psi_j^e q_n ds \end{aligned} \quad (8.2.74b)</math>
+</div>
+<div data-bbox="101 732 860 823" data-label="Text">
+<p>The evaluation of the integrals in <math>K_{ij}^e</math> and <math>f_i^e</math> for polynomial forms of <math>\hat{a}_{ij}</math> and <math>\hat{f}</math> is possible. However, we evaluate them numerically using the numerical integration methods discussed in Chapter 7 for one-dimensional cases (see Section 7.1.5) and reviewed in Chapter 9 for two-dimensional problems. This completes the development of finite element model of an axisymmetric problem.</p>
+</div>
+<div data-bbox="101 845 460 865" data-label="Section-Header">
+<h3>8.3 A NUMERICAL EXAMPLE</h3>
+</div>
+<div data-bbox="101 875 858 969" data-label="Text">
+<p>The model equation in (8.2.1) arises in many fields of engineering and applied sciences, and some examples are given in Table 8.1.1. The application of the finite element model developed in Sections 8.2.2–8.2.8 to problems governed by the Poisson equations is discussed here. This example is designed to illustrate selection of the computational domain, choice of elements and mesh, assembly of element equations, imposition of boundary conditions,</p>
+</div>

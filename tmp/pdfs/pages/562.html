@@ -1,0 +1,34 @@
+<div data-bbox="207 39 894 54" data-label="Page-Header">CHAPTER 9. INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS 553</div>
+<div data-bbox="195 90 449 107" data-label="Text">
+<p>and at <math>(\xi, \eta) = (0.5, 0.5)</math> they are</p>
+</div>
+<div data-bbox="295 114 737 151" data-label="Equation-Block">
+<math display="block">\frac{\partial \psi_i}{\partial x} = \frac{1}{8} \xi_i (2 + \eta_i) + \frac{3}{56} \eta_i (2 + \xi_i), \quad \frac{\partial \psi_i}{\partial y} = \frac{1}{14} \eta_i (2 + \xi_i)</math>
+</div>
+<div data-bbox="162 222 280 238" data-label="Section-Header">
+<h3>Example 9.3.3</h3>
+</div>
+<div data-bbox="162 248 869 283" data-label="Text">
+<p>Consider the quadrilateral element in Fig. 9.3.5. We wish to compute the following element matrices using the Gauss-Legendre quadrature:</p>
+</div>
+<div data-bbox="290 291 868 367" data-label="Equation-Block">
+<math display="block">\begin{aligned} S_{ij}^{00} &amp;= \int_{\Omega} \psi_i \psi_j \, dx \, dy, &amp; S_{ij}^{11} &amp;= \int_{\Omega} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} \, dx \, dy \\ S_{ij}^{22} &amp;= \int_{\Omega} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} \, dx \, dy, &amp; S_{ij}^{12} &amp;= \int_{\Omega} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial y} \, dx \, dy \end{aligned} \quad (9.3.24)</math>
+</div>
+<div data-bbox="162 372 413 389" data-label="Text">
+<p>The transformation equations are</p>
+</div>
+<div data-bbox="298 395 723 464" data-label="Equation-Block">
+<math display="block">\begin{aligned} x &amp;= 0 \cdot \hat{\psi}_1 + 5\hat{\psi}_2 + 4\hat{\psi}_3 + 1 \cdot \hat{\psi}_4 = \frac{1}{4} (10 + 8\xi - 2\xi\eta) \\ y &amp;= 0 \cdot \hat{\psi}_1 - 1 \cdot \hat{\psi}_2 + 5\hat{\psi}_3 + 4\hat{\psi}_4 = \frac{1}{4} (8 + 10\eta + 2\xi\eta) \end{aligned}</math>
+</div>
+<div data-bbox="160 468 450 485" data-label="Text">
+<p>the Jacobian matrix and its inverse are</p>
+</div>
+<div data-bbox="140 490 883 660" data-label="Equation-Block">
+<math display="block">[J] = \begin{bmatrix} \frac{\partial x}{\partial \xi} &amp; \frac{\partial y}{\partial \xi} \\ \frac{\partial x}{\partial x} &amp; \frac{\partial y}{\partial y} \\ \frac{\partial \eta}{\partial \eta} &amp; \frac{\partial \eta}{\partial \eta} \end{bmatrix} = \frac{1}{4} \begin{bmatrix} 8 - 2\eta &amp; 2\eta \\ -2\xi &amp; 10 + 2\xi \end{bmatrix}, \quad J = \frac{1}{4} [(4 - \eta)(5 + \xi) + \xi\eta] = \frac{1}{4} (20 + 4\xi - 5\eta)</math>
+<math display="block">[J]^{-1} = \frac{1}{4J} \begin{bmatrix} 10 + 2\xi &amp; -2\eta \\ 2\xi &amp; 8 - 2\eta \end{bmatrix}, \quad J_{11}^* = \frac{10 + 2\xi}{20 + 4\xi - 5\eta}, \quad J_{12}^* = -\frac{2\eta}{20 + 4\xi - 5\eta}</math>
+<math display="block">J_{21}^* = \frac{2\xi}{20 + 4\xi - 5\eta}, \quad J_{22}^* = \frac{8 - 2\eta}{20 + 4\xi - 5\eta}</math>
+</div>
+<div data-bbox="394 686 618 861" data-label="Figure"><img/></div>
+<div data-bbox="238 875 773 894" data-label="Caption">
+<p>Figure 9.3.5 Geometry of the bilinear element used in Example 9.3.3.</p>
+</div>

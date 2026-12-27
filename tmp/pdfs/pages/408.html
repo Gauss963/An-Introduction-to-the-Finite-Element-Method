@@ -1,0 +1,202 @@
+<div data-bbox="576 38 894 51" data-label="Page-Header">CHAPTER 7: COMPUTER IMPLEMENTATION 397</div>
+<div data-bbox="149 93 879 375" data-label="Image"><img/></div>
+<div data-bbox="296 391 733 407" data-label="Caption">
+<p><b>Figure 7.3.8</b> The plane frame problem of Example 7.3.9.</p>
+</div>
+<div data-bbox="161 420 870 471" data-label="Text">
+<p>the Euler-Bernoulli frame element (MODEL = 4, NTYPE = 1) and then using the Timoshenko frame element (MODEL = 4, NTYPE = 2). The input files of the problem using two Euler-Bernoulli elements and 2 (linear) Timoshenko beam elements are presented in Box 7.3.15.</p>
+</div>
+<div data-bbox="252 484 777 501" data-label="Text">
+<p><b>Box 7.3.15</b> Input data for the plane frame problem of Example 7.3.9.</p>
+</div>
+<div data-bbox="187 512 835 908" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th colspan="8">Example 7.3.9(a): ANALYSIS OF A PLANE FRAME (2 Euler-Bernoulli elements)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td><td>1</td><td>0</td>
+<td>MODEL, NTYPE, ITEM</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>0</td><td>2</td>
+<td></td>
+<td>IELEM, NEM</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>0</td><td>1</td>
+<td></td>
+<td>ICONT, NPRNT</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td>NNM</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>0.3</td><td>1.0E6</td><td>144.0</td><td>10.0</td><td>10.0</td><td>0.0</td>
+<td>-1.0 PR, SE, SL, SA, SI, CS, SN</td>
+<td></td>
+</tr>
+<tr>
+<td>0.0</td><td>0.0138888</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td>
+<td>HF, VF, PF, XB, CST, SNT</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td><td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>NOD(1,J)</td>
+<td></td>
+</tr>
+<tr>
+<td>0.3</td><td>1.0E6</td><td>180.0</td><td>10.0</td><td>10.0</td><td>0.8</td>
+<td>-0.6 PR, SE, SL, SA, SI, CS, SN</td>
+<td></td>
+</tr>
+<tr>
+<td>0.0</td><td>0.0</td><td>4.0</td><td>90.0</td><td>-0.6</td><td>0.8</td>
+<td>HF, VF, PF, XB, CST, SNT</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td><td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>NOD(2,J)</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>0</td>
+<td></td>
+<td>NCON</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td></td>
+<td></td>
+<td></td>
+<td>NSPV</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td><td>1</td><td>0.0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td><td>2</td><td>0.0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td><td>3</td><td>0.0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td><td>1</td><td>0.0</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ISPV, VSPV</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td><td>2</td><td>0.0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td><td>3</td><td>0.0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>NSSV</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td><td>2</td><td>2.0</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ISSV, VSSV</td>
+<td></td>
+</tr>
+<tr>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>NNBC</td>
+<td></td>
+</tr>
+<tr>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>NMPC</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>

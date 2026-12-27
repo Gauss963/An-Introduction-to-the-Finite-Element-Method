@@ -1,0 +1,64 @@
+<div data-bbox="107 65 491 81" data-label="Page-Header">522 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="149 101 862 152" data-label="Text">
+<p>The collocation scheme contains two of the well-known schemes: <math>\alpha = 1</math> gives the Newmark's scheme; and <math>\beta = \frac{1}{6}</math> and <math>\gamma = \frac{1}{3}</math> gives the Wilson scheme. The collocation scheme is unconditionally stable, second-order accurate for the following values of the parameters:</p>
+</div>
+<div data-bbox="323 161 690 198" data-label="Equation-Block">
+<math display="block">\alpha \geq 1, \quad \gamma = \frac{1}{2}, \quad \frac{\alpha}{2(1+\alpha)} \geq \beta \geq \frac{2\alpha^2 - 1}{4(2\alpha^3 - 1)}</math>
+</div>
+<div data-bbox="149 208 768 225" data-label="Text">
+<p>Formulate the algebraic equations associated with the matrix differential equation</p>
+</div>
+<div data-bbox="379 238 638 255" data-label="Equation-Block">
+<math display="block">[M][\ddot{u}] + [C][\dot{u}] + [K][u] = \{F\}</math>
+</div>
+<div data-bbox="149 270 377 285" data-label="Text">
+<p>using the collocation scheme.</p>
+</div>
+<div data-bbox="107 289 668 305" data-label="Text">
+<p><b>8.60</b> Consider the following pair of coupled partial differential equations:</p>
+</div>
+<div data-bbox="302 318 866 356" data-label="Equation-Block">
+<math display="block">-\frac{\partial}{\partial x} \left( a \frac{\partial u}{\partial x} \right) - \frac{\partial}{\partial y} \left[ b \left( \frac{\partial u}{\partial y} + \frac{\partial v}{\partial x} \right) \right] + \frac{\partial u}{\partial t} - f_x = 0 \quad (i)</math>
+</div>
+<div data-bbox="302 370 866 407" data-label="Equation-Block">
+<math display="block">-\frac{\partial}{\partial x} \left[ b \left( \frac{\partial u}{\partial y} + \frac{\partial v}{\partial x} \right) \right] - \frac{\partial}{\partial y} \left( c \frac{\partial v}{\partial y} \right) + \frac{\partial v}{\partial t} - f_y = 0 \quad (ii)</math>
+</div>
+<div data-bbox="149 421 864 455" data-label="Text">
+<p>where <math>u</math> and <math>v</math> are the dependent variables (unknown functions), <math>a</math>, <math>b</math>, and <math>c</math> are known functions of <math>x</math> and <math>y</math>, and <math>f_x</math> and <math>f_y</math> are known functions of position <math>(x, y)</math> and time <math>t</math>.</p>
+</div>
+<div data-bbox="156 464 864 500" data-label="Text">
+<p>(a) Use the three-step procedure on each equation with a different weight function for each equation (say, <math>w_1</math> and <math>w_2</math>) to develop the (semidiscrete) weak form.</p>
+</div>
+<div data-bbox="156 501 707 518" data-label="Text">
+<p>(b) Assume finite element approximation of <math>(u, v)</math> in the following form</p>
+</div>
+<div data-bbox="297 528 866 570" data-label="Equation-Block">
+<math display="block">u(x, y) = \sum_{j=1}^n \psi_j(x, y) U_j(t), \quad v(x, y) = \sum_{j=1}^n \psi_j(x, y) V_j(t) \quad (iii)</math>
+</div>
+<div data-bbox="187 581 669 598" data-label="Text">
+<p>and develop the (semidiscrete) finite element model in the form</p>
+</div>
+<div data-bbox="337 608 866 654" data-label="Equation-Block">
+<math display="block">0 = \sum_{j=1}^n M_{ij}^{11} \dot{U}_j + \sum_{j=1}^n K_{ij}^{11} U_j + \sum_{j=1}^n K_{ij}^{12} V_j - F_i \quad (iv)</math>
+</div>
+<div data-bbox="337 655 711 697" data-label="Equation-Block">
+<math display="block">0 = \sum_{j=1}^n M_{ij}^{22} \dot{V}_j + \sum_{j=1}^n K_{ij}^{21} U_j + \sum_{j=1}^n K_{ij}^{22} V_j - F_i^2 \quad (iv)</math>
+</div>
+<div data-bbox="189 708 806 728" data-label="Text">
+<p>You must define the algebraic form of the element coefficients <math>K_{ij}^{11}</math>, <math>K_{ij}^{12}</math>, <math>F_i^1</math> etc.</p>
+</div>
+<div data-bbox="159 728 866 763" data-label="Text">
+<p>(c) Give the fully discretized finite element model of the model (in the standard form; you are not required to derive it).</p>
+</div>
+<div data-bbox="111 801 635 819" data-label="Section-Header">
+<h2>REFERENCES FOR ADDITIONAL READING</h2>
+</div>
+<div data-bbox="119 829 868 949" data-label="List-Group">
+<ol>
+<li>Eskinazi, S., <i>Principles of Fluid Mechanics</i>. Allyn and Bacon, Boston, MA, 1962.</li>
+<li>Holman, J. P., <i>Heat Transfer</i>, 6th ed., McGraw-Hill, New York, 1986.</li>
+<li>Kohler, W. and Pittr, J., "Calculation of Transient Temperature Fields with Finite Elements in Space and Time Dimensions," <i>International Journal for Numerical Methods in Engineering</i>, <b>8</b>, 625-631, 1974.</li>
+<li>Kreyszig, E., <i>Advanced Engineering Mathematics</i>, 6th ed., John Wiley, New York, 1988.</li>
+<li>Mikhlin, S. G., <i>Variational Methods in Mathematical Physics</i>, (translated from the Russian by T. Boddington), Pergamon Press, Oxford, UK, 1964.</li>
+</ol>
+</div>

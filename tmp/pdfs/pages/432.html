@@ -1,0 +1,32 @@
+<div data-bbox="123 70 507 87" data-label="Page-Header">422 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="197 111 803 307" data-label="Image"><img/></div>
+<div data-bbox="278 321 717 340" data-label="Caption">
+<p><b>Figure 8.2.7</b> Incompatible four-node triangular elements.</p>
+</div>
+<div data-bbox="118 375 877 467" data-label="Text">
+<p>a rectangle with the nodes at the vertices. A triangle with a fourth node at the center does not provide a single-valued variation of <math>u</math> at interelement boundaries, resulting in <i>incompatible</i> variation of <math>u</math> at interelement boundaries and is therefore not admissible (see Fig. 8.2.7). The linear rectangular element is a compatible element because on any side <math>u_h^e</math> varies only linearly and there are two nodes to uniquely define it.</p>
+</div>
+<div data-bbox="118 467 877 538" data-label="Text">
+<p>Here we consider an approximation of the form (8.2.27) and use a rectangular element with sides <math>a</math> and <math>b</math> [see Fig. 8.2.8(a)]. For the sake of convenience, we choose a local coordinate system <math>(\bar{x}, \bar{y})</math> to derive the interpolation functions. We assume that (the element label is omitted)</p>
+</div>
+<div data-bbox="349 550 875 569" data-label="Equation-Block">
+<math display="block">u_h(\bar{x}, \bar{y}) = c_1 + c_2 \bar{x} + c_3 \bar{y} + c_4 \bar{x} \bar{y} \quad (8.2.28)</math>
+</div>
+<div data-bbox="118 576 218 593" data-label="Text">
+<p>and require</p>
+</div>
+<div data-bbox="325 604 875 702" data-label="Equation-Block">
+<math display="block">\begin{aligned} u_1 &amp;= u_h(0, 0) = c_1 \\ u_2 &amp;= u_h(a, 0) = c_1 + c_2 a \\ u_3 &amp;= u_h(a, b) = c_1 + c_2 a + c_3 b + c_4 a b \\ u_4 &amp;= u_h(0, b) = c_1 + c_3 b \end{aligned} \quad (8.2.29)</math>
+</div>
+<div data-bbox="116 710 450 729" data-label="Text">
+<p>Solving for <math>c_i</math> (<math>i = 1, \dots, 4</math>), we obtain</p>
+</div>
+<div data-bbox="313 741 872 816" data-label="Equation-Block">
+<math display="block">\begin{aligned} c_1 &amp;= u_1, &amp; c_2 &amp;= \frac{u_2 - u_1}{a} \\ c_3 &amp;= \frac{u_4 - u_1}{b}, &amp; c_4 &amp;= \frac{u_3 - u_4 + u_1 - u_2}{ab} \end{aligned} \quad (8.2.30)</math>
+</div>
+<div data-bbox="116 821 493 841" data-label="Text">
+<p>Substituting (8.2.30) into (8.2.28), we obtain</p>
+</div>
+<div data-bbox="151 850 872 948" data-label="Equation-Block">
+<math display="block">\begin{aligned} u_h(\bar{x}, \bar{y}) &amp;= u_1 \left( 1 - \frac{\bar{x}}{a} - \frac{\bar{y}}{b} - \frac{\bar{x} \bar{y}}{ab} \right) + u_2 \left( \frac{\bar{x}}{a} - \frac{\bar{x} \bar{y}}{ab} \right) + u_3 \frac{\bar{x} \bar{y}}{ab} + u_4 \left( \frac{\bar{y}}{b} - \frac{\bar{x} \bar{y}}{ab} \right) \\ &amp;= u_1^e \psi_1^e + u_2^e \psi_2^e + u_3^e \psi_3^e + u_4^e \psi_4^e = \sum_{i=1}^4 u_i^e \psi_i^e \end{aligned} \quad (8.2.31)</math>
+</div>

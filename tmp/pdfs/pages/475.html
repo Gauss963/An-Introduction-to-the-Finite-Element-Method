@@ -1,0 +1,20 @@
+<div data-bbox="440 37 884 50" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 465</div>
+<div data-bbox="197 93 812 434" data-label="Figure"><img/></div>
+<div data-bbox="153 448 860 499" data-label="Caption">
+<p><b>Figure 8.5.2</b> Finite element analysis of a heat conduction problem over a rectangular domain: (a) domain; (b) mesh of linear triangular elements; and (c) mesh of linear rectangular elements.</p>
+</div>
+<div data-bbox="153 522 586 540" data-label="Text">
+<p>where <math>T_i^e</math> is the temperature at node <math>i</math> of element <math>\Omega_e</math>, and</p>
+</div>
+<div data-bbox="258 549 750 586" data-label="Equation-Block">
+<math display="block">K_{ij}^e = \int_{\Omega_e} k \left( \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} + \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} \right) dx dy, \quad Q_i^e = \oint_{\Gamma_e} q_n \psi_i dx</math>
+</div>
+<div data-bbox="153 594 860 660" data-label="Text">
+<p>Suppose that we use a <math>3 \times 2</math> mesh (i.e., 3 subdivisions along the <math>x</math> axis and 2 subdivisions along the <math>y</math> axis) of linear triangular elements and then with a <math>3 \times 2</math> mesh of linear rectangular elements, as shown in Fig. 3.5.2(b) and 3.5.2(c). Both meshes have the same number of global nodes (12) but differing numbers of elements.</p>
+</div>
+<div data-bbox="153 684 460 700" data-label="Section-Header">
+<h4>Triangular Element Mesh (12 Elements)</h4>
+</div>
+<div data-bbox="153 709 860 875" data-label="Text">
+<p>The global node numbers, element numbers, and element node numbers used are shown in Fig. 8.5.2(b). Of course, the global node numbering and element numbering is arbitrary (does not have to follow any particular pattern), although the global node numbering dictates the size of the half bandwidth of the assembled equations, which in turn affects the computational time of Gauss elimination methods used in the solution of algebraic equations in a computer. The element node numbering scheme should be the one that is used in the development of element interpolation functions. In the present study a counterclockwise numbering system was adopted (see Figs. 8.2.4 and 8.2.8). By a suitable numbering of the element nodes, all similar elements can be made to have the same element coefficient matrix. Such considerations are important only when hand calculations are carried out.</p>
+</div>

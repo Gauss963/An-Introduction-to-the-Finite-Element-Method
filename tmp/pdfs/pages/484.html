@@ -1,0 +1,52 @@
+<div data-bbox="164 57 548 73" data-label="Page-Header">474 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="164 94 394 110" data-label="Text">
+<p>and (8.5.37) takes the form</p>
+</div>
+<div data-bbox="387 117 919 155" data-label="Equation-Block">
+<math display="block">\nabla^2 \psi \equiv \frac{\partial^2 \psi}{\partial r^2} + \frac{1}{r} \frac{\partial \psi}{\partial r} + \frac{1}{r^2} \frac{\partial^2 \psi}{\partial \theta^2} = 0 \quad (8.5.40)</math>
+</div>
+<div data-bbox="164 160 919 215" data-label="Text">
+<p>There exists an alternative formulation of the potential flow equations (8.5.35a) and (8.5.35b). We can introduce a function <math>\phi(x, y)</math>, called the <i>velocity potential</i>, such that the condition of irrotational flow, Eq. (8.5.35e) is identically satisfied:</p>
+</div>
+<div data-bbox="432 221 919 259" data-label="Equation-Block">
+<math display="block">v_x = -\frac{\partial \phi}{\partial x}, \quad v_y = -\frac{\partial \phi}{\partial y} \quad (8.5.41)</math>
+</div>
+<div data-bbox="164 265 618 282" data-label="Text">
+<p>Then the continuity equation (8.5.35c) takes the form,</p>
+</div>
+<div data-bbox="494 291 919 310" data-label="Equation-Block">
+<math display="block">-\nabla^2 \phi = 0 \quad (8.5.42)</math>
+</div>
+<div data-bbox="164 320 558 338" data-label="Text">
+<p>Comparing (8.5.39) with (8.5.41), we note that</p>
+</div>
+<div data-bbox="410 344 919 382" data-label="Equation-Block">
+<math display="block">-\frac{\partial \phi}{\partial x} = \frac{\partial \psi}{\partial y}, \quad -\frac{\partial \phi}{\partial y} = -\frac{\partial \psi}{\partial x} \quad (8.5.43)</math>
+</div>
+<div data-bbox="162 388 917 441" data-label="Text">
+<p>The velocity potential has the physical significance that lines of constant <math>\phi</math> are lines along which there is no change in velocity. The equipotential lines and streamlines intersect at right angles.</p>
+</div>
+<div data-bbox="162 443 917 516" data-label="Text">
+<p>Although both <math>\psi</math> and <math>\phi</math> are governed by the Laplace equation, the boundary conditions on them are different in a flow problem, as should be evident by the definitions (8.5.39) and (8.5.41). In this section, we consider applications of the finite element method to potential flows, i.e., the solution of (8.5.36) and (8.5.43).</p>
+</div>
+<div data-bbox="162 518 917 628" data-label="Text">
+<p>We consider two examples of fluid flow. The first one deals with a groundwater flow problem and the second with the flow around a cylindrical body. In discussing these problems, emphasis is placed on certain modeling aspects, data generation, and postprocessing of solutions. Evaluation of element matrices and assembly are amply illustrated in previous examples and will not be discussed as it takes substantial space to write the assembled equations even for the crude meshes used in these examples.</p>
+</div>
+<div data-bbox="186 669 556 685" data-label="Section-Header">
+<p><b>Example 8.5.4</b> (Groundwater Flow or Seepage)</p>
+</div>
+<div data-bbox="186 695 890 730" data-label="Text">
+<p>The governing differential equation for a homogeneous (i.e., material properties do not vary with position) acquifer of unit depth, with flow in the <math>xy</math> plane, is given by</p>
+</div>
+<div data-bbox="376 737 886 773" data-label="Equation-Block">
+<math display="block">-\frac{\partial}{\partial x} \left( a_{11} \frac{\partial \phi}{\partial x} \right) - \frac{\partial}{\partial y} \left( a_{22} \frac{\partial \phi}{\partial y} \right) = f \text{ in } \Omega \quad (8.5.44)</math>
+</div>
+<div data-bbox="186 784 890 868" data-label="Text">
+<p>where <math>a_{11}</math> and <math>a_{22}</math> are the coefficients of permeability (in <math>\text{m}^3/\text{day/m}^2</math>) along the <math>x</math> and <math>y</math> directions, respectively, <math>\phi</math> is the piezometric head or velocity potential (in m), measured from a reference level (usually the bottom of the aquifer), and <math>f</math> is the rate of pumping (in <math>\text{m}^3/\text{day/m}^3</math>). We know from the previous discussions that the natural and essential boundary conditions associated with (8.5.44) are as follows:</p>
+</div>
+<div data-bbox="186 883 248 897" data-label="Text">
+<p><i>Natural</i></p>
+</div>
+<div data-bbox="403 897 886 931" data-label="Equation-Block">
+<math display="block">a_{11} \frac{\partial \phi}{\partial x} + a_{22} \frac{\partial \phi}{\partial y} = n_y = \phi_e \quad \text{on } \Gamma_2 \quad (8.5.45)</math>
+</div>

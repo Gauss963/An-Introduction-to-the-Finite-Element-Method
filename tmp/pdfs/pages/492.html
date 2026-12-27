@@ -1,0 +1,186 @@
+<div data-bbox="145 73 530 90" data-label="Page-Header">482 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="170 122 877 156" data-label="Text">
+<p>The only nonzero boundary conditions on the secondary variables come from the boundary AE. There, we must evaluate the boundary integral</p>
+</div>
+<div data-bbox="395 159 647 195" data-label="Equation-Block">
+<math display="block">\int_{\Gamma_x} \frac{\partial \phi}{\partial n} \psi_i \, ds = U_0 \int_{AE} \psi_i(y) \, dy</math>
+</div>
+<div data-bbox="170 198 586 216" data-label="Text">
+<p>for each node <math>i</math> on AE. We obtain (<math>h = 2/3 = 0.66667</math>)</p>
+</div>
+<div data-bbox="311 221 624 258" data-label="Equation-Block">
+<math display="block">Q_1 = U_0 \int_0^h \left(1 - \frac{\bar{y}}{h}\right) d\bar{y} = 0.33333U_0</math>
+</div>
+<div data-bbox="311 261 736 300" data-label="Equation-Block">
+<math display="block">Q_7 = U_0 \int_0^h \frac{\bar{y}}{h} d\bar{y} + U_0 \int_0^h \left(1 - \frac{\bar{y}}{h}\right) d\bar{y} = 0.66667U_0</math>
+</div>
+<div data-bbox="306 304 736 342" data-label="Equation-Block">
+<math display="block">Q_{13} = U_0 \int_0^h \frac{\bar{y}}{h} d\bar{y} + U_0 \int_0^h \left(1 - \frac{\bar{y}}{h}\right) d\bar{y} = 0.66667U_0</math>
+</div>
+<div data-bbox="305 346 611 383" data-label="Equation-Block">
+<math display="block">Q_{19} = U_0 \int_0^h \frac{\bar{y}}{h} d\bar{y} = \frac{hU_0}{2} = 0.3333U_0</math>
+</div>
+<div data-bbox="167 398 311 414" data-label="Section-Header">
+<h3>Numerical Results</h3>
+</div>
+<div data-bbox="167 424 876 542" data-label="Text">
+<p>Table 8.5.2 contains the values of the stream function and its derivative (<math>\partial\psi/\partial y</math>) (<math>= v_x</math>) at selected <i>points/elements</i> of the meshes. The finite element program <b>FEM2D</b> (see Chapter 13 for details) is used in the analysis. The stream function values obtained with mesh T1 and mesh Q1 are very close to each other. Recall that the derivative <math>\partial\psi/\partial y</math> is constant in a linear triangular element, whereas it varies linearly with <math>x</math> in a linear rectangular element. Therefore, mesh T1 and mesh Q1 results will not be the same. The velocities included in Table 8.5.2 correspond to elements closest to the symmetry line (i.e., <math>y = 0</math> line) and surface of the cylinder.</p>
+</div>
+<div data-bbox="198 541 839 560" data-label="Text">
+<p>The tangential velocity <math>v_y</math> on the cylinder surface can be computed from the relation,</p>
+</div>
+<div data-bbox="315 561 868 594" data-label="Equation-Block">
+<math display="block">v_y(\theta) = v_x \sin \theta + v_y \cos \theta = \frac{\partial \psi}{\partial y} \sin \theta - \frac{\partial \psi}{\partial x} \cos \theta \quad (8.5.49)</math>
+</div>
+<div data-bbox="167 597 873 632" data-label="Text">
+<p>Contour plots of streamlines, velocity potential, and horizontal velocity <math>v_x = \partial\psi/\partial y</math> obtained with mesh Q1 are shown in Fig. 8.5.12. Note that there is a difference between the</p>
+</div>
+<div data-bbox="167 647 873 679" data-label="Caption">
+<p><b>Table 8.5.2</b> Finite element results from the stream function formulation of inviscid flow around a cylinder (Example 8.5.5).</p>
+</div>
+<div data-bbox="167 683 871 929" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th rowspan="2"><math>x</math></th>
+<th rowspan="2"><math>y</math></th>
+<th colspan="2">Stream function</th>
+<th colspan="2">Velocity <math>v_x = \partial\psi/\partial y</math></th>
+<th colspan="2">Velocity <math>v_x = -\partial\phi/\partial x</math></th>
+</tr>
+<tr>
+<th>Mesh T1</th>
+<th>Mesh Q1</th>
+<th>Mesh T1</th>
+<th>Mesh Q1</th>
+<th>Mesh T1</th>
+<th>Mesh Q1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.3183</td>
+<td>0.7354</td>
+<td>0.7092</td>
+<td>0.7095</td>
+<td>0.9643(1)<sup>†</sup></td>
+<td>0.9852(1)</td>
+<td>0.9922(1)</td>
+<td>0.9989(1)</td>
+</tr>
+<tr>
+<td>2.2705</td>
+<td>0.5444</td>
+<td>0.4372</td>
+<td>0.4379</td>
+<td>0.8032(3)</td>
+<td>0.9005(2)</td>
+<td>0.9371(3)</td>
+<td>0.9408(2)</td>
+</tr>
+<tr>
+<td>2.8564</td>
+<td>0.4268</td>
+<td>0.1667</td>
+<td>0.1650</td>
+<td>0.3906(5)</td>
+<td>0.6432(3)</td>
+<td>0.7047(5)</td>
+<td>0.7018(3)</td>
+</tr>
+<tr>
+<td>1.4112</td>
+<td>1.4459</td>
+<td>1.4241</td>
+<td>1.4270</td>
+<td>0.0000(7)</td>
+<td>0.2679(4)</td>
+<td>0.2999(7)</td>
+<td>0.3197(4)</td>
+</tr>
+<tr>
+<td>2.4305</td>
+<td>1.0457</td>
+<td>0.8730</td>
+<td>0.8823</td>
+<td>0.4469(15)</td>
+<td>0.8746(8)</td>
+<td>0.6469(15)</td>
+<td>0.8364(8)</td>
+</tr>
+<tr>
+<td>3.0577</td>
+<td>0.7995</td>
+<td>0.3357</td>
+<td>0.3384</td>
+<td>1.636(24)</td>
+<td>1.586(12)</td>
+<td>1.873(24)</td>
+<td>1.453(12)</td>
+</tr>
+<tr>
+<td>2.6931</td>
+<td>1.5388</td>
+<td>1.3758</td>
+<td>1.4010</td>
+<td>2.544(32)</td>
+<td>2.4551(16)</td>
+<td>2.163(32)</td>
+<td>2.075(16)</td>
+</tr>
+<tr>
+<td>3.1937</td>
+<td>1.2057</td>
+<td>0.7706</td>
+<td>0.7980</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3.5018</td>
+<td>1.0007</td>
+<td>0.2520</td>
+<td>0.2658</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4.0000</td>
+<td>1.5714</td>
+<td>1.2395</td>
+<td>1.2065</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4.0000</td>
+<td>1.2619</td>
+<td>0.6191</td>
+<td>0.5796</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4.0000</td>
+<td>1.0714</td>
+<td>0.1817</td>
+<td>0.1588</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="165 936 870 953" data-label="Footnote">
+<p><sup>†</sup>The numbers in parentheses denote element number; the derivatives of <math>\psi</math> and <math>\phi</math> are evaluated at the center of this element.</p>
+</div>

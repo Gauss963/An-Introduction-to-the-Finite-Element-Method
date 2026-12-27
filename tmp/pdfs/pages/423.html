@@ -1,0 +1,46 @@
+<div data-bbox="451 37 895 50" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 413</div>
+<div data-bbox="140 68 895 105" data-label="Text">
+<p>In the second step we distribute the differentiation among <math>u</math> and <math>w</math> equally. To achieve this, we integrate the first two terms in (8.2.4a) by parts. First, we note the identities</p>
+</div>
+<div data-bbox="240 109 895 148" data-label="Equation-Block">
+<math display="block">\frac{\partial}{\partial x}(w F_1) = \frac{\partial w}{\partial x} F_1 + w \frac{\partial F_1}{\partial x} \quad \text{or} \quad -w \frac{\partial F_1}{\partial x} = \frac{\partial w}{\partial x} F_1 - \frac{\partial}{\partial x}(w F_1) \quad (8.2.5a)</math>
+</div>
+<div data-bbox="240 152 895 192" data-label="Equation-Block">
+<math display="block">\frac{\partial}{\partial y}(w F_2) = \frac{\partial w}{\partial y} F_2 + w \frac{\partial F_2}{\partial y} \quad \text{or} \quad -w \frac{\partial F_2}{\partial y} = \frac{\partial w}{\partial y} F_2 - \frac{\partial}{\partial y}(w F_2) \quad (8.2.5b)</math>
+</div>
+<div data-bbox="140 197 758 216" data-label="Text">
+<p>Next, we use the component form of the gradient (or divergence) theorem</p>
+</div>
+<div data-bbox="360 220 895 260" data-label="Equation-Block">
+<math display="block">\int_{\Omega_e} \frac{\partial}{\partial x}(w F_1) dx dy = \oint_{\Gamma_e} w F_1 n_x ds \quad (8.2.6a)</math>
+</div>
+<div data-bbox="360 274 895 314" data-label="Equation-Block">
+<math display="block">\int_{\Omega_e} \frac{\partial}{\partial y}(w F_2) dx dy = \oint_{\Gamma_e} w F_2 n_y ds \quad (8.2.6b)</math>
+</div>
+<div data-bbox="140 319 885 338" data-label="Text">
+<p>where <math>n_x</math> and <math>n_y</math> are the components (i.e., the direction cosines) of the unit normal vector</p>
+</div>
+<div data-bbox="377 344 895 366" data-label="Equation-Block">
+<math display="block">\hat{\mathbf{n}} = n_x \hat{\mathbf{i}} + n_y \hat{\mathbf{j}} = \cos \alpha \hat{\mathbf{i}} + \sin \alpha \hat{\mathbf{j}} \quad (8.2.7)</math>
+</div>
+<div data-bbox="140 374 895 411" data-label="Text">
+<p>on the boundary <math>\Gamma_e</math>, and <math>ds</math> is the length of an infinitesimal line element along the boundary (see Fig. 8.2.1b). Using (8.2.5a), (8.2.5b), (8.2.6a), and (8.2.6b) in (8.2.4a), we obtain</p>
+</div>
+<div data-bbox="168 422 895 512" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 = \int_{\Omega_e} \left[ \frac{\partial w}{\partial x} \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) + \frac{\partial w}{\partial y} \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right) + a_{00} w u - w f \right] dx dy \\ - \oint_{\Gamma_e} w \left[ n_x \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) + n_y \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right) \right] ds \end{aligned} \quad (8.2.8)</math>
+</div>
+<div data-bbox="138 523 895 578" data-label="Text">
+<p>From an inspection of the boundary integral in (8.2.8), we note that the specification of <math>u</math> constitutes the essential boundary condition, and hence <math>u</math> is the primary variable. The specification of the coefficient of the weight function in the boundary expression</p>
+</div>
+<div data-bbox="294 589 895 628" data-label="Equation-Block">
+<math display="block">q_n \equiv n_x \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) + n_y \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right) \quad (8.2.9)</math>
+</div>
+<div data-bbox="138 639 895 766" data-label="Text">
+<p>constitutes the natural boundary condition; thus, <math>q_n</math> is the secondary variable of the formulation. The function <math>q_n = q_n(s)</math> denotes the projection of the vector <math>\mathbf{a} \cdot \nabla u</math> along the unit normal <math>\hat{\mathbf{n}}</math>. By definition, <math>q_n</math> is taken positive outward from the surface as we move counterclockwise along the boundary <math>\Gamma_e</math>. In most problems, the secondary variable <math>q_n</math> is of physical interest. For example, in the case of heat transfer through an anisotropic medium, <math>a_{ij}</math> are the conductivities of the medium, and <math>q_n</math> is the negative of the heat flux (because of the Fourier heat conduction law) normal to the boundary of the element.</p>
+</div>
+<div data-bbox="138 767 893 801" data-label="Text">
+<p>The third and last step of the formulation is to use the definition (8.2.9) in (8.2.8) and write the weak form of (8.2.1) as</p>
+</div>
+<div data-bbox="166 813 895 902" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 = \int_{\Omega_e} \left[ \frac{\partial w}{\partial x} \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) + \frac{\partial w}{\partial y} \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right) + a_{00} w u - w f \right] dx dy \\ - \oint_{\Gamma_e} w q_n ds \end{aligned} \quad (8.2.10)</math>
+</div>

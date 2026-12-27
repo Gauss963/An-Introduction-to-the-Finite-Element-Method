@@ -1,0 +1,31 @@
+<div data-bbox="443 40 886 54" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 479</div>
+<div data-bbox="160 95 616 110" data-label="Section-Header"><b>Example 8.5.5</b> (Confined Flow around a Circular Cylinder)</div>
+<div data-bbox="160 119 863 170" data-label="Text">
+<p>The irrotational flow of an ideal fluid about a circular cylinder, placed with its axis perpendicular to the plane of the flow between two <i>long</i> horizontal walls (see Fig. 8.5.8) is to be analyzed using the finite element method. The equation governing the flow is given by</p>
+</div>
+<div data-bbox="443 182 577 197" data-label="Equation-Block">
+<math display="block">-\nabla^2 u = 0 \quad \text{in } \Omega</math>
+</div>
+<div data-bbox="160 212 863 246" data-label="Text">
+<p>where <math>u</math> is either (<math>a</math>) the stream function or (<math>b</math>) the velocity potential. If <math>u</math> is the stream function <math>\psi</math>, the velocity components <math>\mathbf{v} = (v_x, v_y)</math> of the flow field are given by</p>
+</div>
+<div data-bbox="414 255 603 289" data-label="Equation-Block">
+<math display="block">v_x = \frac{\partial \psi}{\partial y}, \quad v_y = -\frac{\partial \psi}{\partial x}</math>
+</div>
+<div data-bbox="160 299 757 315" data-label="Text">
+<p>If <math>u</math> is the velocity potential, <math>\phi</math>, the velocity components can be computed from</p>
+</div>
+<div data-bbox="411 319 607 353" data-label="Equation-Block">
+<math display="block">v_x = -\frac{\partial \phi}{\partial x}, \quad v_y = -\frac{\partial \phi}{\partial y}</math>
+</div>
+<div data-bbox="160 357 866 459" data-label="Text">
+<p>In either case, the velocity field is not affected by a constant term in the solution <math>u</math>. We analyze the problem using both formulations. For both formulations, symmetry exists about the horizontal and vertical center lines, therefore, only a quadrant of the flow region is used as the computational domain. To determine the constant state of the solution, which does not affect the velocity field, we arbitrarily set the functions <math>\psi</math> and <math>\phi</math> to zero (or a constant) on appropriate boundary lines.</p>
+</div>
+<div data-bbox="160 483 387 500" data-label="Section-Header"><b>Stream Function Formulation</b></div>
+<div data-bbox="160 509 866 626" data-label="Text">
+<p>The boundary conditions on the stream function <math>\psi</math> can be determined as follows. Streamlines have the property that flow perpendicular to a streamline is zero. Therefore, the fixed walls correspond to streamlines. Note that for inviscid flows, fluid does not stick to rigid walls. Due to the biaxial symmetry about the horizontal and vertical centerlines, only a quadrant (say, ABCDE in Fig. 8.5.9) of the domain need be used in the analysis. The fact that the velocity component perpendicular to the horizontal line of symmetry is equal to zero allows us to use that line as a streamline. Since the velocity field depends on the relative difference of two</p>
+</div>
+<div data-bbox="270 648 753 853" data-label="Image"><img/></div>
+<div data-bbox="160 867 866 900" data-label="Caption">
+<p><b>Figure 8.5.8</b> Domain and boundary conditions for the stream function and velocity potential formulations of irrotational flow about a cylinder (Example 8.5.5).</p>
+</div>

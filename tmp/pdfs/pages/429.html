@@ -1,0 +1,41 @@
+<div data-bbox="450 38 896 53" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 419</div>
+<div data-bbox="142 75 226 90" data-label="Text">
+<p>we obtain</p>
+</div>
+<div data-bbox="378 89 898 204" data-label="Equation-Block">
+<math display="block">\begin{aligned} c_1 &amp;= \frac{1}{2A}(\alpha_1 u_1 + \alpha_2 u_2 + \alpha_3 u_3) \\ c_2 &amp;= \frac{1}{2A}(\beta_1 u_1 + \beta_2 u_2 + \beta_3 u_3) \\ c_3 &amp;= \frac{1}{2A}(\gamma_1 u_1 + \gamma_2 u_2 + \gamma_3 u_3) \end{aligned} \quad (8.2.24a)</math>
+</div>
+<div data-bbox="142 209 898 246" data-label="Text">
+<p>where <math>\alpha_i</math>, <math>\beta_i</math>, and <math>\gamma_i</math> are constants that depend only on the global coordinates of element nodes <math>(x_i, y_i)</math></p>
+</div>
+<div data-bbox="202 247 898 304" data-label="Equation-Block">
+<math display="block">\left. \begin{aligned} \alpha_i &amp;= x_j y_k - x_k y_j \\ \beta_i &amp;= y_j - y_k \\ \gamma_i &amp;= -(x_j - x_k) \end{aligned} \right\} \quad (i \neq j \neq k; i, j, \text{ and } k \text{ permute in a natural order}) \quad (8.2.24b)</math>
+</div>
+<div data-bbox="172 306 656 324" data-label="Text">
+<p>Substituting for <math>c_i</math> from (8.2.24a) into (8.2.21), we obtain</p>
+</div>
+<div data-bbox="241 329 900 438" data-label="Equation-Block">
+<math display="block">\begin{aligned} u_h^e(x, y) &amp;= \frac{1}{2A} [(u_1 \alpha_1 + u_2 \alpha_2 + u_3 \alpha_3) + (u_1 \beta_1 + u_2 \beta_2 + u_3 \beta_3)x \\ &amp;\quad + (\gamma_1 u_1 + \gamma_2 u_2 + \gamma_3 u_3)y] \\ &amp;= \sum_{i=1}^3 u_i^e \psi_i^e(x, y) \end{aligned} \quad (8.2.25a)</math>
+</div>
+<div data-bbox="142 444 754 465" data-label="Text">
+<p>where <math>\psi_i^e</math> are the linear interpolation functions for the triangular element</p>
+</div>
+<div data-bbox="334 470 900 507" data-label="Equation-Block">
+<math display="block">\psi_i^e = \frac{1}{2A_e} (\alpha_i^e + \beta_i^e x + \gamma_i^e y) \quad (i = 1, 2, 3) \quad (8.2.25b)</math>
+</div>
+<div data-bbox="142 512 900 551" data-label="Text">
+<p>and <math>\alpha_i^e</math>, <math>\beta_i^e</math>, and <math>\gamma_i^e</math> are the constants defined in (8.2.24b). The linear interpolation functions <math>\psi_i^e</math> are shown in Fig. 8.2.4.</p>
+</div>
+<div data-bbox="172 550 597 569" data-label="Text">
+<p>The interpolation functions <math>\psi_i^e</math> have the properties</p>
+</div>
+<div data-bbox="377 576 900 597" data-label="Equation-Block">
+<math display="block">\psi_i^e(x_j^e, y_j^e) = \delta_{ij} \quad (i, j = 1, 2, 3) \quad (8.2.26a)</math>
+</div>
+<div data-bbox="329 603 900 651" data-label="Equation-Block">
+<math display="block">\sum_{i=1}^3 \psi_i^e = 1, \quad \sum_{i=1}^3 \frac{\partial \psi_i^e}{\partial x} = 0, \quad \sum_{i=1}^3 \frac{\partial \psi_i^e}{\partial y} = 0 \quad (8.2.26b)</math>
+</div>
+<div data-bbox="192 669 846 889" data-label="Figure"><img/></div>
+<div data-bbox="276 905 763 922" data-label="Caption">
+<p>Figure 8.2.4 Interpolation functions for the three-node triangle.</p>
+</div>

@@ -1,0 +1,15 @@
+<div data-bbox="208 38 842 52" data-label="Page-Header">CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS</div>
+<div data-bbox="857 35 897 50" data-label="Page-Header">541</div>
+<div data-bbox="218 72 820 545" data-label="Figure"><img/></div>
+<div data-bbox="143 559 903 608" data-label="Caption">
+<p><b>Figure 9.2.10</b> Triangular and rectangular elements with the standard node numbering system. (a) linear and quadratic triangular elements; (b) linear and quadratic Lagrange elements; and (c) Hermite cubic element.</p>
+</div>
+<div data-bbox="143 639 904 821" data-label="Text">
+<p>dimension 2 by 2 and the coordinate system <math>(\xi, \eta)</math> to be such that <math>-1 \leq (\xi, \eta) \leq 1</math>. The transformation of the geometry and the variable coefficients of the differential equation from the problem coordinates <math>(x, y)</math> to the coordinates <math>(\xi, \eta)</math> results in algebraically complex expressions, and they preclude analytical (i.e., exact) evaluation of the integrals. Thus, the transformation of a given integral expression, defined over element <math>\Omega_c</math>, to one of the domain <math>\hat{\Omega}</math> facilitates the numerical integration. Each element of the finite element mesh is transformed to <math>\hat{\Omega}</math> only for the purpose of numerically evaluating the integrals. The element <math>\hat{\Omega}</math> is called a <i>master element</i>. For example, every quadrilateral element can be transformed to a square element with side 2 that facilitates the use of Gauss–Legendre quadrature to evaluate integrals defined over the quadrilateral element.</p>
+</div>
+<div data-bbox="143 821 904 859" data-label="Text">
+<p>The transformation between <math>\Omega_c</math> and <math>\hat{\Omega}</math> [or equivalently, between <math>(x, y)</math> and <math>(\xi, \eta)</math>] is accomplished by a coordinate transformation of the form</p>
+</div>
+<div data-bbox="332 863 904 909" data-label="Equation-Block">
+<math display="block">x = \sum_{j=1}^m x_j^e \hat{\psi}_j^e(\xi, \eta) \quad y = \sum_{j=1}^m y_j^e \hat{\psi}_j^e(\xi, \eta) \quad (9.3.1)</math>
+</div>

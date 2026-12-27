@@ -1,0 +1,41 @@
+<div data-bbox="125 73 508 90" data-label="Page-Header">
+<p>434 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="151 112 852 319" data-label="Diagram"><img/></div>
+<div data-bbox="149 332 859 349" data-label="Caption">
+<p><b>Figure 8.2.15</b> Computation of the boundary integral (8.2.56) over a linear triangular element.</p>
+</div>
+<div data-bbox="125 361 620 380" data-label="Text">
+<p>to be the contribution of <math>q_n</math> on side <math>J</math> of element <math>\Omega_e</math> to <math>Q_i^e</math>:</p>
+</div>
+<div data-bbox="411 386 884 425" data-label="Equation-Block">
+<math display="block">Q_{iJ}^e = \int_{\text{side } J} \psi_i q_n \, ds \quad (8.2.58b)</math>
+</div>
+<div data-bbox="125 428 884 465" data-label="Text">
+<p>where <math>i</math> refers to the <math>i</math>th node of the element and <math>J</math> refers to the <math>J</math>th side of the element. For example, we have</p>
+</div>
+<div data-bbox="222 470 786 509" data-label="Equation-Block">
+<math display="block">Q_1^e = \oint_{\Gamma_e} q_n \psi_1(s) \, ds = \int_{1-2} (q_n)_{1-2} \psi_1 \, ds + 0 + \int_{3-1} (q_n)_{3-1} \psi_1 \, ds</math>
+</div>
+<div data-bbox="125 514 884 569" data-label="Text">
+<p>The contribution from side 2–3 is zero because <math>\psi_1</math> is zero on side 2–3 of a triangular element. For a rectangular element, <math>Q_1^e</math> has four parts but only contributions from sides 1–2 and 4–1 are nonzero because <math>\psi_1</math> is zero on sides 2–3 and 3–4.</p>
+</div>
+<div data-bbox="151 616 270 632" data-label="Section-Header">
+<p><b>Example 8.2.4</b></p>
+</div>
+<div data-bbox="151 642 859 708" data-label="Text">
+<p>We wish to evaluate the boundary integral <math>Q_i^e</math> in (8.2.56) for the four cases of <math>q(s)</math> and finite element meshes shown in Fig. 8.2.16. For each case we must use the <math>q(s)</math> and the interpolation functions associated with the type of boundary element (i.e., linear or quadratic). On element sides on which <math>q_n</math> is not shown, assume that it is zero.</p>
+</div>
+<div data-bbox="151 727 859 777" data-label="Text">
+<p><b>Case 1.</b> <math>q(s) = q_0 = \text{constant}</math>, linear element. Clearly, <math>q_0</math> will contribute to the nodal values at element nodes 1 and 2. The contribution to node 3 is zero (<math>Q_3^e = 0</math>) as there is no specified flux on sides 2–3 and 3–1. We have</p>
+</div>
+<div data-bbox="183 782 827 862" data-label="Equation-Block">
+<math display="block">Q_1^e = \oint_{\Gamma_e} q_n(s) \psi_1(s) \, ds = \int_0^{h_{12}} q_0(\psi_1)_{1-2} \, ds + \int_0^{h_{31}} (0)(\psi_1)_{3-1} \, ds = Q_{11}^e = \frac{1}{2} q_0 h_{12}</math>
+<math display="block">Q_3^e = \oint_{\Gamma_e} q_n(s) \psi_2(s) \, ds = \int_0^{h_{12}} q_0(\psi_2)_{1-2} \, ds + \int_0^{h_{23}} (0)(\psi_2)_{2-3} \, ds = Q_{21}^e = \frac{1}{2} q_0 h_{12}</math>
+</div>
+<div data-bbox="151 872 204 887" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="368 893 640 925" data-label="Equation-Block">
+<math display="block">(\psi_1)_{1-2} = 1 - \frac{s}{h_{12}}, \quad (\psi_2)_{1-2} = \frac{s}{h_{12}}</math>
+</div>

@@ -1,0 +1,26 @@
+<div data-bbox="166 71 550 89" data-label="Page-Header">484 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="254 125 820 430" data-label="Figure"><img/></div>
+<div data-bbox="186 440 894 491" data-label="Caption">
+<p><b>Figure 8.5.13</b> Variation of the tangential velocity along the cylinder surface: comparison of the finite element results with the potential theory solution (mesh Q2 contains 96 elements and 117 nodes).</p>
+</div>
+<div data-bbox="186 521 893 588" data-label="Text">
+<p>velocities obtained with the two formulations (for either mesh). This is primarily due to the nature of the boundary value problems in the two formulations. In the stream function formulation, there are more boundary conditions on the primary variable than in the velocity potential formulation.</p>
+</div>
+<div data-bbox="186 589 893 624" data-label="Text">
+<p>A plot of the variation of the tangential velocity with the angular distance along the cylinder surface is shown in Fig. 8.5.13 along with the analytical potential solution</p>
+</div>
+<div data-bbox="437 638 887 658" data-label="Equation-Block">
+<math display="block">v_i = U_0(1 + R^2/r^2) \sin \theta \quad (8.5.50a)</math>
+</div>
+<div data-bbox="186 672 893 721" data-label="Text">
+<p>valid on the cylinder surface. The finite element solution of a refined mesh, mesh Q2, is also included in the figure. The angle <math>\theta</math>, radial distance <math>r</math>, and tangential velocity <math>v_i</math> can be computed from the relations</p>
+</div>
+<div data-bbox="215 733 887 768" data-label="Equation-Block">
+<math display="block">\theta = \tan^{-1} \left( \frac{y}{4 - x} \right), \quad r = \sqrt{(4 - x)^2 + y^2}, \quad v_i = v_i \sin \theta + v_i \cos \theta \quad (8.5.50b)</math>
+</div>
+<div data-bbox="186 781 890 833" data-label="Text">
+<p>The finite element solution is in general agreement with the potential solution of the problem. However, the finite element solution is not expected to agree closely because <math>v_i</math> is evaluated at a radial distance <math>r &gt; R</math>, whereas the potential solution is evaluated at <math>r = R</math> only.</p>
+</div>
+<div data-bbox="157 891 913 930" data-label="Text">
+<p>This completes the section on fluid mechanics problems that are cast in terms of a single dependent unknown, such as the stream function or velocity potential. We return to fluid</p>
+</div>

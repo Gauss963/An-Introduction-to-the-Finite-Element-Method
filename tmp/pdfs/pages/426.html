@@ -1,0 +1,42 @@
+<div data-bbox="112 75 496 91" data-label="Page-Header">
+    416 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="110 110 869 310" data-label="Text">
+<p>This equation must hold for every admissible choice of weight function <math>w</math>. Since we need <math>n</math> independent algebraic equations to solve for the <math>n</math> unknowns, <math>u_1^e, u_2^e, \dots, u_n^e</math>, we choose <math>n</math> linearly independent functions for <math>w</math>: <math>w = \psi_1^e, \psi_2^e, \dots, \psi_n^e</math> (or, <math>\mathbf{w} = \{\psi_1^e, \psi_2^e, \dots, \psi_n^e\} = \Psi^T</math>). This particular choice of weight function is a natural one when the weight function is viewed as a virtual variation of the dependent unknown (i.e., <math>w = \delta u \approx \sum_{i=1}^n \delta u_i \psi_i</math>), and the resulting finite element model is known as the <i>weak-form finite element model</i> or <i>Ritz finite element model</i>. For each choice of <math>w</math> we obtain an algebraic relation among <math>(u_1^e, u_2^e, \dots, u_n^e)</math>. We label the algebraic equation resulting from substitution of <math>\psi_i^e</math> for <math>w</math> into (8.2.18a) as the first algebraic equation, that resulting from <math>w = \psi_2^e</math> as the second equation, and so on. Thus, the <math>i</math>th algebraic equation is obtained by substituting <math>w = \psi_i^e</math> into (8.2.18a):</p>
+</div>
+<div data-bbox="183 315 790 408" data-label="Equation-Block">
+<math display="block">0 = \sum_{j=1}^n \left\{ \int_{\Omega_e} \left[ \frac{\partial \psi_i^e}{\partial x} \left( a_{11} \frac{\partial \psi_j^e}{\partial x} + a_{12} \frac{\partial \psi_j^e}{\partial y} \right) + \frac{\partial \psi_i^e}{\partial y} \left( a_{21} \frac{\partial \psi_j^e}{\partial x} + a_{22} \frac{\partial \psi_j^e}{\partial y} \right) \right. \right. \\ \left. \left. + a_{00} \psi_i^e \psi_j^e \right] dx dy \right\} u_j - \int_{\Omega_e} f \psi_i^e dx dy - \oint_{\Gamma_i} \psi_i^e q_n ds</math>
+</div>
+<div data-bbox="110 412 134 426" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="315 432 868 476" data-label="Equation-Block">
+<math display="block">\sum_{j=1}^n K_{ij}^e u_j^e = f_i^e + Q_i^e \quad (i = 1, 2, \dots, n) \quad (8.2.19a)</math>
+</div>
+<div data-bbox="110 483 167 500" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="192 503 868 588" data-label="Equation-Block">
+<math display="block">K_{ij}^e = \int_{\Omega_e} \left[ \frac{\partial \psi_i^e}{\partial x} \left( a_{11} \frac{\partial \psi_j^e}{\partial x} + a_{12} \frac{\partial \psi_j^e}{\partial y} \right) + \frac{\partial \psi_i^e}{\partial y} \left( a_{21} \frac{\partial \psi_j^e}{\partial x} + a_{22} \frac{\partial \psi_j^e}{\partial y} \right) \right. \\ \left. + a_{00} \psi_i^e \psi_j^e \right] dx dy \quad (8.2.19b)</math>
+</div>
+<div data-bbox="199 594 565 632" data-label="Equation-Block">
+<math display="block">f_i^e = \int_{\Omega_e} f \psi_i^e dx dy, \quad Q_i^e = \oint_{\Gamma_e} q_n \psi_i^e ds</math>
+</div>
+<div data-bbox="110 642 476 659" data-label="Text">
+<p>In matrix notation, (8.2.19a) takes the form</p>
+</div>
+<div data-bbox="287 671 868 690" data-label="Equation-Block">
+<math display="block">[K^e][u^e] = \{f^e\} + \{Q^e\} \quad \text{or} \quad \mathbf{K}^e \mathbf{u}^e = \mathbf{f}^e + \mathbf{Q}^e \quad (8.2.20a)</math>
+</div>
+<div data-bbox="110 702 327 720" data-label="Text">
+<p>where [see Eq. (8.2.18b)]</p>
+</div>
+<div data-bbox="227 727 868 783" data-label="Equation-Block">
+<math display="block">\mathbf{K}^e = \int_{\Omega_e} \mathbf{B}^T \mathbf{C} \mathbf{B} dx dy, \quad \mathbf{f}^e = \int_{\Omega_e} \Psi \mathbf{f} ds, \quad \mathbf{Q}^e = \int_{\Gamma_e} \Psi \mathbf{q} ds \quad (8.2.20b)</math>
+</div>
+<div data-bbox="235 783 580 850" data-label="Equation-Block">
+<math display="block">\mathbf{B} = \mathbf{D} \Psi^T = \begin{bmatrix} \psi_{1,x}^e &amp; \psi_{2,x}^e &amp; \dots &amp; \psi_{n,x}^e \\ \psi_{1,y}^e &amp; \psi_{2,y}^e &amp; \dots &amp; \psi_{n,y}^e \\ \psi_1^e &amp; \psi_2^e &amp; \dots &amp; \psi_n^e \end{bmatrix}</math>
+</div>
+<div data-bbox="108 853 866 946" data-label="Text">
+<p>Note that <math>K_{ij}^e = K_{ji}^e</math> (i.e., <math>[K^e]</math> is a symmetric matrix of order <math>n \times n</math>) only when <math>a_{12} = a_{21}</math>. Equations (8.2.20a) and (8.2.20b) represents the finite element model of (8.2.1). This completes the finite element model development. Before we discuss assembly of element equations, it is informative to consider the derivation of the interpolations <math>\psi_i^e</math> for certain basic elements and the evaluation of the element matrices in Eqs. (8.2.19b).</p>
+</div>

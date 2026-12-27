@@ -1,0 +1,56 @@
+<div data-bbox="453 37 842 50" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS</div>
+<div data-bbox="859 35 900 50" data-label="Page-Header">463</div>
+<div data-bbox="145 69 316 87" data-label="Text">
+<p>and <math>\{P^e\}</math> is given by</p>
+</div>
+<div data-bbox="165 93 900 195" data-label="Equation-Block">
+<math display="block">\{P^e\} = \frac{\beta_{12}^e T_{\infty}^{12} h_{12}^e}{2} \begin{bmatrix} 1 \\ 1 \\ 0 \\ 0 \end{bmatrix} + \frac{\beta_{23}^e T_{\infty}^{23} h_{23}^e}{2} \begin{bmatrix} 0 \\ 1 \\ 1 \\ 0 \end{bmatrix} + \frac{\beta_{34}^e T_{\infty}^{34} h_{34}^e}{2} \begin{bmatrix} 0 \\ 0 \\ 1 \\ 1 \end{bmatrix} + \frac{\beta_{41}^e T_{\infty}^{41} h_{41}^e}{2} \begin{bmatrix} 1 \\ 0 \\ 0 \\ 1 \end{bmatrix} \quad (8.5.10b)</math>
+</div>
+<div data-bbox="145 206 653 223" data-label="Text">
+<p>Similar expressions hold for a quadratic rectangular element.</p>
+</div>
+<div data-bbox="145 251 348 268" data-label="Section-Header">
+<h3>Axisymmetric Systems</h3>
+</div>
+<div data-bbox="145 278 898 314" data-label="Text">
+<p>For symmetric heat transfer about the <math>z</math> axis (i.e., independent of the circumferential coordinate), the governing equation is given by</p>
+</div>
+<div data-bbox="318 323 900 363" data-label="Equation-Block">
+<math display="block">-\left[\frac{1}{r} \frac{\partial}{\partial r} \left(r k_r \frac{\partial T}{\partial r}\right) + \frac{\partial}{\partial z} \left(k_z \frac{\partial T}{\partial z}\right)\right] = f(r, z) \quad (8.5.11)</math>
+</div>
+<div data-bbox="145 373 898 409" data-label="Text">
+<p>where <math>r</math> is the radial coordinate and <math>z</math> is the axial coordinate. We define the flux vector (i.e., negative of heat flux) by</p>
+</div>
+<div data-bbox="412 415 618 453" data-label="Equation-Block">
+<math display="block">\mathbf{q} = \left(k_r \frac{\partial T}{\partial r} \hat{\mathbf{i}} + k_z \frac{\partial T}{\partial z} \hat{\mathbf{j}}\right)</math>
+</div>
+<div data-bbox="145 460 534 477" data-label="Text">
+<p>and its normal component across the surface is</p>
+</div>
+<div data-bbox="395 488 900 526" data-label="Equation-Block">
+<math display="block">q_n = \left(k_r \frac{\partial T}{\partial r} n_r + k_z \frac{\partial T}{\partial z} n_z\right) \quad (8.5.12)</math>
+</div>
+<div data-bbox="145 537 660 555" data-label="Text">
+<p>where <math>n_r</math> and <math>n_z</math> are the direction cosines of the unit normal <math>\hat{\mathbf{n}}</math></p>
+</div>
+<div data-bbox="458 566 576 587" data-label="Equation-Block">
+<math display="block">\hat{\mathbf{n}} = n_r \hat{\mathbf{i}} + n_z \hat{\mathbf{j}}</math>
+</div>
+<div data-bbox="173 601 493 618" data-label="Text">
+<p>The weak form of (8.5.11) is given by</p>
+</div>
+<div data-bbox="173 624 900 714" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 &amp;= 2\pi \int_{\Omega_e} w \left\{ -\left[\frac{1}{r} \frac{\partial}{\partial r} \left(k_r r \frac{\partial T}{\partial r}\right) + \frac{\partial}{\partial z} \left(k_z \frac{\partial T}{\partial z}\right)\right] - f \right\} r dr dz \\ &amp;= 2\pi \int_{\Omega_e} \left(k_r \frac{\partial w}{\partial r} \frac{\partial T}{\partial r} + k_z \frac{\partial w}{\partial z} \frac{\partial T}{\partial z} - w f\right) r dr dz - 2\pi \oint_{\Gamma_e} w q_n ds \end{aligned} \quad (8.5.13a)</math>
+</div>
+<div data-bbox="145 720 900 756" data-label="Text">
+<p>where <math>2\pi</math> is due to the integration with respect to the circumferential coordinate over <math>(0, 2\pi)</math>, and <math>q_n</math> is given by (8.5.12). The convection boundary condition is of the form</p>
+</div>
+<div data-bbox="422 766 900 783" data-label="Equation-Block">
+<math display="block">q_n + \beta(T - T_{\infty}) = \hat{q}_n \quad (8.5.13b)</math>
+</div>
+<div data-bbox="145 792 690 811" data-label="Text">
+<p>Substituting for <math>q_n = -\beta(T - T_{\infty}) + \hat{q}_n</math> into (8.5.13a), we obtain</p>
+</div>
+<div data-bbox="295 816 900 898" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 &amp;= 2\pi \int_{\Omega_e} \left(k_r \frac{\partial w}{\partial r} \frac{\partial T}{\partial r} + k_z \frac{\partial w}{\partial z} \frac{\partial T}{\partial z} - w f\right) r dr dz \\ &amp;\quad - 2\pi \oint_{\Gamma_e} w [-\beta(T - T_{\infty}) + \hat{q}_n] ds \end{aligned} \quad (8.5.14)</math>
+</div>

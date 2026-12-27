@@ -1,0 +1,52 @@
+<div data-bbox="108 63 492 80" data-label="Page-Header">466 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="132 118 840 151" data-label="Text">
+<p>For a typical element of the mesh of triangles in Fig. 8.5.2(b), the element coefficient matrix is given by [see Eqs. (8.3.4) and (8.3.5)],</p>
+</div>
+<div data-bbox="371 170 835 224" data-label="Equation-Block">
+<math display="block">[K^c] = \frac{k}{2} \begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; -1 \\ 0 &amp; -1 &amp; 1 \end{bmatrix} \quad (8.5.17)</math>
+</div>
+<div data-bbox="132 242 840 292" data-label="Text">
+<p>where <math>k</math> is the conductivity of the medium. Note that the element matrix is independent of the size of the element, as long as the element is a right-angle triangle with its base equal to its height.</p>
+</div>
+<div data-bbox="132 293 840 325" data-label="Text">
+<p>The assembly of the elements (in a computer) follows the logic discussed earlier. For example, we have</p>
+</div>
+<div data-bbox="236 338 730 371" data-label="Equation-Block">
+<math display="block">K_{11} = K_{11}^1 + K_{33}^2 = \frac{k}{2}(1+1), \quad K_{12} = K_{12}^1 = \frac{k}{2}(-1), \quad K_{13} = 0</math>
+</div>
+<div data-bbox="292 379 729 412" data-label="Equation-Block">
+<math display="block">K_{13} = K_{32}^2 = \frac{k}{2}(-1), \quad K_{16} = K_{13}^1 + K_{31}^2 = 0 + 0, \quad \text{etc.}</math>
+</div>
+<div data-bbox="229 418 729 441" data-label="Equation-Block">
+<math display="block">F_1 = Q_1^1 + Q_3^2, \quad F_6 = Q_1^1 + Q_2^2 + Q_3^4 + Q_2^7 + Q_3^9 + Q_1^{10}, \quad \text{etc.}</math>
+</div>
+<div data-bbox="132 455 760 473" data-label="Text">
+<p>The boundary conditions require that (<math>U_i</math> denotes the temperature at global node <math>i</math>)</p>
+</div>
+<div data-bbox="256 488 835 531" data-label="Equation-Block">
+<math display="block">U_4 = U_8 = U_{12} = 0, \quad U_9 = T_0, \quad U_{10} = \frac{\sqrt{3}}{2}T_0, \quad U_{11} = \frac{T_0}{2} \quad (8.5.18)</math>
+</div>
+<div data-bbox="229 541 742 559" data-label="Equation-Block">
+<math display="block">F_1 = F_2 = F_3 = F_3 = 0 \quad (\text{zero heat flow due to insulated boundary})</math>
+</div>
+<div data-bbox="132 578 508 595" data-label="Text">
+<p>and the balance of internal heat flow requires that</p>
+</div>
+<div data-bbox="437 607 835 624" data-label="Equation-Block">
+<math display="block">F_6 = F_7 = 0 \quad (8.5.19)</math>
+</div>
+<div data-bbox="132 637 750 653" data-label="Text">
+<p>Thus, the unknown primary variables and secondary variables of the problem are:</p>
+</div>
+<div data-bbox="339 670 618 711" data-label="Equation-Block">
+<math display="block">\begin{aligned} U_1, &amp; U_2, &amp; U_3, &amp; U_4, &amp; U_6, &amp; U_7 \\ F_4, &amp; F_8, &amp; F_9, &amp; F_{10}, &amp; F_{11}, &amp; F_{12} \end{aligned}</math>
+</div>
+<div data-bbox="132 728 840 776" data-label="Text">
+<p>We first write the six finite element equations for the six unknown primary variables. These equations come from rows 1, 2, 3, 5, 6, and 7 (corresponding to the same global nodes):</p>
+</div>
+<div data-bbox="242 796 835 882" data-label="Equation-Block">
+<math display="block">\begin{aligned} K_{11}U_1 + K_{12}U_2 + \cdots + K_{(12)}U_{12} = F_1 &amp;= (Q_1^1 + Q_3^2) = 0 \\ K_{31}U_1 + K_{22}U_2 + \cdots + K_{(12)}U_{12} = F_2 &amp;= (Q_2^1 + Q_1^3 + Q_3^4) = 0 \\ \vdots &amp; \\ &amp; \end{aligned} \quad (8.5.20)</math>
+</div>
+<div data-bbox="168 892 802 913" data-label="Equation-Block">
+<math display="block">K_{71}U_1 + K_{72}U_2 + \cdots + K_{(12)}U_{12} = F_7 = (Q_3^3 + Q_1^4 + Q_2^6 + Q_2^9 + Q_1^{11} + Q_3^{12}) = 0</math>
+</div>

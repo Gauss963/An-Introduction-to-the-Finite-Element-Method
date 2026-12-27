@@ -1,0 +1,34 @@
+<div data-bbox="109 69 494 87" data-label="Page-Header">412 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="238 110 730 312" data-label="Image"><img/></div>
+<div data-bbox="106 325 863 378" data-label="Caption">
+<p><b>Figure 8.2.1</b> Finite element discretization of an irregular domain: (a) discretization of a domain by quadrilateral elements; and (b) a typical quadrilateral element <math>\Omega_e</math> (with the unit normal <math>\hat{n}</math> on the boundary <math>\Gamma_e</math> of the element).</p>
+</div>
+<div data-bbox="106 388 863 426" data-label="Text">
+<p>(e.g., a qualitative understanding of the solution), and experience with finite element modeling. The general rules of mesh generation for finite element formulations include:</p>
+</div>
+<div data-bbox="103 433 863 644" data-label="List-Group">
+<ol>
+<li>1. The elements that are selected should characterize the governing equations of the problem.</li>
+<li>2. The number, shape, and type (i.e., linear or quadratic) of elements should be such that the geometry of the domain is represented as accurately as desired.</li>
+<li>3. The density of elements should be such that regions of large gradients of the solution are adequately modeled (i.e., use more elements or higher-order elements in regions of large gradients).</li>
+<li>4. Mesh refinements should vary gradually from high-density regions to low-density regions. If <i>transition elements</i> are used, they should be used away from critical regions (i.e., regions of large gradients). Transition elements are those that connect lower-order elements to higher-order elements (e.g., linear to quadratic).</li>
+</ol>
+</div>
+<div data-bbox="103 663 267 681" data-label="Section-Header">
+<h3>8.2.3 Weak Form</h3>
+</div>
+<div data-bbox="103 691 861 765" data-label="Text">
+<p>In the development of the weak form we need only consider a typical element. We assume that <math>\Omega_e</math> is a typical element, whether triangular or quadrilateral, of the finite element mesh, and we develop the finite element model of (8.2.1) over <math>\Omega_e</math>. Various two-dimensional elements will be discussed in the sequel.</p>
+</div>
+<div data-bbox="103 765 861 838" data-label="Text">
+<p>Following the three-step procedure presented in Chapters 2 and 3, we develop the weak form of (8.2.1) over the typical element <math>\Omega_e</math>. The first step is to multiply (8.2.1) with a weight function <math>w</math>, which is assumed to be differentiable once with respect to <math>x</math> and <math>y</math>, and then integrate the equation over the element domain <math>\Omega_e</math>:</p>
+</div>
+<div data-bbox="261 843 860 884" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_e} w \left[ -\frac{\partial}{\partial x}(F_1) - \frac{\partial}{\partial y}(F_2) + a_{00}u - f \right] dx dy \quad (8.2.4a)</math>
+</div>
+<div data-bbox="103 888 159 904" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="283 909 860 947" data-label="Equation-Block">
+<math display="block">F_1 = a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y}, \quad F_2 = a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \quad (8.2.4b)</math>
+</div>

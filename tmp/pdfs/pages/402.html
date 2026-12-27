@@ -1,0 +1,65 @@
+<div data-bbox="581 35 897 48" data-label="Page-Header">CHAPTER 7: COMPUTER IMPLEMENTATION 391</div>
+<div data-bbox="154 93 886 215" data-label="Image"><img/></div>
+<div data-bbox="293 230 747 247" data-label="Caption">
+<p><b>Figure 7.3.6</b> The spring-supported beam of Example 7.3.7.</p>
+</div>
+<div data-bbox="168 259 424 274" data-label="Text">
+<p>for the Euler-Bernoulli beam and</p>
+</div>
+<div data-bbox="261 287 779 306" data-label="Equation-Block">
+<math display="block">AX(=GAK) = 4.0 \times 10^6, \quad AX1 = 0.0, \quad BX0(=EJ) = 1.0 \times 10^6</math>
+</div>
+<div data-bbox="367 312 672 328" data-label="Equation-Block">
+<math display="block">BX1 = 0.0, \quad CX0 = 0.0, \quad CX1 = 0.0</math>
+</div>
+<div data-bbox="168 341 367 356" data-label="Text">
+<p>for the Timoshenko beam.</p>
+</div>
+<div data-bbox="199 357 654 374" data-label="Text">
+<p>The distributed transverse load is zero in element 1, and it is</p>
+</div>
+<div data-bbox="463 379 572 411" data-label="Equation-Block">
+<math display="block">q(\bar{x}) = \frac{100}{6}\bar{x}</math>
+</div>
+<div data-bbox="168 415 326 430" data-label="Text">
+<p>in element 2. Hence,</p>
+</div>
+<div data-bbox="321 444 714 461" data-label="Equation-Block">
+<math display="block">FX0 = 0.0, \quad FX1 = 0.0, \quad FX2 = 0.0 \text{ in element 1}</math>
+</div>
+<div data-bbox="307 469 730 485" data-label="Equation-Block">
+<math display="block">FX0 = 0.0, \quad FX1 = 16.666, \quad FX2 = 0.0 \text{ in element 2}</math>
+</div>
+<div data-bbox="168 498 873 564" data-label="Text">
+<p>The global coordinates of nodes and the connectivity matrix entries for each element are obvious from the geometry. For the Euler-Bernoulli beam element, the number of nodes is always equal to two (<math>NPE = 2</math>), whereas for the Timoshenko beam element, the number of nodes depends on the degree of interpolation (or element type) selected:</p>
+</div>
+<div data-bbox="442 572 593 587" data-label="Equation-Block">
+<math display="block">NPE = IELEM + 1</math>
+</div>
+<div data-bbox="197 596 543 612" data-label="Text">
+<p>The boundary conditions for this problem are</p>
+</div>
+<div data-bbox="322 622 713 660" data-label="Equation-Block">
+<math display="block">w(0) = 0, \quad \left( \frac{dw}{dx} \right) \Big|_{x=0} = 0, \quad (V + kw) \Big|_{x=L} = 0</math>
+</div>
+<div data-bbox="168 667 607 683" data-label="Text">
+<p>where <math>V</math> is the shear force. Therefore, we have (<math>NSSV=0</math>)</p>
+</div>
+<div data-bbox="261 695 774 712" data-label="Equation-Block">
+<math display="block">NSPV = 2, \quad ISPV(1, 1) = 1, \quad ISPV(1, 2) = 1, \quad VSPV(1) = 0.0</math>
+</div>
+<div data-bbox="314 720 720 736" data-label="Equation-Block">
+<math display="block">ISPV(2, 1) = 1, \quad ISPV(2, 2) = 2, \quad VSPV(2) = 0.0</math>
+</div>
+<div data-bbox="327 744 706 760" data-label="Equation-Block">
+<math display="block">NNBC = 1, \quad INBC(1, 1) = 3, \quad INBC(1, 2) = 1</math>
+</div>
+<div data-bbox="273 768 760 785" data-label="Equation-Block">
+<math display="block">VNBC(1) (=k) = 1.0 \times 10^6 \quad (\text{for } \mu = 1) \text{ and } 0.0 \text{ (for } \mu = 0.0)</math>
+</div>
+<div data-bbox="456 793 578 808" data-label="Equation-Block">
+<math display="block">UREF(1) = 0.0</math>
+</div>
+<div data-bbox="164 821 870 887" data-label="Text">
+<p>The inputs and modified outputs for the Euler-Bernoulli and Timoshenko elements are presented in Boxes 7.3.12 and 7.3.13, respectively. Note that the Euler-Bernoulli element is a Hermite cubic element, whereas the Timoshenko element is only a linear element (a quadratic element may be used if desired).</p>
+</div>

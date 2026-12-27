@@ -1,0 +1,20 @@
+<div data-bbox="145 71 530 89" data-label="Page-Header">476 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="180 130 863 502" data-label="Figure"><img/></div>
+<div data-bbox="167 514 876 583" data-label="Caption">
+<p><b>Figure 8.5.6</b> (a) Finite element mesh of triangular elements (45 nodes and 64 elements), (b) computation of global forces due to the infiltration of the river, and (c) computation of global forces for pump 1 located inside element 21 for the groundwater flow problem of Example 8.5.4.</p>
+</div>
+<div data-bbox="346 610 704 731" data-label="Equation-Block">
+<math display="block">\begin{aligned}\text{node 23:} &amp; \int_0^h (0.24) \psi_2^2 ds + \int_0^h (0.24) \psi_1^3 ds \\ \text{node 22:} &amp; \int_0^h (0.24) \psi_2^3 ds + \int_0^h (0.24) \psi_1^4 ds \\ \text{node 21:} &amp; \int_0^h (0.24) \psi_2^4 ds\end{aligned}</math>
+</div>
+<div data-bbox="165 737 871 772" data-label="Text">
+<p>For constant intensity <math>q_0</math> and the linear interpolation functions <math>\psi_i^*(s) = 1 - s/h</math> and <math>\psi_2^*(s) = s/h</math>, the contribution of these integrals is well known:</p>
+</div>
+<div data-bbox="268 784 770 821" data-label="Equation-Block">
+<math display="block">\int_0^h q_0 \psi_i^* ds = \frac{1}{2} q_0 h, \quad h = \frac{1}{4} [(1000)^2 + (1500)^2]^{1/2}, \quad q_0 = 0.24</math>
+</div>
+<div data-bbox="165 833 290 849" data-label="Text">
+<p>Hence, we have</p>
+</div>
+<div data-bbox="314 857 722 891" data-label="Equation-Block">
+<math display="block">F_{21} = \frac{1}{2} q_0 h, \quad F_{22} = F_{23} = F_{24} = q_0 h, \quad F_{23} = q_0 h \frac{1}{2}</math>
+</div>

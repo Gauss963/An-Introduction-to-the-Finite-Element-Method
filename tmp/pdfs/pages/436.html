@@ -1,0 +1,40 @@
+<div data-bbox="121 56 505 73" data-label="Page-Header">426 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="121 93 627 114" data-label="Text">
+<p>where <math>[\cdot]^T</math> denotes the transpose of the enclosed matrix, and</p>
+</div>
+<div data-bbox="387 120 877 159" data-label="Equation-Block">
+<math display="block">S_{ij}^{\alpha\beta} = \int_{\Omega_\alpha} \psi_{i,\alpha} \psi_{j,\beta} dx dy \quad (8.2.39)</math>
+</div>
+<div data-bbox="118 163 876 257" data-label="Text">
+<p>with <math>\psi_{i,\alpha} \equiv \partial \psi_i / \partial x_\alpha</math>, <math>x_1 = x</math>, and <math>x_2 = y</math>; <math>\psi_{i,0} = \psi_i</math>. All the matrices in (8.2.38) and interpolation functions in (8.2.39) are understood to be defined over an element, i.e., all expressions and quantities should have the element label <math>e</math>, but these are omitted in the interest of brevity. We now proceed to compute the matrices in (8.2.39) and (8.2.19b) using the linear interpolation functions derived in the previous section.</p>
+</div>
+<div data-bbox="118 274 567 293" data-label="Section-Header">
+<h3>Element Matrices of a Linear Triangular Element</h3>
+</div>
+<div data-bbox="118 302 874 356" data-label="Text">
+<p>First, we note that integrals of polynomials over arbitrary shaped triangular domains can be evaluated exactly. To this end, let <math>I_{mn}</math> denote the integral of the expression <math>x^m y^n</math> over an arbitrary triangle <math>\Delta</math></p>
+</div>
+<div data-bbox="398 364 874 402" data-label="Equation-Block">
+<math display="block">I_{mn} \equiv \int_{\Delta} x^m y^n dx dy \quad (8.2.40)</math>
+</div>
+<div data-bbox="118 406 341 423" data-label="Text">
+<p>Then, it can be shown that</p>
+</div>
+<div data-bbox="229 430 874 738" data-label="Equation-Block">
+<math display="block">\begin{aligned} I_{00} &amp;= \int_{\Delta} x^0 y^0 dx dy = \int_{\Delta} 1 \cdot dx dy = A \quad \text{area of the triangle} \\ I_{10} &amp;= \int_{\Delta} x^1 y^0 dx dy = \int_{\Delta} x dx dy = A\hat{x}, \quad \hat{x} = \frac{1}{3} \sum_{i=1}^3 x_i \\ I_{01} &amp;= \int_{\Delta} x^0 y^1 dx dy = \int_{\Delta} y dx dy = A\hat{y}, \quad \hat{y} = \frac{1}{3} \sum_{i=1}^3 y_i \\ I_{11} &amp;= \int_{\Delta} xy dx dy = \frac{A}{12} \left( \sum_{i=1}^3 x_i y_i + 9\hat{x}\hat{y} \right) \\ I_{20} &amp;= \int_{\Delta} x^2 dx dy = \frac{A}{12} \left( \sum_{i=1}^3 x_i^2 + 9\hat{x}^2 \right) \\ I_{02} &amp;= \int_{\Delta} y^2 dx dy = \frac{A}{12} \left( \sum_{i=1}^3 y_i^2 + 9\hat{y}^2 \right) \end{aligned} \quad (8.2.41)</math>
+</div>
+<div data-bbox="112 743 868 780" data-label="Text">
+<p>where <math>(x_i, y_i)</math> are the coordinates of the vertices of the triangle. We can use the above results to evaluate integrals defined over triangular elements.</p>
+</div>
+<div data-bbox="112 780 868 818" data-label="Text">
+<p>Next, we evaluate <math>[K^e]</math> and <math>\{f^e\}</math> for linear triangular element under the assumption that <math>a_{ij}</math> and <math>f</math> are elementwise constant. Also, note that (see Problem 8.1)</p>
+</div>
+<div data-bbox="285 823 868 849" data-label="Equation-Block">
+<math display="block">\sum_{i=1}^3 \alpha_i^e = 2A_e, \quad \sum_{i=1}^3 \beta_i^e = 0, \quad \sum_{i=1}^3 \gamma_i^e = 0 \quad (8.2.42a)</math>
+</div>
+<div data-bbox="377 856 868 892" data-label="Equation-Block">
+<math display="block">\alpha_i^e + \beta_i^e \hat{x}_e + \gamma_i^e \hat{y}_e = \frac{2}{3} A_e \quad (8.2.42b)</math>
+</div>
+<div data-bbox="371 898 868 939" data-label="Equation-Block">
+<math display="block">\frac{\partial \psi_i}{\partial x} = \frac{\beta_i^e}{2A_e}, \quad \frac{\partial \psi_i}{\partial y} = \frac{\gamma_i^e}{2A_e} \quad (8.2.43)</math>
+</div>
