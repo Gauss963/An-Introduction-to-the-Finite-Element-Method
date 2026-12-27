@@ -1,0 +1,64 @@
+<div data-bbox="132 49 515 67" data-label="Page-Header">584 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="131 86 889 125" data-label="Text">
+<p>the interest of simplicity, for the static case since the constraint condition does not involve time derivative terms. Then, we add the time derivative terms to study transient problems.</p>
+</div>
+<div data-bbox="131 124 889 161" data-label="Text">
+<p>We begin with unconstrained problem described by the weak forms of the mixed model, namely, Eqs. (10.3.8) without the time-derivative terms</p>
+</div>
+<div data-bbox="383 169 889 216" data-label="Equation-Block">
+<math display="block">\begin{aligned} B_v(\mathbf{w}, \mathbf{v}) - \bar{B}_p(\mathbf{w}, P) &amp;= l(\mathbf{w}) \\ -B_p(w_3, \mathbf{v}) &amp;= 0 \end{aligned} \quad (10.4.1)</math>
+</div>
+<div data-bbox="129 223 889 299" data-label="Text">
+<p>where <math>B_v(\cdot, \cdot)</math>, <math>\bar{B}_p(\cdot, \cdot)</math>, <math>B_p(\cdot, \cdot)</math>, and <math>l(\cdot)</math> are defined in Eqs. (10.3.10a) and (10.3.10b). Now, suppose that the velocity field <math>(v_x, v_y)</math> is such that the continuity equation (10.2.3) is satisfied identically. Then the weight functions <math>(w_1, w_2)</math>, being (virtual) variations of the velocity components, also satisfy the continuity equation</p>
+</div>
+<div data-bbox="435 302 889 338" data-label="Equation-Block">
+<math display="block">\frac{\partial w_1}{\partial x} + \frac{\partial w_2}{\partial y} = 0 \quad (10.4.2)</math>
+</div>
+<div data-bbox="128 341 889 381" data-label="Text">
+<p>As a result, variational problem (10.4.1) now can be stated as follows: Among all <math>(v_x, v_y)</math> that satisfy the continuity equation (10.2.3), find the one that satisfies the variational problem</p>
+</div>
+<div data-bbox="436 386 889 405" data-label="Equation-Block">
+<math display="block">B_v(\mathbf{w}, \mathbf{v}) = l(\mathbf{w}) \quad (10.4.3)</math>
+</div>
+<div data-bbox="126 408 877 430" data-label="Text">
+<p>for all admissible weight functions <math>(w_1, w_2)</math>, i.e., the one that satisfies condition (10.4.2).</p>
+</div>
+<div data-bbox="126 428 889 484" data-label="Text">
+<p>The variational problem in Eq. (10.4.3) is a constrained variational problem because the solution <math>(v_x, v_y)</math> is constrained to satisfy the continuity equation (10.2.3). We note that <math>B_v(\cdot, \cdot)</math> is symmetric (because <math>\mathbf{C}</math> is symmetric)</p>
+</div>
+<div data-bbox="416 490 889 510" data-label="Equation-Block">
+<math display="block">B_v(\mathbf{w}, \mathbf{v}) = B_v(\mathbf{v}, \mathbf{w}) \quad (10.4.4)</math>
+</div>
+<div data-bbox="126 514 889 552" data-label="Text">
+<p>and it is linear in <math>\mathbf{w}</math> as well as <math>\mathbf{v}</math>, while <math>l(\cdot)</math> is linear in <math>\mathbf{w}</math>. Hence, the quadratic functional is given by the expression [see Eq. (2.4.19)]</p>
+</div>
+<div data-bbox="394 556 889 591" data-label="Equation-Block">
+<math display="block">I_v(\mathbf{v}) = \frac{1}{2} B_v(\mathbf{v}, \mathbf{v}) - l(\mathbf{v}) \quad (10.4.5)</math>
+</div>
+<div data-bbox="126 592 889 628" data-label="Text">
+<p>Now we can state that the equations governing steady flows of viscous incompressible fluids are equivalent to</p>
+</div>
+<div data-bbox="426 636 889 655" data-label="Equation-Block">
+<math display="block">\text{minimize } I_v(\mathbf{v}) \quad (10.4.6)</math>
+</div>
+<div data-bbox="286 658 720 695" data-label="Equation-Block">
+<math display="block">\text{subjected to the constraint } G(\mathbf{v}) \equiv \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} = 0</math>
+</div>
+<div data-bbox="124 699 889 739" data-label="Text">
+<p>The constrained problem (10.4.6) can be reformulated as an unconstrained problem using the Lagrange multiplier method or the penalty function method. These are discussed next.</p>
+</div>
+<div data-bbox="125 762 437 780" data-label="Section-Header">
+<h3>10.4.3 Lagrange Multiplier Model</h3>
+</div>
+<div data-bbox="124 789 889 827" data-label="Text">
+<p>In the Lagrange multiplier method the constrained problem (10.4.6) is reformulated as one of finding the stationary points of the unconstrained functional</p>
+</div>
+<div data-bbox="348 831 889 869" data-label="Equation-Block">
+<math display="block">I_L(\mathbf{v}, \lambda) \equiv I_v(\mathbf{v}) + \int_{\Omega_e} \lambda G(\mathbf{v}) dx dy \quad (10.4.7)</math>
+</div>
+<div data-bbox="124 871 889 906" data-label="Text">
+<p>where <math>\lambda(x, y)</math> is the <i>Lagrange multiplier</i>. The necessary condition for <math>I_L</math> to have a stationary value is that</p>
+</div>
+<div data-bbox="173 914 889 936" data-label="Equation-Block">
+<math display="block">\delta I_L = \delta_{v_x} I_L + \delta_{v_y} I_L + \delta_{\lambda} I_L = 0 \rightarrow \delta_{v_x} I_L = 0, \quad \delta_{v_y} I_L = 0, \quad \delta_{\lambda} I_L = 0 \quad (10.4.8)</math>
+</div>
