@@ -1,0 +1,179 @@
+<div data-bbox="129 68 514 85" data-label="Page-Header">372 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="129 104 316 121" data-label="Caption">(Table 7.3.2 continued)</div>
+<div data-bbox="145 120 859 934" data-label="Table">
+<table border="1">
+<tbody>
+<tr>
+<td colspan="2"><b>Data Card 6</b></td>
+</tr>
+<tr>
+<td>AX0</td>
+<td>Constant term of the coefficient <math>[a(x) =]</math> AX</td>
+</tr>
+<tr>
+<td>AX1</td>
+<td>Linear term of AX</td>
+</tr>
+<tr>
+<td colspan="2"><b>Data Card 7</b></td>
+</tr>
+<tr>
+<td>BX0</td>
+<td>Constant term of the coefficient <math>[b(x) =]</math> BX</td>
+</tr>
+<tr>
+<td>BX1</td>
+<td>Linear term of the coefficient BX</td>
+</tr>
+<tr>
+<td colspan="2"><b>Data Card 8</b></td>
+</tr>
+<tr>
+<td>CX0</td>
+<td>Constant term of the coefficient <math>[c(x) =]</math> CX</td>
+</tr>
+<tr>
+<td>CX1</td>
+<td>Linear term of the coefficient CX</td>
+</tr>
+<tr>
+<td colspan="2">SKIP Card 9 for eigenvalue problems (i.e., when ITEM = 3)</td>
+</tr>
+<tr>
+<td colspan="2"><b>Data Card 9</b></td>
+</tr>
+<tr>
+<td>FX0</td>
+<td>Constant term of the source <math>[f(x) =]</math> FX</td>
+</tr>
+<tr>
+<td>FX1</td>
+<td>Linear term of FX</td>
+</tr>
+<tr>
+<td>FX2</td>
+<td>Quadratic term of FX</td>
+</tr>
+<tr>
+<td colspan="2">SKIP Cards 10–15 if data is continuous (ICONT <math>\neq 0</math>). Cards 10–15 are read for each element (i.e., NEM times). All coefficients are with respect to the LOCAL coordinate <math>\bar{x}</math>.</td>
+</tr>
+<tr>
+<td colspan="2"><b>Data Card 10</b></td>
+</tr>
+<tr>
+<td>NNM</td>
+<td>Number of global nodes in the mesh</td>
+</tr>
+<tr>
+<td colspan="2"><b>Data Card 11</b></td>
+</tr>
+<tr>
+<td>NOD</td>
+<td>Connectivity of the element: NOD(N,I) = Global node number corresponding to the 1th node of Element N (I=1, NPE) where NPE denotes the Number of nodes Per Element</td>
+</tr>
+<tr>
+<td>GLX(I)</td>
+<td>Length of the 1th element</td>
+</tr>
+<tr>
+<td colspan="2"><b>Data Card 12</b></td>
+</tr>
+<tr>
+<td>DCAX</td>
+<td>Constant and linear terms of the coefficient AX</td>
+</tr>
+<tr>
+<td colspan="2"><b>Data Card 13</b></td>
+</tr>
+<tr>
+<td>DCBX</td>
+<td>Constant and linear terms of the coefficient BX</td>
+</tr>
+<tr>
+<td colspan="2"><b>Data Card 14</b></td>
+</tr>
+<tr>
+<td>DCCX</td>
+<td>Constant and linear terms of the coefficient CX</td>
+</tr>
+<tr>
+<td colspan="2"><b>Data Card 15</b></td>
+</tr>
+<tr>
+<td>DCFX</td>
+<td>Constant, linear and quadratic terms of FX</td>
+</tr>
+<tr>
+<td colspan="2">READ Cards 16–23 only for TRUSS/FRAME problems (MODEL = 4); otherwise SKIP.</td>
+</tr>
+<tr>
+<td colspan="2"><b>Data Card 16</b></td>
+</tr>
+<tr>
+<td>NNM</td>
+<td>Number of nodes in the finite element mesh</td>
+</tr>
+<tr>
+<td colspan="2">SKIP Cards 17–19 for TRUSS problems (NTYPE = 0)</td>
+</tr>
+<tr>
+<td colspan="2"><b>Data Card 17 (Read for each element)</b></td>
+</tr>
+<tr>
+<td>PR</td>
+<td>Poisson's ratio of the material (not used in EBT)</td>
+</tr>
+<tr>
+<td>SE</td>
+<td>Young's modulus of the material</td>
+</tr>
+<tr>
+<td>SL</td>
+<td>Length of the element</td>
+</tr>
+<tr>
+<td>SA</td>
+<td>Cross-sectional area of the element</td>
+</tr>
+<tr>
+<td>SI</td>
+<td>Moment of inertia of the element</td>
+</tr>
+<tr>
+<td>CS</td>
+<td>Cosine of the angle of orientation of the element</td>
+</tr>
+<tr>
+<td>SN</td>
+<td>Sine of the angle of orientation of the element; the angle is measured clockwise from the global <math>x</math> axis</td>
+</tr>
+<tr>
+<td colspan="2"><b>Data Card 18 (Read for each element)</b></td>
+</tr>
+<tr>
+<td>HF</td>
+<td>Intensity of the horizontal distributed force</td>
+</tr>
+<tr>
+<td>VF</td>
+<td>Intensity of the transversely distributed force</td>
+</tr>
+<tr>
+<td>PF</td>
+<td>Point load on the element</td>
+</tr>
+<tr>
+<td>XB</td>
+<td>Distance from node 1, along the length of the element to the point of load application, PF</td>
+</tr>
+<tr>
+<td>CNT</td>
+<td>Cosine of the angle of orientation of the load PF</td>
+</tr>
+<tr>
+<td>SNT</td>
+<td>Sine of the angle of orientation of the load PF; the angle is measured clockwise from the element <math>x</math> axis.</td>
+</tr>
+</tbody>
+</table>
+</div>

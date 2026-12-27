@@ -1,0 +1,59 @@
+<div data-bbox="145 69 529 87" data-label="Page-Header">172 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="170 124 804 144" data-label="Text">
+<p>The boundary and balance conditions are [for boundary conditions in Eq. (4.3,19a)]</p>
+</div>
+<div data-bbox="277 151 763 173" data-label="Equation-Block">
+<math display="block">U_1 = T_0, Q_1^1 = 0, Q_1^2 + Q_1^3 = 0, Q_2^2 = 0, Q_2^3 = -\beta A U_5 + \beta A T_\infty</math>
+</div>
+<div data-bbox="170 182 442 199" data-label="Text">
+<p>Hence, the condensed equations are</p>
+</div>
+<div data-bbox="236 208 803 388" data-label="Equation-Block">
+<math display="block">\left( \frac{kA}{3h} \begin{bmatrix} 16 &amp; -8 &amp; 0 &amp; 0 \\ -8 &amp; 14 &amp; -8 &amp; 1 \\ 0 &amp; -8 &amp; 16 &amp; -8 \\ 0 &amp; 1 &amp; -8 &amp; 7 \end{bmatrix} + \frac{\beta Ph}{30} \begin{bmatrix} 16 &amp; 2 &amp; 0 &amp; 0 \\ 2 &amp; 8 &amp; 2 &amp; -1 \\ 0 &amp; 2 &amp; 16 &amp; 2 \\ 0 &amp; -1 &amp; 2 &amp; 4 + \alpha \end{bmatrix} \right) \begin{bmatrix} U_2 \\ U_3 \\ U_4 \\ U_5 \end{bmatrix}</math>
+<math display="block">= \left\{ \begin{array}{c} \left( \frac{7kA}{30} - \frac{4\beta Ph}{30} \right) T_0 \\ 0 \\ 0 \\ \beta A T_\infty \end{array} \right\} + \frac{\beta P T_\infty h}{6} \begin{bmatrix} 4 \\ 2 \\ 4 \\ 1 \end{bmatrix}</math>
+</div>
+<div data-bbox="166 396 458 414" data-label="Text">
+<p>where <math>\alpha = \beta A / (\beta Ph / 30) = 30A / Ph</math>.</p>
+</div>
+<div data-bbox="197 414 752 432" data-label="Text">
+<p>The solution of the condensed equations for the unknown temperatures is</p>
+</div>
+<div data-bbox="216 441 819 461" data-label="Equation-Block">
+<math display="block">U_1 = 100.0^\circ \text{C}, U_2 = 82.374^\circ \text{C}, U_3 = 70.884^\circ \text{C}, U_4 = 64.380^\circ \text{C}, U_5 = 62.240^\circ \text{C}</math>
+</div>
+<div data-bbox="166 471 368 488" data-label="Text">
+<p>The heat input at node 1 is</p>
+</div>
+<div data-bbox="191 497 844 519" data-label="Equation-Block">
+<math display="block">Q_1^1 = -0.05 + 0.091833 \times 100 - 0.10167 \times 82.374 + 0.012333 \times 70.884 = 1.633 \text{ W}</math>
+</div>
+<div data-bbox="166 528 686 547" data-label="Text">
+<p>The total heat loss from the surface of the fin can be calculated using</p>
+</div>
+<div data-bbox="193 556 838 690" data-label="Equation-Block">
+<math display="block">\begin{aligned} Q &amp;= \sum_{e=1}^4 \int_{T_\infty}^{T_0} P \beta (T_1^e \psi_1^e + T_2^e \psi_2^e + T_3^e \psi_3^e - T_\infty) dx + \beta A (U_5 - T_\infty) \\ &amp;= \sum_{e=1}^4 \beta P h_e \left( \frac{T_1^e + 4T_2^e + T_3^e}{6} - T_\infty \right) + \beta A (U_5 - T_\infty) \\ &amp;= \frac{\beta P h}{6} (U_1 + 4U_2 + 2U_3 + 4U_4 + U_5 - 12T_\infty) = 1.62756 + 0.00528 = 1.633 \text{ W} \end{aligned}</math>
+</div>
+<div data-bbox="164 698 384 714" data-label="Section-Header">
+<h3>Set 2 Boundary Conditions</h3>
+</div>
+<div data-bbox="164 715 869 748" data-label="Text">
+<p>For Set 2 boundary conditions (4.3,19b), the finite element boundary and balance conditions for the mesh of four linear elements are</p>
+</div>
+<div data-bbox="254 759 775 780" data-label="Equation-Block">
+<math display="block">U_1 = T_0, Q_1^1 + Q_1^2 = 0, Q_2^2 + Q_1^3 = 0, Q_2^3 + Q_1^4 = 0, U_5 = T_\infty = 20^\circ \text{C}</math>
+</div>
+<div data-bbox="164 789 411 805" data-label="Text">
+<p>and the finite element solution is</p>
+</div>
+<div data-bbox="229 817 799 837" data-label="Equation-Block">
+<math display="block">U_1 = 100.0^\circ \text{C}, U_2 = 73.955^\circ \text{C}, U_3 = 53.252^\circ \text{C}, U_4 = 35.842^\circ \text{C}, U_5 = 20^\circ \text{C}</math>
+</div>
+<div data-bbox="164 847 393 863" data-label="Text">
+<p>The heats at nodes 1 and 5 are</p>
+</div>
+<div data-bbox="207 873 821 894" data-label="Equation-Block">
+<math display="block">Q_1^1 = -0.075 + (0.077 + 0.0025) 100 + (-0.077 + 0.00125) 73.955 = 2.273 \text{ W}</math>
+</div>
+<div data-bbox="207 902 807 923" data-label="Equation-Block">
+<math display="block">Q_2^1 = -0.075 + (-0.077 + 0.00125) 35.842 + (0.077 + 0.0025) 20 = -1.2 \text{ W}</math>
+</div>

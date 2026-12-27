@@ -1,0 +1,25 @@
+<div data-bbox="125 75 506 91" data-label="Page-Header">
+    116 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="191 113 808 290" data-label="Figure"><img/></div>
+<div data-bbox="237 303 765 320" data-label="Caption">
+<p>Figure 3.2.5 (a) Linear approximation. (b) Quadratic approximation.</p>
+</div>
+<div data-bbox="123 360 884 563" data-label="Text">
+<p>Since there are three parameters <math>c_i^e</math> (<math>i = 1, 2, 3</math>), we must identify three nodes in the element so that the three parameters can be expressed in terms of the three nodal values <math>u_i^e</math>. Two of the nodes are identified as the endpoints of the element to define its geometry, and the third node is taken interior to the element. In theory, the third node can be placed at any interior point. However, the midpoint of the element, being equidistant from the end nodes, is the best choice. Other choices are dictated by special considerations (e.g., to have a certain degree of singularity in the derivative of the solution), and we will not discuss such special cases here. Thus, we identify three nodes, two at the ends and one in the middle, of the element of length <math>h_e</math> [see Fig. 3.2.5(b)]. Following the procedure outlined for the linear polynomial, we eliminate <math>c_i^e</math> by rewriting <math>u_h^e(x)</math> in terms of the three nodal values, <math>(u_1^e, u_2^e, u_3^e)</math>. The three relations among <math>c_i^e</math> and <math>u_i^e</math> are</p>
+</div>
+<div data-bbox="350 568 883 642" data-label="Equation-Block">
+<math display="block">\begin{aligned} u_1^e &amp;\equiv u_h^e(x_1^e) = c_1^e + c_2^e x_1^e + c_3^e(x_1^e)^2 \\ u_2^e &amp;\equiv u_h^e(x_2^e) = c_1^e + c_2^e x_2^e + c_3^e(x_2^e)^2 \\ u_3^e &amp;\equiv u_h^e(x_3^e) = c_1^e + c_2^e x_3^e + c_3^e(x_3^e)^2 \end{aligned} \quad (3.2.21a)</math>
+</div>
+<div data-bbox="125 650 282 667" data-label="Text">
+<p>or, in matrix form,</p>
+</div>
+<div data-bbox="356 672 883 739" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} u_1^e \\ u_2^e \\ u_3^e \end{bmatrix} = \begin{bmatrix} 1 &amp; x_1^e &amp; (x_1^e)^2 \\ 1 &amp; x_2^e &amp; (x_2^e)^2 \\ 1 &amp; x_3^e &amp; (x_3^e)^2 \end{bmatrix} \begin{bmatrix} c_1^e \\ c_2^e \\ c_3^e \end{bmatrix} \quad (3.2.21b)</math>
+</div>
+<div data-bbox="123 744 883 784" data-label="Text">
+<p>where <math>x_i^e</math> (<math>i = 1, 2, 3</math>) is the global coordinate of the <math>i</math>th node of the element <math>\Omega_e</math> (<math>x_1^e = x_a</math>, <math>x_2^e = x_a + 0.5h_e</math>, and <math>x_3^e = x_b</math>). Inverting (3.2.21b), we obtain</p>
+</div>
+<div data-bbox="266 790 893 949" data-label="Equation-Block">
+<math display="block">\begin{aligned} c_1^e &amp;= \frac{1}{D^e} \sum_{i=1}^3 \alpha_i^e u_i^e, \quad \alpha_i^e = x_j^e(x_k^e)^2 - x_k^e(x_j^e)^2 \\ c_2^e &amp;= \frac{1}{D^e} \sum_{i=1}^3 \beta_i^e u_i^e, \quad \beta_i^e = (x_j^e)^2 - (x_k^e)^2 \\ c_3^e &amp;= \frac{1}{D^e} \sum_{i=1}^3 \gamma_i^e u_i^e, \quad \gamma_i^e = -(x_j^e - x_k^e), \quad D^e = \sum_{i=1}^3 \alpha_i^e \end{aligned} \quad (3.2.22)</math>
+</div>

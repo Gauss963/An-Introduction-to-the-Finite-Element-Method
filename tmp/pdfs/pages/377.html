@@ -1,0 +1,58 @@
+<div data-bbox="135 66 520 84" data-label="Page-Header">366 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="135 103 854 124" data-label="Text">
+<p><b>Step 1.</b> Moving the known products to the right-hand column of the matrix equation.</p>
+</div>
+<div data-bbox="135 121 892 160" data-label="Text">
+<p><b>Step 2.</b> Replacing the columns and rows of GLK corresponding to the known primary variable by zeros, and setting the coefficient on the main diagonal to unity.</p>
+</div>
+<div data-bbox="135 157 892 192" data-label="Text">
+<p><b>Step 3.</b> Replacing the corresponding component of the right-hand column by the specified value of the variable.</p>
+</div>
+<div data-bbox="165 200 717 220" data-label="Text">
+<p>Consider the following <math>N</math> algebraic equations in full matrix form:</p>
+</div>
+<div data-bbox="322 223 699 309" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} K_{11} &amp; K_{12} &amp; K_{13} &amp; \cdots \\ K_{21} &amp; K_{22} &amp; K_{23} &amp; \cdots \\ K_{31} &amp; K_{32} &amp; K_{33} &amp; \cdots \\ \vdots &amp; \vdots &amp; \vdots &amp; \vdots \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ \vdots \end{bmatrix} = \begin{bmatrix} F_1 \\ F_2 \\ F_3 \\ \vdots \end{bmatrix}</math>
+</div>
+<div data-bbox="131 310 889 403" data-label="Text">
+<p>where <math>U_1</math> and <math>F_1</math> are the global primary and secondary degrees of freedom, respectively, and <math>K_{IJ}</math> are the assembled coefficients. Suppose that <math>U_S = \hat{U}_S</math> is specified. Recall that when the primary degree of freedom at a node is known, the corresponding secondary degree of freedom is unknown, and vice versa. Set <math>K_{SS} = 1</math> and <math>F_S = \hat{U}_S</math>; further, set <math>K_{SI} = K_{IS} = 0</math> for <math>I = 1, 2, \dots, N</math> and <math>I \neq S</math>. For <math>S = 2</math>, the modified equations are</p>
+</div>
+<div data-bbox="275 406 739 513" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} K_{11} &amp; 0 &amp; K_{13} &amp; K_{14} &amp; \cdots &amp; K_{1n} \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; \cdots &amp; 0 \\ K_{31} &amp; 0 &amp; K_{33} &amp; K_{34} &amp; \cdots &amp; K_{3n} \\ \vdots &amp; \vdots &amp; \vdots &amp; \vdots &amp; \vdots &amp; \vdots \\ K_{n1} &amp; 0 &amp; K_{n3} &amp; K_{n4} &amp; \cdots &amp; K_{nn} \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ \vdots \\ U_n \end{bmatrix} = \begin{bmatrix} \hat{F}_1 \\ \hat{U}_2 \\ \hat{F}_3 \\ \vdots \\ \hat{F}_n \end{bmatrix}</math>
+</div>
+<div data-bbox="131 515 186 530" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="304 537 708 560" data-label="Equation-Block">
+<math display="block">\hat{F}_i = F_i - K_{i2} \hat{U}_2 \quad (i = 1, 3, 4, 5, \dots, n; i \neq 2)</math>
+</div>
+<div data-bbox="131 563 529 584" data-label="Text">
+<p>Thus, in general, if <math>U_S = \hat{U}_S</math> is known, we have</p>
+</div>
+<div data-bbox="254 589 760 610" data-label="Equation-Block">
+<math display="block">K_{SS} = 1, \quad F_S = \hat{U}_S; \quad \hat{F}_i = F_i - K_{iS} \hat{U}_S; \quad K_{Si} = K_{IS} = 0</math>
+</div>
+<div data-bbox="128 614 884 691" data-label="Text">
+<p>where <math>i = 1, 2, \dots, S-1, S+1, \dots, n</math> (<math>i \neq S</math>). This procedure is repeated for every specified primary degree of freedom. It enables us to retain the original order of the matrix, and the specified boundary conditions on the primary degrees of freedom are printed as part of the solution. Of course, the logic should be implemented for a banded system of equations.</p>
+</div>
+<div data-bbox="128 687 884 745" data-label="Text">
+<p>The specified secondary degrees of freedom (<math>Q_i</math>) are implemented directly by adding their specified values to the computed values. Suppose that the point source corresponding to the <math>R</math>th secondary degree of freedom is specified to be <math>\hat{F}_R</math>. Then</p>
+</div>
+<div data-bbox="441 750 567 769" data-label="Equation-Block">
+<math display="block">F_R = f_R + \hat{F}_R</math>
+</div>
+<div data-bbox="127 774 884 811" data-label="Text">
+<p>where <math>f_R</math> is the contribution due to the distributed source <math>f(x)</math>; <math>f_R</math> is computed as a part of the element computations and assembled.</p>
+</div>
+<div data-bbox="158 811 564 830" data-label="Text">
+<p>Mixed-type boundary conditions are of the form</p>
+</div>
+<div data-bbox="277 832 880 868" data-label="Equation-Block">
+<math display="block">\frac{a du}{dx} + k(u - \bar{u}) = 0 \quad (\bar{u} \text{ and } k \text{ are known constants}) \quad (7.2.11)</math>
+</div>
+<div data-bbox="125 872 880 911" data-label="Text">
+<p>which contains both the primary variable <math>u</math> and the secondary variable <math>a du/dx</math>. Thus, <math>a du/dx</math> at the node <math>p</math> is replaced by <math>-k_p(u_p - \bar{u}_p)</math>:</p>
+</div>
+<div data-bbox="411 918 593 939" data-label="Equation-Block">
+<math display="block">Q_p = -k_p(U_p - \bar{U}_p)</math>
+</div>

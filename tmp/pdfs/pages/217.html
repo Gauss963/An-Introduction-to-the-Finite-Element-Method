@@ -1,0 +1,46 @@
+<div data-bbox="271 48 884 62" data-label="Page-Header">CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS 205</div>
+<div data-bbox="157 82 874 99" data-label="Text">
+<p>Now we turn our attention to constraint equations of the form used with bar elements</p>
+</div>
+<div data-bbox="415 109 884 127" data-label="Equation-Block">
+<math display="block">\beta_m u_m + \beta_n u_n = \beta_{mn} \quad (4.6.37)</math>
+</div>
+<div data-bbox="126 137 884 209" data-label="Text">
+<p>where <math>\beta_m</math>, <math>\beta_n</math> and <math>\beta_{mn}</math> are known constants, and <math>u_m</math> and <math>u_n</math> are the <math>m</math>th and <math>n</math>th displacement degrees of freedom in the mesh, respectively. The functional that must be minimized subject to the constraint in (4.6.37) in this case is the total potential energy of the system (see Section 4.5.2)</p>
+</div>
+<div data-bbox="290 216 884 254" data-label="Equation-Block">
+<math display="block">\Pi = \frac{1}{2} \int_{\Omega} A E \mathbf{u}^T \mathbf{B}^T \mathbf{B} \mathbf{u} \, dx - \int_{\Omega} \mathbf{u}^T \mathbf{B}^T f \, dx - \mathbf{u}^T \mathbf{Q} \quad (4.6.38)</math>
+</div>
+<div data-bbox="126 262 417 279" data-label="Text">
+<p>The penalty functional is given by</p>
+</div>
+<div data-bbox="283 287 884 361" data-label="Equation-Block">
+<math display="block">\begin{aligned} \Pi_p = \frac{1}{2} \int_{\Omega} A E \mathbf{u}^T \mathbf{B}^T \mathbf{B} \mathbf{u} \, dx - \int_{\Omega} \mathbf{u}^T \mathbf{B}^T f \, dx - \mathbf{u}^T \mathbf{Q} \\ + \frac{\gamma}{2} (\beta_m u_m + \beta_n u_n - \beta_{mn})^2 \end{aligned} \quad (4.6.39)</math>
+</div>
+<div data-bbox="126 368 884 406" data-label="Text">
+<p>The functional <math>\Pi_p</math> attains a minimum only when <math>\beta_m u_m + \beta_n u_n - \beta_{mn}</math> is very small, i.e., approximately satisfying the constraint (4.6.37). Setting <math>\delta \Pi_p = 0</math> yields</p>
+</div>
+<div data-bbox="392 413 884 433" data-label="Equation-Block">
+<math display="block">(\mathbf{K} + \mathbf{K}_p) \mathbf{u} = \mathbf{f} + \mathbf{Q} + \mathbf{Q}_p \quad (4.6.40a)</math>
+</div>
+<div data-bbox="126 442 336 460" data-label="Text">
+<p>where [see Eq. (4.5.4a)]</p>
+</div>
+<div data-bbox="226 462 884 695" data-label="Equation-Block">
+<math display="block">\begin{aligned} \mathbf{K} = \int_{\Omega} A E \mathbf{B}^T \mathbf{B} \, dx, \quad \mathbf{K}_p = \begin{bmatrix} \cdots &amp; \cdots &amp; \cdots &amp; \cdots &amp; \cdots \\ \cdots &amp; \gamma \beta_m^2 &amp; \cdots &amp; \gamma \beta_m \beta_n &amp; \cdots \\ \cdots &amp; \cdots &amp; \cdots &amp; \cdots &amp; \cdots \\ \cdots &amp; \gamma \beta_m \beta_n &amp; \cdots &amp; \gamma \beta_n^2 &amp; \cdots \\ \cdots &amp; \cdots &amp; \cdots &amp; \cdots &amp; \cdots \end{bmatrix} \\ \mathbf{f} = \int_{\Omega} \mathbf{B}^T f \, dx, \quad \mathbf{Q}_p = \begin{cases} \cdots \\ \gamma \beta_{mn} \beta_m \\ \cdots \\ \gamma \beta_{mn} \beta_n \\ \cdots \end{cases} \end{aligned} \quad (4.6.40b)</math>
+</div>
+<div data-bbox="126 701 884 792" data-label="Text">
+<p>Thus, a modification of the stiffness and force coefficients associated with the constrained degrees of freedom will provide the desired solution to the constrained problem. As illustrated in Example 4.6.2, the value of the penalty parameter <math>\gamma</math> dictates the degree to which the constraint condition (4.6.37) is met. An analysis of the discrete problem shows that the following value of <math>\gamma</math> may be used:</p>
+</div>
+<div data-bbox="357 799 884 820" data-label="Equation-Block">
+<math display="block">\gamma = \max |K_{ij}| \times 10^4, \quad 1 \leq i, j \leq N \quad (4.6.41)</math>
+</div>
+<div data-bbox="126 828 884 865" data-label="Text">
+<p>where <math>N</math> is the order of the global coefficient matrix. The reaction forces associated with the constrained displacement degrees of freedom are obtained from</p>
+</div>
+<div data-bbox="162 874 884 893" data-label="Equation-Block">
+<math display="block">F_{mp} = -\gamma \beta_m (\beta_m u_m + \beta_n u_n - \beta_{mn}), \quad F_{np} = -\gamma \beta_n (\beta_m u_m + \beta_n u_n - \beta_{mn}) \quad (4.6.42)</math>
+</div>
+<div data-bbox="126 901 884 938" data-label="Text">
+<p>Because of the large magnitudes of the penalty terms, it is necessary to carry out computations in double precision (hand calculations do not give accurate results).</p>
+</div>

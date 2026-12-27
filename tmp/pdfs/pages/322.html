@@ -1,0 +1,55 @@
+<div data-bbox="464 40 892 54" data-label="Page-Header">CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS 311</div>
+<div data-bbox="137 72 892 110" data-label="Text">
+<p>where <math>\phi_i^e</math> are the Hermite cubic interpolation functions. The explicit form of <math>[G^e]</math> is [see the second part of the mass matrix in Eq. (6.1.42)]</p>
+</div>
+<div data-bbox="313 114 892 191" data-label="Equation-Block">
+<math display="block">[G^e] = \frac{1}{30h_e} \begin{bmatrix} 36 &amp; -3h_e &amp; -36 &amp; -3h_e \\ -3h_e &amp; 4h_e^2 &amp; 3h_e &amp; -h_e^2 \\ -36 &amp; 3h_e &amp; 36 &amp; 3h_e \\ -3h_e &amp; -h_e^2 &amp; 3h_e &amp; 4h_e^2 \end{bmatrix} \quad (6.1.52d)</math>
+</div>
+<div data-bbox="137 207 178 223" data-label="Text">
+<p>TBT</p>
+</div>
+<div data-bbox="137 233 787 252" data-label="Text">
+<p>For TBT, the equations governing buckling of beams are [see Reddy (1999b)]</p>
+</div>
+<div data-bbox="328 258 892 298" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left[ GAK_s \left( \frac{dW}{dx} + S \right) \right] + N^0 \frac{d^2W}{dx^2} = 0 \quad (6.1.53a)</math>
+</div>
+<div data-bbox="337 311 892 352" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left( EI \frac{dS}{dx} \right) + GAK_s \left( \frac{dW}{dx} + S \right) = 0 \quad (6.1.53b)</math>
+</div>
+<div data-bbox="137 363 892 400" data-label="Text">
+<p>Here <math>W(x)</math> and <math>S(x)</math> denote the transverse deflection and rotation, respectively, at the onset of buckling.</p>
+</div>
+<div data-bbox="137 400 892 436" data-label="Text">
+<p>The finite element model of Eqs. (6.1.53a) and (6.1.53b), with equal interpolation of <math>W</math> and <math>S</math>, is</p>
+</div>
+<div data-bbox="217 446 892 487" data-label="Equation-Block">
+<math display="block">\left( \begin{bmatrix} [K^{11}] &amp; [K^{12}] \\ [K^{12}]^T &amp; [K^{22}] \end{bmatrix} - N^0 \begin{bmatrix} [G] &amp; [0] \\ [0] &amp; [0] \end{bmatrix} \right) \left\{ [W^e] \right\} = \left\{ [V^e] \right\} \quad (6.1.54a)</math>
+</div>
+<div data-bbox="137 500 191 515" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="300 518 572 561" data-label="Equation-Block">
+<math display="block">K_{ij}^{11} = \int_{x_0}^{x_b} GAK_s \frac{d\psi_i^e}{dx} \frac{d\psi_j^e}{dx} dx</math>
+</div>
+<div data-bbox="300 568 557 609" data-label="Equation-Block">
+<math display="block">K_{ij}^{12} = \int_{x_0}^{x_b} GAK_s \frac{d\psi_i^e}{dx} \psi_j^e dx</math>
+</div>
+<div data-bbox="300 617 700 659" data-label="Equation-Block">
+<math display="block">K_{ij}^{22} = \int_{x_0}^{x_b} \left( GAK_s \psi_i^e \psi_j^e + EI \frac{d\psi_i^e}{dx} \frac{d\psi_j^e}{dx} \right) dx</math>
+</div>
+<div data-bbox="304 668 487 709" data-label="Equation-Block">
+<math display="block">G_{ij} = \int_{x_0}^{x_b} \psi_i^e \psi_j^e dx</math>
+</div>
+<div data-bbox="310 717 717 760" data-label="Equation-Block">
+<math display="block">V_1^e \equiv Q_1^e = \left[ -GAK_s \left( \frac{dW}{dx} + S \right) + N^0 \frac{dW}{dx} \right]_{x_0}</math>
+</div>
+<div data-bbox="310 768 700 811" data-label="Equation-Block">
+<math display="block">V_n^e \equiv Q_3^e = \left[ GAK_s \left( \frac{dW}{dx} + S \right) - N^0 \frac{dW}{dx} \right]_{x_b}</math>
+</div>
+<div data-bbox="307 819 527 861" data-label="Equation-Block">
+<math display="block">M_1^e \equiv Q_2^e = \left( -EI \frac{dS}{dx} \right)_{x_0}</math>
+</div>
+<div data-bbox="307 870 892 911" data-label="Equation-Block">
+<math display="block">M_n^e \equiv Q_4^e = \left( -EI \frac{dS}{dx} \right)_{x_b} \quad (6.1.54b)</math>
+</div>

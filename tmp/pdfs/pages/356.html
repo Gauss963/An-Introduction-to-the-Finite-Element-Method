@@ -1,0 +1,53 @@
+<div data-bbox="578 40 897 54" data-label="Page-Header">CHAPTER 7: COMPUTER IMPLEMENTATION 345</div>
+<div data-bbox="293 76 740 200" data-label="Diagram"><img/></div>
+<div data-bbox="203 216 835 232" data-label="Caption">
+<p>Figure 7.1.2 Global coordinate <math>x</math>, local coordinate <math>\bar{x}</math>, and normalized coordinate <math>\xi</math>.</p>
+</div>
+<div data-bbox="143 275 383 292" data-label="Section-Header">
+<h3>7.1.2 Natural Coordinates</h3>
+</div>
+<div data-bbox="143 302 901 393" data-label="Text">
+<p>Of all the quadrature formulae, as will be discussed in the subsequent sections, the Gauss–Legendre one is the most commonly used. The details of the method itself will be discussed shortly. The formula requires the integral to be cast as one to be evaluated over the interval <math>[-1, 1]</math>. This requires the transformation of the problem coordinate <math>x</math> to a local coordinate <math>\xi</math> such that (see Fig. 7.1.2):</p>
+</div>
+<div data-bbox="295 402 742 420" data-label="Equation-Block">
+<math display="block">\text{when } x = x_a, \quad \xi = -1; \quad \text{when } x = x_b, \quad \xi = 1</math>
+</div>
+<div data-bbox="143 430 901 465" data-label="Text">
+<p>The transformation between <math>x</math> and <math>\xi</math> can be represented by the linear “stretch” transformation</p>
+</div>
+<div data-bbox="469 476 568 492" data-label="Equation-Block">
+<math display="block">x = a + b\xi</math>
+</div>
+<div data-bbox="143 503 830 520" data-label="Text">
+<p>where <math>a</math> and <math>b</math> are constants to be determined such that the above conditions hold:</p>
+</div>
+<div data-bbox="375 530 661 547" data-label="Equation-Block">
+<math display="block">x_a = a + b(-1), \quad x_b = a + b(1)</math>
+</div>
+<div data-bbox="143 558 402 575" data-label="Text">
+<p>Solving for <math>a</math> and <math>b</math>, we obtain</p>
+</div>
+<div data-bbox="290 580 750 616" data-label="Equation-Block">
+<math display="block">b = \frac{1}{2}(x_b - x_a) = \frac{1}{2}h_e, \quad a = \frac{1}{2}(x_b + x_a) = x_a + \frac{1}{2}h_e</math>
+</div>
+<div data-bbox="143 621 490 638" data-label="Text">
+<p>Hence, the transformation takes the form</p>
+</div>
+<div data-bbox="413 643 901 678" data-label="Equation-Block">
+<math display="block">x(\xi) = x_a + \frac{1}{2}h_e(1 + \xi) \quad (7.1.6)</math>
+</div>
+<div data-bbox="143 683 901 719" data-label="Text">
+<p>where <math>x_a</math> denotes the global coordinate of the left-end node of the element <math>\Omega_e</math> and <math>h_e</math> is the element length (see Fig. 7.1.2).</p>
+</div>
+<div data-bbox="143 719 901 791" data-label="Text">
+<p>The local coordinate <math>\xi</math> is called the <i>normal coordinate</i> or <i>natural coordinate</i>, and its values always lie between <math>-1</math> and <math>1</math>, with its origin at the center of the element. The local coordinate <math>\xi</math> is useful in two ways: It is (a) convenient in constructing the interpolation functions and (b) required in numerical integration using Gauss–Legendre quadrature.</p>
+</div>
+<div data-bbox="143 792 901 845" data-label="Text">
+<p>The derivation of the Lagrange family of interpolation functions in terms of the natural coordinate <math>\xi</math> is made easy by the following interpolation property of the approximation functions:</p>
+</div>
+<div data-bbox="420 849 901 888" data-label="Equation-Block">
+<math display="block">\psi_i(\xi_j) = \begin{cases} 1 &amp; \text{if } i = j \\ 0 &amp; \text{if } i \neq j \end{cases} \quad (7.1.7)</math>
+</div>
+<div data-bbox="143 893 901 930" data-label="Text">
+<p>where <math>\xi_j</math> is the <math>\xi</math> coordinate of the <math>j</math>th node in the element. For an element with <math>n</math> nodes, <math>\psi_i</math> (<math>i = 1, 2, \dots, n</math>) are polynomials of degree <math>n - 1</math>. To construct <math>\psi_i</math> satisfying (7.1.7), we</p>
+</div>

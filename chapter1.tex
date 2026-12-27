@@ -272,3 +272,98 @@ and
 \[\lim_{n \rightarrow \infty} P_h = \lim_{x \rightarrow 0} \left( 2R \frac{\sin \pi x}{x} \right) = \lim_{x \rightarrow 0} \left( 2\pi R \frac{\cos \pi x}{1} \right) = 2\pi R\tag{1.4.7}\]
 Hence, $E_h$ goes to zero as $n \rightarrow \infty$. This completes the proof of convergence.
 \end{enumerate}
+% Source PDF 29
+\origpage{17}%
+\examplehead{1.4.2}{(Geometric Centroid of an Irregular Body)}
+
+It should be recalled, from a first course on statics of rigid bodies, that the calculation of the \emph{mass center} or the \emph{geometric centroid} (quantity of interest) of an irregular volume makes use of the so-called method of composite bodies, in which a body is conveniently divided (mesh discretization) into several parts (elements) of simple shape for which the mass and the center of mass (element properties) can be computed readily. The center of mass of the whole body is then obtained using the moment \emph{principle of Varignon} (a basis for the assembly of element equations):
+\[(m_1 + m_2 + \dots + m_n) \bar{X} = m_1 \bar{x}_1 + m_2 \bar{x}_2 + \dots + m_n \bar{x}_n\tag{1.4.8}\]
+where $\bar{X}$ is the $x$-coordinate of the center of mass of the whole body, $m_i$ is the mass of the $i$th part, and $\bar{x}_i$ is the $x$-coordinate of the center of mass of the $i$th part. Similar expressions hold for the $y$ and $z$ coordinates of the center of mass of the whole body. Analogous relations hold for composite lines, areas, and volumes, wherein the masses are replaced by lengths, areas, and volumes, respectively.
+
+\bookfig{1.4.4}{Determination of the centroid of an irregular region.}
+
+When a given body is not expressible in terms of simple geometric shapes (elements) for which the mass and the center of the mass can be represented mathematically, it is necessary to use a method of approximation to represent the “properties” of an element. As an example, consider the problem of finding the centroid ($\bar{X}, \bar{Y}$) of the irregular region shown in Fig.~1.4.4(a). The region can be divided into a finite number of trapezoidal strips (elements), a typical element
+% Source PDF 30
+\origpage{18}%
+having width $h_e$ and heights $b_e$ and $b_{e+1}$ [see Fig.~1.4.4(b)]. The area of the $e$th strip is given by
+\[A_e = \frac{1}{2} h_e (b_e + b_{e+1})\tag{1.4.9}\]
+The area $A_e$ is an approximation of the true area of the element because $(b_e + b_{e+1})/2$ is an estimated average height of the element. The coordinates of the centroid of the region are obtained by applying the moment principle:
+\[\bar{X} = \frac{\sum_{e} A_{e} \bar{x}_{e}}{\sum_{e} A_{e}}, \quad \bar{Y} = \frac{\sum_{e} A_{e} \bar{y}_{e}}{\sum_{e} A_{e}}\tag{1.4.10}\]
+where $\bar{x}_e$ and $\bar{y}_e$ are the coordinates of the centroid of the $e$th element with respect to the coordinate system used for the whole body. It should be noted that the accuracy of the approximation will be improved by increasing the number of strips (i.e., decreasing their width, $h_e$).
+
+When the center of mass is required, $A_e$ in the above equations is replaced by the mass $m_e = \rho_e A_e$, $\rho_e$ being the mass density of the $e$th element. For a homogeneous body, $\rho_e$ is the same for all elements, and therefore Eq. (1.4.10) also gives the coordinates of the center of mass of a homogeneous body.
+
+\bookfig{1.4.5}{Approximation of a curved surface by a planar surface.}
+
+The two examples considered above illustrates how the idea of piecewise approximation is used to approximate irregular geometry and calculate required quantities. Thus, subdividing a geometrically complex domain into parts that allow the evaluation of desired quantities is a very natural and practical approach. The idea can be extended to approximate functions representing physical quantities. For example, the temperature variation in a two-dimensional domain can be viewed as a curved surface, and it can be approximated over any part of the domain, i.e., over a subdomain, by a polynomial of desired degree. A curved surface over a triangular subregion may be approximated by a planar surface,
+% Source PDF 31
+\origpage{19}%
+as shown in Fig.~1.4.5. Such ideas form the basis of finite element approximations. The next example illustrates this idea for a one-dimensional continuous system described by a differential equation.
+
+\examplehead{1.4.3}{(Solution of a Differential Equation)}
+
+Consider the temperature variation in a composite cylinder consisting of two coaxial layers in perfect thermal contact, as shown in Fig.~1.4.6(a). Heat dissipation from a wire (with two insulations) carrying an electric current and heat flow across a thick-walled composite circular cylindrical tube are typical examples. Because of the axisymmetric geometry, boundary conditions, material and loading, the temperature $T$ is independent of the angular coordinate $\theta$, i.e., every radial line has the same temperature $T$ at any radial distance $r$, $T = T(r)$. Therefore, it is sufficient to consider an arbitrary radial line and determine temperature along it. We wish to determine an approximation $T_e(r)$ to $T(r)$ over the radius of the cylinder. The equation governing the axisymmetric heat transfer can be formulated using the principle of conservation of energy (as was done in Example~1.2.2):
+\[-\frac{1}{r} \frac{\dd}{\dd r} \left( rk \frac{\dd T}{\dd r} \right) = g(r)\tag{1.4.11}\]
+\bookfig{1.4.6}{(a) Coaxial cylinder made of two different materials. (b) Typical cross section of the composite cylinder. (c) Finite element discretization by line segments (linear elements).}
+% Source PDF 32
+\origpage{20}%
+Equation (1.4.11) is subject to appropriate boundary conditions, for example, insulated at $r = R_i$ and subjected to a temperature $T_0$ at $r = R_0$:
+\[kr \frac{\dd T}{\dd r} = 0 \quad \text{at} \quad r = R_i; \quad T(r) = T_0 \quad \text{at} \quad r = R_0\tag{1.4.12}\]
+Here $k$ denotes the thermal conductivity, which varies from layer to layer, $R_i$ and $R_0$ are the inner and outer radii of the cylinder [Fig.~1.4.6(b)], and $g$ is the rate of energy generation in the medium. When it is difficult to obtain an exact solution of Eqs. (1.4.11) and (1.4.12), either because of complex geometry and material properties or because $g(r)$ is a complicated function that does not allow exact evaluation of its integral, we seek an approximate one. In the finite element method, the domain $(R_i, R_0)$ is divided into $N$ subintervals [Fig.~1.4.6(c)], and the approximate solution is sought in the form
+\[\begin{aligned}
+T_1(r) &= \sum_{j=1}^n T_j^{(1)} \psi_j^{(1)}(r), & R_i &\le r \le R_i + h_1 \quad \text{(first interval)} \\
+T_2(r) &= \sum_{j=1}^n T_j^{(2)} \psi_j^{(2)}(r), & R_i + h_1 &\le r \le R_i + h_1 + h_2 \quad \text{(second interval)} \\
+&\vdots \\
+T_N(r) &= \sum_{j=1}^n T_j^{(N)} \psi_j^{(N)}(r), & R_i + h_1 + \cdots + h_{N-1} &\le r \le R_0 \quad \text{($N$th interval)}
+\end{aligned}\tag{1.4.13}\]
+\bookfig{1.4.7}{(a) Linear approximation $T_e(r)$ of a function $T(r)$ over an element. (b) Quadratic approximation $T_e(r)$ of $T(r)$.}
+
+where $h_e$ denotes the length of the $e$th interval, $T_j$ (the element label “$e$” is omitted in the interest of brevity) is the value of the temperature $T_e(r)$ at the $j$th geometric point (called the node) of the $e$th interval, $\psi_j$ are the interpolation polynomials on the $e$th interval (finite element), and $T_j$ are termed the nodes values (which are unknown). Thus, the continuous function $T(r)$ is approximated in each finite element by a desired degree of interpolation polynomials, and the polynomial is expressed in terms of the values of the function at a selected number of points in the interval. The number of points is equal to the number of parameters in the polynomial. For example, a linear polynomial approximation of the temperature over the interval requires two values, and hence two points, are identified in the interval. The endpoints of the interval are selected for this purpose because the two points, called nodes, also define the length of the interval (see Fig.~1.4.7). For higher-order polynomial approximations, additional nodes are
+% Source PDF 33
+\origpage{21}%
+identified inside the element domain. The importance of these geometric points (i.e., nodes) is that they are the base points required to define the interpolation polynomials. The nodal values $T_j$ are determined such that $T_e(r)$ satisfies the differential equation (1.4.11) and boundary conditions (1.4.12) in some sense, often, in integral sense over each element:
+\[0 = \int_{r_a}^{r_b} w(r) \left[ -\frac{1}{r} \frac{\dd}{\dd r} \left( rk \frac{\dd T}{\dd r} \right) - g(r) \right] r \dd r\tag{1.4.14}\]
+for all independent choices of the weight function, $w$. Often we select $w = \psi_i$ ($i = 1, 2, \dots$) to obtain $n$ relations among the $n$ unknowns. These ideas will be discussed in more detail in Chapter~3.
+
+The piecewise (i.e., elementwise) approximation of the solution allows us to include any discontinuous data, such as the material properties, and to use meshes of many lower-order elements or a mesh of few higher-order elements to represent large gradients of the solution. Polynomial approximations of the form (1.4.13) can be derived systematically for any assumed degree of variation. The satisfaction of the differential equation in a weighted-integral sense leads, for steady-state problems, to algebraic relations among nodal temperatures $T_j$ and heats $Q_j$ of the element. The algebraic equations of all elements are assembled (i.e., related to each other) such that the temperature is continuous and the heats are balanced at nodes common to elements. Then the assembled equations are solved for the nodal values of temperatures and heats after imposing the boundary conditions of the problem. More details of this example will be presented in Chapter~3.
+
+\subsection{Some Remarks}
+
+In summary, in the finite element method a given domain is divided into subdomains, called finite elements, and an approximate solution to the problem is developed over each element. The subdivision of a whole domain into parts has two advantages:
+\begin{enumerate}
+\item Allows accurate representation of complex geometry and inclusion of dissimilar material properties.
+
+\item Enables easy representation of the total solution by functions defined within each element that capture local effects (e.g., large gradients of the solution).
+\end{enumerate}
+
+The three fundamental steps of the finite element method that are illustrated via the examples are:
+\begin{enumerate}
+\item Divide the whole domain into parts (both to represent the geometry and solution of the problem).
+
+\item Over each part, seek an approximation to the solution as a linear combination of nodal values and approximation functions, and derive the algebraic relations among the nodal values of the solution over each part.
+
+\item Assemble the parts and obtain the solution to the whole.
+\end{enumerate}
+
+Although the above examples illustrate the basic idea of the finite element method, there are several other features that are either not present or not apparent from the examples. Some remarks are in order.
+% Source PDF 34
+\origpage{22}%
+\begin{enumerate}
+\item We can discretize the geometry of the domain, depending on its shape, into a mesh of more than one type of element (by shape or order). For example, in the approximation of an irregular domain, we can use a combination of rectangles and triangles. However, the element interfaces must be compatible in the sense that the solution is continuous.
+
+\item If more than one type of element is used in the representation of the domain, one of each kind should be isolated and its equations developed.
+
+\item The governing equations of problems considered in this book are differential equations. In most cases, the equations cannot be solved over an element for two reasons. First, they do not permit the exact solution. It is here that the variational methods come into play. Second, the discrete equations obtained in the variational methods cannot be solved independent of the remaining elements because the assemblage of the elements is subjected to certain continuity, boundary, and/or initial conditions.
+
+\item There are two main differences in the form of the approximate solution used in the finite element method and in the classical variational methods (i.e., variational methods applied to the whole domain). First, instead of representing the solution $u$ as a linear combination ($u_h = \sum_j c_j \phi_j$) in terms of arbitrary parameters $c_j$ as in the variational methods, in the finite element method the solution is often represented as a linear combination ($u_h = \sum_j c_j \phi_j$) in terms of the values $u_j$ of $u_h$ (and possibly its derivatives as well) at the nodal points. Second, the approximate functions in the finite element method are often polynomials that are derived using interpolation theory. However, the finite element method is not restricted to the use of approximations that are linear combinations of nodal values $u_j$ and interpolation functions $\psi_j$ that are algebraic polynomials. One may use nodeless variables and nonpolynomial functions to approximate a function (like in meshless or element-free methods).
+
+\item The number and the location of the nodes in an element depend on (a) the geometry of the element, (b) the degree of the polynomial approximation, and (c) the weighted-integral form of the equations. By representing the required solution in terms of its values at the nodes, we directly obtain the approximate solution at the nodes.
+
+\item The assembly of elements, in a general case, is based on the idea that the solution (and possibly its derivatives for higher-order equations) is continuous at the interelement boundaries.
+
+\item In general, the assemblage of finite elements is subjected to boundary and/or initial conditions. The discrete equations associated with the finite element mesh are solved only after the boundary and/or initial conditions have been imposed.
+
+\item There are three sources of error in a finite element solution: (a) those due to the approximation of the domain (this was the only error present in the first two examples); (b) those due to the approximation of the solution; and (c) those due to numerical computation (e.g., numerical integration and round-off errors in a computer). The estimation of these errors, in general, is not simple. However, under certain conditions, they can be estimated for an element and problem.
+
+\item The accuracy and convergence of the finite element solution depends on the differential equation, its integral form, and the element used. “Accuracy” refers to the difference between the exact solution and the finite element solution, while “convergence” refers to the accuracy as the number of elements in the mesh is increased.
+\end{enumerate}

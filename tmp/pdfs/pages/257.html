@@ -1,0 +1,23 @@
+<div data-bbox="137 53 522 71" data-label="Page-Header">246 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="133 89 895 237" data-label="Text">
+<p>There are two alternative ways to include the effect of a linear elastic spring (extensional as well as torsional). (1) Include the spring through the boundary condition for the appropriate degree of freedom (see Table 5.2.1). (2) Include the spring as another finite element, whose element equations are given by Eq. (4.2.2). In the former case, after assembly of the element equations, the secondary variable in the direction of the spring action is replaced by the negative of the spring constant times the associated primary variable. Let <math>Q^v</math> and <math>Q^\theta</math> denote the secondary variables associated with the transverse and rotational degrees of freedom at a node. Then, we have, respectively</p>
+</div>
+<div data-bbox="203 242 802 267" data-label="Equation-Block">
+<math display="block">Q^v + kw = 0 \text{ or } Q^v = -kw \text{ for vertical spring with spring constant } k</math>
+</div>
+<div data-bbox="203 267 822 292" data-label="Equation-Block">
+<math display="block">Q^\theta + \mu\theta = 0 \text{ or } Q^\theta = -\mu\theta \text{ for torsional spring with spring constant } \mu</math>
+</div>
+<div data-bbox="131 295 893 354" data-label="Text">
+<p>Note that <math>Q^v</math> is the shear force and <math>Q^\theta</math> the bending moment. In the second case, the spring element may be assembled along with beam elements by noting that the axial displacement of the spring is the same as the transverse displacement of the beam.</p>
+</div>
+<div data-bbox="131 352 893 407" data-label="Text">
+<p>For example, consider the case of a beam clamped at the left end and supported by a spring at the right end, as shown in Fig. 5.2.9(a). Using one-element model of the beam, we obtain [set <math>c_f = 0</math> in Eq. (5.2.18)]</p>
+</div>
+<div data-bbox="203 412 800 512" data-label="Equation-Block">
+<math display="block">\frac{2EI}{L^3} \begin{bmatrix} 6 &amp; -3L &amp; -6 &amp; -3L \\ -3L &amp; 2L^2 &amp; 3L &amp; L^2 \\ -6 &amp; 3L &amp; 6 &amp; 3L \\ -3L &amp; L^2 &amp; 3L &amp; 2L^2 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \end{bmatrix} = \frac{q_0 L}{12} \begin{bmatrix} 6 \\ -L \\ 6 \\ L \end{bmatrix} + \begin{bmatrix} Q_1 \\ Q_2 \\ Q_3 \\ Q_4 \end{bmatrix}</math>
+</div>
+<div data-bbox="175 561 832 883" data-label="Image"><img/></div>
+<div data-bbox="123 892 883 928" data-label="Caption">
+<p><b>Figure 5.2.9</b> (a) A spring supported cantilever beam. (b) Spring action. (c) Finite element mesh of beam and spring elements.</p>
+</div>

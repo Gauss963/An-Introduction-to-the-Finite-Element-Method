@@ -1,0 +1,20 @@
+<div data-bbox="122 70 507 86" data-label="Page-Header">
+    306 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="147 120 856 306" data-label="Text">
+<p>The number of eigenvalues we wish to determine dictates the minimum number of elements to be used to analyze the structure. First, consider the Euler-Bernoulli beam element. Since two primary degrees of freedom are specified (<math>U_1 = U_2 = 0</math>), a one-element mesh will have only two unknown degrees of freedom (<math>U_1</math> and <math>U_2</math>). Hence, we can determine only two natural frequencies. Thus, a minimum of two Euler-Bernoulli beam elements are needed to determine four natural frequencies. If we use the reduced integration Timoshenko beam element, a mesh of two linear elements can only represent the first two mode shapes of the cantilever beam (see Fig. 6.1.4) because there are only two independent deflection degrees of freedom that are unspecified. In order to represent the first four mode shapes using the <i>reduced integration element</i> (RIE), we must use at least four linear elements or two quadratic elements. However, the four computed frequencies may not be the lowest four.</p>
+</div>
+<div data-bbox="147 304 856 339" data-label="Text">
+<p>For illustrative purpose, first we consider the one-element mesh of the Euler-Bernoulli beam element. We have</p>
+</div>
+<div data-bbox="187 342 824 416" data-label="Equation-Block">
+<math display="block">\left( \begin{array}{ccccc} 2EI &amp; 6 &amp; -3L &amp; -6 &amp; -3L \\ -3L &amp; 2L^2 &amp; 3L &amp; L^2 &amp; \\ L^3 &amp; -6 &amp; 3L &amp; 6 &amp; 3L \\ -3L &amp; L^2 &amp; 3L &amp; 2L^2 &amp; \end{array} \right) - \omega^2 \rho AL 420 \left[ \begin{array}{ccccc} 156 &amp; -22L &amp; 54 &amp; 13L \\ -22L &amp; 4L^2 &amp; -13L &amp; -3L^2 \\ 54 &amp; -13L &amp; 156 &amp; 22L \\ 13L &amp; -3L^2 &amp; 22L &amp; 4L^2 \end{array} \right]</math>
+</div>
+<div data-bbox="229 418 692 489" data-label="Equation-Block">
+<math display="block">-\omega^2 \frac{\rho L}{30L} \left[ \begin{array}{ccccc} 36 &amp; -3L &amp; -36 &amp; -3L \\ -3h &amp; 4L^2 &amp; 3L &amp; -L^2 \\ -36 &amp; 3L &amp; 36 &amp; 3L \\ -3L &amp; -L^2 &amp; 3L &amp; 4L^2 \end{array} \right] \left( \begin{array}{c} W_1 \\ \Theta_1 \\ W_2 \\ \Theta_2 \end{array} \right) = \left( \begin{array}{c} Q_1 \\ Q_2 \\ Q_3 \\ Q_4 \end{array} \right)</math>
+</div>
+<div data-bbox="164 520 846 625" data-label="Diagram"><img/></div>
+<div data-bbox="262 660 735 873" data-label="Figure"><img/></div>
+<div data-bbox="157 885 865 937" data-label="Caption">
+<p><b>Figure 6.1.4</b> Two possible nonzero mode shapes of a cantilever beam that can be represented by a mesh of two linear Timoshenko beam elements (or one Euler-Bernoulli beam element).</p>
+</div>

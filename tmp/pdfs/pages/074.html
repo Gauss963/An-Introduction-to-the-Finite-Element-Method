@@ -1,0 +1,28 @@
+<div data-bbox="117 73 490 91" data-label="Page-Header">62 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="117 109 594 129" data-label="Text">
+<p>where the integration-by-parts formula [see Eq. (2.2.22)]</p>
+</div>
+<div data-bbox="350 134 636 175" data-label="Equation-Block">
+<math display="block">\int_0^L w \, dv = - \int_0^L v \, dw + [wv]_0^L</math>
+</div>
+<div data-bbox="115 178 873 216" data-label="Text">
+<p>is used with <math>v = -adu/dx</math> on the first term to arrive at the second line of (2.4.10). Note that now the weight function <math>w</math> is required to be differentiable at least once.</p>
+</div>
+<div data-bbox="113 215 873 433" data-label="Text">
+<p>An important part of Step 2 is to identify the two types of boundary conditions associated with <i>any</i> differential equation: <i>natural</i> and <i>essential</i>. The classification is important for both the variational methods of approximation considered in this chapter and the finite element formulations presented in the subsequent chapters. The following rule is used to identify the natural boundary conditions and their form. After trading between differentiating the weight function <math>w</math> and the variable <math>u</math> of the problem, examine all boundary terms of the integral statement. The boundary terms will involve both the weight function and the dependent variable. Coefficients of the weight function (and possibly its derivatives for higher-order equations) in the boundary expression(s) are termed the <i>secondary variables</i> (SV). For example, for the problem at hand the coefficient of <math>w</math> in the boundary term is <math>a(du/dx)</math>, which is the secondary variable. Specification of a secondary variable on the boundary constitutes the <i>natural boundary condition</i> (NBC).</p>
+</div>
+<div data-bbox="111 433 871 579" data-label="Text">
+<p>The dependent variable of the problem (<math>u</math>), expressed in the <i>same form</i> as the weight function (<math>w</math>) appearing in the boundary term, is called the <i>primary variable</i> (PV), and its specification on the boundary constitutes the <i>essential boundary condition</i> (EBC). For the case under consideration, the weight function appears in the boundary expression [see (2.4.10)] as <math>w</math> (in higher-order equations, it may appear as <math>w</math> in one boundary term and as <math>dw/dx</math> in other). Therefore, the primary variable is <math>u</math> (for higher-order equations, the primary variables may include <math>u</math> as well as <math>du/dx</math>), and the essential boundary condition involves specifying <math>u</math> at the boundary points.</p>
+</div>
+<div data-bbox="111 579 870 634" data-label="Text">
+<p>The secondary variables always have physical meaning and are often quantities of interest. In the case of heat transfer problems, the secondary variable represents heat, <math>Q</math>. We shall denote the secondary variable by</p>
+</div>
+<div data-bbox="418 640 869 679" data-label="Equation-Block">
+<math display="block">Q \equiv \left( a \frac{du}{dx} \right) n_x \quad (2.4.11)</math>
+</div>
+<div data-bbox="109 684 869 757" data-label="Text">
+<p>where <math>n_x</math> denotes the direction cosine, i.e., <math>n_x = \cos i</math> of the angle between the positive <math>x</math> axis and the normal to the boundary. For one-dimensional problems, the normal at the boundary points is always along the length of the domain. Thus, we have <math>n_x = -1</math> at the left end and <math>n_x = 1</math> at the right end of the domain.</p>
+</div>
+<div data-bbox="109 757 868 941" data-label="Text">
+<p>It should be noted that the number and form of the primary and secondary variables depend on the order of the differential equation. The number of primary and secondary variables is always the same, and with each primary variable there is an associated secondary variable, i.e., they always appear in pairs (e.g., displacement and force, temperature and heat, and so on). Only one of the pair, either the primary or the secondary variable, may be specified at a point of the boundary. Thus, a given problem can have its specified boundary conditions in one of three categories: (1) all specified boundary conditions are EBC; (2) some of the specified boundary conditions are EBC and the remaining are NBC; or (3) all specified boundary conditions are NBC. For a single second-order equation, as in the present case, there is one primary variable <math>u</math> and one secondary variable <math>Q</math>. At a boundary</p>
+</div>

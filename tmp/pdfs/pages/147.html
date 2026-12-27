@@ -1,0 +1,18 @@
+<div data-bbox="218 40 842 55" data-label="Page-Header">CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MODELS</div>
+<div data-bbox="858 37 898 53" data-label="Page-Header">135</div>
+<div data-bbox="142 73 898 130" data-label="Text">
+<p>where <math>N</math> is the number of elements in the mesh. Depending on the value of <math>x</math>, the corresponding element equation from (3.2.61) is used. The derivative of the solution is obtained by differentiating (3.2.61):</p>
+</div>
+<div data-bbox="389 133 900 306" data-label="Equation-Block">
+<math display="block">\frac{du}{dx} \approx \begin{cases} \frac{du_h^1}{dx} = \sum_{j=1}^n u_j^1 \frac{d\psi_j^1}{dx} \\ \frac{du_h^2}{dx} = \sum_{j=1}^n u_j^2 \frac{d\psi_j^2}{dx} \\ \vdots \\ \frac{du_h^N}{dx} = \sum_{j=1}^n u_j^N \frac{d\psi_j^N}{dx} \end{cases} \quad (3.2.62)</math>
+</div>
+<div data-bbox="142 311 902 404" data-label="Text">
+<p>Note that the derivative <math>du_h^e/dx</math> of the finite element approximation <math>u_h^e</math> based on Lagrange interpolation is discontinuous, for any order element, at the nodes connecting different elements because the continuity of the derivative of the finite element solution at the connecting nodes is not imposed. In the case of linear elements, the derivative of the solution is constant within each element (see Fig. 3.2.11).</p>
+</div>
+<div data-bbox="142 402 904 643" data-label="Text">
+<p>The secondary variables <math>Q_j^e</math> can be computed in two different ways. In Eq. (3.2.58), we determined the unknown secondary variables <math>Q_1^1</math>, <math>Q_2^1</math>, and <math>Q_2^3</math> from the assembled equations of the problem in Fig. 3.2.10. Since the assembled equations often represent the equilibrium relations of a system, the <math>Q_j^e</math> computed from them will be denoted by <math>(Q_j^e)_{\text{equil}}</math>. The <math>Q_j^e</math> can also be determined using the definitions in (3.2.6), replacing <math>u</math> with <math>U</math>. We shall denote <math>Q_j^e</math> computed in this way by <math>(Q_j^e)_{\text{def}}</math>. Since <math>(Q_j^e)_{\text{def}}</math> are calculated using the approximate solution <math>u_h^e</math>, they are not as accurate as <math>(Q_j^e)_{\text{equil}}</math>. However, in finite element computer codes, <math>(Q_j^e)_{\text{def}}</math> are calculated instead of <math>(Q_j^e)_{\text{equil}}</math>. This is primarily due to computational reasons. Recall that, in arriving at the results in (3.2.58), we used part of the assembled coefficient matrix. In the numerical solution of simultaneous algebraic equations in a computer, the original assembled coefficient matrix is often modified, and therefore the coefficients needed for the determination of the secondary variables are not available, unless they are saved in an additional array. For the problem in Fig. 3.2.10, we</p>
+</div>
+<div data-bbox="162 700 883 858" data-label="Figure"><img/></div>
+<div data-bbox="318 874 729 890" data-label="Caption">
+<p>Figure 3.2.11 Gradient of the finite element solution.</p>
+</div>

@@ -1,0 +1,43 @@
+<div data-bbox="158 75 543 92" data-label="Page-Header">184 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="156 111 917 295" data-label="Text">
+<p>Unlike in fluid mechanics, the equations governing solid bodies undergoing different forms of deformations are derived directly without specializing the three-dimensional elasticity equations to one dimension. Various types of load-carrying members are called by different names, e.g., bars, beams, and plates. A <i>bar</i> is a structural member that is subjected to only axial loads (see Examples 1.2.3 and 2.3.2), while a <i>beam</i> is a member that is subjected to loads that tend to bend it about an axis perpendicular to the axis of the member (see Example 2.4.2). The equations governing the motion of such structural elements are not deduced directly from (2.3.52), but they are derived either by considering the equilibrium of an element of the member with all its proper forces and using Newton's second law (Example 1.2.3), or by using an energy principle (Examples 2.3.2 and 2.4.2).</p>
+</div>
+<div data-bbox="156 320 583 338" data-label="Section-Header">
+<h4>4.5.2 Finite Element Model of Bars and Cables</h4>
+</div>
+<div data-bbox="156 348 863 368" data-label="Text">
+<p>The equation of motion governing axial deformation of a bar is (see Example 1.2.3)</p>
+</div>
+<div data-bbox="383 376 911 416" data-label="Equation-Block">
+<math display="block">\rho A \frac{\partial^2 u}{\partial t^2} - \frac{\partial}{\partial x} \left( E A \frac{\partial u}{\partial x} \right) = f(x, t) \quad (4.5.1)</math>
+</div>
+<div data-bbox="156 423 513 442" data-label="Text">
+<p>For static problems, Eq. (4.5.1) reduces to</p>
+</div>
+<div data-bbox="427 450 911 490" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left( E A \frac{du}{dx} \right) = f(x) \quad (4.5.2)</math>
+</div>
+<div data-bbox="154 497 910 590" data-label="Text">
+<p>It should be recalled that Eq. (4.5.2) is derived under the assumption that all material points on the line <math>x = \text{constant}</math> (i.e., all points on any cross section) move by the same amount <math>u(x)</math>. This is equivalent to the assumption that the stress on any cross section is uniform. Equation (4.5.2) is the same as the model equation (3.2.1), with <math>a = EA</math> and <math>c = 0</math>. Hence, the finite element model in (3.2.31<i>a</i>) and (3.2.31<i>b</i>) is valid for bars.</p>
+</div>
+<div data-bbox="154 589 908 625" data-label="Text">
+<p>The average transverse deflection <math>u(x)</math> of a cable made of elastic material is also governed by an equation of the form:</p>
+</div>
+<div data-bbox="435 631 909 671" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left( T \frac{du}{dx} \right) = f(x) \quad (4.5.3)</math>
+</div>
+<div data-bbox="152 679 908 716" data-label="Text">
+<p>where <math>T</math> is the uniform tension in the cable and <math>f</math> is the distributed transverse force. Again, Eq. (4.5.3) is a special case of Eq. (3.2.1), with <math>a = T</math> and <math>c = 0</math>.</p>
+</div>
+<div data-bbox="152 715 908 753" data-label="Text">
+<p>In structural mechanics problems, the quadratic functional of (3.2.10) takes the special meaning of total potential energy, <math>\Pi^c</math>, which can be expressed in the form</p>
+</div>
+<div data-bbox="312 757 747 799" data-label="Equation-Block">
+<math display="block">\Pi^c = \frac{1}{2} \int_{x_0}^{x_0} \varepsilon^T \sigma A_c \quad dx - \int_{x_0}^{x_0} u f dx - \sum_i u_i^c Q_i^c</math>
+</div>
+<div data-bbox="152 804 907 840" data-label="Text">
+<p>where <math>u</math> is the displacement, <math>\varepsilon</math> the strain and <math>\sigma</math> the stress. The finite element approximation (3.2.24) of <math>u</math> can be written as</p>
+</div>
+<div data-bbox="366 849 690 945" data-label="Equation-Block">
+<math display="block">u_h = \left\{ \psi_1^c \quad \psi_2^c \quad \dots \quad \psi_n^c \right\} \begin{pmatrix} u_1^c \\ u_2^c \\ \vdots \\ u_n^c \end{pmatrix} = \mathbf{N}^c \mathbf{u}^c</math>
+</div>

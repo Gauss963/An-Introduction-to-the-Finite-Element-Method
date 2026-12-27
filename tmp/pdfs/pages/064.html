@@ -1,0 +1,52 @@
+<div data-bbox="113 76 487 92" data-label="Page-Header">52 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="171 120 676 145" data-label="Text">
+<p>Substituting Eqs. (2.3.41) and (2.3.42) into Eq. (2.3.38), we obtain</p>
+</div>
+<div data-bbox="191 145 849 199" data-label="Equation-Block">
+<math display="block">\Pi(\mathbf{u}) = \int_V \left[ \frac{\mu}{4} (u_{i,j} + u_{j,i}) (u_{i,j} + u_{j,i}) + \frac{\lambda}{2} u_{i,j} u_{k,k} - f_i u_i \right] dV - \int_{S_2} \hat{i}_i u_i dS \quad (2.3.43)</math>
+</div>
+<div data-bbox="143 212 850 258" data-label="Text">
+<p>Now we wish to derive the Euler equations associated with the functional in Eq. (2.3.43) using the principle of minimum total potential energy, <math>\delta\Pi = 0</math> (i.e., minimize <math>\Pi</math>) and <math>\delta u_i = 0</math> on <math>S_1</math>.</p>
+</div>
+<div data-bbox="176 252 547 273" data-label="Text">
+<p>Setting the first variation of <math>\Pi</math> to zero, we obtain</p>
+</div>
+<div data-bbox="192 272 853 326" data-label="Equation-Block">
+<math display="block">0 = \int_V \left[ \frac{\mu}{2} (\delta u_{i,j} + \delta u_{j,i}) (u_{i,j} + u_{j,i}) + \lambda \delta u_{i,j} u_{k,k} - f_i \delta u_i \right] dV - \int_{S_2} \hat{i}_i \delta u_i dS \quad (2.3.44)</math>
+</div>
+<div data-bbox="147 338 854 384" data-label="Text">
+<p>wherein the product rule of variation is used and similar terms are combined. Using integration by parts</p>
+</div>
+<div data-bbox="203 384 803 426" data-label="Equation-Block">
+<math display="block">\int_V \delta u_{i,j} (u_{i,j} + u_{j,i}) dV = - \int_V \delta u_i (u_{i,j} + u_{j,i})_j dV + \oint_S \delta u_i (u_{i,j} + u_{j,i}) n_j dS</math>
+</div>
+<div data-bbox="151 423 797 452" data-label="Text">
+<p>where <math>n_j</math> denotes the <math>j</math>th direction cosine of the unit normal to the surface, we obtain</p>
+</div>
+<div data-bbox="207 453 863 610" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 &amp;= \int_V \left[ -\frac{\mu}{2} (u_{i,j} + u_{j,i})_j \delta u_i - \frac{\mu}{2} (u_{i,j} + u_{j,i})_i \delta u_j - \lambda u_{k,k} \delta u_i - f_i \delta u_i \right] dV \\ &amp;\quad + \oint_S \left[ \frac{\mu}{2} (u_{i,j} + u_{j,i}) (n_j \delta u_i + n_i \delta u_j) + \lambda u_{k,k} n_i \delta u_i \right] dS - \int_{S_2} \delta u_i \hat{i}_i dS \\ &amp;= \int_V \left[ -\mu (u_{i,j} + u_{j,i})_j - \lambda u_{k,k} - f_i \right] \delta u_i dV \\ &amp;\quad + \oint_S [\mu (u_{i,j} + u_{j,i}) + \lambda u_{k,k} \delta_{ij}] n_j \delta u_i dS - \int_{S_2} \delta u_i \hat{i}_i dS \end{aligned} \quad (2.3.45)</math>
+</div>
+<div data-bbox="157 610 866 689" data-label="Text">
+<p>In arriving at the last step, a change of dummy indices is made to combine terms. Recognizing that the expression inside the square brackets of the closed surface integral is nothing but <math>\sigma_{ij}</math>, and <math>\sigma_{ij} n_j = t_i</math> by Cauchy's formula [which is nothing but a statement of the equilibrium of forces on the tetrahedral element; see Fig. 2.3.3(b)], we can write</p>
+</div>
+<div data-bbox="296 691 732 732" data-label="Equation-Block">
+<math display="block">\oint_S t_i \delta u_i dS = \int_{S_1} t_i \delta u_i dS + \int_{S_2} t_i \delta u_i dS = \int_{S_2} t_i \delta u_i dS</math>
+</div>
+<div data-bbox="162 735 687 761" data-label="Text">
+<p>The integral over <math>S_1</math> is zero by virtue of Eq. (2.3.39). Hence, we have</p>
+</div>
+<div data-bbox="251 761 781 800" data-label="Equation-Block">
+<math display="block">0 = \int_V \left[ -\mu (u_{i,j} + u_{j,i})_j - \lambda u_{k,k} - f_i \right] \delta u_i dV + \int_{S_2} \delta u_i (t_i - \hat{t}_i) dS</math>
+</div>
+<div data-bbox="165 800 871 847" data-label="Text">
+<p>Using the fundamental lemma of calculus of variations, we set the coefficients of <math>\delta u_i</math> in <math>V</math> and <math>\delta u_i</math> on <math>S_2</math> to zero separately and obtain</p>
+</div>
+<div data-bbox="374 847 873 869" data-label="Equation-Block">
+<math display="block">\mu (u_{i,ji} + u_{j,ij}) + \lambda u_{k,ki} + f_i = 0 \text{ in } V \quad (2.3.46)</math>
+</div>
+<div data-bbox="442 871 873 894" data-label="Equation-Block">
+<math display="block">\sigma_{ij} n_j - \hat{t}_i = 0 \text{ on } S_2 \quad (2.3.47)</math>
+</div>
+<div data-bbox="168 910 279 928" data-label="Text">
+<p>for <math>i = 1, 2, 3</math>.</p>
+</div>

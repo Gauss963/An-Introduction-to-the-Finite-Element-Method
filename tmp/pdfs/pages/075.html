@@ -1,0 +1,32 @@
+<div data-bbox="231 46 863 59" data-label="Page-Header">CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS</div>
+<div data-bbox="879 44 908 59" data-label="Page-Header">63</div>
+<div data-bbox="151 78 908 188" data-label="Text">
+<p>point, only one of the pair <math>(u, Q)</math> can be specified. For a fourth-order equation, such as that for the classical (i.e., Euler-Bernoulli) theory of beams, there are two of each kind (i.e., two PVs and two SVs), as will be illustrated later (see Example 2.4.2). In general, a <math>2m</math>th-order differential equation require <math>m</math> integration by parts to transfer <math>m</math> derivatives from <math>u</math> to <math>w</math> and therefore there will be <math>m</math> boundary terms involving <math>m</math> primary variables and <math>m</math> secondary variables, i.e., <math>m</math> pairs of primary and secondary variables.</p>
+</div>
+<div data-bbox="181 188 764 206" data-label="Text">
+<p>Returning to Eq. (2.4.10), we rewrite it using the notation of (2.4.11):</p>
+</div>
+<div data-bbox="214 211 908 346" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 &amp;= \int_0^L \left( a \frac{dw}{dx} \frac{du}{dx} - w f \right) dx - \left[ w a \frac{du}{dx} \right]_0^L \\ &amp;= \int_0^L \left( a \frac{dw}{dx} \frac{du}{dx} - w f \right) dx - \left( w a \frac{du}{dx} n_x \right) \Big|_{x=0}^L - \left( w a \frac{du}{dx} n_x \right) \Big|_{x=L} \\ &amp;= \int_0^L \left( a \frac{dw}{dx} \frac{du}{dx} - w f \right) dx - (w Q)_0 - (w Q)_L \end{aligned} \quad (2.4.12)</math>
+</div>
+<div data-bbox="149 352 908 424" data-label="Text">
+<p>Equation (2.4.12) is called the <i>weak form</i> of the differential equation (2.4.1a). The word “weak” refers to the reduced (i.e., weakened) continuity of <math>u</math>, which is required to be twice-differentiable in the weighted-integral statement (2.4.9) but only once-differentiable in (2.4.12).</p>
+</div>
+<div data-bbox="149 434 908 634" data-label="Text">
+<p><b>Step 3.</b> The third and last step of the weak formulation is to impose the actual boundary conditions of the problem under consideration. It is here that we require the weight function <math>w</math> to vanish at boundary points where the essential boundary conditions are specified, i.e., <math>w</math> is required to satisfy the <i>homogeneous form</i> of the specified essential boundary conditions of the problem (recall Section 2.3). In weak formulations, the weight function has the meaning of a <i>virtual</i> change (or variation) of the primary variable <math>w \sim \delta u</math>. If a primary variable is specified at a point, the virtual change there must be zero. For the problem at hand, the boundary conditions are given in (2.4.1b). By the rules of classification of the boundary conditions, <math>u = u_0</math> is the essential boundary condition and <math>(adu/dx)|_{x=L} = Q_L</math> is the natural boundary condition. Thus, the weight function <math>w</math> is required to satisfy <math>w(0) = 0</math> because <math>u(0) = u_0</math>. Since <math>w(0) = 0</math> and</p>
+</div>
+<div data-bbox="330 638 723 681" data-label="Equation-Block">
+<math display="block">Q(L) = \left( a \frac{du}{dx} n_x \right) \Big|_{x=L} = \left( a \frac{du}{dx} \right) \Big|_{x=L} = Q_L</math>
+</div>
+<div data-bbox="149 685 468 702" data-label="Text">
+<p>Eq. (2.4.12) reduces to the expression</p>
+</div>
+<div data-bbox="338 708 908 748" data-label="Equation-Block">
+<math display="block">0 = \int_0^L \left( a \frac{dw}{dx} \frac{du}{dx} - w f \right) dx - w(L) Q_L \quad (2.4.13)</math>
+</div>
+<div data-bbox="149 754 908 808" data-label="Text">
+<p>which is the weak form equivalent to the original differential equation (2.4.1a) and the natural boundary condition (2.4.1b). This completes the steps involved in the development of the weak form of a differential equation.</p>
+</div>
+<div data-bbox="149 817 908 908" data-label="Text">
+<p>The terms “variational form” and “weak form” will be used interchangeably. The weak form of a differential equation is a weighted-integral statement equivalent to the differential equation <i>and</i> the specified natural boundary condition of the problem. Note that the weak form exists for all problems—linear or nonlinear—that are described by second- and higher-order differential equations. When the differential equation is linear and of even order, the</p>
+</div>

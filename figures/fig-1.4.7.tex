@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small]
+\foreach \x/\s/\last in {0/a/2,7/b/3}{
+ \begin{scope}[xshift=\x cm]
+ \draw[profile,fill=Light] (0,-.27) rectangle (4.8,0);
+ \draw[guide] (0,0)--(0,1.7) (4.8,0)--(4.8,3.46);
+ \draw[profile] (0,1.7) ..controls (1.2,2.94) and (1.65,2.28).. (2.4,2.14)
+ ..controls(3.6,1.73) and (4.23,2.78)..(4.8,3.46);
+ \draw[Guide] (1.07,2.3)--(.67,3.05) node[above] {$T(r)$};
+ \draw[Guide] (3.38,{2.94-(\x>0)*.37})--(2.65,3.54) node[above] {$T_e(r)$};
+ \draw[measure] (0,-.65)--node[below] {$h_e$} (4.8,-.65);
+ \draw[Guide] (0,-.36)--(0,-.89) (4.8,-.36)--(4.8,-.89);
+ \node[dot,label=left:1] at (0,0) {};
+ \node[dot,label=right:\last] at (4.8,0) {};
+ \draw[axis] (.29,0)--(.29,1.7) node[midway,right] {$T_1^e$};
+ \draw[axis] (4.51,0)--(4.51,3.46) node[midway,left] {$T_{\last}^e$};
+ \node at (2.4,-1.64) {(\s)};
+ \end{scope}}
+\draw[ForceRed,dashed,thick] (0,1.7)--(4.8,3.46);
+\begin{scope}[xshift=7cm]
+\draw[ForceRed,dashed,thick] plot[domain=0:4.8,samples=50] (\x,{1.7+.44*(\x/2.4)^2});
+\node[dot,label=above right:2] at (2.4,0) {};
+\draw[axis] (2.4,0)--(2.4,2.14) node[midway,left] {$T_2^e$};
+\end{scope}
+\end{tikzpicture}

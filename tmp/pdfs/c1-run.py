@@ -41,8 +41,23 @@ edit(27,('%\n\n\n','%\n'))
 line(245,'')
 edit(28,('3. \\emph',r'\item \emph'),('4. \\emph',r'\item \emph'))
 page(28,lambda s:s+'\\end{enumerate}\n')
+for i,a,b in [(29,275,277),(30,288,290),(32,306,308)]:
+ line(b,'')
+ line(a,lambda s:raw.splitlines()[b-1]+'\n\n'+s)
+ page(i,lambda s:s.rstrip()+'\n')
+edit(29,('mass center',r'\emph{mass center}'),('the geometric centroid',r'the \emph{geometric centroid}'))
+edit(30,("e'",'e'))
+edit(31,('T_r(r)','T_e(r)'))
+line(305,r'''\[\begin{aligned}
+T_1(r) &= \sum_{j=1}^n T_j^{(1)} \psi_j^{(1)}(r), & R_i &\le r \le R_i + h_1 \quad \text{(first interval)} \\
+T_2(r) &= \sum_{j=1}^n T_j^{(2)} \psi_j^{(2)}(r), & R_i + h_1 &\le r \le R_i + h_1 + h_2 \quad \text{(second interval)} \\
+&\vdots \\
+T_N(r) &= \sum_{j=1}^n T_j^{(N)} \psi_j^{(N)}(r), & R_i + h_1 + \cdots + h_{N-1} &\le r \le R_0 \quad \text{($N$th interval)}
+\end{aligned}\tag{1.4.13}\]''')
+edit(33,('T_j(r)','T_e(r)'),('_{T_0}^{T_0}','_{r_a}^{r_b}'))
+edit(34,('"Accuracy"','“Accuracy”'),('"convergence"','“convergence”'))
 for i in list(pages):
- if i>28:del pages[i]
+ if i>34:del pages[i]
 for i in pages:
  page(i,lambda s:s.replace(r'\dd }',r'\dd}').replace(r'\dd ^',r'\dd^').replace(r'\mathbf R',r'\mathbf{R}'))
 save()

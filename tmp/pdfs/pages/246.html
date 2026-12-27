@@ -1,0 +1,20 @@
+<div data-bbox="634 56 900 70" data-label="Page-Header">CHAPTER 5. BEAMS AND FRAMES 235</div>
+<div data-bbox="210 90 827 527" data-label="Image"><img/></div>
+<div data-bbox="141 540 898 575" data-label="Caption">
+<p><b>Figure 5.2.2</b> (a) Geometry and loads on a beam. (b) Finite element discretization. (c) Generalized displacements and generalized forces on a typical element.</p>
+</div>
+<div data-bbox="141 604 840 625" data-label="Text">
+<p>illustrated in Chapter 2 (see Example 2.4.2) and revisited in Section 3.2.3, we write</p>
+</div>
+<div data-bbox="154 632 895 806" data-label="Equation-Block">
+<math display="block">
+ \begin{aligned}
+ 0 &amp;= \int_{x_e}^{x_{e+1}} v \left[ \frac{d^2}{dx^2} \left( EI \frac{d^2 w}{dx^2} \right) + c_f w - q \right] dx \\
+ &amp;= \int_{x_e}^{x_{e+1}} \left[ -\frac{dv}{dx} \frac{d}{dx} \left( EI \frac{d^2 w}{dx^2} \right) + c_f v w - v q \right] dx + \left[ v \frac{d}{dx} \left( EI \frac{d^2 w}{dx^2} \right) \right]_{x_e}^{x_{e+1}} \\
+ &amp;= \int_{x_e}^{x_{e+1}} \left( EI \frac{d^2 v}{dx^2} \frac{d^2 w}{dx^2} + c_f v w - v q \right) dx + \left[ v \frac{d}{dx} \left( EI \frac{d^2 w}{dx^2} \right) - \frac{dv}{dx} EI \frac{d^2 w}{dx^2} \right]_{x_e}^{x_{e+1}}
+ \end{aligned} \tag{5.2.2}
+ </math>
+</div>
+<div data-bbox="138 816 896 927" data-label="Text">
+<p>where <math>v(x)</math> is a weight function that is twice differentiable with respect to <math>x</math>. Note that, in the present case, the first term of the equation is integrated twice by parts, to yield two differentiations to the weight function <math>v</math> while retaining two derivatives of the dependent variable, <math>w</math>; the result is that the differentiation is distributed equally between the weight function <math>v</math> and the dependent variable <math>w</math>. Because of the two integration by parts, there appear two boundary expressions (see Example 2.4.2), which are to be evaluated at the two boundary points</p>
+</div>

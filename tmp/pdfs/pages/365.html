@@ -1,0 +1,38 @@
+<div data-bbox="104 68 487 84" data-label="Page-Header">354 AN INTRODUCTION TO THE ENTITE ELEMENT METHOD</div>
+<div data-bbox="128 122 246 138" data-label="Section-Header"><b>Example 7.1.1</b></div>
+<div data-bbox="128 147 833 181" data-label="Text">
+<p>We wish to evaluate the following integrals using the Newton-Cotes and Gauss-Legendre quadratures:</p>
+</div>
+<div data-bbox="235 187 726 226" data-label="Equation-Block">
+<math display="block">K_{12} = \int_{x_a}^{x_b} (x_0 + x) \frac{d\psi_1}{dx} \frac{d\psi_2}{dx} dx, \quad G_{12} = \int_{x_a}^{x_b} (x_0 + x) \psi_1 \psi_2 dx</math>
+</div>
+<div data-bbox="128 234 480 250" data-label="Text">
+<p>where <math>\psi_1</math> are the linear interpolation functions</p>
+</div>
+<div data-bbox="267 257 692 292" data-label="Equation-Block">
+<math display="block">\psi_1 = \frac{x - x_a}{x_b - x_a} = \frac{1}{2}(1 - \xi), \quad \psi_2 = \frac{x_b - x}{x_b - x_a} = \frac{1}{2}(1 + \xi)</math>
+</div>
+<div data-bbox="128 299 283 314" data-label="Text">
+<p>and <math>x_0</math> is a constant.</p>
+</div>
+<div data-bbox="128 314 833 397" data-label="Text">
+<p>Note that the integrand <math>F(x)</math> in the integral of <math>K_{12}</math> is a linear polynomial (i.e., the degree is <math>r = 1</math>). Hence, we expect the one-point Newton-Cotes or Gauss-Legendre quadrature to yield the exact value of <math>K_{12}</math>. On the other hand, the integrand of <math>G_{12}</math> is a cubic polynomial (i.e., the degree is <math>r = 3</math>). Hence, we expect the three-point Newton-Cotes or two-point Gauss-Legendre quadrature to yield the exact value of <math>G_{12}</math>. The exact values are</p>
+</div>
+<div data-bbox="196 408 766 446" data-label="Equation-Block">
+<math display="block">K_{12} = -\frac{1}{x_b - x_a} \left[ x_0 + \frac{1}{2}(x_b + x_a) \right], \quad G_{12} = \frac{x_b - x_a}{6} \left[ x_0 + \frac{1}{2}(x_b + x_a) \right]</math>
+</div>
+<div data-bbox="128 457 833 473" data-label="Text">
+<p><i>Newton-Cotes Quadrature:</i> For various number of base points <math>r</math>, we have the following results:</p>
+</div>
+<div data-bbox="128 483 340 500" data-label="Equation-Block">
+<math display="block">r = 1, [x_1 = 0.5(x_a + x_b)]:</math>
+</div>
+<div data-bbox="186 508 777 709" data-label="Equation-Block">
+<math display="block">\begin{aligned} K_{12} &amp;= \int_{x_a}^{x_b} (x_0 + x) \frac{d\psi_1}{dx} \frac{d\psi_2}{dx} dx = \int_{x_a}^{x_b} (x_0 + x) \left( -\frac{1}{x_b - x_a} \right) \left( \frac{1}{x_b - x_a} \right) dx \\ &amp;= (x_b - x_a) \left[ -\frac{1}{(x_b - x_a)^2} (x_0 + x_1) \right] = -\frac{1}{x_b - x_a} \left[ x_0 + \frac{1}{2}(x_b + x_a) \right] \\ G_{12} &amp;= \int_{x_a}^{x_b} (x_0 + x) \psi_1 \psi_2 dx = \int_{x_a}^{x_b} (x_0 + x) \left( \frac{x - x_a}{x_b - x_a} \right) \left( \frac{x_b - x}{x_b - x_a} \right) dx \\ &amp;= (x_b - x_a)(x_0 + x_1) \left( \frac{x_1 - x_a}{x_b - x_a} \right) \left( \frac{x_b - x_1}{x_b - x_a} \right) \\ &amp;= \frac{x_b - x_a}{4} \left[ x_0 + \frac{1}{2}(x_b + x_a) \right] \end{aligned}</math>
+</div>
+<div data-bbox="128 719 329 734" data-label="Equation-Block">
+<math display="block">r = 2, [x_1 = x_a, x_2 = x_b]:</math>
+</div>
+<div data-bbox="217 744 744 900" data-label="Equation-Block">
+<math display="block">\begin{aligned} K_{12} &amp;= -\frac{1}{2(x_b - x_a)} [(x_0 + x_1) + (x_0 + x_2)] \\ &amp;= -\frac{1}{2(x_b - x_a)} (2x_0 + x_a + x_b) = -\frac{1}{x_b - x_a} \left[ x_0 + \frac{1}{2}(x_b + x_a) \right] \\ G_{12} &amp;= \frac{x_b - x_a}{2} \left[ (x_0 + x_1) \left( \frac{x_1 - x_a}{x_b - x_a} \right) \left( \frac{x_b - x_1}{x_b - x_a} \right) \right. \\ &amp;\quad \left. + (x_0 + x_2) \left( \frac{x_2 - x_a}{x_b - x_a} \right) \left( \frac{x_b - x_2}{x_b - x_a} \right) \right] = 0 \end{aligned}</math>
+</div>

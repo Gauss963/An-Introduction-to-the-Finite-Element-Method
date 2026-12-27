@@ -1,0 +1,28 @@
+<div data-bbox="125 71 510 90" data-label="Page-Header">
+<p>344 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="270 110 727 518" data-label="Figure"><img/></div>
+<div data-bbox="117 528 877 564" data-label="Caption">
+<p><b>Figure 7.1.1</b> Approximate evaluation of an integral using the trapezoidal rule (a) two-point formula and (b) three-point formula.</p>
+</div>
+<div data-bbox="115 609 877 682" data-label="Text">
+<p>Thus, the value of the integral is given by the area of a trapezoid used to approximate the area under the function <math>F(x)</math> (see Fig. 7.1.1). Equation (7.1.3) is known as the <i>trapezoidal rule</i> of numerical integration. If we use the Lagrange quadratic interpolation of <math>F(x)</math>, we obtain</p>
+</div>
+<div data-bbox="139 685 874 721" data-label="Equation-Block">
+<math display="block">I = \frac{1}{6}h(F_1 + 4F_2 + F_3), \quad F_1 = F(x_a), \quad F_2 = F(x_a + 0.5h), \quad F_3 = F(x_b) \quad (7.1.4)</math>
+</div>
+<div data-bbox="115 726 491 745" data-label="Text">
+<p>which is known as <i>Simpson's one-third rule</i>.</p>
+</div>
+<div data-bbox="115 744 872 781" data-label="Text">
+<p>Equations (7.1.3) and (7.1.4) represent forms of numerical quadrature formulae. In general, a quadrature formula has the form</p>
+</div>
+<div data-bbox="346 788 872 833" data-label="Equation-Block">
+<math display="block">I = \int_{x_a}^{x_b} F(x) \, dx \approx \sum_{i=1}^r F(x_i) W_i \quad (7.1.5)</math>
+</div>
+<div data-bbox="112 836 872 908" data-label="Text">
+<p>where <math>x_i</math> are called the <i>quadrature points</i> and <math>W_i</math> are the <i>quadrature weights</i>. These formulae require functional evaluations, multiplications, and additions to obtain the numerical value of the integral. They yield exact values of the integral whenever <math>F(x)</math> is a polynomial of order <math>r - 1</math>.</p>
+</div>
+<div data-bbox="112 909 871 968" data-label="Text">
+<p>In this section, we describe several numerical integration techniques and formulations in which the geometry as well as the dependent variables are approximated using different degrees of polynomials. We begin with the discussion of a local coordinate system.</p>
+</div>

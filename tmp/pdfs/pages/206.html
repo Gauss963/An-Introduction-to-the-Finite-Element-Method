@@ -1,0 +1,29 @@
+<div data-bbox="109 60 493 76" data-label="Page-Header">194 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="109 96 358 114" data-label="Section-Header">
+<h2>4.6 PLANE TRUSSES</h2>
+</div>
+<div data-bbox="109 125 279 141" data-label="Section-Header">
+<h3>4.6.1 Introduction</h3>
+</div>
+<div data-bbox="109 152 866 298" data-label="Text">
+<p>Consider a structure consisting of several bar elements connected to each other by pins, as shown in Figure 4.6.1. The members may rotate freely about the axis of the pin. Consequently, each member carries only axial forces. The planar structure with pin-connected members (i.e., all members lie in the same plane) is called a <i>plane truss</i>. Since each member is oriented differently with respect to a global coordinate system <math>(x, y)</math>, it is necessary to transform the force displacement relations that were derived in element coordinate system <math>(\bar{x}, \bar{y})</math> to the global coordinate system <math>(x, y)</math> so that the structure stiffness can be assembled from the element stiffness referred to the same global coordinate system.</p>
+</div>
+<div data-bbox="109 335 347 351" data-label="Section-Header">
+<h3>4.6.2 Basic Truss Element</h3>
+</div>
+<div data-bbox="109 362 864 473" data-label="Text">
+<p>First, we consider a uniform bar element with constant <math>EA</math> and oriented at an angle <math>\theta_e</math>, measured counterclockwise, from the positive <math>x</math>-axis. If the member coordinate system <math>(\bar{x}_e, \bar{y}_e)</math> is taken as shown in Figure 4.6.2(a), and <math>(\bar{u}_e^c, \bar{v}_e^c)</math> and <math>(\bar{F}_e^c, 0)</math> denote the displacements and forces at node <math>i</math> with respect to the member coordinate system <math>(\bar{x}_e, \bar{y}_e)</math>, respectively, the element equations (4.5.11a) can be expressed as (we now use the notation <math>\bar{Q}_i^e + \bar{F}_i^e = \bar{F}_i^e</math>)</p>
+</div>
+<div data-bbox="176 482 863 570" data-label="Equation-Block">
+<math display="block">\frac{E_e A_e}{h_e} \begin{bmatrix} 1 &amp; 0 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ -1 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix} \begin{bmatrix} \bar{u}_1^e \\ \bar{v}_1^e \\ \bar{u}_2^e \\ \bar{v}_2^e \end{bmatrix} = \begin{bmatrix} \bar{F}_1^e \\ 0 \\ \bar{F}_2^e \\ 0 \end{bmatrix} \quad \text{or} \quad [\bar{K}^e]\{\bar{\Delta}^e\} = \{\bar{F}^e\} \quad (4.6.1)</math>
+</div>
+<div data-bbox="109 582 863 637" data-label="Text">
+<p>We wish to write the force-deflection relations (4.6.1) in terms of the corresponding global displacements and forces. Toward this end, we first write the transformation relations between the two sets of coordinate systems <math>(x, y)</math> and <math>(\bar{x}_e, \bar{y}_e)</math> (see Fig. 4.6.2)</p>
+</div>
+<div data-bbox="256 646 713 691" data-label="Equation-Block">
+<math display="block">\begin{aligned} \bar{x}_e &amp;= x \cos \theta_e + y \sin \theta_e, &amp; \bar{y}_e &amp;= -x \sin \theta_e + y \cos \theta_e \\ x &amp;= \bar{x}_e \cos \theta_e - \bar{y}_e \sin \theta_e, &amp; y &amp;= \bar{x}_e \sin \theta_e + \bar{y}_e \cos \theta_e \end{aligned}</math>
+</div>
+<div data-bbox="304 728 662 903" data-label="Image"><img/></div>
+<div data-bbox="343 917 626 934" data-label="Caption">
+<p>Figure 4.6.1 A plane truss structure.</p>
+</div>

@@ -1,0 +1,67 @@
+<div data-bbox="147 58 522 74" data-label="Page-Header">94 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="147 93 903 129" data-label="Text">
+<p>Comparison of (2.5.60a) with (2.5.56b) shows that <math>\psi_i = \partial R / \partial c_i</math>. If <math>A</math> is a linear operator, <math>\psi_i = A(\phi_i)</math>, and (2.5.60a) becomes</p>
+</div>
+<div data-bbox="287 137 764 183" data-label="Equation-Block">
+<math display="block">\sum_{j=1}^N \left[ \int_{\Omega} A(\phi_i) A(\phi_j) d\mathbf{x} \right] c_j = \int_{\Omega} A(\phi_i) [f - A(\phi_0)] d\mathbf{x}</math>
+</div>
+<div data-bbox="147 188 170 203" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="491 214 903 231" data-label="Equation-Block">
+<math display="block">\mathbf{Ac} = \mathbf{F} \quad (2.5.60b)</math>
+</div>
+<div data-bbox="147 242 202 257" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="289 262 903 298" data-label="Equation-Block">
+<math display="block">A_{ij} = \int_{\Omega} A(\phi_i) A(\phi_j) d\mathbf{x}, \quad F_i = A(\phi_i) [f - A(\phi_0)] d\mathbf{x} \quad (2.5.60c)</math>
+</div>
+<div data-bbox="147 303 903 340" data-label="Text">
+<p>Note that the coefficient matrix <math>A_{ij}</math> is symmetric, but it involves the same order of differentiation as in the governing differential equation <math>A(u) - f = 0</math>.</p>
+</div>
+<div data-bbox="147 357 903 413" data-label="Text">
+<p><b>The Collocation Method.</b> In the collocation method, we seek an approximate solution <math>U_N</math> to (2.5.52) in the form of (2.5.55) by requiring the residual to vanish identically at <math>N</math> selected points <math>\mathbf{x}^i = (x^i, y^i, z^i)</math> (<math>i = 1, 2, \dots, N</math>) in the domain <math>\Omega</math></p>
+</div>
+<div data-bbox="385 420 903 440" data-label="Equation-Block">
+<math display="block">R(\mathbf{x}^i, c_j) = 0 \quad (i = 1, 2, \dots, N) \quad (2.5.61)</math>
+</div>
+<div data-bbox="147 449 903 521" data-label="Text">
+<p>The selection of the points <math>\mathbf{x}^i</math> is crucial in obtaining a well-conditioned system of equations and ultimately in obtaining an accurate solution. The collocation method can be shown to be a special case of (2.5.56b) with <math>\psi_i = \delta(\mathbf{x} - \mathbf{x}^i)</math>, where <math>\delta(\mathbf{x})</math> is the Dirac delta function, which is defined by</p>
+</div>
+<div data-bbox="404 526 903 564" data-label="Equation-Block">
+<math display="block">\int_{\Omega} f(\mathbf{x}) \delta(\mathbf{x} - \xi) d\mathbf{x} = f(\xi) \quad (2.5.62)</math>
+</div>
+<div data-bbox="147 570 893 588" data-label="Text">
+<p>With this choice of weight functions, the weighted-residual statement (2.5.56b) becomes</p>
+</div>
+<div data-bbox="403 594 647 631" data-label="Equation-Block">
+<math display="block">\int_{\Omega} \delta(\mathbf{x} - \mathbf{x}^i) R(\mathbf{x}, c_j) d\mathbf{x} = 0</math>
+</div>
+<div data-bbox="147 635 170 649" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="468 659 903 678" data-label="Equation-Block">
+<math display="block">R(\mathbf{x}^i, c_j) = 0 \quad (2.5.63)</math>
+</div>
+<div data-bbox="147 687 903 705" data-label="Text">
+<p>We consider an example to illustrate the use of various types of weighted-residual methods.</p>
+</div>
+<div data-bbox="172 753 292 769" data-label="Section-Header">
+<h3>Example 2.5.5</h3>
+</div>
+<div data-bbox="172 778 828 795" data-label="Text">
+<p>Consider the differential equation (see Example 2.5.1 with Set 2 boundary conditions):</p>
+</div>
+<div data-bbox="352 804 879 837" data-label="Equation-Block">
+<math display="block">-\frac{d^2 u}{dx^2} - u + x^2 = 0, \quad u(0) = 0, \quad u'(1) = 1 \quad (2.5.64)</math>
+</div>
+<div data-bbox="172 845 797 862" data-label="Text">
+<p>For a weighted-residual method, <math>\phi_0</math> and <math>\phi_i</math> should satisfy the following conditions:</p>
+</div>
+<div data-bbox="183 871 647 889" data-label="Equation-Block">
+<math display="block">\phi_0(0) = 0, \quad \phi_0'(1) = 1 \quad (\text{satisfy actual boundary conditions})</math>
+</div>
+<div data-bbox="183 888 867 906" data-label="Equation-Block">
+<math display="block">\phi_i(0) = 0, \quad \phi_i'(1) = 0 \quad (\text{satisfy homogeneous form of the specified boundary conditions})</math>
+</div>

@@ -1,0 +1,32 @@
+<div data-bbox="230 38 863 51" data-label="Page-Header">CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS</div>
+<div data-bbox="877 36 903 51" data-label="Page-Header">91</div>
+<div data-bbox="149 69 518 88" data-label="Section-Header">
+<h3>2.5.5 The Method of Weighted Residuals</h3>
+</div>
+<div data-bbox="149 98 904 207" data-label="Text">
+<p>As noted in Section 2.4.2, one can always write the weighted-integral form of a differential equation, whether the equation is linear or nonlinear (in the dependent variables). The weak form can be developed if the equations are second-order or higher, even if they are nonlinear. However, it is not always possible to construct a functional <math>I(u)</math> whose first variation is equal to the variational form, <math>\delta I = B(\delta u, u) - I(\delta u) = 0</math>. The Ritz method can be applied to all problems, including nonlinear problems, that have weak forms.</p>
+</div>
+<div data-bbox="149 207 904 352" data-label="Text">
+<p>The weighted-residual method is a generalization of the Ritz method in that the weight functions can be chosen from an independent set of functions, and it requires only the weighted-integral form to determine the parameters. Since the latter form does not include any of the specified boundary conditions of the problem, the approximation functions must be selected such that the approximate solution satisfies both the natural and essential boundary conditions. In addition, the weight functions can be selected independently of the approximation functions, but are required to be linearly independent (so that the resulting algebraic equations are linearly independent).</p>
+</div>
+<div data-bbox="147 352 904 462" data-label="Text">
+<p>We discuss the general method of weighted residuals first, and then consider certain special cases that are known by specific names (e.g., the Galerkin method, the collocation method, the least-squares method, and so on). Although a limited use of the weighted-residual method is made in this book (see Chapter 14), it is informative to have a knowledge of this class of methods for use in the formulation of certain nonlinear problems and non-self-adjoint problems (i.e., which do not admit a functional formulation).</p>
+</div>
+<div data-bbox="147 462 904 497" data-label="Text">
+<p>The method of weighted residuals can be described in its generality by considering the operator equation</p>
+</div>
+<div data-bbox="443 511 903 529" data-label="Equation-Block">
+<math display="block">A(u) = f \quad \text{in} \quad \Omega \quad (2.5.52)</math>
+</div>
+<div data-bbox="147 541 903 595" data-label="Text">
+<p>where <math>A</math> is an operator (linear or nonlinear), often a differential operator, acting on the dependent variable <math>u</math>, and <math>f</math> is a known function of the independent variables. Some examples of such operators are given below.</p>
+</div>
+<div data-bbox="294 605 903 843" data-label="Equation-Block">
+<math display="block">\begin{aligned} (1) \quad A(u) &amp;= -\frac{d}{dx} \left( a \frac{du}{dx} \right) + cu \\ (2) \quad A(u) &amp;= \frac{d^2}{dx^2} \left( b \frac{d^2u}{dx^2} \right) \\ (3) \quad A(u) &amp;= - \left[ \frac{\partial}{\partial x} \left( k, \frac{\partial u}{\partial x} \right) + \frac{\partial}{\partial y} \left( k, \frac{\partial u}{\partial y} \right) \right] \\ (4) \quad A(u) &amp;= -\frac{d}{dx} \left( u \frac{du}{dx} \right) \\ (5) \quad A(u, v) &amp;= u \frac{\partial u}{\partial x} + v \frac{\partial u}{\partial y} + \frac{\partial^2 u}{\partial x^2} + \frac{\partial}{\partial y} \left( \frac{\partial u}{\partial y} + \frac{\partial v}{\partial x} \right) \end{aligned} \quad (2.5.53)</math>
+</div>
+<div data-bbox="174 852 797 870" data-label="Text">
+<p>For an operator <math>A</math> to be <i>linear</i> in its arguments, it must satisfy the relation</p>
+</div>
+<div data-bbox="388 882 903 900" data-label="Equation-Block">
+<math display="block">A(\alpha u + \beta v) = \alpha A(u) + \beta A(v) \quad (2.5.54)</math>
+</div>

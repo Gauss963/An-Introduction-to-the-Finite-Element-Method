@@ -1,0 +1,45 @@
+<div data-bbox="135 51 520 68" data-label="Page-Header">
+    212 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="134 88 892 165" data-label="Text">
+<p>where <math>\Delta^1</math> and <math>\Delta^2</math> denote vectors of the global displacement components ahead and behind (in terms of numbering) the constrained displacement degrees of freedom <math>\mathbf{u}_c</math> in the mesh. We also note that the transformed displacement vector <math>\hat{\Delta}</math> contains the global displacement vectors <math>\Delta^1</math> and <math>\Delta^2</math> and the local (constrained) displacement vector <math>\hat{\mathbf{u}}_c</math>.</p>
+</div>
+<div data-bbox="134 164 892 199" data-label="Text">
+<p>The remaining steps of the procedure are the same as that described in Sections 4.6.2 and 4.6.3. Thus, we obtain</p>
+</div>
+<div data-bbox="471 211 890 233" data-label="Equation-Block">
+<math display="block">\hat{\mathbf{K}}\hat{\Delta} = \hat{\mathbf{F}} \quad (4.6.54)</math>
+</div>
+<div data-bbox="132 241 890 282" data-label="Text">
+<p>where the transformed global stiffness matrix <math>\hat{\mathbf{K}}</math> and global force vector <math>\hat{\mathbf{F}}</math> are known in terms of the assembled global stiffness matrix <math>\mathbf{K}</math> and force vector <math>\mathbf{F}</math> as [see Eq. (4.6.7)]</p>
+</div>
+<div data-bbox="407 289 890 312" data-label="Equation-Block">
+<math display="block">\hat{\mathbf{K}} = \mathbf{T}^T \mathbf{K} \mathbf{T}, \quad \hat{\mathbf{F}} = \mathbf{T}^T \mathbf{F} \quad (4.6.55)</math>
+</div>
+<div data-bbox="132 320 889 377" data-label="Text">
+<p>Since the constrained displacements are a part of the global system of equations, we may impose the boundary conditions on them directly (such as <math>\hat{u}_n = 0</math> at an inclined roller support, where <math>n</math> denotes the coordinate normal to the roller).</p>
+</div>
+<div data-bbox="130 376 887 466" data-label="Text">
+<p>In summary, we may introduce a transformation of the displacements that facilitates the imposition of boundary conditions or inclusion of constraints on the displacements. Once the transformation <math>\mathbf{T}</math> is identified, we may use Eq. (4.6.7) or (4.6.55) to obtain the modified equations that have the desired effect. We revisit the problems of Examples 4.6.3 and 4.6.4 to illustrate the ideas described here.</p>
+</div>
+<div data-bbox="153 521 273 537" data-label="Section-Header">
+<h3>Example 4.6.5</h3>
+</div>
+<div data-bbox="153 548 860 581" data-label="Text">
+<p>As an example to illustrate the direct approach, consider the structure shown in Fig. 4.6.6(d). The assembled equations are</p>
+</div>
+<div data-bbox="198 593 860 678" data-label="Equation-Block">
+<math display="block">10^3 \begin{bmatrix} 116.67 &amp; 0 &amp; -116.67 &amp; 0 \\ 0 &amp; 300.00 &amp; 0 &amp; -300.00 \\ -116.67 &amp; 0 &amp; 116.67 &amp; 0 \\ 0 &amp; -300.00 &amp; 0 &amp; 300.00 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \end{bmatrix} = \begin{bmatrix} Q_1^1 \\ Q_2^1 \\ Q_3^1 \\ Q_4^1 \end{bmatrix} \quad (4.6.56)</math>
+</div>
+<div data-bbox="151 687 650 707" data-label="Text">
+<p>The geometric constraint between the displacements <math>U_1</math> and <math>U_3</math> is</p>
+</div>
+<div data-bbox="404 715 860 750" data-label="Equation-Block">
+<math display="block">\frac{U_1}{0.3} = \frac{U_2}{0.5} \rightarrow U_1 = 0.6U_2 \quad (4.6.57)</math>
+</div>
+<div data-bbox="150 759 857 795" data-label="Text">
+<p>In this case, we can introduce a transformation <math>\mathbf{T}</math> between <math>(U_1, U_2, U_3, U_4)</math> and <math>(U_2, U_3, U_4)</math> (i.e., eliminate <math>U_1</math> by means of the constraint equation <math>U_1 = 0.6U_2</math>) as</p>
+</div>
+<div data-bbox="314 806 692 886" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \end{bmatrix} = \begin{bmatrix} 0.6 &amp; 0.0 &amp; 0.0 \\ 1.0 &amp; 0.0 &amp; 0.0 \\ 0.0 &amp; 1.0 &amp; 0.0 \\ 0.0 &amp; 0.0 &amp; 1.0 \end{bmatrix} \begin{bmatrix} U_2 \\ U_3 \\ U_4 \end{bmatrix} \quad \text{or } \Delta = \mathbf{T}\hat{\Delta}</math>
+</div>

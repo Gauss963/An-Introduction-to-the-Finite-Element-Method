@@ -1,0 +1,29 @@
+<div data-bbox="637 58 900 71" data-label="Page-Header">CHAPTER 5: BEAMS AND FRAMES 241</div>
+<div data-bbox="294 88 746 314" data-label="Figure"><img/></div>
+<div data-bbox="312 327 723 346" data-label="Caption">
+<p>Figure 5.2.6 Finite element solution over an element.</p>
+</div>
+<div data-bbox="137 377 897 487" data-label="Text">
+<p>unknowns at each of the two nodes or add additional nodes with the two degrees of freedom (<math>w</math>, <math>-dw/dx</math>). For example, if we add <math>d^2w/dx^2</math> as the primary unknown at each of the two nodes or add a third node with <math>(w, -dw/dx)</math> at each node, there will be a total of six conditions, and a fifth-order polynomial is required to interpolate the end conditions (see Problems 5.4 and 5.5). However, interelement continuity of <math>d^2w/dx^2</math> (curvature) is not required by the weak form (5.2.4).</p>
+</div>
+<div data-bbox="135 505 895 615" data-label="Text">
+<p><b>Finite Element Model.</b> The finite element model of the Euler-Bernoulli beam is obtained by substituting the finite element interpolation (5.2.10) for <math>w</math> and the <math>\phi_i^e</math> for the weight function <math>v</math> into the weak form (5.2.4). Since there are four nodal variables <math>\Delta_i^e</math>, four different choices are used for <math>v</math>: <math>v = \phi_1^e</math>, <math>\phi_2^e</math>, <math>\phi_3^e</math>, and <math>\phi_4^e</math>, allowing us to obtain a set of four algebraic equations. The <math>i</math>th algebraic equation of the finite element model is (for <math>v = \phi_i^e</math>)</p>
+</div>
+<div data-bbox="187 624 890 702" data-label="Equation-Block">
+<math display="block">0 = \sum_{j=1}^4 \left[ \int_{x_i}^{x_{i+1}} \left( EI \frac{d^2\phi_i^e}{dx^2} \frac{d^2\phi_j^e}{dx^2} + c_f \phi_i^e \phi_j^e \right) dx \right] u_j^e - \int_{x_i}^{x_{i+1}} \phi_i^e q dx - Q_i^e \quad (5.2.15a)</math>
+</div>
+<div data-bbox="133 706 156 721" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="322 728 890 775" data-label="Equation-Block">
+<math display="block">\sum_{j=1}^4 K_{ij}^e \Delta_j^e - F_i^e = 0 \text{ or } [K^e][\Delta^e] = \{F^e\} \quad (5.2.15b)</math>
+</div>
+<div data-bbox="132 788 187 804" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="314 811 887 859" data-label="Equation-Block">
+<math display="block">K_{ij}^e = \int_{x_i}^{x_{i+1}} \left( EI \frac{d^2\phi_i^e}{dx^2} \frac{d^2\phi_j^e}{dx^2} + c_f \phi_i^e \phi_j^e \right) dx \quad (5.2.16a)</math>
+</div>
+<div data-bbox="318 868 887 909" data-label="Equation-Block">
+<math display="block">F_i^e = \int_{x_i}^{x_{i+1}} \phi_i^e q dx + Q_i^e \quad (5.2.16b)</math>
+</div>

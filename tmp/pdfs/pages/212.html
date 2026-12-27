@@ -1,0 +1,43 @@
+<div data-bbox="93 65 487 81" data-label="Page-Header">200 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="119 117 843 136" data-label="Text">
+<p>and the element displacements <math>(\vec{u}_1^\epsilon, \vec{u}_2^\epsilon)</math> are determined from the transformation relation (4.6.3a)</p>
+</div>
+<div data-bbox="218 149 843 237" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} \vec{u}_1^\epsilon \\ \vec{v}_1^\epsilon \\ \vec{u}_2^\epsilon \\ \vec{v}_2^\epsilon \end{bmatrix} = \begin{bmatrix} \cos \theta_\epsilon &amp; \sin \theta_\epsilon &amp; 0 &amp; 0 \\ -\sin \theta_\epsilon &amp; \cos \theta_\epsilon &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; \cos \theta_\epsilon &amp; \sin \theta_\epsilon \\ 0 &amp; 0 &amp; -\sin \theta_\epsilon &amp; \cos \theta_\epsilon \end{bmatrix} \begin{bmatrix} u_1^\epsilon \\ v_1^\epsilon \\ u_2^\epsilon \\ v_2^\epsilon \end{bmatrix} \quad (4.6.24)</math>
+</div>
+<div data-bbox="119 251 446 269" data-label="Text">
+<p>By definition [see Eqs. (4.6.14)], we have</p>
+</div>
+<div data-bbox="261 280 843 344" data-label="Equation-Block">
+<math display="block">\begin{aligned} u_1^\epsilon &amp;= v_1^\epsilon = u_2^\epsilon = v_2^\epsilon = 0, &amp; u_2^\epsilon &amp;= v_1^\epsilon = u_1^\epsilon = v_1^\epsilon = 0 \\ u_2^\epsilon &amp;= u_3^\epsilon = U_3 = (3 + 2\sqrt{2}) \frac{PL}{EA}, &amp; v_2^\epsilon &amp;= v_2^\epsilon = V_3 = -\frac{3PL}{EA} \end{aligned} \quad (4.6.25)</math>
+</div>
+<div data-bbox="119 356 392 374" data-label="Text">
+<p>Hence, Eqs. (4.6.22)–(4.6.25) give</p>
+</div>
+<div data-bbox="407 386 843 420" data-label="Equation-Block">
+<math display="block">\sigma^\epsilon = \frac{E_\epsilon}{h_\epsilon} (\vec{u}_2^\epsilon - \vec{u}_1^\epsilon) \quad (4.6.26)</math>
+</div>
+<div data-bbox="277 440 843 607" data-label="Equation-Block">
+<math display="block">\begin{aligned} \vec{u}_1^\epsilon &amp;= u_1^\epsilon \cos \theta_1 + v_1^\epsilon \sin \theta_1 = 0 \\ \vec{u}_2^\epsilon &amp;= u_2^\epsilon \cos \theta_2 + v_2^\epsilon \sin \theta_2 = 0 \\ \vec{u}_3^\epsilon &amp;= u_3^\epsilon \cos \theta_3 + v_3^\epsilon \sin \theta_3 = 0 \\ \vec{u}_2^\epsilon &amp;= U_3 \cos \theta_2 + V_3 \sin \theta_2 = V_3 = -\frac{3PL}{EA} \\ \vec{u}_1^\epsilon &amp;= u_1^\epsilon \cos \theta_1 + v_1^\epsilon \sin \theta_1 = 0 \\ \vec{u}_2^\epsilon &amp;= U_3 \cos \theta_3 + V_3 \sin \theta_3 = \frac{1}{\sqrt{2}} (U_3 + V_3) = \frac{2PL}{EA} \end{aligned} \quad (4.6.27)</math>
+</div>
+<div data-bbox="119 621 347 638" data-label="Text">
+<p>Thus, the member forces are</p>
+</div>
+<div data-bbox="210 649 843 671" data-label="Equation-Block">
+<math display="block">\vec{P}_1^1 = -\vec{P}_2^1 = 0, \quad \vec{P}_1^2 = -\vec{P}_2^2 = 3P, \quad \vec{P}_1^3 = -\vec{P}_2^3 = -\sqrt{2}P \quad (4.6.28)</math>
+</div>
+<div data-bbox="119 688 416 704" data-label="Text">
+<p>The axial stresses in the members are</p>
+</div>
+<div data-bbox="327 714 843 747" data-label="Equation-Block">
+<math display="block">\sigma^{(1)} = 0, \quad \sigma^{(2)} = -\frac{3P}{A}, \quad \sigma^{(3)} = \sqrt{2} \frac{P}{A} \quad (4.6.29)</math>
+</div>
+<div data-bbox="119 775 540 793" data-label="Section-Header">
+<h3>Interpretation and Verification of the Results</h3>
+</div>
+<div data-bbox="119 801 850 886" data-label="Text">
+<p>An examination of the structure and the sense of loads applied indicate that the displacements <math>(U_3, V_3)</math> are qualitatively correct (positive <math>U_3</math> and negative <math>V_3</math>). Also, the geometry of the structure indicates that it has relatively more stiffness in the vertical direction (member 2 takes much of the load directly) compared to the horizontal direction, which explains the relatively large displacement in the horizontal direction.</p>
+</div>
+<div data-bbox="119 885 850 920" data-label="Text">
+<p>The forces in Eq. (4.6.21) can be verified by applying the method of sections to the free-body-diagram in Figure 4.6.3(b). Sections AA, BB, and CC (see Figure 4.6.4) yield</p>
+</div>

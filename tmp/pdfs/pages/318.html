@@ -1,0 +1,67 @@
+<div data-bbox="466 41 890 54" data-label="Page-Header">CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS 307</div>
+<div data-bbox="162 92 866 125" data-label="Text">
+<p>The specified displacement and force degrees of freedom are <math>W_1 = 0</math>, <math>\Theta_1 = 0</math>, <math>Q_3 = 0</math>, and <math>Q_4 = 0</math>. Hence, the condensed equations are</p>
+</div>
+<div data-bbox="193 133 829 171" data-label="Equation-Block">
+<math display="block">\left( \frac{2EI}{L^3} \begin{bmatrix} 6 &amp; 3L \\ 3L &amp; 2L^2 \end{bmatrix} - \omega^2 \frac{\rho AL}{420} \begin{bmatrix} 156 &amp; 22L \\ 22L &amp; 4L^2 \end{bmatrix} - \omega^2 \frac{\rho I}{30L} \begin{bmatrix} 36 &amp; 3L \\ 3L &amp; 4L^2 \end{bmatrix} \right) \begin{bmatrix} W_2 \\ \Theta_2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}</math>
+</div>
+<div data-bbox="162 179 866 211" data-label="Text">
+<p>Setting the determinant of the coefficient matrix in the above equation to zero, we obtain a quadratic characteristic equation in <math>\omega^2</math>.</p>
+</div>
+<div data-bbox="162 213 866 243" data-label="Text">
+<p>First, consider the case in which the rotary inertia is neglected. The characteristic equation for this case is</p>
+</div>
+<div data-bbox="354 248 668 281" data-label="Equation-Block">
+<math display="block">15120 - 1224\lambda + \lambda^2 = 0, \quad \lambda = \frac{\rho AL^4}{EI} \omega^2</math>
+</div>
+<div data-bbox="162 284 281 298" data-label="Text">
+<p>whose roots are</p>
+</div>
+<div data-bbox="232 303 789 344" data-label="Equation-Block">
+<math display="block">\lambda_1 = 12.48 \quad \lambda_2 = 1211.52, \quad \text{or} \quad \omega_1 = \frac{3.5327}{L^2} \sqrt{\frac{EI}{\rho A}}, \quad \omega_2 = \frac{34.8069}{L^2} \sqrt{\frac{EI}{\rho A}}</math>
+</div>
+<div data-bbox="162 352 866 385" data-label="Text">
+<p>The exact frequencies are <math>\bar{\omega}_1 = 3.5160</math> and <math>\bar{\omega}_2 = 22.0345</math>, where <math>\bar{\omega}_i = \omega_i(L^2\sqrt{\rho A/EI})</math>. The eigenvector components are computed from the first of the condensed equations</p>
+</div>
+<div data-bbox="349 390 673 424" data-label="Equation-Block">
+<math display="block">W_2^{(i)} = -L \left( \frac{1260 - 11\lambda_i}{420 - 13\lambda_i} \right) \Theta_2^{(i)}, \quad i = 1, 2</math>
+</div>
+<div data-bbox="162 429 370 444" data-label="Text">
+<p>Hence, the eigenvectors are</p>
+</div>
+<div data-bbox="317 454 703 493" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} W_2 \\ \Theta_2 \end{bmatrix}^{(1)} = \begin{bmatrix} 0.7259L \\ -1.0000 \end{bmatrix}, \quad \begin{bmatrix} W_2 \\ \Theta_2 \end{bmatrix}^{(2)} = \begin{bmatrix} 0.1312L \\ -1.0000 \end{bmatrix}</math>
+</div>
+<div data-bbox="162 503 866 536" data-label="Text">
+<p>For the case in which rotary inertia is not neglected, we write <math>\rho I = \rho A(H^2/12)</math> and take <math>H/L = 0.01</math>. The characteristic equation is</p>
+</div>
+<div data-bbox="337 542 683 575" data-label="Equation-Block">
+<math display="block">15112 - 1223.406\lambda + \lambda^2 = 0, \quad \lambda = \frac{\rho AL^4}{EI} \omega^2</math>
+</div>
+<div data-bbox="162 578 280 592" data-label="Text">
+<p>whose roots are</p>
+</div>
+<div data-bbox="217 597 800 639" data-label="Equation-Block">
+<math display="block">\lambda_1 = 12.4797, \quad \lambda_2 = 1210.926 \quad \text{or} \quad \omega_1 = \frac{3.5327}{L^2} \sqrt{\frac{EI}{\rho A}}, \quad \omega_2 = \frac{34.7984}{L^2} \sqrt{\frac{EI}{\rho A}}</math>
+</div>
+<div data-bbox="162 646 813 663" data-label="Text">
+<p>The exact frequencies are <math>\bar{\omega}_1 = 3.5158</math> and <math>\bar{\omega}_2 = 22.0226</math>, where <math>\bar{\omega}_i = \omega_i(L^2\sqrt{\rho A/EI})</math>.</p>
+</div>
+<div data-bbox="189 664 863 679" data-label="Text">
+<p>Next, we consider the one-element mesh of the Timoshenko beam element (RIE). We have</p>
+</div>
+<div data-bbox="170 687 849 758" data-label="Equation-Block">
+<math display="block">\left( \frac{2EI}{\mu_0 L^3} \begin{bmatrix} 6 &amp; -3L &amp; -6 &amp; -3L \\ -3L &amp; L^2 \Xi_1 &amp; 3L &amp; L^2 \Xi_2 \\ -6 &amp; 3L &amp; 6 &amp; 3L \\ -3L &amp; L^2 \Xi_2 &amp; 3L &amp; L^2 \Xi_1 \end{bmatrix} - \omega^2 \frac{\rho AL}{6} \begin{bmatrix} 2 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 2r &amp; 0 &amp; r \\ 1 &amp; 0 &amp; 2 &amp; 0 \\ 0 &amp; r &amp; 0 &amp; 2r \end{bmatrix} \right) \begin{bmatrix} W_1 \\ S_1 \\ W_2 \\ S_2 \end{bmatrix} = \begin{bmatrix} Q_1 \\ Q_2 \\ Q_3 \\ Q_4 \end{bmatrix}</math>
+</div>
+<div data-bbox="162 767 463 783" data-label="Text">
+<p>where <math>K_s = 5/6</math>, <math>r = I/A = H^2/12</math>, and</p>
+</div>
+<div data-bbox="220 793 799 828" data-label="Equation-Block">
+<math display="block">\Xi_1 = 1.5 + 6\Lambda, \quad \Xi_2 = 1.5 - 6\Lambda, \quad \Lambda = \frac{EI}{GAK_s L^2} = \frac{1 + v}{5} \frac{H^2}{L^2}, \quad \mu_0 = 12\Lambda</math>
+</div>
+<div data-bbox="162 837 863 869" data-label="Text">
+<p>The specified displacement and force degrees of freedom are <math>W_1 = 0</math>, <math>S_1 = 0</math>, <math>Q_3 = 0</math>, and <math>Q_4 = 0</math>; and the condensed equations are</p>
+</div>
+<div data-bbox="253 874 763 911" data-label="Equation-Block">
+<math display="block">\left( \frac{2EI}{\mu_0 L^3} \begin{bmatrix} 6 &amp; 3L \\ 3L &amp; L^2(1.5 + 6\Lambda) \end{bmatrix} - \omega^2 \frac{\rho AL}{6} \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 2r \end{bmatrix} \right) \begin{bmatrix} W_2 \\ S_2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}</math>
+</div>

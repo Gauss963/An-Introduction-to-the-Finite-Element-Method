@@ -1,0 +1,52 @@
+<div data-bbox="158 73 543 90" data-label="Page-Header">
+    162 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="172 113 899 257" data-label="Image"><img/></div>
+<div data-bbox="343 270 730 287" data-label="Caption">
+<p><b>Figure 4.2.5</b> Flow of viscous fluids through pipes.</p>
+</div>
+<div data-bbox="158 314 627 333" data-label="Text">
+<p>flow of viscous fluids through circular pipes is given by</p>
+</div>
+<div data-bbox="408 338 916 387" data-label="Equation-Block">
+<math display="block">v_x = -\frac{1}{4\mu} \frac{dP}{dx} \left[ 1 - \left( \frac{2r}{d} \right)^2 \right] \quad (4.2.13a)</math>
+</div>
+<div data-bbox="158 393 917 465" data-label="Text">
+<p>where <math>dP/dx</math> is the pressure gradient, <math>d</math> is the diameter of the pipe, and <math>\mu</math> is the viscosity of the fluid [see Fig. 4.2.5(a)]. The volume rate of flow, <math>Q</math>, is obtained by integrating <math>v_x</math> over the pipe cross section. Thus, the relationship between <math>Q</math> and the pressure gradient <math>dP/dx</math> is given by the equation</p>
+</div>
+<div data-bbox="464 472 916 511" data-label="Equation-Block">
+<math display="block">Q = -\frac{\pi d^4}{128\mu} \frac{dP}{dx} \quad (4.2.13b)</math>
+</div>
+<div data-bbox="158 522 901 540" data-label="Text">
+<p>The negative sign indicates that the flow is in the direction of negative pressure gradient.</p>
+</div>
+<div data-bbox="158 540 917 596" data-label="Text">
+<p>Equation (4.2.13b) can be used to develop a relationship between the nodal values of the volume rate of flow, <math>(Q_1^e, Q_2^e)</math> and the pressure, <math>(P_1^e, P_2^e)</math>, of a pipe element of length <math>h_e</math> and diameter <math>d_e</math>. The volume rate of flow entering node 1 is given by [see Fig. 4.2.5(b)]</p>
+</div>
+<div data-bbox="420 601 652 640" data-label="Equation-Block">
+<math display="block">Q_1^e = -\frac{\pi d_e^4}{128\mu h_e} (P_2^e - P_1^e)</math>
+</div>
+<div data-bbox="158 645 600 664" data-label="Text">
+<p>Similarly, the volume rate of flow entering node 2 is</p>
+</div>
+<div data-bbox="420 670 652 709" data-label="Equation-Block">
+<math display="block">Q_2^e = -\frac{\pi d_e^4}{128\mu h_e} (P_1^e - P_2^e)</math>
+</div>
+<div data-bbox="158 715 284 731" data-label="Text">
+<p>Thus, we have</p>
+</div>
+<div data-bbox="374 736 916 786" data-label="Equation-Block">
+<math display="block">\frac{\pi d^4}{128\mu h_e} \left[ \begin{array}{cc} 1 &amp; -1 \\ -1 &amp; 1 \end{array} \right] \left\{ \begin{array}{c} P_1^e \\ P_2^e \end{array} \right\} = \left\{ \begin{array}{c} Q_1^e \\ Q_2^e \end{array} \right\} \quad (4.2.14)</math>
+</div>
+<div data-bbox="158 792 916 829" data-label="Text">
+<p>The constant, <math>R_e = 128\mu h_e / \pi d_e^4</math> is called the <i>pipe resistance</i>, in analogy with the electrical resistance [see Eq. (4.2.11)].</p>
+</div>
+<div data-bbox="158 854 416 873" data-label="Section-Header">
+<h3>4.3 HEAT TRANSFER</h3>
+</div>
+<div data-bbox="158 884 407 901" data-label="Section-Header">
+<h4>4.3.1 Governing Equations</h4>
+</div>
+<div data-bbox="158 911 916 948" data-label="Text">
+<p>The equations governing conduction heat transfer were discussed in Example 1.2.2. Here we briefly-review the pertinent equations for our use.</p>
+</div>

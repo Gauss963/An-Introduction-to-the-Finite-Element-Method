@@ -1,0 +1,49 @@
+<div data-bbox="279 57 890 69" data-label="Page-Header">CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION. APPLICATIONS 189</div>
+<div data-bbox="261 108 767 190" data-label="Equation-Block">
+<math display="block">\begin{aligned} &amp;= \frac{E_e}{h_e^2} \left[ (c_1^*)^2 h_e + \frac{1}{3} (c_2^*)^2 (x_b^3 - x_a^3) + c_1^* c_2^* (x_b^2 - x_a^2) \right] \\ &amp;= \frac{E_e}{h_e} \left[ (c_1^*)^2 + \frac{1}{3} (c_2^*)^2 (x_b^2 + x_a^2 + x_a x_b) + c_1^* c_2^* (x_b + x_a) \right] = \frac{E_e A_e}{h_e} \end{aligned}</math>
+</div>
+<div data-bbox="159 207 863 242" data-label="Text">
+<p><math>K_{12}^* = K_{21}^* = -K_{11}^*</math> and <math>K_{22}^* = K_{11}^*</math>, where we have used the algebraic equalities, <math>a^2 - b^2 = (a - b)(a + b)</math> and <math>a^3 - b^3 = (a - b)(a^2 + b^2 + ab)</math> to simplify the expressions.</p>
+</div>
+<div data-bbox="159 241 863 276" data-label="Text">
+<p>For two linear elements of lengths <math>h_1 = 96</math> in. and <math>h_2 = 120</math> in., we have <math>c_1^1 = 1.5</math>, <math>c_2^1 = -0.5/96</math>, <math>c_1^2 = 1</math>, <math>c_2^2 = 0</math>, and the element stiffness matrices become</p>
+</div>
+<div data-bbox="267 291 750 392" data-label="Equation-Block">
+<math display="block">\begin{aligned} [K^1] &amp;= \frac{4.75}{96} \times 10^7 \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} = 10^4 \begin{bmatrix} 49.479 &amp; -49.479 \\ -49.479 &amp; 49.479 \end{bmatrix} \\ [K^2] &amp;= \frac{1}{120} \times 10^7 \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} = 10^4 \begin{bmatrix} 8.333 &amp; -8.333 \\ -8.333 &amp; 8.333 \end{bmatrix} \end{aligned}</math>
+</div>
+<div data-bbox="159 409 379 424" data-label="Text">
+<p>The assembled equations are</p>
+</div>
+<div data-bbox="274 439 750 501" data-label="Equation-Block">
+<math display="block">10^4 \begin{bmatrix} 49.479 &amp; -49.479 &amp; 0.000 \\ -49.479 &amp; 57.812 &amp; -8.333 \\ 0.000 &amp; -8.333 &amp; 8.333 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \end{bmatrix} = \begin{bmatrix} Q_1^1 \\ Q_2^1 + Q_3^1 \\ Q_3^2 \end{bmatrix}</math>
+</div>
+<div data-bbox="191 517 430 532" data-label="Text">
+<p>The boundary conditions imply</p>
+</div>
+<div data-bbox="374 547 649 566" data-label="Equation-Block">
+<math display="block">U_1 = 0, \quad Q_1^1 + Q_3^1 = 2P_0, \quad Q_3^2 = P_0</math>
+</div>
+<div data-bbox="159 584 431 599" data-label="Text">
+<p>Hence, the condensed equations are</p>
+</div>
+<div data-bbox="245 613 778 658" data-label="Equation-Block">
+<math display="block">10^4 \begin{bmatrix} 57.812 &amp; -8.333 \\ -8.333 &amp; 8.333 \end{bmatrix} \begin{bmatrix} U_2 \\ U_3 \end{bmatrix} = \begin{bmatrix} 2P_0 \\ P_0 \end{bmatrix}, \quad Q_1^1 = -10^4 \times 49.479 U_2</math>
+</div>
+<div data-bbox="159 674 294 687" data-label="Text">
+<p>whose solution is</p>
+</div>
+<div data-bbox="296 704 729 723" data-label="Equation-Block">
+<math display="block">U_2 = 0.06063 \text{ in.}, \quad U_3 = 0.18063 \text{ in.}, \quad Q_1^1 = -30,000 \text{ lb}</math>
+</div>
+<div data-bbox="159 739 863 773" data-label="Text">
+<p>The negative sign indicates that the reaction is acting away from the end (i.e., tensile force). The magnitude of <math>Q_1^1</math> is consistent with the static equilibrium of the forces:</p>
+</div>
+<div data-bbox="325 787 700 806" data-label="Equation-Block">
+<math display="block">Q_1^1 + 2P_0 + P_0 = 0 \text{ or } Q_1^1 = -3P_0 = -30,000 \text{ lb}</math>
+</div>
+<div data-bbox="159 823 634 839" data-label="Text">
+<p>The axial displacement at any point <math>x</math> along the bar is given by</p>
+</div>
+<div data-bbox="246 857 770 904" data-label="Equation-Block">
+<math display="block">u_h(x) = \begin{cases} u_1^{(1)} \psi_1^{(1)} + u_2^{(1)} \psi_2^{(1)} = 0.06063x/96, &amp; 0 \leq x \leq 96 \\ u_1^{(2)} \psi_1^{(2)} + u_2^{(2)} \psi_2^{(2)} = -0.03537 + 0.001x, &amp; 96 \leq x \leq 216 \end{cases}</math>
+</div>

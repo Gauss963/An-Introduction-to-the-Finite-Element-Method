@@ -1,0 +1,29 @@
+<div data-bbox="134 59 520 76" data-label="Page-Header">250 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="157 112 863 148" data-label="Text">
+<p><math>U_1</math> and <math>U_2</math> must be known. Since the end <math>x = 0</math> is fixed, we have <math>U_1 = U_2 = 0</math>. At global node 2, there are no externally applied shear forces and bending moment, i.e.,</p>
+</div>
+<div data-bbox="394 166 627 187" data-label="Equation-Block">
+<math display="block">Q_3^1 + Q_1^2 = 0, \quad Q_4^1 + Q_2^2 = 0</math>
+</div>
+<div data-bbox="157 206 863 240" data-label="Text">
+<p>At global node 3, the shear force is given as <math>F_0</math>, and the bending moment as <math>M_0</math> [note the sign convention for <math>F_0</math> and <math>M_0</math> from Fig. 5.2.2(c)]:</p>
+</div>
+<div data-bbox="419 257 600 276" data-label="Equation-Block">
+<math display="block">Q_3^2 = F_0, \quad Q_4^2 = -M_0</math>
+</div>
+<div data-bbox="155 292 506 309" data-label="Text">
+<p>Hence, the assembled equations take the form</p>
+</div>
+<div data-bbox="285 341 729 479" data-label="Equation-Block">
+<math display="block">\frac{4EI}{L^3} \begin{bmatrix} 24 &amp; -6L &amp; -24 &amp; -6L &amp; 0 &amp; 0 \\ -6L &amp; 2L^2 &amp; 6L &amp; L^2 &amp; 0 &amp; 0 \\ -24 &amp; 6L &amp; 48 &amp; 0 &amp; -24 &amp; -6L \\ -6L &amp; L^2 &amp; 0 &amp; 4L^2 &amp; 6L &amp; L^2 \\ 0 &amp; 0 &amp; -24 &amp; 6L &amp; 24 &amp; 6L \\ 0 &amp; 0 &amp; -6L &amp; L^2 &amp; 6L &amp; 2L^2 \end{bmatrix} \begin{bmatrix} 0 \\ 0 \\ U_1 \\ U_4 \\ U_5 \\ U_6 \end{bmatrix}</math>
+</div>
+<div data-bbox="340 497 696 633" data-label="Equation-Block">
+<math display="block">= \frac{q_0 L}{48} \begin{bmatrix} 12 \\ -L \\ 24 \\ 0 \\ 12 \\ L \end{bmatrix} + \frac{q_0 L}{480} \begin{bmatrix} -18 \\ 2L \\ -120 \\ 4L \\ -102 \\ -8L \end{bmatrix} + \begin{bmatrix} Q_1^1 \\ Q_2^1 \\ 0 \\ 0 \\ F_0 \\ -M_0 \end{bmatrix}</math>
+</div>
+<div data-bbox="153 664 860 695" data-label="Text">
+<p>Thus, the condensed equations for the unknown generalized displacements and generalized forces are</p>
+</div>
+<div data-bbox="164 713 843 907" data-label="Equation-Block">
+<math display="block">\frac{4EI}{L^3} \begin{bmatrix} 48 &amp; 0 &amp; -24 &amp; -6L \\ 0 &amp; 4L^2 &amp; 6L &amp; L^2 \\ -24 &amp; 6L &amp; 24 &amp; 6L \\ -6L &amp; L^2 &amp; 6L &amp; 2L^2 \end{bmatrix} \begin{bmatrix} U_3 \\ U_4 \\ U_5 \\ U_6 \end{bmatrix} = \frac{q_0 L}{48} \begin{bmatrix} 24 \\ 0 \\ 12 \\ L \end{bmatrix} + \frac{q_0 L}{480} \begin{bmatrix} -120 \\ 4L \\ -102 \\ -8L \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ F_0 \\ -M_0 \end{bmatrix}</math>
+<math display="block">\left\{ \frac{Q_1^1}{Q_2^1} \right\} = \frac{4EI}{L^3} \begin{bmatrix} -24 &amp; -6L &amp; 0 &amp; 0 \\ 6L &amp; L^2 &amp; 0 &amp; 0 \end{bmatrix} \begin{bmatrix} U_3 \\ U_4 \\ U_5 \\ U_6 \end{bmatrix} - \frac{q_0 L}{48} \begin{bmatrix} 12 \\ -L \end{bmatrix} - \frac{q_0 L}{480} \begin{bmatrix} -18 \\ 2L \end{bmatrix}</math>
+</div>

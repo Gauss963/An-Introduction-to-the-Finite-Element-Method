@@ -1,0 +1,33 @@
+<div data-bbox="132 48 514 67" data-label="Page-Header">
+<p>238 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="131 85 503 104" data-label="Text">
+<p>such that the conditions (5.2.7) are satisfied:</p>
+</div>
+<div data-bbox="275 114 731 273" data-label="Equation-Block">
+<math display="block">\begin{aligned}\Delta_1^e &amp;= w_h^e(x_e) &amp;&amp;= c_1^e + c_2^e x_e + c_3^e x_e^2 + c_4^e x_e^3 \\ \Delta_2^e &amp;= -\frac{dw_h^e}{dx} \bigg|_{x=x_e} &amp;&amp;= -c_2^e - 2c_3^e x_e - 3c_4^e x_e \\ \Delta_3^e &amp;= w_h^e(x_{e+1}) &amp;&amp;= c_1^e + c_2^e x_{e+1} + c_3^e x_{e+1}^2 + c_4^e x_{e+1}^3 \\ \Delta_4^e &amp;= -\frac{dw_h^e}{dx} \bigg|_{x=x_{e+1}} &amp;&amp;= -c_2^e - 2c_3^e x_{e+1} - 3c_4^e x_{e+1}\end{aligned}</math>
+</div>
+<div data-bbox="127 277 151 292" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="287 301 882 400" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} \Delta_1^e \\ \Delta_2^e \\ \Delta_3^e \\ \Delta_4^e \end{bmatrix} = \begin{bmatrix} 1 &amp; x_e &amp; x_e^2 &amp; x_e^3 \\ 0 &amp; -1 &amp; -2x_e &amp; -3x_e^2 \\ 1 &amp; x_{e+1} &amp; x_{e+1}^2 &amp; x_{e+1}^3 \\ 0 &amp; -1 &amp; -2x_{e+1} &amp; -3x_{e+1}^2 \end{bmatrix} \begin{bmatrix} c_1^e \\ c_2^e \\ c_3^e \\ c_4^e \end{bmatrix} \quad (5.2.9)</math>
+</div>
+<div data-bbox="123 403 881 441" data-label="Text">
+<p>Inverting this matrix equation to express <math>c_i^e</math> in terms of <math>\Delta_1^e</math>, <math>\Delta_2^e</math>, <math>\Delta_3^e</math>, and <math>\Delta_4^e</math>, and substituting the result into (5.2.8), we obtain</p>
+</div>
+<div data-bbox="276 451 880 500" data-label="Equation-Block">
+<math display="block">w_h^e(x) = \Delta_1^e \phi_1^e + \Delta_2^e \phi_2^e + \Delta_3^e \phi_3^e + \Delta_4^e \phi_4^e = \sum_{j=1}^4 \Delta_j^e \phi_j^e \quad (5.2.10)</math>
+</div>
+<div data-bbox="121 500 361 520" data-label="Text">
+<p>where (with <math>x_{e+1} = x_e + h_e</math>)</p>
+</div>
+<div data-bbox="318 526 877 738" data-label="Equation-Block">
+<math display="block">\begin{aligned}\phi_1^e &amp;= 1 - 3 \left( \frac{x - x_e}{h_e} \right)^2 + 2 \left( \frac{x - x_e}{h_e} \right)^3 \\ \phi_2^e &amp;= -(x - x_e) \left( 1 - \frac{x - x_e}{h_e} \right)^2 \\ \phi_3^e &amp;= 3 \left( \frac{x - x_e}{h_e} \right)^2 - 2 \left( \frac{x - x_e}{h_e} \right)^3 \\ \phi_4^e &amp;= -(x - x_e) \left[ \left( \frac{x - x_e}{h_e} \right)^2 - \frac{x - x_e}{h_e} \right]\end{aligned} \quad (5.2.11)</math>
+</div>
+<div data-bbox="116 739 874 829" data-label="Text">
+<p>Note that the cubic interpolation functions in (5.2.11) are derived by interpolating <math>w</math> as well as its derivative <math>dw/dx</math> at the nodes. Such polynomials are known as the <i>Hermite family of interpolation functions</i>, and <math>\phi_i^e</math> in (5.2.11) are called the <i>Hermite cubic interpolation</i> (or <i>cubic spline</i>) functions. Plots of the Hermite cubic interpolation functions are shown in Fig. 5.2.4.</p>
+</div>
+<div data-bbox="113 830 872 928" data-label="Text">
+<p>Recall that the Lagrange cubic interpolation functions are derived to interpolate a function, but not its derivatives, at the nodes. Hence, a Lagrange cubic element will have four nodes, with the dependent variable, not its derivative, as the nodal degree of freedom. Since the slope (or derivative) of the dependent variable is also required by the weak form to be continuous at the nodes for the Euler-Bernoulli beam theory, the Lagrange cubic</p>
+</div>

@@ -1,0 +1,58 @@
+<div data-bbox="130 72 513 88" data-label="Page-Header">178 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="154 124 863 193" data-label="Text">
+<p>For linear interpolation of <math>T(r)</math>, the element equations for a typical element are given by Eq. (3.4.7). The element equations for individual elements are obtained from these by giving the element length <math>h_r</math> and the global coordinates of the element nodes, <math>r_r = r_a</math> and <math>r_{e+1} = r_b</math>.</p>
+</div>
+<div data-bbox="187 190 779 208" data-label="Text">
+<p>For the mesh of one linear element, we have <math>r_a = r_1 = 0</math> and <math>r_2 = h_r = R_0</math>, and</p>
+</div>
+<div data-bbox="310 218 703 264" data-label="Equation-Block">
+<math display="block">\pi k \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \end{bmatrix} = \frac{\pi g_0 R_0}{3} \begin{bmatrix} R_0 \\ 2R_0 \end{bmatrix} + \begin{bmatrix} Q_1^1 \\ Q_2^1 \end{bmatrix}</math>
+</div>
+<div data-bbox="154 275 863 309" data-label="Text">
+<p>The boundary conditions imply <math>U_2 = T_0</math> and <math>Q_1^1 = 0</math>. Hence the temperature at node 1 is</p>
+</div>
+<div data-bbox="443 318 574 352" data-label="Equation-Block">
+<math display="block">U_1 = \frac{g_0 R_0^2}{3k} + T_0</math>
+</div>
+<div data-bbox="157 364 343 380" data-label="Text">
+<p>and the heat at <math>r = R_0</math> is</p>
+</div>
+<div data-bbox="348 390 673 422" data-label="Equation-Block">
+<math display="block">Q_1^1 = \pi k(U_2 - U_1) - \frac{2}{3} \pi g_0 R_0^2 = -\pi g_0 R_0^2</math>
+</div>
+<div data-bbox="157 432 866 466" data-label="Text">
+<p>The negative sign indicates that heat is removed from the body (because <math>dT/dr &lt; 0</math>). The one-element solution as a function of the radial coordinate <math>r</math> is</p>
+</div>
+<div data-bbox="305 475 717 509" data-label="Equation-Block">
+<math display="block">T_h(r) = U_1 \psi_1^1(r) + U_2 \psi_2^1(r) = \frac{g_0 R_0^2}{3k} \left( 1 - \frac{r}{R_0} \right) + T_0</math>
+</div>
+<div data-bbox="157 522 306 538" data-label="Text">
+<p>and the heat flux is</p>
+</div>
+<div data-bbox="415 544 608 577" data-label="Equation-Block">
+<math display="block">q(r) \equiv -k \frac{dT_h}{dr} = \frac{1}{3} g_0 R_0</math>
+</div>
+<div data-bbox="157 586 867 624" data-label="Text">
+<p>For a mesh of two linear elements, we take <math>h_1 = h_2 = \frac{1}{2} R_0</math>, <math>r_1 = 0</math>, <math>r_2 = h_1 = \frac{1}{2} R_0</math>, and <math>r_3 = h_1 + h_2 = R_0</math>. The two-element assembly gives</p>
+</div>
+<div data-bbox="257 631 766 693" data-label="Equation-Block">
+<math display="block">\pi k \begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 1+3 &amp; -3 \\ 0 &amp; -3 &amp; 3 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \end{bmatrix} = \frac{\pi g_0 R_0^2}{6} \begin{bmatrix} \frac{1}{2} \\ 1+2 \\ \frac{1}{2}+2 \end{bmatrix} \begin{bmatrix} Q_1^1 \\ Q_2^1 \\ Q_3^1 \end{bmatrix}</math>
+</div>
+<div data-bbox="157 701 868 737" data-label="Text">
+<p>Imposing the boundary conditions <math>U_3 = T_0</math>, <math>Q_3^1 + Q_1^1 = 0</math>, and <math>Q_1^1 = 0</math>, the condensed equations for the unknown temperatures are</p>
+</div>
+<div data-bbox="312 745 714 790" data-label="Equation-Block">
+<math display="block">\pi k \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 4 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \end{bmatrix} = \frac{\pi g_0 R_0^2}{12} \begin{bmatrix} 1 \\ 6 \end{bmatrix} + \pi k \begin{bmatrix} 0 \\ 3T_0 \end{bmatrix}</math>
+</div>
+<div data-bbox="162 800 323 814" data-label="Text">
+<p>The nodal values are</p>
+</div>
+<div data-bbox="348 819 682 854" data-label="Equation-Block">
+<math display="block">U_1 = \frac{5}{18} \frac{g_0 R_0^2}{k} + T_0, \quad U_2 = \frac{7}{36} \frac{g_0 R_0^2}{k} + T_0</math>
+</div>
+<div data-bbox="162 863 450 881" data-label="Text">
+<p>From equilibrium, <math>Q_3^2</math> is computed as</p>
+</div>
+<div data-bbox="338 889 696 922" data-label="Equation-Block">
+<math display="block">Q_3^2 = -\frac{5}{12} \pi g_0 R_0^2 + 3\pi k(U_3 - U_2) = -\pi g_0 R_0^2</math>
+</div>

@@ -1,0 +1,57 @@
+<div data-bbox="145 73 529 90" data-label="Page-Header">
+<p>148 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="145 109 902 145" data-label="Text">
+<p>where <math>(r_a, r_b)</math> is the domain of a typical element along the radial direction. Next, we carry out the remaining two steps of the weak formulation:</p>
+</div>
+<div data-bbox="270 150 902 243" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 &amp;= 2\pi \int_{r_a}^{r_b} \left( a \frac{dw}{dr} \frac{du}{dr} - r w f \right) dr - 2\pi \left[ w a \frac{du}{dr} \right]_{r_a}^{r_b} \\ 0 &amp;= 2\pi \int_{r_a}^{r_b} \left( a \frac{dw}{dr} \frac{du}{dr} - r w f \right) dr - w(r_a) Q_1^e - w(r_b) Q_2^e \end{aligned} \quad (3.4.3a)</math>
+</div>
+<div data-bbox="145 249 201 265" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="325 268 902 311" data-label="Equation-Block">
+<math display="block">Q_1^e \equiv -2\pi \left( a \frac{du}{dr} \right) \Big|_{r_a}, \quad Q_2^e \equiv 2\pi \left( a \frac{du}{dr} \right) \Big|_{r_b} \quad (3.4.3b)</math>
+</div>
+<div data-bbox="145 322 395 339" data-label="Section-Header">
+<h3>3.4.3 Finite Element Model</h3>
+</div>
+<div data-bbox="145 350 741 369" data-label="Text">
+<p>The finite element model is obtained by substituting the approximation</p>
+</div>
+<div data-bbox="436 375 902 419" data-label="Equation-Block">
+<math display="block">u(r) \approx \sum_{j=1}^n u_j^e \psi_j^e(r) \quad (3.4.4)</math>
+</div>
+<div data-bbox="145 427 780 446" data-label="Text">
+<p>and <math>w = \psi_1, \psi_2, \dots, \psi_n</math> into (3.4.3a). The finite-element model is given by</p>
+</div>
+<div data-bbox="417 453 902 473" data-label="Equation-Block">
+<math display="block">[K^e][u^e] = \{f^e\} + \{Q^e\} \quad (3.4.5a)</math>
+</div>
+<div data-bbox="145 482 201 498" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="292 502 902 544" data-label="Equation-Block">
+<math display="block">K_{ij}^e = 2\pi \int_{r_a}^{r_b} a \frac{d\psi_i^e}{dr} \frac{d\psi_j^e}{dr} dr, \quad f_i^e = 2\pi \int_{r_a}^{r_b} \psi_i^e f r dr \quad (3.4.5b)</math>
+</div>
+<div data-bbox="145 549 902 586" data-label="Text">
+<p>and <math>\psi_i^e</math> are the interpolation functions expressed in terms of the radial coordinate <math>r</math>. For example, the linear interpolation functions are of the form <math>(h_e = r_b - r_a)</math> [see Eq. (3.2.17)]</p>
+</div>
+<div data-bbox="372 592 902 626" data-label="Equation-Block">
+<math display="block">\psi_1^e(r) = \frac{r_b - r}{h_e}, \quad \psi_2^e(r) = \frac{r - r_a}{h_e} \quad (3.4.6)</math>
+</div>
+<div data-bbox="145 631 902 668" data-label="Text">
+<p>The explicit forms of the coefficients <math>K_{ij}^e</math> and <math>f_i^e</math> for <math>a = a_e</math> and <math>f = f_e</math> are given below (<math>r_a</math> denotes the global coordinate of node 1 of the element).</p>
+</div>
+<div data-bbox="145 683 289 698" data-label="Section-Header">
+<h4>Linear Element</h4>
+</div>
+<div data-bbox="194 711 902 761" data-label="Equation-Block">
+<math display="block">[K^e] = \frac{2\pi a_e}{h_e} (r_a + \frac{1}{2} h_e) \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix}, \quad \{f^e\} = \frac{2\pi f_e h_e}{6} \left\{ \frac{3r_a + h_e}{3r_a + 2h_e} \right\} \quad (3.4.7)</math>
+</div>
+<div data-bbox="145 774 320 791" data-label="Section-Header">
+<h4>Quadratic Element</h4>
+</div>
+<div data-bbox="224 806 902 946" data-label="Equation-Block">
+<math display="block">\begin{aligned} [K^e] &amp;= \frac{2\pi a_e}{6h_e} \begin{bmatrix} 3h_e + 14r_a &amp; -(4h_e + 16r_a) &amp; h_e + 2r_a \\ -(4h_e + 16r_a) &amp; 16h_e + 32r_a &amp; -(12h_e + 16r_a) \\ h_e + 2r_a &amp; -(12h_e + 16r_a) &amp; 11h_e + 14r_a \end{bmatrix} \\ \{f^e\} &amp;= \frac{2\pi f_e h_e}{6} \left\{ \frac{r_a}{4r_a + 2h_e} \right\} \end{aligned} \quad (3.4.8)</math>
+</div>

@@ -1,0 +1,32 @@
+<div data-bbox="110 73 494 90" data-label="Page-Header">
+    338 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="125 109 869 175" data-label="List-Group">
+<p>6.2 Determine the first two longitudinal frequencies of a rod (with Young's modulus <math>E</math>, area of cross section <math>A</math>, and length <math>L</math>) that is fixed at one end (say, at <math>x = 0</math>) and supported axially at the other end (at <math>x = L</math>) by a linear elastic spring (with spring constant <math>k</math>), as shown in Fig. P6.1:</p>
+</div>
+<div data-bbox="350 183 661 259" data-label="Equation-Block">
+<math display="block">-EA \frac{\partial^2 u}{\partial x^2} + \rho A \frac{\partial^2 u}{\partial t^2} = 0 \quad \text{for } 0 &lt; x &lt; L</math>
+<math display="block">u(0) = 0, \quad \left( EA \frac{du}{dx} + ku \right) \Big|_{x=L} = 0</math>
+</div>
+<div data-bbox="156 266 867 316" data-label="Text">
+<p>Use (a) two linear finite elements and (b) one quadratic element in the domain to solve the problem. <i>Answer:</i> (a) The characteristic equation is <math>7\lambda^2 - (10 + 4c)\lambda + (1 + 2c) = 0</math>, <math>c = kL/2EA</math>, <math>\lambda = (\rho h^2/6E)\omega^2</math>.</p>
+</div>
+<div data-bbox="125 318 867 477" data-label="List-Group">
+<p>6.3 Determine the smallest natural frequency of a beam with clamped ends and of constant cross-sectional area <math>A</math>, moment of inertia <math>I</math>, and length <math>L</math>. Use the symmetry and two Euler-Bernoulli beam elements in the half beam.</p>
+<p>6.4 Resolve the above problem with two RIEs in the half-beam.</p>
+<p>6.5 Consider a beam (of Young's modulus <math>E</math>, shear modulus <math>G</math>, area of cross section <math>A</math>, second moment area about the axis of bending <math>I</math>, and length <math>L</math>) with its left end (<math>x = 0</math>) clamped and its right end (<math>x = L</math>) supported vertically by a linear elastic spring (see Fig. P6.5). Determine the fundamental natural frequency using (a) one Euler-Bernoulli beam element and (b) one Timoshenko beam element (IIE) (use the same mass matrix in both elements).</p>
+</div>
+<div data-bbox="334 494 633 589" data-label="Image"><img/></div>
+<div data-bbox="432 602 530 618" data-label="Caption">
+<p>Figure P6.5</p>
+</div>
+<div data-bbox="122 642 864 725" data-label="List-Group">
+<p>6.6 Consider a simply supported beam (of Young's modulus <math>E</math>, mass density <math>\rho</math>, area of cross section <math>A</math>, second moment of area about the axis of bending <math>I</math>, and length <math>L</math>) with an elastic support at the center of the beam (see Fig. P6.6). Determine the fundamental natural frequency using the minimum number of Euler-Bernoulli beam elements. <i>Answer:</i> The characteristic polynomial is <math>455\lambda^2 - 2(129 + c)\lambda + 3 + 2c = 0</math>.</p>
+</div>
+<div data-bbox="259 727 696 859" data-label="Image"><img/></div>
+<div data-bbox="432 875 530 891" data-label="Caption">
+<p>Figure P6.6</p>
+</div>
+<div data-bbox="122 914 863 948" data-label="List-Group">
+<p>6.7 Determine the critical buckling load of a cantilever beam (<math>A</math>, <math>I</math>, <math>L</math>, <math>E</math>) using (a) one Euler-Bernoulli beam element and (b) one Timoshenko beam element.</p>
+</div>

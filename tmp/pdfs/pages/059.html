@@ -1,0 +1,56 @@
+<div data-bbox="223 39 854 52" data-label="Page-Header">CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS</div>
+<div data-bbox="870 38 900 52" data-label="Page-Header">47</div>
+<div data-bbox="294 71 900 162" data-label="Equation-Block">
+<math display="block">\begin{aligned} &amp;+ \left[ \frac{\partial F}{\partial v} - \frac{\partial}{\partial x} \left( \frac{\partial F}{\partial v_x} \right) - \frac{\partial}{\partial y} \left( \frac{\partial F}{\partial v_y} \right) \right] \delta v \Big|_a dx dy \\ &amp;+ \oint_{\Gamma} \left[ \left( \frac{\partial F}{\partial u_x} n_x + \frac{\partial F}{\partial u_y} n_y \right) \delta u + \left( \frac{\partial F}{\partial v_x} n_x + \frac{\partial F}{\partial v_y} n_y \right) \delta v \right] ds \end{aligned} \quad (2.3.26)</math>
+</div>
+<div data-bbox="142 167 900 221" data-label="Text">
+<p>Since <math>(u, v)</math> are specified on <math>\Gamma</math>, <math>\delta u = \delta v = 0</math> and the boundary expressions vanish. Then, since <math>\delta u</math> and <math>\delta v</math> are arbitrary and independent of each other in <math>\Omega</math>, the fundamental lemma yields the Euler equations</p>
+</div>
+<div data-bbox="334 227 900 267" data-label="Equation-Block">
+<math display="block">\delta u: \quad \frac{\partial F}{\partial u} - \frac{\partial}{\partial x} \left( \frac{\partial F}{\partial u_x} \right) - \frac{\partial}{\partial y} \left( \frac{\partial F}{\partial u_y} \right) = 0 \quad (2.3.27a)</math>
+</div>
+<div data-bbox="334 272 900 312" data-label="Equation-Block">
+<math display="block">\delta v: \quad \frac{\partial F}{\partial v} - \frac{\partial}{\partial x} \left( \frac{\partial F}{\partial v_x} \right) - \frac{\partial}{\partial y} \left( \frac{\partial F}{\partial v_y} \right) = 0 \quad (2.3.27b)</math>
+</div>
+<div data-bbox="142 344 587 362" data-label="Section-Header">
+<h3>2.3.5 Natural and Essential Boundary Conditions</h3>
+</div>
+<div data-bbox="142 371 900 427" data-label="Text">
+<p>First, consider the problem of minimizing the functional in Eq. (2.3.12b) subject to <i>no</i> end conditions [hence, an element <math>v</math> of the set of admissible variation is arbitrary even at the end points, i.e., <math>v(a) \neq 0</math> and <math>v(b) \neq 0</math>]. Then the functional <math>I(u)</math> has the form</p>
+</div>
+<div data-bbox="283 431 900 473" data-label="Equation-Block">
+<math display="block">I(u) = \int_a^b F(x, u(x), u'(x)) dx - Q_a u(a) - Q_b u(b) \quad (2.3.28)</math>
+</div>
+<div data-bbox="142 477 900 514" data-label="Text">
+<p>where <math>Q_a</math> and <math>Q_b</math> are known values. The necessary condition for <math>I</math> to attain a minimum yields [cf. Eq. (2.3.21)]</p>
+</div>
+<div data-bbox="220 519 900 561" data-label="Equation-Block">
+<math display="block">0 = \int_a^b v \left[ \frac{\partial F}{\partial u} - \frac{d}{dx} \left( \frac{\partial F}{\partial u'} \right) \right] dx + \left( \frac{\partial F}{\partial u'} v \right) \Big|_a^b - Q_a v(a) - Q_b v(b) \quad (2.3.29)</math>
+</div>
+<div data-bbox="142 566 557 589" data-label="Text">
+<p>Now suppose that <math>\frac{\partial F}{\partial u'}</math> and <math>v</math> are selected such that</p>
+</div>
+<div data-bbox="247 594 900 634" data-label="Equation-Block">
+<math display="block">\left( -\frac{\partial F}{\partial u'} - Q_a \right) v = 0 \text{ for } x = a, \quad \left( \frac{\partial F}{\partial u'} - Q_b \right) v = 0 \text{ for } x = b \quad (2.3.30)</math>
+</div>
+<div data-bbox="142 639 900 675" data-label="Text">
+<p>Then using the fundamental lemma of the calculus of variations, we obtain the same Euler equation as in Eq. (2.3.22).</p>
+</div>
+<div data-bbox="170 676 879 694" data-label="Text">
+<p>Equations in (2.3.30) are satisfied identically for any of the following combinations:</p>
+</div>
+<div data-bbox="342 702 550 720" data-label="Equation-Block">
+<math display="block">(1) \quad v(a) = 0, \quad v(b) = 0</math>
+</div>
+<div data-bbox="340 726 614 773" data-label="Equation-Block">
+<math display="block">(2) \quad v(a) = 0, \quad \left. \frac{\partial F}{\partial u'} \right|_b - Q_b = 0</math>
+</div>
+<div data-bbox="338 778 629 827" data-label="Equation-Block">
+<math display="block">(3) \quad -\frac{\partial F}{\partial u'} \Big|_a - Q_a = 0, \quad v(b) = 0</math>
+</div>
+<div data-bbox="338 831 897 881" data-label="Equation-Block">
+<math display="block">(4) \quad -\frac{\partial F}{\partial u'} \Big|_a - Q_a = 0, \quad \left. \frac{\partial F}{\partial u'} \right|_b - Q_b = 0 \quad (2.3.31)</math>
+</div>
+<div data-bbox="138 886 897 923" data-label="Text">
+<p>The requirement that <math>v = 0</math> at an end point is equivalent to the requirement that <math>u</math> is specified (to be some value) at that point. The end conditions in (2.3.31) are classified into two types:</p>
+</div>

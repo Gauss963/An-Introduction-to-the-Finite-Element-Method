@@ -1,0 +1,29 @@
+<div data-bbox="221 42 894 56" data-label="Page-Header">CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS 73</div>
+<div data-bbox="181 95 853 290" data-label="Image"><img/></div>
+<div data-bbox="162 304 870 321" data-label="Caption">
+<p><b>Figure 2.4.3</b> A two-dimensional heat transfer problem with a variety of boundary conditions.</p>
+</div>
+<div data-bbox="162 345 464 361" data-label="Text">
+<p>in Fig. 2.4.3. The governing equation is</p>
+</div>
+<div data-bbox="387 370 870 405" data-label="Equation-Block">
+<math display="block">-k \left( \frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} \right) = g_0 \quad \text{in } \Omega \quad (2.4.47)</math>
+</div>
+<div data-bbox="162 414 870 448" data-label="Text">
+<p>where <math>g_0</math> is the uniform heat generation, <math>k</math> is the conductivity of the isotropic material of the domain, and <math>T</math> is the temperature. At the second step of the weak-form development, we have</p>
+</div>
+<div data-bbox="179 458 870 496" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega} \left[ k \left( \frac{\partial w}{\partial x} \frac{\partial T}{\partial x} + \frac{\partial w}{\partial y} \frac{\partial T}{\partial y} \right) - w g_0 \right] dx dy - \int_{\Gamma_1} w k \left( \frac{\partial T}{\partial x} n_x + \frac{\partial T}{\partial y} n_y \right) ds \quad (2.4.48)</math>
+</div>
+<div data-bbox="162 506 870 557" data-label="Text">
+<p>In order to simplify the boundary expression, we first recognize the fact that the boundary <math>\Gamma</math> of the domain consists of several line segments, and they are subject to different types of boundary conditions as shown in Fig. 2.4.3:</p>
+</div>
+<div data-bbox="217 571 870 710" data-label="Equation-Block">
+<math display="block">\begin{aligned} \Gamma_1 &amp;= \text{AB} : n_x = -1, n_y = 0; &amp; \text{heat flux is specified } q = \hat{q}(y) \\ \Gamma_2 &amp;= \text{BC} : n_x = 0, n_y = -1; &amp; \text{temperature is specified } T = T_0(x) \\ \Gamma_3 &amp;= \text{CD} : n_x = 1, n_y = 0; &amp; \text{boundary exposed to ambient temperature } T_{\infty} \\ &amp; \quad (\text{convection}) k \frac{\partial T}{\partial n} + \beta (T - T_{\infty}) = 0 \quad (2.4.49) \\ \Gamma_4 &amp;= \text{DEFGHA} : &amp; \text{insulated boundary } \frac{\partial T}{\partial n} = 0 \end{aligned}</math>
+</div>
+<div data-bbox="162 718 870 752" data-label="Text">
+<p>Using the boundary information, the boundary integral in (2.4.48) can be simplified as follows (note that <math>w = 0</math> on portion of the boundary wherever <math>T</math> is specified, <math>\Gamma_2</math>):</p>
+</div>
+<div data-bbox="191 771 870 891" data-label="Equation-Block">
+<math display="block">\begin{aligned} \oint_{\Gamma} w \left( k \frac{\partial T}{\partial n} \right) ds &amp;= \int_{\Gamma_1} w q_n ds + \int_{\Gamma_2} 0 \left( k \frac{\partial T}{\partial n} \right) ds \\ &amp;\quad - \int_{\Gamma_3} w [\beta(T - T_{\infty})] ds + \int_{\Gamma_4} w 0 ds \\ &amp;= - \int_0^b w(0, y) \hat{q}(y) dy - \beta \int_0^b w(a, y) [T(a, y) - T_{\infty}] dy \quad (2.4.50) \end{aligned}</math>
+</div>

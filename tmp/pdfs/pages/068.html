@@ -1,0 +1,43 @@
+<div data-bbox="148 71 522 89" data-label="Page-Header">56 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="145 107 904 215" data-label="Text">
+<p>Equation (2.3.60) represents Hamilton's principle for an elastic body. Recall that the sum of the strain energy and potential energy of external forces, <math>U + V</math>, is called the total potential energy, <math>\Pi</math>, of the body. For bodies involving no motion (i.e., forces are applied sufficiently slowly such that the motion is independent of time and the inertia forces are negligible), Hamilton's principle (2.3.60) reduces to the principle of minimum total potential energy:</p>
+</div>
+<div data-bbox="436 227 902 246" data-label="Equation-Block">
+<math display="block">\delta(U + V) \equiv \delta\Pi = 0 \quad (2.3.62)</math>
+</div>
+<div data-bbox="145 253 902 291" data-label="Text">
+<p>The Euler equations, known as the <i>Euler-Lagrange equations</i>, associated with the Lagrangian <math>L = K - \Pi</math>, can be obtained from Eq. (2.3.60):</p>
+</div>
+<div data-bbox="234 295 902 384" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 &amp;= \delta \int_{t_1}^{t_2} L(\mathbf{u}, \nabla \mathbf{u}, \dot{\mathbf{u}}) dt \\ &amp;= \int_{t_1}^{t_2} \left[ \int_V \left( \rho \frac{\partial^2 \mathbf{u}}{\partial t^2} - \operatorname{div} \vec{\sigma} - \mathbf{f} \right) \cdot \delta \mathbf{u} dV + \int_{\Gamma_\tau} (\mathbf{t} - \hat{\mathbf{t}}) \cdot \delta \mathbf{u} dS \right] dt \quad (2.3.63) \end{aligned}</math>
+</div>
+<div data-bbox="143 386 902 441" data-label="Text">
+<p>where integration by parts, gradient theorems, and Eqs. (2.3.55a) and (2.3.55b) were used in arriving at Eq. (2.3.63) from Eq. (2.3.60). Because <math>\delta \mathbf{u}</math> is arbitrary for <math>t</math>, <math>t_1 &lt; t &lt; t_2</math>, for <math>\mathbf{x}</math> in <math>V</math>, and also on <math>\Gamma_\tau</math>, it follows that</p>
+</div>
+<div data-bbox="384 447 902 502" data-label="Equation-Block">
+<math display="block">\begin{aligned} \rho \frac{\partial^2 \mathbf{u}}{\partial t^2} - \operatorname{div} \vec{\sigma} - \mathbf{f} &amp;= \mathbf{0} \quad \text{in } V \\ \mathbf{t} - \hat{\mathbf{t}} &amp;= \mathbf{0} \quad \text{on } \Gamma_\tau \quad (2.3.64) \end{aligned}</math>
+</div>
+<div data-bbox="143 508 900 561" data-label="Text">
+<p>Equations (2.3.64) are the Euler-Lagrange equations for an elastic body [cf. Eq. (2.3.46)]. Next, we consider a specific example of application of Hamilton's principle [see Reddy (2002)].</p>
+</div>
+<div data-bbox="165 602 284 618" data-label="Section-Header">
+<h3>Example 2.3.4</h3>
+</div>
+<div data-bbox="165 628 874 695" data-label="Text">
+<p>Consider the axial motion of an elastic bar of length <math>L</math>, area of cross section <math>A</math>, modulus of elasticity <math>E</math>, and mass density <math>\rho</math>, and subjected to distributed force <math>f</math> per unit length and an end load <math>P</math>. We wish to determine the equations of motion for the bar. The kinetic and total potential energies of the system are</p>
+</div>
+<div data-bbox="340 705 872 744" data-label="Equation-Block">
+<math display="block">K = \int_V \frac{\rho}{2} \left( \frac{\partial u}{\partial t} \right)^2 dV = \int_0^L \frac{\rho A}{2} \left( \frac{\partial u}{\partial t} \right)^2 dx \quad (2.3.65a)</math>
+</div>
+<div data-bbox="340 749 872 826" data-label="Equation-Block">
+<math display="block">\begin{aligned} \Pi &amp;= \int_V \frac{1}{2} \sigma_{ij} \varepsilon_{ij} dV - \int_0^L f u dx - P u(L) \\ &amp;= \int_0^L \frac{A}{2} \sigma_{xx} \varepsilon_{xx} dx - \int_0^L f u dx - P u(L) \quad (2.3.65b) \end{aligned}</math>
+</div>
+<div data-bbox="162 832 666 852" data-label="Text">
+<p>wherein <math>u</math>, <math>\sigma_{xx}</math>, and <math>\varepsilon_{xx}</math> are assumed to be functions of <math>x</math> only, and</p>
+</div>
+<div data-bbox="345 862 607 879" data-label="Equation-Block">
+<math display="block">u(0, t) = 0 \quad (\text{bar is fixed at } x = 0)</math>
+</div>
+<div data-bbox="369 882 872 915" data-label="Equation-Block">
+<math display="block">\varepsilon_{xx} = \frac{\partial u}{\partial x} \quad (\text{strain-displacement relation}) \quad (2.3.65c)</math>
+</div>

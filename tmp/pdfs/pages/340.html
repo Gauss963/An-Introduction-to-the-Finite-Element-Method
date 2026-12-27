@@ -1,0 +1,65 @@
+<div data-bbox="473 43 897 56" data-label="Page-Header">CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS 329</div>
+<div data-bbox="170 95 219 109" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="333 116 704 154" data-label="Equation-Block">
+<math display="block">M_{ij}^\epsilon = \int_{x_0}^{x_h} \psi_i^\epsilon \psi_j^\epsilon dx, \quad K_{ij}^\epsilon = \int_{x_0}^{x_h} \frac{d\psi_i^\epsilon}{dx} \frac{d\psi_j^\epsilon}{dx} dx</math>
+</div>
+<div data-bbox="170 162 873 193" data-label="Text">
+<p>For the choice of linear interpolation functions, the semidiscrete equations of a typical element are</p>
+</div>
+<div data-bbox="322 200 717 237" data-label="Equation-Block">
+<math display="block">\frac{h_\epsilon}{6} \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix} \begin{bmatrix} \dot{u}_1^\epsilon \\ \dot{u}_2^\epsilon \end{bmatrix} + \frac{1}{h_\epsilon} \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} \begin{bmatrix} u_1^\epsilon \\ u_2^\epsilon \end{bmatrix} = \begin{bmatrix} Q_1^\epsilon \\ Q_2^\epsilon \end{bmatrix}</math>
+</div>
+<div data-bbox="170 245 873 278" data-label="Text">
+<p>where <math>h_\epsilon</math> is the length of the element. Use of the <math>\alpha</math>-family of approximation (6.2.10a) results in the equation [see (6.2.24a)]</p>
+</div>
+<div data-bbox="170 290 873 308" data-label="Equation-Block">
+<math display="block">([M^\epsilon] + \Delta t \alpha [K^\epsilon]) \{u^\epsilon\}_{s+1} = ([M^\epsilon] - \Delta t (1 - \alpha) [K^\epsilon]) \{u^\epsilon\}_s + \Delta t (\alpha \{Q^\epsilon\}_{s+1} + (1 - \alpha) \{Q^\epsilon\}_s)</math>
+</div>
+<div data-bbox="170 320 366 335" data-label="Text">
+<p>where <math>\Delta t</math> is the time step.</p>
+</div>
+<div data-bbox="199 337 597 353" data-label="Text">
+<p>First, consider a one-element mesh. We have (<math>h = 1</math>)</p>
+</div>
+<div data-bbox="170 360 870 476" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} \frac{1}{3}h + \alpha \frac{\Delta t}{h} &amp; \frac{1}{6}h - \alpha \frac{\Delta t}{h} \\ \frac{1}{6}h - \alpha \frac{\Delta t}{h} &amp; \frac{1}{3}h + \alpha \frac{\Delta t}{h} \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \end{bmatrix}_{s+1} = \begin{bmatrix} \frac{1}{3}h - (1 - \alpha) \frac{\Delta t}{h} &amp; \frac{1}{6}h + (1 - \alpha) \frac{\Delta t}{h} \\ \frac{1}{6}h + (1 - \alpha) \frac{\Delta t}{h} &amp; \frac{1}{3}h - (1 - \alpha) \frac{\Delta t}{h} \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \end{bmatrix},</math>
+<math display="block">+ \Delta t \begin{bmatrix} \bar{Q}_1 \\ \bar{Q}_2 \end{bmatrix}</math>
+</div>
+<div data-bbox="170 485 830 504" data-label="Text">
+<p>where <math>\bar{Q}_i = \alpha(Q_i^1)_{s+1} + (1 - \alpha)(Q_i^1)_s</math>. The boundary conditions of the problem require</p>
+</div>
+<div data-bbox="333 514 707 531" data-label="Equation-Block">
+<math display="block">(U_1)_s = 0, \quad (Q_2^1)_s = 0 \quad \text{for all } s &gt; 0 \text{ (i.e., } t &gt; 0)</math>
+</div>
+<div data-bbox="170 544 532 560" data-label="Text">
+<p>However, the initial condition (6.2.51c) requires</p>
+</div>
+<div data-bbox="401 572 635 588" data-label="Equation-Block">
+<math display="block">U_1(0)\psi_1(x) + U_2(0)\psi_2(x) = 1</math>
+</div>
+<div data-bbox="170 601 873 634" data-label="Text">
+<p>Since the initial condition should be consistent with the boundary conditions, we take <math>(U_1)_0 = 0</math>. Then it follows that <math>(U_2)_0 = 1</math>.</p>
+</div>
+<div data-bbox="199 635 815 651" data-label="Text">
+<p>Using the boundary conditions, we can write for the one-element model (<math>h = 1.0</math>)</p>
+</div>
+<div data-bbox="322 660 873 695" data-label="Equation-Block">
+<math display="block">\left(\frac{1}{3}h + \alpha \frac{\Delta t}{h}\right) (U_2)_{s+1} = \left[\frac{1}{3}h - (1 - \alpha) \frac{\Delta t}{h}\right] (U_2)_s, \quad (6.2.52)</math>
+</div>
+<div data-bbox="170 704 693 721" data-label="Text">
+<p>which can be solved repeatedly for <math>U_2</math> at different times, <math>s = 0, 1, \dots</math>.</p>
+</div>
+<div data-bbox="170 721 873 787" data-label="Text">
+<p>Repeated use of (6.2.52) can cause the temporal approximation error to grow with time, depending on the value of <math>\alpha</math>. As noted earlier, the forward difference scheme (<math>\alpha = 0</math>) is a conditionally stable scheme. To determine the critical time step for the one-element mesh, we first calculate the maximum eigenvalue of the associated system</p>
+</div>
+<div data-bbox="252 795 786 832" data-label="Equation-Block">
+<math display="block">\left(-\lambda \frac{h}{6} \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix} + \frac{1}{h} \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix}\right) \begin{bmatrix} U_1 \\ U_2 \end{bmatrix} = \begin{bmatrix} Q_1^1 \\ Q_2^1 \end{bmatrix}, \quad U_1 = 0, \quad Q_2^1 = 0</math>
+</div>
+<div data-bbox="170 841 444 856" data-label="Text">
+<p>The eigenvalue is (there is only one)</p>
+</div>
+<div data-bbox="350 865 686 897" data-label="Equation-Block">
+<math display="block">-\frac{1}{3}\lambda h U_2 + h^{-1} U_2 = 0, \quad \text{or} \quad \lambda = 3/h^2 = 3</math>
+</div>

@@ -1,0 +1,56 @@
+<div data-bbox="210 44 887 57" data-label="Page-Header">CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MODELS <span style="float: right;">151</span></div>
+<div data-bbox="133 76 277 94" data-label="Section-Header">
+<h2>PROBLEMS</h2>
+</div>
+<div data-bbox="133 105 528 121" data-label="Text">
+<p>For Problems 3.1–3.4, carry out the following tasks:</p>
+</div>
+<div data-bbox="149 132 889 234" data-label="List-Group">
+<p>(a) Develop the <i>weak forms</i> of the given differential equation(s) over a typical finite element, which is a geometric subdomain located between <math>x = x_a</math> and <math>x = x_b</math>. Note that there are no “specified” boundary conditions at the element level. Therefore, in going from Step 2 to Step 3 of the weak-form development, one must identify the secondary variable(s) at the two ends of the domain by some symbols (like <math>Q_1^e</math> and <math>Q_2^e</math> for the first problem) and complete the weak form.</p>
+<p>(b) Assume an approximation(s) of the form</p>
+</div>
+<div data-bbox="453 247 889 288" data-label="Equation-Block">
+<math display="block">u(x) = \sum_{j=1}^n u_j^e \psi_j^e(x) \quad (1)</math>
+</div>
+<div data-bbox="179 300 889 384" data-label="Text">
+<p>where <math>u</math> is a primary variable of the formulation, <math>\psi_j^e(x)</math> are the interpolation functions, and <math>u_j^e</math> are the values of the primary variable(s) at the <math>j</math>th node of the element. Substitute the expression in (1) for the primary variable and <math>\psi_j^e</math> for the weight function into the weak form(s) and derive the finite element model. Be sure to define all coefficients of the model in terms of the problem data and <math>\psi_i^e</math>.</p>
+</div>
+<div data-bbox="145 393 889 425" data-label="List-Group">
+<p>3.1 Develop the weak form and the finite element model of the following differential equation over an element:</p>
+</div>
+<div data-bbox="300 436 764 472" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left( a \frac{du}{dx} \right) + \frac{d^2}{dx^2} \left( b \frac{d^2 u}{dx^2} \right) + cu = f \quad \text{for } x_a &lt; x &lt; x_b</math>
+</div>
+<div data-bbox="179 484 889 517" data-label="Text">
+<p>where <math>a</math>, <math>b</math>, <math>c</math>, and <math>f</math> are known functions of position <math>x</math>. Ensure that the element coefficient matrix <math>[K^e]</math> is symmetric. What is the nature of the interpolation functions for the problem?</p>
+</div>
+<div data-bbox="145 520 794 536" data-label="List-Group">
+<p>3.2 Construct the weak form and the finite element model of the differential equation</p>
+</div>
+<div data-bbox="358 548 702 584" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left( a \frac{du}{dx} \right) - b \frac{du}{dx} = f \quad \text{for } 0 &lt; x &lt; L</math>
+</div>
+<div data-bbox="179 596 889 646" data-label="Text">
+<p>over a typical element <math>\Omega_e = (x_a, x_b)</math>. Here <math>a</math>, <math>b</math>, and <math>f</math> are known functions of <math>x</math>, and <math>u</math> is the dependent variable. The natural boundary condition should <i>not</i> involve the function <math>b(x)</math>. What type of interpolation functions may be used for <math>u</math>?</p>
+</div>
+<div data-bbox="145 649 889 684" data-label="List-Group">
+<p>3.3 Develop the weak forms of the following pair of coupled second-order differential equations over a typical element <math>(x_a, x_b)</math>:</p>
+</div>
+<div data-bbox="446 694 889 730" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left[ a(x) \left( u + \frac{dv}{dx} \right) \right] = f(x) \quad (1a)</math>
+</div>
+<div data-bbox="358 740 889 776" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left( b(x) \frac{du}{dx} \right) + a(x) \left( u + \frac{dv}{dx} \right) = q(x) \quad (1b)</math>
+</div>
+<div data-bbox="179 787 889 820" data-label="Text">
+<p>where <math>u</math> and <math>v</math> are the dependent variables, and <math>a</math>, <math>b</math>, <math>f</math>, and <math>q</math> are known functions of <math>x</math>. Also identify the primary and secondary variables of the formulation.</p>
+</div>
+<div data-bbox="145 823 770 841" data-label="List-Group">
+<p>3.4 Consider the following weak forms of a pair of coupled differential equations:</p>
+</div>
+<div data-bbox="275 852 889 889" data-label="Equation-Block">
+<math display="block">0 = \int_{x_a}^{x_b} \left( \frac{dw_1}{dx} \frac{dv}{dx} - w_1 f \right) dx - P_a w_1(x_a) - P_b w_1(x_b) \quad (1a)</math>
+</div>
+<div data-bbox="275 897 889 935" data-label="Equation-Block">
+<math display="block">0 = \int_{x_a}^{x_b} \left( \frac{dw_2}{dx} \frac{du}{dx} + c w_2 v - w_2 q \right) dx - Q_a w_2(x_a) - Q_b w_2(x_b) \quad (1b)</math>
+</div>

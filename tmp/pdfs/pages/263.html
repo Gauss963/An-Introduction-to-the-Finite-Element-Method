@@ -1,0 +1,33 @@
+<div data-bbox="108 24 494 42" data-label="Page-Header">
+    252 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="132 79 842 118" data-label="Text">
+<p>which are in error by <math>q_1^r = -\frac{17}{60}q_0L</math> and <math>q_2^r = \frac{1}{60}q_0L^2</math> compared with those computed using the condensed (i.e., equilibrium) equations [see Eq. (5.2.30)].</p>
+</div>
+<div data-bbox="164 115 660 134" data-label="Text">
+<p>The finite element solution as a function of position <math>x</math> is given by</p>
+</div>
+<div data-bbox="214 147 842 197" data-label="Equation-Block">
+<math display="block">w_h^r(x) = \begin{cases} U_3\phi_3^1 + U_4\phi_4^1 &amp; \text{for } 0 \leq x \leq h \\ U_3\phi_1^2 + U_4\phi_2^2 + U_5\phi_3^2 + U_6\phi_4^2 &amp; \text{for } h \leq x \leq 2h \end{cases} \quad (5.2.31a)</math>
+</div>
+<div data-bbox="132 209 183 224" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="185 239 842 390" data-label="Equation-Block">
+<math display="block">\begin{aligned} \phi_3^1 &amp;= 3\left(\frac{x}{h}\right)^2 - 2\left(\frac{x}{h}\right)^3, &amp; \phi_4^1 &amp;= h\left[\left(\frac{x}{h}\right)^2 - \left(\frac{x}{h}\right)^3\right] \\ \phi_1^2 &amp;= 1 - 3\left(1 - \frac{x}{h}\right)^2 - 2\left(1 - \frac{x}{h}\right)^3, &amp; \phi_2^2 &amp;= h\left(1 - \frac{x}{h}\right)\left(2 - \frac{x}{h}\right)^2 \\ \phi_3^2 &amp;= 3\left(1 - \frac{x}{h}\right)^2 + 2\left(1 - \frac{x}{h}\right)^3, &amp; \phi_4^2 &amp;= h\left[\left(1 - \frac{x}{h}\right)^3 + \left(1 - \frac{x}{h}\right)^2\right] \end{aligned} \quad (5.2.31b)</math>
+</div>
+<div data-bbox="129 402 838 436" data-label="Text">
+<p>The exact solution of the problem in Fig. 5.2.9 can be obtained by direct integration and is given by</p>
+</div>
+<div data-bbox="192 453 835 702" data-label="Equation-Block">
+<math display="block">\begin{aligned} w(x) &amp;= \frac{q_0L^4}{120EI} \left[ 10\left(\frac{x}{L}\right)^2 - 10\left(\frac{x}{L}\right)^3 + 5\left(\frac{x}{L}\right)^4 - \left(\frac{x}{L}\right)^5 \right] \\ &amp;\quad + \frac{F_0L^3}{6EI} \left[ -\left(\frac{x}{L}\right)^3 + 3\left(\frac{x}{L}\right)^2 \right] + \frac{M_0L^2}{2EI} \left(\frac{x}{L}\right)^2 \\ \theta(x) &amp;= -\frac{q_0L^3}{24EI} \left[ 4\left(\frac{x}{L}\right) - 6\left(\frac{x}{L}\right)^2 + 4\left(\frac{x}{L}\right)^3 - \left(\frac{x}{L}\right)^4 \right] \\ &amp;\quad + \frac{F_0L^2}{2EI} \left[ \left(\frac{x}{L}\right)^2 - 2\left(\frac{x}{L}\right) \right] - \frac{M_0}{EI} \left(\frac{x}{L}\right) \\ M(x) &amp;= -\frac{q_0L^2}{6} \left[ 1 - 3\left(\frac{x}{L}\right) + 3\left(\frac{x}{L}\right)^2 - \left(\frac{x}{L}\right)^3 \right] + F_0L \left[ \left(\frac{x}{L}\right) - 1 \right] - M_0 \end{aligned} \quad (5.2.32)</math>
+</div>
+<div data-bbox="125 719 834 751" data-label="Text">
+<p>The finite element solution (5.2.31) and the exact solution (5.2.32) are compared in Table 5.2.2 for the data</p>
+</div>
+<div data-bbox="213 772 834 811" data-label="Equation-Block">
+<math display="block">\begin{aligned} q_0 &amp;= 24 \text{ kN/m}, &amp; F_0 &amp;= 60 \text{ kN}, &amp; L &amp;= 3 \text{ m}, &amp; M_0 &amp;= 0 \text{ kN-m} \\ E &amp;= 200 \times 10^6 \text{ kN/m}^2, &amp; I &amp;= 29 \times 10^6 \text{ mm}^4, &amp; (EI &amp;= 5800 \text{ kN-m}^2) \end{aligned} \quad (5.2.33)</math>
+</div>
+<div data-bbox="125 829 834 880" data-label="Text">
+<p>As expected, the finite element solution for <math>w</math> and <math>\theta</math> coincides with the exact solution at the nodes. At points other than the nodes, the difference between the finite element and exact solutions is virtually negligible.</p>
+</div>

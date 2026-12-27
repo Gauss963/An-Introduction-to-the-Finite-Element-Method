@@ -1,0 +1,47 @@
+<div data-bbox="288 43 842 57" data-label="Page-Header">CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS</div>
+<div data-bbox="862 43 900 57" data-label="Page-Header">163</div>
+<div data-bbox="142 74 900 128" data-label="Text">
+<p>The Fourier heat conduction law for one-dimensional systems states that the heat flow <math>q(x)</math> is relate the temperature gradient <math>\partial T / \partial x</math> by the relation (with heat flow in the positive direction of <math>x</math>)</p>
+</div>
+<div data-bbox="460 141 900 178" data-label="Equation-Block">
+<math display="block">q = -kA \frac{\partial T}{\partial x} \quad (4.3.1)</math>
+</div>
+<div data-bbox="142 187 900 243" data-label="Text">
+<p>where <math>k</math> is the thermal conductivity of the material, <math>A</math> the cross-sectional area, and <math>T</math> the temperature. The negative sign in (4.3.1) indicates that heat flows downhill on the temperature scale. The balance of energy requires that</p>
+</div>
+<div data-bbox="386 253 900 292" data-label="Equation-Block">
+<math display="block">\frac{\partial}{\partial x} \left( kA \frac{\partial T}{\partial x} \right) + Ag = \rho c A \frac{\partial T}{\partial t} \quad (4.3.2)</math>
+</div>
+<div data-bbox="140 301 900 375" data-label="Text">
+<p>where <math>g</math> is the heat energy generated per unit volume, <math>\rho</math> is the density, <math>c</math> is the specific heat of the material, and <math>t</math> is time. Equation (4.3.2) governs the transient heat conduction in a slab or fin (i.e., a one-dimensional system) when the heat flow in the normal to the <math>x</math>-direction is zero. For a plane wall, we take <math>A = 1</math>.</p>
+</div>
+<div data-bbox="139 374 900 449" data-label="Text">
+<p>In the case of radially symmetric problems with cylindrical geometries, (4.3.2) takes a different form. Consider a long cylinder of inner radius <math>R_1</math>, outer radius <math>R_0</math>, and length <math>L</math>. When <math>L</math> is very large compared with the diameter, it is assumed that heat flows in the radial direction <math>r</math>. The transient radially symmetric heat flow in a cylinder is governed by</p>
+</div>
+<div data-bbox="393 458 897 496" data-label="Equation-Block">
+<math display="block">\frac{1}{r} \frac{\partial}{\partial r} \left( kr \frac{\partial T}{\partial r} \right) + g = \rho c \frac{\partial T}{\partial t} \quad (4.3.3)</math>
+</div>
+<div data-bbox="138 504 897 543" data-label="Text">
+<p>A cylindrical fuel element of a nuclear reactor, a current-carrying electrical wire, and a thick-walled circular tube provide examples of one-dimensional radial systems.</p>
+</div>
+<div data-bbox="138 541 897 577" data-label="Text">
+<p>The boundary conditions for heat conduction involve specifying either the temperature <math>T</math> or the heat flow <math>Q</math> at a point:</p>
+</div>
+<div data-bbox="370 589 897 625" data-label="Equation-Block">
+<math display="block">T = T_0 \quad \text{or} \quad Q \equiv -kA \frac{\partial T}{\partial x} = Q_0 \quad (4.3.4)</math>
+</div>
+<div data-bbox="136 636 897 693" data-label="Text">
+<p>It is known that when a heated surface is exposed to a cooling medium, such as air or liquid, the surface will cool faster. We say that the heat is convected away. The <i>convection heat transfer</i> between the surface and the medium in contact is given by <i>Newton's law of cooling</i>:</p>
+</div>
+<div data-bbox="434 700 895 720" data-label="Equation-Block">
+<math display="block">Q = \beta A(T_s - T_\infty) \quad (4.3.5)</math>
+</div>
+<div data-bbox="134 727 895 802" data-label="Text">
+<p>where <math>T_s</math> is the surface temperature, <math>T_\infty</math> is the temperature of the surrounding medium, called the <i>ambient temperature</i>; and <math>\beta</math> is the <i>convection heat transfer coefficient</i> or <i>film conductance</i> (or film coefficient). The heat flow due to conduction and convection at a boundary point must be in balance with the applied flow <math>Q_0</math>:</p>
+</div>
+<div data-bbox="360 811 894 848" data-label="Equation-Block">
+<math display="block">\pm kA \frac{\partial T}{\partial x} + \beta A(T - T_\infty) + Q_0 = 0 \quad (4.3.6)</math>
+</div>
+<div data-bbox="134 857 895 913" data-label="Text">
+<p>The sign of the first term in (4.3.6) is negative when the heat flow is from the fluid at <math>T_\infty</math> to the surface at the left end of the element, and it is positive when the heat flow is from the fluid at <math>T_\infty</math> to the surface at the right end.</p>
+</div>

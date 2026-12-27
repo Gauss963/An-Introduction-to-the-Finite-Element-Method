@@ -1,0 +1,36 @@
+<div data-bbox="118 73 503 90" data-label="Page-Header">
+<p>268 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="118 109 190 130" data-label="Text">
+<p>and <math>\hat{Q}_c^e</math>:</p>
+</div>
+<div data-bbox="202 137 875 176" data-label="Equation-Block">
+<math display="block">w_c^e = \frac{6h_e}{32G_eA_eK_s} (q_c^e + \hat{Q}_c^e) + \left( \frac{w_c^e + w_2^e}{2} \right) + h_e \left( \frac{S_2^e - S_1^e}{8} \right) \quad (5.3.21)</math>
+</div>
+<div data-bbox="118 181 875 219" data-label="Text">
+<p>Substituting for <math>w_c^e</math> from Eq. (5.3.21) into the remaining equations of (5.3.18) [i.e., eliminate <math>w_c^e</math> from Eq. (5.3.18)] and rearranging the equations, we obtain</p>
+</div>
+<div data-bbox="206 225 875 428" data-label="Equation-Block">
+<math display="block">\begin{aligned} \left( \frac{2E_e I_e}{\mu_0 h_e^3} \right) \begin{bmatrix} 6 &amp; -3h_e &amp; -6 &amp; -3h_e \\ -3h_e &amp; h_e^2(1.5 + 6\Lambda_e) &amp; 3h_e &amp; h_e^2(1.5 - 6\Lambda_e) \\ -6 &amp; 3h_e &amp; 6 &amp; 3h_e \\ -3h_e &amp; h_e^2(1.5 - 6\Lambda_e) &amp; 3h_e &amp; h_e^2(1.5 + 6\Lambda_e) \end{bmatrix} \begin{bmatrix} w_1^e \\ S_1^e \\ w_2^e \\ S_2^e \end{bmatrix} \\ = \begin{bmatrix} q_1^e + \frac{1}{2}\hat{q}_c^e \\ -\frac{1}{8}\hat{q}_c^e h_e \\ q_2^e + \frac{1}{2}\hat{q}_c^e \\ \frac{1}{8}\hat{q}_c^e h_e \end{bmatrix} + \begin{bmatrix} Q_1^e \\ Q_2^e \\ Q_3^e \\ Q_4^e \end{bmatrix} \end{aligned} \quad (5.3.22)</math>
+</div>
+<div data-bbox="116 435 875 564" data-label="Text">
+<p>where <math>\hat{q}_c^e = q_c^e + \hat{Q}_c^e</math>. For simplicity, but without loss of generality, we will assume that <math>\hat{Q}_c^e = 0</math> (i.e., no external point force is placed at the center of the element) so that <math>\hat{q}_c^e = q_c^e</math>. Note that the load vector is equivalent to that of the Euler–Bernoulli beam element [see Eq. (5.2.18)]. In fact, for uniform load <math>q</math>, the load vector in Eq. (5.3.22) is identical to the one in (5.2.18). Thus, the CIE-1 element, for all analysis steps, is exactly the same as that shown in Fig. 5.3.2 with the element equations given by (5.3.22). However, one must keep in mind that <math>w</math> and <math>q_f^e</math> are determined by quadratic interpolations functions.</p>
+</div>
+<div data-bbox="116 564 873 711" data-label="Text">
+<p>The second consistent interpolation element, denoted CIE-2, is based on Lagrange cubic interpolation of <math>w(x)</math> and quadratic interpolation of <math>\Psi(x)</math>. However, this element leads to <math>7 \times 7</math> element stiffness matrix with seven degrees of freedom (<math>w_1^e, w_2^e, w_3^e, w_4^e, S_1^e, S_2^e, S_3^e</math>) per element. Elimination of the internal nodal degrees of freedom will result in a <math>4 \times 4</math> matrix. Alternatively, the same element can be derived directly by assuming Hermite cubic interpolation of <math>w(x)</math> and a <i>dependent</i> quadratic interpolation of <math>\Psi(x)</math>. This approach leads to an element that yields, as a special case, the Euler–Bernoulli beam element [see Reddy (1997, 2000)]. The derivation is presented here for the case <math>c_f^e = 0</math>.</p>
+</div>
+<div data-bbox="116 711 871 747" data-label="Text">
+<p>The exact solution of Eqs. (5.3.2a) and (5.3.2b) for the homogeneous case (i.e., <math>q = 0</math>) and when <math>c_f = 0</math> is</p>
+</div>
+<div data-bbox="246 753 871 794" data-label="Equation-Block">
+<math display="block">w(x) = -\frac{1}{EI} \left( c_1 \frac{x^3}{6} + c_2 \frac{x^2}{2} + c_3 x + c_4 \right) + \frac{1}{GAK_s} (c_1 x) \quad (5.3.23a)</math>
+</div>
+<div data-bbox="371 799 871 836" data-label="Equation-Block">
+<math display="block">EI\Psi(x) = c_1 \frac{x^2}{2} + c_2 x + c_3 \quad (5.3.23b)</math>
+</div>
+<div data-bbox="116 838 871 910" data-label="Text">
+<p>where <math>c_1</math> through <math>c_4</math> are the constants of integration. Note that the constants <math>c_1</math>, <math>c_2</math>, and <math>c_3</math> appearing in (5.3.23b) are the same as those in Eq. (5.3.23a). This suggests that one may use cubic approximation of <math>w(x)</math> and an <i>interdependent</i> quadratic approximation of <math>\Psi(x)</math>. The resulting finite element model is termed an <i>interdependent interpolation element</i> (IIE).</p>
+</div>
+<div data-bbox="116 910 871 948" data-label="Text">
+<p>Since the solutions in (5.3.23a) and (5.3.23b) are valid also for a typical finite element (replace <math>c_f</math> with <math>c_f^e</math>), we proceed to express <math>c_f^e</math> in terms of the nodal values of <math>w</math> and <math>\Psi</math>.</p>
+</div>

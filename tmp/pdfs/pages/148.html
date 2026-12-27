@@ -1,0 +1,62 @@
+<div data-bbox="137 72 520 90" data-label="Page-Header">
+    136 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="137 109 182 124" data-label="Text">
+<p>have</p>
+</div>
+<div data-bbox="226 130 892 275" data-label="Equation-Block">
+<math display="block">
+ \begin{aligned}
+ (Q_1^1)_{\text{def}} &amp;= -\left(EA \frac{du_h^1}{dx}\right) \Big|_{x=0} = -EA \frac{U_3 - U_1}{h_1} = -\frac{EA}{h_1} U_3 = K_{12}^1 U_3 \\
+ (Q_1^2)_{\text{def}} &amp;= -\left(EA \frac{du_h^2}{dx}\right) \Big|_{x=0} = K_{12}^2 U_3 \\
+ (Q_2^3)_{\text{def}} &amp;= \left(EA \frac{du_h^3}{dx}\right) \Big|_{x=h_1+h_3} = EA \frac{U_4 - U_3}{h_3} = -\frac{EA}{h_3} U_3 = K_{21}^3 U_3
+ \end{aligned} \tag{3.2.63}
+ </math>
+</div>
+<div data-bbox="137 280 687 298" data-label="Text">
+<p>where <math>h_1</math> and <math>h_3</math> are the lengths of elements 1 and 3, respectively.</p>
+</div>
+<div data-bbox="137 299 892 406" data-label="Text">
+<p>The secondary variables computed using the definitions (3.2.63) are the same as those derived from the assembled equations for the problem in Fig. 3.2.10. This equality is <i>not to be expected in general</i>. In fact, when the source vector <math>f</math> is not zero, the secondary variables computed from the definitions (3.2.6) will be in error compared with those computed from the assembled equations. The error decreases as the number of elements or the degree of interpolation is increased.</p>
+</div>
+<div data-bbox="137 408 892 480" data-label="Text">
+<p>This completes the basic steps involved in the finite element analysis of the model equation (3.2.1). Next, we consider an example of application of the finite element method. Additional applications of the method to one-dimensional problems of heat transfer, fluid mechanics, and solid mechanics, are presented in Chapter 4.</p>
+</div>
+<div data-bbox="159 523 277 539" data-label="Section-Header">
+<h3>Example 3.2.1</h3>
+</div>
+<div data-bbox="159 549 866 583" data-label="Text">
+<p>We wish to use the finite element method to solve the problem described by the following differential equation and boundary conditions (see Example 2.5.1):</p>
+</div>
+<div data-bbox="367 592 866 624" data-label="Equation-Block">
+<math display="block">
+ -\frac{d^2u}{dx^2} - u + x^2 = 0 \quad \text{for } 0 &lt; x &lt; 1 \tag{3.2.64}
+ </math>
+</div>
+<div data-bbox="429 637 866 653" data-label="Equation-Block">
+<math display="block">
+ u(0) = 0, \quad u(1) = 0 \tag{3.2.65}
+ </math>
+</div>
+<div data-bbox="159 665 866 699" data-label="Text">
+<p>The differential equation in (3.2.64) is a special case of the model equation (3.2.1) for the following data: <math>a = 1</math>, <math>c = -1</math>, and <math>f(x) = -x^2</math>. Hence, the coefficient matrix is given by</p>
+</div>
+<div data-bbox="367 706 653 786" data-label="Equation-Block">
+<math display="block">
+ \begin{aligned}
+ K_{ij}^c &amp;= \int_{x_0}^{x_c} \left( \frac{d\psi_i^c}{dx} \frac{d\psi_j^c}{dx} - \psi_i^c \psi_j^c \right) dx \\
+ f_i^c &amp;= \int_{x_0}^{x_c} (-x^2) \psi_i^c dx
+ \end{aligned}
+ </math>
+</div>
+<div data-bbox="159 795 866 827" data-label="Text">
+<p>First we consider a mesh of four linear elements and next a mesh of two quadratic elements to solve the problem.</p>
+</div>
+<div data-bbox="159 845 866 880" data-label="Text">
+<p><b>Linear Elements.</b> The element coefficient matrix is given by [see Eq. (3.2.34), with <math>a_c = 1</math>, <math>c_c = -1</math>, <math>h_c = \frac{1}{4}</math>]</p>
+</div>
+<div data-bbox="307 881 712 926" data-label="Equation-Block">
+<math display="block">
+ [K^c] = \frac{1}{24} \begin{bmatrix} 94 &amp; -97 \\ -97 &amp; 94 \end{bmatrix} = \begin{bmatrix} 3.9167 &amp; -4.0417 \\ -4.0417 &amp; 3.9167 \end{bmatrix}
+ </math>
+</div>

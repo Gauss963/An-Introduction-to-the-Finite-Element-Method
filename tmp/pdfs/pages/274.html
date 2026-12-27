@@ -1,0 +1,37 @@
+<div data-bbox="648 74 916 89" data-label="Page-Header">CHAPTER 5: BEAMS AND FRAMES 263</div>
+<div data-bbox="158 100 507 120" data-label="Text">
+<p>(the variation of) the rotation function <math>\Psi</math>:</p>
+</div>
+<div data-bbox="457 130 610 146" data-label="Equation-Block">
+<math display="block">v_1 \sim w, \quad v_2 \sim \Psi</math>
+</div>
+<div data-bbox="156 150 914 196" data-label="Text">
+<p>Hence, the primary variable of the formulation are <math>w</math> and <math>\Psi</math>. Denoting the shear forces and bending moments at the endpoints of the element by the expressions [cf. Eq. (5.2.3)]</p>
+</div>
+<div data-bbox="339 196 912 379" data-label="Equation-Block">
+<math display="block">\begin{aligned} Q_1^e &amp;\equiv - \left[ GAK_s \left( \Psi + \frac{dw}{dx} \right) \right] \Big|_{x_a} = -V(x_a) \\ Q_2^e &amp;\equiv - \left( EI \frac{d\Psi}{dx} \right) \Big|_{x_a} = -M(x_a) \\ Q_3^e &amp;\equiv \left[ GAK_s \left( \Psi + \frac{dw}{dx} \right) \right] \Big|_{x_b} = V(x_b) \\ Q_4^e &amp;\equiv \left( EI \frac{d\Psi}{dx} \right) \Big|_{x_b} = M(x_b) \end{aligned} \quad (5.3.4)</math>
+</div>
+<div data-bbox="150 381 717 405" data-label="Text">
+<p>we arrive at the final weak statements of Eqs. (5.3.2a) and (5.3.2b):</p>
+</div>
+<div data-bbox="183 404 906 493" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 &amp;= \int_{x_a}^{x_b} \left[ GAK_s \frac{dv_1}{dx} \left( \Psi + \frac{dw}{dx} \right) + c_f v_1 w - v_1 q \right] dx - v_1(x_a) Q_1^e - v_1(x_b) Q_3^e \\ 0 &amp;= \int_{x_a}^{x_b} \left[ EI \frac{dv_2}{dx} \frac{d\Psi}{dx} + GAK_s v_2 \left( \Psi + \frac{dw}{dx} \right) \right] dx - v_2(x_a) Q_2^e - v_2(x_b) Q_4^e \end{aligned} \quad (5.3.5)</math>
+</div>
+<div data-bbox="146 494 906 530" data-label="Text">
+<p>We note that <math>Q_i^e</math> have the same meaning as well as sense as in the Euler-Bernoulli beam theory.</p>
+</div>
+<div data-bbox="177 531 758 556" data-label="Text">
+<p>We can identify the bilinear and linear forms from the weak forms as</p>
+</div>
+<div data-bbox="166 557 900 667" data-label="Equation-Block">
+<math display="block">\begin{aligned} B((v_1, v_2), (w, \Psi)) &amp;= \int_{x_a}^{x_b} \left[ GAK_s \left( \frac{dv_1}{dx} + v_2 \right) \left( \Psi + \frac{dw}{dx} \right) + EI \frac{dv_2}{dx} \frac{d\Psi}{dx} \right] dx \\ I((v_1, v_2)) &amp;= \int_{x_a}^{x_b} v_1 q dx + v_1(x_a) Q_1^e + v_2(x_a) Q_2^e + v_1(x_b) Q_3^e + v_2(x_b) Q_4^e \end{aligned} \quad (5.3.6)</math>
+</div>
+<div data-bbox="141 667 903 726" data-label="Text">
+<p>Equations (5.3.5) are equivalent to the statement of the principle of virtual displacements for the Timoshenko beam theory. The total potential energy functional of the isolated beam finite element is given by [see Eq. (2.4.40)]</p>
+</div>
+<div data-bbox="180 729 896 808" data-label="Equation-Block">
+<math display="block">\begin{aligned} \Pi_e(w, \Psi) &amp;= \int_{x_e}^{x_{e+1}} \left[ \frac{EI}{2} \left( \frac{d\Psi}{dx} \right)^2 + \frac{GAK_s}{2} \left( \frac{dw}{dx} + \Psi \right)^2 + \frac{1}{2} c_f w^2 - w q \right] dx \\ &amp;\quad - w(x_a) Q_1^e - \Psi(x_a) Q_2^e - w(x_b) Q_3^e - \Psi(x_b) Q_4^e \end{aligned} \quad (5.3.7)</math>
+</div>
+<div data-bbox="134 807 897 936" data-label="Text">
+<p>The first term in the square brackets represents the elastic strain energy due to bending, the second term represents the elastic energy due to the transverse shear deformation, the third is the strain energy stored in the elastic foundation, and the fourth is the work done by the distributed load; the remaining terms account for the work done by the generalized forces <math>Q_i^e</math> in moving through the respective generalized displacements <math>(w, \Psi)</math> at the ends of the element. Once again, the principle of minimum total potential energy, <math>\delta \Pi_e = 0</math>, gives the weak forms in Eq. (5.3.5).</p>
+</div>

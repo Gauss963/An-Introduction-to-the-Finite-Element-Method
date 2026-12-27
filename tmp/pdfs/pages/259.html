@@ -1,0 +1,46 @@
+<div data-bbox="125 54 508 71" data-label="Page-Header">248 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="125 90 607 109" data-label="Text">
+<p>element. The slope of the deflection at an interior point is</p>
+</div>
+<div data-bbox="398 117 879 163" data-label="Equation-Block">
+<math display="block">-\frac{dw_h^e}{dx} = -\sum_{j=1}^4 \Delta_j^e \frac{d\phi_j^e}{dx} \quad (5.2.26)</math>
+</div>
+<div data-bbox="123 169 879 204" data-label="Text">
+<p>Similarly, the bending moment at any point in the element <math>\Omega^e</math> of the beam can be computed from the formula</p>
+</div>
+<div data-bbox="172 212 879 306" data-label="Equation-Block">
+<math display="block">\begin{aligned} M(x) &amp;= \int_A \sigma_x z \, dA = B \int_{-H/2}^{H/2} \sigma_x z \, dz = -B E \int_{-H/2}^{H/2} z^2 \frac{d^2 w}{dx^2} \, dz = -E I \frac{d^2 w}{dx^2} \\ &amp;= -E I \sum_{j=1}^4 \Delta_j^e \frac{d^2 \phi_j^e}{dx^2} \end{aligned} \quad (5.2.27)</math>
+</div>
+<div data-bbox="121 312 877 349" data-label="Text">
+<p>where <math>B</math> is the width and <math>H</math> is the height of the beam (for a rectangular cross-section beam). The bending stress is given by</p>
+</div>
+<div data-bbox="270 358 877 404" data-label="Equation-Block">
+<math display="block">\sigma_x(x, z) = -\frac{M(x)z}{I} = Ez \frac{d^2 w}{dx^2} = Ez \sum_{j=1}^4 \Delta_j^e \frac{d^2 \phi_j^e}{dx^2} \quad (5.2.28)</math>
+</div>
+<div data-bbox="119 409 877 446" data-label="Text">
+<p>The maximum tensile stress occurs at the bottom (<math>z = H/2</math>) and the maximum compressive stress at the top (<math>z = -H/2</math>) of the beam.</p>
+</div>
+<div data-bbox="119 446 877 519" data-label="Text">
+<p>We close this section with a note that whenever the flexural rigidity <math>EI</math> is a constant in each element, the finite element solution for the generalized displacements at the nodes is exact for any applied transverse load <math>q</math>. Further, the solution is exact at all points if the distributed load is such that the exact solution is a cubic.</p>
+</div>
+<div data-bbox="119 540 362 558" data-label="Section-Header">
+<h3>5.2.7 Numerical Examples</h3>
+</div>
+<div data-bbox="143 596 260 612" data-label="Section-Header">
+<h4>Example 5.2.1</h4>
+</div>
+<div data-bbox="141 621 848 674" data-label="Text">
+<p>Consider a cantilever beam of length <math>L</math> and subjected to linearly varying distributed load <math>q(x)</math>, point load <math>F_0</math>, and moment <math>M_0</math>, as shown in Fig. 5.2.10. We wish to determine the displacement field and bending moment in the beam using two elements (<math>h = L/2</math>).</p>
+</div>
+<div data-bbox="141 672 848 706" data-label="Text">
+<p>First we note that <math>q(x) = q_0(1 - x/L)</math>. There, we must evaluate its contribution to the element load vector by computing [see Eq. (5.2.19)]</p>
+</div>
+<div data-bbox="230 721 754 759" data-label="Equation-Block">
+<math display="block">q_i^e = \int_{x_e}^{x_{e+1}} q_0 \left(1 - \frac{x}{L}\right) \phi_i^e(x) \, dx = \int_0^{h_e} q_0 \left(1 - \frac{\bar{x} + x_e}{L}\right) \phi_i^e(\bar{x}) \, d\bar{x}</math>
+</div>
+<div data-bbox="141 771 617 791" data-label="Text">
+<p>where <math>\phi_i^e(\bar{x})</math> are given in Eq. (5.2.12). Evaluating the integrals,</p>
+</div>
+<div data-bbox="294 809 687 887" data-label="Equation-Block">
+<math display="block">\{q^e\} = \frac{q_0 h_e}{12} \begin{bmatrix} 6 \\ -h_e \\ 6 \\ h_e \end{bmatrix} + \frac{q_0 h_e}{60L} \begin{bmatrix} -(9h_e + 30x_e) \\ h_e(2h_e + 5x_e) \\ -(21h_e + 30x_e) \\ -h_e(3h_e + 5x_e) \end{bmatrix}</math>
+</div>

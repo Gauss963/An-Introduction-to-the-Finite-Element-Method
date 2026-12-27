@@ -1,0 +1,55 @@
+<div data-bbox="132 69 515 87" data-label="Page-Header">176 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="155 124 413 141" data-label="Text">
+<p>The solution of these equations is</p>
+</div>
+<div data-bbox="377 155 639 172" data-label="Equation-Block">
+<math display="block">U_2 = 217.98^\circ\text{C}, \quad U_3 = 192.83^\circ\text{C}</math>
+</div>
+<div data-bbox="155 187 813 206" data-label="Text">
+<p>The heat at node 1 (<math>x=0</math>) can be computed using the first equation of the first element</p>
+</div>
+<div data-bbox="291 216 723 237" data-label="Equation-Block">
+<math display="block">Q(0) = kAQ_1^{(1)} = kA(43.333U_1 - 38.333U_2) = 72.95\text{ W}</math>
+</div>
+<div data-bbox="153 250 861 284" data-label="Text">
+<p>Once we have the nodal values <math>U_1</math>, <math>U_2</math>, and <math>U_3</math>, values at other points (intermediate to the nodes) can be computed using the interpolation</p>
+</div>
+<div data-bbox="368 298 640 340" data-label="Equation-Block">
+<math display="block">\theta^*(\bar{x}) = \sum_{j=1}^2 \theta_j^* \psi_j^*(\bar{x}), \quad 0 \leq \bar{x} \leq h_e</math>
+</div>
+<div data-bbox="153 353 484 375" data-label="Text">
+<p>where <math>\theta_1^* = U_1</math>, <math>\theta_2^* = U_2</math>, and <math>\theta_3^* = U_3</math>.</p>
+</div>
+<div data-bbox="183 373 758 392" data-label="Text">
+<p>For the choice of four linear elements, the assembled system of equations is</p>
+</div>
+<div data-bbox="171 402 859 544" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} 81.667 &amp; -79.167 &amp; 0 &amp; 0 &amp; 0 \\ -79.167 &amp; 163.333 &amp; -79.167 &amp; 0 &amp; 0 \\ 0 &amp; -79.167 &amp; 163.333 &amp; -79.167 &amp; 0 \\ 0 &amp; 0 &amp; -79.167 &amp; 163.333 &amp; -79.167 \\ 0 &amp; 0 &amp; 0 &amp; -79.167 &amp; 81.667 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \end{bmatrix} = \begin{bmatrix} Q_1^{(1)} \\ Q_2^{(1)} + Q_1^{(2)} \\ Q_2^{(2)} + Q_1^{(3)} \\ Q_2^{(3)} + Q_1^{(4)} \\ Q_2^{(4)} \end{bmatrix} \quad (4.3.31)</math>
+</div>
+<div data-bbox="151 557 471 574" data-label="Text">
+<p>The boundary conditions are (<math>e=1, 2, 3</math>):</p>
+</div>
+<div data-bbox="329 586 678 607" data-label="Equation-Block">
+<math display="block">U_1 = 300^\circ\text{C}, \quad Q_2^{(e)} + Q_1^{(e+1)} = 0, \quad Q_2^{(4)} = 0</math>
+</div>
+<div data-bbox="151 620 274 636" data-label="Text">
+<p>Hence, we have</p>
+</div>
+<div data-bbox="208 648 794 731" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} 163.333 &amp; -79.167 &amp; 0 &amp; 0 \\ -79.167 &amp; 81.667 &amp; -79.167 &amp; 0 \\ 0 &amp; -79.167 &amp; 81.667 &amp; -79.167 \\ 0 &amp; 0 &amp; -79.167 &amp; 81.667 \end{bmatrix} \begin{bmatrix} U_2 \\ U_3 \\ U_4 \\ U_5 \end{bmatrix} = \begin{bmatrix} 79.167 \times 300 \\ 0 \\ 0 \\ 0 \end{bmatrix}</math>
+</div>
+<div data-bbox="149 744 406 761" data-label="Text">
+<p>The solution of these equations is</p>
+</div>
+<div data-bbox="229 775 774 794" data-label="Equation-Block">
+<math display="block">U_2 = 251.52^\circ\text{C}, \quad U_3 = 218.92^\circ\text{C}, \quad U_4 = 200.16^\circ\text{C}, \quad U_5 = 194.03^\circ\text{C}</math>
+</div>
+<div data-bbox="149 808 368 824" data-label="Text">
+<p>The heat at node 1 (<math>x=0</math>) is</p>
+</div>
+<div data-bbox="285 837 717 858" data-label="Equation-Block">
+<math display="block">Q(0) = kAQ_1^{(1)} = kA(81.667U_1 - 79.167U_2) = 72.07\text{ W}</math>
+</div>
+<div data-bbox="147 871 856 924" data-label="Text">
+<p>A comparison of the numerical results with the exact solution is presented in Table 4.3.1. The finite element solution is the best solution in the sence that it gives the minimum value of the integral of the square of <math>|u - u_n|</math> over the domain. The exact value of <math>Q(0)</math> is 71.78 W.</p>
+</div>

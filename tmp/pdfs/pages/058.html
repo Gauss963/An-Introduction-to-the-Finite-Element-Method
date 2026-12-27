@@ -1,0 +1,52 @@
+<div data-bbox="98 75 470 90" data-label="Page-Header">46 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="129 109 675 127" data-label="Text">
+<p>The necessary condition (2.3.15) for <math>I</math> to attain a minimum gives</p>
+</div>
+<div data-bbox="197 133 853 225" data-label="Equation-Block">
+<math display="block">0 = \left. \frac{dI(u + \epsilon v)}{d\epsilon} \right|_{\epsilon=0} = \left[ \frac{d}{d\epsilon} \int_a^b F(x, \bar{u}, \bar{u}') dx \right]_{\epsilon=0} \\ = \int_a^b \left( \frac{\partial F}{\partial \bar{u}} \frac{\partial \bar{u}}{\partial \epsilon} + \frac{\partial F}{\partial \bar{u}'} \frac{\partial \bar{u}'}{\partial \epsilon} \right) \Big|_{\epsilon=0} dx = \int_a^b \left( \frac{\partial F}{\partial u} v + \frac{\partial F}{\partial u'} v' \right) dx \quad (2.3.20)</math>
+</div>
+<div data-bbox="98 229 853 266" data-label="Text">
+<p>where <math>\bar{u} = u + \epsilon v</math>. Integrating the second term in the last equation by parts to transfer differentiation from <math>v</math> to <math>u</math>, we obtain</p>
+</div>
+<div data-bbox="271 273 853 313" data-label="Equation-Block">
+<math display="block">0 = \int_a^b v \left[ \frac{\partial F}{\partial u} - \frac{d}{dx} \left( \frac{\partial F}{\partial u'} \right) \right] dx + \left( \frac{\partial F}{\partial u'} v \right) \Big|_a^b \quad (2.3.21)</math>
+</div>
+<div data-bbox="98 320 853 394" data-label="Text">
+<p>The boundary term vanishes because <math>v</math> is zero at <math>x = a</math> and <math>x = b</math> [see Eq. (2.3.19)]. The fact that <math>v</math> is arbitrary inside the interval <math>(a, b)</math> and yet the equation should hold implies, by the fundamental lemma of the calculus of variations, that the expression in the square brackets is zero identically:</p>
+</div>
+<div data-bbox="327 399 853 438" data-label="Equation-Block">
+<math display="block">\frac{\partial F}{\partial u} - \frac{d}{dx} \left( \frac{\partial F}{\partial u'} \right) = 0 \text{ in } a &lt; x &lt; b \quad (2.3.22)</math>
+</div>
+<div data-bbox="98 444 853 498" data-label="Text">
+<p>Equation (2.3.22) is called the <i>Euler equation</i> of the functional in Eq. (2.3.12b). Of all the admissible functions, the one that satisfies (i.e., the solution of) Eq. (2.3.22) is the true minimizer of the functional <math>I</math>.</p>
+</div>
+<div data-bbox="98 500 853 535" data-label="Text">
+<p>Next consider the problem of finding <math>(u, v)</math>, defined on a two-dimensional region <math>\Omega</math>, such that the following functional is to be minimized:</p>
+</div>
+<div data-bbox="277 541 853 579" data-label="Equation-Block">
+<math display="block">I(u, v) = \int_{\Omega} F(x, y, u, v, u_x, v_x, u_y, v_y) dx dy \quad (2.3.23)</math>
+</div>
+<div data-bbox="98 583 853 620" data-label="Text">
+<p>where <math>u_x = \partial u / \partial x</math>, <math>u_y = \partial u / \partial y</math>, and so on. For the moment we assume that <math>u</math> and <math>v</math> are specified on the boundary <math>\Gamma</math> of <math>\Omega</math>. The vanishing of the first variation of <math>I(u, v)</math> is written as</p>
+</div>
+<div data-bbox="318 628 633 646" data-label="Equation-Block">
+<math display="block">\delta I(u, v) = \delta_u I(u, v) + \delta_v I(u, v) = 0</math>
+</div>
+<div data-bbox="98 656 833 674" data-label="Text">
+<p>Here <math>\delta_u</math> and <math>\delta_v</math> denote (partial) variations with respect to <math>u</math> and <math>v</math>, respectively. We have</p>
+</div>
+<div data-bbox="116 680 853 719" data-label="Equation-Block">
+<math display="block">\delta I = \int_{\Omega} \left( \frac{\partial F}{\partial u} \delta u + \frac{\partial F}{\partial u_x} \delta u_x + \frac{\partial F}{\partial u_y} \delta u_y + \frac{\partial F}{\partial v} \delta v + \frac{\partial F}{\partial v_x} \delta v_x + \frac{\partial F}{\partial v_y} \delta v_y \right) dx dy \quad (2.3.24)</math>
+</div>
+<div data-bbox="98 726 853 779" data-label="Text">
+<p>The next step in the development involves the use of integration by parts, or the gradient theorem on the second, third, fifth, and sixth terms in Eq. (2.3.24). Consider the second term. We have</p>
+</div>
+<div data-bbox="201 782 853 870" data-label="Equation-Block">
+<math display="block">\int_{\Omega} \frac{\partial F}{\partial u_x} \frac{\partial \delta u}{\partial x} dx dy = \int_{\Omega} \left[ \frac{\partial}{\partial x} \left( \frac{\partial F}{\partial u_x} \delta u \right) - \frac{\partial}{\partial x} \left( \frac{\partial F}{\partial u_x} \right) \delta u \right] dx dy \\ = \oint_{\Gamma} \frac{\partial F}{\partial u_x} \delta u n_x ds - \int_{\Omega} \frac{\partial}{\partial x} \left( \frac{\partial F}{\partial u_x} \right) \delta u dx dy \quad (2.3.25)</math>
+</div>
+<div data-bbox="98 875 853 911" data-label="Text">
+<p>Using a similar procedure on the other terms and collecting the coefficients of <math>\delta u</math> and <math>\delta v</math> separately, we obtain</p>
+</div>
+<div data-bbox="193 916 601 956" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega} \left[ \left( \frac{\partial F}{\partial u} - \frac{\partial}{\partial x} \left( \frac{\partial F}{\partial u_x} \right) - \frac{\partial}{\partial y} \left( \frac{\partial F}{\partial u_y} \right) \right) \delta u \right]</math>
+</div>

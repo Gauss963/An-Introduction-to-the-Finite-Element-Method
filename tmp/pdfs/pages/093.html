@@ -1,0 +1,40 @@
+<div data-bbox="218 36 847 51" data-label="Page-Header">CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS</div>
+<div data-bbox="865 33 892 49" data-label="Page-Header">81</div>
+<div data-bbox="273 86 756 419" data-label="Figure"><img/></div>
+<div data-bbox="163 433 871 484" data-label="Caption">
+<p><b>Figure 2.5.1</b> Comparison of the Ritz solution with the exact solution of Eqs. (2.5.7) and (2.5.8). The three-parameter Ritz solution and the exact solution do not differ on the scale of the plot.</p>
+</div>
+<div data-bbox="163 504 551 522" data-label="Text">
+<p>The coefficients <math>K_{ij}</math> and <math>F_i</math> can be computed using</p>
+</div>
+<div data-bbox="296 530 872 608" data-label="Equation-Block">
+<math display="block">K_{ij} = \int_0^1 (ijx^{i+j-2} - x^{i+j}) dx = \frac{ij}{i+j-1} - \frac{1}{i+j+1}</math>
+<math display="block">F_i = - \int_0^1 x^{i+2} dx + 1 = -\frac{1}{i+3} + 1 \quad (2.5.20)</math>
+</div>
+<div data-bbox="195 616 444 633" data-label="Text">
+<p>For example, for <math>N=2</math> we have</p>
+</div>
+<div data-bbox="387 641 647 678" data-label="Equation-Block">
+<math display="block">\frac{1}{60} \begin{bmatrix} 40 &amp; 45 \\ 45 &amp; 68 \end{bmatrix} \begin{bmatrix} c_1 \\ c_2 \end{bmatrix} = \frac{1}{20} \begin{bmatrix} 15 \\ 16 \end{bmatrix}</math>
+</div>
+<div data-bbox="163 687 617 703" data-label="Text">
+<p>Solving the linear equations using Cramer's rule, we obtain</p>
+</div>
+<div data-bbox="341 710 693 744" data-label="Equation-Block">
+<math display="block">c_1 = \frac{180}{139} = 1.2950, \quad c_2 = -\frac{21}{139} = -0.1511</math>
+</div>
+<div data-bbox="163 752 501 769" data-label="Text">
+<p>The two-parameter Ritz solution is given by</p>
+</div>
+<div data-bbox="361 777 675 797" data-label="Equation-Block">
+<math display="block">U_2 = c_1\phi_1 + c_2\phi_2 = 1.2950x - 0.1511x^2</math>
+</div>
+<div data-bbox="163 810 423 825" data-label="Text">
+<p>The exact solution for this case is</p>
+</div>
+<div data-bbox="371 830 874 864" data-label="Equation-Block">
+<math display="block">u(x) = \frac{2 \cos(1-x) - \sin x}{\cos 1} + x^2 - 2 \quad (2.5.21)</math>
+</div>
+<div data-bbox="163 870 814 888" data-label="Text">
+<p>A comparison of the Ritz solutions with the exact solution is presented in Table 2.5.2.</p>
+</div>

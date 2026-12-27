@@ -1,0 +1,60 @@
+<div data-bbox="227 44 854 57" data-label="Page-Header">CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS</div>
+<div data-bbox="875 41 900 56" data-label="Page-Header">89</div>
+<div data-bbox="202 96 740 111" data-label="Text">
+<p>Since we wish to determine two eigenvalues, we take <math>N=2</math> and obtain</p>
+</div>
+<div data-bbox="165 116 880 171" data-label="Equation-Block">
+<math display="block">m_{11} = \frac{\rho AL}{3}, \quad m_{12} = \frac{\rho AL}{4}, \quad m_{22} = \frac{\rho AL}{5}, \quad a_{11} = \frac{EA}{L} + k, \quad a_{12} = \frac{EA}{L} + k, \quad a_{22} = \frac{4EA}{3L} + k</math>
+<p>and the matrix eigenvalue problem (2.5.47b) becomes</p>
+</div>
+<div data-bbox="276 177 877 220" data-label="Equation-Block">
+<math display="block">\left( \frac{EA}{3L} \begin{bmatrix} 3+3\alpha &amp; 3+3\alpha \\ 3+3\alpha &amp; 4+3\alpha \end{bmatrix} - \lambda \frac{\rho AL}{60} \begin{bmatrix} 20 &amp; 15 \\ 15 &amp; 12 \end{bmatrix} \right) \begin{bmatrix} c_1 \\ c_2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix} \quad (2.5.49)</math>
+</div>
+<div data-bbox="171 227 877 261" data-label="Text">
+<p>where <math>\alpha = kL/EA</math>. The algebraic eigenvalue problem (2.5.49) must be solved for <math>\lambda = \omega^2</math> and <math>c_1</math> [hence, for the mode shape <math>u_0(x)</math>].</p>
+</div>
+<div data-bbox="171 262 877 311" data-label="Text">
+<p>To carry out the remaining steps to obtain the numerical values for the natural frequencies, we take <math>\alpha = kL/EA = 1</math>. Then, for a nontrivial solution (i.e., <math>c_1 \neq 0</math>, <math>c_2 \neq 0</math>), we set the determinant of the coefficient matrix in Eq. (2.5.49) to zero:</p>
+</div>
+<div data-bbox="343 316 877 390" data-label="Equation-Block">
+<math display="block">\begin{vmatrix} 2 - \frac{\tilde{\lambda}}{3} &amp; 2 - \frac{\tilde{\lambda}}{4} \\ 2 - \frac{\tilde{\lambda}}{4} &amp; \frac{7}{3} - \frac{\tilde{\lambda}}{5} \end{vmatrix} = 0, \quad \tilde{\lambda} = \frac{\lambda \rho L^2}{E} = \frac{\omega^2 \rho L^2}{E} \quad (2.5.50a)</math>
+</div>
+<div data-bbox="171 393 191 406" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="428 415 620 432" data-label="Equation-Block">
+<math display="block">15\tilde{\lambda}^2 - 640\tilde{\lambda} + 2400 = 0</math>
+</div>
+<div data-bbox="171 446 454 462" data-label="Text">
+<p>The quadratic equation has two roots</p>
+</div>
+<div data-bbox="268 471 877 514" data-label="Equation-Block">
+<math display="block">\tilde{\lambda}_1 = 4.1545, \quad \tilde{\lambda}_2 = 38.512 \rightarrow \omega_1 = \frac{2.038}{L} \sqrt{\frac{E}{\rho}}, \quad \omega_2 = \frac{6.206}{L} \sqrt{\frac{E}{\rho}} \quad (2.5.50b)</math>
+</div>
+<div data-bbox="171 524 533 540" data-label="Text">
+<p>The eigenvectors (or mode shapes) are given by</p>
+</div>
+<div data-bbox="437 549 607 583" data-label="Equation-Block">
+<math display="block">U_2^{(i)} = c_1^{(i)} \frac{x}{L} + c_2^{(i)} \frac{x^2}{L^2}</math>
+</div>
+<div data-bbox="171 592 700 612" data-label="Text">
+<p>where <math>c_1^{(i)}</math> and <math>c_2^{(i)}</math> are calculated from the equations [see Eq. (2.5.49)]</p>
+</div>
+<div data-bbox="377 620 670 692" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} 2 - \frac{\tilde{\lambda}_i}{3} &amp; 2 - \frac{\tilde{\lambda}_i}{4} \\ 2 - \frac{\tilde{\lambda}_i}{4} &amp; \frac{7}{3} - \frac{\tilde{\lambda}_i}{5} \end{bmatrix} \begin{bmatrix} c_1^{(i)} \\ c_2^{(i)} \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}</math>
+</div>
+<div data-bbox="171 701 879 733" data-label="Text">
+<p>The above pair of equations is linearly dependent. Hence, one of the two equations can be used to determine <math>c_2</math> in terms of <math>c_1</math> (or vice versa) for each value of <math>\lambda</math>. We obtain</p>
+</div>
+<div data-bbox="222 742 824 815" data-label="Equation-Block">
+<math display="block">\begin{aligned} \tilde{\lambda}_1 &amp;= 4.1545; \quad c_1^{(1)} = 1.0000, \quad c_2^{(1)} = -0.6399 \rightarrow U_2^{(1)}(x) = \frac{x}{L} - 0.6399 \frac{x^2}{L^2} \\ \tilde{\lambda}_2 &amp;= 38.512; \quad c_1^{(2)} = 1.0000, \quad c_2^{(2)} = -1.4207 \rightarrow U_2^{(2)}(x) = \frac{x}{L} - 1.4207 \frac{x^2}{L^2} \end{aligned}</math>
+</div>
+<div data-bbox="171 822 577 838" data-label="Text">
+<p>Plots of the two mode shapes are shown in Fig. 2.5.4.</p>
+</div>
+<div data-bbox="171 839 877 870" data-label="Text">
+<p>The exact values of <math>\lambda</math> are the roots of the transcendental equation (the reader may verify this)</p>
+</div>
+<div data-bbox="472 877 877 892" data-label="Equation-Block">
+<math display="block">\lambda + \tan \lambda = 0 \quad (2.5.51a)</math>
+</div>

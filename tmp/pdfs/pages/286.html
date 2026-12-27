@@ -1,0 +1,26 @@
+<div data-bbox="632 36 900 50" data-label="Page-Header">CHAPTER 5: BEAMS AND FRAMES 275</div>
+<div data-bbox="159 68 879 238" data-label="Diagram"><img/></div>
+<div data-bbox="142 254 900 287" data-label="Caption">
+<p><b>Figure 5.4.1</b> Superposition of bar and beam element to obtain a frame element [degrees of freedom are referred to the element coordinate system <math>(\bar{x}, \bar{y}, \bar{z})</math>].</p>
+</div>
+<div data-bbox="142 329 900 457" data-label="Text">
+<p>A superposition of the bar element of Section 4.6 with the EBE of Section 5.2 or the Timoshenko beam element (RIE, CIE, or IIE) of Section 5.3 gives a frame element with three primary degrees of freedom <math>(u, w, \delta)</math> per node (note that the transverse displacement <math>v</math> of Section 4.6 is now denoted by <math>w</math> to be consistent with Sections 5.2 and 5.3). When the axial stiffness <math>EA</math> and bending stiffness <math>EI</math> are elementwise constant, the superposition of the linear bar element with the IIE gives the following element equations (see Fig. 5.4.1):</p>
+</div>
+<div data-bbox="444 468 900 488" data-label="Equation-Block">
+<math display="block">[\bar{K}]^e \{\bar{\Delta}\}^e = \{\bar{F}\}^e \quad (5.4.1a)</math>
+</div>
+<div data-bbox="142 500 307 517" data-label="Text">
+<p>or, in explicit form,</p>
+</div>
+<div data-bbox="152 525 900 677" data-label="Equation-Block">
+<math display="block">\frac{2EI}{\mu_0 h^3} \begin{bmatrix} \mu &amp; 0 &amp; 0 &amp; -\mu &amp; 0 &amp; 0 \\ 0 &amp; 6 &amp; -3h &amp; 0 &amp; -6 &amp; -3h \\ 0 &amp; -3h &amp; h^2(1.5 + 6\Lambda) &amp; 0 &amp; 3h &amp; h^2(1.5 - 6\Lambda) \\ -\mu &amp; 0 &amp; 0 &amp; \mu &amp; 0 &amp; 0 \\ 0 &amp; -6 &amp; 3h &amp; 0 &amp; 6 &amp; 3h \\ 0 &amp; -3h &amp; h^2(1.5 - 6\Lambda) &amp; 0 &amp; 3h &amp; h^2(1.5 + 6\Lambda) \end{bmatrix} \begin{bmatrix} \bar{u}_1 \\ \bar{w}_1 \\ \bar{s}_1 \\ \bar{u}_2 \\ \bar{w}_2 \\ \bar{s}_2 \end{bmatrix}^e = \begin{bmatrix} \bar{F}_1 \\ \bar{F}_2 \\ \bar{F}_3 \\ \bar{F}_4 \\ \bar{F}_5 \\ \bar{F}_6 \end{bmatrix}^e \quad (5.4.1b)</math>
+</div>
+<div data-bbox="142 690 199 706" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="414 711 900 839" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} \bar{F}_1 \\ \bar{F}_2 \\ \bar{F}_3 \\ \bar{F}_4 \\ \bar{F}_5 \\ \bar{F}_6 \end{bmatrix}^e = \begin{bmatrix} \bar{F}_1 \\ \bar{q}_1 \\ \bar{q}_2 \\ \bar{F}_2 \\ \bar{q}_3 \\ \bar{q}_4 \end{bmatrix}^e + \begin{bmatrix} \bar{Q}_1 \\ \bar{Q}_2 \\ \bar{Q}_3 \\ \bar{Q}_4 \\ \bar{Q}_5 \\ \bar{Q}_6 \end{bmatrix}^e \quad (5.4.2a)</math>
+</div>
+<div data-bbox="146 844 900 907" data-label="Equation-Block">
+<math display="block">\bar{f}_i = \int_0^{h_e} f^e(\bar{x}) \psi_i^e(\bar{x}) d\bar{x} \quad (i = 1, 2), \quad \bar{q}_i = \int_0^{h_e} q^e(\bar{x}) \phi_i^e(\bar{x}) d\bar{x} \quad (i = 1, 2, 3, 4) \quad (5.4.2b)</math>
+</div>

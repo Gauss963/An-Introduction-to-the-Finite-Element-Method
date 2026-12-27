@@ -1,0 +1,141 @@
+<div data-bbox="120 51 493 67" data-label="Page-Header">80 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="145 103 686 120" data-label="Caption"><b>Table 2.5.1</b> Comparison of the Ritz and exact solutions of the equation</div>
+<div data-bbox="275 124 686 159" data-label="Equation-Block">
+<math display="block">-\frac{d^2u}{dx^2} - u + x^2 = 0 \text{ for } 0 &lt; x &lt; 1; \quad u(0) = u(1) = 0</math>
+</div>
+<div data-bbox="145 162 852 395" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th rowspan="2">Ritz coefficients<sup>†</sup></th>
+<th rowspan="2"><math>x</math></th>
+<th colspan="4">Ritz solution, <math>-10u</math></th>
+<th rowspan="2">Exact solution</th>
+</tr>
+<tr>
+<th><math>N=1</math></th>
+<th><math>N=2</math></th>
+<th><math>N=3</math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="3"><math>N=1</math>:</td>
+<td rowspan="3"><math>c_1 = -0.1667</math></td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>0.1500</td>
+<td>0.0885</td>
+<td>0.0954</td>
+<td>0.0955</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>0.2667</td>
+<td>0.1847</td>
+<td>0.1890</td>
+<td>0.1890</td>
+</tr>
+<tr>
+<td rowspan="3"><math>N=2</math>:</td>
+<td rowspan="3"><math>c_1 = -0.0813</math></td>
+<td>0.3</td>
+<td>0.3500</td>
+<td>0.2783</td>
+<td>0.2766</td>
+<td>0.2764</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>0.4000</td>
+<td>0.3590</td>
+<td>0.3520</td>
+<td>0.3518</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.4167</td>
+<td>0.4167</td>
+<td>0.4076</td>
+<td>0.4076</td>
+</tr>
+<tr>
+<td rowspan="3"><math>N=3</math>:</td>
+<td rowspan="3"><math>c_1 = -0.0952</math></td>
+<td>0.6</td>
+<td>0.4000</td>
+<td>0.4410</td>
+<td>0.4340</td>
+<td>0.4342</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>0.3500</td>
+<td>0.4217</td>
+<td>0.4200</td>
+<td>0.4203</td>
+</tr>
+<tr>
+<td>0.8</td>
+<td>0.2667</td>
+<td>0.3486</td>
+<td>0.3529</td>
+<td>0.3530</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>0.9</td>
+<td>0.1500</td>
+<td>0.2115</td>
+<td>0.2183</td>
+<td>0.2182</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="145 402 693 417" data-label="Text">
+<p><sup>†</sup>The four-parameter Ritz solution coincides with the exact solution up to four decimal places.</p>
+</div>
+<div data-bbox="145 456 488 472" data-label="Text">
+<p>The three-parameter Ritz solution is given by</p>
+</div>
+<div data-bbox="173 482 817 525" data-label="Equation-Block">
+<math display="block">\begin{aligned} U_3 &amp;= c_1\phi_1 + c_2\phi_2 + c_3\phi_3 = -0.0952(x - x^2) - 0.1005(x^2 - x^3) - 0.0702(x^3 - x^4) \\ &amp;= -0.0952x - 0.0053x^2 + 0.0303x^3 + 0.0702x^4 \end{aligned}</math>
+</div>
+<div data-bbox="143 539 850 657" data-label="Text">
+<p>The values of the Ritz coefficients <math>c_i</math>, <math>i = 1, 2, \dots, N</math> for various values of <math>N</math> can be obtained by solving the matrix equation <math>[K][c] = \{F\}</math> with the coefficients of <math>K_{ij}</math> and <math>F_i</math> given by (2.5.15a) and (2.5.15b). The Ritz coefficients and a comparison of the Ritz solution with the exact solution (2.5.16) is presented in Table 2.5.1 and Fig. 2.5.1. If the exact solution (2.5.16) is expanded in a series in terms of powers of <math>x</math>, we note that it is an infinite series. However, the three-parameter Ritz solution is already a good approximation of the exact solution, as can be seen from Fig. 2.5.1 and Table 2.5.1.</p>
+</div>
+<div data-bbox="143 676 850 711" data-label="Text">
+<p><b>Boundary Conditions Set 2.</b> For the second set of boundary conditions (2.5.9), the bilinear form is the same as that given in (2.5.10). The linear form is given by</p>
+</div>
+<div data-bbox="377 722 850 759" data-label="Equation-Block">
+<math display="block">l(w) = - \int_0^1 w x^2 dx + w(1) \quad (2.5.17)</math>
+</div>
+<div data-bbox="145 769 292 784" data-label="Text">
+<p>Therefore, we have</p>
+</div>
+<div data-bbox="385 794 850 830" data-label="Equation-Block">
+<math display="block">F_i = - \int_0^1 x^2 \phi_i dx + \phi_i(1) \quad (2.5.18)</math>
+</div>
+<div data-bbox="143 838 850 887" data-label="Text">
+<p>As for the approximation functions, <math>\phi_0</math> is still zero and the <math>\phi_i</math> must be selected to satisfy the condition <math>\phi_i(0) = 0</math>. Clearly, <math>\phi_1(x) = x</math>, <math>\phi_2 = x^2</math>, and so on meet the requirement. Thus, we have</p>
+</div>
+<div data-bbox="317 899 850 919" data-label="Equation-Block">
+<math display="block">U_N = c_1x + c_2x^2 + \dots + c_ix^i + \dots + c_Nx^N \quad (2.5.19)</math>
+</div>

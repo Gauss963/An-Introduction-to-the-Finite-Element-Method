@@ -1,0 +1,79 @@
+<div data-bbox="565 41 887 56" data-label="Page-Header">CHAPTER 7: COMPUTER IMPLEMENTATION 367</div>
+<div data-bbox="131 75 686 95" data-label="Text">
+<p>This amounts to modifying <math>K_{pp}</math> by adding <math>k_p</math> to its existing value,</p>
+</div>
+<div data-bbox="431 103 580 122" data-label="Equation-Block">
+<math display="block">K_{pp} \leftarrow K_{pp} + k_p</math>
+</div>
+<div data-bbox="131 129 332 150" data-label="Text">
+<p>and adding <math>k_p \bar{U}_p</math> to <math>F_p</math>,</p>
+</div>
+<div data-bbox="429 157 582 177" data-label="Equation-Block">
+<math display="block">F_p \leftarrow F_p + k_p \bar{U}_p</math>
+</div>
+<div data-bbox="131 185 887 238" data-label="Text">
+<p>All three types of boundary conditions are implemented in the subroutine <b>BOUNDARY</b> for boundary, initial, and eigenvalue problems. The following variable names are used in the subroutine <b>BOUNDARY</b>:</p>
+</div>
+<div data-bbox="223 243 791 443" data-label="Table">
+<table>
+<tr>
+<td>NSPV</td>
+<td>Number of specified primary variables</td>
+</tr>
+<tr>
+<td>NSSV</td>
+<td>Number of specified secondary variables</td>
+</tr>
+<tr>
+<td>NNBC</td>
+<td>Number of Newton boundary conditions</td>
+</tr>
+<tr>
+<td>VSPV</td>
+<td>Column of the specified values <math>\bar{U}_S</math> of primary variables</td>
+</tr>
+<tr>
+<td>VSSV</td>
+<td>Column of the specified values <math>\bar{F}_R</math> of secondary variables</td>
+</tr>
+<tr>
+<td>VNBC</td>
+<td>Column of the specified values <math>k_p</math></td>
+</tr>
+<tr>
+<td>UREF</td>
+<td>Column of the specified values <math>\bar{U}_p</math></td>
+</tr>
+<tr>
+<td>ISPV</td>
+<td>Array of the global node and degree of freedom at the node that is specified [ISPV(1,1)=global node of the <math>I</math>th boundary condition, ISPV(1,2)=degree of freedom specified at the global node, ISPV(1,1)]</td>
+</tr>
+</table>
+</div>
+<div data-bbox="131 450 593 468" data-label="Text">
+<p>Similar definitions are used for ISSV and INBC arrays.</p>
+</div>
+<div data-bbox="131 500 523 518" data-label="Section-Header">
+<h3>7.2.7 Solving Equations and Postprocessing</h3>
+</div>
+<div data-bbox="131 526 889 617" data-label="Text">
+<p>Subroutine <b>EQNSOLVR</b> is used to solve a banded system of equations, and the solution is returned in array GLF. The program performs the gaussian elimination and back-substitution to compute the solution. For a discussion of the gaussian elimination used to solve a set of linear algebraic equations, the reader is referred to the book by Carnhan, Luther, and Wilkes (1969).</p>
+</div>
+<div data-bbox="131 617 889 708" data-label="Text">
+<p>Postprocessing involves computation of the solution and its gradient at preselected points of the domain. The preselected points are the end points of the element, the mid-point, and three evenly spaced points between the end points and the midpoint. Subroutine <b>POSTPROC</b> is used to evaluate the solution and its derivatives at the preselected points of an element:</p>
+</div>
+<div data-bbox="270 712 889 757" data-label="Equation-Block">
+<math display="block">u^e(x) = \sum_{j=1}^n u_j^e \psi_j^e(x), \quad \left( \frac{du^e}{dx} \right) \Big|_x = \sum_{j=1}^n u_j^e \left( \frac{d\psi_j^e}{dx} \right) \Big|_x \quad (7.2.12)</math>
+</div>
+<div data-bbox="131 764 388 782" data-label="Text">
+<p>for the Lagrange elements and</p>
+</div>
+<div data-bbox="193 788 889 834" data-label="Equation-Block">
+<math display="block">w^e(x) = \sum_{j=1}^4 u_j^e \phi_j^e(x), \quad \frac{d^m w^e}{dx^m} = \sum_{j=1}^4 u_j^e \left( \frac{d^m \phi_j^e}{dx^m} \right) \quad (m = 1, 2, 3) \quad (7.2.13)</math>
+</div>
+<div data-bbox="131 842 888 879" data-label="Text">
+<p>for the Hermite cubic elements. The nodal values <math>u_j^e</math> of the element <math>\Omega_e</math> are deduced from the global nodal values <math>U_I</math> as follows:</p>
+</div>
+<div data-bbox="390 887 621 908" data-label="Equation-Block">
+<math display="block">u_j^e = U_I, \quad I = \text{NOD}(e, j)</math>
+</div>

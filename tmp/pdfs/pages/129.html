@@ -1,0 +1,43 @@
+<div data-bbox="245 44 923 63" data-label="Page-Header">CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MODELS 117</div>
+<div data-bbox="164 74 923 129" data-label="Text">
+<p>where <math>D^e</math> denotes the determinant of the matrix in (3.2.21b), and <math>\alpha_i^e, \beta_i^e</math>, and <math>\gamma_i^e</math> are defined in (3.2.22) in terms of the nodal coordinates. The subscripts used in (3.2.22) permute in a natural order:</p>
+</div>
+<div data-bbox="367 141 920 204" data-label="Equation-Block">
+<math display="block">\begin{aligned} \text{if } i = 1, &amp; \text{ then } j = 2 \text{ and } k = 3 \\ \text{if } i = 2, &amp; \text{ then } j = 3 \text{ and } k = 1 \\ \text{if } i = 3, &amp; \text{ then } j = 1 \text{ and } k = 2 \end{aligned} \quad (3.2.23)</math>
+</div>
+<div data-bbox="162 208 508 231" data-label="Text">
+<p>For example, <math>\alpha_2^e, \beta_3^e</math>, and <math>\gamma_1^e</math> are given by</p>
+</div>
+<div data-bbox="273 237 804 265" data-label="Equation-Block">
+<math display="block">\alpha_2^e = x_3^e(x_1^e)^2 - x_1^e(x_3^e)^2, \quad \beta_3^e = (x_1^e)^2 - (x_2^e)^2, \quad \gamma_1^e = x_3^e - x_2^e</math>
+</div>
+<div data-bbox="160 267 919 326" data-label="Text">
+<p>Note that if <math>x_2^e</math> is very close to either <math>x_1^e</math> or <math>x_3^e</math> (i.e., node 2 is placed close to node 1 or node 3), making the rows of the coefficient matrix in (3.2.21) nearly the same, which makes the matrix nearly singular and not invertable.</p>
+</div>
+<div data-bbox="158 322 917 361" data-label="Text">
+<p>Substituting for <math>c_i^e</math> from (3.2.22) into (3.2.20) and collecting the coefficients of <math>u_1^e, u_2^e</math>, and <math>u_3^e</math> separately, we obtain</p>
+</div>
+<div data-bbox="299 372 917 419" data-label="Equation-Block">
+<math display="block">u_h^e(x) = \psi_1^e(x)u_1^e + \psi_2^e(x)u_2^e + \psi_3^e(x)u_3^e = \sum_{j=1}^3 \psi_j^e(x)u_j^e \quad (3.2.24)</math>
+</div>
+<div data-bbox="157 420 676 444" data-label="Text">
+<p>where <math>\psi_j^e</math> are the <i>quadratic Lagrange interpolation functions</i>,</p>
+</div>
+<div data-bbox="337 450 916 485" data-label="Equation-Block">
+<math display="block">\psi_i^e(x) = \frac{1}{D^e}(\alpha_i^e + \beta_i^e x + \gamma_i^e x^2) \quad (i = 1, 2, 3) \quad (3.2.25)</math>
+</div>
+<div data-bbox="154 488 916 547" data-label="Text">
+<p>Once again, the quadratic interpolation functions can be expressed in terms of the <i>local coordinate</i> <math>\bar{x}</math>. When the interior node, node 2, is placed at a distance <math>\bar{x} = \alpha h_e</math>, <math>0 &lt; \alpha &lt; 1</math>, the quadratic interpolation functions are given by</p>
+</div>
+<div data-bbox="384 552 912 689" data-label="Equation-Block">
+<math display="block">\begin{aligned} \psi_1^e(\bar{x}) &amp;= \left(1 - \frac{\bar{x}}{h}\right) \left(1 - \frac{1}{\alpha} \frac{\bar{x}}{h}\right) \\ \psi_2^e(\bar{x}) &amp;= \frac{1}{\alpha(1-\alpha)} \frac{\bar{x}}{h} \left(1 - \frac{\bar{x}}{h}\right) \\ \psi_3^e(\bar{x}) &amp;= -\frac{\alpha}{(1-\alpha)} \frac{\bar{x}}{h} \left(1 - \frac{1}{\alpha} \frac{\bar{x}}{h}\right) \end{aligned} \quad (3.2.26)</math>
+</div>
+<div data-bbox="149 690 911 730" data-label="Text">
+<p>For <math>\alpha = \frac{1}{2}</math>, i.e., when node 2 is placed at the midpoint of the element, the interpolation functions in (3.2.26) become</p>
+</div>
+<div data-bbox="392 737 907 875" data-label="Equation-Block">
+<math display="block">\begin{aligned} \psi_1^e(\bar{x}) &amp;= \left(1 - \frac{\bar{x}}{h}\right) \left(1 - \frac{2\bar{x}}{h}\right) \\ \psi_2^e(\bar{x}) &amp;= 4\frac{\bar{x}}{h} \left(1 - \frac{\bar{x}}{h}\right) \\ \psi_3^e(\bar{x}) &amp;= -\frac{\bar{x}}{h} \left(1 - \frac{2\bar{x}}{h}\right) \end{aligned} \quad (3.2.27)</math>
+</div>
+<div data-bbox="145 875 905 921" data-label="Text">
+<p>Plots of the quadratic interpolation functions are given in Fig. 3.2.6. The function <math>\psi_i^e</math> is equal to 1 at node <math>i</math> and zero at the other two nodes, but varies quadratically between the nodes.</p>
+</div>

@@ -1,0 +1,45 @@
+<div data-bbox="300 49 857 63" data-label="Page-Header">CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS</div>
+<div data-bbox="874 48 909 63" data-label="Page-Header">173</div>
+<div data-bbox="179 100 884 135" data-label="Text">
+<p>Thus, the heat loss from the end of the fin is overestimated by assuming that the end <math>x = L</math> is at the ambient temperature. The total heat loss from the lateral surface of the fin is given by</p>
+</div>
+<div data-bbox="248 144 816 186" data-label="Equation-Block">
+<math display="block">Q = \sum_{i=1}^4 Q^i = 0.0075 (0.5U_1 + U_2 + U_3 + U_4 + 0.5U_5 - 4T_\infty) = 1.073 \text{ W}</math>
+</div>
+<div data-bbox="210 194 858 214" data-label="Text">
+<p>The exact solution of Eqs. (4.3.18) and (4.3.19b) is <math>(\theta_L = T_L - T_\infty</math> and <math>\theta_0 = T_0 - T_\infty</math>)</p>
+</div>
+<div data-bbox="300 220 884 258" data-label="Equation-Block">
+<math display="block">T(x) - T_\infty = \left[ \frac{\theta_L \sinh mx + \theta_0 \sinh m(L-x)}{\sinh mL} \right], \quad m^2 = \frac{\beta P}{Ak} \quad (4.3.21a)</math>
+</div>
+<div data-bbox="320 267 884 304" data-label="Equation-Block">
+<math display="block">Q(0) = -kA \frac{dT}{dx} = M \left[ \frac{\theta_0 \cosh mL - \theta_L}{\sinh mL} \right], \quad M^2 = \beta PAk \quad (4.3.21b)</math>
+</div>
+<div data-bbox="179 311 577 328" data-label="Text">
+<p>Evaluating the exact solution at the nodes, we obtain</p>
+</div>
+<div data-bbox="241 340 820 357" data-label="Equation-Block">
+<math display="block">T(0.025) = 74^\circ\text{C}, \quad T(0.05) = 53.3^\circ\text{C}, \quad T(0.075) = 35.87^\circ\text{C}, \quad T(0.1) = 20^\circ\text{C}</math>
+</div>
+<div data-bbox="179 368 327 386" data-label="Text">
+<p>and <math>Q_1^1 = 2.268 \text{ W}</math>.</p>
+</div>
+<div data-bbox="152 436 909 473" data-label="Text">
+<p>The next example is concerned with heat transfer in a rod and comparison of finite difference and finite element analysis steps.</p>
+</div>
+<div data-bbox="177 521 296 536" data-label="Section-Header">
+<h3>Example 4.3.3</h3>
+</div>
+<div data-bbox="177 547 884 632" data-label="Text">
+<p>A steel rod of diameter <math>D = 0.02 \text{ m}</math>, length <math>L = 0.05 \text{ m}</math>, and thermal conductivity <math>k = 50 \text{ W/(m}^2\text{}\cdot^\circ\text{C)}</math> is exposed to ambient air at <math>T_\infty = 20^\circ\text{C}</math> with a heat transfer coefficient <math>\beta = 100 \text{ W/(m}^2\text{}\cdot^\circ\text{C)}</math>. The left end of the rod is maintained at temperature <math>T_0 = 320^\circ\text{C}</math> and the other end is insulated. We wish to determine the temperature distribution and the heat input at the left end of the rod [see Fig. 4.3.5(a)].</p>
+</div>
+<div data-bbox="177 633 884 665" data-label="Text">
+<p>The governing equation of the problem is the same as in Eq. (4.3.18). We rewrite Eq. (4.3.18) in the nondimensional form</p>
+</div>
+<div data-bbox="392 672 884 706" data-label="Equation-Block">
+<math display="block">-\frac{d^2\theta}{dx^2} + m^2\theta = 0 \quad \text{for } 0 &lt; x &lt; L \quad (4.3.22)</math>
+</div>
+<div data-bbox="166 722 889 881" data-label="Image"><img/></div>
+<div data-bbox="274 897 777 914" data-label="Caption">
+<p><b>Figure 4.3.5</b> (a) Heat transfer in a rod. (b) Finite difference mesh.</p>
+</div>

@@ -1,0 +1,19 @@
+<div data-bbox="633 59 897 73" data-label="Page-Header">CHAPTER 5: BEAMS AND FRAMES 257</div>
+<div data-bbox="278 109 759 491" data-label="Diagram"><img/></div>
+<div data-bbox="265 505 767 522" data-label="Caption">
+<p><b>Figure 5.2.12</b> Finite element modeling of an indeterminate beam.</p>
+</div>
+<div data-bbox="162 582 870 617" data-label="Text">
+<p>The assembled stiffness matrix and load vector for this mesh is of the same form as given in Eqs. (5.2.24a) and (5.2.24b). The boundary conditions for the problem are</p>
+</div>
+<div data-bbox="257 640 775 702" data-label="Equation-Block">
+<math display="block">w(0) = 0 \rightarrow U_1 = 0, \quad \frac{dw}{dx}(0) = 0 \rightarrow U_2 = 0, \quad w(36) = 0 \rightarrow U_5 = 0</math>
+<math display="block">Q_1^1 + Q_1^2 = 0, \quad Q_4^1 + Q_2^1 = 0, \quad Q_4^2 + Q_2^2 = 0, \quad Q_3^1 = 500, \quad Q_4^3 = 0</math>
+</div>
+<div data-bbox="162 726 870 811" data-label="Text">
+<p>Note that <math>Q_1^1</math>, <math>Q_2^1</math>, and <math>Q_3^2 + Q_4^1</math> are the reactions that are not known and are to be calculated in the postcomputation. Since the specified boundary conditions on the primary variables are homogeneous, we can delete the rows and columns corresponding to the specified displacements (i.e., delete rows and columns 1, 2, and 5) and solve the remaining five equations for <math>U_3</math>, <math>U_4</math>, <math>U_6</math>, <math>U_7</math>, and <math>U_8</math>:</p>
+</div>
+<div data-bbox="243 844 784 886" data-label="Equation-Block">
+<math display="block">U_3 = -0.000322 \text{ in.}, \quad U_4 = 0.0000593 \text{ rad.}, \quad U_6 = -0.0002513 \text{ rad.}</math>
+<math display="block">U_7 = 0.00515 \text{ in.}, \quad U_8 = -0.000518 \text{ rad.}</math>
+</div>

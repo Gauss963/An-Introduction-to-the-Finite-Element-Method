@@ -1,0 +1,55 @@
+<div data-bbox="118 69 503 87" data-label="Page-Header">
+<p>304 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="260 107 872 265" data-label="Equation-Block">
+<math display="block">[M^e] = \frac{\rho^e A_e h_e}{420} \begin{bmatrix} 156 &amp; -22h_e &amp; 54 &amp; 13h_e \\ -22h_e &amp; 4h_e^2 &amp; -13h_e &amp; -3h_e^2 \\ 54 &amp; -13h_e &amp; 156 &amp; 22h_e \\ 13h &amp; -3h_e^2 &amp; 22h_e &amp; 4h_e^2 \end{bmatrix} \\ + \frac{\rho^e I_e}{30h_e} \begin{bmatrix} 36 &amp; -3h_e &amp; -36 &amp; -3h_e \\ -3h &amp; 4h_e^2 &amp; 3h_e &amp; -h_e^2 \\ -36 &amp; 3h_e &amp; 36 &amp; 3h_e \\ -3h_e &amp; -h_e^2 &amp; 3h_e &amp; 4h_e^2 \end{bmatrix} \quad (6.1.42)</math>
+</div>
+<div data-bbox="116 268 856 288" data-label="Text">
+<p>When rotary inertia is neglected, we omit the second part of the mass matrix in (6.1.42).</p>
+</div>
+<div data-bbox="116 309 338 327" data-label="Section-Header">
+<p><i>Timoshenko Beam Theory</i></p>
+</div>
+<div data-bbox="116 336 872 371" data-label="Text">
+<p>The equations of motion of the Timoshenko beam theory are [see Reddy (2002), pp. 193–196]</p>
+</div>
+<div data-bbox="357 378 872 419" data-label="Equation-Block">
+<math display="block">\rho A \frac{\partial^2 w}{\partial t^2} - \frac{\partial}{\partial x} \left[ GAK_s \left( \frac{\partial w}{\partial x} + \Psi \right) \right] = 0 \quad (6.1.43a)</math>
+</div>
+<div data-bbox="277 423 872 463" data-label="Equation-Block">
+<math display="block">\rho I \frac{\partial^2 \Psi}{\partial t^2} - \frac{\partial}{\partial x} \left( EI \frac{\partial \Psi}{\partial x} \right) + GAK_s \left( \frac{\partial w}{\partial x} + \Psi \right) = 0 \quad (6.1.43b)</math>
+</div>
+<div data-bbox="114 469 872 522" data-label="Text">
+<p>where <math>G</math> is the shear modulus (<math>G = E/[2(1+\nu)]</math>) and <math>K_s</math> is the shear correction factor (<math>K_s = 5/6</math>). Note that Eq. (6.1.43b) contains the rotary inertia term. Once again, we assume periodic motion and write</p>
+</div>
+<div data-bbox="300 530 872 553" data-label="Equation-Block">
+<math display="block">w(x, t) = W(x)e^{-i\omega t}, \quad \Psi(x, t) = S(x)e^{-i\omega t} \quad (6.1.44)</math>
+</div>
+<div data-bbox="114 560 692 579" data-label="Text">
+<p>and obtain the eigenvalue problem from Eqs. (6.1.43a) and (6.1.43b)</p>
+</div>
+<div data-bbox="343 584 872 624" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left[ GAK_s \left( \frac{dW}{dx} + S \right) \right] - \omega^2 \rho A W = 0 \quad (6.1.45a)</math>
+</div>
+<div data-bbox="270 627 872 667" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left( EI \frac{dS}{dx} \right) + GAK_s \left( \frac{dW}{dx} + S \right) - \omega^2 \rho I S = 0 \quad (6.1.45b)</math>
+</div>
+<div data-bbox="144 672 495 691" data-label="Text">
+<p>For equal interpolation of <math>W(x)</math> and <math>S(x)</math></p>
+</div>
+<div data-bbox="300 697 872 743" data-label="Equation-Block">
+<math display="block">W(x) = \sum_{j=1}^n W_j^e \psi_j^e(x), \quad S(x) = \sum_{j=1}^n S_j^e \psi_j^e(x) \quad (6.1.46)</math>
+</div>
+<div data-bbox="112 748 869 770" data-label="Text">
+<p>where <math>\psi_j^e</math> are the <math>(n-1)</math> order Lagrange polynomials, the finite element model is given by</p>
+</div>
+<div data-bbox="190 779 872 821" data-label="Equation-Block">
+<math display="block">\left( \begin{bmatrix} [K^{11}] &amp; [K^{12}] \\ [K^{21}] &amp; [K^{22}] \end{bmatrix} - \omega^2 \begin{bmatrix} [M^{11}] &amp; [0] \\ [0] &amp; [M^{22}] \end{bmatrix} \right) \left\{ \begin{bmatrix} W \\ S \end{bmatrix} \right\} = \left\{ \begin{bmatrix} F^1 \\ F^2 \end{bmatrix} \right\} \quad (6.1.47)</math>
+</div>
+<div data-bbox="112 828 636 848" data-label="Text">
+<p>where <math>[K^e]</math> is the stiffness matrix and <math>[M^e]</math> is the mass matrix</p>
+</div>
+<div data-bbox="247 853 557 943" data-label="Equation-Block">
+<math display="block">K_{ij}^{11} = \int_{x_e}^{x_b} GAK_s \frac{d\psi_i^e}{dx} \frac{d\psi_j^e}{dx} dx</math>
+<math display="block">K_{ij}^{12} = \int_{x_a}^{x_b} GAK_s \frac{d\psi_i^e}{dx} \psi_j^e dx = K_{jl}^{21}</math>
+</div>

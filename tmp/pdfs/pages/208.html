@@ -1,0 +1,43 @@
+<div data-bbox="108 61 492 78" data-label="Page-Header">196 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="108 98 863 134" data-label="Text">
+<p>Premultiplying both sides of the above equation with <math>[T^e]^T</math> and noting that <math>[T^e]^{-1} = [T^e]^T</math>, we obtain</p>
+</div>
+<div data-bbox="279 143 863 163" data-label="Equation-Block">
+<math display="block">[T^e]^T[\bar{K}^e][T^e]\{\Delta^e\} = \{F^e\} \text{ or } [K^e]\{\Delta^e\} = \{F^e\} \quad (4.6.6)</math>
+</div>
+<div data-bbox="108 173 164 189" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="299 197 863 218" data-label="Equation-Block">
+<math display="block">[K^e] = [T^e]^T[\bar{K}^e][T^e], \quad \{F^e\} = [T^e]^T\{\bar{F}^e\} \quad (4.6.7)</math>
+</div>
+<div data-bbox="108 227 613 245" data-label="Text">
+<p>Carrying out the indicated matrix multiplications, we obtain</p>
+</div>
+<div data-bbox="186 252 863 342" data-label="Equation-Block">
+<math display="block">[K^e] = \frac{E_e A_e}{h_e} \begin{bmatrix} \cos^2 \theta_e &amp; \frac{1}{2} \sin 2\theta_e &amp; -\cos^2 \theta_e &amp; -\frac{1}{2} \sin 2\theta_e \\ \frac{1}{2} \sin 2\theta_e &amp; \sin^2 \theta_e &amp; -\frac{1}{2} \sin 2\theta_e &amp; -\sin^2 \theta_e \\ -\cos^2 \theta_e &amp; -\frac{1}{2} \sin 2\theta_e &amp; \cos^2 \theta_e &amp; \frac{1}{2} \sin 2\theta_e \\ -\frac{1}{2} \sin 2\theta_e &amp; -\sin^2 \theta_e &amp; \frac{1}{2} \sin 2\theta_e &amp; \sin^2 \theta_e \end{bmatrix} \quad (4.6.8)</math>
+</div>
+<div data-bbox="186 352 863 440" data-label="Equation-Block">
+<math display="block">\{F^e\} = \begin{pmatrix} F_1^e \\ F_2^e \\ F_3^e \\ F_4^e \end{pmatrix} = \begin{pmatrix} \bar{F}_1^e \cos \theta_e \\ \bar{F}_1^e \sin \theta_e \\ \bar{F}_2^e \cos \theta_e \\ \bar{F}_2^e \sin \theta_e \end{pmatrix} + \begin{pmatrix} \bar{F}_1^e \cos \theta_e \\ \bar{F}_1^e \sin \theta_e \\ \bar{F}_2^e \cos \theta_e \\ \bar{F}_2^e \sin \theta_e \end{pmatrix} \quad (4.6.9)</math>
+</div>
+<div data-bbox="108 447 664 470" data-label="Text">
+<p>where <math>\bar{F}_i^e</math> are computed using Eq. (3.2.31b) [also see Eq. (3.2.34)]</p>
+</div>
+<div data-bbox="377 476 863 516" data-label="Equation-Block">
+<math display="block">\bar{F}_i^e = \int_0^{h_e} f(\bar{x}) \psi_i^e(\bar{x}) d\bar{x} \quad (4.6.10)</math>
+</div>
+<div data-bbox="108 520 863 629" data-label="Text">
+<p>Equations (4.6.8) and (4.6.9) provide the means to compute the element stiffness matrix <math>[K^e]</math> and force vector <math>\{F^e\}</math>, respectively, both referred to the global coordinate system, of a bar element oriented at an angle <math>\theta_e</math>. The assembly of elements with their stiffness matrix and force vector in the global coordinates follows the same ideas as discussed before except that we must note that each node now has two displacement degrees of freedom. These ideas are illustrated in the following example.</p>
+</div>
+<div data-bbox="133 683 251 697" data-label="Section-Header">
+<h4>Example 4.6.1</h4>
+</div>
+<div data-bbox="133 708 841 790" data-label="Text">
+<p>Consider a three-member truss shown in Figure 4.6.3(a). All members of the truss have identical areas of cross section <math>A</math> and modulus <math>E</math>. The hinged supports at joints A, B, and C allow free rotation of the members about the <math>z</math>-axis (taken positive out of the plane of the paper). We wish to determine the horizontal and vertical displacements at the joint C and forces in each member of the structure.</p>
+</div>
+<div data-bbox="133 818 323 835" data-label="Section-Header">
+<h4>Finite Element Mesh</h4>
+</div>
+<div data-bbox="133 846 839 912" data-label="Text">
+<p>We use three finite elements to model the structure. Any further subdivision of the members does not add to the accuracy because the finite element solutions for displacements and forces at the nodes are exact for all truss problems. The global node numbers and element numbers are shown in Figure 4.6.3(b). There are two displacement degrees of freedom, horizontal and</p>
+</div>

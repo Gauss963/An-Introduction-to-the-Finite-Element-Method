@@ -1,0 +1,37 @@
+<div data-bbox="132 74 514 91" data-label="Page-Header">
+    134 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="132 109 343 127" data-label="Text">
+<p>From (3.2.60b), we have</p>
+</div>
+<div data-bbox="387 137 887 162" data-label="Equation-Block">
+<math display="block">\mathbf{U}^2 = (\mathbf{K}^{22})^{-1} (\mathbf{F}^2 - \mathbf{K}^{21} \mathbf{U}^1) \quad (3.2.60c)</math>
+</div>
+<div data-bbox="132 174 889 217" data-label="Text">
+<p>Once <math>\mathbf{U}^2</math> is known from (3.2.60c), the vector of unknown secondary variables, <math>\mathbf{F}^1</math>, can be computed using Eq. (3.2.60a).</p>
+</div>
+<div data-bbox="132 212 892 343" data-label="Text">
+<p>In most finite element computer programs, element matrices are assembled as soon as they are generated and they are not stored in the memory of the computer. Thus, element equations are not available for postcomputation of the secondary variables. Also, due to the fact that the assembled coefficient matrix is modified (when operations are performed to invert a matrix) during the solution of equations, Eq. (3.2.60a) cannot be used. Therefore, secondary variables can only be computed using their definitions, as discussed next.</p>
+</div>
+<div data-bbox="136 370 479 389" data-label="Section-Header">
+<h3>3.2.7 Postcomputation of the Solution</h3>
+</div>
+<div data-bbox="136 394 895 544" data-label="Text">
+<p>The solution of the finite element equations gives the nodal values <math>U_I</math> of the primary unknowns (e.g., displacement, velocity, or temperature). Once the nodal values of the primary variables are known, we can use the finite element approximation <math>u_h^\epsilon(x)</math> to compute the desired quantities. The process of computing desired quantities in numerical form or graphical form from the known finite element solution is termed <i>postcomputation</i> or <i>postprocessing</i>; these phrases are meant to indicate that further computations are made after obtaining the solution of the finite element equations for the nodal values of the primary variables.</p>
+</div>
+<div data-bbox="170 541 798 561" data-label="Text">
+<p>Postprocessing of the solution includes one or more of the following tasks:</p>
+</div>
+<div data-bbox="141 566 897 687" data-label="List-Group">
+<ol>
+<li>1. Computation of the primary and secondary variables at points of interest; primary variables are known at nodal points.</li>
+<li>2. Interpretation of the results to check whether the solution makes sense (an understanding of the physical process and experience are the guides when other solutions are not available for comparison).</li>
+<li>3. Tabular and/or graphical presentation of the results.</li>
+</ol>
+</div>
+<div data-bbox="141 691 897 732" data-label="Text">
+<p>To determine the solution <math>u</math> as a continuous function of position <math>x</math>, we return to the approximation (3.2.28) over each element:</p>
+</div>
+<div data-bbox="368 747 900 916" data-label="Equation-Block">
+<math display="block">u(x) \approx \begin{cases} u_h^1(x) = \sum_{j=1}^n u_j^1 \psi_j^1(x) \\ u_h^2(x) = \sum_{j=1}^n u_j^2 \psi_j^2(x) \\ \vdots \\ u_h^N(x) = \sum_{j=1}^n u_j^N \psi_j^N(x) \end{cases} \quad (3.2.61)</math>
+</div>

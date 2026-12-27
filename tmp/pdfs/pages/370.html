@@ -1,0 +1,52 @@
+<div data-bbox="588 35 906 50" data-label="Page-Header">CHAPTER 7: COMPUTER IMPLEMENTATION 359</div>
+<div data-bbox="182 69 908 107" data-label="Text">
+<p><b>BOUNDARY:</b> Subroutine for imposition of specified boundary conditions (Dirichlet, Neumann, and Newton type).</p>
+</div>
+<div data-bbox="182 108 908 147" data-label="Text">
+<p><b>COEFFCNT:</b> Subroutine for computing element matrices <math>[K^c]</math>, <math>[M^c]</math>, and <math>\{f^c\}</math> for all model problems except for truss and frame elements.</p>
+</div>
+<div data-bbox="182 149 686 168" data-label="Text">
+<p><b>ECHODATA:</b> Subroutine to echo the input to the program.</p>
+</div>
+<div data-bbox="182 170 909 208" data-label="Text">
+<p><b>MESH1D:</b> Subroutine to generate the mesh (coordinates of the global nodes and the connectivity array).</p>
+</div>
+<div data-bbox="182 209 909 246" data-label="Text">
+<p><b>POSTPROC:</b> Subroutine to postprocess the solution for all model problems except for truss and frame elements.</p>
+</div>
+<div data-bbox="182 249 909 286" data-label="Text">
+<p><b>REACTION:</b> Subroutine to calculate the reactions (i.e., generalized forces) for truss and frame elements.</p>
+</div>
+<div data-bbox="182 288 906 307" data-label="Text">
+<p><b>SHAPE1D:</b> Subroutine to compute the approximation functions and their derivatives.</p>
+</div>
+<div data-bbox="182 310 909 328" data-label="Text">
+<p><b>EQNSOLVR:</b> Subroutine for solving banded symmetric system of algebraic equations.</p>
+</div>
+<div data-bbox="182 330 910 368" data-label="Text">
+<p><b>TRANSFRM:</b> Subroutine to compute element stiffness matrix and force vector for truss and frame elements.</p>
+</div>
+<div data-bbox="152 376 910 414" data-label="Text">
+<p>In the following sections, a discussion of the basic components of a typical finite element program is presented, and then the ideas are illustrated via FORTRAN statements.</p>
+</div>
+<div data-bbox="152 443 328 462" data-label="Section-Header">
+<h3>7.2.3 Preprocessor</h3>
+</div>
+<div data-bbox="152 470 912 617" data-label="Text">
+<p>The preprocessor unit reads the input data, generates the finite element mesh, and prints the data and mesh information. The input data to a finite element program consist of element type IELEM (i.e., Lagrange element or Hermite element), number of elements used (NEM), specified boundary conditions on primary and secondary variables (number of boundary conditions, global node number and degree of freedom, and specified values of the degrees of freedom), the global coordinates of global nodes, and element properties (e.g., coefficients <math>a(x)</math>, <math>b(x)</math>, <math>c(x)</math>, <math>f(x)</math>, etc.). If a uniform mesh is used, the length of the domain should be read in, and global coordinates of the nodes can be generated in the program.</p>
+</div>
+<div data-bbox="152 615 912 708" data-label="Text">
+<p>The preprocessor portion that deals with the generation of finite element mesh (when not supplied by the user) can be separated into a subroutine (<b>MESH1D</b>), depending on the convenience and complexity of the program. Mesh generation includes computation of the global coordinates <math>X_I</math> and the connectivity array <math>[B] = \text{NOD}</math>. Recall that the connectivity matrix describes the relationship between element nodes to global nodes as</p>
+</div>
+<div data-bbox="172 715 893 735" data-label="Text">
+<p><math>\text{NOD}(I, J) = \text{global node number}</math> corresponding to the <math>J</math>th (local) node of element <math>I</math></p>
+</div>
+<div data-bbox="152 742 913 854" data-label="Text">
+<p>This array is used in the assembly procedure as well as to transfer information from the element to the global system and vice versa. For example, to extract the vector ELX of global coordinates of element nodes from the vector GLX of global coordinates of global nodes, we can use the matrix NOD as follows: The global coordinate <math>x_i^{(n)}</math> of the <math>i</math>th node of the <math>n</math>th element is the same as the global coordinate <math>X_I</math> of the global node <math>I</math>, where <math>I = \text{NOD}(n, i)</math>:</p>
+</div>
+<div data-bbox="256 859 812 882" data-label="Equation-Block">
+<math display="block">\{x_i^{(n)}\} = \{X_I\}, \quad I = \text{NOD}(n, i) \rightarrow \text{ELX}(i) = \text{GLX}(\text{NOD}(n, i))</math>
+</div>
+<div data-bbox="152 888 874 908" data-label="Text">
+<p>The arrays ELX and GLX are used in <b>FEM1D</b> to denote <math>\{x^{(n)}\}</math> and <math>\{X\}</math>, respectively.</p>
+</div>

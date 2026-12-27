@@ -1,0 +1,27 @@
+<div data-bbox="223 41 847 56" data-label="Page-Header">CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MODELS</div>
+<div data-bbox="865 41 903 56" data-label="Page-Header">115</div>
+<div data-bbox="165 77 880 270" data-label="Figure"><img/></div>
+<div data-bbox="185 283 857 303" data-label="Caption">
+<p><b>Figure 3.2.4</b> (a) Linear interpolation functions. (b) Linear finite element approximation.</p>
+</div>
+<div data-bbox="141 337 901 411" data-label="Text">
+<p>where <math>x_1^e = x_a</math> and <math>x_2^e = x_b</math> [see Eq. (3.2.15)]. The functions <math>\psi_i^e</math> are shown in Fig. 3.2.4(a) and <math>u_h^e(x)</math> is shown in Fig. 3.2.4(b). Although properties (3.2.18a) and (3.2.18b) are verified for the linear Lagrange interpolation functions, they hold for Lagrange interpolation functions of all degrees.</p>
+</div>
+<div data-bbox="141 411 901 520" data-label="Text">
+<p>The element interpolation functions <math>\psi_i^e</math> in (3.2.17) were derived in terms of the <i>global coordinate</i> <math>x</math> [i.e., the coordinate appearing in the governing differential equation (3.2.1)], but they are defined only on the element domain <math>\Omega_e = (x_a, x_b)</math>. If we choose to express them in terms of a coordinate <math>\bar{x}</math> (convenient in evaluating integrals of <math>\psi_i^e</math>), with the origin fixed at node 1 of the element <math>\Omega_e</math>, the functions <math>\psi_i^e</math> of (3.2.17) in terms of <math>\bar{x}</math> are</p>
+</div>
+<div data-bbox="379 527 898 565" data-label="Equation-Block">
+<math display="block">\psi_1^e(\bar{x}) = 1 - \frac{\bar{x}}{h_e}, \quad \psi_2^e(\bar{x}) = \frac{\bar{x}}{h_e} \quad (3.2.19)</math>
+</div>
+<div data-bbox="139 570 797 593" data-label="Text">
+<p>The coordinate <math>\bar{x}</math> is termed the <i>local</i> or <i>element coordinate</i> [see Fig. 3.2.3(a)].</p>
+</div>
+<div data-bbox="136 590 898 826" data-label="Text">
+<p>The interpolation functions <math>\psi_i^e</math> are derived systematically: Starting with an assumed degree of a complete algebraic polynomial for the primary variable <math>u</math> and determining the coefficients <math>c_i^e</math> of the polynomial in terms of the values <math>u_i^e</math> of the primary variable <math>u</math> at the element nodes, the primary variable is finally expressed as a linear combination of approximation functions <math>\psi_i^e(x)</math> and the nodal values <math>u_i^e</math>, which are called the element <i>nodal degrees of freedom</i>. The key point in this procedure is the selection of the number and the location of nodes in the element so that the geometry of the element is uniquely defined and interelement continuity may be easily imposed. The number of nodes must be sufficient to allow the rewriting of the coefficients in the assumed polynomial in terms of the primary variables. For a linear polynomial approximation, two nodes with one primary variable per node are sufficient to rewrite the polynomial in terms of the values of the primary variable at the two nodes and also define the geometry of the element, provided the two nodes are the end points of the element.</p>
+</div>
+<div data-bbox="136 826 895 883" data-label="Text">
+<p>The degree (or order) of the polynomial approximation can be increased to improve the accuracy (see Fig. 3.2.5). To illustrate the derivation of the interpolation functions of higher order, we consider the quadratic approximation of <math>u(x)</math></p>
+</div>
+<div data-bbox="406 892 893 915" data-label="Equation-Block">
+<math display="block">u_h^e(x) = c_1^e + c_2^e x + c_3^e x^2 \quad (3.2.20)</math>
+</div>

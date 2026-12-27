@@ -1,0 +1,47 @@
+<div data-bbox="134 48 520 66" data-label="Page-Header">214 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="158 103 704 121" data-label="Text">
+<p>where <math>\alpha = 45^\circ</math>. Using Eq. (4.6.55), we obtain the transformed equations</p>
+</div>
+<div data-bbox="162 137 866 296" data-label="Equation-Block">
+<math display="block">10^6 \begin{bmatrix} 0.630 &amp; 0.630 &amp; 0.000 &amp; 0.00 &amp; -0.891 &amp; 0.000 \\ 0.630 &amp; 1.890 &amp; 0.000 &amp; -1.26 &amp; -0.891 &amp; 0.000 \\ 0.000 &amp; 0.000 &amp; 1.260 &amp; 0.00 &amp; -0.891 &amp; 0.891 \\ 0.000 &amp; -1.260 &amp; 0.000 &amp; 1.26 &amp; 0.000 &amp; 0.000 \\ -0.891 &amp; -0.891 &amp; -0.891 &amp; 0.00 &amp; 1.890 &amp; -0.630 \\ 0.000 &amp; 0.000 &amp; 0.891 &amp; 0.00 &amp; -0.630 &amp; 0.630 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ \hat{u}_3 \\ \hat{v}_3 \end{bmatrix} = \begin{bmatrix} Q_1^1 + Q_1^2 \\ Q_1^2 + Q_2^1 \\ Q_1^3 + Q_2^2 \\ Q_1^4 + Q_2^3 \\ \hat{F}_{3r} \\ \hat{F}_{3m} \end{bmatrix} \quad (4.6.58b)</math>
+</div>
+<div data-bbox="156 310 863 347" data-label="Text">
+<p>where <math>\hat{F}_{3r}</math> and <math>\hat{F}_{3m}</math> are the reaction forces at node 3 in the tangential and normal directions, respectively.</p>
+</div>
+<div data-bbox="187 347 486 365" data-label="Text">
+<p>Now applying the boundary conditions</p>
+</div>
+<div data-bbox="285 379 732 400" data-label="Equation-Block">
+<math display="block">U_1 = U_2 = U_4 = \hat{v}_3 = 0, \quad Q_1^1 + Q_1^2 = P = 10^6, \quad \hat{F}_{3r} = 0</math>
+</div>
+<div data-bbox="156 413 504 432" data-label="Text">
+<p>we obtain the following condensed equations:</p>
+</div>
+<div data-bbox="325 438 863 485" data-label="Equation-Block">
+<math display="block">10^6 \begin{bmatrix} 1.26000 &amp; -0.89095 \\ -0.89095 &amp; 1.88990 \end{bmatrix} \begin{bmatrix} U_3 \\ \hat{u}_3 \end{bmatrix} = \begin{bmatrix} 10^6 \\ 0 \end{bmatrix} \quad (4.6.59)</math>
+</div>
+<div data-bbox="154 491 850 511" data-label="Text">
+<p>The <math>x</math> component of displacement at node 2 and the tangential displacement <math>\hat{u}_3</math> of node 3 are</p>
+</div>
+<div data-bbox="319 519 863 539" data-label="Equation-Block">
+<math display="block">U_3 = 11.905 \times 10^{-3} \text{ m}, \quad \hat{u}_3 = 5.6122 \times 10^{-3} \text{ m} \quad (4.6.60a)</math>
+</div>
+<div data-bbox="154 549 635 568" data-label="Text">
+<p>The unknown reactions can be calculated from Eq. (4.6.58b) as</p>
+</div>
+<div data-bbox="209 577 863 597" data-label="Equation-Block">
+<math display="block">F_{1r} = -500 \text{ kN}, \quad F_{1y} = -500 \text{ kN}, \quad F_{2y} = 0 \text{ kN}, \quad \hat{F}_{3m} = 707.1 \text{ kN} \quad (4.6.60b)</math>
+</div>
+<div data-bbox="154 606 799 626" data-label="Text">
+<p>These results are the same as those obtained by the penalty method in Example 4.6.4.</p>
+</div>
+<hr/>
+<div data-bbox="128 707 308 727" data-label="Section-Header">
+<h2>4.7 SUMMARY</h2>
+</div>
+<div data-bbox="126 737 886 846" data-label="Text">
+<p>In this chapter, finite element models of discrete systems have been developed and applications of finite element models to the solution of problems of heat transfer, fluid mechanics, and solid mechanics have been presented. To aid the reader, a brief review of the basic terminology and governing equations of each of the three fields has also been given. Analysis of plane trusses and inclusion of constraint relations between primary variables by two different methods is also discussed.</p>
+</div>
+<div data-bbox="126 847 886 904" data-label="Text">
+<p>It has been shown that the secondary variables of a problem can be computed using either the global algebraic equations of the finite element mesh (i.e., condensed equations for the secondary variables) or by their original definition through finite element interpolation.</p>
+</div>

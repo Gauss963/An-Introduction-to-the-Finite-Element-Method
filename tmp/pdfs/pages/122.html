@@ -1,0 +1,34 @@
+<div data-bbox="142 75 523 91" data-label="Page-Header">110 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="140 110 900 275" data-label="Text">
+<p>algebraic equation relating all <math>u_j^e</math> of the element. A total of <math>n</math> independent equations are required to solve for the parameters <math>u_j^e</math>, <math>j = 1, 2, \dots, n</math>. When <math>w</math> is selected to be <math>\psi_i^e</math> and (3.2.4) is used to obtain the <math>i</math>th equation of the required <math>n</math> equations, the resulting finite element model (i.e., system of algebraic equations among the nodal values) is termed the <i>Galerkin finite element model</i>. Since (3.2.4) contains the second derivative of <math>u</math>, the approximation functions <math>\psi_i^e</math> must be twice differentiable. In addition, if the secondary variables are to be included in the model, <math>\psi_i^e</math> must be at least cubic. Similar arguments apply for cases of the weighted-residual methods discussed in Chapter 2. For details of the weighted-residual finite element models, see Chapter 14 and Reddy (1986).</p>
+</div>
+<div data-bbox="140 275 900 384" data-label="Text">
+<p>To weaken the continuity required of the functions <math>\psi_j^e(x)</math>, we trade the differentiation in (3.2.4) from <math>u</math> to <math>w</math> such that both <math>u</math> and <math>w</math> are differentiated equally—once each in the present case. The resulting integral form is termed the <i>weak form</i> of (3.2.1). This form is not only equivalent to (3.2.1) but it also contains the natural boundary conditions of the problem. The three-step procedure of constructing the weak form of (3.2.1) was presented in Chapter 2 and is revisited in the next few paragraphs.</p>
+</div>
+<div data-bbox="140 385 898 439" data-label="Text">
+<p>The first step is to multiply the governing differential equation with a weight function <math>w</math> and integrate over a <i>typical element</i>, as given in (3.2.4). The second step is to trade differentiation from <math>u</math> to <math>w</math> using integration by parts:</p>
+</div>
+<div data-bbox="291 450 897 494" data-label="Equation-Block">
+<math display="block">0 = \int_{x_a}^{x_b} \left( a \frac{dw}{dx} \frac{du}{dx} + cwu - wf \right) dx - \left[ wa \frac{du}{dx} \right]_{x_a}^{x_b} \quad (3.2.5)</math>
+</div>
+<div data-bbox="140 504 898 577" data-label="Text">
+<p>The third and last step is to identify the primary and secondary variables of the weak form. This requires us to classify the boundary conditions of each differential equation into <i>essential</i> (or geometric) and <i>natural</i> (or force) boundary conditions. The classification is made uniquely by examining the boundary term appearing in the weak form (3.2.5),</p>
+</div>
+<div data-bbox="466 582 569 625" data-label="Equation-Block">
+<math display="block">\left[ wa \frac{du}{dx} \right]_{x_a}^{x_b}</math>
+</div>
+<div data-bbox="140 630 898 739" data-label="Text">
+<p>As a rule, the coefficient of the weight function <math>w</math> in the boundary expression is called a <i>secondary variable</i>, and its specification constitutes the <i>natural</i> or Neumann boundary condition. The dependent unknown <math>u</math> in the same form as the weight function <math>w</math> appearing in the boundary expression is termed a <i>primary variable</i>, and its specification constitutes the <i>essential</i> or Dirichlet boundary condition. For the model equation at hand, the primary and secondary variables are</p>
+</div>
+<div data-bbox="429 745 603 780" data-label="Equation-Block">
+<math display="block">u \quad \text{and} \quad a \frac{du}{dx} \equiv Q</math>
+</div>
+<div data-bbox="140 785 897 820" data-label="Text">
+<p>The primary and secondary variables at the nodes are shown on the typical element in Fig. 3.2.3(b).</p>
+</div>
+<div data-bbox="140 821 897 893" data-label="Text">
+<p>In writing the final form of the weighted-integral statement (i.e., weak form) we wish to use, we must address the fate of the boundary terms. For a typical line element, the end points (nodes 1 and 2) are the boundary points. At these points we have the following four conditions (none of them specified at the moment)</p>
+</div>
+<div data-bbox="236 898 796 942" data-label="Equation-Block">
+<math display="block">u_h^e(x_a) = u_1^e, \quad \left( -a \frac{du}{dx} \right)_{x=x_a} = Q_1^e, \quad u_h^e(x_b) = u_2^e, \quad \left( a \frac{du}{dx} \right)_{x=x_b} = Q_2^e</math>
+</div>
