@@ -1,0 +1,25 @@
+<div data-bbox="700 18 923 31" data-label="Page-Header">CHAPTER 1: INTRODUCTION 9</div>
+<div data-bbox="115 50 528 71" data-label="Section-Header">
+<h3>1.3 NUMERICAL SIMULATIONS</h3>
+</div>
+<div data-bbox="113 81 927 233" data-label="Text">
+<p>While the derivation of the governing equations for most problems is not unduly difficult, their solution by exact methods of analysis is often difficult due to geometric and material complexities. In such cases, numerical methods of analysis provide alternative means of finding solutions. By a <i>numerical simulation</i> of a process, we mean the solution of the governing equations (or mathematical model) of the process using a numerical method and a computer. Numerical methods typically transform differential equations governing a continuum to a set of algebraic equations of a discrete model of the continuum that are to be solved using computers.</p>
+</div>
+<div data-bbox="113 234 927 386" data-label="Text">
+<p>There exist a number of numerical methods, many of which are developed to solve differential equations. In the finite difference approximation of a differential equation, the derivatives in the latter are replaced by difference quotients (or the function is expanded in a Taylor series) that involve the values of the solution at discrete mesh points of the domain. The resulting algebraic equations are solved for the values of the solution at the mesh points after imposing the boundary conditions. These ideas are illustrated with the help of two examples, one for an initial-value problem and another for a boundary-value problem.</p>
+</div>
+<div data-bbox="113 388 927 635" data-label="Text">
+<p>In the solution of a differential equation by a classical variational method, the equation is put into an equivalent weighted-integral form and then the approximate solution over the domain is assumed to be a linear combination (<math>\sum_j c_j \phi_j</math>) of appropriately chosen approximation functions <math>\phi_j</math> and undetermined coefficients <math>c_j</math>. The coefficients <math>c_j</math> are determined such that the integral statement equivalent to the original differential equation is satisfied. Various variational methods, e.g., the Ritz, Galerkin, collocation, and least-squares methods, differ from each other in the choice of the integral form, weight functions, and/or approximation functions. A more detailed discussion of variational methods will be given in Chapter 2. The classical variational methods, which are truly meshless methods, are powerful methods that provide globally continuous solutions but suffer from the disadvantage that the approximation functions for problems with arbitrary domains are difficult to construct (the modern meshless methods seem to provide a way to construct approximation functions for arbitrary domains).</p>
+</div>
+<div data-bbox="113 637 927 749" data-label="Text">
+<p>Here we consider two examples of numerical simulations using the finite difference method to give the reader a taste of numerical methods and, in the process, introduce the finite difference method. The examples discussed here are based on the problems introduced in Examples 1.2.1 and 1.2.2. The bar problem of Example 1.2.3 is mathematically the same as the heat transfer problem in Example 1.2.2; therefore, its numerical solution is not discussed here.</p>
+</div>
+<div data-bbox="140 805 447 822" data-label="Section-Header">
+<h4>Example 1.3.1 (Pendulum Problem)</h4>
+</div>
+<div data-bbox="140 832 897 867" data-label="Text">
+<p>Here we consider the numerical solution of Eq. (1.2.4) governing a simple pendulum. To introduce the finite difference method, we consider the first-order differential equation</p>
+</div>
+<div data-bbox="460 876 897 910" data-label="Equation-Block">
+<math display="block">\frac{du}{dt} = f(t, u) \quad (1.3.1)</math>
+</div>

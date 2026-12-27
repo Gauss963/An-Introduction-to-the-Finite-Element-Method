@@ -1,0 +1,55 @@
+<div data-bbox="102 53 466 69" data-label="Page-Header">8 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="127 107 833 142" data-label="Text">
+<p>tensile force at <math>x + \Delta x</math>. Then setting the sum of the forces to zero (i.e., applying Newton's second law in the <math>x</math>-direction) yields</p>
+</div>
+<div data-bbox="343 151 618 168" data-label="Equation-Block">
+<math display="block">-[A\sigma_x]_x + [A\sigma_x]_{x+\Delta x} + gA\Delta x = 0</math>
+</div>
+<div data-bbox="127 178 833 212" data-label="Text">
+<p>where <math>g(x)</math> is the body force (i.e., weight of the body). Dividing throughout by <math>\Delta x</math> and taking the limit <math>\Delta x \rightarrow 0</math>, we obtain</p>
+</div>
+<div data-bbox="392 216 833 250" data-label="Equation-Block">
+<math display="block">\frac{d}{dx}(A\sigma_x) + Ag(x) = 0 \quad (1.2.23)</math>
+</div>
+<div data-bbox="127 255 588 271" data-label="Text">
+<p>which represents the equilibrium of forces in the <math>x</math>-direction.</p>
+</div>
+<div data-bbox="158 271 704 289" data-label="Text">
+<p>The stress <math>\sigma_x</math> can be related to the axial displacement using Hooke's law</p>
+</div>
+<div data-bbox="393 296 833 330" data-label="Equation-Block">
+<math display="block">\sigma_x = E\varepsilon_x, \quad \varepsilon_x = \frac{du}{dx} \quad (1.2.24)</math>
+</div>
+<div data-bbox="127 339 833 460" data-label="Text">
+<p>where <math>E</math> is Young's modulus (N/m<sup>2</sup>), <math>u</math> denotes the axial displacement (m), and <math>\varepsilon_x</math> is the axial strain (m/m). Again, we see that Eq. (1.2.24) is a constitutive equation. Note that a system can have several constitutive relations, each depending on the phenomenon being studied. The study of heat transfer in a bar (with nonuniform temperature) required us to employ Fourier's law to relate temperature gradient to heat flow, and the study of deformation of the same bar (subjected to axial forces) requires us to use Hooke's law to connect stress to displacement gradient.</p>
+</div>
+<div data-bbox="127 460 833 494" data-label="Text">
+<p>Now using Eq. (1.2.24) in Eq. (1.2.23), we arrive at the equilibrium equation in terms of the displacement</p>
+</div>
+<div data-bbox="332 500 833 536" data-label="Equation-Block">
+<math display="block">\frac{d}{dx} \left( EA \frac{du}{dx} \right) + gA = 0, \quad 0 &lt; x &lt; L \quad (1.2.25)</math>
+</div>
+<div data-bbox="127 542 833 594" data-label="Text">
+<p>This second-order equation can be solved using known boundary conditions at <math>x = 0</math> and <math>x = L</math>. The boundary conditions of a bar involve specifying either the displacement <math>u</math> or the force <math>A\sigma_x</math> at a boundary point.</p>
+</div>
+<div data-bbox="158 594 727 611" data-label="Text">
+<p>The known boundary conditions of the problem at hand are (see Fig. 1.2.3)</p>
+</div>
+<div data-bbox="352 615 833 654" data-label="Equation-Block">
+<math display="block">u(L) = 0, \quad \left[ EA \frac{du}{dx} \right]_{x=0} = -P \quad (1.2.26)</math>
+</div>
+<div data-bbox="127 659 833 744" data-label="Text">
+<p>where <math>P</math> is the load carried by the pier (i.e., weight of the bridge and the load it carries divided by the number of piers supporting the bridge). The second boundary condition in (1.2.26) represents the force equilibrium at <math>x = L</math>. Equations (1.2.25) and (1.2.26) may not admit an analytical solution when <math>a = a(x)</math>, requiring us to seek approximate solutions using numerical methods.</p>
+</div>
+<div data-bbox="127 745 833 797" data-label="Text">
+<p>The analytical solution of Eq. (1.2.25) subject to the boundary conditions in (1.2.26) may be found for the simple case in which <math>a \equiv EA</math> and <math>f \equiv Ag</math> are constant (homogeneous and uniform cross-sectional, pier). The general solution of (1.2.25) in this case is given by</p>
+</div>
+<div data-bbox="352 802 833 837" data-label="Equation-Block">
+<math display="block">u(x) = \frac{1}{a} \left( -\frac{f}{2}x^2 + C_1x + C_2 \right) \quad (1.2.27)</math>
+</div>
+<div data-bbox="127 845 833 879" data-label="Text">
+<p>Use of the boundary conditions (1.2.26) give <math>C_1 = -P</math> and <math>C_2 = fL^2/2 - PL</math>, and the solution becomes</p>
+</div>
+<div data-bbox="327 884 833 922" data-label="Equation-Block">
+<math display="block">u(x) = \frac{1}{E} \left[ \frac{g}{2} (L^2 - x^2) + \frac{P}{A} (L - x) \right] \quad (1.2.28)</math>
+</div>

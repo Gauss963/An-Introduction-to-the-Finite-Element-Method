@@ -1,0 +1,92 @@
+% An Introduction to the Finite Element Method (J. N. Reddy), cover recreated in TikZ.
+% Compile with XeLaTeX or pdfLaTeX (run twice for the page-anchored overlay).  Page size: A4.
+% Positions are in mm from the top-left corner of the page, measured from cover.jpg after
+% straightening.  All letters are drawn below as TikZ shapes, so no font is needed.
+% The publisher's logo and text on the original are left out.
+\begingroup\thispagestyle{empty}
+\definecolor{ground}{RGB}{36,33,45}   % background
+\definecolor{signal}{RGB}{253,34,10}   % red
+\definecolor{paper}{RGB}{248,227,214}   % off-white
+
+% ====================== display letters ======================
+% Letter units: cap height 1000, y upwards, origin at the left edge on the baseline.
+\newcommand\defglyph[2]{\expandafter\newcommand\csname glyph#1\endcsname{\fill #2;}}
+\defglyph{A}{[even odd rule] (0,0) -- (98,1000) -- (392,1000) -- (526,0) -- (328,0) -- (312,187) -- (222,187) -- (208,0) -- cycle
+(212,362) -- (316,362) -- (262,700) -- cycle}
+\defglyph{C}{(424,625) -- (424,730) .. controls (424,920) and (350,1012) .. (215,1012) .. controls (75,1012) and (0,920)
+   .. (0,740) -- (0,260) .. controls (0,80) and (75,-12) .. (215,-12) .. controls (350,-12) and (424,80)
+   .. (424,270) -- (424,385) -- (245,385) -- (245,245) .. controls (245,205) and (238,190) .. (220,190) .. controls (202,190) and (195,205)
+   .. (195,245) -- (195,755) .. controls (195,800) and (202,815) .. (220,815) .. controls (238,815) and (245,800)
+   .. (245,755) -- (245,625) -- cycle}
+\defglyph{D}{[even odd rule] (0,0) -- (0,1000) -- (240,1000) .. controls (390,1000) and (460,930) .. (460,770) -- (460,230) .. controls (460,70) and (390,0)
+   .. (240,0) -- cycle
+(195,198) -- (225,198) .. controls (252,198) and (262,212) .. (262,245) -- (262,760) .. controls (262,800) and (252,817)
+   .. (225,817) -- (195,817) -- cycle}
+\defglyph{E}{(0,0) -- (0,1000) -- (333,1000) -- (333,822) -- (203,822) -- (203,625) -- (333,625) -- (333,428) -- (203,428)
+   -- (203,208) -- (333,208) -- (333,0) -- cycle}
+\defglyph{F}{(0,0) -- (0,1000) -- (346,1000) -- (346,822) -- (206,822) -- (206,616) -- (338,616) -- (338,417) -- (206,417)
+   -- (206,0) -- cycle}
+\defglyph{H}{(0,0) -- (0,1000) -- (195,1000) -- (195,612) -- (265,612) -- (265,1000) -- (462,1000) -- (462,0) -- (265,0)
+   -- (265,415) -- (195,415) -- (195,0) -- cycle}
+\defglyph{I}{(0,0) -- (0,1000) -- (202,1000) -- (202,0) -- cycle}
+\defglyph{J}{(0,205) .. controls (30,190) and (60,185) .. (85,190) .. controls (120,195) and (140,215) .. (140,260) -- (140,1000)
+   -- (330,1000) -- (330,240) .. controls (330,70) and (260,-12) .. (120,-12) .. controls (80,-12) and (35,-8)
+   .. (0,15) -- cycle}
+\defglyph{L}{(0,0) -- (0,1000) -- (195,1000) -- (195,208) -- (320,208) -- (320,0) -- cycle}
+\defglyph{M}{(0,0) -- (0,1000) -- (255,1000) -- (311,574) -- (365,1000) -- (633,1000) -- (633,0) -- (442,0) -- (442,380)
+   -- (340,0) -- (270,0) -- (176,380) -- (176,0) -- cycle}
+\defglyph{N}{(0,0) -- (0,1000) -- (241,1000) -- (314,605) -- (314,1000) -- (510,1000) -- (510,0) -- (288,0) -- (187,495)
+   -- (187,0) -- cycle}
+\defglyph{O}{[even odd rule] (228,1010) .. controls (75,1010) and (0,910) .. (0,740) -- (0,260) .. controls (0,90) and (75,-14) .. (228,-14)
+   .. controls (380,-14) and (456,90) .. (456,260) -- (456,740) .. controls (456,910) and (380,1010) .. (228,1010)
+   -- cycle
+(230,820) .. controls (258,820) and (268,802) .. (268,765) -- (268,245) .. controls (268,210) and (258,194)
+   .. (230,194) .. controls (202,194) and (192,210) .. (192,245) -- (192,765) .. controls (192,802) and (202,820)
+   .. (230,820) -- cycle}
+\defglyph{R}{[even odd rule] (0,0) -- (0,1000) -- (255,1000) .. controls (405,1000) and (470,930) .. (470,790) -- (470,680) .. controls (470,580) and (445,540)
+   .. (388,515) .. controls (440,490) and (462,460) .. (462,370) -- (462,150) .. controls (462,70) and (465,35)
+   .. (478,0) -- (285,0) .. controls (277,40) and (275,70) .. (275,140) -- (275,330) .. controls (275,390) and (255,413)
+   .. (190,413) -- (190,0) -- cycle
+(190,594) .. controls (250,594) and (272,612) .. (272,665) -- (272,765) .. controls (272,815) and (250,832)
+   .. (190,832) -- cycle}
+\defglyph{T}{(108,0) -- (108,825) -- (0,825) -- (0,1000) -- (415,1000) -- (415,825) -- (306,825) -- (306,0) -- cycle}
+\defglyph{U}{(0,1000) -- (0,250) .. controls (0,75) and (80,-14) .. (222,-14) .. controls (365,-14) and (444,75) .. (444,250)
+   -- (444,1000) -- (252,1000) -- (252,245) .. controls (252,208) and (245,192) .. (224,192) .. controls (203,192) and (196,208)
+   .. (196,245) -- (196,1000) -- cycle}
+\defglyph{Y}{(0,1000) -- (195,1000) -- (247,715) -- (300,1000) -- (490,1000) -- (335,345) -- (335,0) -- (147,0) -- (147,345)
+   -- cycle}
+
+% \setline{colour}{baseline y}{cap height}{x/horizontal scale/letter, ...}
+\newcommand\setline[4]{%
+  \foreach \gx/\gw/\gc in {#4} {%
+    \begin{scope}[shift={(\gx,#2)},x=\gw*#3*0.001mm,y=#3*0.001mm,fill=#1]
+      \csname glyph\gc\endcsname
+    \end{scope}}}
+
+\noindent%
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,
+    shift={(current page.north west)},
+    frame/.style={draw=paper,line width=0.95mm,line join=miter}]
+
+  % background (slightly oversized, so no white hairline shows at the edges)
+  \fill[ground] (-1,-1) rectangle (211,298);
+
+  % ---------- the three panels ----------
+  \draw[frame] (10.25,6.85) rectangle (199.45,154.50);
+  \fill[paper] (9.78,163.55) rectangle (199.92,198.80);
+  \fill[signal] (10.73,164.98) rectangle (198.97,197.83);
+  \draw[frame] (10.25,207.45) rectangle (199.45,285.55);
+
+  % ---------- title ----------
+  \setline{signal}{25.31}{14.51}{96.58/0.998/A, 104.41/0.992/N}  % AN
+  \setline{signal}{44.12}{14.03}{66.66/0.907/I, 69.83/1.010/N, 77.64/1.000/T, 83.92/0.988/R, 91.08/1.001/O, 98.06/0.978/D, 105.11/0.997/U, 111.94/1.035/C, 118.68/0.979/T, 124.90/0.932/I, 128.05/1.003/O, 134.99/1.075/N}  % INTRODUCTION
+  \setline{signal}{62.99}{14.10}{86.10/0.960/T, 92.21/0.958/O, 101.42/0.973/T, 107.61/1.013/H, 114.50/1.055/E}  % TO THE
+  \setline{signal}{92.77}{26.45}{76.32/0.982/F, 85.92/0.970/I, 92.22/0.993/N, 106.84/0.955/I, 112.95/0.996/T, 124.63/1.007/E}  % FINITE
+  \setline{signal}{122.57}{26.79}{63.81/0.979/E, 73.60/1.005/L, 83.11/0.986/E, 92.95/0.991/M, 110.72/0.998/E, 120.52/0.987/N, 134.99/0.995/T}  % ELEMENT
+  \setline{signal}{151.45}{26.92}{64.98/0.986/M, 82.85/0.985/E, 92.59/0.974/T, 104.16/0.990/H, 117.42/0.989/O, 130.64/0.968/D}  % METHOD
+
+  % ---------- author ----------
+  \setline{paper}{191.61}{20.25}{59.23/0.937/J, 79.35/0.972/N, 102.70/0.992/R, 113.56/0.941/E, 121.13/0.966/D, 131.14/0.970/D, 140.27/0.986/Y}  % REDDY
+  \fill[paper] (68.16,190.0) circle[radius=2.0] (92.16,190.0) circle[radius=2.0];
+\end{tikzpicture}
+\endgroup
