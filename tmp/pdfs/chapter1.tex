@@ -407,3 +407,51 @@ The basic theory of the finite element method can be found in more than three do
 \section{Newton’s second law can be expressed as}
 \[\mathbf{F} = m\mathbf{a} \quad (1)\]
 where $\mathbf{F}$ is the net force acting on the body, $m$ mass of the body, and $\mathbf{a}$ is the acceleration of the body in the direction of the net force. Use Eq. (1) to determine the mathematical model, i.e., governing equation, of a free-falling body. Consider only the forces due to gravity and the air resistance. Assume that the air resistance is linearly proportional to the velocity of the falling body.
+% Source PDF 38
+\origpage{26}%
+1.2 A cylindrical storage tank of diameter $D$ contains a liquid at depth (or head) $h(x, t)$. Liquid is supplied to the tank at a rate of $q_i$ ($\text{m}^3/\text{day}$) and drained at a rate of $q_0$ ($\text{m}^3/\text{day}$). Use the principle of conservation of mass to arrive at the governing equation of the flow problem.
+
+
+1.3 Consider the simple pendulum (Example~1.3.1). Write a computer program to numerically solve the nonlinear equation (1.2.3) using the Euler method. Tabulate the numerical results for two different time steps $\Delta t = 0.05$ and $\Delta t = 0.025$ along with the exact linear solution.
+
+
+1.4 An improvement of Euler's method is provided by Heun's method, which uses the average of the derivatives at the two ends of the interval to estimate the slope. Applied to the equation
+\[\frac{\dd u}{\dd t} = f(t, u) \quad (1)\]
+Heun's scheme has the form
+\[u_{i+1} = u_i + \frac{\Delta t}{2} \left[ f(t_i, u_i) + f(t_{i+1}, u_{i+1}^0) \right], u_{i+1}^0 = u_i + \Delta t f(t_i, u_i) \quad (2)\]
+Equation (2) is called the \emph{predictor} equation, and Eq. (1) is called the \emph{corrector} equation. Apply Heun's method to Eqs. (1.3,4) and obtain the numerical solution for $\Delta t = 0.05$.
+
+\backsection{References for Additional Reading}
+\begin{enumerate}
+\item \emph{Research Directions in Computational Mechanics}, National Academy Press, Washington, DC, 1991.
+
+\item Argyris, J. H. and Kelsey, S., \emph{Energy Theorems and Structural Analysis}, Butterworth, London, 1960; first appeared in \emph{Aircraft Engineering}, \textbf{26}, 1954 and \textbf{27}, 1955.
+
+\item Babuska, I., "Courant Element: Before and After," Krizek, M. and Neittaanmäki, P. (eds.), \emph{In Finite Element Methods: Fifty Years of the Courant Element}, Marcel Dekker, 1994.
+
+\item Belytschko, T., Krongauz, Y., Organ, D., Fleming, M., and Krysl, P., "Meshless Methods: An Overview and Recent Developments," \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{139}, 3--47, 1996.
+
+\item Clough, R. W., "The Finite Element Method in Plane Stress Analysis," \emph{Journal of Structures Division, ASCE, Proceedings of 2nd Conference on Electronic Computation}, 345--378, 1960.
+
+\item Courant, R., "Variational Methods for the Solution of Problems of Equilibrium and Vibrations," \emph{Bulletin of the American Mathematical Society}, \textbf{49}, 1--23, 1943.
+
+\item Duarte, C. A. and Oden, J. T., "An $h$-$p$ Adaptive Method Using Clouds," \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{139}, 237--262, 1996.
+
+\item Hrenikoff, A., "Solution of Problems in Elasticity by the Frame Work Method," \emph{Journal of Applied Mechanics, Transactions of the ASME}, \textbf{8}, 169--175, 1941.
+
+\item Melenk, J. M. and Babuska, I., "The Partition of Unity Finite Element Method: Basic Theory and Applications," \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{139}, 289--314, 1996.
+
+\item Oden, J. T., \emph{Finite Elements of Nonlinear Continua}, McGraw-Hill, New York, 1972.
+
+\item Oden, J. T. and Reddy, J. N., \emph{An Introduction to the Mathematical Theory of Finite Elements}, John Wiley, New York, 1976.
+
+\item Reddy, J. N., "The Finite Element Method: A Child of the Computer Age," \emph{Sooner Shanrock} (engineering student magazine at the University of Oklahoma), 23--26, Fall 1978.
+
+\item Reddy, J. N., \emph{An Introduction to the Finite Element Method}, 2nd ed., McGraw-Hill, New York, 1993 (see Chapter~1).
+
+\item Strang, G. and Fix, G., \emph{An Analysis of the Finite Element Method}, Prentice Hall, Englewood Cliffs, NJ, 1973.
+
+\item Turner, M. J., Clough, R. W., Martin, H. C., and Topp, L. J., "Stiffness and Deflection Analysis of Complex Structures," \emph{Journal of Aeronautical Science}, \textbf{23}, 805--823, 1956.
+
+\item Zienkiewicz, O. C. and Cheung, Y. K., \emph{The Finite Element Method in Structural and Continuum Mechanics}, McGraw-Hill, London, 1967.
+\end{enumerate}

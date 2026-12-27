@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\small]
+\draw[axis] (0,0)--(11.5,0) node[right] {$x$};
+\draw[axis] (0,0)--(0,5.1) node[left] {$u(x)$};
+\foreach \x/\y in {.6/.61,2.3/2.3,3.9/2.27,4.36/1.92,5.37/3.86,6.68/3.53,9.15/4.23}{
+ \draw[guide] (\x,0)--(\x,\y);
+ \node[dot] at (\x,0) {};}
+\draw[profile] (.6,.61) ..controls (1.12,2.35) and (1,1.12)..(1.5,1.76)
+ ..controls (2,2.1) and (2,1.82).. (2.3,2.3)
+ ..controls (2.83,3.22) and (3.15,3.86).. (3.9,2.27)
+ ..controls (4.13,1.77) and (4.24,1.42).. (4.36,1.92)
+ ..controls (4.63,3.35) and (4.78,3.86)..(5.37,3.86)
+ ..controls (5.85,3.85) and (6.37,3.78).. (6.68,3.53)
+ ..controls (7.17,3.05) and (6.8,1.2).. (9.15,4.23);
+\draw[ForceRed,dashed,thick] (.6,.61)..controls (.83,1.65) and (1.85,2.24)..(2.3,2.3)
+ ..controls (2.85,3.65) and (3.47,3.31)..(3.9,2.27)
+ --(4.36,1.92) ..controls (4.8,3.33) and (4.81,3.95)..(5.37,3.86)
+ to[bend left=8] (6.68,3.53)..controls (7.15,2) and (7.38,2.42)..(9.15,4.23);
+\node at (2.5,5.56) {$\displaystyle u_h(x)=\sum_{e=1}^{N=6}u_h^e(x)$};
+\draw[Guide] (1.21,1.61)--(.55,2.19)--(1.15,3.05) node[above,BodyBlue] {$u(x)$};
+\foreach \i/\x/\y/\a/\b in {1/.86/1.22/1.41/.65,2/3.4/2.98/2.96/2,3/4.12/2.11/4/3.5,4/4.74/3/5.03/1.41,5/5.56/3.86/6.65/4.64,6/7.32/2.57/8.09/1.6}
+ \draw[Guide] (\x,\y)--(\a,\b) node[fill=white,inner sep=1pt,ForceRed] {$u_h^{\i}(x)$};
+\end{tikzpicture}

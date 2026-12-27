@@ -1,0 +1,28 @@
+<div data-bbox="110 67 483 84" data-label="Page-Header">28 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="110 97 872 267" data-label="Text">
+<p>are intractable otherwise. The principle of minimum total potential energy, for example, can be regarded as a substitute to the equations of equilibrium of an elastic body as well as a basis for the development of displacement finite element models that can be used to determine approximate displacement and stress fields in the body [Reddy (2002)]. Variational formulations can also serve to unify diverse fields, suggest new theories, and provide a powerful means to study the existence and uniqueness of solutions to problems. Similarly, Hamilton's principle [see Reddy (2002)] can be used in lieu of the equations governing dynamical systems, and the variational forms presented by Biot (1972) replace certain equations in linear continuum thermodynamics.</p>
+</div>
+<div data-bbox="114 292 398 311" data-label="Section-Header">
+<h3>2.1.2 Variational Formulations</h3>
+</div>
+<div data-bbox="114 314 877 467" data-label="Text">
+<p>The classical use of the phrase "variational formulations" refers to the construction of a functional (whose meaning will be made clear shortly) or a variational principle that is equivalent to the governing equations of the problem. The modern use of the phrase refers to the formulation in which the governing equations are translated into equivalent weighted-integral statements that are not necessarily equivalent to a variational principle. Even those problems that do not admit variational principles in the classical sense (e.g., the Navier–Stokes equations governing the flow of viscous or inviscid fluids) can now be formulated using weighted-integral statements.</p>
+</div>
+<div data-bbox="118 461 879 595" data-label="Text">
+<p>The importance of variational formulations of physical laws, in the modern or general sense of the phrase, goes far beyond its use as simply an alternate to other formulations [Oden and Reddy (1983)]. In fact, variational forms of the laws of continuum physics may be the only natural and rigorously correct way to think of them. While all sufficiently smooth fields lead to meaningful variational forms, the converse is not true: There exist physical phenomena which can be adequately modeled mathematically only in a variational setting; they are nonsensical when viewed locally.</p>
+</div>
+<div data-bbox="120 589 879 649" data-label="Text">
+<p>The starting point for the discussion of the finite element method is differential equations governing the physical phenomena under study. As such, we shall first discuss why integral statements of the differential equations are needed.</p>
+</div>
+<div data-bbox="122 676 529 696" data-label="Section-Header">
+<h3>2.1.3 Need for Weighted-Integral Statements</h3>
+</div>
+<div data-bbox="122 698 883 742" data-label="Text">
+<p>In almost all approximate methods used to determine the solution of differential and/or integral equations, we seek a solution in the form</p>
+</div>
+<div data-bbox="377 745 883 792" data-label="Equation-Block">
+<math display="block">u(\mathbf{x}) \approx U_N(\mathbf{x}) = \sum_{j=1}^N c_j \phi_j(\mathbf{x}) \quad (2.1.1)</math>
+</div>
+<div data-bbox="124 795 886 930" data-label="Text">
+<p>where <math>u</math> represents the solution of a particular differential equation and associated boundary conditions, and <math>U_N</math> is its approximation that is represented as a linear combination of unknown parameters <math>c_j</math> and known functions <math>\phi_j</math> of position <math>\mathbf{x}</math> in the domain <math>\Omega</math> on which the problem is posed. We shall shortly discuss the conditions on <math>\phi_j</math>. The approximate solution <math>U_N</math> is completely known only when <math>c_j</math> are known. Thus, we must find a means to determine <math>c_j</math> such that <math>U_N</math> satisfies the equations governing <math>u</math>. If somehow we can find <math>U_N</math> that satisfies the differential equation at every point <math>\mathbf{x}</math> of the domain <math>\Omega</math></p>
+</div>
