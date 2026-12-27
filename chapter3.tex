@@ -108,7 +108,6 @@ In the finite element method, the domain $\Omega$ of the problem [Fig.~3.2.2(a)]
 The reason for dividing a domain into a set of subdomains, i.e., finite elements, is two-fold. First, domains of most systems, by design, are a composite of geometrically and/or
 % Source PDF 119
 \origpage{107}%
-
 materially different parts, and the solution on these subdomains is represented by different functions that are continuous at the interfaces of these subdomains. Therefore, it is appropriate to seek approximation of the solution over each subdomain. Second, approximation of the solution over each element of the mesh is simpler than its approximation over the entire domain. Approximation of the geometry of the domain in the present case is not a
 % Source PDF 120
 \origpage{108}%
@@ -151,7 +150,7 @@ The number of elements into which the total domain is divided in a problem depen
 
 \subsection{Derivation of Element Equations}
 
-Next, we develop the algebraic equations among the unknown parameters, much the same way as we did in the Ritz and Galerkin methods discussed in Chapter~2 [see Eq. (2.5.5)]. The main difference here is that we work with a finite element (i.e., subdomain) as opposed to the total domain. This step results in a matrix equation of the form $[K^e][c^e] = \{F^e\}$, which is called \emph{the finite element model} of the original equation. Since the element is physically connected to its neighbors, the resulting algebraic equations will contain more unknowns ($c^e$s as well as $F^e$s are unknown in the element equations) than the number of algebraic equations. Then it becomes necessary to put the elements together (i.e., assembly) to eliminate the extra unknowns. This process is discussed in Section~3.2.5.
+Next, we develop the algebraic equations among the unknown parameters, much the same way as we did in the Ritz and Galerkin methods discussed in Chapter~2 [see Eq. (2.5.5)]. The main difference here is that we work with a finite element (i.e., subdomain) as opposed to the total domain. This step results in a matrix equation of the form $[K^e]\{c^e\} = \{F^e\}$, which is called \emph{the finite element model} of the original equation. Since the element is physically connected to its neighbors, the resulting algebraic equations will contain more unknowns ($c^e$s as well as $F^e$s are unknown in the element equations) than the number of algebraic equations. Then it becomes necessary to put the elements together (i.e., assembly) to eliminate the extra unknowns. This process is discussed in Section~3.2.5.
 
 The derivation of finite element equations, i.e., algebraic equations among the unknown parameters of the finite element approximation, involves the following three steps:
 \begin{enumerate}
@@ -213,7 +212,7 @@ of the quadratic functional $I^e(u)$, $\delta I^e = 0$, where
 \[\begin{aligned} I^e(u) &= \frac{1}{2} B^e(u, u) - l^e(u) \\ &= \frac{1}{2} \int_{x_a}^{x_b} \left[ a \left( \frac{\dd u}{\dd x} \right)^2 + cu^2 \right] \dd x \\ &\quad - \int_{x_a}^{x_b} u f \dd x - u(x_a) Q_1 - u(x_b) Q_2 \end{aligned}\tag{3.2.10}\]
 Thus, the relationship between the weak form and the minimum of quadratic functional $I^e$ is obvious [cf. (3.2.9)]:
 \[0 = \delta I^e = B^e(w, u) - l^e(w), \quad w = \delta u\]
-The statement $\delta I^e = 0$ in solid and structural mechanics is also known as the \emph{principle of minimum total potential energy}. When (3.2.1) describes the axial deformation of a bar, $\frac{1}{2} B^e(u, u)$ represents the elastic strain energy stored in the bar element, $I^e(u)$ represents the work done by applied forces, and $I^e(u)$ is the total potential energy ($\Pi^e$) of the bar element. Thus, the finite element model can be developed using either the statement of the principle of minimum total potential energy of an element or the weak form of the governing equations of an element. However, this choice is restricted to those problems where the minimum of a quadratic functional $I^e(u)$ corresponds to the governing equations. On the other hand, we can always construct a weak form of any set of differential equations, linear or not, of order 2 and higher. Finite element formulations do not require the existence of the functional $I^e(u)$; they only need weighted-integral statements or weak forms. However, when the functional $I^e(u)$ exists with an extremum (i.e., minimum or maximum principle), existence and uniqueness of solution to the variational problem and its discrete analog can be established. In all problems discussed in this book, the variational problem is derivable from a quadratic functional.
+The statement $\delta I^e = 0$ in solid and structural mechanics is also known as the \emph{principle of minimum total potential energy}. When (3.2.1) describes the axial deformation of a bar, $\frac{1}{2} B^e(u, u)$ represents the elastic strain energy stored in the bar element, $l^e(u)$ represents the work done by applied forces, and $I^e(u)$ is the total potential energy ($\Pi^e$) of the bar element. Thus, the finite element model can be developed using either the statement of the principle of minimum total potential energy of an element or the weak form of the governing equations of an element. However, this choice is restricted to those problems where the minimum of a quadratic functional $I^e(u)$ corresponds to the governing equations. On the other hand, we can always construct a weak form of any set of differential equations, linear or not, of order 2 and higher. Finite element formulations do not require the existence of the functional $I^e(u)$; they only need weighted-integral statements or weak forms. However, when the functional $I^e(u)$ exists with an extremum (i.e., minimum or maximum principle), existence and uniqueness of solution to the variational problem and its discrete analog can be established. In all problems discussed in this book, the variational problem is derivable from a quadratic functional.
 
 \topic{Step 2. Approximate Solution}
 Recall that in the traditional variational methods, approximate solutions are sought over the total domain $\Omega = (0, L)$ at once. Consequently, the approximate solution $[u(x) \approx U_N(x) = \sum c_j \phi_j(x) + \phi_0(x)]$ is required to satisfy the boundary conditions of the problem. This places severe restrictions on the derivation of the approximation functions $\phi_j(x)$ and $\phi_0(x)$, especially when discontinuities exist in the geometry, material properties, and/or loading of the problem (see Chapter~2 for details). The finite element method overcomes this shortcoming by seeking approximate solution (3.2.3) over each element. Obviously, geometry of the element should be simpler than that of the whole domain, and the geometry should allow a systematic derivation of the approximation functions, as we shall see shortly.
@@ -268,3 +267,198 @@ Another property of $\psi_i^e(x)$ is that their sum is unity. To see this, consi
 This property of $\psi_i^e(x)$ is known as the \emph{partition of unity}. In summary, we have
 \[\psi_i^e(x_j^e) = \begin{cases} 0 & \text{if } i \neq j \\ 1 & \text{if } i = j \end{cases}\tag{3.2.18a}\]
 \[\sum_{i=1}^n \psi_i^e(x) = 1\tag{3.2.18b}\]
+% Source PDF 127
+\origpage{115}%
+\bookfig{3.2.4}{(a) Linear interpolation functions. (b) Linear finite element approximation.}
+
+where $x_1^e = x_a$ and $x_2^e = x_b$ [see Eq. (3.2.15)]. The functions $\psi_i^e$ are shown in Fig.~3.2.4(a) and $u_h^e(x)$ is shown in Fig.~3.2.4(b). Although properties (3.2.18a) and (3.2.18b) are verified for the linear Lagrange interpolation functions, they hold for Lagrange interpolation functions of all degrees.
+
+The element interpolation functions $\psi_i^e$ in (3.2.17) were derived in terms of the \emph{global coordinate} $x$ [i.e., the coordinate appearing in the governing differential equation (3.2.1)], but they are defined only on the element domain $\Omega_e = (x_a, x_b)$. If we choose to express them in terms of a coordinate $\bar{x}$ (convenient in evaluating integrals of $\psi_i^e$), with the origin fixed at node 1 of the element $\Omega_e$, the functions $\psi_i^e$ of (3.2.17) in terms of $\bar{x}$ are
+\[\psi_1^e(\bar{x}) = 1 - \frac{\bar{x}}{h_e}, \quad \psi_2^e(\bar{x}) = \frac{\bar{x}}{h_e}\tag{3.2.19}\]
+The coordinate $\bar{x}$ is termed the \emph{local} or \emph{element coordinate} [see Fig.~3.2.3(a)].
+
+The interpolation functions $\psi_i^e$ are derived systematically: Starting with an assumed degree of a complete algebraic polynomial for the primary variable $u$ and determining the coefficients $c_i^e$ of the polynomial in terms of the values $u_i^e$ of the primary variable $u$ at the element nodes, the primary variable is finally expressed as a linear combination of approximation functions $\psi_i^e(x)$ and the nodal values $u_i^e$, which are called the element \emph{nodal degrees of freedom}. The key point in this procedure is the selection of the number and the location of nodes in the element so that the geometry of the element is uniquely defined and interelement continuity may be easily imposed. The number of nodes must be sufficient to allow the rewriting of the coefficients in the assumed polynomial in terms of the primary variables. For a linear polynomial approximation, two nodes with one primary variable per node are sufficient to rewrite the polynomial in terms of the values of the primary variable at the two nodes and also define the geometry of the element, provided the two nodes are the end points of the element.
+
+The degree (or order) of the polynomial approximation can be increased to improve the accuracy (see Fig.~3.2.5). To illustrate the derivation of the interpolation functions of higher order, we consider the quadratic approximation of $u(x)$
+\[u_h^e(x) = c_1^e + c_2^e x + c_3^e x^2\tag{3.2.20}\]
+% Source PDF 128
+\origpage{116}%
+\bookfig{3.2.5}{(a) Linear approximation. (b) Quadratic approximation.}
+
+Since there are three parameters $c_i^e$ ($i = 1, 2, 3$), we must identify three nodes in the element so that the three parameters can be expressed in terms of the three nodal values $u_i^e$. Two of the nodes are identified as the endpoints of the element to define its geometry, and the third node is taken interior to the element. In theory, the third node can be placed at any interior point. However, the midpoint of the element, being equidistant from the end nodes, is the best choice. Other choices are dictated by special considerations (e.g., to have a certain degree of singularity in the derivative of the solution), and we will not discuss such special cases here. Thus, we identify three nodes, two at the ends and one in the middle, of the element of length $h_e$ [see Fig.~3.2.5(b)]. Following the procedure outlined for the linear polynomial, we eliminate $c_i^e$ by rewriting $u_h^e(x)$ in terms of the three nodal values, $(u_1^e, u_2^e, u_3^e)$. The three relations among $c_i^e$ and $u_i^e$ are
+\[\begin{aligned} u_1^e &\equiv u_h^e(x_1^e) = c_1^e + c_2^e x_1^e + c_3^e(x_1^e)^2 \\ u_2^e &\equiv u_h^e(x_2^e) = c_1^e + c_2^e x_2^e + c_3^e(x_2^e)^2 \\ u_3^e &\equiv u_h^e(x_3^e) = c_1^e + c_2^e x_3^e + c_3^e(x_3^e)^2 \end{aligned}\tag{3.2.21a}\]
+or, in matrix form,
+\[\begin{Bmatrix} u_1^e \\ u_2^e \\ u_3^e \end{Bmatrix} = \begin{bmatrix} 1 & x_1^e & (x_1^e)^2 \\ 1 & x_2^e & (x_2^e)^2 \\ 1 & x_3^e & (x_3^e)^2 \end{bmatrix} \begin{Bmatrix} c_1^e \\ c_2^e \\ c_3^e \end{Bmatrix}\tag{3.2.21b}\]
+where $x_i^e$ ($i = 1, 2, 3$) is the global coordinate of the $i$th node of the element $\Omega_e$ ($x_1^e = x_a$, $x_2^e = x_a + 0.5h_e$, and $x_3^e = x_b$). Inverting (3.2.21b), we obtain
+\[\begin{aligned} c_1^e &= \frac{1}{D^e} \sum_{i=1}^3 \alpha_i^e u_i^e, \quad \alpha_i^e = x_j^e(x_k^e)^2 - x_k^e(x_j^e)^2 \\ c_2^e &= \frac{1}{D^e} \sum_{i=1}^3 \beta_i^e u_i^e, \quad \beta_i^e = (x_j^e)^2 - (x_k^e)^2 \\ c_3^e &= \frac{1}{D^e} \sum_{i=1}^3 \gamma_i^e u_i^e, \quad \gamma_i^e = -(x_j^e - x_k^e), \quad D^e = \sum_{i=1}^3 \alpha_i^e \end{aligned}\tag{3.2.22}\]
+% Source PDF 129
+\origpage{117}%
+where $D^e$ denotes the determinant of the matrix in (3.2.21b), and $\alpha_i^e, \beta_i^e$, and $\gamma_i^e$ are defined in (3.2.22) in terms of the nodal coordinates. The subscripts used in (3.2.22) permute in a natural order:
+\[\begin{aligned} \text{if } i = 1, & \text{ then } j = 2 \text{ and } k = 3 \\ \text{if } i = 2, & \text{ then } j = 3 \text{ and } k = 1 \\ \text{if } i = 3, & \text{ then } j = 1 \text{ and } k = 2 \end{aligned}\tag{3.2.23}\]
+For example, $\alpha_2^e, \beta_3^e$, and $\gamma_1^e$ are given by
+\[\alpha_2^e = x_3^e(x_1^e)^2 - x_1^e(x_3^e)^2, \quad \beta_3^e = (x_1^e)^2 - (x_2^e)^2, \quad \gamma_1^e = x_3^e - x_2^e\]
+Note that if $x_2^e$ is very close to either $x_1^e$ or $x_3^e$ (i.e., node 2 is placed close to node 1 or node 3), making the rows of the coefficient matrix in (3.2.21) nearly the same, which makes the matrix nearly singular and not invertable.
+
+Substituting for $c_i^e$ from (3.2.22) into (3.2.20) and collecting the coefficients of $u_1^e, u_2^e$, and $u_3^e$ separately, we obtain
+\[u_h^e(x) = \psi_1^e(x)u_1^e + \psi_2^e(x)u_2^e + \psi_3^e(x)u_3^e = \sum_{j=1}^3 \psi_j^e(x)u_j^e\tag{3.2.24}\]
+where $\psi_j^e$ are the \emph{quadratic Lagrange interpolation functions},
+\[\psi_i^e(x) = \frac{1}{D^e}(\alpha_i^e + \beta_i^e x + \gamma_i^e x^2) \quad (i = 1, 2, 3)\tag{3.2.25}\]
+Once again, the quadratic interpolation functions can be expressed in terms of the \emph{local coordinate} $\bar{x}$. When the interior node, node 2, is placed at a distance $\bar{x} = \alpha h_e$, $0 < \alpha < 1$, the quadratic interpolation functions are given by
+\[\begin{aligned} \psi_1^e(\bar{x}) &= \left(1 - \frac{\bar{x}}{h}\right) \left(1 - \frac{1}{\alpha} \frac{\bar{x}}{h}\right) \\ \psi_2^e(\bar{x}) &= \frac{1}{\alpha(1-\alpha)} \frac{\bar{x}}{h} \left(1 - \frac{\bar{x}}{h}\right) \\ \psi_3^e(\bar{x}) &= -\frac{\alpha}{(1-\alpha)} \frac{\bar{x}}{h} \left(1 - \frac{1}{\alpha} \frac{\bar{x}}{h}\right) \end{aligned}\tag{3.2.26}\]
+For $\alpha = \frac{1}{2}$, i.e., when node 2 is placed at the midpoint of the element, the interpolation functions in (3.2.26) become
+\[\begin{aligned} \psi_1^e(\bar{x}) &= \left(1 - \frac{\bar{x}}{h}\right) \left(1 - \frac{2\bar{x}}{h}\right) \\ \psi_2^e(\bar{x}) &= 4\frac{\bar{x}}{h} \left(1 - \frac{\bar{x}}{h}\right) \\ \psi_3^e(\bar{x}) &= -\frac{\bar{x}}{h} \left(1 - \frac{2\bar{x}}{h}\right) \end{aligned}\tag{3.2.27}\]
+Plots of the quadratic interpolation functions are given in Fig.~3.2.6. The function $\psi_i^e$ is equal to 1 at node $i$ and zero at the other two nodes, but varies quadratically between the nodes.
+% Source PDF 130
+\origpage{118}%
+\bookfig{3.2.6}{One-dimensional Lagrange quadratic element and its interpolation functions: (a) geometry of the element; (b) interpolation functions.}
+
+The interpolation properties (3.2.18a) and (3.2.18b) can be used to construct the Lagrange interpolation functions of any degree. For example, the quadratic interpolation functions (3.2.27) can be derived using the interpolation property (3.2.18a). Since $\psi_1^e(\bar{x})$ must vanish at nodes 2 and 3, i.e., at $\bar{x} = \frac{1}{2}h_e$ and $x = h_e$, respectively, $\psi_1^e(\bar{x})$ is of the form
+\[\psi_1^e(\bar{x}) = C_1 \left( \bar{x} - \frac{1}{2}h_e \right) (\bar{x} - h_e)\]
+The constant $C_1$ is determined such that $\psi_1^e$ is equal to 1 at $\bar{x} = 0$:
+\[1 = C_1 \left( 0 - \frac{1}{2}h_e \right) (0 - h_e) \quad \text{or} \quad C_1 = 2/h_e^2\]
+This gives
+\[\psi_1^e(\bar{x}) = \frac{2}{h_e^2} \left( \bar{x} - \frac{1}{2}h_e \right) (\bar{x} - h_e) = \left( 1 - \frac{\bar{x}}{h_e} \right) \left( 1 - \frac{2\bar{x}}{h_e} \right)\]
+which is identical to that in (3.2.27). The other two interpolations functions can be derived in a similar manner.
+
+Although a detailed discussion is presented here on how to construct the Lagrange interpolation functions for one-dimensional elements, they are readily available in books on numerical analysis, and their derivation is independent of the physics of the problem to be solved. Their derivation depends only on the geometry of the element and the number and location of the nodes. The number of nodes must be equal to the number of terms in the polynomial. Thus, the interpolation functions derived above are useful not only in the finite element approximation of the problem at hand but also in all problems that admit
+% Source PDF 131
+\origpage{119}%
+Lagrange interpolation of the variables, i.e., all problems for which the primary variables are the dependent unknowns---not their derivatives.
+
+\topic{Step 3. Finite Element Model}
+The weak form (3.2.7) or (3.2.9) is equivalent to the differential equation (3.2.1) over the element $\Omega_e$, and it also contains the natural boundary conditions (3.2.6). Further, the finite element approximations (3.2.16) and (3.2.24) are the interpolants of the solution. The substitution of (3.2.16) or (3.2.24) into (3.2.7) will give the necessary algebraic equations among the nodal values $u_i^e$ and $Q_i^e$ of the element $\Omega_e$. In order to develop the finite element model based on the weak form (3.2.7), it is \emph{not} necessary to decide \emph{a priori} the degree of approximation of $u_h^e$. The finite element model can be developed for an arbitrary degree of interpolation:
+\[u \approx u_h^e = \sum_{j=1}^n u_j^e \psi_j^e(x)\tag{3.2.28}\]
+where $\psi_j^e$ are the Lagrange interpolation functions of degree $n - 1$. For $n > 2$, the weak form in (3.2.7) must be modified to include nonzero secondary variables, if any, at interior nodes. This modification is discussed next.
+
+The integration by parts in Step 2 [see Eq. (3.2.5)] of the weak-form development for an element with interior nodes is carried out by intervals $(x_1^e, x_2^e), (x_2^e, x_3^e), \dots, (x_{n-1}^e, x_n^e)$:
+\[\begin{aligned}
+0&=\sum_{i=1}^{n-1}\left\{\int_{x_i^e}^{x_{i+1}^e}\left(a\frac{\dd w}{\dd x}\frac{\dd u}{\dd x}+cwu-wf\right)\dd x
+ -\left[w(x)a\frac{\dd u}{\dd x}\right]_{x_i^e}^{x_{i+1}^e}\right\}\\
+ &=\int_{x_1^e}^{x_n^e}\left(a\frac{\dd w}{\dd x}\frac{\dd u}{\dd x}+cwu-wf\right)\dd x
+ - w(x_1^e)\left(-a\frac{\dd u}{\dd x}\right)_{x_1^e}-w(x_2^e)\left(a\frac{\dd u}{\dd x}\right)_{x_2^e}\\
+ &\quad-w(x_2^e)\left(-a\frac{\dd u}{\dd x}\right)_{x_2^e}-w(x_3^e)\left(a\frac{\dd u}{\dd x}\right)_{x_3^e}-\dots\\
+ &\quad-w(x_{n-1}^e)\left(-a\frac{\dd u}{\dd x}\right)_{x_{n-1}^e}-w(x_n^e)\left(a\frac{\dd u}{\dd x}\right)_{x_n^e}\\
+ &=\int_{x_1^e}^{x_n^e}\left(a\frac{\dd w}{\dd x}\frac{\dd u}{\dd x}+cwu-wf\right)\dd x
+ -w(x_1^e)\left(-a\frac{\dd u}{\dd x}\right)_{x_1^e}\\
+ &\quad-w(x_2^e)\left[\left(a\frac{\dd u}{\dd x}\right)_{x_2^{e-}}+
+ \left(-a\frac{\dd u}{\dd x}\right)_{x_2^{e+}}\right]\\
+ &\quad-w(x_3^e)\left[\left(a\frac{\dd u}{\dd x}\right)_{x_3^{e-}}+
+ \left(-a\frac{\dd u}{\dd x}\right)_{x_3^{e+}}\right]\\
+ &\quad\cdots-w(x_{n-1}^e)\left[\left(a\frac{\dd u}{\dd x}\right)_{x_{n-1}^{e-}}+
+ \left(-a\frac{\dd u}{\dd x}\right)_{x_{n-1}^{e+}}\right]-w(x_n^e)\left(a\frac{\dd u}{\dd x}\right)_{x_n^e}\\
+ &=\int_{x_1^e}^{x_n^e}\left(a\frac{\dd w}{\dd x}\frac{\dd u}{\dd x}+cwu-wf\right)\dd x
+ -w(x_1^e)Q_1^e-w(x_2^e)Q_2^e-w(x_3^e)Q_3^e\\
+ &\quad-\dots-w(x_{n-1}^e)Q_{n-1}^e-w(x_n^e)Q_n^e
+\end{aligned}\tag{3.2.29a}\]
+% Source PDF 132
+\origpage{120}%
+where $x_i^{e-}$ and $x_i^{e+}$ denote the left and right sides, respectively, of node $i$, and
+\[\begin{gathered}
+Q_1^e=\left(-a\frac{\dd u}{\dd x}\right)_{x_1^e},\quad
+Q_2^e=\left[\left(a\frac{\dd u}{\dd x}\right)_{x_2^{e-}}+
+ \left(-a\frac{\dd u}{\dd x}\right)_{x_2^{e+}}\right]\\
+\vdots\\
+Q_{n-1}^e=\left[\left(a\frac{\dd u}{\dd x}\right)_{x_{n-1}^{e-}}+
+ \left(-a\frac{\dd u}{\dd x}\right)_{x_{n-1}^{e+}}\right],\quad
+Q_n^e=\left(a\frac{\dd u}{\dd x}\right)_{x_n^e}
+\end{gathered}\tag{3.2.29b}\]
+Thus, $Q_i^e$, $i = 2, 3, \dots, n-1$, denotes the jump in the value of the secondary variable in going from the left to the right of the $i$th node. This value is zero if no external source is applied at the node. Thus, for an element with $n$ nodes, the weak form becomes
+\[0 = \int_{x_a}^{x_b} \left( a \frac{\dd w}{\dd x} \frac{\dd u}{\dd x} + cwu \right) \dd x - \int_{x_a}^{x_b} w q \dd x - \sum_{j=1}^n w(x_j^e) Q_j^e\tag{3.2.30}\]
+Note that $Q_1^e = Q_a^e$ and $Q_n^e = Q_b^e$ represent the unknown point sources at the end nodes, and all other $Q_i^e$ ($i = 2, 3, \dots, n-1$) are the specified point sources, if any, at the interior nodes.
+
+Next, we develop the finite element model of Eq. (3.2.1) when the $(n-1)$st-degree Lagrange polynomials are used to approximate $u(x)$. Following the Ritz procedure developed in Section~2.5.2, we substitute (3.2.28) for $u$ and $w = \psi_1^e$, $w = \psi_2^e$, $\dots$, $w = \psi_n^e$ into the weak form (3.2.30) to obtain $n$ algebraic equations:
+{\small \[\begin{gathered}0 = \int_{x_a}^{x_b} \left[ a \frac{\dd \psi_1^e}{\dd x} \left( \sum_{j=1}^n u_j^e \frac{\dd \psi_j^e}{\dd x} \right) + c\psi_1^e \left( \sum_{j=1}^n u_j^e \psi_j^e(x) \right) - \psi_1^e f \right] \dd x - \sum_{j=1}^n \psi_1^e(x_j^e) Q_j^e \\ (1\text{st equation})\end{gathered}\]}
+{\small \[\begin{gathered}0 = \int_{x_a}^{x_b} \left[ a \frac{\dd \psi_2^e}{\dd x} \left( \sum_{j=1}^n u_j^e \frac{\dd \psi_j^e}{\dd x} \right) + c\psi_2^e \left( \sum_{j=1}^n u_j^e \psi_j^e(x) \right) - \psi_2^e f \right] \dd x - \sum_{j=1}^n \psi_2^e(x_j^e) Q_j^e \\ (2\text{nd equation})\end{gathered}\]}
+$\vdots$
+{\small \[\begin{gathered}0 = \int_{x_a}^{x_b} \left[ a \frac{\dd \psi_i^e}{\dd x} \left( \sum_{j=1}^n u_j^e \frac{\dd \psi_j^e}{\dd x} \right) + c\psi_i^e \left( \sum_{j=1}^n u_j^e \psi_j^e(x) \right) - \psi_i^e f \right] \dd x - \sum_{j=1}^n \psi_i^e(x_j^e) Q_j^e \\ (i\text{th equation})\end{gathered}\]}
+$\vdots$
+{\small \[\begin{gathered}0 = \int_{x_a}^{x_b} \left[ a \frac{\dd \psi_n^e}{\dd x} \left( \sum_{j=1}^n u_j^e \frac{\dd \psi_j^e}{\dd x} \right) + c\psi_n^e \left( \sum_{j=1}^n u_j^e \psi_j^e(x) \right) - \psi_n^e f \right] \dd x - \sum_{j=1}^n \psi_n^e(x_j^e) Q_j^e \\ (n\text{th equation})\end{gathered}\]}
+% Source PDF 133
+\origpage{121}%
+The $i$th algebraic equation of the system of $n$ equations can be written as
+\[0 = \sum_{j=1}^n K_{ij}^e u_j^e - f_i^e - Q_i^e \quad (i = 1, 2, \dots, n)\tag{3.2.31a}\]
+where
+\[\begin{aligned} K_{ij}^e &= B^e(\psi_i^e, \psi_j^e) = \int_{x_a}^{x_b} \left( a \frac{\dd \psi_i^e}{\dd x} \frac{\dd \psi_j^e}{\dd x} + c\psi_i^e \psi_j^e \right) \dd x \\ f_i^e &= \int_{x_a}^{x_b} f \psi_i^e \dd x \end{aligned}\tag{3.2.31b}\]
+Note that the interpolation property (3.2.18a) is used to write
+\[\sum_{j=1}^n \psi_i^e(x_j^e) Q_j^e = Q_i^e\tag{3.2.32}\]
+Equations (3.2.31a) can be expressed in terms of the coefficients $K_{ij}^e$, $f_i^e$, and $Q_j^e$ as
+\[\begin{aligned} K_{11}^e u_1^e + K_{12}^e u_2^e + \dots + K_{1n}^e u_n^e &= f_1^e + Q_1^e \\ K_{21}^e u_1^e + K_{22}^e u_2^e + \dots + K_{2n}^e u_n^e &= f_2^e + Q_2^e \\ \vdots & \\ K_{n1}^e u_1^e + K_{n2}^e u_2^e + \dots + K_{nn}^e u_n^e &= f_n^e + Q_n^e \end{aligned}\tag{3.2.33a}\]
+In matrix notation, the linear algebraic equations (3.2.33a) can be written as
+\[[K^e]\{u^e\} = \{f^e\} + \{Q^e\} \quad \text{or} \quad \mathbf{K}^e \mathbf{u}^e = \mathbf{f}^e + \mathbf{Q}^e\tag{3.2.33b}\]
+The matrix $\mathbf{K}^e$ is called the \emph{coefficient matrix}, or \emph{stiffness matrix} in structural mechanics applications. The column vector $\mathbf{f}^e$ is the \emph{source vector}, or \emph{force vector} in structural mechanics problems. Note that Eq. (3.2.33) contains $2n$ unknowns: $(u_1^e, u_2^e, \dots, u_n^e)$ and $(Q_1^e, Q_2^e, \dots, Q_n^e)$, called primary and secondary element \emph{nodal degrees of freedom}; hence, it cannot be solved without having an additional $n$ conditions. Some of these are provided by the boundary conditions and the remainder by “balance” or equilibrium of the secondary variables $Q_i^e$ at nodes common to several elements. This balance can be implemented by putting the elements together (i.e., assembling the element equations). Upon assembly and imposition of boundary conditions, we shall obtain exactly the same number of algebraic equations as the number of unknown primary and secondary degrees of freedom. The ideas underlying the assembly procedure are discussed in the next section.
+
+The coefficient matrix $[K^e]$, which is symmetric, and source vector $\{f^e\}$ can be evaluated for a given element and data $(a, c, \text{ and } f)$. For elementwise-constant values of $a, c, \text{ and } f$ (say, $a_e, c_e$, and $f_e$) the coefficients $K_{ij}^e$ and $f_i^e$ can easily be evaluated for a typical element, as discussed next.
+
+\textbf{Linear Element.} For a mesh of linear elements, the element $\Omega_e$ is located between the global nodes $x_a = x_e$ and $x_b = x_{e+1}$ [see Fig.~3.2.2(b)]. Hence,
+\[K_{ij}^e = \int_{x_e}^{x_{e+1}} \left( a_e \frac{\dd \psi_i^e}{\dd x} \frac{\dd \psi_j^e}{\dd x} + c_e \psi_i^e \psi_j^e \right) \dd x, \quad f_i^e = \int_{x_e}^{x_{e+1}} f_e \psi_i^e \dd x\]
+% Source PDF 134
+\origpage{122}%
+or, in the local coordinate system $\bar{x}$,
+\[K_{ij}^e = \int_0^{h_e} \left( a_e \frac{\dd \psi_i^e}{\dd \bar{x}} \frac{\dd \psi_j^e}{\dd \bar{x}} + c_e \psi_i^e \psi_j^e \right) \dd \bar{x}, \quad f_i^e = \int_0^{h_e} f_e \psi_i^e \dd \bar{x}\]
+where $x = x_1^e + \bar{x}$ and
+\[\dd x = \dd \bar{x}, \quad \frac{\dd \psi_i^e}{\dd x} = \frac{\dd \psi_i^e}{\dd \bar{x}}\]
+The $\psi_i^e$ can be expressed in terms of $\bar{x}$ as [see (3.2.19)]
+\[\psi_1^e(\bar{x}) = 1 - \bar{x}/h_e, \quad \psi_2^e(\bar{x}) = \bar{x}/h_e\]
+We can compute $K_{ij}^e$ and $f_i^e$ by evaluating the integrals. We have
+\[\begin{aligned} K_{11}^e &= \int_0^{h_e} \left[ a_e \left( -\frac{1}{h_e} \right) \left( -\frac{1}{h_e} \right) + c_e \left( 1 - \frac{\bar{x}}{h_e} \right) \left( 1 - \frac{\bar{x}}{h_e} \right) \right] \dd \bar{x} \\ &= \frac{a_e}{h_e} + \frac{1}{3} c_e h_e \end{aligned}\]
+\[\begin{aligned} K_{12}^e &= \int_0^{h_e} \left[ a_e \left( -\frac{1}{h_e} \right) \frac{1}{h_e} + c_e \left( 1 - \frac{\bar{x}}{h_e} \right) \frac{\bar{x}}{h_e} \right] \dd \bar{x} \\ &= -\frac{a_e}{h_e} + \frac{1}{6} c_e h_e = K_{21}^e \quad (\text{by symmetry}) \end{aligned}\]
+\[K_{22}^e = \int_0^{h_e} \left( a_e \frac{1}{h_e} \frac{1}{h_e} + c_e \frac{\bar{x}}{h_e} \frac{\bar{x}}{h_e} \right) \dd \bar{x} = \frac{a_e}{h_e} + \frac{1}{3} c_e h_e\]
+Similarly,
+\[f_1^e = \int_0^{h_e} f_e \left( 1 - \frac{\bar{x}}{h_e} \right) \dd \bar{x} = \frac{1}{2} f_e h_e, \quad f_2^e = \int_0^{h_e} f_e \frac{\bar{x}}{h_e} \dd \bar{x} = \frac{1}{2} f_e h_e\]
+Thus, for constant $f_e$, the total source $f_e h_e$ is equally distributed to the two nodes. The coefficient matrix and column vector are
+\[[K^e] = \frac{a_e}{h_e} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} + \frac{c_e h_e}{6} \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}, \quad \{f^e\} = \frac{f_e h_e}{2} \begin{Bmatrix} 1 \\ 1 \end{Bmatrix}\tag{3.2.34}\]
+If $a = a_e x$ and $c = c_e$, the coefficient matrix $[K^e]$ can be evaluated as
+\[[K^e] = \frac{a_e}{h_e} \left( \frac{x_e + x_{e+1}}{2} \right) \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} + \frac{c_e h_e}{6} \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}\tag{3.2.35}\]
+The reader should verify this. Note that when $a$ is a linear function of $x$, this is equivalent to replacing $a$ in the coefficient matrix with its average value [compare (3.2.34) with (3.2.35)]:
+\[a_{\text{avg}} = \frac{1}{2} (x_e + x_{e+1}) a_e\]
+% Source PDF 135
+\origpage{123}%
+\bookfig{3.2.7}{Approximation of an element with linearly varying cross section by an equivalent element of constant cross section.}
+
+For example, in the study of bars with linearly varying cross section (see Fig.~3.2.7)
+\[a = EA(x) = E \left( A_e + \frac{A_{e+1} - A_e}{h_e} \bar{x} \right)\]
+this amounts to replacing the linearly varying cross section with a constant cross section within each element, the cross-sectional area of the constant section being the average area of the linearly varying element. Here $A_e$ denotes the cross-sectional area at $x_e$ and $A_{e+1}$ is the area at $x = x_{e+1}$.
+
+\textbf{Quadratic Element.} For a mesh of quadratic elements, element $\Omega_e$ is located between global nodes $x_a = x_{2e-1}$ and $x_b = x_{2e+1}$. Hence,
+\[\begin{aligned} K_{ij}^e &= \int_{x_{2e-1}}^{x_{2e+1}} \left( a_e \frac{\dd \psi_i^e}{\dd x} \frac{\dd \psi_j^e}{\dd x} + c_e \psi_i^e \psi_j^e \right) \dd x \\ &= \int_0^{h_e} \left( a_e \frac{\dd \psi_i^e}{\dd \bar{x}} \frac{\dd \psi_j^e}{\dd \bar{x}} + c_e \psi_i^e \psi_j^e \right) \dd \bar{x} \end{aligned}\tag{3.2.36a}\]
+\[f_i^e = \int_{x_{2e-1}}^{x_{2e+1}} \psi_i^e f_e \dd x = \int_0^{h_e} \psi_i^e f_e \dd \bar{x}\tag{3.2.36b}\]
+where $\psi_i^e(\bar{x})$ ($i = 1, 2, 3$) are the Lagrange quadratic interpolation functions in (3.2.27). Evaluating the integrals in (3.2.36a) and (3.2.36b), we obtain
+\[\begin{aligned} K_{11}^e &= \int_0^{h_e} \left\{ a_e \left( -\frac{3}{h_e} + \frac{4\bar{x}}{h_e^2} \right) \left( -\frac{3}{h_e} + \frac{4\bar{x}}{h_e^2} \right) \right. \\ &\quad \left. + c_e \left[ 1 - \frac{3\bar{x}}{h_e} + 2 \left( \frac{\bar{x}}{h_e} \right)^2 \right] \left[ 1 - \frac{3\bar{x}}{h_e} + 2 \left( \frac{\bar{x}}{h_e} \right)^2 \right] \right\} \dd \bar{x} \\ &= \frac{7}{3} \frac{a_e}{h_e} + \frac{2}{15} c_e h_e \end{aligned}\]
+% Source PDF 136
+\origpage{124}%
+\[\begin{aligned}
+ K_{12}^e &= \int_0^{h_e} \left\{ a_e \left( -\frac{3}{h_e} + \frac{4\bar{x}}{h_e^2} \right) \left( \frac{4}{h_e} - \frac{8\bar{x}}{h_e} \right) \right. \\
+ &\quad \left. + c_e \left[ 1 - \frac{3\bar{x}}{h_e} + 2 \left( \frac{\bar{x}}{h_e} \right)^2 \right] \left[ 4 \frac{\bar{x}}{h_e} \left( 1 - \frac{\bar{x}}{h_e} \right) \right] \right\} \dd \bar{x} \\
+ &= -\frac{8}{3} \frac{a_e}{h_e} + \frac{2}{30} c_e h_e = K_{21}^e \\
+ K_{22}^e &= \int_0^{h_e} \left\{ a_e \left( \frac{4}{h_e} - \frac{8\bar{x}}{h_e} \right) \left( \frac{4}{h_e} - \frac{8\bar{x}}{h_e} \right) \right. \\
+ &\quad \left. + c_e \left[ 4 \frac{\bar{x}}{h_e} \left( 1 - \frac{\bar{x}}{h_e} \right) \right] \left[ 4 \frac{\bar{x}}{h_e} \left( 1 - \frac{\bar{x}}{h_e} \right) \right] \right\} \dd \bar{x} \\
+ &= \frac{7}{3} \frac{a_e}{h_e} + \frac{2}{15} c_e h_e
+ \end{aligned}\]
+and so on. Similarly,
+\[\begin{aligned}
+ f_1^e &= \int_0^{h_e} f_e \left[ 1 - \frac{3\bar{x}}{h_e} + 2 \left( \frac{\bar{x}}{h_e} \right)^2 \right] \dd \bar{x} = \frac{1}{6} f_e h_e \\
+ f_2^e &= \int_0^{h_e} f_e \left[ 4 \frac{\bar{x}}{h_e} \left( 1 - \frac{\bar{x}}{h_e} \right) \right] \dd \bar{x} = \frac{4}{6} f_e h_e \\
+ f_3^e &= f_1^e \quad (\text{by symmetry})
+ \end{aligned}\]
+Thus, the element coefficient matrix and source vector for a quadratic element are
+\[[K^e] = \frac{a_e}{3h_e} \begin{bmatrix} 7 & -8 & 1 \\ -8 & 16 & -8 \\ 1 & -8 & 7 \end{bmatrix} + \frac{c_e h_e}{30} \begin{bmatrix} 4 & 2 & -1 \\ 2 & 16 & 2 \\ -1 & 2 & 4 \end{bmatrix}\tag{3.2.37a}\]
+\[\{f^e\} = \frac{f_e h_e}{6} \begin{Bmatrix} 1 \\ 4 \\ 1 \end{Bmatrix}\tag{3.2.37b}\]
+Note that, for quadratic elements, the total value of the source $f_e h_e$ is not distributed equally between the three nodes. The distribution is \emph{not} equivalent to that of two linear elements of length $\frac{1}{2}h_e$. The computation of $f_i^e$ should be based on the interpolation functions of that element. The sum of $f_i^e$ for any element should always be equal to the integral of $f(x)$ over the element:
+\[\sum_{i=1}^n f_i^e = \int_{x_a}^{x_b} f(x) \dd x\tag{3.2.38}\]
+% Source PDF 137
+\origpage{125}%
+In summary, for elementwise-constant values of the data $a$, $c$, and $f$, the element matrices of a linear and quadratic elements are
+
+\topic{Linear Element}
+\[\left(\frac{a_e}{h_e} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} + \frac{c_e h_e}{6} \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix} \right)\begin{Bmatrix} u_1^e \\ u_2^e \end{Bmatrix} = \frac{f_e h_e}{2} \begin{Bmatrix} 1 \\ 1 \end{Bmatrix} + \begin{Bmatrix} Q_1^e \\ Q_2^e \end{Bmatrix}\tag{3.2.39}\]
+\topic{Quadratic Element}
+\[\begin{gathered}\left( \frac{a_e}{3h_e} \begin{bmatrix} 7 & -8 & 1 \\ -8 & 16 & -8 \\ 1 & -8 & 7 \end{bmatrix} + \frac{c_e h_e}{30} \begin{bmatrix} 4 & 2 & -1 \\ 2 & 16 & 2 \\ -1 & 2 & 4 \end{bmatrix} \right) \begin{Bmatrix} u_1^e \\ u_2^e \\ u_3^e \end{Bmatrix} \\ = \frac{f_e h_e}{6} \begin{Bmatrix} 1 \\ 4 \\ 1 \end{Bmatrix} + \begin{Bmatrix} Q_1^e \\ Q_2^e \\ Q_3^e \end{Bmatrix}\end{gathered}\tag{3.2.40}\]
+When the coefficient $c_e = 0$, the corresponding contribution to the above equations should be omitted.
+
+When $a$, $c$, and $f$ are algebraic polynomials in $x$, the evaluation of $K_{ij}^e$ and $f_j^e$ is straightforward. When they are complicated functions of $x$, the integrals in $[K^e]$ and $\{f^e\}$ are evaluated using numerical integration. A complete discussion of numerical integration will be presented in Chapter~7.
+
+\subsection{Connectivity of Elements}
+
+In deriving the element equations, we isolated a typical element (the $e$th element) from the mesh and formulated the variational problem (or weak form) and developed its finite element model. The finite element model of a typical element contains $n$ equations among $2n$ unknowns, $(u_1^e, u_2^e, \dots, u_n^e)$ and $(Q_1^e, Q_2^e, \dots, Q_n^e)$. Hence, they cannot be solved without using the equations from other elements to get rid of extra unknowns. From a physical point of view, this makes sense because we should not be able to solve the element equations without considering the complete set of elements and the boundary conditions of the total problem.
+
+To obtain the finite element equations of the total problem, we must put the elements back into their original positions (undoing of what was done before formulating the discrete problem). In putting the elements with their nodal degrees of freedom back into their original positions, we must require that the solution $u(x)$ is uniquely defined (i.e., $u$ is continuous) and their source terms $Q_j^e$ are “balanced” at the points where elements are connected to each other. Of course, if the variable $u$ is not continuous, we do not impose its continuity; but in all problems studied in this book, unless otherwise stated explicitly (like in the case of an internal hinge in the case of beam bending), the primary variables are assumed to be continuous. The continuity of the primary variables refers to the single-valued nature of the

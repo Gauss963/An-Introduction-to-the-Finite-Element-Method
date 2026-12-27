@@ -1,0 +1,28 @@
+\begin{tikzpicture}[font=\small]
+\foreach \n/\l/\a in {2/a/0,3/b/7.91}{
+\begin{scope}[xshift=\a cm]
+\draw[axis] (0,0)--(6.46,0) node[right] {$x$};
+\draw[axis] (0,0)--(0,4.97) node[left] {$u(x)$};
+\draw[profile,fill=Light] (1.2,-.11) rectangle(5.12,.11);
+\draw[profile] (.54,.7)..controls(.78,.7) and (1,.69)..(1.2,.73)
+ ..controls(2.11,.89) and (2.77,1.58)..(3.16,2.23)
+ ..controls(3.68,3.09) and (4.16,3.58)..(5.12,3.87)..controls(5.35,3.94) and (5.51,3.99)..(5.69,4.03);
+\draw[BodyBlue] (4.44,3.6)--(4.09,4.26) node[above] {$u(x)$};
+\ifnum\n=2
+ \draw[ForceRed,dashed,thick] (1.2,.73)--(5.12,3.87);
+ \draw[ForceRed] (2.33,1.64) to[bend left] (1.77,2.48) node[above] {$u_h^e(x)$};
+\else
+ \draw[ForceRed,dashed,thick] plot[domain=0:1,samples=51] ({1.2+3.92*\x},{.73+2.86*\x+.28*\x*\x});
+ \draw[ForceRed] (2.78,1.92) to[bend right] (2.27,2.43) node[left] {$u_h^e(x)$};
+ \draw[guide] (3.16,0) node[below=5pt] {$x_2$}--(3.16,2.23) node[midway,right] {$u_2^e$};
+ \draw[profile,fill=white] (3.16,2.23) circle(.07);
+ \node[dot] at (3.16,0) {};
+\fi
+\draw[guide] (1.2,0) node[below=5pt] {$x_1$}--(1.2,.73) node[midway,left] {$u_1^e$}
+ (5.12,0) node[below=5pt] {$x_\n$}--(5.12,3.87) node[midway,right] {$u_\n^e$};
+\foreach \x/\y in {1.2/.73,5.12/3.87}{
+ \draw[profile,fill=white] (\x,\y) circle(.07);
+ \node[dot] at (\x,0) {};}
+\node at (3.16,-1.28) {(\l)};
+\end{scope}}
+\end{tikzpicture}
