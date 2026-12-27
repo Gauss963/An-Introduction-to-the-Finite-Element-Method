@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light] (0,0) rectangle (7,.27);
+\foreach \x/\v in {0/0,7/L}\node[above] at (\x,.33) {$x=\v$};
+\node[above] at (3.5,.33) {$\Omega=(0,L)$};
+\draw[axis] (0,-.5)--(1.64,-.5) node[right] {$x$};
+\draw (0,-.77)--(0,-.23);
+\node at (3.5,-1.36) {(a) A one-dimensional domain};
+\begin{scope}[shift={(-.94,-8.39)}]
+\draw[axis] (0,0)--(0,3.4) node[left] {$y$};
+\draw[axis] (0,0)--(3.2,0) node[right] {$x$};
+\draw[load] (0,0)--(1.32,0) node[below] {$\hat{\mathbf e}_x$};
+\draw[load] (0,0)--(0,1.35) node[left] {$\hat{\mathbf e}_y$};
+\draw[profile,fill=Light] (1.65,4.92) ..controls(2.64,5.78) and (4.99,6.83)..(5.53,4.56)
+ ..controls(6.28,2.54) and (5.45,1.73)..(4.64,1.35)
+ ..controls(3.28,.52) and (2.59,.63)..(1.67,1.8)
+ ..controls(.72,2.99) and (.57,4.02)..cycle;
+\node at (3.4,3.12) {$\Omega$};
+\draw[FieldTeal,Stealth-Stealth] (1.47,5.06) ..controls(.22,3.76) and (.89,1.88)..(2.14,1)
+ ..controls(2.86,.37) and (3.6,.57)..(4.77,1.15);
+\draw[Guide] (.94,3.68)--(.33,4.47) node[above] {$\Gamma_u$};
+\draw[Guide] (3.03,5.72)--(3.41,6.42) node[above] {$\Gamma_q$};
+\draw[Ink] (5.35,4.99)--(5.35,4.15)--(5.66,4.15);
+\draw[Guide] (5.35,4.63)--(4.71,4.97) node[left] {$\dd y$};
+\draw[Guide] (5.49,4.15)--(4.88,3.58) node[left] {$\dd x$};
+\draw[axis,dashed] (5.53,4.56)--++(1.55,0) node[right] {$n_x$};
+\draw[axis,dashed] (5.53,4.56)--++(0,1.49) node[right] {$n_y$};
+\draw[load] (5.53,4.56)--++(1.55,.58) node[right] {$\hat{\mathbf n}$};
+\node at (8.27,3.04) {$\Gamma=\Gamma_u\cup\Gamma_q$};
+\node at (8.52,1.98) {$n_x=\hat{\mathbf e}_x\cdot\hat{\mathbf n},\quad n_y=\hat{\mathbf e}_y\cdot\hat{\mathbf n}$};
+\node at (4.44,-1.08) {(b) A two-dimensional domain};
+\end{scope}
+\end{tikzpicture}

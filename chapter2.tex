@@ -46,7 +46,7 @@ To be more specific, let $L = 1, u_0 = 1, Q_0 = 0, a(x) = x, c(x) = 1, f(x) = 0$
 % Source PDF 42
 \origpage{30}%
 that satisfies the boundary conditions (2.1.2b) of the problem for any values of $c_1$ and $c_2$ because
-\[\phi_0(0) = 1, \quad \left( x\frac{d\phi_0}{\dd x} \right)_{x=1} = 0; \quad \phi_j(0) = 0, \quad \left( \frac{d\phi_j}{\dd x} \right)_{x=1} = 0 \text{ for } j = 1, 2\tag{2.1.5}\]
+\[\phi_0(0) = 1, \quad \left( x\frac{\dd\phi_0}{\dd x} \right)_{x=1} = 0; \quad \phi_j(0) = 0, \quad \left( \frac{\dd\phi_j}{\dd x} \right)_{x=1} = 0 \text{ for } j = 1, 2\tag{2.1.5}\]
 To make $U_2$ satisfy the differential equation (2.1.2a), we must have
 \[\begin{aligned} -\frac{\dd U_2}{\dd x} - x \frac{\dd^2 U_2}{\dd x^2} + U_2 &= -2c_1(x-1) - 3c_2(x^2-1) - 2c_1x - 6c_2x^2 \\ & + c_1(x^2-2x) + c_2(x^3-3x) + 1 = 0 \end{aligned}\tag{2.1.6}\]
 Since this expression must be zero for any value of $x$, the coefficients of the various powers of $x$ must be zero:
@@ -118,3 +118,146 @@ and all other derivatives of the base vectors are zero. For more on vector calcu
 The objective of most analyses is to determine unknown functions, called \emph{dependent variables}, that are governed by a set of differential equations posed in a given domain $\Omega$ and some conditions on the boundary $\Gamma$ of the domain. Often, a domain not including its boundary is called an open domain. A domain $\Omega$ with its boundary $\Gamma$ is called a closed domain and is denoted by $\bar{\Omega} = \Omega \cup \Gamma$.
 
 A function $u$ of several variables $(x, y, \dots)$ is said to be of class $C^m(\Omega)$ in a domain $\Omega$ if all its partial derivatives with respect to $(x, y, \dots)$ of order up to and including $m$ exist
+% Source PDF 46
+\origpage{34}%
+and are \emph{continuous} in $\Omega$. Thus, if $u$ is of class $C^0$ in a two-dimensional domain $\Omega$, then $u$ is continuous in $\Omega$ (i.e., $\partial u / \partial x$ and $\partial u / \partial y$ exist but may not be continuous). Similarly, if $u$ is of class $C^1$, then $u$, $\partial u / \partial x$, and $\partial u / \partial y$ exist and are continuous (hence, $\partial^2 u / \partial x^2$, $\partial^2 u / \partial y^2$, and $\partial^2 u / \partial y \partial x$ exist but may not be continuous).
+
+When the dependent variables are functions of one independent variable (say, $x$), the domain is a line segment (i.e., one-dimensional) and the end points of the domain are called boundary points. When the dependent variables are functions of two independent variables (say, $x$ and $y$), the domain is two-dimensional and the boundary is the closed curve enclosing it. In a three-dimensional domain, dependent variables are functions of three coordinates (say $x$, $y$, and $z$) and the boundary is a two-dimensional surface.
+
+As discussed in Section~1.2, a differential equation is said to describe a \emph{boundary value problem} over the domain $\Omega$ if the dependent variable and possibly its derivatives are required to take specified values on the boundary $\Gamma$ of $\Omega$. An \emph{initial value problem} is one in which the dependent variable and possibly its derivatives are specified initially (i.e., at time $t = 0$). Initial value problems are generally time-dependent problems. Examples of boundary and initial value problems were discussed in Section~1.2. A problem can be both a boundary value and initial value problem if the dependent variable is subject to both boundary and initial conditions. Another type of problem we encounter is one in which a differential equation governing the dependent unknown also contains an unknown parameter and we are required to find both the dependent variable and the parameter such that the differential equation and associated boundary conditions are satisfied. Such problems are called \emph{eigenvalue problems}. Examples of various types of problems we encounter in science and engineering are given below (the mathematical classification of differential equations into elliptic, parabolic, and hyperbolic is of no interest at the moment).
+
+\textbf{Boundary Value Problems.} \emph{Steady State Heat Transfer in a Fin and Axial Deformation of a Bar} [Fig.~2.2.3(a)]: Find $u(x)$ that satisfies the second-order differential equation and boundary conditions:
+\[-\frac{\dd}{\dd x} \left( a \frac{\dd u}{\dd x} \right) + cu = f \quad \text{for } 0 < x < L\tag{2.2.13a}\]
+\[u(0) = u_0, \quad \left( a \frac{\dd u}{\dd x} \right)_{x=L} = q_0\tag{2.2.13b}\]
+\emph{Bending of Elastic Beams under Transverse Load:} Find $u(x)$ that satisfies the fourth-order differential equation and boundary conditions:
+\[\frac{\dd^2}{\dd x^2} \left( b \frac{\dd^2 u}{\dd x^2} \right) + cu = f \quad \text{for } 0 < x < L\tag{2.2.14a}\]
+\[u(0) = u_0, \quad \left( \frac{\dd u}{\dd x} \right)_{x=0} = d_0\]
+\[\left[ \frac{\dd}{\dd x} \left( b \frac{\dd^2 u}{\dd x^2} \right) \right]_{x=L} = m_0, \quad \left( b \frac{\dd^2 u}{\dd x^2} \right)_{x=L} = v_0\tag{2.2.14b}\]
+\bookfig{2.2.3}{(a) One-dimensional domain. (b) Two-dimensional domain.}
+\emph{Steady Heat Conduction in a Two-Dimensional Region and Transverse Deflections of a Membrane} [Fig.~2.2.3(b)]: Find $u(x, y)$ that satisfies the second-order partial differential
+% Source PDF 47
+\origpage{35}%
+equation and \emph{boundary conditions}:
+\[- \left[ \frac{\partial}{\partial x} \left( a_1 \frac{\partial u}{\partial x} \right) + \frac{\partial}{\partial y} \left( a_2 \frac{\partial u}{\partial y} \right) \right] + cu = f \quad \text{in } \Omega\tag{2.2.15a}\]
+\[u = u_0 \text{ on } \Gamma_u, \quad \left( a_1 \frac{\partial u}{\partial x} n_x + a_2 \frac{\partial u}{\partial x} n_y \right) = q_0 \text{ on } \Gamma_q\tag{2.2.15b}\]
+where $(n_x, n_y)$ are the direction cosines of the unit normal vector $\hat{\mathbf n}$ to the boundary $\Gamma_q$.
+
+\textbf{Initial Value Problems.} \emph{A General First-Order Equation:} Find $u(t)$ that satisfies the first-order differential equation and \emph{initial conditions}:
+\[a\frac{\dd u}{\dd t} + cu = f \quad \text{for } 0 < t \leq T\tag{2.2.16a}\]
+\[u(0) = u_0\tag{2.2.16b}\]
+\emph{A General Second-Order Equation:} Find $u(t)$ that satisfies the second-order differential equation and \emph{initial conditions}:
+\[a\frac{\dd u}{\dd t} + b \frac{\dd^2 u}{\dd t^2} + cu = f \quad \text{for } 0 < t \leq T\tag{2.2.17a}\]
+\[u(0) = u_0, \quad \left( b \frac{\dd u}{\dd t} \right)_{t=0} = v_0\tag{2.2.17b}\]
+% Source PDF 48
+\origpage{36}%
+\textbf{Boundary and Initial Value Problems.} \emph{Unsteady Heat Transfer in a Rod:} Find $u(x, t)$ that satisfies the partial differential equation and \emph{initial} and \emph{boundary conditions}:
+\[-\frac{\partial}{\partial x} \left( a \frac{\partial u}{\partial x} \right) + \rho \frac{\partial u}{\partial t} = f(x, t) \quad \text{for } 0 < x < L, 0 < t \leq T\tag{2.2.18a}\]
+\[u(0, t) = d_0(t), \quad \left( a \frac{\dd u}{\dd x} \right)_{x=L} = q_0(t), \quad u(x, 0) = u_0(x)\tag{2.2.18b}\]
+\emph{Unsteady Motion of a Membrane:} Find $u(x, y, t)$ that satisfies the partial differential equation and \emph{initial} and \emph{boundary conditions}:
+\[-\left[ \frac{\partial}{\partial x} \left( a_1 \frac{\partial u}{\partial x} \right) + \frac{\partial}{\partial y} \left( a_2 \frac{\partial u}{\partial y} \right) \right] + \rho \frac{\partial^2 u}{\partial t^2} = f(x, y, t) \quad \text{in } \Omega, 0 < t \leq T\tag{2.2.19a}\]
+\[u = u_0(t) \text{ on } \Gamma_u, \quad \left( a_1 \frac{\partial u}{\partial x} n_x + a_2 \frac{\partial u}{\partial y} n_y \right) = q_0(t) \text{ on } \Gamma_q\tag{2.2.19b}\]
+\[u(x, y, 0) = d_0, \quad \dot{u}(x, y, 0) = v_0\tag{2.2.19c}\]
+where the superposed dot indicates a derivative with respect to time $t$.
+
+\textbf{Eigenvalue Problems.} \emph{Axial Vibrations of a Bar:} Find $u(x)$ and $\lambda$ that satisfy the differential equation and \emph{boundary conditions}:
+\[-\frac{\dd}{\dd x} \left( a \frac{\dd u}{\dd x} \right) - \lambda u = 0 \quad \text{for } 0 < x < L\tag{2.2.20a}\]
+\[u(0) = 0, \quad \left( a \frac{\dd u}{\dd x} \right)_{x=L} = 0\tag{2.2.20b}\]
+\emph{Transverse Vibrations of a Membrane:} Find $u(x, y)$ and $\lambda$ that satisfy the partial differential equation and \emph{boundary conditions}:
+\[-\left[ \frac{\partial}{\partial x} \left( a_1 \frac{\partial u}{\partial x} \right) + \frac{\partial}{\partial y} \left( a_2 \frac{\partial u}{\partial y} \right) \right] - \lambda u = 0 \quad \text{in } \Omega\tag{2.2.21a}\]
+\[u = 0 \text{ on } \Gamma_u, \quad \left( a_1 \frac{\partial u}{\partial x} n_x + a_2 \frac{\partial u}{\partial y} n_y \right) = 0 \text{ on } \Gamma_q\tag{2.2.21b}\]
+The values of $\lambda$ are called \emph{eigenvalues}, and the associated functions $u$ are called \emph{eigenfunctions}.
+
+The set of specified functions and parameters (e.g., $a, b, c, \rho, f, u_0, d_0, q_0, v_0$, and so on) are called the \emph{data} of the problem. Differential equations in which the right-hand side $f$ is zero are called \emph{homogeneous differential equations}, and boundary (initial) conditions in which the specified data is zero are called \emph{homogeneous boundary (initial) conditions}. The \emph{exact solution} of a differential equation is the function that identically satisfies the differential equation at every point of the domain and for all times $t > 0$, and satisfies the specified boundary and/or initial conditions.
+
+\subsection{Integral Identities}
+
+Integration by parts is frequently used in the integral formulation of differential equations. In two- and three-dimensional cases, integration by parts is carried out with the help of
+% Source PDF 49
+\origpage{37}%
+the gradient and divergence theorems. In this section, we derive some useful identities for future use.
+
+\textbf{Integration-by-Parts Formulae.} Let $u$, $v$, and $w$ be sufficiently differentiable functions of the coordinate $x$. Then the following integration-by-parts formula holds:
+\[\begin{aligned} \int_a^b w \frac{\dd v}{\dd x} \dd x &= \int_a^b w \dd v = - \int_a^b v \dd w + [wv]_a^b \\ &= - \int_a^b v \frac{\dd w}{\dd x} \dd x + w(b) v(b) - w(a) v(a) \end{aligned}\tag{2.2.22}\]
+This identity can easily be established. First, note the following identity from the product rule of differentiation:
+\[\frac{\dd}{\dd x}(wv) = \frac{\dd w}{\dd x} v + w \frac{\dd v}{\dd x}\]
+Therefore,
+\[w \frac{\dd v}{\dd x} = \frac{\dd}{\dd x}(wv) - \frac{\dd w}{\dd x} v\]
+Integrating both sides over the interval $(a, b)$, we obtain the identity in (2.2.22)
+\[\begin{aligned} \int_a^b w \frac{\dd v}{\dd x} \dd x &= \int_a^b \left[ \frac{\dd}{\dd x}(wv) - \frac{\dd w}{\dd x} v \right] \dd x \\ &= \int_a^b \frac{\dd}{\dd x}(wv) \dd x - \int_a^b \frac{\dd w}{\dd x} v \dd x \\ &= [wv]_a^b - \int_a^b \frac{\dd w}{\dd x} v \dd x \end{aligned}\]
+Next, consider the expression
+\[\int_a^b w \frac{\dd^2u}{\dd x^2} \dd x = \int_a^b w \frac{\dd}{\dd x} \left( \frac{\dd u}{\dd x} \right) \dd x = \int_a^b w \frac{\dd v}{\dd x} \dd x\]
+where $v \equiv \frac{\dd u}{\dd x}$. Using (2.2.22), we obtain
+\[\begin{aligned} \int_a^b w \frac{\dd^2u}{\dd x^2} \dd x &= - \int_a^b v \frac{\dd w}{\dd x} \dd x + w(b) v(b) - w(a) v(a) \\ &= - \int_a^b \frac{\dd u}{\dd x} \frac{\dd w}{\dd x} \dd x + w(b) \frac{\dd u}{\dd x} \Big|_b - w(a) \frac{\dd u}{\dd x} \Big|_a \end{aligned}\tag{2.2.23a}\]
+or
+\[- \int_a^b \frac{\dd u}{\dd x} \frac{\dd w}{\dd x} \dd x = \int_a^b w \frac{\dd^2u}{\dd x^2} \dd x + w(a) \frac{\dd u}{\dd x} \Big|_a - w(b) \frac{\dd u}{\dd x} \Big|_b\tag{2.2.23b}\]
+Similarly,
+\[\begin{aligned} \int_a^b v \frac{\dd^4w}{\dd x^4} \dd x &= \int_a^b v \frac{\dd^2}{\dd x^2} \frac{\dd^2w}{\dd x^2} \dd x \\ &= \int_a^b v \frac{\dd^2u}{\dd x^2} \dd x \end{aligned}\]
+% Source PDF 50
+\origpage{38}%
+where $u \equiv \frac{\dd^2 w}{\dd x^2}$. Using (2.2.23a) with $w = v$, we can write the right-hand side as
+\[- \int_a^b \frac{\dd u}{\dd x} \frac{\dd v}{\dd x} \dd x + v(b) \frac{\dd u}{\dd x} \Big|_b - v(a) \frac{\dd u}{\dd x} \Big|_a\tag{2.2.24a}\]
+We use (2.2.23b) with $w = u$ and $u = v$ to write (2.2.24a) as
+\[\int_a^b u \frac{\dd^2 v}{\dd x^2} \dd x + u(a) \frac{\dd v}{\dd x} \Big|_a - u(b) \frac{\dd v}{\dd x} \Big|_b + v(b) \frac{\dd u}{\dd x} \Big|_b - v(a) \frac{\dd u}{\dd x} \Big|_a\tag{2.2.24b}\]
+and, finally, replacing $u$ by its actual value $u = \dd^2 w / \dd x^2$, we arrive at
+\[\begin{aligned} \int_a^b v \frac{\dd^4 w}{\dd x^4} \dd x &= \int_a^b \frac{\dd^2 w}{\dd x^2} \frac{\dd^2 v}{\dd x^2} \dd x + \frac{\dd^2 w}{\dd x^2} \Big|_a \frac{\dd v}{\dd x} \Big|_a - \frac{\dd^2 w}{\dd x^2} \Big|_b \frac{\dd v}{\dd x} \Big|_b \\ &\quad + v(b) \frac{\dd^3 w}{\dd x^3} \Big|_b - v(a) \frac{\dd^3 w}{\dd x^3} \Big|_a \end{aligned}\tag{2.2.25}\]
+\textbf{Gradient and Divergence Theorems.} Let $\nabla$ and $\nabla^2$ denote, respectively, the gradient operator and the Laplace operator in the two-dimensional Cartesian rectangular coordinate system $(x, y)$:
+\[\nabla = \hat{\mathbf{e}}_x \frac{\partial}{\partial x} + \hat{\mathbf{e}}_y \frac{\partial}{\partial y}, \quad \nabla^2 = \nabla \cdot \nabla = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2}\tag{2.2.26}\]
+where $\hat{\mathbf{e}}_x$ and $\hat{\mathbf{e}}_y$ denote the unit basis vectors along the $x$ and $y$ coordinates, respectively. If $F(x, y)$ and $G(x, y)$ are scalar functions of class $C^0(\Omega)$ in the two-dimensional domain $\Omega$ shown in Fig.~2.2.3(b), the following gradient and divergence theorems hold.
+
+\topic{Gradient Theorem}
+\[\int_{\Omega} \nabla F \dd x \dd y = \oint_{\Gamma} \hat{\mathbf{n}} \cdot F \dd s\tag{2.2.27a}\]
+\[\int_{\Omega} \left( \hat{\mathbf{e}}_x \frac{\partial F}{\partial x} + \hat{\mathbf{e}}_y \frac{\partial F}{\partial y} \right) \dd x \dd y = \oint_{\Gamma} (n_x \hat{\mathbf{e}}_x + n_y \hat{\mathbf{e}}_y) \cdot F \dd s\]
+The second equation implies, because two vectors are equal if and only if their components are equal, that the following relations hold:
+\[\int_{\Omega} \frac{\partial F}{\partial x} \dd x \dd y = \oint_{\Gamma} n_x F \dd s, \quad \int_{\Omega} \frac{\partial F}{\partial y} \dd x \dd y = \oint_{\Gamma} n_y F \dd s\tag{2.2.27b}\]
+\topic{Divergence Theorem}
+\[\int_{\Omega} \nabla \cdot \mathbf{G} \dd x \dd y = \oint_{\Gamma} \hat{\mathbf{n}} \cdot \mathbf{G} \dd s\tag{2.2.28a}\]
+\[\int_{\Omega} \left( \frac{\partial G_x}{\partial x} + \frac{\partial G_y}{\partial y} \right) \dd x \dd y = \oint_{\Gamma} (n_x G_x + n_y G_y) \dd s\tag{2.2.28b}\]
+Here the dot denotes the scalar product of vectors, $\hat{\mathbf{n}}$ denotes the unit vector normal to the surface $\Gamma$ of the domain $\Omega$; $n_x$ and $n_y$ ($G_x$ and $G_y$) are the rectangular components of $\hat{\mathbf{n}}(\mathbf{G})$; and the circle on the boundary integral indicates that the integration is taken over the entire
+% Source PDF 51
+\origpage{39}%
+boundary [see Fig.~2.2.3(b)]. The direction cosines $n_x$ and $n_y$ of the unit vector $\hat{\mathbf{n}}$ can be written as
+\[n_x = \cos(x, \hat{\mathbf{n}}) = \hat{\mathbf{e}}_x \cdot \hat{\mathbf{n}}, \quad n_y = \cos(y, \hat{\mathbf{n}}) = \hat{\mathbf{e}}_y \cdot \hat{\mathbf{n}}\tag{2.2.29}\]
+where $\cos(x, \hat{\mathbf{n}})$, for example, is the cosine of the angle between the positive $x$ direction and the unit vector $\hat{\mathbf{n}}$.
+
+The following identities, which can be derived using the gradient and divergence theorems, will be useful in the sequel. Let $w$ and $G$ be scalar functions defined in a two-dimensional domain $\Omega$. Then
+\[\int_{\Omega} (\nabla G) w \, \dd x \dd y = - \int_{\Omega} (\nabla w) G \, \dd x \dd y + \int_{\Gamma} \hat{\mathbf{n}} w \, G \, \dd s\tag{2.2.30a}\]
+and
+\[- \int_{\Omega} (\nabla^2 G) w \, \dd x \dd y = \int_{\Omega} \nabla w \cdot \nabla G \, \dd x \dd y - \oint_{\Gamma} \frac{\partial G}{\partial n} w \, \dd s\tag{2.2.30b}\]
+where $\partial/\partial n$ denotes the normal derivative operator,
+\[\frac{\partial}{\partial n} = \hat{\mathbf{n}} \cdot \nabla = n_x \frac{\partial}{\partial x} + n_y \frac{\partial}{\partial y}\tag{2.2.31}\]
+The following component form of (2.2.30a), with an appropriate change of variables, is useful in the sequel:
+\[\int_{\Omega} w \frac{\partial G}{\partial x} \, \dd x \dd y = - \int_{\Omega} \frac{\partial w}{\partial x} G \, \dd x \dd y + \oint_{\Gamma} n_x w \, G \, \dd s\tag{2.2.32a}\]
+\[\int_{\Omega} w \frac{\partial G}{\partial y} \, \dd x \dd y = - \int_{\Omega} \frac{\partial w}{\partial y} G \, \dd x \dd y + \oint_{\Gamma} n_y w \, G \, \dd s\tag{2.2.32b}\]
+Equations (2.2.32a) and (2.2.32b) can easily be established by means of (2.2.27b).
+
+\subsection{Linear and Bilinear Functionals}
+
+Consider the integral expression of the form
+\[I(u) = \int_a^b F(x, u, u') \, \dd x, \quad u = u(x), \quad u' = \frac{\dd u}{\dd x}\tag{2.2.33}\]
+where the integrand $F(x, u, u')$ is a given function of the coordinate $x$ (independent variable), dependent variable $u$, and its derivative $\dd u/\dd x$. For a given real function $u = u(x)$, $I(u)$ is a real number. Therefore, $I$ can be viewed as an operator that transforms functions $u(x)$ into real numbers, and such operators are called \emph{functionals}. We shall use the term “functional” to describe functions defined by integrals whose arguments themselves are functions. Thus, loosely speaking, a functional is a “function of functions.” A formal definition from functional analysis is that a functional is an operator $I$ mapping functions $u$ from a linear vector space into real number field. The following integrals qualify as functionals:
+\[I(u) = \int_a^b \left( p(x) \frac{\dd u}{\dd x} + q(x) u^2 \right) \dd x + Pu(a)\]
+\[I(u, v) = \int_{\Omega} \left( p(x, y) \frac{\dd u}{\dd x} \frac{\dd v}{\dd x} + q(x, y) v \right) \dd x \dd y + \oint_{\Gamma} Q u \, \dd s\tag{2.2.34}\]
+% Source PDF 52
+\origpage{40}%
+where $u$ and $v$ are the dependent variables and all other parameters are either constants or functions of position.
+
+A functional $l(u)$ is said to be \emph{linear} in $u$ if and only if it satisfies the relation
+\[l(\alpha u + \beta v) = \alpha l(u) + \beta l(v)\tag{2.2.35}\]
+for any real numbers $\alpha$ and $\beta$ and dependent variables $u$ and $v$. Examples of linear functionals are provided by
+\[I(u) = \int_a^b f(x) u \, \dd x + q u(b), \quad I(u, v) = \int_{\Omega} (f(x, y) u + q(x, y)v) \, \dd x \dd y\]
+Note that the functionals
+\[I_1(u) = \int_a^b u \frac{\dd u}{\dd x} \, \dd x, \quad I_2(u) = \int_a^b f(x) u \, \dd x + c, \quad c \text{ is a constant}\]
+do not qualify as linear functionals (why?).
+
+A functional $B(u, v)$ is said to be \emph{bilinear} if it is linear in each of its arguments $u$ and $v$:
+\[B(\alpha u_1 + \beta u_2, v) = \alpha B(u_1, v) + \beta B(u_2, v) \quad \text{linear in the first argument}\tag{2.2.36a}\]
+\[B(u, \alpha v_1 + \beta v_2) = \alpha B(u, v_1) + \beta B(u, v_2) \quad \text{linear in the second argument}\tag{2.2.36b}\]
+where $u, u_1, u_2, v, v_1$, and $v_2$ are dependent variables and $\alpha$ and $\beta$ are real numbers. Note that a bilinear functional necessarily contains two arguments (dependent variables), and it must be linear with respect to each argument. Examples of bilinear forms are
+\[\begin{aligned} B_1(u, v) &= \int_a^b \left( p(x)uv + q(x) \frac{\dd u}{\dd x} \frac{\dd v}{\dd x} \right) \dd x + ku(a)v(a) \\ B_2(\mathbf{u}, \mathbf{v}) &= \int_a^b \left( p(x)\mathbf{u} \cdot \mathbf{v} + q(x) \frac{\dd \mathbf{u}}{\dd x} \cdot \mathbf{v} \right) \dd x \\ B_3(\mathbf{u}, \mathbf{v}) &= \int_{\Omega} (p(\mathbf{x})\mathbf{u} \cdot \mathbf{v} + q(\mathbf{x}) \nabla \mathbf{u} \cdot \nabla \mathbf{v}) \, \dd \mathbf{x} \end{aligned}\tag{2.2.37}\]
+The functionals
+\[\begin{aligned} I_1(u, v) &= \int_a^b \left[ p(x)u^2 + q(x) \left( \frac{\dd v}{\dd x} \right)^2 \right] \dd x \\ I_2(\mathbf{u}, \mathbf{v}) &= \int_a^b \left( p(x)\mathbf{u} \cdot \mathbf{u} + q(x) \frac{\dd \mathbf{v}}{\dd x} \cdot \frac{\dd \mathbf{v}}{\dd x} \right) \dd x \\ I_3(u, v) &= \int_{\Omega} \left[ p(x, y) \left( \frac{\partial u}{\partial x} \right)^2 v + q(x, y)u \right] \dd x \dd y \end{aligned}\tag{2.2.38}\]
+are not linear in their arguments.
+
+A bilinear form $B(u, v)$ is said to be \emph{symmetric} in its arguments $u$ and $v$ if
+\[B(u, v) = B(v, u)\tag{2.2.39}\]
+for all $u$ and $v$. Examples of symmetric bilinear forms are provided by $B_1(u, v)$ and $B_3(\mathbf{u}, \mathbf{v})$ listed above. Note that $B_2(\mathbf{u}, \mathbf{v})$ is not symmetric.

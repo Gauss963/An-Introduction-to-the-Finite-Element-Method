@@ -1,0 +1,86 @@
+<div data-bbox="431 67 884 97" data-label="Page-Header">CHAPTER 13: COMPUTER IMPLEMENTATION OF 2-D PROBLEMS 695</div>
+<div data-bbox="105 200 875 238" data-label="Section-Header"><b>Box 13.4.6</b> The input data to program FEM2D for the flow of an inviscid fluid around a cylinder.</div>
+<div data-bbox="126 274 858 386" data-label="Text">
+<pre>Example 13.4.3(a): Flow around a circular cylinder (VEL.POTENTIAL)
+  0   1   0   0
+  0   3   2   0</pre>
+<table border="1">
+<thead>
+<tr>
+<th></th>
+<th>ITYPE,</th>
+<th>IGRAD,</th>
+<th>ITEM,</th>
+<th>NEIGN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>IEL,</td>
+<td>NPE,</td>
+<td>MESH,</td>
+<td>NPRNT</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="137 437 653 468" data-label="Text">
+<pre>*** See TABLE 13.4.1(a) for the MESH2DG input ***</pre>
+</div>
+<div data-bbox="137 516 760 950" data-label="Text">
+<table border="1">
+<thead>
+<tr>
+<th></th>
+<th>NSPV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>21 1</td>
+<td>ISPV(I,J)</td>
+</tr>
+<tr>
+<td>0.0</td>
+<td>VSPV(I)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>NSSV</td>
+</tr>
+<tr>
+<td>1 1</td>
+<td>ISSV(I,J)</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>VSSV(I)</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>A10, A1X, A1Y</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>A20, A2X, A2Y</td>
+</tr>
+<tr>
+<td>0.0</td>
+<td>A00</td>
+</tr>
+<tr>
+<td>0</td>
+<td>ICONV</td>
+</tr>
+<tr>
+<td>0.0</td>
+<td>F0, FX, FY</td>
+</tr>
+</tbody>
+</table>
+</div>

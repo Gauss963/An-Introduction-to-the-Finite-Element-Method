@@ -1,0 +1,43 @@
+<div data-bbox="100 165 500 205" data-label="Page-Header">400 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="125 313 863 445" data-label="Text">
+<p>We have <math>\text{MODEL} = 1</math>, <math>\text{NTYPE} = 0</math>, <math>\text{ICONT} = 1</math>, <math>\text{NSPV} = 1</math>, and <math>\text{NSSV} = 0</math>; <math>\text{NNBC} = 0</math> for Set 1 and <math>\text{NNBC} = 1</math> for Set 2. The coefficients of the differential equations are (<math>a = 1.0</math>, <math>b = 0.0</math>, <math>c = 0.0</math>, <math>c_f = 1.0</math>, and <math>f = 0</math>)</p>
+</div>
+<div data-bbox="164 483 824 588" data-label="Equation-Block">
+<math display="block">\begin{aligned}\text{AX0} &amp;= 1.0, &amp; \text{AX1} &amp;= 0.0, &amp; \text{BX0} &amp;= 0.0, &amp; \text{BX1} &amp;= 0.0, &amp; \text{CX0} &amp;= 0.0, &amp; \text{CX1} &amp;= 0.0 \\ \text{FX0} &amp;= 0.0, &amp; \text{FX1} &amp;= 0.0, &amp; \text{FX2} &amp;= 0.0, &amp; \text{CT0} &amp;= 1.0, &amp; \text{CT1} &amp;= 0.0\end{aligned}</math>
+</div>
+<div data-bbox="162 640 823 680" data-label="Text">
+<p><b>Box 7.3.17</b> Input files for the transient heat conduction problem of Example 7.3.11.</p>
+</div>
+<div data-bbox="195 733 718 770" data-label="Text">
+<p>Example 7.3.11(a): Transient heat conduction in a plane wall (Set 1)</p>
+</div>
+<div data-bbox="205 779 600 946" data-label="Text">
+<table>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>MODEL, NTYPE, ITEM</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td></td>
+<td>IELEM, NEM</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td></td>
+<td>ICONT, NPRNT</td>
+</tr>
+<tr>
+<td>0.0</td>
+<td>0.5</td>
+<td>0.5</td>
+<td>DX(I)</td>
+</tr>
+</tbody>
+</table>
+</div>
