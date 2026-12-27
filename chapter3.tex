@@ -462,3 +462,413 @@ When $a$, $c$, and $f$ are algebraic polynomials in $x$, the evaluation of $K_{i
 In deriving the element equations, we isolated a typical element (the $e$th element) from the mesh and formulated the variational problem (or weak form) and developed its finite element model. The finite element model of a typical element contains $n$ equations among $2n$ unknowns, $(u_1^e, u_2^e, \dots, u_n^e)$ and $(Q_1^e, Q_2^e, \dots, Q_n^e)$. Hence, they cannot be solved without using the equations from other elements to get rid of extra unknowns. From a physical point of view, this makes sense because we should not be able to solve the element equations without considering the complete set of elements and the boundary conditions of the total problem.
 
 To obtain the finite element equations of the total problem, we must put the elements back into their original positions (undoing of what was done before formulating the discrete problem). In putting the elements with their nodal degrees of freedom back into their original positions, we must require that the solution $u(x)$ is uniquely defined (i.e., $u$ is continuous) and their source terms $Q_j^e$ are “balanced” at the points where elements are connected to each other. Of course, if the variable $u$ is not continuous, we do not impose its continuity; but in all problems studied in this book, unless otherwise stated explicitly (like in the case of an internal hinge in the case of beam bending), the primary variables are assumed to be continuous. The continuity of the primary variables refers to the single-valued nature of the
+% Source PDF 138
+\origpage{126}%
+solution; balance of secondary variables refers to the equilibrium of point sources. Thus, the assembly of elements is carried out by imposing the following two conditions:
+\begin{enumerate}
+\item If the node $i$ of element $\Omega^e$ is connected to the node $j$ of element $\Omega^f$ and node $k$ of element $\Omega^g$, the continuity of the primary variable $u$ requires
+\[u_i^{(e)} = u_j^{(f)} = u_k^{(g)}\tag{3.2.41}\]
+When elements are connected in series, as shown in Fig.~3.2.8, the continuity of $u$ requires
+\[u_n^e = u_1^{e+1}\tag{3.2.42}\]
+\item For the same three elements, the balance of secondary variables at connecting nodes requires
+\[Q_i^{(e)} + Q_j^{(f)} + Q_k^{(g)} = Q_I\tag{3.2.43}\]
+where $I$ is the global node number assigned to the nodal point that is common to the three elements, and $Q_I$ is the value of externally applied source, if any (otherwise zero), at this node [the sign of $Q_I$ must be consistent with the sign of $Q_i^e$ in Fig.~3.2.3(b)]. For the case shown in Fig.~3.2.8, we have
+\[Q_n^e + Q_1^{e+1} = \begin{cases} 0 & \text{if no external point source is applied} \\ Q_I & \text{if an external point source of magnitude} \\ & Q_I\text{ is applied} \end{cases}\tag{3.2.44}\]
+\end{enumerate}
+
+\bookfig{3.2.8}{Assembly of two Lagrange elements: (a) continuity of the primary variable; (b) balance of the secondary variables.}
+% Source PDF 139
+\origpage{127}%
+The balance of secondary variables can be interpreted as the continuity of $a(\dd u/\dd x)$ [not $a(\dd u_h^e/\dd x)$] at the node (say, global node $I$) common to elements $\Omega_e$ and $\Omega_{e+1}$ when no change in $adu/\dd x$ is imposed externally:
+\[\left(a \frac{\dd u}{\dd x}\right)_I^e = \left(a \frac{\dd u}{\dd x}\right)_I^{e+1}\]
+or
+\[\left(a \frac{\dd u}{\dd x}\right)_I^e + \left(-a \frac{\dd u}{\dd x}\right)_I^{e+1} = 0 \rightarrow Q_n^e + Q_1^{e+1} = 0\tag{3.3.45a}\]
+If there is a discontinuity of magnitude $Q_I$ in $a \frac{\dd u}{\dd x}$ in going from one side of the node to the other side (in the positive $x$ direction), we impose
+\[\left(a \frac{\dd u}{\dd x}\right)_I^e + \left(-a \frac{\dd u}{\dd x}\right)_I^{e+1} = Q_I \rightarrow Q_n^e + Q_1^{e+1} = Q_I\tag{3.3.45b}\]
+The interelement continuity of the primary variables can be imposed by simply renaming the variables of all elements connected to the common node. For the connection in Eq. (3.2.41), we simply use the name
+\[u_i^{(e)} = u_j^{(f)} = u_k^{(g)} \equiv U_I\tag{3.2.46}\]
+where $I$ is the global node number at which the three elements are connected. For example, for a mesh of $N$ linear finite elements ($n=2$) connected in series [see Fig.~3.2.2(b)], we have
+\[u_1^1 = U_1, u_2^1 = u_1^2 = U_2, u_2^2 = u_1^3 = U_3, \dots, u_2^{N-1} = u_1^N = U_N, u_2^N = U_{N+1}\]
+Figure 3.2.9 shows the connected finite element solution, $u_h$, composed of the element solutions $u_h^e$. From the connected solution, we can identify the \emph{global interpolation functions} $\Phi_I$, which can be defined in terms of the element interpolation functions $\psi_i^e$ corresponding to the global node $I$, as shown in Fig.~3.2.9.
+
+To enforce balance of the secondary variables, it is clear that we can set [see Eq. (3.2.44)] $Q_i^{(e)} + Q_j^{(f)} + Q_k^{(g)}$ equal to zero or to a specified value $Q_I$ only if we have such an expression in the finite element equations. To obtain such expressions, it is clear that we must add the $i$th equation of the element $\Omega_e$, the $j$th equation of element $\Omega_f$, and the $k$th equation of element $\Omega_g$. For the case shown in Fig.~3.2.8, the $n$th equation of element $\Omega_e$ must be added to the first equation of the element $\Omega_{e+1}$, i.e., we add
+\[\sum_{j=1}^n K_{nj}^e u_j^e = f_n^e + Q_n^e\]
+and
+\[\sum_{j=1}^n K_{1j}^{e+1} u_j^{e+1} = f_1^{e+1} + Q_1^{e+1}\]
+% Source PDF 140
+\origpage{128}%
+\bookfig{3.2.9}{Global interpolation functions for the (a) linear elements and (b) quadratic elements.}
+
+to obtain
+\[\begin{aligned} \sum_{j=1}^n (K_{nj}^e u_j^e + K_{1j}^{e+1} u_j^{e+1}) &= f_n^e + f_1^{e+1} + (Q_n^e + Q_1^{e+1}) \\ &= f_n^e + f_1^{e+1} + Q_I \end{aligned}\tag{3.2.47}\]
+This process reduces the number of equations from $2N$ to $N+1$ in a mesh of $N$ linear elements. The first equation of the first element and the last equation of the last element
+% Source PDF 141
+\origpage{129}%
+will remain unchanged, except for renaming of the primary variables. The left-hand side of (3.2.47) can be written in terms of the global nodal values as
+{\small\setlength{\arraycolsep}{4pt}\[\begin{aligned}
+ & (K_{n1}^e u_1^e + K_{n2}^e u_2^e + \dots + K_{nn}^e u_n^e) + (K_{11}^{e+1} u_1^{e+1} + K_{12}^{e+1} u_2^{e+1} + \dots + K_{1n}^{e+1} u_n^{e+1}) \\
+ & = (K_{n1}^e U_N + K_{n2}^e U_{N+1} + \dots + K_{nn}^e U_{N+n-1}) \\
+ & \quad + (K_{11}^{e+1} U_{N+n-1} + K_{12}^{e+1} U_{N+n} + \dots + K_{1n}^{e+1} U_{N+2n-2}) \\
+ & = K_{n1}^e U_N + K_{n2}^e U_{N+1} + \dots + K_{n(n-1)}^e U_{N+n-2} + (K_{nn}^e + K_{11}^{e+1}) U_{N+n-1} \\
+ & \quad + K_{12}^{e+1} U_{N+n} + \dots + K_{1n}^{e+1} U_{N+2n-2}
+ \end{aligned}\tag{3.2.48}\]}
+where $N = (n-1)e + 1$. For a mesh of $N$ linear elements ($n = 2$), we have
+{\small\setlength{\arraycolsep}{4pt}\[\begin{aligned}
+ & K_{11}^1 U_1 + K_{12}^1 U_2 = f_1^1 + Q_1^1 \quad (\text{unchanged}) \\
+ & K_{21}^1 U_1 + (K_{22}^1 + K_{11}^2) U_2 + K_{12}^2 U_3 = f_2^1 + f_1^2 + Q_2^1 + Q_1^2 \\
+ & K_{21}^2 U_2 + (K_{22}^2 + K_{11}^3) U_3 + K_{12}^3 U_4 = f_2^2 + f_1^3 + Q_2^2 + Q_1^3 \\
+ & \vdots \\
+ & K_{21}^{N-1} U_{N-1} + (K_{22}^{N-1} + K_{11}^N) U_N + K_{12}^N U_{N+1} = f_2^{N-1} + f_1^N + Q_2^{N-1} + Q_1^N \\
+ & K_{21}^N U_N + K_{22}^N U_{N+1} = f_2^N + Q_2^N \quad (\text{unchanged})
+ \end{aligned}\tag{3.2.49}\]}
+These are called the \emph{assembled equations}. They contain the sum of coefficients and source terms at nodes common to two elements. Note that the numbering of the global equations corresponds to the numbering of the global primary degrees of freedom, $U_i$. This correspondence carries the symmetry of element matrices to the global matrix. Equations (3.2.49) can be expressed in matrix form as
+{\small\setlength{\arraycolsep}{4pt}\[\begin{aligned}
+ & \begin{bmatrix} K_{11}^1 & K_{12}^1 \\ K_{21}^1 & K_{22}^1 + K_{11}^2 & K_{12}^2 & \mathbf{0} \\ & K_{21}^2 & K_{22}^2 + K_{11}^3 & \\ \hdotsfor{5} \\ & \mathbf{0} & & K_{22}^{N-1} + K_{11}^N & K_{12}^N \\ & & & K_{21}^N & K_{22}^N \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ \vdots \\ U_N \\ U_{N+1} \end{Bmatrix} \\
+ & = \begin{Bmatrix} f_1^1 \\ f_2^1 + f_1^2 \\ f_2^2 + f_1^3 \\ \vdots \\ f_2^{N-1} + f_1^N \\ f_2^N \end{Bmatrix} + \begin{Bmatrix} Q_1^1 \\ Q_2^1 + Q_1^2 \\ Q_2^2 + Q_1^3 \\ \vdots \\ Q_2^{N-1} + Q_1^N \\ Q_2^N \end{Bmatrix}
+ \end{aligned}\tag{3.2.50}\]}
+% Source PDF 142
+\origpage{130}%
+\bookfig{3.2.10}{The geometry and finite element mesh of a three-bar structure.}
+
+Note that the discussion of assembly in Eqs. (3.2.49) and (3.2.50) is based on the assumption that elements are connected in series. In general, several elements can be connected at a global node, and the elements do not have to be consecutively numbered. In that case, the coefficients coming from all elements connected at that global node will add up. For example, consider the structure consisting of three bar elements shown in Fig.~3.2.10. Suppose that the connecting bar is rigid (i.e., not deformable) and is constrained to remain horizontal at all times. Then the continuity and force balance conditions for the structure are
+\[u_2^1 = u_1^3 = u_2^2 = U_3, \quad Q_2^1 + Q_1^3 + Q_2^2 = 2P\tag{3.2.51}\]
+To enforce these conditions, we must add the second equation of element 1, the first equation of element 3, and the second equation of element 2:
+\[\begin{aligned} & (K_{21}^1 u_1^1 + K_{22}^1 u_2^1) + (K_{11}^3 u_1^3 + K_{12}^3 u_2^3) + (K_{21}^2 u_1^2 + K_{22}^2 u_2^2) \\ & = f_2^1 + f_1^3 + f_2^2 + Q_2^1 + Q_1^3 + Q_2^2 \end{aligned}\tag{3.2.52}\]
+We note the following correspondence of local and global nodal values (see Fig.~3.2.10):
+\[u_1^1 = U_1, \quad u_1^2 = U_2, \quad u_2^1 = u_1^3 = u_2^2 = U_3, \quad u_2^3 = U_4\]
+Hence, (3.2.52) becomes
+\[\begin{aligned} & K_{21}^1 U_1 + K_{21}^2 U_2 + (K_{22}^1 + K_{11}^3 + K_{22}^2) U_3 + K_{12}^3 U_4 \\ & = f_2^1 + f_1^3 + f_2^2 + Q_2^1 + Q_1^3 + Q_2^2 \\ & = f_2^1 + f_1^3 + f_2^2 + 2P \end{aligned}\]
+% Source PDF 143
+\origpage{131}%
+The other equations remain unchanged, except for renaming of the primary variables. The assembled equations are
+{\small\setlength{\arraycolsep}{3.5pt}\[\begin{bmatrix} K_{11}^1 & 0 & K_{12}^1 & 0 \\ 0 & K_{11}^2 & K_{12}^2 & 0 \\ K_{21}^1 & K_{21}^2 & \hat{K} & K_{12}^3 \\ 0 & 0 & K_{21}^3 & K_{22}^3 \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \end{Bmatrix} = \begin{Bmatrix} f_1^1 \\ f_1^2 \\ f_2^1 + f_1^3 + f_2^2 \\ f_2^3 \end{Bmatrix} + \begin{Bmatrix} Q_1^1 \\ Q_1^2 \\ Q_2^1 + Q_1^3 + Q_2^2 \\ Q_2^3 \end{Bmatrix}\tag{3.2.53}\]}
+where $\hat{K} = K_{22}^1 + K_{11}^3 + K_{22}^2$. Note that all $f_i^e$ are zero for the problem in Fig.~3.2.10 because there is no distributed axial force ($f = 0$ for all elements).
+
+The coefficients of the assembled matrix can be obtained directly. We note that the global coefficient $K_{IJ}$ is a physical property of the system, relating global node $I$ to global node $J$. For axial deformation of bars, $K_{IJ}$ denotes the force required at node $I$ to induce a unit displacement at node $J$, while the displacements at all other nodes are zero. Therefore, $K_{IJ}$ is equal to the sum of all $K_{ij}^e$ for which $i$ corresponds to $I$ and $j$ corresponds to $J$, and $i$ and $j$ are the local nodes of the element $\Omega_e$. Thus, if we have a correspondence between element node numbers and global node numbers, then the assembled global coefficients can readily be written in terms of the element coefficients. The correspondence can be expressed through a matrix $[B]$, called the \emph{connectivity matrix}, whose coefficient $b_{ij}$ has the following meaning: $b_{ij}$ is the global node number corresponding to the $j$th node of element $i$. For example, for the structure shown in Fig.~3.2.10, the matrix $[B]$ is of order $3 \times 2$ (3 elements and 2 nodes per element):
+\[[B] = \begin{bmatrix} 1 & 3 \\ 2 & 3 \\ 3 & 4 \end{bmatrix}\]
+This array can be used in a variety of ways---not only for assembly, but also in the computer implementation of finite element computations. The matrix $[B]$ is used to assemble coefficient matrices as follows:
+\par\medskip\noindent\begin{tabularx}{\linewidth}{rX}
+$K_{11}^1 = K_{11}$ & because local node 1 of element 1 corresponds to global node 1. \\
+$K_{12}^1 = K_{13}$ & because local nodes 1 and 2 of element 1 correspond to global nodes 1 and 3, respectively
+\end{tabularx}\par\medskip\noindent
+
+and so on. When more than one element is connected at a global node, the element coefficients are to be added. For example, global node 3 appears in all three rows (i.e., elements) of the matrix $[B]$, implying that all three elements are connected to a global node 3. More specifically, it indicates that node 2 of element 1, node 2 of element 2, and node 1 of element 3 are the same as global node 3. Hence,
+\[K_{22}^1 + K_{22}^2 + K_{11}^3 = K_{33}\]
+Assembly by hand can be carried out by examining the finite element mesh of the problem. For the mesh shown in Fig.~3.2.10, we have
+\par\medskip\noindent\begin{tabularx}{\linewidth}{rX}
+$K_{23} = K_{12}^2$ & because global node 2 is the same as node 1 and global node 3 is the same as node 2 of element 2.
+\\
+% Source PDF 144
+\origpage{132}%
+$K_{24}=0$ & because global nodes 2 and 4 do not belong to the same element\\
+$K_{33}=K_{22}^1 + K_{22}^2 + K_{11}^3$ &
+\end{tabularx}\par\medskip\noindent
+and so on. The problem can also be solved by numbering global nodes 1 and 2 to be the same node. This leads to a $3 \times 3$ global system of equations.
+
+In summary, assembly of finite elements is carried out by imposing interelement continuity of primary variables and balance of secondary variables. Renaming the primary variables of an element in terms of the global primary variables and using the correspondence between the local and global nodes allows the assembly. When certain primary nodal values are not required to be continuous across elements (as dictated by physics or the variational formulation of the problem), such variables may be \emph{condensed} out at the element level before assembling the elements.
+
+\subsection{Imposition of Boundary Conditions}
+
+The discussion in Section~3.2.1--3.2.4 is valid for any differential equation that is a special case of the model equation (3.2.1). Each problem differs from the other in the specification of the data $(a, c, f)$ and boundary conditions on the primary and secondary variables $(u, Q)$. Here we discuss how to impose the boundary conditions of a problem on the assembled set of finite element (algebraic) equations. To this end, we use the problem in Fig.~3.2.10. The boundary conditions of the problem are evident, at least for an engineering student, from the structure shown. The known primary degrees of freedom (i.e., displacements) are
+\[u_1^1 = U_1 = 0, \quad u_1^2 = U_2 = 0, \quad u_2^3 = U_4 = 0\tag{3.3.54a}\]
+The known secondary degrees of freedom (i.e., forces) are
+\[Q_2^1 + Q_2^2 + Q_1^3 = 2P\tag{3.3.54b}\]
+The forces $Q_1^1, Q_1^2$, and $Q_2^3$ are unknown (reaction forces), and they can be determined after the primary degrees of freedom are determined.
+
+Imposing the boundary conditions (3.2.54a) and (3.2.54b) on the assembled system of equations (3.2.53) with $f_i^e = 0$, we obtain
+{\small\setlength{\arraycolsep}{3.5pt}\[\begin{bmatrix} K_{11}^1 & 0 & K_{12}^1 & 0 \\ 0 & K_{11}^2 & K_{12}^2 & 0 \\ K_{21}^1 & K_{21}^2 & K_{22}^1 + K_{22}^2 + K_{11}^3 & K_{12}^3 \\ 0 & 0 & K_{21}^3 & K_{22}^3 \end{bmatrix} \begin{Bmatrix} U_1 = 0 \\ U_2 = 0 \\ U_3 \\ U_4 = 0 \end{Bmatrix} = \begin{Bmatrix} Q_1^1 \\ Q_1^2 \\ 2P \\ Q_2^3 \end{Bmatrix}\tag{3.2.55}\]}
+This contains four equations in four unknowns: $U_3, Q_1^1, Q_1^2$, and $Q_2^3$.
+
+\subsection{Solution of Equations}
+
+As a standard procedure in finite element analysis, the unknown primary degrees of freedom are determined first by \emph{considering the algebraic equations corresponding to the unknown primary variables}. Thus, in the present case, we consider the third equation in (3.2.55) to solve for $U_3$:
+\[K_{21}^1 U_1 + K_{21}^2 U_2 + (K_{22}^1 + K_{22}^2 + K_{11}^3) U_3 + K_{12}^3 U_4 = 2P\]
+% Source PDF 145
+\origpage{133}%
+or
+\[(K_{22}^1 + K_{22}^2 + K_{11}^3)U_3 = 2P - (K_{21}^1 U_1 + K_{21}^2 U_2 + K_{12}^3 U_4)\tag{3.2.56}\]
+Equation (3.2.56) is called the \emph{condensed equation} for the unknown $U_3$. The term in parentheses on the right-hand side is zero because all specified displacements are zero in the present problem. Hence, the solution is given by
+\[U_3 = \frac{2P}{K_{22}^1 + K_{22}^2 + K_{11}^3}\tag{3.2.57}\]
+The unknown secondary variables are determined by considering the remaining equations of (3.2.55), i.e., those that contain the unknown secondary variables:
+{\small\setlength{\arraycolsep}{3.5pt}\[\left\{ \begin{array}{c} Q_1^1 \\ Q_1^2 \\ Q_2^3 \end{array} \right\} = \begin{bmatrix} K_{11}^1 & 0 & K_{12}^1 & 0 \\ 0 & K_{11}^2 & K_{12}^2 & 0 \\ 0 & 0 & K_{21}^3 & K_{22}^3 \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \end{Bmatrix} = \begin{Bmatrix} K_{12}^1 U_3 \\ K_{12}^2 U_3 \\ K_{21}^3 U_3 \end{Bmatrix}\tag{3.2.58}\]}
+because $U_1$, $U_2$, and $U_4$ are zero.
+
+It is possible, although not common with commercial finite element programs, to move all the unknowns to the left-hand side of (3.2.53) and solve for them all at once. But this process destroys the symmetry of the coefficient matrix and requires more computational time in practical problems.
+
+To obtain numerical values, we use the geometric and material data shown in Fig.~3.2.10. We obtain
+\[K_{11}^1 = \frac{E_b A_b}{h_1} = \frac{(14 \times 10^6)(\pi d_b^2/4)}{8 \times 12} = 87, 693 \text{ lb-in.}\]
+\[K_{11}^2 = \frac{E_s A_s}{h_2} = \frac{(30 \times 10^6)(\pi d_s^2/4)}{4 \times 12} = 122, 718 \text{ lb-in.}\]
+\[K_{11}^3 = \frac{E_a A_a}{h_3} = \frac{(10 \times 10^6)(\pi d_a^2/4)}{6 \times 12} = 109, 083 \text{ lb-in.}\]
+The displacement of node 3 is $U_3 = 0.01878 \text{ in.}$, reaction at node 1 is $Q_1^1 = -1, 647 \text{ lbs}$, $Q_1^2 = -2, 305 \text{ lbs}$ and reaction at node 4 is $Q_2^3 = -2, 049 \text{ lbs}$. Hence, the stresses in elements 1, 2, and 3 are $\sigma^1 = 2, 739 \text{ psi}$, $\sigma^2 = 11, 739 \text{ psi}$, and $\sigma^3 = -2, 609 \text{ psi}$, respectively.
+
+In general, the assembled finite element equations can be partitioned according to the sets of specified and unspecified displacements into the following form:
+{\small\setlength{\arraycolsep}{3.5pt}\[\begin{bmatrix} \mathbf{K}^{11} & \mathbf{K}^{12} \\ \mathbf{K}^{21} & \mathbf{K}^{22} \end{bmatrix} \begin{Bmatrix} \mathbf{U}^1 \\ \mathbf{U}^2 \end{Bmatrix} = \begin{Bmatrix} \mathbf{F}^1 \\ \mathbf{F}^2 \end{Bmatrix}\tag{3.2.59}\]}
+where $\mathbf{U}^1$ is the column of known (i.e., specified) primary variables, $\mathbf{U}^2$ is the column of unknown primary variables, $\mathbf{F}^1$ is the column of unknown secondary variables, and $\mathbf{F}^2$ is the column of known secondary variables. Writing (3.2.59) as two matrix equations, we obtain
+\[\mathbf{K}^{11} \mathbf{U}^1 + \mathbf{K}^{12} \mathbf{U}^2 = \mathbf{F}^1\tag{3.2.60a}\]
+\[\mathbf{K}^{21} \mathbf{U}^1 + \mathbf{K}^{22} \mathbf{U}^2 = \mathbf{F}^2\tag{3.2.60b}\]
+% Source PDF 146
+\origpage{134}%
+From (3.2.60b), we have
+\[\mathbf{U}^2 = (\mathbf{K}^{22})^{-1} (\mathbf{F}^2 - \mathbf{K}^{21} \mathbf{U}^1)\tag{3.2.60c}\]
+Once $\mathbf{U}^2$ is known from (3.2.60c), the vector of unknown secondary variables, $\mathbf{F}^1$, can be computed using Eq. (3.2.60a).
+
+In most finite element computer programs, element matrices are assembled as soon as they are generated and they are not stored in the memory of the computer. Thus, element equations are not available for postcomputation of the secondary variables. Also, due to the fact that the assembled coefficient matrix is modified (when operations are performed to invert a matrix) during the solution of equations, Eq. (3.2.60a) cannot be used. Therefore, secondary variables can only be computed using their definitions, as discussed next.
+
+\subsection{Postcomputation of the Solution}
+
+The solution of the finite element equations gives the nodal values $U_I$ of the primary unknowns (e.g., displacement, velocity, or temperature). Once the nodal values of the primary variables are known, we can use the finite element approximation $u_h^e(x)$ to compute the desired quantities. The process of computing desired quantities in numerical form or graphical form from the known finite element solution is termed \emph{postcomputation} or \emph{postprocessing}; these phrases are meant to indicate that further computations are made after obtaining the solution of the finite element equations for the nodal values of the primary variables.
+
+Postprocessing of the solution includes one or more of the following tasks:
+\begin{enumerate}
+\item Computation of the primary and secondary variables at points of interest; primary variables are known at nodal points.
+
+\item Interpretation of the results to check whether the solution makes sense (an understanding of the physical process and experience are the guides when other solutions are not available for comparison).
+
+\item Tabular and/or graphical presentation of the results.
+\end{enumerate}
+
+To determine the solution $u$ as a continuous function of position $x$, we return to the approximation (3.2.28) over each element:
+\[u(x) \approx \begin{cases} u_h^1(x) = \sum_{j=1}^n u_j^1 \psi_j^1(x) \\ u_h^2(x) = \sum_{j=1}^n u_j^2 \psi_j^2(x) \\ \vdots \\ u_h^N(x) = \sum_{j=1}^n u_j^N \psi_j^N(x) \end{cases}\tag{3.2.61}\]
+% Source PDF 147
+\origpage{135}%
+where $N$ is the number of elements in the mesh. Depending on the value of $x$, the corresponding element equation from (3.2.61) is used. The derivative of the solution is obtained by differentiating (3.2.61):
+\[\frac{\dd u}{\dd x} \approx \begin{cases} \frac{\dd u_h^1}{\dd x} = \sum_{j=1}^n u_j^1 \frac{\dd \psi_j^1}{\dd x} \\ \frac{\dd u_h^2}{\dd x} = \sum_{j=1}^n u_j^2 \frac{\dd \psi_j^2}{\dd x} \\ \vdots \\ \frac{\dd u_h^N}{\dd x} = \sum_{j=1}^n u_j^N \frac{\dd \psi_j^N}{\dd x} \end{cases}\tag{3.2.62}\]
+Note that the derivative $\dd u_h^e/\dd x$ of the finite element approximation $u_h^e$ based on Lagrange interpolation is discontinuous, for any order element, at the nodes connecting different elements because the continuity of the derivative of the finite element solution at the connecting nodes is not imposed. In the case of linear elements, the derivative of the solution is constant within each element (see Fig.~3.2.11).
+
+\bookfig{3.2.11}{Gradient of the finite element solution.}
+
+The secondary variables $Q_j^e$ can be computed in two different ways. In Eq. (3.2.58), we determined the unknown secondary variables $Q_1^1$, $Q_1^2$, and $Q_2^3$ from the assembled equations of the problem in Fig.~3.2.10. Since the assembled equations often represent the equilibrium relations of a system, the $Q_j^e$ computed from them will be denoted by $(Q_j^e)_{\text{equil}}$. The $Q_j^e$ can also be determined using the definitions in (3.2.6), replacing $u$ with $U$. We shall denote $Q_j^e$ computed in this way by $(Q_j^e)_{\text{def}}$. Since $(Q_j^e)_{\text{def}}$ are calculated using the approximate solution $u_h^e$, they are not as accurate as $(Q_j^e)_{\text{equil}}$. However, in finite element computer codes, $(Q_j^e)_{\text{def}}$ are calculated instead of $(Q_j^e)_{\text{equil}}$. This is primarily due to computational reasons. Recall that, in arriving at the results in (3.2.58), we used part of the assembled coefficient matrix. In the numerical solution of simultaneous algebraic equations in a computer, the original assembled coefficient matrix is often modified, and therefore the coefficients needed for the determination of the secondary variables are not available, unless they are saved in an additional array. For the problem in Fig.~3.2.10, we
+% Source PDF 148
+\origpage{136}%
+have
+\[\begin{aligned}
+ (Q_1^1)_{\text{def}} &= -\left(EA \frac{\dd u_h^1}{\dd x}\right) \Big|_{x=0} = -EA \frac{U_3 - U_1}{h_1} = -\frac{EA}{h_1} U_3 = K_{12}^1 U_3 \\
+ (Q_1^2)_{\text{def}} &= -\left(EA \frac{\dd u_h^2}{\dd x}\right) \Big|_{x=0} = K_{12}^2 U_3 \\
+ (Q_2^3)_{\text{def}} &= \left(EA \frac{\dd u_h^3}{\dd x}\right) \Big|_{x=h_1+h_3} = EA \frac{U_4 - U_3}{h_3} = -\frac{EA}{h_3} U_3 = K_{21}^3 U_3
+ \end{aligned} \tag{3.2.63}\]
+where $h_1$ and $h_3$ are the lengths of elements 1 and 3, respectively.
+
+The secondary variables computed using the definitions (3.2.63) are the same as those derived from the assembled equations for the problem in Fig.~3.2.10. This equality is \emph{not to be expected in general}. In fact, when the source vector $f$ is not zero, the secondary variables computed from the definitions (3.2.6) will be in error compared with those computed from the assembled equations. The error decreases as the number of elements or the degree of interpolation is increased.
+
+This completes the basic steps involved in the finite element analysis of the model equation (3.2.1). Next, we consider an example of application of the finite element method. Additional applications of the method to one-dimensional problems of heat transfer, fluid mechanics, and solid mechanics, are presented in Chapter~4.
+
+\examplehead{3.2.1}{}
+We wish to use the finite element method to solve the problem described by the following differential equation and boundary conditions (see Example~2.5.1):
+\[-\frac{\dd^2u}{\dd x^2} - u + x^2 = 0 \quad \text{for } 0 < x < 1 \tag{3.2.64}\]
+\[u(0) = 0, \quad u(1) = 0 \tag{3.2.65}\]
+The differential equation in (3.2.64) is a special case of the model equation (3.2.1) for the following data: $a = 1$, $c = -1$, and $f(x) = -x^2$. Hence, the coefficient matrix is given by
+\[\begin{aligned}
+ K_{ij}^e &= \int_{x_a}^{x_b} \left( \frac{\dd \psi_i^e}{\dd x} \frac{\dd \psi_j^e}{\dd x} - \psi_i^e \psi_j^e \right) \dd x \\
+ f_i^e &= \int_{x_a}^{x_b} (-x^2) \psi_i^e \dd x
+ \end{aligned}\]
+First we consider a mesh of four linear elements and next a mesh of two quadratic elements to solve the problem.
+
+\textbf{Linear Elements.} The element coefficient matrix is given by [see Eq. (3.2.34), with $a_e = 1$, $c_e = -1$, $h_e = \frac{1}{4}$]
+\[[K^e] = \frac{1}{24} \begin{bmatrix} 94 & -97 \\ -97 & 94 \end{bmatrix} = \begin{bmatrix} 3.9167 & -4.0417 \\ -4.0417 & 3.9167 \end{bmatrix}\]
+% Source PDF 149
+\origpage{137}%
+The coefficients $f_i^e$ are evaluated as
+\[f_1^e = -\frac{1}{h_e} \left[ \frac{x_b}{3} (x_b^3 - x_a^3) - \frac{1}{4} (x_b^4 - x_a^4) \right]\]
+\[f_2^e = -\frac{1}{h_e} \left[ \frac{1}{4} (x_b^4 - x_a^4) - \frac{x_a}{3} (x_b^3 - x_a^3) \right]\]
+\textbf{Element 1.} ($h_1 = \frac{1}{4}$, $x_a = 0$, $x_b = h_1 = \frac{1}{4}$):
+\[f_1^1 = -0.001302, \quad f_2^1 = -0.003906\]
+\textbf{Element 2.} ($h_2 = \frac{1}{4}$, $x_a = h_1 = \frac{1}{4}$, $x_b = h_1 + h_2 = \frac{1}{2}$):
+\[f_1^2 = -0.014323, \quad f_2^2 = -0.022135\]
+\textbf{Element 3.} ($h_3 = \frac{1}{4}$, $x_a = h_1 + h_2 = \frac{1}{2}$, $x_b = h_1 + h_2 + h_3 = \frac{3}{4}$):
+\[f_1^3 = -0.042969, \quad f_2^3 = -0.05599\]
+\textbf{Element 4.} ($h_4 = \frac{1}{4}$, $x_a = h_1 + h_2 + h_3 = \frac{3}{4}$, $x_b = h_1 + h_2 + h_3 + h_4 = 1$):
+\[f_1^4 = -0.08724, \quad f_2^4 = -0.10547\]
+The assembled set of equations is
+\[\begin{bmatrix} 3.9167 & -4.0417 & 0 & 0 & 0 \\ -4.0417 & 7.8333 & -4.0417 & 0 & 0 \\ 0 & -4.0417 & 7.8333 & -4.0417 & 0 \\ 0 & 0 & -4.0417 & 7.8333 & -4.0417 \\ 0 & 0 & 0 & -4.0417 & 3.9167 \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \end{Bmatrix}\]
+\[= - \begin{Bmatrix} 0.00130 \\ 0.01823 \\ 0.06510 \\ 0.14323 \\ 0.10547 \end{Bmatrix} + \begin{Bmatrix} Q_1^1 \\ Q_2^1 + Q_1^2 \\ Q_2^2 + Q_1^3 \\ Q_2^3 + Q_1^4 \\ Q_2^4 \end{Bmatrix}\]
+Since $U_1 = 0$ and $U_5 = 0$, the condensed equations are obtained by omitting the first and fifth rows and columns of the assembled equations. The condensed equations are
+\[\begin{bmatrix} 7.8333 & -4.0417 & 0 \\ -4.0417 & 7.8333 & -4.0417 \\ 0 & -4.0417 & 7.8333 \end{bmatrix} \begin{Bmatrix} U_2 \\ U_3 \\ U_4 \end{Bmatrix} = - \begin{Bmatrix} 0.01823 \\ 0.06510 \\ 0.14323 \end{Bmatrix}\]
+The solution is (obtained using a computer)
+\[U_1 = 0.0, \quad U_2 = -0.02323, \quad U_3 = -0.04052, \quad U_4 = -0.03919, \quad U_5 = 0.0\]
+% Source PDF 150
+\origpage{138}%
+The secondary variables can be computed using either the definition or from the element equations. We have
+\[(Q_1^1)_{\mathrm{def}} \equiv \left( -a \frac{\dd u_h^1}{\dd x} \right) \Big|_{x=0} = \frac{U_1 - U_2}{h} = 0.09293\]
+\[(Q_2^4)_{\mathrm{def}} \equiv \left( a \frac{\dd u_h^4}{\dd x} \right) \Big|_{x=1} = \frac{U_5 - U_4}{h} = 0.15676\]
+\[(Q_1^1)_{\mathrm{equil}} = K_{11}^1 U_1 + K_{12}^1 U_2 - f_1^1 = 0.09520\]
+\[(Q_2^4)_{\mathrm{equil}} = K_{21}^4 U_4 + K_{22}^4 U_5 - f_2^4 = 0.26386\]
+\textbf{Quadratic Elements.} The element coefficient matrix is given by [see Eq. (3.2.37a), with $a_e = 1$, $c_e = -1$, $h_e = \frac{1}{2}$]
+\[[K^e] = \frac{1}{60} \begin{bmatrix} 276 & -322 & 41 \\ -322 & 624 & -322 \\ 41 & -322 & 276 \end{bmatrix} = \begin{bmatrix} 4.6000 & -5.3667 & 0.6833 \\ -5.3667 & 10.4000 & -5.3667 \\ 0.6833 & -5.3667 & 4.6000 \end{bmatrix}\]
+The coefficients $f_i^e$ are evaluated as
+\[f_1^e = -\frac{h_e}{60} (-h_e^2 + 10x_a^2)\]
+\[f_2^e = -\frac{h_e}{15} (3h_e^2 + 10x_a^2 + 10x_a^2 h_e)\]
+\[f_3^e = -\frac{h_e}{60} (9h_e^2 + 20x_a^2 + 20x_a h_e)\]
+\textbf{Element 1.} ($h_1 = \frac{1}{2}$, $x_a = 0$, $x_b = h_1 = \frac{1}{2}$):
+\[f_1^1 = 0.00208, \quad f_2^1 = -0.02500, \quad f_3^1 = -0.01875\]
+\textbf{Element 2.} ($h_2 = \frac{1}{2}$, $x_a = h_1 = \frac{1}{2}$, $x_b = h_1 + h_2 = 1$):
+\[f_1^2 = -0.01875, \quad f_2^2 = -0.19167, \quad f_3^2 = -0.08125\]
+The assembled set of equations are
+\[\begin{bmatrix} 4.6000 & -5.3667 & 0.6833 & 0 & 0 \\ -5.3667 & 10.4000 & -5.3667 & 0 & 0 \\ 0.6833 & -5.3667 & 9.2000 & -5.3667 & 0.6833 \\ 0 & 0 & -5.3667 & 10.4000 & -5.3667 \\ 0 & 0 & 0.6833 & -5.3667 & 4.6000 \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \end{Bmatrix}\]
+\[= - \begin{Bmatrix} -0.00208 \\ 0.02500 \\ 0.03750 \\ 0.19167 \\ 0.08125 \end{Bmatrix} + \begin{Bmatrix} Q_1^1 \\ Q_2^1 \\ Q_3^1 + Q_1^2 \\ Q_2^2 \\ Q_3^2 \end{Bmatrix}\]
+% Source PDF 151
+\origpage{139}%
+Again, using $U_1 = 0$ and $U_5 = 0$, the condensed equations are obtained as
+\[\begin{bmatrix} 10.4000 & -5.3667 & 0 \\ -5.3667 & 9.2000 & -5.3667 \\ 0 & -5.3667 & 10.4000 \end{bmatrix} \begin{Bmatrix} U_2 \\ U_3 \\ U_4 \end{Bmatrix} = - \begin{Bmatrix} 0.02500 \\ 0.03750 \\ 0.19167 \end{Bmatrix}\]
+The solution is
+\[U_1 = 0.0, U_2 = -0.02345, U_3 = -0.04078, U_4 = -0.03947, U_5 = 0.0\]
+The secondary variables can be computed using either the definition or from the element equations. We have
+\[\begin{aligned} (Q_1^1)_{\mathrm{def}} &\equiv \left( -a \frac{\dd u_h^1}{\dd x} \right) \Big|_{x=0}\\ &= - \left[ \frac{U_1}{h} \left( -3 + 4\frac{x}{h} \right) + \frac{U_2}{h} \left( 4 - 8\frac{x}{h} \right) + \frac{U_3}{h} \left( -1 + 4\frac{x}{h} \right) \right]_{x=0} \\ &= \left( \frac{1}{h} U_1 - \frac{4}{h} U_2 + \frac{1}{h} U_3 \right) = 0.10602 \end{aligned}\]
+\begin{table}[htbp]
+\centering\renewcommand{\thetable}{3.2.1}\caption{Comparison of the finite element results with the exact solution $(-10u)$ of eqs. (3.2.64) and (3.2.65).}\label{tab:3.2.1-results}
+\small\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+&\multicolumn{3}{c}{FEM$^*$ solution}&Ritz$^\dagger$&Exact\\
+\cmidrule(lr){2-4}
+$x$ & 4L & 2Q & 4Q & Solution & Solution\\
+\midrule
+0.0000 & \textbf{0.0000}$^\ddagger$ & \textbf{0.0000} & \textbf{0.0000} & 0.0000 & 0.0000 \\
+0.0625 & 0.0581 & 0.0644 & 0.0602 & 0.0596 & 0.0598 \\
+0.1250 & 0.1162 & 0.1249 & \textbf{0.1193} & 0.1191 & 0.1192 \\
+0.1875 & 0.1743 & 0.1816 & 0.1771 & 0.1776 & 0.1775 \\
+0.2500 & \textbf{0.2323} & \textbf{0.2345} & \textbf{0.2337} & 0.2339 & 0.2337 \\
+0.3125 & 0.2756 & 0.2835 & 0.2876 & 0.2868 & 0.2866 \\
+0.3750 & 0.3188 & 0.3288 & \textbf{0.3345} & 0.3347 & 0.3345 \\
+0.4375 & 0.3620 & 0.3702 & 0.3745 & 0.3757 & 0.3755 \\
+0.5000 & \textbf{0.4052} & \textbf{0.4078} & \textbf{0.4076} & 0.4076 & 0.4076 \\
+0.5625 & 0.4019 & 0.4403 & 0.4298 & 0.4282 & 0.4283 \\
+0.6250 & 0.3986 & 0.4490 & \textbf{0.4350} & 0.4347 & 0.4350 \\
+0.6875 & 0.3952 & 0.4338 & 0.4231 & 0.4244 & 0.4246 \\
+0.7500 & \textbf{0.3919} & \textbf{0.3947} & \textbf{0.3942} & 0.3940 & 0.3942 \\
+0.8125 & 0.2939 & 0.3318 & 0.3421 & 0.3401 & 0.3402 \\
+0.8750 & 0.1960 & 0.2451 & \textbf{0.2591} & 0.2592 & 0.2590 \\
+0.9375 & 0.0980 & 0.1345 & 0.1450 & 0.1472 & 0.1470 \\
+1.0000 & \textbf{0.0000} & \textbf{0.0000} & \textbf{0.0000} & 0.0000 & 0.0000 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{.94\linewidth}\footnotesize
+$^*$ FEM, finite element method\\
+$^\dagger$ Three-parameter Ritz solution from Example~2.5.1.\\
+$^\ddagger$ Numbers in bold are the nodal values; others are the interpolated values
+(4L = 4 linear elements; 2Q = 2 quadratic elements; 4Q = 4 quadratic elements).
+\end{minipage}
+\end{table}
+% Source PDF 152
+\origpage{140}%
+\bookfig{3.2.12}{Comparison of the finite element solutions $u_h$ with the exact and Ritz solutions.}
+
+\bookfig{3.2.13}{Comparison of the finite element solutions $\dd u_h/\dd x$ with the exact and Ritz solutions.}
+% Source PDF 153
+\origpage{141}%
+\[\begin{aligned}
+ (Q_3^2)_{\mathrm{def}} &\equiv \left( a \frac{\dd u_h^2}{\dd x} \right) \Big|_{x=1} \\ &= \left[ \frac{U_3}{h} \left( -3 + 4\frac{\bar{x}}{h} \right) + \frac{U_4}{h} \left( 4 - 8\frac{\bar{x}}{h} \right) + \frac{U_5}{h} \left( -1 + 4\frac{\bar{x}}{h} \right) \right]_{x=h} \\
+ &= \left( \frac{1}{h} U_3 - \frac{4}{h} U_4 + \frac{3}{h} U_5 \right) = 0.23442 \\
+ (Q_1^1)_{\mathrm{equil}} &= K_{11}^1 U_1 + K_{12}^1 U_2 + K_{13}^1 U_3 - f_1^1 = 0.10006 \\
+ (Q_3^2)_{\mathrm{equil}} &= K_{13}^2 U_3 + K_{23}^2 U_4 + K_{33}^2 U_5 - f_3^2 = 0.26521
+ \end{aligned}\]
+Table~3.2.1 contains a comparison of the finite element results against the three-parameter Ritz solution and the exact solution (see Example~2.5.1 and Table~2.5.1). The four linear-element and two quadratic-element solutions are not as accurate as the three-parameter Ritz solution. However, the four quadratic-element solution at the nodes (details are not given here) is virtually the same as the exact solution. Plots of $u_h$ and $\dd u_h/\dd x$ are shown in Figs.~3.2.12 and 3.2.13, respectively. Note that the finite element solutions for the derivative [postcomputed from $u_h(x)$] are discontinuous between the elements; the value of the difference in $\dd u_h/\dd x$ between elements reduces as we move from linear to quadratic elements and from coarse to refined meshes.
+
+\section{Some Remarks}
+
+A few remarks are in order on the steps described for the model equation.
+
+\textbf{Remark 1.} Although the Ritz method was used to set up the element equations, any other method, such as a weighted-residual (i.e., the least-squares or Galerkin) method could be used.
+
+\textbf{Remark 2.} Steps 1--6 (see Table~3.1.1) are common for any problem. The derivation of interpolation functions depends only on the element geometry and on the number and position of nodes in the element. The number of nodes in the element and the degree of approximation used are related.
+
+\textbf{Remark 3.} The finite element equations (3.2.33b) are derived for the linear operator equation
+\[A(u) = f, \quad \text{where} \quad A = -\frac{\dd}{\dd x} \left( a \frac{\dd}{\dd x} \right) + c\tag{3.3.1}\]
+Hence, they are valid for any physical problem that is described by the operator equation $A(u) = f$ or its special cases. One need only interpret the quantities appropriately. Examples of problems described by this operator are listed in Table~3.2.1. Thus, a computer program written for the finite element analysis of (3.2.1) can be used to analyze any of the problems in Table~3.2.1. Also, note that the data $a = a(x)$, $c = c(x)$, and $f = f(x)$ can be different in different elements.
+% Source PDF 154
+\origpage{142}%
+\textbf{Remark 4.} Integration of the element matrices in (3.2.31b) can be implemented on a computer using numerical integration. When these integrals are algebraically complicated, we have no other choice but numerical integration (see Chapter~7).
+
+\textbf{Remark 5.} As discussed in (3.2.45a) and (3.2.45b) the point sources at the nodes are included in the finite element model via the balance of sources at the nodes. Thus, in constructing finite element meshes, we should include nodes at the locations of point sources. If a point source does not occur at a node, it is possible to “distribute” it to the element nodes, consistent with the finite element approximation. Let $Q_0$ denote a point source at a point $\bar{x} = \bar{x}_0$, $\bar{x}_1^e \leq \bar{x}_0 \leq \bar{x}_n^e$, where $\bar{x}$ is the local coordinate. The point source $Q_0$ can be represented as a “function” with the help of the Dirac delta function
+\[f(\bar{x}) = Q_0 \delta(\bar{x} - \bar{x}_0)\tag{3.3.2}\]
+where the Dirac delta function $\delta(\cdot)$ is defined by
+\[\int_{-\infty}^{\infty} F(\bar{x}) \delta(\bar{x} - \bar{x}_0) \dd \bar{x} = F(\bar{x}_0)\tag{3.3.3}\]
+The contribution of the function $f(\bar{x})$ to the nodes of the element $\Omega_e = (\bar{x}_1, \bar{x}_n)$ is computed from [see Eq. (3.2.31b)]
+\[f_i^e = \int_0^{h_e} f(\bar{x}) \psi_i^e(\bar{x}) \dd \bar{x} = \int_0^{h_e} Q_0 \delta(\bar{x} - \bar{x}_0) \psi_i^e(\bar{x}) \dd \bar{x} = Q_0 \psi_i^e(\bar{x}_0)\tag{3.3.4}\]
+where $\psi_i^e$ are the interpolation functions of the element $\Omega_e$. Thus, the point source $Q_0$ is distributed to the element node $i$ by the value $Q_0 \psi_i^e(\bar{x}_0)$. Equation (3.3.4) holds for any element, irrespective of the degree of the interpolation, the nature of the interpolation (i.e., Lagrange or Hermite polynomials), or the dimension (i.e., one-dimensional, two-dimensional, or three-dimensional) of the elements. For one-dimensional linear Lagrange interpolation functions, Eq. (3.3.4) yields
+\[f_1^e = Q_0 \left( 1 - \frac{\bar{x}_0}{h_e} \right), \quad f_2^e = Q_0 \left( \frac{\bar{x}_0}{h_e} \right)\]
+Note that $f_1^e + f_2^e = Q_0$. When $\bar{x}_0 = h_e/2$, we have $f_1^e = f_2^e = Q_0/2$, as expected.
+
+\textbf{Remark 6.} There are three sources of error that may contribute to the inaccuracy of the finite element solution of a problem:
+\begin{enumerate}
+\item \emph{Domain approximation error}, which is due to the approximation of the domain.
+
+\item \emph{Computational errors}, which are due to inexact evaluation of the coefficients $K_{ij}^e$ and $f_i^e$, or are introduced owing to the finite arithmetic in a computer.
+
+\item \emph{Approximation error}, which is due to approximation of the solution by piecewise polynomials.
+\end{enumerate}
+
+For the structure shown in Fig.~3.2.10, the geometry of the problem is exactly represented and the linear approximation is able to represent the exact solution at the nodes when $a$ is a constant, $c = 0$, and $f$ is arbitrary [see Reddy (1986), p. 403; also, see Sec. 14.5]. Therefore, the first and third type of errors are zero. The only error that can be introduced into the final numerical results is possibly due to the computer evaluation of the coefficients $K_{ij}^e$ and $f_i^e$ and the solution of algebraic equations. However, in general, computational as well
+% Source PDF 155
+\origpage{143}%
+as approximation errors exist even in one-dimensional problems. Additional discussion of the errors in the finite element approximation can be found in Oden and Carey (1983) and Reddy (1986); also, see Sec. 14.5.
+
+\textbf{Remark 7.} The approach used in matrix methods of structural analysis to solve the problem in Fig.~3.2.10 is not much different than that presented here. The difference lies only in the derivation of the element equations (3.2.39) for the case $c_e = 0$. In matrix methods of structural analysis, the element equations are obtained directly from the definitions of stress and strain and their relationship. For example, consider the free-body diagram of a bar element [see Fig.~3.2.3(b)]. From a course on mechanics of deformable solids, we have
+\[\begin{aligned} \text{strain}, \varepsilon &= \text{elongation/original length} \\ \text{stress}, \sigma &= \text{Young's modulus} \times \text{strain} \\ \text{load}, P &= \text{stress} \times \text{area of cross section} \end{aligned}\]
+The strain defined above is the average (or engineering) strain. Mathematically, strain for one-dimensional problems is defined as $\varepsilon = \dd u/\dd x$, $u$ being displacement, which includes rigid body motion as well as elongation of the bar. Hence, the compressive force at the left end of the bar element is
+\[P_1^e = A_e \sigma_1^e = A_e E_e \varepsilon_1^e = A_e E_e \frac{u_1^e - u_2^e}{h_e} = \frac{A_e E_e}{h_e} (u_1^e - u_2^e)\]
+where $E_e$ is Young's modulus of the bar element. Similarly, the force at the right end is
+\[P_2^e = \frac{A_e E_e}{h_e} (u_2^e - u_1^e)\]
+In matrix form, these relations can be expressed as
+\[\frac{A_e E_e}{h_e} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} \begin{Bmatrix} u_1^e \\ u_2^e \end{Bmatrix} = \begin{Bmatrix} P_1^e \\ P_2^e \end{Bmatrix}\tag{3.3.5a}\]
+which is the same as (3.2.39) obtained for a linear finite element with $a_e = A_e E_e$, $c_e = 0$, and $P_1^e = Q_1^e + f_1^e$. Note that in deriving the element equations, we have used knowledge of the mechanics of materials and the assumption that the strain is constant (or the displacement is linear) over the length of the element. If a higher-order representation of the displacement is required, we cannot write the force-displacement relations (3.3.5a) directly, i.e., the element equations of a quadratic finite elements cannot be derived using the arguments presented above.
+
+A similar approach can be used to develop the relations between the temperatures and heats at the ends of an insulated fin. From a course on basic heat transfer, we have
+\[\begin{aligned} \text{temperature gradient} &= \text{difference in temperature/length} \\ \text{heat flux}, q &= \text{conductivity} \times (\text{-temperature gradient}) \\ \text{heat}, Q &= \text{heat flux} \times \text{area of cross section} \end{aligned}\]
+Then, if the temperature is assumed to vary linearly between the ends of the fin and there is no internal heat generation, the heat input at the left end of the fin is
+\[Q_1^e = A_e q_1^e = A_e k_e \frac{T_1^e - T_2^e}{h_e} = \frac{A_e k_e}{h_e} (T_1^e - T_2^e)\]
+% Source PDF 156
+\origpage{144}%
+where $k_e$ is thermal conductivity of the fin. Similarly, the heat \emph{input} at the right end is
+\[Q_2^e = A_e q_2^e = A_e k_e \frac{T_2^e - T_1^e}{h_e} = \frac{A_e k_e}{h_e} (T_2^e - T_1^e)\]
+In matrix form, we have
+\[\frac{A_e k_e}{h_e} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} \begin{Bmatrix} T_1^e \\ T_2^e \end{Bmatrix} = \begin{Bmatrix} Q_1^e \\ Q_2^e \end{Bmatrix}\tag{3.3.5b}\]
+which are the same as those in (3.3.5a) with $E_e$ replaced by $k_e$, $T_i^e$ by $u_i^e$, and $P_i^e$ by $Q_i^e$ [and reverse the arrow at node 2 in Fig.~3.2.3(b)].
+
+Equations of the type (3.3.5a) can also be derived for discrete systems (as opposed to a continuum) consisting of spring elements, pipe-flow elements, electrical resistor elements, and so on. These elements will be discussed in Chapter~4 using physical principles. However, such a direct approach cannot be used when the element data is not constant or when higher-order approximation of the dependent unknowns is used.
+
+\textbf{Remark 8.} Another interpretation of (3.2.39) for $c_e = 0$ can be given in terms of the finite difference approximation. The axial force at any point $x$ is given by $P(x) = EA \dd u/\dd x$. Using the forward difference approximation, we approximate the derivative $\dd u/\dd x$ and write
+\[-P_1^e \equiv P(x)|_{x_e} = E_e A_e [u(x_{e+1}) - u(x_e)]/h_e\tag{3.3.6a}\]
+\[P_2^e \equiv P(x)|_{x_{e+1}} = E_e A_e [u(x_{e+1}) - u(x_e)]/h_e\tag{3.3.6b}\]
+which are the same as (3.3.5a), with $u_1^e = u(x_e)$ and $u_2^e = u(x_{e+1})$. Note that no explicit approximation of $u(x)$ itself is assumed in writing (3.3.6a) and (3.3.6b), but the fact that we used values of the function from two consecutive points to define its slope implies that we assumed a linear approximation of the function. Thus, to compute the value of $u$ at a point other than the nodes (or mesh points), linear interpolation must be used.
+
+\textbf{Remark 9.} For the model problem considered, the element matrices $[K^e]$ in (3.2.31b) are symmetric: $K_{ij}^e = K_{ji}^e$. This enables one to compute $K_{ij}^e$ ($i = 1, 2, \dots, n$) for $j \leq i$ only. In other words, we need compute only the diagonal terms and the upper or lower diagonal terms. Because of the symmetry of the element matrices, the assembled global matrix will also be symmetric. Thus, we need to store only the upper triangle, including the diagonal, of the assembled matrix in a finite element computer program. Another property characteristic of the finite element method is the \emph{sparseness} of the assembled matrix. Since $K_{ij} = 0$, if global nodes $I$ and $J$ do not belong to the same finite element, the global coefficient matrix is \emph{banded}, i.e., all coefficients beyond a certain distance from the diagonal are zero. The maximum of the distances between the diagonal element, including the latter, of a row and the last nonzero coefficient in that row is called the \emph{half-bandwidth}. When a matrix is banded and symmetric, we need to store only entries in the upper or lower band of the matrix. Equation solvers written for the solution of banded symmetric equations are available for use in such cases (see Chapter~7 for additional discussion). The symmetry of the coefficient matrix depends on the type of the differential equation, its variational form, and the numbering of the finite element equations. The sparseness of the matrix is a result of the finite element interpolation functions, which have nonzero values only over an element of the domain (i.e., so-called “compactness” property of the approximation functions).
+% Source PDF 157
+\origpage{145}%
+\textbf{Remark 10.} The balance (or “equilibrium”) of the secondary variables $Q_i^e$ at the interelement boundaries is expressed by (3.2.43). This amounts to imposing the condition that the secondary variable $adu/\dd x$ at the node, where $u$ is the actual solution, be continuous. However, this does not imply continuity of $adu_h^e/\dd x$, where $u_h^e$ is the finite element solution. Thus, we have
+\[Q_2^e + Q_1^{e+1} = 0 \quad \text{or} \quad Q_0\tag{3.3.7}\]
+but
+\[\left( a \frac{\dd u_h^e}{\dd x} \right) \Big|_{x_e} + \left( -a \frac{\dd u_h^{e+1}}{\dd x} \right) \Big|_{x_e} \neq 0 \quad \text{or} \quad Q_0\tag{3.3.8}\]
+In most books on the finite element method, this point is not made clear to the reader. These books consider the quadratic form or weak form of the total problem and omit the sum of the interelement contributions (for linear elements),
+\[\sum_{e=1}^N \left( \sum_{i=1}^2 Q_i^e u_i^e \right)\tag{3.3.9}\]
+in the quadratic form (or functional) of the problem. However, this amounts to imposing equilibrium conditions of the form (3.3.8). When the secondary variable is specified to be nonzero (say, $Q_0$) at an interelement boundary (say, at global node 2), we have
+\[Q_2^1 + Q_1^2 = Q_0\]
+In other books, $Q_0$ is included in the functional as $Q_0 U_2$, where $U_2$ is the value of $u$ at global node 2.
+
+To fully understand the difference between the direct use of the global statement versus using the assembly of element equations, consider the model problem described by Eqs. (3.2.1) and (3.2.2) with $c = 0$. The variational form of these equations over the entire domain is given by
+\[0 = \int_0^L \left( a \frac{\dd v}{\dd x} \frac{\dd u}{\dd x} - vq \right) \dd x - v(L) Q_0\tag{3.3.10}\]
+When $u$ is approximated by functions that are defined only on a local interval (which is the case in the finite element method), use of the above variational form implies the omission of the sum of the interelement contributions of (3.3.9).
+
+Consider a mesh of three linear elements. Since $\psi_i^e$ ($e = 1, 2, 3$) is zero in any element $\Omega_f$ for $e \neq f$, the (global) finite element solution for the entire domain is given by
+\[u_h(x) = \sum_{e=1}^3 \left( \sum_{i=1}^2 u_i^e \psi_i^e \right) \equiv \sum_{I=1}^4 U_I \Phi_I(x)\tag{3.3.11}\]
+where $\Phi_I(x)$ ($I = 1, 2, 3, 4$) are the piecewise-continuous global interpolation functions (see Fig.~3.2.9),
+\[\Phi_I(x) = \begin{cases} \psi_2^{(I-1)}(x) & \text{for } x_{I-1} \leq x \leq x_I \\ \psi_1^{(I)}(x) & \text{for } x_I \leq x \leq x_{I+1} \end{cases}\tag{3.3.12}\]
+% Source PDF 158
+\origpage{146}%
+Substituting (3.3.11) for $u$ and $v = \Phi_I$ into (3.3.10), we obtain
+\[0 = \int_0^L \left[ a \frac{d\Phi_I}{\dd x} \left( \sum_{J=1}^4 U_J \frac{d\Phi_J}{\dd x} \right) - \Phi_I q \right] \dd x - \Phi_I(L) Q_0\tag{3.3.13}\]
+Since $\Phi_I$ is nonzero only between $x_{I-1}$ and $x_{I+1}$, the integral becomes
+{\small \[0 = \int_{x_{I-1}}^{x_{I+1}} \left[ a \frac{d\Phi_I}{\dd x} \left( U_{I-1} \frac{d\Phi_{I-1}}{\dd x} + U_I \frac{d\Phi_I}{\dd x} + U_{I+1} \frac{d\Phi_{I+1}}{\dd x} \right) - \Phi_I q \right] \dd x - \Phi_I(L) Q_0\tag{3.3.14}\]}
+and we have
+\[I = 1 : 0 = \int_{x_1=0}^{x_2} \left[ a \frac{d\Phi_1}{\dd x} \left( U_1 \frac{d\Phi_1}{\dd x} + U_2 \frac{d\Phi_2}{\dd x} \right) - \Phi_1 q \right] \dd x - \Phi_1(L) Q_0\]
+{\small \[I = 2 : 0 = \int_{x_1=0}^{x_3} \left[ a \frac{d\Phi_2}{\dd x} \left( U_1 \frac{d\Phi_1}{\dd x} + U_2 \frac{d\Phi_2}{\dd x} + U_3 \frac{d\Phi_3}{\dd x} \right) - \Phi_2 q \right] \dd x - \Phi_2(L) Q_0\]}
+{\small \[I = 3 : 0 = \int_{x_2}^{x_4=L} \left[ a \frac{d\Phi_3}{\dd x} \left( U_2 \frac{d\Phi_2}{\dd x} + U_3 \frac{d\Phi_3}{\dd x} + U_4 \frac{d\Phi_4}{\dd x} \right) - \Phi_3 q \right] \dd x - \Phi_3(L) Q_0\]}
+{\small \[I = 4 : 0 = \int_{x_3}^{x_4=L} \left[ a \frac{d\Phi_4}{\dd x} \left( U_3 \frac{d\Phi_3}{\dd x} + U_4 \frac{d\Phi_4}{\dd x} \right) - \Phi_4 q \right] \dd x - \Phi_4(L) Q_0\tag{3.3.15}\]}
+These equations, upon performing the integration, yield (3.2.50), with the last column (containing $Q$s) in the latter replaced by
+\[\begin{Bmatrix} 0 \\ Q_0 \\ 0 \\ 0 \end{Bmatrix}\tag{3.3.16}\]
+Although this procedure, known as the \emph{direct stiffness method} in structural mechanics, gives the assembled equations directly, it is algebraically complicated (especially for two-dimensional problems) and not amenable to simple computer implementation.
+
+\section{Axisymmetric Problems}
+
+\subsection{Model Equation}
+
+The equations governing physical processes in a cylindrical geometry are described analytically in terms of cylindrical coordinates (see Fig.~3.4.1; also see Fig.~1.4.5). When the geometry, loading, and boundary conditions are independent of the circumferential direction (i.e., $\theta$-coordinate in Fig.~3.4.1), the problem is said to be axisymmetric and the governing equations become two-dimensional in terms of $r$ and $z$. The equations are functions of only

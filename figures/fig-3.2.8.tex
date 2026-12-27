@@ -1,0 +1,39 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[profile] plot[smooth] coordinates{(0,2.6)(.76,2.77)(1.4,3.14)(2.4,3.62)(3.35,3.44)(4.28,3.53)(5.2,3.85)};
+\draw[profile] plot[smooth] coordinates{(8,3.85)(8.83,3.6)(9.6,3.35)(10.36,3.47)(11.16,3.4)(12,3.13)};
+\foreach \x/\y/\k in {0/2.6/1,.76/2.77/2,1.4/3.14/3,2.4/3.62/,3.35/3.44/,4.28/3.53/n-1,5.2/3.85/n,8/3.85/1,8.83/3.6/2,9.6/3.35/3,10.36/3.47/,11.16/3.4/m-1,12/3.13/m}{
+ \draw[guide](\x,\y)--(\x,0)node[below=2pt]{$\k$};
+ \draw[FieldTeal,thick](\x,0)circle(.085);}
+\foreach \x/\y/\k/\s in {-.34/2.6/u_1^e/left,1.67/3.14/u_3^e/right,5.52/3.85/u_n^e/right,7.68/3.85/u_1^{(e+1)}/left,12.34/3.13/u_m^{(e+1)}/right}{
+ \draw[measure](\x,0)--node[\s]{$\k$}(\x,\y);
+ \draw[Guide](\x-.34,\y)--(\x+.34,\y);}
+\draw[load](-1.28,0)node[above]{$Q_1^e$}--(0,0);
+\draw[load](5.2,0)--(6.38,0)node[above left]{$Q_n^e$};
+\draw[load](6.65,0)node[above right]{$Q_1^{e+1}$}--(8,0);
+\draw[load](12,0)--(13.27,0)node[above]{$Q_m^{e+1}$};
+\draw[Guide](1.4,-.46)--(2,-.72)node[right]{Interior nodes};
+\draw[Guide](8,-.12)--(7.6,-.72)node[left]{Element nodes};
+\draw[BodyBlue](2.15,3.61)--(1.92,4.04)node[above]{$u_h^e(x)=\sum\limits_{j=1}^nu_j^e\psi_j^e(x)$};
+\draw[BodyBlue](8.5,3.75)--(9.24,4.2)node[right]{$u_h^{(e+1)}(x)=\sum\limits_{j=1}^mu_j^{(e+1)}\psi_j^{(e+1)}(x)$};
+\node[draw=Guide,fill=Light] at (6.6,4.62){$u_n^e=u_1^{(e+1)}$};
+\node at (6.15,-1.34){(a)};
+\begin{scope}[yshift=-2.8cm]
+\foreach \x/\k in {0/1,.72/2,1.31/3,1.9/,2.55/n-1,3.24/n,8.76/1,9.45/2,10.1/3,10.7/,11.28/m-1,12/m}{
+ \draw[FieldTeal,thick](\x,0)circle(.085)node[below=2pt]{$\k$};}
+\draw[load](-1.28,0)node[above]{$Q_1^e$}--(0,0);
+\draw[load](3.24,0)--(4.42,0)node[above]{$Q_n^e$};
+\draw[load](5.87,0)--(4.63,0);
+\draw[load](7.26,0)--(6.13,0);
+\draw[load](7.4,0)node[above]{$Q_1^{e+1}$}--(8.76,0);
+\draw[load](12,0)--(13.27,0)node[above]{$Q_m^{e+1}$};
+\draw[Guide](.72,.13)--(.72,.86) (6,0)--(6,1);
+\draw[load](.72,.58)--(1.34,.58)node[right]{$Q_2^e$};
+\draw[load](6,.8)--(7,.8)node[above]{$Q$};
+\draw[FieldTeal](2.36,0)--(2.74,.77)node[above]{$\Omega_e$} (9.14,0)--(9.55,.77)node[above]{$\Omega_{e+1}$};
+\node[draw=Guide,fill=Light] at (6,-.86){$Q_n^e+Q_1^{e+1}=$ Externally applied $Q$};
+\node at (6,-1.52){(b)};
+\end{scope}
+\foreach \x/\t/\y in {0/5.2/0,8/12/0,0/3.24/-2.8,8.76/12/-2.8,6/6/-2.8}{
+ \draw[Ink,very thick](\x,\y)--(\t,\y);
+ \draw[Ink,fill=white](\x,\y)circle(.11)(\t,\y)circle(.11);}
+\end{tikzpicture}

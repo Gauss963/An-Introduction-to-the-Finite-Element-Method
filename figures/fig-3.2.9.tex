@@ -1,0 +1,64 @@
+\begin{tikzpicture}[font=\footnotesize,
+ interpol/.style={very thick,FieldTeal,dashed},
+ textline/.style={thin,Guide},basis/.style={BodyBlue,semithick}]
+\foreach \x/\t/\u/\v in {0/1.9/2.3/3,1.9/3.5/3/3.35,3.5/5.5/3.35/3.85,5.5/7.7/3.85/3.4,7.7/8.9/3.4/2.86,8.9/10.4/2.86/2.35,10.4/11.6/2.35/2}{
+ \draw[basis](\x,\u)--(\t,0)(\t,\v)--(\x,0);
+ \draw[fill=Light](\x,0)rectangle(\t,-.25);}
+\foreach \x/\h/\k in {0/2.3/1,1.9/3/2,3.5/3.35/e,5.5/3.85/e+1,7.7/3.4/e+2,8.9/2.86/,10.4/2.35/N,11.6/2/N+1}{
+ \draw[guide](\x,\h)--(\x,0);
+ \node[below]at(\x,-.25){$\k$};}
+\draw[interpol](0,2.3)--(1.9,0)(3.5,0)--(5.5,3.85)--(7.7,0)(10.4,0)--(11.6,2);
+\draw[ForceRed,thick](0,2.3)--(1.9,3)--(3.5,3.35) (7.7,3.4)--(8.9,2.86)--(10.4,2.35)--(11.6,2);
+\draw[ForceRed,thick,dotted](3.5,3.35)--(5.5,3.85)--(7.7,3.4);
+\draw[textline](4.4,3.575)--(3.75,4.35)node[left]{$u_h^e(x)=\sum\limits_{j=1}^2 u_j^e\psi_j^e(x)$}
+(6.42,3.66)--(7.25,4.38)node[right]{$u_h^{e+1}(x)=\sum\limits_{j=1}^2u_j^{e+1}\psi_j^{e+1}(x)$};
+\draw[FieldTeal](.43,1.78)to[bend right=43](.31,3.01)node[above]{$\Phi_1(x)$}
+(5.1,3.08)to[bend left=44](5.5,4.42)node[above]{$\Phi_I(x)$}
+(5.9,3.15)to[bend right=50](5.5,4.42)
+(11.23,1.39)to[bend left=68](11.95,2.51)node[above]{$\Phi_N(x)$};
+\draw[textline](5.5,1.97)--(8.97,3.71)node[right,fill=white]{$u_2^e=u_1^{e+1}=U_{e+1}$};
+\draw[measure](-.25,0)--node[left]{$u_1^1\!=U_1$}(-.25,2.3);
+\draw[measure](11.87,0)--node[right]{$u_2^N\!=U_{N+1}$}(11.87,2);
+\draw[axis](0,-.9)--(1.32,-.9)node[right]{$x$};
+\foreach \x/\k in {4.5/e,6.62/e+1,11/N}\draw[textline](\x,-.25)--(\x-.26,-.85)node[below]{$\Omega_{\k}$};
+\node at(8.96,-1){Global nodes};
+\begin{scope}[yshift=-5.47cm]
+\draw[axis](0,0)--(11.65,0)node[right]{$x$};
+\foreach \x/\t in {0/1.5,1.5/3,3/4.7,4.7/6.8,6.8/8,8/9.6,9.6/10.7}\draw[fill=Light](\x,0)rectangle(\t,-.21);
+\foreach \x/\k in {3/I-1,4.7/I,6.8/I+1}\draw[guide](\x,2.5)--(\x,-.21)node[below]{$\k$};
+\draw[basis](3,2.5)--(4.7,0)--(6.8,2.5);
+\draw[FieldTeal,very thick](3,0)--(4.7,2.5)--(6.8,0);
+\draw[measure](5,0)--node[right,pos=.49]{$1$}(5,2.5);
+\draw[textline](3.4,1.91)to[bend left=15](1.48,2.82)node[above]{$\psi_1^{(I-1)}(x)$}
+(4.27,1.87)to[bend left=20](3.4,2.89)node[above]{$\psi_2^{(I-1)}(x)$}
+(5.21,1.89)to[bend right=20](5.86,2.73)node[above]{$\psi_1^{(I)}(x)$}
+(6.39,2.01)to[bend right=20](7.62,2.69)node[above]{$\psi_2^{(I)}(x)$};
+\node[FieldTeal]at(4.7,3.55){$\Phi_I(x)$};
+\node at (10.21,2.96){$u_h(x)=\sum\limits_{I=1}^{N+1} U_I\Phi_I(x)$};
+\node at(10,1.41){$\Phi_I(x)=\begin{cases}\psi_2^{(I-1)}(x),&x_{I-1}\le x\le x_I\\\psi_1^{(I)}(x),&x_I\le x\le x_{I+1}\end{cases}$};
+\foreach \x/\k in {4/I-1,5.85/I}\draw[textline](\x,-.21)--(\x-.2,-.65)node[below]{$\Omega_{\k}$};
+\node at (5.8,-1.41){(a)};
+\end{scope}
+\begin{scope}[yshift=-13.1cm]
+\foreach \x/\h/\k in {0/2.1/1,1.9/2.9/2,3.8/3.6/2e-1,5.7/4.1/2e,7.6/3.6/2e+1,9.5/2.9/2e+2,11.4/2.1/2e+3}{
+ \draw[guide](\x,\h)--(\x,0);\node[below]at(\x,-.78){$\k$};}
+\foreach \a/\b/\c/\p/\style in {2.1/2.9/3.6/0/solid,3.6/4.1/3.6/3.8/dotted,3.6/2.9/2.1/7.6/dashed}{
+ \begin{scope}[xshift=\p cm,x=3.8cm,domain=0:1,samples=41]
+ \draw[fill=Light](0,0)rectangle(1,-.24);
+ \draw[basis]plot(\x,{\a*(1-\x)*(1-2*\x)}) plot(\x,{\c*\x*(2*\x-1)});
+ \draw[FieldTeal,semithick]plot(\x,{4*\b*\x*(1-\x)});
+ \draw[ForceRed,thick,\style]plot(\x,{\a*(1-\x)*(1-2*\x)+4*\b*\x*(1-\x)+\c*\x*(2*\x-1)});
+ \end{scope}}
+\draw[interpol,domain=0:1,samples=41]plot({3.8+3.8*\x},{16.4*\x*(1-\x)});
+\foreach \x/\k/\t/\y in {.26/1/0/3,1.9/2/1.6/3.54,3.8/2e-1/2.62/4.06,5.7/2e/5.7/4.68,7.6/2e+1/7.8/4.5}{
+ \draw[textline](\x,{.26==\x?1.69:(\x==1.9?2.9:(\x==5.7?4.1:3.6))})to[bend left=19](\t,\y)node[above]{$\Phi_{\k}(x)$};}
+\draw[textline](4.29,3.826)--(4.29,5.1)node[left]{$u_h^e(x)=\sum\limits_{j=1}^3u_j^e\psi_j^e(x)$}
+ (8.8,3.18)--(9.42,4.02)node[right]{$u_h^{e+1}(x)=\sum\limits_{j=1}^3u_j^{e+1}\psi_j^{e+1}(x)$};
+\draw[measure](-.27,0)--node[left]{$u_1^1\!=U_1$}(-.27,2.1);
+\draw[measure](11.67,0)--node[right]{$u_3^{e+1}\!=U_{2e+3}$}(11.67,2.1);
+\draw[textline](11.95,-.91)--(12.69,-.65)node[above]{Global nodes};
+\node[fill=white,inner sep=1pt]at(4.39,.33){$\Omega_e$};
+\node[fill=white,inner sep=1pt]at(8.12,.33){$\Omega_{e+1}$};
+\node at(5.8,-1.58){(b)};
+\end{scope}
+\end{tikzpicture}
