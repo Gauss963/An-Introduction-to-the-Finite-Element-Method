@@ -1,0 +1,43 @@
+<div data-bbox="542 38 881 52" data-label="Page-Header">CHAPTER 14: PRELUDE TO ADVANCED TOPICS 727</div>
+<div data-bbox="125 72 181 87" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="179 97 881 158" data-label="Equation-Block">
+<math display="block">K_{ij}^e = \int_{\Omega_e} \left( k_x \frac{\partial \psi_i^e}{\partial x} \frac{\partial \psi_j^e}{\partial x} + k_y \frac{\partial \psi_i^e}{\partial y} \frac{\partial \psi_j^e}{\partial y} + k_z \frac{\partial \psi_i^e}{\partial z} \frac{\partial \psi_j^e}{\partial z} \right) d\mathbf{x} + \oint_{\Gamma_e} \beta \psi_i^e \psi_j^e ds \quad (14.3.5b)</math>
+</div>
+<div data-bbox="186 156 589 195" data-label="Equation-Block">
+<math display="block">f_i^e = \int_{\Omega_e} g \psi_i^e d\mathbf{x}, \quad Q_i^e = \oint_{\Gamma_e} (q_n + \beta T_\infty) \psi_i^e ds</math>
+</div>
+<div data-bbox="123 205 881 260" data-label="Text">
+<p>Note that the boundary <math>\Gamma_e</math> of a three-dimensional element is a collection of two-dimensional elements. The numerical integration of volume and surface integrals is carried out in the same way as described in Chapter 9.</p>
+</div>
+<div data-bbox="125 274 539 292" data-label="Section-Header">
+<h3>14.3.2 Flows of Viscous Incompressible Fluids</h3>
+</div>
+<div data-bbox="123 302 881 357" data-label="Text">
+<p>Here we develop the penalty finite element model of the Stokes equations governing three-dimensional flows of incompressible fluids. The governing equations consist of three momentum equations and a continuity equation</p>
+</div>
+<div data-bbox="192 363 881 538" data-label="Equation-Block">
+<math display="block">\begin{aligned} 2\mu \frac{\partial^2 v_x}{\partial x^2} + \mu \frac{\partial}{\partial y} \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) + \mu \frac{\partial}{\partial z} \left( \frac{\partial v_x}{\partial z} + \frac{\partial v_z}{\partial x} \right) - \frac{\partial P}{\partial x} + f_x = 0 \\ 2\mu \frac{\partial^2 v_y}{\partial y^2} + \mu \frac{\partial}{\partial x} \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) + \mu \frac{\partial}{\partial z} \left( \frac{\partial v_y}{\partial z} + \frac{\partial v_z}{\partial y} \right) - \frac{\partial P}{\partial y} + f_y = 0 \\ 2\mu \frac{\partial^2 v_z}{\partial z^2} + \mu \frac{\partial}{\partial x} \left( \frac{\partial v_x}{\partial z} + \frac{\partial v_z}{\partial x} \right) + \mu \frac{\partial}{\partial y} \left( \frac{\partial v_y}{\partial z} + \frac{\partial v_z}{\partial y} \right) - \frac{\partial P}{\partial z} + f_z = 0 \\ \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial v_z}{\partial z} = 0 \end{aligned} \quad (14.3.6)</math>
+</div>
+<div data-bbox="123 545 881 580" data-label="Text">
+<p>In developing the penalty finite element model, we replace the pressure <math>P</math> in the momentum equations with</p>
+</div>
+<div data-bbox="350 588 881 626" data-label="Equation-Block">
+<math display="block">P = -\gamma \left( \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial v_z}{\partial z} \right) = 0 \quad (14.3.7)</math>
+</div>
+<div data-bbox="121 633 881 669" data-label="Text">
+<p>and omit the continuity equation. The variational problem of the resulting equations can be cast in vector form as [see Eqs. (10.4.18) and (10.4.19)]</p>
+</div>
+<div data-bbox="428 680 881 697" data-label="Equation-Block">
+<math display="block">B_p(\mathbf{w}, \mathbf{v}) = l(\mathbf{w}) \quad (14.3.8)</math>
+</div>
+<div data-bbox="121 706 881 742" data-label="Text">
+<p>where the bilinear forms <math>B_v(\mathbf{w}, \mathbf{v})</math> and <math>\bar{B}_p(\mathbf{w}, \mathbf{P})</math> and the linear form <math>l(\mathbf{w})</math> are defined as in Eqs. (10.3.10a) and (10.4.19)</p>
+</div>
+<div data-bbox="278 750 881 817" data-label="Equation-Block">
+<math display="block">\mathbf{w} = \begin{bmatrix} w_1 \\ w_2 \\ w_3 \end{bmatrix}, \quad \mathbf{v} = \begin{bmatrix} v_x \\ v_y \\ v_z \end{bmatrix}, \quad \mathbf{f} = \begin{bmatrix} f_x \\ f_y \\ f_z \end{bmatrix}, \quad \mathbf{t} = \begin{bmatrix} t_x \\ t_y \\ t_z \end{bmatrix} \quad (14.3.9)</math>
+</div>
+<div data-bbox="247 832 881 919" data-label="Equation-Block">
+<math display="block">\begin{aligned} B_p(\mathbf{w}, \mathbf{v}) &amp;= \int_{\Omega_e} (\mathbf{D}\mathbf{w})^T \mathbf{C}(\mathbf{D}\mathbf{v}) d\mathbf{x} + \int_{\Omega_e} \gamma_e (\mathbf{D}_1^T \mathbf{w})^T \mathbf{D}_1^T \mathbf{v} d\mathbf{x} \\ l(\mathbf{w}) &amp;= \int_{\Omega_e} \mathbf{w}^T \mathbf{f} dx dy + \oint_{\Gamma_e} \mathbf{w}^T \mathbf{t} ds \end{aligned} \quad (14.3.10)</math>
+</div>
