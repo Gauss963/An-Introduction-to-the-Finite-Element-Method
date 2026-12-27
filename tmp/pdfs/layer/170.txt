@@ -1,0 +1,16 @@
+1580 aninrropuction 10 tHE FINITE ELEMENT METHOD
+4.2.2. Torsion of Circular Shafts
+Another problem that can be directly formulated as a discrete element is the torsion of
+circular shafts. From a course on mechanics of deformable solids, the angle of twist @ of a
+constant cross-section circular cylindrical member is related to the torque T (about the axis
+of the member) by [see Fig. 4.2.2(a)]
+(4.2.8)
+where J is the polar moment of area, L is the length, and G is the shear modulus of the
+material of the shaft. The above equation can be used to write a relationship between the
+end torques (7/', T;) and the end twists (67, 05) of a circular cylindrical member of length
+hy [see Fig. 4.2.2(b)|:
+Gul
+he
+Gedy
+he
+ry (6 - 0), == (05 - 67)

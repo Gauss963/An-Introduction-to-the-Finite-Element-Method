@@ -1,0 +1,8 @@
+AN INTRODUCTION TO THE FINITE ELEMENT METHOD.
+390
+Chapter 5.
+of
+is and frames
+ith beam:
+i
+The next two examples deal w’

@@ -1,0 +1,45 @@
+CHAPTER 3; SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MopELS 133,
+or
+(K+ K3, + Ki)Us =2P — (Ky U1 + K3,U2 + K}Uy) (3.2.56)
+Equation (3.2.56) is called the condensed equation for the unknown U3. The term in paren-
+theses on the right-hand side is zero because all specified displacements are zero in the
+present problem. Hence, the solution is given by
+2P
+al 5 3
+KL+KR+K)
+The unknown secondary variables are determined by considering the remaining equations
+of (3.2.55), i.e. those that contain the unknown secondary variables:
+U3 = (3.2.57)
+Il 1 L Yu L
+a} KL 0 Kh O07), KL Us
+@t=|0 K?, Ki 0 U ={KiU; (3.2.58)
+3 3
+Q3 0 0 Ky Ky Us K3,U3
+because U;, U3, and Uy are zero.
+It is possible, although not common with commercial finite element programs, to move
+all the unknowns to the left-hand side of (3.2.53) and solve for them all at once. But this
+process destroys the symmetry of the coefficient matrix and requires more computational
+time in practical problems.
+To obtain numerical values, we use the geometric and material data shown in Fig. 3.2.10.
+We obtain
+EpAy _ (14 x 10°)(rd/4)
+Ki = we HERO G A) 87,693 bein:
+‘a fee 87, 693 Ib-in
+E,A, (30 x 10°)(rrd?/4
+£3 = Bahk. QO EY _ oy ri tba
+ho 4x 12
+EgAa (10x 10°) (rd? /4)
+Kj, = Fae _ 00 0 Crd) _ 199,083 tb-in.
+tes 6x 12
+The displacement of node 3 is Uj =0.01878 in., reaction at node 1 is Q} =—1, 647 Ibs,
+OQ} =—2, 305 Ibs and reaction at node 4 is Q} = —2, 049 Ibs. Hence, the stresses in ele-
+ments I, 2, and 3 are o! = 2, 739 psi,o? = 11, 739 psi, and 0° = —2, 609 psi, respectively.
+In general, the assembled finite clement equations can be partitioned according to the
+sets of specified and unspecified displacements into the following form:
+K' K® u! FI
+we (deed fe (3.2.59)
+where U! is the column of known (i.e., specified) primary variables, U? is the column of
+unknown primary variables, F! is the column of unknown secondary variables, and F? is the
+column of known secondary variables. Writing (3.2.59) as two matrix equations, we obtain
+Kul, Kew =F! (3.2.60a)
+KU! + K?U? (3.2.60b)

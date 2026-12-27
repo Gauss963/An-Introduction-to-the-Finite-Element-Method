@@ -1,0 +1,47 @@
+340 an ivrRopuCTIONT0 THE FINITE ELEMENT METHOD
+6.14 Use the finite element model of Problem 6.13 to determine the fundamental frequency of a
+simply supported beam,
+6.15 Find the critical buckling load P,; by determining the eigenvalues of the equation
+dh
+dw
+HIT a + Page <9 ford<x <L
+w(0) =w(L)=0, (a=) | =( =)
+0 ax?
+Jse one Euler—Bernoulli element in the half-beam. Answer: Po =9.9439BI/L?.
+=O)
+s=b
+Section 6.2
+6.16 Consider the partial differential equation arising in connection with unsteady heat transfer in
+an insulated rod:
+au 8 aw
+MHS (aja ford<x<b
+ae i («5¢) y grate
+u(0,t)=0, u(x, 0) =u, [am + 04— Ha) +4] =0
+Ox
+n=
+Following the procedure outlined in Section 6.2, derive the semidiscrete variational form, the
+semidiscrete finite clement model, and the fully discretized finite element equations for a typical
+element.
+6.17 Using a two-element (linear) model and the semidiscrete finite element equations derived in
+Problem 6.16, determine the nodal temperatures as functions of time for the case in which
+a=1, f =0, u=1, and ¢=0, Use the Laplace transform technique [see Reddy (2002)] to
+solve the ordinary differential equations in time.
+6.18 Consider a uniform bar of cross-sectional area A, modulus of elasticity E, mass density m, and
+length L. The axial displacement under the action of time-dependent axial forces is governed
+by the wave equation
+Pu _ pu 4_(ey”
+=a, a=(—
+ar ax? m
+Determine the transient response [ie., find u(x, r)] of the bar when the end x = 0 is fixed and
+the end x = L is subjected toa force Py. Assume zero initial conditions. Use one linear element
+to approximate the spatial variation of the solution, and solve the resulting ordinary differential
+equation in time exactly to obtain
+Pol. a
+n(x, 1) = "== (1 — cosat =Vv3-
+ua(r, = 7 (1 ~ cosa), :
+6.19 Resolve Problem 6.18 with a mesh of two linear elements. Use the Laplace transform method
+to solve the two ordinary differential equations in time.
+6.20 Solve Problem 6.18 when the right end is subjected to an axial force Fy and supported by an
+axial spring of stiffness k. Answer:
+() =c(1 cos pn), c= 2% wot REY”
+mn =el—eosp, = FG. B= VST 7

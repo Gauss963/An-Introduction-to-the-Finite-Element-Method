@@ -1,0 +1,26 @@
+(CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION; APPLICATIONS 227
++800 Ib
+(a) Actual plate (b) Idealized plate
+Figure P4.29 Figure P4.30
+4.30 Repeat Problem 4.29 for the stee! bar shown in Fig. P4.30.
+4.31 The aluminum and steel pipes shown in Fig, P4.31 are fastened to rigid supports at ends A and
+B and to a rigid plate C at their junction. Determine the displacement of point C and stresses
+in the aluminum and steel pipes. Use the minimum number of linear finite elements,
+4.32 A steel bar ABC is pin-supported at its upper end A to an immovable wall and loaded by a
+force F; at its lower end C, as shown in Fig. P4.32. A rigid horizontal beam BDE is pinned
+to the vertical bar at B, supported at point D, and carries a load Fy at end E, Determine the
+displacements wp and we at points B and C.
+4.33 Repeat Problem 4.32 when point C is supported vertically by a spring (k = 1000 Ib/in.).
+Ay= 0.4 in?
+B= 30% 108 psi
+Steel (LZ, = 200 GPa,
+A, = 60 mm?) ii
+Aluminum (£, = 70 GPa,
+A,= 600 mm? )
+Rigid member
+4y=0.25in2 Fy = 6000 1b
+Figure P4.31
+4.34 Consider the stee! column (a typical column in a multi-storey building structure) shown in Fig,
+P4.34. The loads shown are due to the loads of different floors. The modulus of elasticity is
+E = 30 x 10° psi and cross-sectional area of the column is A = 40 in?, Determine the vertical
+displacements and axial stresses in the column at various floor-column connection points,

@@ -1,0 +1,30 @@
+436 AN INTRODUCTION 10 THE FINITE ELEMENT METHOD,
+~
+WS SS SS
+Re pqqc»c9c6
+i aN <
+8.2.7 Assembly of Element Equations
+‘The assembly of finite element equations is based on the same two principles that were used
+in one-dimensional problems:
+1, Continuity of primary variables
+2. “Equilibrium” (or “balance”) of secondary variables
+We illustrate the procedure by considering a finite element mesh consisting of a triangu-
+lar element and a quadrilateral element [see Fig. 8.2.17(a)]. Let Kj (i, j =1, 2, 3) denote
+the coefficient matrix corresponding to the triangular element, and let K, ff Gs f leu)
+denote the coefficient matrix corresponding to the quadrilateral element. From the finite ele-
+ment mesh shown in Fig. 8.2.17(a), we note the following correspondence (i.e., connectivity
+relations) between the global and element nodes:
+12:3 x
+ii=[) 45 Hf (8.2.59)
+where x indicates that there is no entry. The correspondence between the local and global
+nodal values is [see Fig. 8.2.17(a)]
+wW=U,, wb=ut=Ur, ub=uj=U3, W=Uy, W{=Us — (8.2.60)
+which amounts to imposing the continuity of the primary variables at the nodes common
+to elements | and 2.
+Note that the continuity of the primary variables at the interelement nodes guarantees
+the continuity of the primary variable along the entire interelement boundary. For the case
+in Fig. 8.2.17(a), the requirement w} = 4? and uv} =uj guarantees uw}, (s) =w;,(s) on the side
+connecting global nodes 2 and 3. This can be shown as follows. The solution «. 18) along
+the line connecting global nodes 2 and 3 is linear, and it is given by
+s s
+woormut(1— 2) att

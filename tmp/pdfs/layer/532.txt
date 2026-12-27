@@ -1,0 +1,41 @@
+522 aN INTRODUCTION To THE FINITE ELEMENT METHOD
+The collocation scheme contains two of the well-known schemes: @ = | gives the Newmark’s
+scheme; and f = } and y = } gives the Wilson scheme. The collocation scheme is uncondition~
+ally stable, second-order accurate for the following values of the parameters:
+1 @ 2a? -1
+=f, See
+web Y=s ee) =o? aap
+Formulate the algebraic equations associated with the matrix differential equation
+[M lie) + [CH a} + (Ke) = (FY
+using the collocation scheme.
+8.60 Consider the following pair of coupled partial differential equations:
+af au) a du de au
+- =a. |e + f= i
+ax (os) yy [os ta )I +577 £20 ®
+af, (a , ae a ( i ie
+ax ay ax ay (ay a” .
+Where w and v are the dependent variables (unknown functions), a, b, and ¢ are known functions
+ofx and y, and f, and f, are known functions of position (x. y) and time r.
+(a) Use the three-step procedure on cach equation with a different weight function for each
+equation (say, w, and w3) to develop the (semidiserete) weak form.
+(b) Assume finite element approximation of (u,v) in the following form:
+WX, Y= * Wa UM), vay y= > ix. y)V)(t) (iii)
+yl jel
+and develop the (semidiserete) finite element model in the form
+o= ym)! Gad Kia y KRY,
+i= a re
+0 = MEV, +0 KU) + KEY, —
+fat iat =
+‘You must define the algebraic form of the element coefficients Kj), K/?. F} etc.
+(c) Give the fully discretized finite element model of the model (in the standard form; you are
+not required to derive it).
+(iv)
+REFERENCES FOR ADDITIONAL READING
+. Eskinazi, S., Principles of Fluid Mechanics, Allyn and Bacon, Boston, MA, 1962.
+. Holman, J. P., Heat Transfer, 6th ed., McGraw-Hill, New York, 1986.
+|. Kohler, W. and Pittr, J,, “Calculation of Transient Temperature Fields with Finite Elements in Space and Time
+Dimensions,” International Journal for Numerical Methods in Engineering, 8, 625-631, 1974.
+*
+|. Kreyszig, E., Advanced Engineering Mathematics, 6th ed., John Wiley, New York. 1988.
+. Mikhlin, S. G., Variational Methods in Mathematical Physics, (translated from the Russian by T. Boddington),
+Pergamon Press, Oxford, UK, 1964,

@@ -1,0 +1,42 @@
+CHAPTER &; SINGLE-VARIABLE PROBLEMS INTWO DIMENSIONS = 415,
+Then B* and /° of (8.2.11b) can be expressed as.
+aw yt au
+ax a ap 0 ax
+Bonn = f aw a ay 0 |} ou bdxdy
+2 | ay 0 0 avo | | ay
+w u
+(8.2.15a)
+rw) =[ wh" dxdy+ f tw" an} ds
+Qe Pe
+or, simply
+Be(w, u) (Dw)'CDu dx dy, I°(w)= f
+w'fdx dy +f w'qds — (8.2.15b)
+Qe Qe Pr.
+8.2.4 Finite Element Model
+The weak form in (8.2.10) requires that the approximation chosen for u should be at least
+linear in both x and y so that there are no terms in (8.2.10) that are identically zero. Since the
+primary variable is simply the function itself, the Lagrange family of interpolation functions
+is admissible.
+Suppose that w is approximated over a typical finite element Q, by the expression
+u(x, ye usr, y=> uw (x, y) or w(x, y) = (YT (8.2.16a)
+j=l
+where u® and W* are n x | vectors
+ue = {ut us us... 0}, =(wews we. wey (8.2.16b)
+i ee i
+and uf is the value of uj, at the jth node (x;, y,) of the element and yy are the Lagrange
+interpolation functions, with the property
+Weajy)=b) Gil...) (8.2.17)
+In deriving the finite element equations in algebraic terms, we need not know the shape of the
+element &, or the form of yf. The specific form of yf will be developed for triangular and
+rectangular geometries of the element Q, in Section 8.2.5, and higher-order interpolation
+functions will be presented in Chapter 9,
+Substituting the finite element approximation (8.2. 16a) for w into the weak form (8.2.10)
+or (8.2.13), we obtain
+aw bs aw nay
+o=f, [* (Se a +4 mn wt) 3 (« yt me
++a Yous on 1) + ow So we w/a wdnds  (8.2.18a)
+i
+or
+[ @wtep(utw) avay— f witdray~ w'qds — (8.2.18b)
+Qe
+Re T

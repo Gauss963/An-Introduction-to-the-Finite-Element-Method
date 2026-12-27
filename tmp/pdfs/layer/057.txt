@@ -1,0 +1,44 @@
+CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS 45,
+Let /(w) be a differentiable functional in the sense that
+di(u+ev,u' +ev')
+de
+exists, and let C denote the space of competing functions. Then, an element w in C is said
+to yield a relative minimum (maximum) for 1(a) in C if
+Ta) —T(u) =O (<0) (2.3.13)
+If /(%) assumes a relative minimum (maximum) at w € C relative to elements # € C, then it
+follows from the definition of the space of admissible variations 1. and Eq. (2.3.13) that
+Iu +ev) — Tu) =0 (<0) (2.3.14)
+for all ve H, ||u|| <e, and € a real number. Since wv is the minimizer, any other function
+uw €C is of the form # =u + €v, and the actual minimizer is determined by setting « = 0.
+Once u(x) and v(x) are assigned, / (@) is a function of € alone, say 7(€). Now a necessary
+condition for / (@) = 7(€) to attain a minimum is that
+dite)
+de
+On the other hand, / (i) attains its minimum at w, i.e,, € = 0. These two conditions together
+imply (d7(€)/de)|-o0 =0, which is nothing but
+bi) =0 (2.3.16)
+Analogous to the sufficient condition for ordinary functions, the sufficient condition for
+a functional to assume a relative minimum (maximum) is that the second variation 47 / (w)
+is greater (less) than zero. The second variation 57/(«) of a functional /(w) is given by
+1
+= [ru + ev)]=0 (2.3.15)
+de
+5 27 @p
+a= > [gat ren| é (2.3.17)
+for all v €C and real number e.
+Itis clear that any candidate for the minimizing functional should satisfy the end condi-
+tions in Eq. (2.3.12a) and be sufficiently differentiable (twice in the present case, as we shall
+see shortly). The set of all such functions is the set of admissible functions or competing
+functions for the present case. Functions from the admissible set can be viewed as smooth
+(i.e., differentiable twice) functions passing through points (a, u,) and (b, wp), as shown in
+Fig, 2.3.1. Clearly, any element i in C (the set of competing functions) has the form
+=utev (2.3.18)
+where € is a small number and » is a sufficiently differentiable function that satisfies
+the homogeneous form of the end conditions (because # must satisfy the specified end
+conditions) in Eq. (2.3.12a)
+v(a) =v(b)=0 (2.3.19)
+and w is the function that minimizes the functional in Eq. (2.3.12). The set of all functions
+v is the set of admissible variations, 1. Now assuming that, for each admissible function
+ii, F(x, ii, ii’) exists and is continuously differentiable with respect to its arguments, and
+1 (@) takes one and only one real value, we seek the particular function w(x) that makes the
+integral a minimum.

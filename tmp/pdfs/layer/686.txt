@@ -1,0 +1,70 @@
+680) aNINTRODUCTION TO THE FINITE ELEMENT METHOD
+(Table 13.4.1 continued)
+Data Card 27.
+INODA, J)
+Local node numbers of the side with convection
+(J = 1. 2: for quadratic elements, give end nodes)
+Loops on Land J are: [(J = 1, 2), 1 = 1, NBE]
+Data Card 28 is for viscous fluid ows (ITYPE = 1) only,
+« Data Card 28
+VISCSITY
+PENALTY
+Viscosity of the fluid
+Value of the penalty parameter
+Data Cards 29 and 30 are for plane elasticity problems (ITYPE = 2) only.
+© Data Card 29
+LNSTRS:
+Data Card 30
+El
+F2
+ANUI2
+Gi2
+THKNS.
+Flag for plane stress or plane strain problems
+LNSTRS = 0 Plane strain elastic problems.
+LNSTRS = 0 Plane stress elastic problems.
+Young's moduli along the global x axis
+Young’s moduli along the global y axis
+Poisson’s ratio in the xy plane
+Shear modulus in the xy plane
+‘Thickness of the plane elastic body analyzed
+Data Card 31 is for plate bending problems (ITYPE = 3 to 5) only,
+« Data Card 31
+El
+B2
+ANUI2
+GI2
+G3
+a3
+THKNS
+Young's moduli along the global x axis
+Young's moduli along the global y axis
+Poisson's ratio in the xy plane
+Shear modulus in the xy plane
+Shear modulus in the xz plane
+Shear modulus in the yz plane
+Thickness of the plate analyzed
+‘+r Remaining data cards are for all problem types, +
+Skip card 32 if NEIGN # 0.
+« Data Card 32
+FO
+FX
+FY
+Coefficients to define the source term
+fo y)
+FO + FX + PY%y
++ Cards 33-37 are for transient analysis (ITEM < 0) only. ***
+Skip card 33 if TEM = 0.
+« Data Card 33
+co
+Cx
+cy
+Coefficients defining the temporal parts of the
+differential equations, as defined below:
+CT = CO + CX*X + CY*Y when ITYPE = 0 or I
+CT = (CO + CX*X + CY*Y)*THKNS when ITYP!
+10 = CO*THKNS, 12 = CO*(THKNS**3)/12
+and CX and CY are not used (when NEIGH < | and ITYPE = 3 to 5)
+©0, CX, and CY denote the buckling parameters when [TYPE = 3 and NEIGN > |
+2
+Skip card 34 if !TEM = 0 or NEIGN 4 0

@@ -1,0 +1,43 @@
+236 AN INTRODUCTION To THE FINCTE ELEMENT METHOD
+Undeformed
+beam element
+Beam element
+e__f dw
+after deformation =~| =~
+Figure 5.2.3 Deformation of a beam element.
+X= Xq =x. and x =x), = x,;). Examination of the boundary terms indicates that the essen-
+tial boundary conditions involve the specification of the deflection w and slope dw /dx,
+and the natural boundary conditions involve the specification of the bending moment
+E} dw /dx* and shear force (d/dx)(EI d2w /dx2) at the endpoints of the element, Thus,
+there are two essential boundary conditions and two natural boundary conditions; therefore,
+we must identify w and dw /dx as the primary variables at each node (so that the essential
+boundary conditions are included in the interpolation). The natural boundary conditions al-
+ways remain in the weak form and end up on the right-hand side, { F*}, of the matrix equation.
+We introduce the following notation for the secondary variables that is consistent with
+the sign convention in Fig. 5.2.1(b) (9 = —dw /dx; see Fig. 5.2.3):
+d ew
+oe =| — fer
+a [4 ( dx? |
+de) |,
+= d (ert = Veen)
+~ Ldx wi
+ew
+-( eI
+( oS) 301
+where Qj and Q§ denote the shear forces, and Q% and Q§ denote the bending moments
+[see Fig, 5.2.2c]. The set {Q4. O§. OS. Q%) is often referred to as the generalized forces.
+‘The corresponding displacements and rotations are called the generalized displacements.
+With the notation in (5.2.3), the weak form (5.2.2) can be expressed as
+Bet dindty
+o=f (artes teow = vq) dx
+u du
+ve OF - (-3) OS — v4.21) 08 - (- ! )
+=—V (xp)
+=-M(x,)
+(5.2.3)
+8
+i
+=MGe41)
+dx dx
+QO,
+= Biv, w) —1(u) (5.2.4)

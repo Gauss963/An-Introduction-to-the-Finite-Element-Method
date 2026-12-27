@@ -1,0 +1,34 @@
+Chapter 1
+INTRODUCTION
+1.1 GENERAL COMMENTS
+One of the most important things engineers and scientists do is to model physical phe-
+nomena. Virtually every phenomenon in nature, whether aerospace, biological, chemical,
+geological, or mechanical can be described, with the aid of the laws of physics or other
+fields in terms of algebraic, differential, and/or integral equations relating various quantities
+of interest. Determining the stress distribution in a pressure vessel with oddly shaped holes
+and numerous stiffeners and subjected to mechanical, thermal, and/or aerodynamic loads,
+finding the concentration of pollutants in lakes and seawater or in the atmosphere, and
+simulating weather in an attempt to understand and predict the formation of thunderstorms
+and tornadoes are a few examples of many important practical problems that engineers
+deal with.
+Analytical descriptions of physical phenomena and processes are called mathematical
+models. Mathematical models of a process are developed using assumptions concerning
+how the process works and using appropriate axioms or laws governing the process, and
+they are often characterized by very complex differential and/or integral equations posed
+on geometrically complicated domains. Consequently, the processes to be studied, until the
+advent of electronic computation, were drastically simplified so that the governing equations
+can be solved analytically. Over the last three decades, however, computers have made it
+possible, with the help of suitable mathematical models and numerical methods, to solve
+many practical problems of engineering. The use of a numerical method and a computer
+to evaluate the mathematical model of a process and estimate its characteristics is called a
+numerical simulation. There now exists a new and growing body of knowledge connected
+with the development of mathematical models and use of numerical simulations of physical
+systems, and it is known as computational mechanics [1].
+Any numerical simulation, such as the one by the finite element method, is not an
+end in itself but rather an aid to design and manufacturing. There are several reasons why
+an engineer or a scientist should study a numerical method, especially the finite element
+method:
+1, Most practical problems involve complicated domains (both geometry and material
+constitution), loads, and nonlinearities that forbid the development of analytical so-
+lutions. Therefore, the only alternative is to find approximate solutions using numerical
+methods.

@@ -1,0 +1,42 @@
+582 an INTRODUCTION TO THE FINTTE ELEMENT METHOD
+Thus, there are different continuity requirements on the interpolation of the velocity field
+and pressure. Let (the element label “e” on the variables is omitted)
+wy) =P vOw ey), vx, y= > vi») (103.114)
+j=l j=l
+me
+P(x, ¥,1) = > Pr(t)hu (x, ») (10.3.11b)
+fi
+where rj (j=1,2,....m)and@, (J =1,2,...,m) are interpolation functions of different
+order. In view of the fact that pressure appears without a derivative while (v,, vy) appear with
+derivatives with respect to x and y, we often take n =m + 1. If the degree of the approxi-
+mation functions is high, we may use the same degree of interpolation for P and (v,, vy).
+Substituting (10.3.11a) and (10.3.11) into Eqs. (10.3.5)-(10.3.7), we obtain the fol-
+lowing finite element model:
+2s") + [8] [324] -18"1] [ od
+{s!?] (s"] +2587] —9?9) | Foy)
+on[sityt a tol | (P)
+[M1 [0] [01] [ fx} (F}
++] [0] [M] [0] [i] (10.3.12)
+fol for for} | te) {0)
+The coefficient matrices shown in Eqs. (10.3.12) are defined by
+Mis [ pve wi dxdy
+Q.
+Oye OW;
+Saf = £—dxdy; a, B=1,2
+Y Le ag A wd
+sy =f ae Gy dxdy,; a=1,2 (0.3.13)
+Q. o
+F} ={ Wi fe dvdy+ f wit, ds
+Q, Te
+FP = We fy dvdy+ f wity ds
+2, T,
+We note that [K**] = [0] because the continuity equation does not contain P. Therefore, the
+assembled equations will also have zeros in diagonal elements corresponding to the nodal
+values of P (i.¢., the system of equations is not positive-definite).
+The vector form of the finite element model (10.3.12) can be obtained as follows: The
+finite element approximations (10.3.1 1a) and (10.3.1 1) is expressed as
+Uy wi
+v= [i ]=wa, a a
+vy we
+P=0'P, w;=o0'5P
+(10.3.14a)

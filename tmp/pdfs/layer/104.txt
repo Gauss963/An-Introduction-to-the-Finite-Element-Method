@@ -1,0 +1,45 @@
+92 ANITRODUCTION TO THE FINITE ELEMENT METHOD
+for any scalars w and f and dependent variables u and v, It can be easily verified that all
+operators in (2.5.53), except for 4 and 5, are linear. When an operator does not satisfy the
+condition (2.5.54), it is said to be nonlinear.
+The function w is not only required to satisfy the operator equation (2.5.52), it is also
+required to satisfy the boundary conditions associated with the operator equation. From the
+examples considered so far, the boundary conditions associated with the operators defined
+in 1, 2, and 3 of (2.5.53) are obvious (see Examples 2.4, 1-2.4.3).
+In the weighted-residual method, the solution u is approximated, in much the same way
+as in the Ritz method, by the expression
+N
+Uy) = Ye4b)(%) + HO) (2.5.55)
+j=
+except that the requirements on gp and @; for the weighted-residual method are more
+stringent than those for the Ritz method. Substitution of the approximate solution Uy into
+the left-hand side of (2.5.52) gives a function A(Uy) that, in general, is not equal to the
+specified function f. The difference A(Uy) — f, called the residual of the approximation,
+1s nonzero:
+N
+R=A(Uy)—f=A (20 +4) ~f #0 (2.5.56a)
+j=t
+Note that the residual R is a function of position as well as of the parameters ¢;. In the
+weighted-residual method, as the name suggests, the parameters cj are determined by
+requiring the residual R to vanish in the weighted-integral sense:
+[Wore drdy=0 G=1,2,°++,.N) (2.5.56b)
+2
+where Q is a two-dimensional domain and yj are weight functions, which, in general, are
+not the same as the approximation functions @;. The set {y;} must be a linearly independent
+set; otherwise, the equations provided by (2.5.56b) will not be linearly independent and
+hence will not be solvable.
+The requirements on @p and @; for the weighted-residual method are different from
+those for the Ritz method, which is based on the weak (integral) form of the differential
+equation. The differentiability requirement on #; in the weighted-residual method is dic-
+tated by the integral statement (2.5.56), as opposed to the weak form in the Ritz method.
+Thus, @; must have nonzero derivatives up to the order appearing in the operator equation
+(2.5.52). Since the weighted-integral form (2.5.56) does not include any of the speci-
+fied (either essential or natural) boundary conditions, we must also require U,y in (2.5.55)
+to satisfy all specified boundary conditions of the problem. Consequently, do is required
+to satisfy the homogeneous form of all specified boundary conditions of the problem.
+These requirements on ¢y and @; will increase the order of the polynomial expressions
+used for the weighted-residual method. In general, the @; used in this method are higher-
+order functions than those used in the Ritz method, and the functions used in the latter
+may not satisfy the continuity (i.e., differentiability) requirements of the weighted-residual
+method. Various special cases of the weighted-residual method are discussed in the following
+paragraphs.

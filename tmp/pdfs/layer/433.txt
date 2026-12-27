@@ -1,0 +1,16 @@
+CHAPTER &; SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 423,
+(b)
+where
+afy~ i= gat (v2
+vi=( ale 3), Wa a() i)
+a ieee (8.2.32a)
+tats, dim ~)\e
+wate (1 9
+or, in concise form,
+WG, )= - 248) (1-248) (8.2.32b)
+a b
+where (;, §;) are the (, ¥) coordinates of node i. The interpolation functions are shown
+in Fig. 8.2.8(b). Once again, we have
+4
+WR T)=8) Gish d, Doves (8.2.33)
+i=!

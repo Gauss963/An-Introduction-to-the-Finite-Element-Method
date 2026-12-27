@@ -1,0 +1,43 @@
+142 avivtropuction To THE FivrrE ELEMENT MetHIOD
+Remark 4. Integration of the element matrices in (3.2.31b) can be implemented on a
+computer using numerical integration. When these integrals are algebraically complicated,
+we have no other choice but numerical integration (see Chapter 7).
+Remark 5, As discussed in (3.2.45a) and (3.2.45b) the point sources at the nodes are
+included in the finite element model via the balance of sources at the nodes. Thus, in
+constructing finite element meshes, we should include nodes at the locations of point sources.
+If a point source does not occur at a node, it is possible to “distribute” it to the element
+nodes, consistent with the finite element approximation. Let Qy denote a point source at
+4 point =o, Xf < Fo <.F, where Z is the local coordinate. The point source Qp can be
+represented as a “function” with the help of the Dirac delta function
+I(X) = Qo5(F — Xp) 3.3.2)
+where the Dirac delta function 8(-) is defined by
+20
+| F(H)8(& — ¥) dé = F(X) (3.3.3)
+08
+The contribution of the function f (®) to the nodes of the element Q, = (¥), #,) is computed
+from [see Eq. (3.2.31b)]
+he
+he
+ff= | f@yie) az [ Q08(E — Ro) Wi (®) dk = Qos Go) 34)
+0 0
+where if are the interpolation functions of the element Q,. Thus, the point source Op
+is distributed to the element node i by the value Qo (Xo). Equation (3.3.4) holds for
+any element, irrespective of the degree of the interpolation, the nature of the interpolation
+(i.e., Lagrange or Hermite polynomials), or the dimension (i.e., one-dimensional, two-
+dimensional, or three-dimensional) of the elements. For one-dimensional linear Lagrange
+interpolation functions, Eq. (3.3.4) yields
+fe=00(1 ~2). LE =0(7*)
+Note that ff + /§ = Qo. When =he/2, we have ff = ff = Qo/2, as expected.
+Remark 6, There are three sources of error that may contribute to the inaccuracy of the
+finite element solution of a problem:
+|. Domain approximation error, which is due to the approximation of the domain.
+2. Computational errors, which are due to inexact evaluation of the coefficients Kj, and
+ff, or are introduced owing to the finite arithmetic in a computer.
+3. Approximation error, which is due to approximation of the solution by piecewise
+polynomials.
+For the structure shown in Fig. 3.2.10, the geometry of the problem is exactly represented
+and the linear approximation is able to represent the exact solution at the nodes when a is a
+constant, ¢ = 0, and _f is arbitrary [see Reddy (1986), p. 403; also, see Sec. 14.5]. Therefore,
+the first and third type of errors are zero. The only error that can be introduced into the
+final numerical results is possibly due to the computer evaluation of the coefficients Ki
+and 7° and the solution of algebraic equations. However, in general, computational as well

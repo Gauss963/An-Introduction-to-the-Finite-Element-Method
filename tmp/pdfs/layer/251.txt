@@ -1,0 +1,36 @@
+2400 as inrRopuCTION To-THE FINITE ELEMENT METHOD
+2.05 dof
+isi & aor
+104
+054 do; do;
+0s, & a
+0.0
+054 0.0
+104
+05
+154
+2.0 T T T T VE 3
+00 02 04 06 08 10 00° 02 04 06 08 10
+Figure 5.2.5 Plots of the first derivatives, d@* /dX, of the Hermite cubic interpolations functions,
+The Hermite cubic interpolation functions (5.2.11) or (5.2.12) satisfy the following
+interpolations properties (see Figs. 5.2.4 and 5.2.5):
+P(e) = 1, OH (%)=0 G1)
+Per) = 1, Pie =O (A3)
+(-“4)| a iy (-#) =0 G2) (5.2.14a)
+dx} |, dx) |,
+dx) |, wept.
+These can be stated in compact form as (i, j = 1, 2)
+PAEV=Sj. OE )=0 D5 =I
+ia
+(B=) =0 (-)
+dx 5 dx
+where ¥; =0 and ¥) = hy are the local coordinates of nodes | and 2 of the element @° =
+(%e; Ye41). The finite element solution
+=i (5.2.14b)
+Ry
+Wy (2) = ATOT(X) + ASHS(X) + ASAE OX) + AGO4(x)
+is a linear combination of four terms, which is shown in Fig. 5.2.6 along with the actual
+function,
+It should be noted that the order of the interpolation functions derived above is the
+minimum required for the variational formulation (5.2.4). If a higher-order (i.e., higher
+than cubic) approximation of w is desired, we must either identify additional primary

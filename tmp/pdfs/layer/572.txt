@@ -1,0 +1,24 @@
+CHAPTER 9; INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CoNsIDERATIONS — 563
+(a)
+* Too small
+Too large
+(6)
+Too small
+©)
+Figure 9.4.1 Finite elements with unacceptable vertex angles: (a) linear quadrilateral elements; (b)
+linear triangular elements; and (c) quadratic triangular elements. The angles marked are
+either too small compared with 0° or too large compared with 180°.
+For higher-order Lagrange elements (also called the C° elements), the locations of the
+interior nodes contribute to the element distortion, and therefore they are constrained to
+lie within certain distance from the vertex nodes. For example, in the case of a quadratic
+element the midside node should be at a distance not less than one-fourth of the length of
+the side from the vertex nodes (see Fig. 9.4.2). When the midside node is located exactly
+at a distance of one fourth of the side length from a vertex, the element exhibits special
+properties (see Problem 9.19). Such elements, called guarter-point elements, are used in
+fracture mechanics problems to represent an inverse square-root singularity in the gradient
+of the solution at the nearest vertex node.
+9.4.3 Mesh Generation
+Generation of a finite element mesh for a given problem should follow the guidelines listed
+below:
+1. The mesh should represent the geometry of the computational domain and load repre-
+sentation accurately.

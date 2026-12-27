@@ -1,0 +1,10 @@
+of linear triangles. (b) Mesh of linear
+(@)
+YA
+#
+A
+ion in irregular domains using subroutine MESH2DG. («
+triangles. (d) Mesh of quadratic (nine-node) quadrilateral elements.
+{e)
+quadrilateral. (c) Mi
+Figure 13.4.2 Typical examples of

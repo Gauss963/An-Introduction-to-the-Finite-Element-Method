@@ -1,0 +1,44 @@
+104 anitropuctioy to THE FINITE ELEMENT METHOD
+The finite element method is a technique in which a given domain is represented as a
+collection of simple domains, called finite elements, so that it is possible to systematically
+construct the approximation functions needed in a variational or weighted-residual approx-
+imation of the solution of a problem over each element. Thus, the finite element method
+differs from the traditional Ritz, Galerkin, lea: uares, collocation, and other weighted-
+residual methods in the manner in which the approximation functions are constructed. But
+this difference is responsible for the following three basic features of the finite element
+method:
+1. Division of whole domain into subdomains that enable a systematic derivation of the
+approximation functions as well as representation of complex domains,
+%
+Derivation of approximation functions over each clement. The approximation functions
+are often algebraic polynomials that are derived using interpolation theory. However,
+approximation functions need not be polynomials (like in meshless form of the finite
+element method).
+Assembly of elements is based on continuity of the solution and balance of internal fluxes;
+the assemblage of elements results in a numerical analog of the mathematical model of
+the problem being analyzed.
+These three features, which constitute three major steps of the finite element formulation,
+are closely related. The geometry of the elements used to represent the domain of a problem
+should be such that the approximation functions can be uniquely derived. The approximation
+functions depend not only on the geometry but also on the number and location of points,
+called nodes, in the element and the quantities to be interpolated (e.g., solution, or solution
+and its derivatives). Once the approximation functions have been derived, the procedure to
+obtain algebraic relations among the unknown coefficients (which give the values of the
+dependent variable at the nodes) is exactly the same as that used in the Ritz and weighted-
+residual methods. Hence, a study of Chapter 2, especially the weak-form development and
+the Ritz method, makes the present study easier.
+The finite element method not only overcomes the shortcomings of the traditional
+variational methods, but it is also endowed with the features of an effective computational
+technique. The basic steps involved in the finite element analysis of a problem are given in
+Table 3.1.1.
+Inthe sections that follow, our objective is to introduce many fundamental ideas that form
+the basis of the finite element method, In doing so, we postpone some issues of practical
+and theoretical complexity to later sections of this chapter and to Chapters 4-14. The
+basic steps of a finite element analysis are introduced via a model second-order differential
+equation,
+3.2 BASIC STEPS OF FINITE ELEMENT ANALYSIS
+3.2.1 Model Boundary Value Problem
+Consider the problem of finding the function u(x) that satisfies the differential equation
+ce ee
+Pa ea
+0 for O<x<L G.2.1)

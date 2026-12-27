@@ -1,0 +1,24 @@
+506 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+(a) Find the component of the flux in the direction of the vector 41+ 3) at x=3 and
+y=2.
+(b) A point source of magnitude Qo is located at point (xo, yo) = (3, 2) inside the triangular
+element, Determine the contribution of the point source to the element source vector. Express
+your answer in terms of Qo.
+8.6 The nodal values of an clement in the finite element analysis of a field problem —V2u = fi
+are 1; = 389.79, uy = 337.19, and uj =395.08 (see Fig, P8.6). (a) Find the gradient of the
+solution, and (b) Determine where the 392 isoline intersects the boundary of the element in
+Fig, P8.6.
+Answer: Vy = 10.586; ~ 105.2.
+(3.5,1.5)
+lig
+Figure P8.6
+8.7 If the nodal values of the elements shown in Fig. P8.7 are u; =0.2645, u2=0.2172,
+and u;=0,1800 for the triangular element and w) 0.2173, 3 =0.1870, and uw =1y =
+0.2232 for the rectangular element, compute u, au/0x, and du/dy at the point (x, y) =
+(0.375, 0.375).
+Figure P8.7
+8.8 Compute the contribution of the pump 2 discharge to the nodes of element 43 in the groundwater
+flow problem of Example 8.5.4.
+8.9 Find the coefficient matrix associated with the Laplace operator when the rectangular element
+in Fig. P8.9(a) is divided into two triangles by joining node I to node 3 [see Fig. P8.9(b)].
+Compare the resulting matrix with that of the rectangular element in Eq. (8.2.54).

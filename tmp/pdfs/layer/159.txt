@@ -1,0 +1,31 @@
+CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT Mopets 147
+dz
+110
+dr
+dv = rdO-drsdz
+=)
+Figure 3.4.1 Volume element and computational domain of an axisymmetric problem.
+the radial coordinate r if the problem geometry and data are independent of z. Here, we
+consider a model second-order equation in a single variable and formulate its finite element
+model.
+Consider the differential equation [an analogue of (3.2.1)]
+15 [att] =r for Ri<r<Rp G4.1)
+vrdr dr
+where r is the radial coordinate, a and f are known functions of r, and u is the dependent
+variable, Such equations arise, for example, in connection with radial heat flow in a long
+circular cylinder of inner radius R; and outer radius Ro. The radially symmetric conditions
+require that both a = kr (k is the conductivity) and_f (internal heat generation) be functions
+of only r. Since the cylinder is long, the temperature distribution at any section along
+its length (except perhaps at the ends) is the same, and it is sufficient to consider any cross
+section away from the ends, i.e., the problem is reduced from a three-dimensional problem
+to a two-dimensional one. Since a and f are independent of the circumferential direction 0,
+the temperature distribution along any radial line is the same, reducing the two-dimensional
+problem to a one-dimensional one, as described by (3.4.1).
+3.4.2, Weak Form
+In developing the weak form of (3.4.1), we multiply it with a weight function w(r) and
+integrate over the volume of the cylinder of unit length (see Fig. 3.4.1)
+[[-t4 (ot _ flav
+ld ( du) _
+or dr “ar
+14 (att) - ‘| rdr (3.4.2)
+|raraoas

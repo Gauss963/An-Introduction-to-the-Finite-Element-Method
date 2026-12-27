@@ -1,0 +1,36 @@
+(CHAPTER 2) MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS — 43
+and u, = du/dx, uy = du/dy, and so on. The first variation of F is given by
+OF OF oF OF oF OF
+—Ju-+ —-3v-+ du, + dv, + ——Suy + Sv
+Ou av a ?
+1 y av, auy dv
+Itcan easily be verified that the laws of variation of sums, products, ratios, powers, and
+so forth are completely analogous to the corresponding laws of differentiation. For example,
+if Fy = F\(u) and Fy = F2(u), then
+6(F + Fy) = 6h £6Fy
+oF =
+SCF, Fy) = 6F Fy + 8a (2.3.5)
+3 z) _ OF, Fy — Fy, 6Fy
+Fy} rt
+SCF)" = nF" |3 Fy
+If G = G(u, vu, w) is function of several dependent variables #, v, and w (and possibly their
+derivatives), the total variation is the sum of the partial variations:
+8G =5, G +5, G +5yG (2.3.6)
+Furthermore, the variational operator can commute with differential and integral operators
+(as long as the coordinates x and y are the fixed coordinates):
+d d dv bo du
+y= Flee = a0 hu! =5 (#) (2.3.7a)
+b b
+sf u(x) dx = [ du(x) dx (2.3.7b)
+a @
+The first variation of a functional can now be computed readily. Consider the functional
+in Eq. (2.2.33). The first variation of /(w) is
+b b
+dT (u) =f Fesmu d= f SF (x, uu’) dx
+OF
+= Fj (Me +
+More specific functionals are considered in the next example.
+OF
+: ‘u) dx (2.3.8)
+du
+sy

@@ -1,0 +1,38 @@
+746 AN INTRODUCTION TO THE FINITE ELEMENT METHOD,
+Now consider a finite element discretization of the domain by N elements of equal
+length A. If uj, denotes the finite element solution in (14.5.1), we have, from (14.5.11),
+Huy) ft: y (a Va [ fd (4.5.12)
+Hy) = = ay a a Pad u x De
+h |, 2 aa a fi hd
+In the following paragraphs, we show that the energy / associated with the finite element
+solution approaches the true energy from aboye, and we then give an error estimate. We
+confine our discussion, for the sake of simplicity, to the second-order equation (m = 1).
+From (14.5.1 1) and (14.5.12), and
+we have
+by 1 2 d 2
+run) — 109 = f AG (3) ay (*) +2f(u—uy) | dx
+0 E F
+-{ a an). a (du)? d (du , /
+“So [2 \ax a Ades te (ae fee |
+ela (dun) du\* dud
+=f ea dx} 5 +a dx
+Hay | (du, du\? du du,
+[ 2 [( re ) +(#) - aie de | ax
+hay (duy  du\?
+=f 2(S-S) azo 14.5.13
+[ 2 (& ey ae ( )
+Thus,
+1 (uj) > Hu) (14.5.14)
+‘The equality holds only for « = 1». Equation (14.5.14) implies that the convergence of the
+energy of the finite element solution to the true energy is from above. Since the relation in
+(14.5.14) holds for any «),, the inequality also indicates that the true solution u minimizes
+the energy. A similar relation can be established for the fourth-order equation (m = 2).
+Now suppose that the finite element interpolation functions ®; (/ =1,2,..., M) are
+complete polynomials of degree k. Then the error in the energy norm can be shown to satisfy
+the inequality [see Reddy (1991), p. 401]
+He lm=lu— uy Imsch?, p=k+l—m>0 (14.5.15)
+where ¢ is a constant. This estimate implies that the error goes to zero as the pth power of
+has h is decreased (or the number of elements is increased). In other words, the logarithm
+of the error in the energy norm versus the logarithm of h is a straight line whose slope is
+k + 1—m. The greater the degree of the interpolation functions, the more rapid the rate of
+convergence. Note also that the error in the energy goes to zero at the rate of k + | —m:

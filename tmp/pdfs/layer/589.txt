@@ -1,0 +1,37 @@
+CHAPTER 10; FLOWS OF VISCOUS INCOMPRESSIBLE FLUIDS 581
+The problem described by weak forms (10.3.5)-(10.3.7) can be restated as a variational
+problem of finding (v,, v,, P) such that
+B,(w, Vv) + By(w, v) — By(w, P) = Iw)
+—Bp(ws,¥) =0
+(10.3.8)
+holds for all (w1, w2, w3) and t > 0. Here, we have used the notation
+Since w; are linearly independent of each other, the sum of the three equations in (10.3.5)—
+(10.3.7) is the same as the three individual equations. Thus, the bilinear forms B;(w, ¥).
+B,(w, v), By (w, P), and B,(w3, ¥), and the linear form /(w) are defined by
+B,(w, v) ={ pw'v dx
+2,
+By(w, ¥) =| (Dw)' C (Dy) dx
+9,
+B,(w, P) =[ (Di w)' P dx (10.3.10a)
+Q
+B,(w3, Vv) = [ (ws)! (Div) dx
+2
+tw) = f witdx+ f w'tds
+‘e r
+where
+a
+a 0 a
+oxy x 200
+p=|° ay]. D= 5 » C=n/}0 20 (10.3.106)
+aoa ay
+ay ax
+The transpose of a scalar (or 1 x | matrix) used in the Eq. (10.3.10a) may look a bit strange
+at the moment, but it is necessary to obtain the correct form of the finite element model, as
+will be seen shortly.
+10.3.2 Finite Element Model
+An examination of the weak form reveals that v, and v, are the primary variables that should
+be made continuous at interelement boundaries, while P is a nodal variable that need not
+be made continuous across the interelement boundaries. Therefore, the Lagrange family
+of finite elements can be used for (v,, vy, P). The weak form shows that the minimum
+continuity requirements on (v,, vy, P) are:
+(vy, vy) linear inx and y, — P constant

@@ -1,0 +1,31 @@
+202 aN inTRODUCTION To THE FINITE ELEMENT METHOD,
+Figure 4.6.5 Transformation of specified boundary conditions from a local coordinate system to the
+global coordinate system (for an inclined support).
+4.6.4 Constraint Equations: Penalty Approach
+It is not uncommon in structural systems to find that the displacement components at a
+point are related, For example, when the plane of a roller support is at an angle to the
+global coordinate system (see Fig. 4.6.5), the boundary conditions on displacements and
+forces at the roller are known only in terms of the normal (to the support) component of the
+displacement and the tangential component of the force
+w=0, Qf =O (4.6.31)
+where w* is the normal component of displacement and Q¢ is the tangential component of
+the force at node | of the element $2"; Qp is any specified tangential force. These conditions,
+when expressed in terms of the global components of displacements and forces by means
+of the transformation of the form (4.6.3) and (4.6.4), become
+ue
+Of = OF cosa t+ OSsina= Oy (4.6.32b)
+nat +45 cosa =O (4.6.32a)
+where (ui, 5) and (Q{, Q5) are the x and y components of the displacements and forces,
+respectively, at the support. Equations (4.6.32a) can be viewed as constraint equations
+among the global displacements, which have a companion relation among the associated
+forces, namely Eq. (4.6.32), Here, we present the penalty function method through which
+constraint equations of the type in (4.6.32a) and (4.6.32) can be included in the finite
+element equations.
+The penalty function method allows us to reformulate a problem with constraints as
+one without constraints. The basic idea of the method can be described by considering an
+algebraic constrained problem:
+minimize the function f (x.y) subject to the constraint G(x, y)=0
+In the Lagrange multiplier method the problem is reformulated as one of determining
+the stationary (or critical) points of the modified function F(x. y),
+y= flee y) +4GG, ¥) (4.6.33)
+Fi teey

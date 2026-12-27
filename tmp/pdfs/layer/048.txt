@@ -1,0 +1,45 @@
+36 ANINTRODUCTION To THE FINITE ELEMENT METHOD
+Boundary and Initial Value Problems. Unsteady Heat Transfer in a Rod: Find u(x,t)
+that satisfies the partial differential equation and initial and boundary conditions:
+a ou ou ‘ i
+—5-(a—)+e—=fts.t) for O<x<Lh, O<t<T (2.2. 18a)
+ax \ ax or
+d
+u(0, 1) =dolt), (aa) =qolt), u(x, 0)=up(x) (2.2.18)
+aX yt
+Unsteady Motion of a Membrane: Find u(x, y,t) that satisfies the partial differential
+equation and initial and boundary conditions:
+Bat) 42 my) + We _ fecyt) in @, 0<r<T 22190)
+ax Bers Dy ae Pap = xy, m2, O<t< (2.2.194,
+. au au
+u=uo(t) onl, ay 5—Ny + ay—ny ) =qo(t) on Py (2.2.19b)
+ax ay
+u(x. y.0)=do, u(x, y, 0) = 09 (2.2.19¢)
+where the superposed dot indicates a derivative with respect to time f.
+Eigenvalue Problems. Axial Vibrations of a Bar: Find u(x) and 2. that satisfy the differ-
+ential equation and boundary conditions:
+-4 (att —A=0 for O<e<L (2.2.20a)
+dx \“ax
+A
+u(0)=0, («#) =0 (2.2.20)
+dx} 4
+Transverse Vibrations of a Membrane: Find u(x, y) and a that satisfy the partial differential
+equation and boundary conditions:
+a ( au), 0 au F .
+~|—(a—)+—(a—)]-ru=0 ing (2.2.21a)
+ax lax) ay ay
+au au r
+u=O0onT,, (ain. +—ny ) =OonTy (2.2.21b)
+ax ay
+The values of 4 are called eigenvalues, and the associated functions u are called eigen-
+functions.
+The set of specified functions and parameters (e.g., a, b,c, , f, Uo, do, Gos vo. and so
+on) are called the data of the problem. Differential equations in which the right-hand side
+f is zero are called homogeneous differential equations, and boundary (initial) conditions
+in which the specified data is zero are called homogeneous boundary (initial) conditions.
+The exact solution of a differential equation is the function that identically satisfies the
+differential equation at every point of the domain and for all times ¢ > 0, and satisfies the
+specified boundary and/or initial conditions.
+2.2.3 Integral Identities
+Integration by parts is frequently used in the integral formulation of differential equations.
+In two- and three-dimensional cases, integration by parts is carried out with the help of

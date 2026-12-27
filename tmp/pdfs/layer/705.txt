@@ -1,0 +1,6 @@
+699
+Yi
+yy
+CHAPTER 13: COMPUTER IMPLEMENTATION OF 2-D, PROBLEMS
+The next example deals with plane elasticity problem of Examples 11.7.2 and 11.7.3.
+yy

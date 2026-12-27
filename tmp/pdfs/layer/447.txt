@@ -1,0 +1,41 @@
+CHAPTER 8; SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 437
+Element Global =» Local (element)
+3 numbers
+Global node. ~~ 5 Ku KN
+/ Ky Kb
+(a) i Ky Kis
+‘ tg, 2
+4 Ki
+SP Ky : +K i
+Element node} Ko K+ KR
+numbers Side 7 ~, Wis 0
+Kis 0
+‘ 1
+Kis Kis
+Ky xi,
+2
+(b) Kus wie
+Kis Kin + Ks
+Kos 0
+Ke 0
+Figure 8.2.17 Assembly of finite clement coefficient matrices using the correspondence between
+global and element nodes (one unknown per node): (a) assembly of two elements;
+and (b) assembly of several elements. Single primary degree of freedom per node is
+assumed.
+where s is the local coordinate with its origin at global node 2 and A is the length of the
+side 2-3 (or side 2). Similarly, the finite element solution along the same line but from
+element 2 is
+28
+us) =uy (: a) + uaF
+Since u} =u} and 1} = ul, it follows that u),(s) =u; (s) for every value of s along the
+interface of the two elements.
+Next we use the balance of secondary variables. At the interface between the two
+elements, the flux from the two elements should be equal in magnitude and opposite in
+sign. For the two elements in Fig. 8.2.17(a), the interface is along the side connecting
+global nodes 2 and 3. Hence, the internal flux gq, on side 2-3 of element | should balance
+the flux q? on side 4-1 of element 2 (recall the sign convention on qj):
+(4h)2-3=(@a)aa Of (n)o-s= (Ge) 1-4 (8.2.61)
+In the finite element method we impose the above relation in a weighted integral sense:
+fav asa f anw? ds, [aw as=— f an] ds (8.2.62a)
+hy Nis thy Wi,
+ia

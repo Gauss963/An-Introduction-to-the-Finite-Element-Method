@@ -1,0 +1,31 @@
+Chapter 2
+MATHEMATICAL
+PRELIMINARIES, INTEGRAL
+FORMULATIONS, AND
+VARIATIONAL METHODS
+2.1 GENERAL INTRODUCTION
+2.1.1 Variational Principles and Methods
+This chapter is devoted to a review of some mathematical preliminaries that proye to be
+useful in the sequel and to a study of integral formulations and more commonly used
+variational methods such as the Ritz, Galerkin, collocation, and least-squares methods.
+Since the finite element method can be viewed as an elementwise application of a variational
+method (see Section 1.4), it is useful to learn how variational methods work. We begin with
+a discussion of the general meaning of the phrases “variational methods” and “variational
+formulations” used in the context of finite element formulations.
+The phrase “direct variational methods” refers to methods that make use of variational
+principles, such as the principles of virtual work and the principle of minimum total potential
+energy in solid and structural mechanics, to determine approximate solutions of problems
+[see Oden and Reddy (1983) and Reddy (2002)]. In the classical sense, a variational prin-
+ciple has to do with finding the extremum (i.e., minimum or maximum) or stationary values
+of a functional with respect to the variables of the problem. The functional includes all the
+intrinsic features of the problem, such as the governing equations, boundary and/or initial
+conditions, and constraint conditions, if any. In solid and structural mechanics problems,
+the functional represents the total energy of the system, and in other problems, it is simply
+an integral representation of the governing equations.
+Variational principles have always played an important role in mechanics (see the ref-
+erences at the end of the chapter). First, many problems of mechanics are posed in terms of
+finding the extremum (i.e., minima or maxima) and thus, by their nature, can be formulated
+in terms of variational statements. Second, there are problems that can be formulated by
+other means, such as the conservation laws (as illustrated in Chapter 1), but these can also
+be formulated by means of variational principles. Third, variational formulations form a
+powerful basis for obtaining approximate solutions to practical problems, many of which

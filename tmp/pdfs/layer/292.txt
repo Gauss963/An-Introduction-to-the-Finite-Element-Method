@@ -1,0 +1,8 @@
+CHAPTER 5; BEAMS ANDTRAMES 281
+5.5 SUMMARY
+In this chapter, finite element models of the classical (i.¢., Euler-Bernoulli) and Timoshenko
+beam theories have been developed. The classical beam theory is governed by a fourth-order
+differential equation and therefore results in a weak form whose primary variables contain
+the transverse deflection and its first derivative. Therefore, Hermite interpolation of the
+transverse deflection is required in order to impose the continuity of the deflection and its
+derivative at the nodes between elements. In the case of the Timoshenko beam theory, there

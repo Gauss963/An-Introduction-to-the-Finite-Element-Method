@@ -1,0 +1,38 @@
+(CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT Mopets 115
+aa) = ef + eke
+= HYG) + We)
+Truc solution, 1x)
+ux)
+uy Wi)
+T— WSU (x)
+(a) (b)
+Figure 3.2.4 (a) Linear interpolation functions. (b) Linear finite element approximation,
+where x} =x, and x5 = x, [see Eq. (3.2.15)]. The functions yf are shown in Fig. 3.2.4(a) and
+uj, (x) is shown in Fig. 3.2.4(b). Although properties (3.2.18a) and (3.2.18b) are verified for
+the linear Lagrange interpolation functions, they hold for Lagrange interpolation functions
+of all degrees,
+The element interpolation functions Wy in (3.2.17) were derived in terms of the global
+coordinate x [i.¢., the coordinate appearing in the governing differential equation (3.2.1)],
+but they are defined only on the element domain Q, = (x,,.x,). If we choose to ex-
+press them in terms of a coordinate x (convenient in evaluating integrals of y°), with
+the origin fixed at node | of the element Q,, the functions we of (3.2.17) in terms of
+¥ are
+(3.2.19)
+The coordinate x is termed the local or element coordinate [see Fig, 3.2.3(a)].
+The interpolation functions wf are derived systematically: Starting with an assumed
+degree of a complete algebraic polynomial for the primary variable w and determining
+the coefficients cf of the polynomial in terms of the values uf of the primary variable uw
+at the element nodes, the primary variable is finally expressed as a linear combination of
+approximation functions yf (x) and the nodal values u°, which are called the element nodal
+degrees of freedom. The key point in this procedure is the selection of the number and the
+location of nodes in the element so that the geometry of the element is uniquely defined and
+interelement continuity may be easily imposed. The number of nodes must be sufficient to
+allow the rewriting of the coefficients in the assumed polynomial in terms of the primary
+variables. Fora linear polynomial approximation, two nodes with one primary variable per
+node are sufficient to rewrite the polynomial in terms of the values of the primary variable
+at the two nodes and also define the geometry of the element, provided the two nodes are
+the end points of the element.
+The degree (or order) of the polynomial approximation can be increased to improve the
+accuracy (see Fig. 3.2.5). To illustrate the derivation of the interpolation functions of higher
+order, we consider the quadratic approximation of u(x)
+ui(xy=ef tegx tex

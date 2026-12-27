@@ -1,0 +1,21 @@
+CHAPTER 14) PRELUDE TO ADVANCED Topics, 749
+Much of the discussion presented in this section can be carried over to curved elements
+and two-dimensional elements. When the former, i.e., elements with nonstraight sides, are
+involved, the error estimate also depends on the Jacobian of the transformation. Because of
+the introductory nature of the present study, these topics are not discussed here. Interested
+readers can consult Wait and Mitchell (1985), Oden and Reddy (1982), Strang and Fix
+(1973), and Reddy (1991).
+As noted earlier, in the case of both second- and fourth-order equations in a single
+unknown and with constant coefficients a and b, the finite element solutions of the equations
+d
+-< («*) =f(x) (14.5.28)
+& (ad
+a (oZ) = fx) (14.5.29)
+coincide with the exact solutions at the nodes. The proof is presented below for the second-
+order equation.
+Consider the equation
+2
+wie ey for 0<x <L (14.5.30)
+dx?
+with
+u(0)=0, u(L)=0 (14.5.31)

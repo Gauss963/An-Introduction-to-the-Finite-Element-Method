@@ -1,0 +1,19 @@
+572. AN INTRODUCTION 10 THE FINITE ELEMENT METHOD.
+5em
+Figure P9.9
+Square element
+Equally spaced
+nodes, except
+for these nodes
+Figure P9.10 Figure P9.12
+9.11 Using the Gauss-Legendre quadrature, determine the contribution of a constant distributed
+source to nodal points of the four-node finite element in Fig, P9.9.
+9.12. Fora 12-node serendipity (cubic) element, as illustrated in Fig, P9.12, show that the Jacobian
+J=Sy, is
+J =0.4375 + 0.84375(b — a) +.0.5625n — 0.84375(b — a)n
++ 1.1255 ~ 0.5625(a + b)E — 1.125n& +0.5625(a + b)nE
++ 1.68758? — 2.53125(b — a)E? — 1.68758? + 2.53125(b — ang?
+What can you conclude from the requirement J ~ 0?
+9.13 Determine the Jacobian of the eight-node rectangular element of Fig. P9.13 in terms of the
+parameter a.
+Figure P9.13

@@ -1,0 +1,40 @@
+CHAPTER & SINGLE: VARIABLE PROBLEMS IN-TWO DIMENSIONS — 493
+which, when expanded, results in an Nth-degree polynomial in A. The N roots 2; (j=
+1, 2,..., N) of this polynomial give the first V eigenvalues of the discretized system (the
+continuous system, in general, has an infinite number of eigenvalues). There exist standard
+eigenvalue routines to solve (8.6.8), which give N eigenvalues and eigenvectors.
+Transient Analysis
+Note that the form of (8.6.6d) is the same as the parabolic equation discussed in Section 6.2
+[see Eq. (6.2.21a)]. Whether a problem is one-dimensional, two-dimensional, or three-
+dimensional, the form of the semidiscrete finite element model is the same. Therefore, the
+time approximation schemes discussed in Section 6.2 for parabolic equations can be readily
+applied.
+Using the w-family of approximation
+{ela = tas FANG — afi}, Fel@ouil Osa <1) (8.6.9)
+we can transform the ordinary differential equations (8.6.6) into a set of algebraic equations
+at time fo413
+[Reiter =P dsc (8.6.10a)
+where
+[Kou = [M1 + ail K Jog
+{FP} = Atlat F414 + (1 — a) (F},) + (LM = a K Lette) (8.6.10b)
+a;=aAt, ay=(l—a@)At
+Equation (8.6.10a), after assembly and imposition of boundary conditions, is solved at each
+time step for the nodal values w; at time 1,4) =(s + 1) At. At time ¢=0 (i.e., s =0), the
+right-hand side of (8.6.10a) is computed using the initial values {u}o; the vector {/°}, which
+is the sum of the source vector {f} and internal flux vector {Q}, is always known for both
+times f, and f,1, at all nodes at which the solution is unknown [because f(x, t) is a known
+function of time and the sum of Q* at these nodes is zero].
+It should be recalled from Section 6.2 that, for different values of @, we obtain the
+following well-known time approximation schemes [see Eq. (6.2.20)|:
+2
+the forward difference scheme (conditionally stable); O( At)
+the Crank-Nicolson scheme (unconditionally stable); O(A1)?
+the Galerkin scheme (unconditionally stable); O(At)?
+win N=
+the backward difference scheme (unconditionally stable); O(Ar)
+For the forward difference scheme the stability requirement is
+2 1
+At < Ata =->— >, > = 8.6.11
+A= tae’ <3 GNy
+where Amax is the largest eigenvalue of the finite element equations (8.6.8).
+We consider examples of an eigenvalue problem and a time-dependent problem next.

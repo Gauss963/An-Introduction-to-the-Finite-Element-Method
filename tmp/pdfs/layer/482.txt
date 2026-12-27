@@ -1,0 +1,44 @@
+472 ax wrropuctioy ro THE FINITE ELEMENT METHOD
+anics
+Fluid Mech:
+8.5.2
+ic
+ideal flu
+sible if
+ideal fluid. An
+ible. A fluid is said to be incompres:
+ui
+ic
+g
++
+3
+BS
+z
+a3
+ge
+ze
+ast
+52
+x
+g
+= &
+2:
+:
+z3
+3
+o
+ae
+zs
+3
+5B
+2
+3%
+a
+es
+=.
+t)
+Vev
+1L.e., p is constant
+the volume change is zero, (
+(8.5.33)
+=0

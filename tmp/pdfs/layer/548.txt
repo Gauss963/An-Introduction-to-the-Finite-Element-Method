@@ -1,0 +1,19 @@
+CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS 539
+Figure 9.2.9 Graphical representation of the interpolation functions associated with nodes | and 2 of
+the eight-node serendipity element (see Fig. 9.2.8).
+! 4 9 .
+Ye = gO + 1049? 4979 Yo= go E90 — 38)
+9 :
+Ya = 551+ yl ~ 890438),
+l
+Ya = gpl +0 + 1-104 9 +)] 9.2.33)
+9.2.4 Hermite Cubic Interpolation Functions
+In the above discussion, we developed only the Lagrange interpolation functions for tri-
+angular and rectangular elements. The Hermite family of interpolation functions (which
+interpolate the function and its derivatives) were not discussed. We recall that such func-
+tions are required in the finite element formulation of fourth-order (or higher-order) differ-
+ential equations (e.g., the Euler-Bernoulli beam theory of Chapter 4 and the classical or
+Kirchhoff plate theory of Chapter 12). For the sake of completeness, while not presenting
+the details of the derivation, the Hermite cubic interpolation functions for two rectangu-
+lar elements are summarized in Table 9.2.1. The first one is based on the interpolation of
+(uw, du/dx, Iu/dy, O°u/Axdy) at each node, and the second one is based on the interpolation

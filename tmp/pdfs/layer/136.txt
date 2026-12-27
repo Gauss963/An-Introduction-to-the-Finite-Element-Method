@@ -1,0 +1,30 @@
+124 aN NrRopucTION To THE FINITE ELEMENT METHOD
+=e 3 ete = Ki
+t 4 =)\(4
+S Bail oe ne) (FE
+0 Nae he) Nhe
+F E 3
++ te [ae (: - i) [«
+Ta 2
+= ah + qs cehe
+and so on. Similarly,
+\
+rey z ¥ __4
+f= foals (: ~#y sie ag
+SS = ff (by symmetry)
+Thus, the element coefficient matrix and source vector for a quadratic element are
+7-3 i .f)* 27
+. de CeNe
+ey - a hele 3.23
+(kJ=3, [8 16 -8{+5] 2 16 2 (3.2374)
+a -l 2 4
+ch 1
+ifm te 4 (3.2.37b)
+1
+Note that, for quadratic elements, the total value of the source f,4. is not distributed
+equally between the three nodes. The distribution is not equivalent to that of two linear ele-
+ments of length th,. The computation of f should be based on the interpolation functions
+of that element. The sum of fi’ for any element should always be equal to the integral of
+f (x) over the element:
+. f= * pGpae (3.2.38)
+i=] Xa

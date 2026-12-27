@@ -1,0 +1,40 @@
+CHAPTER 13: COMPUTER IMPLEMENTATION OF 2D PROBLEMS 669.
+CONCTVTY: Subroutine called from the mesh generator MESH2DG.
+DATAECHO:; Subroutine to echo the input data to the program (to facilitate the user
+to check the input data).
+EGNBNDRY: Subroutine to impose specified homogeneous (essential and mixed)
+boundary conditions on the primary variables when an eigenvalue problem is solved.
+EGNSOLVR: Subroutine to determine eigenvalues and eigenvectors,
+ELKMFRCT: Subroutine to compute the element matrices [K], [M], and {F'} for
+various field problems when rectangular elements are used.
+ELKMFTRE: Subroutine to compute the element matrices [K], [M], and {F} for
+various field problems when triangular elements are used.
+EQNSOLYR: Subroutine to solve a banded, symmetric system of algebraic equations
+using the Gauss elimination method.
+INVERSE: Subroutine to invert a 3 x 3 matrix explicitly.
+JACOBI: Subroutine called inside EGNSOLVR.
+MESH2DG: Subroutine to generate mesh for nonrectangular domains.
+MESH2DR: Subroutine to generate mesh for rectangular domains only.
+POSTPROC: Subroutine to postcompute the solution, gradient of solution, and stresses
+for various field problems.
+QUADRTRE: Subroutine to generate the quadrature points and weights for triangular
+elements.
+SHAPERCT: Subroutine to compute the shape (interpolation) functions for linear and
+quadratic (eight- and nine-node) rectangular elements.
+SHAPETRI: Subroutine to compute the shape (interpolation) functions for linear and
+quadratic triangular elements.
+TEMPORAL: Subroutine to compute the equivalent coefficient matrices and column
+vectors for parabolic and hyperbolic equations when time-dependent analysis is carried
+(matrices of fully discretized system).
+13.2 PREPROCESSOR
+In the preprocessor unit, the program MESH2DR is used to generate triangular- and
+rectangular-element meshes of rectangular domains. The subroutine requires minimal input
+but is not general enough to generate finite element meshes of arbitrary domains. The sub-
+routine MESH2DG is more general and can be used to generate meshes for nonrectangular
+domains. Of course, we can use any other mesh generation program in place of MESH2DR
+or MESH2DG. The subroutines MESH2DR and MESH2DG generate the connectivity
+matrix (array NOD) and the global coordinates of the nodes (array GLXY). When the mesh
+generators cannot be used, the mesh information should be read in.
+13.3 ELEMENT COMPUTATIONS (PROCESSOR)
+The two-dimensional problems of interest in this book require the evaluation of element
+matrices that involve products of interpolation functions and their derivatives with respect

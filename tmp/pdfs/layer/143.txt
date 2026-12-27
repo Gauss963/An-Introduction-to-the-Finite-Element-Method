@@ -1,0 +1,41 @@
+CHAPTER 3; SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MopELS 131.
+The other equations remain unchanged, except for renaming of the primary variables. The
+assembled equations are
+Ki 0 6K OO on Q}
+0 Kj, KL 0 Uy heal 4 OF
+kh RK KR | Jal) A+ Aner O+ O} + 3
+0 0 K3, Ki) Ua
+(3.2.53)
+where K = K}, + K}, + K3,.Note thatall f* are zero for the problem in Fig. 3.2.10 because
+there is no distributed axial force (f =0 for all elements).
+The coefficients of the assembled matrix can be obtained directly. We note that the
+global coefficient K;; is a physical property of the system, relating global node / to global
+node J. For axial deformation of bars, K;; denotes the force required at node / to induce a
+unit displacement at node J, while the displacements at all other nodes are zero, Therefore,
+K 7, is equal to the sum of all Kf, for which i corresponds to / and j corresponds to J, and
+i and j are the local nodes of the element Q,. Thus, if we have a correspondence between
+element node numbers and global node numbers, then the assembled global coefficients can
+readily be written in terms of the element coefficients. The correspondence can be expressed
+through a matrix | B|, called the connectivity matrix, whose coefficient bj; has the following
+meaning: ;; is the global node number corresponding to the jth node of element 7. For
+example, for the structure shown in Fig. 3.2.10, the matrix [B] is of order 3 x 2 (3 elements
+and 2 nodes per element):
+13
+faj=]2 3
+3 4
+This array can be used in a variety of ways—not only for assembly, but also in the com-
+puter implementation of finite element computations. The matrix [B] is used to assemble
+coefficient matrices as follows:
+K{,=Ky, because local node | of element | corresponds to global node 1.
+Kis = Kj 3 because local nodes | and 2 of element | correspond to global nodes |
+and 3, respectively
+and so on, When more than one element is connected at a global node, the element coeffi-
+cients are to be added. For example, global node 3 appears in all three rows (i.e., elements)
+of the matrix [|B], implying that all three elements are connected to a global node 3. More
+specifically, it indicates that node 2 of element 1, node 2 of element 2, and node 1 of element
+3 are the same as global node 3. Hence,
+Kj + Kh + Kj = Kas
+Assembly by hand can be carried out by examining the finite element mesh of the
+problem. For the mesh shown in Fig. 3.2.10, we have
+Ko; =K?, because global node 2 is the same as node | and global
+node 3 is the same as node 2 of element 2.

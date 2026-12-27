@@ -1,0 +1,41 @@
+CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MopEts 143
+as approximation errors exist even in one-dimensional problems. Additional discussion of
+the errors in the finite element approximation can be found in Oden and Carey (1983) and
+Reddy (1986); also, see Sec, 14.5.
+Remark 7. The approach used in matrix methods of structural analysis to solve the problem
+in Fig. 3.2.10 is not much different than that presented here. The difference lies only in
+the derivation of the element equations (3.2.39) for the case ¢, =0. In matrix methods of
+structural analysis, the element equations are obtained directly from the definitions of stress
+and strain and their relationship. For example, consider the free-body diagram of a bar
+element [see Fig, 3.2.3(b)]. From a course on mechanics of deformable solids, we have
+strain, € = elongation/original length
+stress, ¢ = Young’s modulus x strain
+load, P = stress x area of cross section
+The strain defined above is the average (or engineering) strain. Mathematically, strain for
+one-dimensional problems is defined as « =du/dx, u being displacement, which includes
+rigid body motion as well as elongation of the bar. Hence, the compressive force at the left
+end of the bar element is
+ous AcBe .
+Pe = Avot = Ap Bot = Ay Be? = Pee ye — 8)
+he Ne -
+where E, is Young’s modulus of the bar element. Similarly, the force at the right end is
+e Ache, ee
+Pf = cs (u§ — U4)
+In matrix form, these relations can be expressed as
+Ache | J 4 a yi (3.5a)
+ae {-1 1] Jus {> |e
+which is the same as (3.2.39) obtained for a linear finite element with a. = A, E,.c, = 0, and
+Pf = Of + ff, Note that in deriving the element equations, we have used knowledge of the
+mechanics of materials and the assumption that the strain is constant (or the displacement is
+linear) over the length of the element. Ifa higher-order representation of the displacement is
+required, we cannot write the force-displacement relations (3.3.5a) directly, i-e., the element
+equations of a quadratic finite elements cannot be derived using the arguments presented
+aboye.
+A similar approach can be used to develop the relations between the temperatures and
+heats at the ends of an insulated fin. From a course on basic heat transfer, we have
+temperature gradient = difference in temperature/length
+heat flux, ¢ = conductivity x (—temperature gradient)
+heat, Q = heat flux x area of cross section
+Then, if the temperature is assumed to vary linearly between the ends of the fin and there
+is no internal heat generation, the heat input at the left end of the fin is
+G = Agi = Ak.

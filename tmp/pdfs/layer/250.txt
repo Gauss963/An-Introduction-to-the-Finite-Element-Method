@@ -1,0 +1,31 @@
+CHAPTER 5: BEAMS AND FRAMES 239
+H@ 30),
+ai
+a) 4)
+i
+A,
+Figure 5.2.4 Hermite cubic interpolations functions used in the Euler—Bernoulli beam element.
+interpolation of w, although it meets the continuity requirement for w, is not admissible in
+the finite element approximation of the Euler-Bernoulli beam theory.
+‘The interpolation functions @f can be expressed in terms of the local coordinate «=
+X= Xe!
+7 ey? 2 x
+FA2 ae! eu
+‘The first, second, and third derivatives of $f with respect to ¥ are
+dpe 6% E\ dds (; 2 2
+pid ay | Pia bef ay ye 5.2.13
+dk he Pal *) dk 3G) 4a, Baise
+(5.2.12)
+doy dd} OE, 3 2
+de d&g he ye “Ne
+aor 6 E
+<1 ~~~ (1-2—}), (5.2.13)
+dx af zy .
+Po Fd _ 6 (, 4% $, ao
+ax de X a he
+Go 12 Po 6
+de nS de 2
+Bos 12 dof 6
+d=, a5 5.2.13¢
+@ we de ata
+Plots of d@? /dx are shown in Fig. 5.2.5.

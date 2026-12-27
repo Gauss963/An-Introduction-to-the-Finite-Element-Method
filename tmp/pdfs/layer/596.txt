@@ -1,0 +1,37 @@
+588 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+10.4.5 Time Approximation
+For the unsteady case, Eqs. (10.3.15) and (10.4.27) are further approximated using a time
+approximation scheme. Equations (10.3.15) and (10.4.27) are of the form [see (6.2.21a)]
+MA+KA=F (10.4.29)
+where {A} denotes the vector of nodal velocities and pressure in the velocity-pressure formu-
+lation and only velocities in the penalty formulation. Using the a-family of approximation
+we reduce Eq. (10.4.27) (with K = K, + K,) to [see Eqs. (6.2.21a)-(6.2.24b)],
+Kau = KA, + Bist (10.4.30)
+where
+K=M+aK,1, K,=M-—a@K, (10.4.31)
+Boot Qui +@F,, a=aAt, a=(1—a)Ar (0.4.32)
+where M and K for the penalty model are defined in Eqs. (10.4.28).
+10.5 COMPUTATIONAL ASPECTS
+10.5.1 Properties of the Matrix Equations
+Some of the properties of the matrix equations in (10.3.15) and (10.4.27) are listed below.
+1, The matrix equations (10.3.15) and (10.4.27) represent discrete analogs of conservation
+of mass and momentum. An inspection of the structure of the individual matrices shows
+that M and K are symmetric.
+2. A negative aspect of the mixed finite element model is the presence of zeroes on the
+matrix diagonals corresponding to the pressure variables [see Eq. (10.3.15)]. Direct
+equation-solving methods must use some type of pivoting strategy, while the use of
+iterative solvers is severely handicapped by poor convergence behavior.
+3. The computer implementation of the mixed model is somewhat complicated by the fact
+that the element contains variable degrees of freedom, e.g., in the quadratic approximation
+of the velocity field and bilinear continuous approximation of the pressure, the element
+has three degrees of freedom (v,, vy, P) at the corner nodes and two degrees of freedom
+(Uy, vy) at the interior and midside nodes. This complicates the calculation of element
+matrices as well as the assembly of element equations,
+4. Equations (10.3.15) and (10.4.27) represent a set of ordinary differential equations in
+time. The fact that the pressure does not appear explicitly in the continuity equation
+makes the system time-singular in pressure and precludes the use of purely explicit
+time-integration methods.
+5. The choice of the penalty parameter is largely dictated by the ratio of the magnitude of
+penalty terms to the viscous terms, the mesh, and the precision of the computer. Generally,
+a value of y = 10" to 10!?j2, where jc denotes the viscosity, gives good results, It is
+found that the pressure is more sensitive to the value of y than the velocity field.

@@ -1,0 +1,17 @@
+CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING ConsiDERATIONS 535
+Figure 9.2.7 Geometric variation of the Lagrange interpolation functions at nodes 1, 2, and 5 (see
+Fig. 9.2.6) of the nine-node quadratic element,
+Linear (p = 1)
+fe feb sal
+We Wea x bob
+(9.2.22)
+x y xy
+(: ” *) 2
+Quadratic (p = 2)
+(x= 34) @ =a) ) ((y—) 0-2)
+Cia we
+Cn a xOe—ay ym
+ids aie, pee we (9.2.23)
+Ws Wo Wo fa(je~a) a
+x(x — ja) yQy — b/2)
+a(3a) 3h

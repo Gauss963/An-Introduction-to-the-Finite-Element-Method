@@ -1,0 +1,44 @@
+98 — aNunrRODUCTION To THE FINTTE ELEMENT METHOD
+essential boundary conditions. The elements are connected together by imposing the
+continuity of the dependent variables across the interelement boundaries.
+The remaining chapters of this book are devoted to the introduction of the finite element
+method and its use in the analysis of several model differential equations representing
+mathematical models for many physical processes.
+PROBLEMS
+In Problems 2.1-2.5, construct the weak forms and, whenever possible, quadratic functionals.
+2.1 A nonlinear equation:
+ax “ae
+(“ar)
+a
+dx
+2.2 The Euler-Bernoulli-von Kérmén nonlinear theory of beams:
+d du 1 (dw)*
+— an | eg 1 foe =f for O<x<k
+dx a(t +3 () || F toe Gree
+@ (ew ad [dw [du 1 (aw :
+a Se Pala la eee kul a
+ae eae) dx |" dx | dx $2 ae w
+ii ay
+w=w=0 at x=0, Lb: (*)| (a) =M
+=o a Phy
+dx
+where EA, E1, f, and q are functions of x, and Mg is a constant. Here u denotes the axial
+displacement and w the transverse deflection of the beam.
+d
+@ (wR )+r=0 for O<x<L
+=0 wh=Vv2
+=)
+2.3 A second-order equation:
+a Ou
+matt
+ax ( Max
+where aij =a); (i, j= 1,2) and / are given functions of position (x, y) in a two-dimensional
+domain , and up and f are known functions on portions P; and I’) of the boundary P:
+Ty +h=r,
+2.4 Navier-Stokes equations for two-dimensional flow of viscous, incompressible fluids:
+au tyilt Lap se Pu 43
+w— +0 v vies
+ax "3 E ax?" ay?
+u av ap Pu Py
+wpe tegen (FE 4 :) in 2 ()
+ay ie

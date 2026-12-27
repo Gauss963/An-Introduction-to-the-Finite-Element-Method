@@ -1,0 +1,41 @@
+532) aN INTRODUCTION TO THE FINITE ELEMENT METHOD
+where m,n, and p are arbitrary (positive) integers, A is the area of the domain of integration,
+and m! denotes the factorial of m (0! = 1). Of course, we should transform the integrals
+from the x and y coordinates to L; coordinates using the transformation,
+Vib y= Doves (9.2.19)
+ist
+where (x;, yy) are the global coordinates of the ith node of the element.
+9.2.2. Rectangular Elements
+Analogous to the Lagrange family of triangular elements (see Fig. 9.2.1), the Lagrange
+family of rectangular elements can be developed from a rectangular array as shown in
+Fig. 9.2.5. Since a linear rectangular element has four corners (hence, four nodes), the
+polynomial should have the first four terms 1, x, y, and xy (which form a parallelogram in
+Pascal’s triangle and a rectangle in the array given in Fig. 9.2.5). The coordinates (x, y) are
+usually taken to be the element (i.e., local) coordinates. In general, a pth-order Lagrange
+rectangular element has n nodes, with
+n=(pt+lP (p=0,1,...)
+and the associated polynomial contains the terms from the pth parallelogram or the pth
+rectangle in Fig. 9.2.5. When p=0, it is understood (as in triangular elements) that the
+node is at the center of the element (i.e., the variable is a constant on the entire element).
+‘The Lagrange quadratic rectangular element has nine nodes, and the associated polynomial
+is given by
+u(x, y) = a) + agx +a3y + agxy + asx? + ay"
+ak ax?y + agxy? + yxy? (9.2.20a)
+ou 3 ¥
+ox = a) + gy + 25x + 2azxy + dgy” + 2agxy*
+é
+a 2
+os = a3 +agx + 2agy + 47x? + 2agxy + 2aox2y (9.2.20b)
+iy
+The polynomial contains the complete polynomial of the second degree plus the third-
+degree terms x*y and xy? and also the x?y? term. Four of the nine nodes are placed
+at the four corners, four at the midpoints of the sides, and one at the center of the ele-
+ment. The polynomial is uniquely determined by specifying its values at each of the nine
+nodes. Moreover, along the sides of the element, the polynomial is quadratic (with three
+terms—as can be seen by setting y =0) and is determined by its values at the three nodes
+on that side, If two rectangular elements share a side and the polynomial is required to
+have the same values from both elements at the three nodes of the elements, then w is
+uniquely defined along the entire side (shared by the two elements). Note that the nor-
+mal derivatives of u approximated by the quadratic Lagrange polynomials is quadratic in
+the tangential direction and linear in the normal direction (ic., du/@x is quadratic in y
+and linear in x, and @u/@y is quadratic in x and linear in y). Plots of yr, yy, and Ws

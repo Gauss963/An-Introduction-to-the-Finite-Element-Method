@@ -1,0 +1,45 @@
+486 AN NrRODUCTION TO THE FINITE ELEMENT METHOD
+three-dimensional equations of stress equilibrium in Eq, (2.3.52):
+Dorr Vy. AO:
+=0
+ax " ay | Oe
+Yow , Bow , Bere _ 5 (8.5.52)
+ax ay
+Odes Beye Bore gy
+“ax | ay az
+and the stress boundary conditions on the lateral surface and at the end of the cylindrical
+bar. Calculation of strains and then stresses using the generalized Hooke’s law gives the
+expressions,
+a a
+a= G0 (5 = v). oy, =G0 (+x) (8.5.53)
+0. ay
+and all other stresses are identically zero. Here G denotes the shear modulus of the material
+of the bar. Substitution of these stresses into (8.5.52) yields [the first two equations in
+(8.5.52) are identically satisfied and the third one leads to the following equation]:
+a a i
+a: (@ ao 5, (Gast) =o (8.5.54)
+ax Ox ay.
+throughout the cross section Q of the cylinder. The boundary conditions on the lateral
+surfaces P require that o,-ny + oy.ny = 0:
+a
+(j-»)a, +(#+s)n=05 DD = i i (8.5.
+a 0. on
+in
+in
+a
+Here (1,,y) denote the direction cosines of the unit normal at a point on I.
+In summary, the torsion of a cylindrical bar is governed by the equations (8.5.54) and
+(8.5.55). The function (x, y) is called the torsion function or warping function. Since the
+boundary condition in (8.5.55) is of the flux type, the function can be determined within an
+additive constant. The stresses in (8.5.53), however, are independent of this constant. The
+additive constant has the meaning of rigid body movement of the cylinder as a whole in the
+z-direction. For additional discussion of the topic the reader is referred to Timoshenko and
+Goodier (1970).
+The Laplace equation (8.5.54) and the Neumann boundary condition (8.5.55) governing
+# are not convenient in the analysis because of the nature and form of the boundary condition,
+especially for irregular cross-sectional members. The theory of analytic functions can be
+used to rewrite these equations in terms of the stress function (x, y), which is related to
+the warping function @(x, y) by the equations
+aw ao aw ag
+OT wm ag, Tes (8.5.56
+we by dy ox? o)

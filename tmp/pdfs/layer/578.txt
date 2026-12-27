@@ -1,0 +1,20 @@
+CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS 569.
+(a)
+Oo === Sa,
+(ec)
+SSSSN
+Figure 9.4.10 Representation of contact pressure developed between two bodies; (a) geometry of
+the bodies in contact; (b) representation of the contact pressure as a point load; and
+(c) representation of the contact pressure as a distributed surface load. In the latter
+case, often the surface area of the distributed force is unknown.
+between deformable bodies as a point load is an approximation of the true distribution. A
+sine distribution might be more realistic representation of the actual force (see Fig. 9.4.10).
+9.5 SUMMARY
+In this chapter three major topics have been discussed: (1) Lagrange interpolation func-
+tions for triangular and rectangular elements; (2) numerical integration to evaluate integral
+expressions over triangular and rectangular elements; and (3) some modeling guidelines.
+Interpolation functions for linear, quadratic, and cubic triangular elements are developed
+using the area coordinates. Linear, quadratic, and cubic interpolation functions for Lagrange
+and serendipity family of rectangular elements are also developed. A systematic descrip-
+tion of numerical evaluation of integral expressions involving interpolation functions and
+their derivatives with respect to global coordinates has been presented. This development is

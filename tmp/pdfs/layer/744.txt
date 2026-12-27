@@ -1,0 +1,42 @@
+738 \N INTRODUCTION To THE FINITE BLEMENT METHOD
+& AS
+Ay
+A Ay
+a
+(a)
+Figure 14.4.1 Nonlinear Euler-Bernoulli beam element based on linear interpolation of the axial
+displacement w and Hermite cubic interpolation of the transverse deflection w
+where
+wi = feat ae, npn f° Lente th
+a fy dx dx 1 Sy 2 dx dx dx
+ef eB O OL ne +f" a (40 \ abi dds
+Yo Sy ax? dx? i dx) dx dx
+ag = feng
+i dx dx dx
+:, (14.4.6b)
+=f Wi f dx + Qy-2
+px),
+P=] bqdxt Quy |
+T=| if i=i o 2
+?=2 if i=3 or 4
+This completes the finite element model of the nonlinear bending of beams.
+14.4.3 The Navier-Stokes Equations in Two Dimensions
+When the inertial effects are larger than the viscous effects, Eqs. (10.2.9) and (10.2.10) must
+be modified to include the convective terms, i.e., the following Navier-Stokes equations
+must be solved:
+aby * avy yo “ a (dv, fe Ov, 4 oP. F
+F rey eae =
+Ola Tray) oat 7 ay ay box at
+dey. dy a (ave, dy) Fy] AP gay
+v we) — i =i 4
+i Nae ay J" [an Vay * oe dy? |* ay =F
+vy avy
+ay
+where p is the density of the fluid and all the other symbols have the same meaning as in
+Chapter 10.
+Here, we present the penalty finite element model of the Navier-Stokes equations
+(14.4.7) over an element, i.e., replace the pressure P by
+dup. dv,
+pay (3 Bede (14.4.8)
+ax" ay.
+=0

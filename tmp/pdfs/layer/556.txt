@@ -1,0 +1,36 @@
+CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS 547
+> 3a =2)>0 (93.148)
+Clearly, the Jacobian is tinearin, and forall values of & in 1 <& < J, itispositive, Therefore,
+the transformation (9.3. {4a) is invertible:
+feese tne
+~— Lee NN
+Element 2. Here we have 2, = 3,44 =5, 31 =0, 9 = 2, and y=
+transformation and the Jacobian are given by.
+Sy)
+eS3tEt Smt sem yet e+n—ten (9.3.15a)
+ax ay 1 1
+EE V+o97 50-9) 3
+ee PF afata-@ 0345»
+ox z) 5148) Ise
+dyn dy] 12 2
+‘The Jacobian is zor nonzero everywhere in the master element. [tis zero along the line & = 1 +9.
+and itis negative in the shaded area of the master element (see Fig. 9.3.2). Moreover, this area is
+mapped into the shaded area outside clement 2, Thus, elements with any interior angle greater
+than zt should not be used in any finite element mesh.
+Element 3. We have x, = 2, 1) = 0,413 = 44 = 5, y) = yy =3, and y> = yy = 5. The transfor-
+mation and the Jacobian become (note that the nodes are numbered clockwise)
+1
+5¢ + 2p + ten yaat+eé (9.3.16a)
+ax ay 1 1 1
+aE —=(1 in).
+rai3e 9 |_|? | ~(24+1¢) <0 (9.3.16b)
+a a se eae 2
+ay an axe t
+‘The negative Jacobian indicates that a right-hand Coordinate system is mapped into a left-hand
+coordinate system. Such coordinate transformations should be avoided.
+The above example illustrates, for the four-node master clement, that Honconvex el-
+ements are not admissible in finite clement meshes. In general, any interior angle # (see
+Vig. 9.3.3) should not be too small or too Jarge because the Jacobian J = (\dr)||drs| sin) /
+d&dy will be very small. Similar restrictions hold for higher-order master elements. Ad-
+ditional restrictions also exist for higher-order elements. For example, for higher-order
+triangular and rectangular elements, the placing of the side and interior nodes is restricted.

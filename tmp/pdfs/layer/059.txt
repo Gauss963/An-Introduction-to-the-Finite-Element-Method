@@ -1,0 +1,46 @@
+CHAPTER 2; MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS 47
+ar a (aF\ a (aF
+og eae ell Pomme fe du} dxdy
+dv ax \av.) ay \au,
+ar ar). ar ar
++f —ny + ny } du + (ny +——ny )du|ds (2.3.26)
+H | Nans du, avy avy
+Since (w, v) are specified on P’, 5u = dv =0 and the boundary expressions vanish. Then,
+since du and dv are arbitrary and independent of each other in Q, the fundamental lemma
+yields the Euler equations
+ar 9 (aF\ a (oF
+we GF _ 2 ~ i (SF) 20 23.27
+Ou ax (2h) ay (ey CaeTa)
+aF oa (aF\ 9 (aF
+rn =f RP) EF | at 23.276
+” ae ax (4) ay (Fr) : }
+2.3.5 Natural and Essential Boundary Conditions
+First, consider the problem of minimizing the functional in Eq. (2.3.12b) subject to no end
+conditions [hence, an element v of the set of admissible variation is arbitrary even at the
+end points, i.e., u(a) #0 and v(b) 40]. Then the functional / (w) has the form
+b
+r= f F(x, u(x), u'(x)) dx — O, ula) — Op utb) (2.3.28)
+where Q, and Q) are known values. The necessary condition for / to attain a minimum
+yields [ef. Eq. (2.3.21)]
+b
+> Tard (aF aF
+o=[ »| 222 ) dx+(—v)] — Q, 0(@)— 0, v(b) 2.3.29)
+Lau dx Vow au) la
+Now suppose that 24 and v are selected such that
+ae
+ar aF
+(= - 2.) v=0forx=a, (= ~ 2s) v=Oforx=b (2.3.30)
+au! au!
+Then using the fundamental lemma of the calculus of variations, we obtain the same Euler
+equation as in Eq. (2.3.22).
+Equations in (2.3.30) are satisfied identically for any of the following combinations:
+(1) v(a)=0, v(b)=0
+or
+@ wa=0, | —9,=0
+au’,
+(3) -—>) —Qa=0, v(b)=0
+ow
+(4) ~2f a= 0, aF ~O,=0
+au’ au’),
+‘The requirement that v = 0 at an end point is equivalent to the requirement that u is specified
+(to be some value) at that point. The end conditions in (2.3.31) are classified into two types:

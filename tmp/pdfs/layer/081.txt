@@ -1,0 +1,10 @@
+CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS: — 69
+Gin an
+<
+SS
+ESSSSSASANANASRAARAAARRSS
+The next example is concerned with the weak-form development of a pair of second-
+order differential equations in one dimension. The approach used for a single equation is
+followed for each equation of the pair. However, writing the variational problem and the
+associated functional is a bit tricky.
+SHEN

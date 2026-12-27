@@ -1,0 +1,31 @@
+510) aN iNTRODUCTION TO THE FINITE ELEMENT METHOD
+8.19 Solve Problem 8.18 when u(x) = 1. The analytical solution is given by
+a yat > sinQn + Imex sinhQn + Day
+Hay mt Peet Das shane + Hay!
+se ae (n+ 1) sinhQn + Dae
+n=
+Answer: (a) Us = 0.2647 and Us = 0.2059.
+8.20 Solve Problem 8.18 when uo(x)=4(x — x?). Answer: (a) Uy =0.2353 and Us =0.1691;
+(b) Us = 0.1623 and Us = 0.1068
+8.21 Solve the Laplace equation for the unit square domain and boundary conditions given in
+Fig. P8.21. Use one rectangular element.
+y
+au
+Figure P8.21
+8.22, Use two triangular elements to solve the problem in Fig, P8.21, Use the mesh obtained by joining
+points (1,0) and (0,1).
+8.23 Consider the steady-state heat transfer (or other phenomenon) in a square region shown in Fig.
+P8.23. The governing equation is given by
+a ou a ou
+me (Yim fee ie
+at ) vat ay) e
+‘The boundary conditions for the problem are:
+2
+uO, y)=y?, ux. 0)=37, u(y
+Ye uy, 1)
+Assuming k= 1 and fy =2, determine the unknown nodal value of w using the uniform 2 x 2
+mesh of rectangular elements. Answer: Us = 0.625.
+ulx,1) = 1x
+W(Oy) =9?, ully)=1-y
+uz,0) =x?
+Figure P8.23

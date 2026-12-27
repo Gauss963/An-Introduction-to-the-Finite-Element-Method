@@ -1,0 +1,45 @@
+CHAPTERS: BEAMS AND FRAMES 237
+We can identify the bilinear and linear forms of the problem as
+eit uae
+Biv.) ={ (eae + epuw) de
+dx? dx?
+iv) = | vg dx + 0%.) OF + (-3) | os (5.2.5)
+m dx} \,,
+é dv "
++ vere +(-42) on
+Ket
+Equation (5.2.4) is a statement of the principle of virtual displacements (where v denotes vir-
+tual displacement 5w) for the Euler—Bernoulli beam theory. The quadratic functional, known
+as the total potential energy of the isolated beam element, is given by [see Eq. (2.4.31)]
+nant
+no = f E (35) + Sey? —g [dr minh me)
+The first term in the square brackets represents the elastic strain energy due to bending, the
+second is the strain energy stored in the elastic foundation, and the third is the work done by
+the distributed load; the remaining terms account for the work done by the generalized forces
+Q% in moving through the respective generalized displacements of the element, Conversely,
+we may go from the total potential energy functional (5.2.6) to the weak form (5.2.4) by
+using the principle of minimum potential energy, STI =0.
+o% (5.2.6)
+Xen
+Interpolation Functions. The variational form (5.2.4) requires that the interpolation func-
+tions of an element be continuous with nonzero derivatives up to order two. The approx-
+imation w(x) of w(x) over a finite element should be such that it is twice differentiable
+and satisfies the interpolation properties, i.e., satisfies the following essential “boundary
+conditions” of the element [see Fig. 5.2.2(c)]:
+wicdew', welrend=w5. OF) =F, Ofte) =O (5.2.7)
+In satisfying the essential boundary conditions (5.2.7), the approximation automatically
+satisfies the continuity conditions. Hence, we pay attention to the satisfaction of (5.2.7),
+which forms the basis for the derivation of the interpolation functions of the Euler-Bernoulli
+beam element.
+Since there are a total of four conditions in an element (two per node), a four-parameter
+polynomial must be selected for wé:
+w(x) Swix) =F + che + hx? +4, (5.2.8)
+Note that the continuity conditions (i.e., the existence of a nonzero second derivative of w;,
+in the element) are automatically met. The next step involves expressing cf in terms of the
+primary nodal variables (i.e., generalized displacements)
+_ dw,
+dx
+dwt
+SSW Oe), AQ=—
+ie(xe). AS
+is ° AX |yaey

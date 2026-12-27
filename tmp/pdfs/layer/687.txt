@@ -1,0 +1,47 @@
+CHAPTER 13: COMPUTER IMPLEMENTATION OF2.D PROBLEMS — 681.
+(Table 13.4.1 continued)
+« Data Card 34
+NTIME Number of time steps for the transient solution
+NSTP Time step number at which the source is removed
+INTVL — Time step interval at which to print the solution
+INTIAL Indicator for nature of initial conditions
+INTIAL =0 Zero initial conditions are used
+INTIAL > 0 Nonzero initial conditions are used
+Skip card 35 if ITEM = 0 or NEIGN #0.
+© Data Card 35, .
+br ‘Time step used for the transient solution
+ALFA Parameter in the alfa-family of time approximation used for parabolic equations:
+ALFA=0 — The forward difference scheme (C.S.)!
+ALFA =0.5 The Crank-Nicolson scheme (stable)
+ALFA = 2/3 The Galerkin scheme (stable)
+ALFA=1 The backward difference scheme (stable)
+4€.8, = conditionally stable; for all schemes with
+ALFA < 0.5, the time step DT is restricted to
+DT < 2/[MAXEGN*(1-2*ALFA)], where MAXEGN is the maximum eigenvalue
+Of the discrete problem
+GAMA Parameter in the Newmark time integration scheme used for
+hyperbolic equations:
+GAMA =0.5  Constant-average acceleration (stable)
+GAMA = 1/3 Linear acceleration scheme (C.S.)
+GAMA = 0.0 The central difference scheme (C.S.)
+ALFA =0.5 forall schemes; For schemes for which
+ALFA < 0.5 and GAMA < ALFA, DT is restricted to:
+DT = 2/SQRT[MAXEGN*(ALFA-GAMA)], MAXEGN
+being the maximum eigenvalue of the diserete system
+EPSLN _ A’small parameter to check if the solution has reached a stead
+Skip card 36 if ITEM or INTIAL = 0, or NEIGN # 0,
+«Data Card 36 -
+GLUG) Vector of initial value of the primary variables (I= 1, NEQ), where
+NEQ = Number of nodal values in the mesh
+Skip card 37 if ITEM < 1, NEIGN #0, or INTIAL =0.
+© Data Card 37 _
+GLV(I) Vector of the initial values of the first derivative of the primary variables
+(velocity) (I= 1, NEQ)
+state
+13.4.2 Description of Mesh Generators
+A major limitation of the program FEM2D lies in the mesh generation [i.e., the computation
+of arrays NOD(L, J) and GLXY(L, J) for arbitrary domains]. For such problems, the user
+is required to input the mesh information, which can be a tedious job if many elements
+are used. Of course, the program can be modified to accept other mesh generation subrou-
+tines. Here we discuss the input data to the two mesh generators, namely, MESH2DR and
+MESH2DG.

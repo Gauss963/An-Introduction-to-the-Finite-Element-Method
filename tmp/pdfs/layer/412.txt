@@ -1,0 +1,27 @@
+CHAPTER 7; COMPUTER IMPLEMENTATION — 401
+7.4 SUMMARY
+In this chapter three main items have been discussed: numerical integration of finite
+element coefficient matrices and vectors, numerical implementation of a typical finite
+element program and their contents, and applications of the finite element program
+FEMID. The numerical evaluation of the coefficients is required because of (a) vari-
+able coefficients of the differential equations modeled and (6) special evaluation of
+the coefficients, as was required for the Timoshenko beam element with equal interpo-
+lation. The Newton—Cotes and Gauss—Legendre integration rules have been discussed.
+The integration rules require transformation of the integral expressions from the global
+coordinate system to a local coordinate system and interpolation of the global coordi-
+nate x. Depending on the relative degrees of interpolation of the geometry and the de-
+pendent variables, the formulations are classified as subparametric, isoparametric, and
+superparametric,
+The three logical units—preprocessor, processor, and postprocessor—have been dis-
+cussed. The contents of the processor, where most finite element calculations are carried
+out, have been considered in detail. Computer implementation for numerical evaluation of
+integral expressions, assembly of element coefficients, and imposition of boundary con-
+ditions have been discussed. A description of the input variables to the finite element
+computer program FEMID has been presented, and application of FEMID to problems
+of heat transfer and solid mechanics has been discussed. Fluid mechanics problems are
+similar in mathematical structure to heat transfer problems and hence not discussed in this
+chapter.
+PROBLEMS
+Section 7.1
+In Problems 7.1~7.4, use the appropriate number of integration points, and verify the results with
+those obtained by the exact integration.

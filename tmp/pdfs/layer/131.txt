@@ -1,0 +1,39 @@
+CHAPTER 3: SECOND ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MopELS = 119
+Lagrange interpolation of the variables, i.e., all problems for which the primary variables
+are the dependent unknowns—not their derivatives.
+Step 3. Finite Element Model
+The weak form (3.2.7) or (3.2.9) is equivalent to the differential equation (3.2.1) over
+the element Q,, and it also contains the natural boundary conditions (3.2.6). Further, the
+finite element approximations (3.2.16) and (3.2.24) are the interpolants of the solution. The
+substitution of (3.2.16) or (3.2.24) into (3.2.7) will give the necessary algebraic equations
+among the nodal values uf and QF of the element ,. In order to develop the finite element
+model based on the weak form (3.2.7), it is not necessary to decide a priori the degree of
+approximation of uw‘. The finite element model can be developed for an arbitrary degree of
+interpolation:
+usu = ous yGlx) (3.2.28)
+j=!
+where y¢ are the Lagrange interpolation functions of degree n — 1. For n > 2, the weak
+form in (3.2.7) must be modified to include nonzero secondary variables, if any, at interior
+nodes. This modification is discussed next.
+The integration by parts in Step 2 [see Eq. (3.2.5)] of the weak-form development for
+an element with interior nodes is carried out by intervals (x*, x8), ($18), ..., (ty.
+Sf fm (dw du du)
+0= a——— +ewu—wf )dx —| wa
+oy | de dx dx dx],
+[ (0 dw du town —wf )de — woe) “) ( o( any
+ewu— nxt) (—a— ) — wordy (a
+he “dx dx SOON ld aes \W ae)
+-wun(- dy
+2 dx}
+. du eo (du
+—w(x)_1) an" . —w(x,) as. .
+[(« dw du rye ( »( du
+= tail = — weer [a
+J, Capa eg Jor we ee
+° an du ey | (dt du
+—wos) | (aa +{-0 , —ws)| (az . ss Eo F
+Wey (eR). a7, , w(x), porn F
+dw du
+=|" (a EU ax — was o} —weap@s wor os
+dx dx
+= swt 04, — WOO? (3.2.29a)

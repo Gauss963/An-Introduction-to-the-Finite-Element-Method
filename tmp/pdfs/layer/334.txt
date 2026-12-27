@@ -1,0 +1,41 @@
+CHAPTER 6; EIGENVALUE AND TIME-DEPENDENT PROBLEMS — 323
+Thus, no inversion of the coefficient matrix is required in solving for (u}°*!. Such a scheme is
+called explicit. A scheme is said to be implicit when it is not explicit (i.e., an implicit scheme
+requires the inversion of a coefficient matrix), Thus, explicit schemes are computationally
+less expensive compared to implicit schemes; implicit schemes are more accurate and have
+larger critical time steps. In real-world problems, the cost of computation precludes the use
+of implicit schemes.
+In conventional finite element formulations, [| M] is seldom diagonal. Therefore, explicit
+schemes in finite element analysis can exist only if the time-approximation scheme is such
+that [kK] =([M] and [M] is diagonal. The matrix [M] computed according to the definition
+(6.2.7¢) is called the consistent (mass) matrix, and itis not diagonal unless ¥; are orthogonal
+functions over the element domain. There are several ways to diagonalize mass matrices;
+these will be discussed in Section 6.2.5.
+Consistency, Accuracy, and Stability
+Since (6.2.22a) represents an approximation, which is used to derive (6.2.24a), error is
+introduced into the solution {uw}, at each time step. In addition to the truncation error
+introduced in approximating the derivative, round-off errors can be introduced because of
+the finite arithmetic used in the computations. Since the solution at time 1,,; depends on
+the solution at time ¢,, the error can grow with time. As discussed earlier, if the error is
+bounded, the solution scheme is said to be stable. The numerical scheme (6.2.24a) is said
+to be consistent with the continuous problem (6.2.7a) if the round-off and truncation errors
+go to zero as At — 0. Accuracy of a numerical scheme is a measure of the closeness be-
+tween the approximate solution and the exact solution whereas srability of a solution is a
+measure of the boundedness of the approximate solution with time. As we might expect,
+the size of the time step can influence both accuracy and stability. When we construct an
+approximate solution, we like it to converge to the true solution when the number of el-
+ements or the degree of approximation is increased and the time step Ar is decreased, A
+time-approximation scheme is said to be convergent if, for fixed f,, the numerical value {1},
+converges to its true value {u(t,)} as At > 0. Accuracy is measured in terms of the rate at
+which the approximate solution converges. If a numerical scheme is stable and consistent,
+it is also convergent.
+For all numerical schemes in which @ <5, the a-family of approximations is
+stable only if the time step satisfies the following (stability) condition [follows from
+Eq. (6.2.19)]:
+2
+At < Mes = ——=— 6.2.26
+ts Alea = (aan G2a6)
+where ) is the largest eigenvalue associated with the problem and Az, is (see below)
+((M] — Al K]) {u} ={Q} (6.2.27)
+Note that the same mesh as that used for the transient analysis must be used to calculate the
+eigenyalues.

@@ -1,0 +1,29 @@
+Chapter 10
+FLOWS OF VISCOUS
+INCOMPRESSIBLE FLUIDS
+10.1 PRELIMINARY COMM
+In Chapter 8, we considered the finite element analysis of second-order partial differential
+equations in one dependent unknown. Such equations arise in two-dimensional heat transfer,
+torsion of a cylindrical members of arbitrary cross section, deflection of membranes in a
+plane, and inviscid flows in two dimensions. In this chapter, we consider flows of viscous
+incompressible fluids in two dimensions whose governing equations are described by a
+set of three coupled partial differential equations expressed in terms of three dependent
+variables, namely, two velocity components and pressure. The word “coupled” is used here
+to imply that the same dependent variables appear in more than one equation of the set, and
+no equation can be solved independently of the other(s) in the set.
+A brief introduction to fluids was given in Sections 4.4 and 8.5.2. The finite ele-
+ment analysis of fluid flow problems that can be described as one-dimensional systems
+was discussed in Section 4.4. In Section 8.5.2, finite element models of two-dimensional
+flows of inviscid, incompressible fluids (i.e., potential flows) were considered. The
+potential flow problems were cast in terms of either the stream function or the velocity
+potential, and the governing equation in each case was shown to be the Laplace equation,
+Vu =0.
+In this chapter we consider the finite element analysis of two-dimensional flows of
+viscous, incompressible fluids. We begin with a review of the pertinent equations governing
+low-speed, laminar flows of viscous incompressible fluids.
+10.2 GOVERNING EQUATIONS
+Consider the slow flow of a viscous and incompressible fluid in a closed domain Q:
+Slow (inertial effects are negligible): v- Vv ~0
+Viscous: 240
+D
+Incompressible: = =0 (p=constant)

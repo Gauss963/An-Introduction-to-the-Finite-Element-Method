@@ -1,0 +1,45 @@
+(CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS —-93
+The Petroy-Galerkin Method, The weighted-residual method is referred to as the Petrov—
+Galerkin method when xy, 4 @;. When the operator A is linear, (2.5.56) can be simplified
+to the form
+Ny
+WiA(bj) dx |e; = J Wilf — Aldo) dx
+jai LIa 2
+or
+N
+WAye=h (c=) (2.5.57)
+j=l
+Note that the coefficient matrix [A] is not symmetric:
+[ wad axe ay 2.5.58)
+2
+The Galerkin Method. If the weight function y; is chosen to be equal to the approximation
+function ¢;, the weighted-residual method is better known as the Galerkin method. The
+algebraic equations of the Galerkin approximation are
+Ac=F (2.5.59a)
+where
+Aij = [ Gi A(bj) dx neff PIF — Apo) ax (2.5.59b)
+IQ Q
+Once again, we note that Aj; is not symmetric.
+In general, the Galerkin method is not the same as the Ritz method. This should be clear
+from the fact that the former uses the weighted-integral form whereas the latter uses the
+weak (or variational) form to determine the coefficients c;. Consequently, the approximation
+functions used in the Galerkin method are required to be of higher order than those in the
+Ritz method.
+If the equation permits, and one wishes, differentiation from the dependent variable(s)
+can be transferred to the weight function w = ¢;, thereby obtaining the weak form. Then
+there is no difference between the Galerkin method and the Ritz method. Thus, Ritz and
+Galerkin methods yield the same solutions in two cases: (a) when the specified boundary
+conditions of the problem are all of the essential type, and therefore the requirements on ;
+in the two methods become the same and the weighted-integral form reduces to the weak
+form; and (b) when the approximation functions of the Galerkin method are used in the
+Ritz method.
+The Least-Squares Method. In least-squares method, we determine the parameters c; by
+minimizing the integral of the square of the residual (2.5.56a):
+a
+; [ Revepax=o
+dc Jo
+or
+aR
+[ —Rdx=0 (2.5.60a)
+Q
+Ci

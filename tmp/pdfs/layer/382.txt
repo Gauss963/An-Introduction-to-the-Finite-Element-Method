@@ -1,0 +1,52 @@
+CHAPTER 7; COMPUTER IMPLEMENTATION — 371
+‘Table 7.3.2 Description of the input variables to the program FEMID
+© Data Card 1 =
+TITLE Title of the problem being solved (80 characters)
+Data Card 2
+MODEL Model equation being solved (see below)
+NTYPE ‘Type of problem solved (see below)
+MODEL = 1, NT'YPE = 0: A problem of MODEL EQUATION (3.2.1)
+MODEL = 1, NTYPE = 1: A circular DISK (PLANE STRESS)
+MODEL = 1, NTYPE > 1; A circular DISK (PLANE STRAIN)
+MODEL = 2, NTYPE = 0: A Timoshenko BEAM (RIE) problem
+MODEL = 2, NTYPE = I: A Timoshenko PLATE (RIE) problem
+MODEL = 2, NTYPE = 2: A Timoshenko BEAM (CIE') problem
+MODEL = 2, NTYPE > 2: A Timoshenko PLATE (CIE) problem
+MODEL = 3, NTYPE = 0: A Euler-Bernoulli BEAM problem
+MODEL = 3, NTYPE > 0: A Euler-Bernoulli circular plate
+MODEL = 4, NTYPE = 0: A plane TRUSS problem
+MODEL = 4, NTYPE = I: A Euler-Bernoulli FRAME problem
+MODEL = 4, NTYPE = 2: A Timoshenko (CIE) FRAME problem
+ITEM Indicator for transient analysis
+ITEM = 0, Steady-state solution
+ITEM = 1, Transient analysis of PARABOLIC equations
+ITEM = 2, Transient analysis of HYPERBOLIC equations
+ITEM = 3, Eigenvalue analysis
+» Data Card 3 _ _
+IELEM Type of finite element
+IELEM = 0, Hermite cubie finite element
+IBLEM = 1, Linear Lagrange finite element
+IELEM = 2, Quadratic Lagrange finite element
+NEM Number of elements in the mesh
+«Data Card 4 <a - -
+ICONT Indicator for continuity of data for the problem
+ICONT = 1, Data (AX,BX,CX,FX and mesh) is continuous
+ICONT = 0, Data is element dependent
+NPRNT Indicator for printing of element/global matrices
+NPRNT = 0, Not to print element or global matrices
+but postprocess the solution and print
+NPRNT = I, Print Element | coefficient matrices only
+but postprocess the solution and print
+NPRNT = 2, Print Element | and global matrices but
+NOT postprocess the solution
+NPRNT > 2. Not to print element or global matrices and
+NOT postprocess the solution
+Skip Cards 5-15 for TRUSS/PRAME problems (MODEL=4), and read Cards 5-15 only if MODEL # 4,
+SKIP cards 5—9 if data is discontinuous (ICONT = 0).
+© Data Card 5
+DX(I) Array of element lengths. DX(1) denotes the global coordinate
+of Node 1 of the mesh; DX(1) (I = 2, NEM1) denotes the length
+of the (1- 1)st element, where NEM1 = NEM + L, and
+NEM denotes the number of elements in the mesh.
+Cards 6-9 define the coefficients in the model equations. All coefficients are expressed in terms of
+GLOBAL coordinate x. See Table 7.2.1 for the meaning of the coefficients.

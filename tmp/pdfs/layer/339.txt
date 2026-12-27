@@ -1,0 +1,19 @@
+328 AN inTRODUCTION To THE FINITE ELEMENT METHOD
+EA and mass pA, fixed at the left end, the eigenvalue problem with a consistent mass matrix
+AS
+FAT 1-1 pAh [2 1 U,|_ fal
+Since U; =0 and Q} =0, we have
+EA Ah EE
+ete Et f BAe
+“af 3 > ple
+Substituting this into the critical time step relation (6.2.31), we have,
+(Atea)c=2/Oax = h(4p/3E)'?
+If we use the lumped matrix, @ is given by
+= QE /p)'?/h
+and the critical time step is
+(Ater)), =h2p/E)!" > (Ateade (6.2.50)
+‘Thus, explicit schemes require larger time steps than implicit schemes.
+6.2.6 Applications
+Here we consider two examples of applications of finite element models of one-dimensional
+problems. Example 6.2.1 is taken from transient heat transfer (parabolic equation), and
+Example 6.2.2 is taken from solid mechanics (hyperbolic equation).

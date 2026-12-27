@@ -1,0 +1,34 @@
+CHAPTER 5: BEAMS AND FRAMES 269
+The resulting four relations among (wf, WS, Sf, 85) and (cj, ¢$, ef, ¢4), when inverted and
+substituted back into Eqs. (5.3.23) and (5.3.24b), give
+m
+wee WECD= VIHAG VOIA VOY = 95d (5.3.24a)
+i= =
+At=ewt, AS=Sf, A=wS, AG=S5 (5.3.24b)
+where ¢ and gf are the approximation functions
+d= 4 [te — 12A,¥ — GB — 28)¥"]
+=—-—[(l—4)s
+= sli [G — 28) + 124.4]
+¢
+= [Gd = Hr +6A, (1—x)x] (5.3.25a)
+e
+_ 6
+y= rami — ¥)¥
+05 = Ute AF +387 = ALE)
+a “Tal oe
+a= no — 2F + 12A,*) (5.3.25b)
+Here, ¥ is the nondimensional local coordinate
+Egle
+=i BAe Aves 5.3.26
+Ham it like, Aero Ra SaRg
+Note that the Hermite cubic interpolation functions f (x) of Eq. (5.2.11) are a special case
+of @f, i.e., of can be obtained from ¢° by setting A, =0 (hence, jte= 1).
+Substitution of Eq. (5.3.24a) into the total potential energy functional in (5.3.7) and
+differentiating it with respect to Af yields the finite element model
+[KAY = (9 +12") (5.3.27a)
+™ ‘i dae\ (40%
+n= { [neta "* WGA. (vf + *) (n+ % dx
+Xb
+a= | bég(x) dx (5.3.27b)
+%s
+where

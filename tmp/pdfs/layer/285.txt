@@ -1,0 +1,24 @@
+274 aN INTRODUCTION TO THE FINITE ELEMENT METHOD
+SS _— cantilever pean at Pxammple te CC = SS
+. — SASS a :
+nl oe
+SEER
+5.4 PLANE FRAME ELEMENTS
+5.4.1 Introductory Comments
+Recall that a bar element oriented arbitrarily in a plane is called a truss element. A plane
+truss element contains two degrees of freedom per node (u, v), an axial (w) and transverse
+displacement (v). By definition, a bar element can carry only axial loads and deform axially,
+whereas beams can take transverse loads and bending moments about an axis perpendicular
+to the plane of the member, A superposition of bar and beam degrees of freedom gives
+a finite element that is known as a frame element (see Fig. 5.4.1), Members of a frame
+structure are connected by rigid connections (e.g., welded or riveted), and therefore axial
+and transverse forces and bending moments are developed in the members. The objective of
+this section is to formulate a frame finite element, with the help of the developments from
+Sections 4.6, 5.2, and 5.3,
+5.4.2 Frame Element
+In many truss and frame structures, the bar and beam structural elements are found in many
+different orientations (see, for example, Fig. 4.6.1). Analysis of such structures for displace-
+ments and stresses requires the setting up of a global coordinate system and referencing all
+quantities (i.e., displacements, forces, and stiffnesses) of individual elements to the com-
+mon (global) coordinate system in order to assemble the elements and impose boundary
+conditions on the whole structure.

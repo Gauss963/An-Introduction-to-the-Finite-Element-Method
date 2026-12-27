@@ -1,0 +1,47 @@
+CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS — 5577
+9.3.4 Integration over a Master Triangular Element
+In the preceding section we discussed numerical integration on quadrilateral elements that
+can be used to represent very general geometries as well as field variables in a variety of
+problems. Here we discuss numerical integration on triangular elements. Since quadrilateral
+elements can be geometrically distorted, it is possible to distort a quadrilateral element to
+obtain a required triangular element by moving the position of the corner nodes to one of
+the neighboring nodes. In actual computation, this is achieved by assigning the same global
+node number to two corner nodes of the quadrilateral element. Thus, master triangular
+elements can be obtained in a natural way from associated master rectangular elements.
+Here we discuss the transformations from an arbitrary triangular element to an arbitrary
+triangular element.
+We choose the unit right isosceles triangle [see Fig. 9.3.6(a)] as the master element. An
+arbitrary triangular element Q, can be generated from the master triangular element 2, by
+transformation of the form (9.3.1). The coordinate lines € = 0 and 1 =0 in 27 correspond
+to the skew curvilinear coordinate lines 1-3 and 1-2 in Q,. For the three-node triangular
+element, the transformation (9.3.1) is taken to be
+=
+i
+3
+avigm, y= DV ovbilén)
+ist
+3
+=I
+where #;(&, 9) are the interpol
+[see Fig. 9.3.6(b)],
+ion functions of the master three-node triangular element
+Wi=1-€-9, Yo=é, Wa=n (9.3.27)
+‘The inverse transformation from element Q, to 2 is given by inverting Eqs. (9.3.26):
+1
+g= al — as 9) = = yas — 2)
+(9.3.28)
+|
+1 = gy lO —adOr— y2) +. — G2 — a0)
+where A is the area of Q,.
+With the help of (9.3.28), we can show that the interpolation functions in (8.2.25b)
+are equivalent to the Wi in Eqs. (9.3.27). Moreover, the area coordinates L; in (9.2.9)
+are also equivalent to wi. The interpolation functions for the linear and higher-
+order triangular elements can be obtained from the area coordinates, as described in
+Section 9.2.
+The Jacobian matrix for the linear triangular element is given by
+wrt=[Bo8 i pa v3 #] (9.3.29)
+3X YN —y, be
+where f; and y; are the constants defined in (8.2.24b). The inverse of the Jacobian matrix
+is given by
+1 b
+rt=s [a a]. J = Boys ~ yobs =2A (9.3.30)

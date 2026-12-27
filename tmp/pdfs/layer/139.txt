@@ -1,0 +1,43 @@
+CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MopELS — 127
+The balance of secondary variables can be interpreted as the continuity of a(du/dx)
+[not a(duj, /dx)] at the node (say, global node /) common to elements Q, and Q..., when
+no change in adu/dx is imposed externally:
+(ate © du\*"
+“ax), \“dx),
+=0> @+ 0%"!
+or
+(3.3.45a)
+If there is a discontinuity of magnitude Q; ina ee in going from one side of the node to the
+other side (in the positive x direction), we impose
+du" du)" ey ott
+(ot) + (-aS) =O1 > Q+ OF =, (3.3.45b)
+dx), dx},
+The interelement continuity of the primary variables can be imposed by simply renaming
+the variables of all elements connected to the common node. For the connection in Ei
+(3.2.41), we simply use the name
+OY sO le aw
+“Hap =a =
+I (3.2.46)
+where / is the global node number at which the three elements are connected. For example,
+for a mesh of N linear finite elements (n = 2) connected in series [see Fig. 3.2.2(b)], we
+have
+Neu} =Uy, w¥ =Unys
+uy =U;, wap = U2, ws =u} =U3,...,uy)
+Figure 3.2.9 shows the connected finite element solution, 1), composed of the element
+solutions u/,. From the connected solution, we can identify the global interpolation functions
+;, which can be defined in terms of the element interpolation functions ¥// corresponding
+to the global node /, as shown in Fig. 3.2.9.
+To enforce balance of the secondary variables, it is clear that we can set [see Eq. (3.2.44)]
+2. + QO +O.” equal to zero or to a specified value Q, only if we have such an expres-
+sion in the finite element equations. To obtain such expressions, it is clear that we must add
+the ith equation of the element Q,, the jth equation of element Q;, and the kth equation
+of element ,. For the case shown in Fig. 3.2.8, the ath equation of element &, must be
+added to the first equation of the element Q.4,, i.e., we add
+Do Kens =F + 8
+j=l
+and
+HH ert
+fi
++1 e+]
+Drs
+jal

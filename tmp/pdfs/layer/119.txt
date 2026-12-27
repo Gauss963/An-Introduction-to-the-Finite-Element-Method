@@ -1,0 +1,42 @@
+CHAPTER &: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MODELS L107
+Table 3.2.1 Some examples of engineering problems governed by the second-order equation (3.2.1)
+(see the footnote for the meaning of some parameters").
+Primary panrermaen Secondaty
+Field variable variable
+of study u a c f @
+Heat ‘Temperature Thermal Surface Heat Heat
+transfer T Toe conductance convection —_generation Q
+kA APB f
+Flow through Fluid head Permeability 0 Infiltraction Point source
+porous medium “ f Q
+Flow through Pressure Pipe resistance 0 Point source
+pipes P WR 0 Q
+Flow of Velocity Viscosity 0 Pressure gradient Shear stress
+viscous fluids te a dP fdx On:
+Elastic cables Displacement Tension 0 Transverse force Point force
+W f Pp
+Elastic bars Displacement 0) Axial force Point force
+u v P
+Torsion of Angle of Shear i) 0 Torque
+bars twist stiffness T
+4 GI
+Electrostaties Electrical Dielectric 0 Charge Electric
+potential constant density flux
+@ e p E
+“k= thermal conductance: = convective film conductance; p = perimeter; P = pressure or force; Tx = ambient temperature
+of the surrounding fluid medium; 128jeh/(rd") with yz being the viscosity, h the length, and d the diameter of the pipe:
+E = Young’s modulus; A = area of eross section: J = polar moment of inertia
+materially different parts, and the solution on these subdomains is represented by different
+functions that are continuous at the interfaces of these subdomains. Therefore, it is appro-
+priate to seek approximation of the solution over each subdomain. Second, approximation
+of the solution over each element of the mesh is simpler than its approximation over the
+entire domain. Approximation of the geometry of the domain in the present case is not a
+~~ ,, ————>|
+—
+(a)
+End points ofan interval Element Qe= (y..%))
+2Qy
+Ay OMy aa yaya = b
+* Xe Xa Net = ¥H
+(by
+ure 3.2.2 (a) Whole domain. (b) Finite element discretization (mesh).

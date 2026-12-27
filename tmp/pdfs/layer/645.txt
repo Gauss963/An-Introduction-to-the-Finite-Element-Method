@@ -1,0 +1,43 @@
+CHAPTER 12; BENDING OF ELASTIC PLATES — 639.
+The first three terms in (12.2.4) represent the virtual work done by the inertial forces in the
+three coordinate directions, while the remaining terms in the volume integral represent the
+virtual strain energy stored in the plate. The last two integrals, one defined on the midplane
+Qe and the other on the boundary P,, denote the virtual work done by the transversely
+distributed load ¢, edge bending moment M,,, and shear force V, [see Fig. 12.2.1(b)]. Since
+V, = x (—%, 4) and the integrand is separable into functions of x and y alone and
+functions of z~
+F(x, y. 2) = g(x, y)f (2) (12.2.5)
+we can Carry out integration with respect to z (through thickness) explicitly.
+Substitution of (12.2.3) for virtual displacements and strains into (12.2.4) and integrating
+with respect to z, we obtain
+aw adsw Ow ddw Ow
+0= | (dw nS L
+L( ei ae ae bear t 2 ay apart
+aow P5w bw Su Vie
+ae Tae ay? 1 aly gow |dx dy
+adw
+-¢ (Ha + v,sw) ds (12.2.6)
+r, on
+where (Myx, Myy, M,) are the bending moments [see Fig. 12.2.1()],
+Mi. = [ =~ (Die +B aw
+SS Pap ae ox? ay?
+np 92 ah
+aw Pw
+My =f atnede=—(Do5.t + Dnt") (12.2.7)
+Af a
+May =f ozde= Dee
+. =hp2 axdy
+Jo and J) are the mass moments of inertia (the rotatory inertia /> is neglected often)
+Af2 hid 1
+n= pdz=ph, b=[ p2dz=—ph? (12.2.84)
+Wf =hi2 2
+and Dj; are the plate material stiffnesses
+Bux Eyhs Bore Eyhé
+WRU = view)? 20 = viavar)
+3 ; (12.2.8b)
+vigksh? Goh"
+Dy = —————.,  Do=
+720 = vow) ie
+where the plane-stress reduced constitutive equations (11.2.11) are used in arriving at the
+expressions (12.2.7); Mynx and M,, denote the normal and twisting moments, respectively,
+‘on an edge with unit normal vector fi, and V,, is the shear force. The moment M,,, and

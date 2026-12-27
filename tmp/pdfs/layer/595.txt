@@ -1,0 +1,36 @@
+CHAPTER 10: FLOWS OF VISCOUS INCOMPRESSIBLE FLUIDS 587
+or
+By(w, ¥) + By(w, v) =1(w) (10.4.23)
+where B,(-, -) is defined in Eq. (10.3.10a), and B,(-, -) and /(-) are defined in Eq. (10.4.19).
+The penalty finite element model can be constructed using Eqs. (10.4.21) and (10.4.22)
+[or Eq. (10.4.23)] by substituting dv, = yy and 5vy =; and approximations (10.3.1 1a) for
+(vy, vy). We obtain
+My 101] { fe fwd] _ [try
+ue 10.4,24)
+(K'] = 278") 49) 405", [ey ps2y + 54
+where
+ies a (10.4.25
+[K?] = (S"]+ 2187] +157], [KI = (SP 1+ 15" ,
+with the coefficients
+Mi; = f pit Wi dxdy
+wp ee OWS
+oo = dx dy; a, fp =1,2
+7 foe Bip ee fe
+sa ve we =
+Sf = stwidxdy; w=1,2
+Qe
+w= f PEO ctins cn ftenict (104.26)
+y OXq OX,
+so = | watwidedy; o=1,2
+iA f nati; xdy; a
+Nes [ Wi fe dx dy + $ Wits ds
+Re tr.
+ra f Wi fy dvdy +f Wit, ds
+Ne Te
+In vector form, the finite element model is given by
+MA + (K, +K,) A=F (10.4.27)
+where (M, K,, and K, are of the order 2n x 2n, and F is of the order 2n x 1)
+m= | pw" dx, K,=] BICB, dx
+Re Re
+K, =f, yeBLB, dx, r=ff W'fdx+p W"tds (10.4.28)
+B, = DW, B,=DIw

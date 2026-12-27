@@ -1,0 +1,28 @@
+CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS 223,
+equation for this case is given by
+Ld (,,dw) PnP,
+at! ha \ a Soe
+rdr \"" ar r (i
+where w is the velocity along the cylinders (i.e., the z component of velocity), jx is the viscosity,
+Lis the length of the region along the cylinders in which the flow is fully developed, and P,
+and P) are the pressures at z=0 and z= L, respectively (P; and P; represent the combined
+effect of static pressure and gravitational force),
+‘The boundary conditions are
+w=0 at r=Ry and R
+Solve the problem using (a) two linear elements and (b) one quadratic element, and compare
+the finite element solutions with the exact solution at the nodes:
+wi MBN (Z) ‘ nan "(x)|
+Ay Ro In(1/k) Ry
+Velocity
+distribution
+Figure P4.20
+where k = R,/ Ry. Determine the shear stress t,. = — dw /dr at the walls using (i) the velocity
+field and (ii) the equilibrium equations, and compare with the exact values. (Note that the steady
+laminar flow of a viscous fluid through a long cylinder or a circular tube can be obtained as a
+limiting case of k > 0.)
+Consider the steady laminar flow of two immiscible incompressible fluids in a region between
+two parallel stationary plates under the influence of a pressure gradient, The fluid rates are
+adjusted such that the lower half of the region is filled with fluid I (the denser and more viscous
+fluid) and the upper half is filled with fluid II (the less dense and less viscous fluid), as shown
+in Fig. P4.21. We wish to determine the velocity distributions in each region using the finite
+element method.

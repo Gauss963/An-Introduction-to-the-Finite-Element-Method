@@ -1,0 +1,24 @@
+(CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS. 777
+If all specified essential boundary conditions are homogeneous (i.e., the specified value.
+Uo is zero), then dp is taken to be zero and @; must still satisfy the same conditions,
+(x0) =0, j=1,2,...,.N. Note that the requirement that w be zero at the boundary
+points where the essential boundary conditions are specified is satisfied by the choice
+w=9;(x).
+In Ty, the approximation functions @;(x) and d(x) are required to satisfy the
+following conditions:
+1. (a) $j must be such that B(@;, @;) is defined and nonzero, i-e., @; are sufficiently differ-
+entiable and integrable as required in the evaluation of B(@;, 6).
+(b) ¢; must satisfy the homogeneous form of the specified essential boundary conditions
+of the problem.
+2. For any N, the set {#;}%_, along with the columns (and rows) of B(@;,;) must be
+linearly independent.
+3. The set {¢;} must be complete. For example, when ¢; are algebraic polynomials, com-
+pleteness requires that the set {¢;} contains all terms of the lowest order admissible, up
+to the highest order desired.
+4, The only requirement on ¢o is that it satisfy the specified essential boundary conditions.
+When the specified essential boundary conditions are zero, then @o is identically zero.
+Also, for completeness reasons, ¢o must be the lowest-order function that satisfies the
+specified essential boundary conditions.
+2.5.4 Examples
+Here, we consider a few examples of the application of the Ritz method to equilibrium,
+eigenvalue, and time-dependent problems.

@@ -1,0 +1,3 @@
+660 aw iNTRODUCTION To THE FINITE ELEMENT METHOD
+The next example deals with a simply supported orthotropic plate under a uniformly
+distributed transverse load.

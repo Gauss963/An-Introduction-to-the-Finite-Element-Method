@@ -1,0 +1,34 @@
+542 aN INTRODUCTION TO THE FINITE ELEMENT METHOD,
+x=x(&n)
+yan)
+§=Gixy)
+n= nxy)
+dxdy =|J |dédn
+x=x(1,n),y=y(L,)
+Figure 9.3.1 Mapping of a master rectangular element to an arbitrary quadrilateral element of a finite
+element mesh,
+where ¥% denote the finite element interpolation functions of the master element 2. Al-
+though the Lagrange interpolation of the geometry is implied by Eq. (9.3.1), we can also use
+Hermite interpolation. Consider, as an example, the master element shown in Fig. 9.3.1, The
+coordinates in the master element are chosen to be the natural coordinates (&, 7) such that
+—1 <(&, 9) <1. This choice is dictated by the limits of integration in the Gauss-Legendre
+quadrature rule, which is used to evaluate the integrals. For this case, the v5 denote the in-
+terpolation functions of the four-node rectangular element shown in Fig. 9.3.1 (i.e., m =4).
+The transformation (9.3.1) maps a point (€, 77) in the master element onto a point (x, y)
+in element Q, and vice versa if the Jacobian of the transformation is positive-definite. The
+transformation maps the line € = 1 in to the line defined parametrically by x =x (1, ) and
+y=y(1, 7) in the (x, y) plane. For instance, consider the line € = | in the master element
+Q. We have
+4
+‘ 1 I
+x(1,n) = Linas 04 521 =m) + 5x51 +9) + x40
+i
+(42 +43) + gs —x2)n (9.3.2)
+nie
+4
+” I i
+y(n) = Da. m= 302+ ys) + 5s — YH
+Clearly, « and y are linear functions of 7. Therefore, they define a straight line. Similarly,
+the lines € =—1 and 7 =+1 are mapped into straight lines in the element Q,. In other
+words, the master element 22 is transformed, under the linear transformation, into a quadri-
+lateral element (i.¢., a four-sided element whose sides are not parallel) in the (x, y) plane.

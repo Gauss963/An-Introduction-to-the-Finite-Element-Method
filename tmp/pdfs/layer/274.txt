@@ -1,0 +1,41 @@
+CHAPTERS; BEAMS AND FRAMES — 263
+(the variation of) the rotation function W:
+vw, mew
+Hence, the primary variable of the formulation are w and ‘. Denoting the shear forces and
+bending moments at the endpoints of the element by the expressions [ef. Eq. (5.2.3)]
+iw
+gs ~[eax, (w+ *)]| =-Vie)
+d
+o=—(e)| =—Mixa)
+a 5.3.4)
+._f, dw\ 1] ‘
+OS = | GAK, a rr | = V(x)
+i iw
+a= (ar)! =M(p)
+we arrive at the final weak statements of Eqs. (5.3.2a) and (5.3.2b):
+pi dv) dw .
+o- | GAK,—— (W+ —— ) + ep vw — vig dx — 0) (Xa) QF = v1.64) O§
+dx dx
+“dus dw lw
+0= | Ep Laka (ws o) dx — r(x) 5 — v(x, 0% (5.3.5)
+le de de dx A
+We note that QF have the same meaning as well as sense as in the Euler-Bernoulli beam
+theory.
+We can identify the bilinear and linear forms from the weak forms as
+Bor. v2), w= f GAK, (Ge (ve peel ay
+‘A dx dx dx dx
+MQ.) = | vig de + vi (Xa) Qi + v2(taQ5 + v1 (04) OS + v9 (xp) Of
+(5.3.6)
+Equations (5.3.5) are equivalent to the statement of the principle of virtual displacements
+for the Timoshenko beam theory. The total potential energy functional of the isolated beam
+finite element is given by [see Eq. (2.4.40)
+"I y= ee * | GAK OH a) ghee? aw a
+el, W) = J x (= = ( 307 we = Wg | dx
+Ww %Q) OF = W(x) OS — WO) OS — Yrs) OF (5.3.7)
+The first term in the square brackets represents the elastic strain energy due to bending, the
+second term represents the elastic energy due to the transverse shear deformation, the third
+is the strain energy stored in the elastic foundation, and the fourth is the work done by the
+distributed load; the remaining terms account for the work done by the generalized forces
+Q* in moving through the respective generalized displacements (w, ) at the ends of the
+element. Once again, the principle of minimum total potential energy, 511, =0, gives the
+weak forms in Eq, (5.3.5).

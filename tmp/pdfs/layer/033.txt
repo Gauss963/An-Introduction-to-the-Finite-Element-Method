@@ -1,0 +1,20 @@
+cuarrer tb inrropucrion — 21
+1.4.3 Some Remarks
+In summary, in the finite element method a given domain is divided into subdomains, called
+finite elements, and an approximate solution to the problem is developed over each element.
+The subdivision of a whole domain into parts has two advantages:
+1. Allows accurate representation of complex geometry and inclusion of dissimilar material
+properties.
+2. Enables easy representation of the total solution by functions defined within each clement
+that capture local effects (e.g., large gradients of the solution).
+The three fundamental steps of the finite element method that are illustrated via the
+examples are:
+1. Divide the whole domain into parts (both to represent the geometry and solution of the
+problem).
+2. Over each part, seek an approximation to the solution as a linear combination of nodal
+values and approximation functions, and derive the algebraic relations among the nodal
+values of the solution over each part.
+3. Assemble the parts and obtain the solution to the whole.
+Although the above examples illustrate the basic idea of the finite element method, there
+are several other features that are either not present or not apparent from the examples. Some
+remarks are in order.

@@ -1,0 +1,34 @@
+310 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+no
+(a) (b)
+(d)
+Figure 6.1.6 Columns with different boundary conditions and subjected to axial compressive load,
+N°. (@) Hinged-hinged, (6) Hinged-clamped. (c) Clamped-clamped. (d) Clamped-free.
+force N° (see Fig. 6.1.6), according to EBT is [see Reddy (1999)]
+Ww
+)+ yor 6 (6.1.51)
+dx?
+2
+a
+which describes an eigenvalue problem with 4 = N°. The smallest value of N° is called the
+critical buckling load.
+The finite clement model of Eq. (6.1.51) is
+d.
+[K*HA‘} — NPG HA) = (2) (6.1.52a)
+where {A} and (Q*] are the columns of generalized displacement and force degrees of
+freedom at the two ends of the Euler-Bernoulli beam element:
+aw iW
+[4 (es is ) % wim)
+Ww e x dx dx J},
+ty
+wayreds AL. aye
+2 id: (at)
+(-**) dx dx?
+ew
+(-2 an ),
+where the subscripts | and 2 refer to element nodes 1 and 2 (at x =x, and x = x», respec-
+tively). The coefficients of the stiffness matrix [K*] and the stability matrix |G°] are
+of pC PO; 0 dpe age
+Ki=] IS — dx, G =f —1—S ax 6.1.52c
+i [ a de Gi , ax dx ae i ce)
+(6.1.52b)

@@ -1,0 +1,33 @@
+130 AN INTRODUCTION TO:THE FINITE ELEMENT METHOD
+Wy=8HL, hy =4 tt, hy = OR,
+d,=05in., d,=0.875 in.,
+Steel (E,.A,) GEE Rigid member
+(constrained d,=1.0in.,
+to move
+horizontally)
+=30 x 10° psi,
+= 14 10° psi, 0x 10° psi,
+Global node number
+Aluminum (By, Ay)
+Figure 3.2.10 The geometry and finite element mesh of a three-bar structure
+Note that the discussion of assembly in Eqs. (3.2.49) and (3.2.50) is based on the
+assumption that elements are connected in series. In general, several elements can be con-
+nected at a global node, and the elements do not have to be consecutively numbered. In that
+case, the coefficients coming from all elements connected at that global node will add up.
+For example, consider the structure consisting of three bar elements shown in Fig, 3.2.10.
+Suppose that the connecting bar is rigid (i.e., not deformable) and is constrained to remain
+horizontal at all times. Then the continuity and force balance conditions for the structure
+are
+uj=up=uz=Us, O34 0} +03 =2P (3.2.51)
+‘To enforce these conditions, we must add the second equation of element 1, the first equation
+of element 3, and the second equation of element 2:
+(Kay + Kyu) + (Kit + Kjged) + (Kau + Kn03)
+=A+Hh+H +014 Of +03 (3.2.52)
+We note the following correspondence of local and global nodal values (see Fig.
+3.2.10):
+w=U, wWaUy ubaw=uj=U;, w=Uy
+Hence, (3.2.52) becomes
+KU, + K3,U2 + (Ky + Kf, + K3)U3 + KinUs
+I
+fi+fi++0)+ 034+ 03
+A+ Ai+ fp +2P

@@ -1,0 +1,33 @@
+CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS 215
+The former method gives more accurate results, which will satisfy the equilibrium at inter-
+element nodes, whereas the latter gives less accurate results that are discontinuous at the
+nodes. The secondary variables computed using the linear elements are elementwise con-
+stant, while they are elementwise linear for the Lagrange quadratic elements. The magnitude
+of discontinuity can be reduced by refining the mesh (/ or p refinement). The discontinuity
+of the secondary variables at nodes is due to the fact that the secondary variables are not
+made continuous across the elements.
+In closing this chapter, the reader is reminded that the finite element method is a pow-
+erful tool for engineering analysis. The power of the method lies in transforming the tradi-
+tional variational methods (¢.g., Ritz, Galerkin, least-squares, and other weighted-residual
+methods) into a powerful computer-based technique by developing suitable approxima-
+tion functions for complex problems. Without a good understanding of the method as well
+as the engineering background behind each problem, one is ill-equipped to analyze the
+problem.
+PROBLEMS
+Many of the following problems are designed for hand calculation while some are intended specifically
+for computer calculations using the program FEMID (see Chapter 7 for details on how to use the
+program). The problem set should give the student deeper understanding of what is involved in the
+setting up of the finite element equations, imposition of boundary conditions, and identifying
+the condensed equations for the unknown primary and secondary variables of a given problem, When
+the number of equations to be solved is greater than three, the student should opt for a computer
+solution of the equations. The calculations can be yerified, in most cases, by solving the same prob-
+lem using FEMID.
+Discrete Elements
+4.1 Consider the system of linear elastic springs shown in Fig. P4.1, Assemble the element equations
+to obtain the force-displacement relations for the entire system. Use the boundary conditions
+to write the condensed equations for the unknown displacements and forces.
+ks = 120 Ibvin,
+y= 60 Ibvin
+kg = 180 Ibjin,
+&, = 150 Ibvin,
+Figure P4.1

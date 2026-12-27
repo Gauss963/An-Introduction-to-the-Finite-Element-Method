@@ -1,0 +1,34 @@
+CHAPTER 12: BENDING OF ELASTIC PLATES — 649
+‘The virtual work statement (12.3.3) contains three weak forms for the three displace-
+ments (w. ,, y). They are identified by collecting the terms involving dw, d@,, and doy
+seperately and equating them to zero:
+an a8
+o= FA ( too" Sor Qa ger Dy oe ~ iw) dx dy- ¢ 8wQn, ds (12.3.7a)
+" ‘
+o= ff (136.58 Bo Mas OO + May OO + 0.80 )axay
+-$ Sox (Mantty — Mystty) ds (12.3.7b)
+tT
+Io, Ap Ady
+0 [ (100 re] ae +M,,——— By + O46 dx dy
+= f Spy (Mantty + Mnsty) ds (12.3.7¢)
+if
+The governing differential equations of SDT are [obtained from the weak forms
+(12.3.7a)-(12.3.7¢)]
+90, , 00 Pw
+wee Oe eg = h a (12.3.8a)
+IM, , My a
+Se ~ Deane (12.3.8)
+dMyy , aM, ra,
+ae +O, = zits (12.3.8¢)
+The boundary conditions for the CPT are given below.
+clamped: w =0, @ =0
+simply supported: ww =0, Mi, =0 (12.3.9)
+free? Q,=0, My =0
+The three-step procedure can be used to develop the weak forms of (12.3.84)-(12.3.8c),
+which will be equivalent to those listed in (12.3.7a)-(12.3.7c). To see the equivalence, the
+following identities must be used:
+Monty — Myyty = Muyny + Myyny = Man
+Myntty + Myyty = Myyny + Myyny = Mus (12.3.10)
+Py =Onty — Petty, Py=Pylty + Pony
+The vector form of the virtual work statement (12.3.3) [after replacing the stress resul-
+tants Q., Qy. Myx, Myy. and M,, in terms of the generalized displacements (w. by, by)

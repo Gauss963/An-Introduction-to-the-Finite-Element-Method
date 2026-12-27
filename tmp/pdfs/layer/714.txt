@@ -1,0 +1,36 @@
+708 aN ivtRODLCTION TO THE FINETE ELEMENT METHOD
+* b= v0)
+Line of symmetry
+by =¥y=0
+vy =¥y=0
+Figure P13.45
+13.46 Analyze the cavity problem in Problem 13.41 for its transient solution. Use p = 1,0, zero initial
+conditions, penalty parameter y= 108, time parameter a =0.5, and a time step of Av = 0.005
+to capture the evolution of v, (0.5, y) with time.
+13.47 Analyze the slider bearing problem of Example 10.6.2 for its transient solution. Use p = 20,
+zero initial conditions, y = 10°, a =0.5, and a time step of 10-4
+Plane Elasticity (Chapter 11)
+13.48 Analyze the plane elasticity problem in Fig. P11.7 using 10 4 mesh of linear rectan-
+gular elements. Evaluate the results (i.e., displacements and stresses) qualitatively, Use
+the plane stress assumption.
+13.49 Repeat Problem 13.48 using triangular elements
+-13.59 Analyze the plane elasticity problems shown in Figs. P11.1-11.3 and P10.10-P10.16
+using suitable meshes of triangular or rectangular elements (the instructor should specity
+the element type and mesh),
+13.60 Analyze the plane elasticity problem in Fig, P| 1,7 for natural frequencies. Use a density
+of p= 0.0088 kg/em*.
+13.61 Repeat Problem 13.60 with triangular elements,
+13.62, Analyze the plane elasticity problem in Fig. P11.7 for the transient response. Use a
+y = 5,and Ar= 10°. Assume zero initial conditions
+13.63-13.66 Analyze Problems 13.50-13.53 for transient response. Use @
+Aeris
+Plate Bending (Chapter 12)
+13.67 Analyze the plate problem in Fig. P12.2 using (a) 2 x 4 and (b) 4 x8 meshes of
+CPT(N) elements in the half-plate, and compare the maximum deflections and stresses.
+Use E = 107 psi, v= 0.25, fh =0.25 in., and qo = 10 Ibfin2
+13.68 Repeat Problem 13.67 with a CPT(C) element,
+13.69 Repeat Problem 13.67 with an 4 x 8 mesh of linear plate elements and a2 x 4 mesh of
+nine-node quadratic plate elements based on the first-order plate theory.
+13.70-13.72 Analyze the plate bending problems shown in Figs, P12.3, P12.4 and P12.8 with the
+CPT (C) elements, Use the meshes shown in the figures, and take £ = 10” psi, v = 0.25,
+A =0.25 in. and qy = 10 Ib/in2

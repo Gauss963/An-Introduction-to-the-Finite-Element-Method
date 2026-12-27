@@ -1,0 +1,41 @@
+CHAPTER &: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS — 461
+element are defined by
+His
+vipds + as [ wewjas
+0
+Hig
+5 =f vewjas+ asf
+;
+ig (8.5.7)
+iy Ss i
+= pre [ wids + BTS f wi ds + By To! Wi ds
+where f; is the film coefficient (assumed to be constant) for the side connecting nodes
+i and j of element Q.. Tx is the ambient temperature on the side, and Af, is the length of
+the side. For a rectangular element, expressions in (8.5.7) must be modified to account for
+four line integrals on four sides of the element,
+Only those line integrals that have a convection boundary condition need to be evaluated.
+The boundary integrals are line integrals involving the interpolation functions. The local
+coordinate s is taken along the side, with its origin at the first node of the side (see Fig. 8.5.1).
+As noted earlier, the interpolation functions on any given side are the one-dimensional inter-
+polation functions. Therefore, the evaluation of integrals is made easy. Indeed, the integrals
+i, he,
+wid; ds, wi ds
+0 0
+have been evaluated in Chapter 3 in connection with mass matrix coefficients and source
+yector coefficients for linear and quadratic elements. We summarize the results here.
+Side 3 (hy5)
+c
+Side 1(h4)
+1
+Boundary of the
+discretized Boundary of the
+< domain discretized domain
+Boundary of the
+problem domain
+Boundary of the
+problem domain
+Boundary Boundary
+flux, g,(8) flux, q,(s)
+Figure 8.5.1 Triangular and quadrilateral elements, with node numbers and local coordinates for the
+evaluation of the boundary integrals, Also shown are the boundary approximation and
+flux representation using linear and quadratic elements.

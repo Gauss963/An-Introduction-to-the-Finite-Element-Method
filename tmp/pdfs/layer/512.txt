@@ -1,0 +1,27 @@
+502 aN inrRopUCTION TO THE FINITE ELEMENT METHOD
+where ?,,, is the maximum eigenvalue of the corresponding discrete eigenvalue problem
+(8.6.17) (i.c., the same mesh and element type used in the transient analysis must be used
+in the eigenvalue analysis). Note that a more refined mesh will yield a higher maximum
+eigenvalue and a lower Af...
+Time Marching Scheme
+RVers =P Is (8.6.20)
+where (the superscript ¢ is omitted for brevity in the following),
+[Rhy =CK I FaslM 1
+(Pisst1 = UF sti + LM Asst (as tuely + aalit)s + as lif} (8.6.20b)
+2 1
+a5 Tan a4 = Atay, i
+Once {u},;) is calculated from (8.6.20a), the velocities and accelerations at time to =
+At(s + 1) are calculated from
+(ler = asCudser — (u)s) — aalit)s — as {ii},
+{thse = (thy + artii}s Fay {ihe (8.6.21)
+a;=aAl, a=(1—a)At
+For the centered difference scheme (y = 0), the alternative formulation of Problem 6.23
+must be used.
+Note that (8.6.20a) is valid for an element. Therefore, operations indicated in (8.6.20b)
+are carried out for an element, and [K“] and (f**} are assembled as in a static analysis.
+For the first time step, the initial conditions on wv and du/dt are used to compute (u}o and
+{io for each element of the entire mesh. The acceleration vector {ii} is computed from
+(8.6,16b) at t = 0:
+(iJo=(MT CF Yo — [K1tee}o) (8.6.22)
+Often, it is assumed that { F'}y = {0). If the initial conditions are zero, {w}o = {0}, and the
+applied force is assumed to be zero at t = 0, we then take {ii}y = {0}.

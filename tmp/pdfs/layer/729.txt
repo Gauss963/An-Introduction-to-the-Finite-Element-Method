@@ -1,0 +1,51 @@
+723
+CHAPTER 14: PRELUDE TO ADVANCED TOPICS
+Weak-Form Mixed Finite Element Model
+The weak forms of the two equations in (14.2.40) are
+dv, dM e e
+4 )ax ~v(%.)@i— wx») O2, (14.2.4 1a)
+(14.2.41b)
+%
+O= ie
+f' ( dx dx "4
+0 [ duy dw M (4)®) + v26%,)0
+= iy dx — ¥2(%4)O bp)
+Ji, Mae dx EL a
+where (v), v2) are the weight functions that have the interpretation of virtual deflection dw
+and virtual moment 5M, respectively, and
+re dM on dM
+= “) = “)
+dx dt) cas,
+° 14.2.42)
+= (-2) o,=(-
+ON de) ea, ON ae x=Xq
+The weak forms (14.2.41a) and (14.2.41b) suggest that both w and M may be approxi-
+mated using the Lagrange interpolation. Suppose that w and M are approximated as (see
+(14.2.43)
+[
+Fig, 14.2.2)
+wO® wisi), MOO® D> Miia)
+iI Si
+where (@;, W;) are the Lagrange interpolation functions of different degree used for w and
+M, respectively. Substituting Eq. (14.2.43) for w and M, and vj =¢; and v2 = yf; into
+qs. (14.2.4 1a) and (14.2.41b), we obtain
+0 K*] [w° Fe +Q
+=} - 14.2.44
+(Ky! | fe | 6 ( )
+where
+; %» doi dy 1
+f=] ~Sex. Gg ive) d.
+i [ de de Sasa f wehgds
+eh ‘ (14.245)
+Fe = / qo dx, Of =(-1)*! 0%
+This completes the development of the weak-form mixed model
+wf ws
+My 4 aN beth,
+|+—a, —+|
+1
+[+-—1,—+|
+)
+(a)
+Figure 14.2.2 (a) Generalized displacements and (b) generalized forees for the mixed finite ele-
+ment formulation of the fourth-order equation (14.2.39) [or the weak-form model of
+(14.2.40)].

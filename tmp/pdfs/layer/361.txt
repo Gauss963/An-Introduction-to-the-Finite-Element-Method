@@ -1,0 +1,44 @@
+3500 AN INTRODUCTION TO THE FINTTE ELEMENT METHOD
+Table 7.1.1 Weighing coefficients for the Newton-Cotes formula.
+r wi Wo 3 wy ws We wy
+1 1
+2 if i
+2 3
+3 i % a
+6 6 6
+4 I 3 2 1
+8 8 8 8
+5 7 32 12 32 7
+° 90 90 50 90 90,
+6 19 75 50. 50 75 19
+288 288 288 288 288 288
+‘ 41 216 7 22 2 216 4
+840 840 840 840 840 840 840
+error in terms of the spacing h. For r =3 (i.c., two intervals), (7.1.17) gives the familiar
+Simpson's one-third rule [see Fig. 7.1 A(c)|:
+b=x5 =i
+| Fox) de= "4 F() +4F G9) + Pood E=0(h), h=05(b—a)
+™ (7.1.19)
+The weighting coefficients for r=1,2,...,7 are given in Table 7.1.1. Note that
+hei Wi = 1. The base point location for = 1 is.xj =a + (b= a)=4(a +b). Forr> |,
+the base point locations are
+=
+a+Ax,...,%,=a+(r—l)Ax=b
+and Ax = (b — a)/(r — 1). We note that when r is odd (i.e., when there is an even number of
+intervals or an odd number of base points), the formula is exact when F(x) is a polynomial
+of degree r or less; when r is even, the formula is exact for a polynomial of degree r — | or
+less. Odd-point formulas are frequently used because of their high order of accuracy [see
+Carnahan, Luther, and Wilkes (1969)].
+The Gauss—Legendre Quadrature. Inthe Newton—Cotes quadrature, the base point loca-
+tions have been specified. If the x, are not specified, then there will be 2r + 2 undetermined
+parameters, r + | weights w, andr + | base points x, which define a polynomial of degree
+2r + 1. The Gauss—Legendre quadrature is based on the idea that the base points x, and
+the weights w, can be chosen so that the sum of the r+ 1 appropriately weighted values
+of the function yields the integral exactly when F(x) is a polynomial of degree 2r + 1 or
+less. The Gauss—Legendre quadrature formula is given by
+b 1 r
+[ res) dx= f PE) ELS? PE), (7.1.20)
+a =H 1=1
+where w’, are the weight factors, €) are the base points [roots of the Legendre polynomial
+P,4,(E)], and F is the transformed integrand
+PE)=FURE)IEO), dx=J dé (7.1.21)

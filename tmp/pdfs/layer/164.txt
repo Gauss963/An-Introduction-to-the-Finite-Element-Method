@@ -1,0 +1,48 @@
+152
+3.
+Es
+39
+AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+where ¢(x) isa known function, w; and w) are weight functions, w and v are dependent variables
+(primary variables), and P,, Pj, Qus and Qy, are the secondary variables of the formulation.
+Use the finite element approximations of the form.
+weay= Yo ujujOor, v0) =P viyjeo 2
+j=l
+and w; = and w»=g; and derive the finite element equations from the weak forms. The
+finite element equations should be in the form
+O= Do Kila +0 Kips — (Ga)
+o= ot Wt DO KPO (3b)
+=
+Define the coefficients K!!, K!?, K}!, K??, F, and
+Ms it
+known data, and secondary variables.
+> in terms of the interpolation functions,
+5 Derive the Lagrange cubic interpolation functions for a four-node (one-dimensional) element
+(with equally spaced nodes) using the alternative procedure based on interpolation properties
+(3.2.18a) and (3.2.186). Use the local coordinate ¥ for simplicity.
+Evaluate the clement matrices [K""], [2], and [K”| for the linear interpolation of w(x) and
+v(x) in Problem 3.4.
+Evaluate the following coefficient matrices and source vector using the linear Lagrange inter-
+polation functions:
+Kj, =| (aj, +44. «tid hae, MG af (eh beep widx
+ta dx Xa
+dx
+= [us + owas
+where af, af, cf, cf, fii. and. ff are constants.
+(Heat transfer in a rod) The governing differential equation and convection boundary condition
+are of the form:
+ao
+—[+c=0, O<x<b a)
+do
+0(0) = Ty — Tro [Ks a +00 =0 Q)
+dx Lesh
+where @=T — Tp, ¢=BP/(Ak), B is the heat transfer coefficient, P is the perimeter, A is
+the area of cross section, and & is the conductivity. For a mesh of two linear elements (of equal
+length), give (a) the boundary conditions on the nodal variables (primary as well as secondary
+variables) and (b) the final condensed finite element equations for the unknowns (both primary
+and secondary nodal variables). Use the following data: Ty = 120°C, Tx, = 20°C, L = 0.25 m,
+c= 256, 6 = 64, and k = 50 (with proper units).
+(Axial deformation of a bar) The governing differential equation is of the form (£ and A are
+constant):
+# [eat | a0, O<x<t a
+a rs

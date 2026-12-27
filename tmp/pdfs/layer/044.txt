@@ -1,0 +1,27 @@
+32) ANINTRODUCTION TO THE FINITE ELEMENT METHOD,
+np =x
+Figure 2.2.1. A rectangular Cartesian coordinate system, (a), %2,.%3)= (1, ys 2)s (8), @2. &) =
+(@,, @,. @) are the unit basis vectors,
+in another type of coordinate system, one must keep in mind that the laws of nature are
+independent of the choice of coordinate system.
+It is useful to abbreviate a summation of terms by understanding that a repeated index
+means summation over all values of that index. Thus, the summation
+any oae
+1
+can be shortened to
+A= Aje@ (2.2.4)
+‘The repeated index is a dummy index and thus can be replaced by any other symbol that
+has not already been used. Thus, we can also write
+A= Ape; = Amen
+and so on.
+The “dot product” @;- @; and “cross product” @; x @; of base vectors in a right-handed
+system are defined by
+. 0, fi Aj
+i eta ia ie er of @28)
+ijk€ (2.2.6)
+where 4); is the Kronecker delta and ejjx is the alternating symbol or permutation symbol
+1, if i, j,k are in cyclic order
+and not repeated (i 4 j #k)
+eije=4—l, ifi, j,k are not in cyclic order 2.2.7)
+and not repeated (i # j #k)
+0, if any of i, j,k are repeated

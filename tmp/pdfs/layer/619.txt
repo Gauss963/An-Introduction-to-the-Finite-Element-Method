@@ -1,0 +1,43 @@
+612 aximreopuction To THE FINITE ELEMENT METHOD
+The boundary stress components (or tractions) can also be expressed in terms of the
+displacements:
+re a
+lle , tty + C66 ny
+Wage TOR PO TG To PY
+(11.2.19a)
+du, du, aux auy
+ty = C66 + —— J ny + ( cr +e — J ny
+ay | ax ax ay
+or
+t=nCbu, a=] 9 % (11.2.19b)
+= eh RTO ty ne ee
+This completes the review of the governing equations of a plane elastic body undergoing
+small deformations. Next, we discuss the finite element model development of the equations.
+11.3 WEAK FORMULATIONS
+11.3.1 Preliminary Comments
+Here, we study two different ways of constructing the weak forms and associated finite
+element model of the plane elasticity equations (11.2.18a) and (11.2.19a). The first one
+uses the principle of virtual displacements (or the principle of minimum total potential
+energy), expressed in terms of matrices relating displacements to strains, strains to stresses,
+and the equations of motion. This approach is used in most finite element texts on solid
+mechanics. The second approach follows a procedure consistent with the previous sections
+and employs the weak formulation of Eqs. (11.2.18a) and (11.2.19a) to construct the finite
+element model. Of course, both methods give, mathematically, the same finite element
+model, but differ in their algebraic forms.
+11.3.2. Principle of Virtual Displacements in Vector Form
+Here, we use the (dynamic version of) the principle of virtual displacements [see Reddy
+(2002)] applied to a plane elastic finite element Q, with volume V, = h,Q, (see Fig. 11.3.1)
+o=f (0; ;58i; + pii;du;)dV -{ Siduy dV -f i,du; ds (11.3.1)
+Ve Ve 5
+where s, is the surface of the volume element V,, h, is the thickness of the element, 6
+denotes the variational operator, 0; and ¢;; are the components of stress and strain tensors,
+respectively, and f; and #; are the components of the body force and boundary stress vectors,
+respectively. The correspondence between the (x, y) components and (x1, 2) components
+is given by
+ON =Oxx F12=Oyyy O22 =Gyy, El =Exx, C12=Exy, E22 =Lyy
+(11.3.2)
+Wy =U, W=Uy, Nef = fev hefo= for heti=ty, Retr =ty
+‘The first term in Eq, (11.3.1) corresponds to the virtual strain energy stored in the body,
+the second term corresponds to the kinetic energy stored in the body, the third term repre-
+sents the virtual work done by the body forces, and the fourth term represents the virtual
+work done by the surface tractions. We assume that all quantities are independent of the

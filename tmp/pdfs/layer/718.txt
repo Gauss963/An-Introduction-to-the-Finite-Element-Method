@@ -1,0 +1,43 @@
+TAZ AN INTRODUCTION TO THE FINITE ELEMENT METHOD,
+|. Weighted residual formulations
+2. Mixed formulations
+While specific sets of equations are chosen to illustrate the basic ideas behind the two formu-
+lations, the ideas are applicable to other field equations and to two- and three-dimensional
+problems.
+14.2.2 Weighted Residual Finite Element Models
+Ina weak formulation, integration by parts is used to introduce the secondary variables (i.¢.,
+natural boundary conditions) into the integral form. On the other hand, weighted residual
+methods are based on a weighted integral statement of a given differential equation and
+no integration by parts is employed. They are the natural and only choice for first-order
+equations, which do not admit a weak formulation. For second- and higher-order equations,
+we have a choice between the weak formulation and the weighted residual formulation to
+construct finite element models that will be different from each other. We begin with the
+description of weighted residual finite element models of a first-order differential equation
+in one dimension,
+First-Order Equation in One Dimension
+Consider the first-order equation
+alt +eu=f for O0O<x<L (14.2.1)
+dx
+where a,c, and f are given functions of x. An example of a situation in which the above
+equation arises is given by Newton’s law of cooling of a body with temperature wv in an
+environment at temperature 1g:
+du
+— +k(u — up) =0
+dx
+which is the same as (14.2.1) withe =k, a= 1, and f =kuo.
+When w is approximated by an n-parameter approximation
+n
+u(x) SH (0) = Duwi cay (14.2.2)
+j=l
+we need 1 algebraic equations to solve for the parameters uw‘. The 7 equations are provided
+by # different (i.e., linearly independent) choices of the weight function in the weighted
+residual statement
+ae
+o= wR. dx, Re=|a 7 peu — f (14.2.3)
+, dx
+where X, is the error, called the residual, in the approximation of the differential equation.
+Different choices of w dictate different methods.
+Since the equation under consideration is first-order, there is no advantage in transfer-
+ring the derivative to the weight function w. Note that there are no “flux” terms in (14.2.3).
+An examination of the weighted integral statement (14.2.3) shows that the minimum
+differentiability on the approximation functions yy; is the same as in the original differential

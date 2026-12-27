@@ -1,0 +1,38 @@
+CHAPTER 9; INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS 559
+Note that only L; and L are treated as linearly independent coordinates, because L3=
+Pek) — Ba.
+After transformation, integrals on 27 have the form
+[ GE, nd& dn=f G(Lj, Ly, Ly)dLy dLy (9.3.33)
+Jo, fir
+which can be approximated by the quadrature formula
+[ G(L1, Lay Ls)dLy dla © 5 9) WiGS)) (9.3.34)
+71
+where W, and S; denote the weights and integration points of the quadrature rule. Table 9.3.2
+contains the location of integration points and weights for one-, three-, and seven-point
+quadrature rules over triangular elements. For evaluation of integrals whose integrands are
+polynomials of degree higher than five (in any of the area coordinates), the reader should
+consult books on numerical integration [e.g., see Froberg (1969) and Carnahan, et al. (1969)].
+Table 9.3.2 Quadrature points and weights for triangular elements.
+Degree of Integration points
+Number of polynomial and and weights
+integration order of the SE Geometric
+points residual Ly Ly Ly w Nodes locations
+1; OCH?) 4 4 $ 1 a a
+: 0 $ } a
+3 2; on’) 4 4 0 1 b
+i 1 1
+0 z 4 i ¢
+1 1 1 Po
+5 3 a ~ 48 a
+0.6 0.2 02 R b ‘s
+4 3: Oth) 02 0.6 0.2 3 ¢ al a
+02 0206 B d RN
+4 i } 0.225 a
+al bi bi b {\
+. BoB ‘ i
+7 5: O1n°) Bi Br a“ d
+a e Be
+Ba a Pa Ws f
+Ba Ba a g
+a = 0.797 426 985 353, Bj = 0.101 286 507 323, ay = 0.059 715 871 789, fh = 0.470 142 064 105.
+Wy = 0.125 939 180.544, W = 0.132 394 152 788,

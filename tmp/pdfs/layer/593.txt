@@ -1,0 +1,37 @@
+CHAPTER 10; FLOWS OF VISCOUS INCOMPRESSIBLE FLUIDS. 585,
+where 5,,, 5,,, and 4, denote the partial variations (see Section 2.3) with respect to v,, vy,
+and A, respectively. Calculating the first variations in (10.4.8), we obtain
+o-{ B04 (ay 4.4) + te Be, BW) aay
+lo, | Ox ay \ay " ax
+- [ bv, fy dx dy Suyty ds (10.4.9)
+= [ [. advy (d+ +) } abu (245 +2) Javas
+ax Vay ° ax ay ay
+-f bv, fy dxdy -f Suyty ds (10.4.10)
+a Ly
+a ox
+av, Bd, Av,
+te = (2u—-—+Aa)art+u(—+—— Ja,
+Ox ax
+Ov, Duy avy
+= yt (a+ et (Qe +4
+ay Ox
+BOW, v) + Bp(w, 4) =I(w), BB, (SA. v) =0 (10.4,13)
+jas dy (10.4.11)
+where
+(10.4.12)
+or, in vector form
+and the bilinear forms are the same as those in Eqs. (10.3.10a) and (10.3.10b). A comparison
+of Eq. (10.4.13) with Eq. (10.3.8) [or comparison of Eqs. (10.3.5)-(10.3.7) with (10.4.9)—
+(10.4.11)] reveals that A = —P. Hence, the Lagrange multiplier formulation is the same as
+the velocity-pressure formulation.
+10.4.4 Penalty Model
+In the penalty function method, the constrained problem (10.4.6) is reformulated as an
+unconstrained problem as follows: Minimize the modified functional
+Inv) = 1(v) + ee [ Law) ax (10.4.14)
+2
+where y, is called the penalty parameter. Note that the constraint is included in a least-
+squares sense into the functional. Seeking the minimum of the modified functional Ip (v)
+is equivalent to seeking the minimum of both /,(v) and G(y), the latter with respect to
+the weight y,. The larger the value of y,, the more exactly the constraint is satisfied. The
+necessary condition for the minimum of [p is
+dlp =0 (10.4.15)

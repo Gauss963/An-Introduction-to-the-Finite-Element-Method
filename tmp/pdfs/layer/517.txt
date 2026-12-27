@@ -1,0 +1,18 @@
+(CHAPTER &; SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS ~— 507
+Figure P8.9
+8.10 Compute the element matrices
+“ph dvs ore ay
+=f" f i — dx dy, =." [ i— dx d-
+"So So Was * i Io So % dy ~
+where yy; (x, y) are the linear interpolation functions of a rectangular element with sides a and b,
+8.11 Give the assembled coefficient matrix for the finite element meshes shown in Figs. P8.11(a) and
+P8.11(b). Assume one degree of freedom per node, and let [K*] denote the element coefficient
+matrix for the eth element. The answer should be in terms of element matrices Ki.
+Py yy
+(S) 17
+MO
+(a) (b)
+Figure P8.11
+8.12 Repeat Problem 8.11 for the mesh shown in Fig. P8.12.
+Element node numbers
+Figure P8.12

@@ -1,0 +1,47 @@
+6.8
+6.9
+6.10
+61
+6.13
+CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS — 339
+‘The natural vibration of a beam under applied axial compressive load N° is governed by the
+differential equation
+dw od
+BIg + NS
+where 4 denotes nondimensional frequency of natural vibration and ET is the flexural stiffness
+of the beam. (a) Determine the fundamental (i.e., smallest) natural frequency « of a cantilever
+beam (i.e., fixed at one end and free at the other end) of length Z, with axial compressive load
+Np using one beam element. (b) What is the buckling load of the beam? You are required to
+give the final characteristic equation in each case.
+—— = )w
+Determine the fundamental natural frequency of the truss shown in Fig. P6.9 (you afe required
+only to formulate the problem).
+BEE
+E=30 msi 108
+A, =3in?
+=4 in?
+BEES 30x 10° tbvin2, v= 0.3
+= 107in?, = 107 int
+Figure P6.9 Figure P6.10
+Determine the fundamental natural frequency of the truss shown in Fig. P6.10 (you are required
+only to formulate the problem).
+Determine the first two longitudinal natural frequencies of a rod (A, E, L, m), fixed at one
+end and with an attached mass m; at the other. Use two linear elements. Hint: Note that the
+boundary conditions for the problem are w(0) = 0 and (EA du/dx +m 82u/312)|,-. =0.
+The equation governing torsional vibration of a circular rod is
+2, Pe
+8 en TF
+ptm ae
+where @ is the angular displacement, J the moment of inertia, G the shear modulus, and m the
+density. Determine the fundamental torsional frequency of a rod with disk (J) attached at each
+end. Use the symmetry and (a) two linear elements and (b) one quadratic element.
+The equations governing the motion of a beam according to TBT can be reduced to the single
+equation
+2) dtw ow el ee E) aw yom atw
+# Ne ae a. ov =
+ax! ar aver ' kG art
+whete a? = El/mA and b? = 1/A. Here E is the Young’s modulus, G is the shear modulus, m is
+the mass per unit length, A is the area of cross section, and / is the moment of inertia, Assuming
+that (b?m/kG) << I (i.e., neglect the last term in the governing equation), formulate the finite
+element model of the (a) eigenvalue problem for the determination of natural frequencies and
+(6) fully discretized problem for the determination of the transient response,

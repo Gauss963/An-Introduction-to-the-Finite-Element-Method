@@ -1,0 +1,29 @@
+458 an inrRopUCTION 10 THE FINITE ELEMENT METHOD
+25
+(b)
+4x4 mesh
+a
+(d)
+8x8 mesh
+Figure 8.4.4 Effect of specifying two values of a primary variable at a node [node 5 in (a) and (b)
+and node 9 in (¢) and (d)].
+An example of such cases is provided by the problem in Fig. 8.4.4, where u is specified
+to be zero on the boundary defined by the line x =0 and is specified to be unity on the
+boundary defined by the line y = 1. Consequently, at x =0 and y = 1, u has two different
+values. The analyst must make a choice between the two values. In either case, the true
+boundary condition is replaced by an approximate condition. Often, the larger value is used
+to obtain a conservative design. The closeness of the approximate boundary condition to
+the true one depends on the size of the element containing the point (see Fig. 8.4.3). A mesh
+refinement in the vicinity of the singular point often yields an acceptable solution.
+Additional comments on the choice of element geometry, meshes, and load-represen-
+tation in finite element analysis are presented in Section 9.4.
+8.5 APPLICATIONS
+8.5.1 Conduction and Convection Heat Transfer
+In Section 4,3, heat transfer (by conduction and convection) in one-dimensional (axial
+and radially symmetric) systems was considered. Here we consider heat transfer in two-
+dimensional plane and axisymmetric systems. The derivation of two-dimensional heat trans-
+fer equations in plane and axisymmetric geometries follows the same procedure as in one
+dimension but the heat transfer is in two directions. Details of such derivations can be found
+in textbooks on heat transfer [e.g., Holman (1986) and Ozisik (1985)]. Here we record the
+governing equations for yarious cases, construct their finite element models, and present
+typical applications.

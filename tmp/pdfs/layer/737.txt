@@ -1,0 +1,41 @@
+CHAPTER 14: PRELUDE TO ADVANCED Topics. 731
+element models in (14.3.5a), (14.3.14), and (14.3.24). The main change is in the subroutine
+SHAPE3D in which the interpolation functions and their global derivatives are evaluated. In
+the next section, interpolation functions for a number of commonly used three-dimensional
+finite elements are presented. We note that in going from two dimensions to three dimen-
+sions, we increase the number of geometries (i.e., shapes) that can be used to define finite
+element interpolation functions.
+14.3.4 Three-Dimensional Finite Elements
+The element matrices in (14.3.5b), (14.3.15), and (14.3.25) require the use of C® (i.e., the
+Lagrange) family of interpolation functions. The interpolation functions can be derived
+as described in Chapters 8 and 9 for two-dimensional elements, and they have the same
+interpolation properties as those of two-dimensional elements
+Vv YWD=l, Wey ye) = Sy (143.26)
+dnl
+For example, consider the linear elements shown in the first column of Fig. 14.3.2. The
+polynomials used to develop the interpolation functions for these elements are of the
+form
+U(X, YZ) = ao + ayx + aay + a3z (four-node tetrahedral element)
+U(X, ¥, 2) = ao + ayx + any + a3Z + agxz + asyz (six-node prism element)
+u(x, ¥,Z) = ag + ax + any + a3z + agyz + asxz (eight-node brick or
+bagey az hexahedral element) (143.27)
+In evaluating the element matrices numerically, the geometry of the elements can be
+described by the transformation equations
+m
+hn, y= VvbiGro, 2=VaviGno (43.28)
+a
+m
+am:
+ist
+Under these transformations, the master tetrahedral and prism elements transform to the
+arbitrary tetrahedral, prism, and hexahedral elements shown in Fig. 14.3.2. The definition
+of the Jacobian matrix and the numerical quadrature rules described in Chapter 9 can easily
+be extended to the three-dimensional case. For example, Eqs. (9.3.8) and (9.3.9) take the
+form
+dy By 92 Tr rr co
+ve 9g ve | | ae OE a | be
+a a az A at f 2 2 2
+an dn An an an an : : :
+ax dy az ab) apr av m
+Xm Ym Sm
+ag ae ua Ce

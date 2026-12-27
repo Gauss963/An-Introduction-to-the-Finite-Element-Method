@@ -1,0 +1,44 @@
+144 aninropuctioy ro tHe FINITE ELEMENT METHOD
+where k, is thermal conductivity of the fin. Similarly, the heat input at the right end is
+eae “(1§ —T/)
+he hg RN
+Acke{ Vo —1 1 fF] _ [ay (3.3.56)
+he |-1 1) rf [os ioe
+which are the same as those in (3.3.5a) with E, replaced by k., 7; by uf, and Pf
+by Qf [and reverse the arrow at node 2 in Fig. 3.2.3(b)].
+Equations of the type (3.3.5a) can also be derived for discrete systems (as opposed to a
+continuum) consisting of spring elements, pipe-flow elements, electrical resistor elements,
+and so on, These elements will be discussed in Chapter 4 using physical principles. However,
+such a direct approach cannot be used when the element data is not constant or when higher-
+order approximation of the dependent unknowns is used.
+In matrix form, we have
+Remark 8. Another interpretation of (3.2.39) for c. =0 can be given in terms of the finite
+difference approximation. The axial force at any point x is given by P(x) = EA du/dx,
+Using the forward difference approximation, we approximate the derivative du/dx and write
+POO = EeAclu vey.) ~ u(xe)|/ Me (3.3.6a)
+PE = P|,
+Alu (Xe41) — ure) |/ he (3.3.6b)
+et)
+which are the same as (3.3.5), with ui =u(x,) and u5 = u(x,41). Note that no explicit
+approximation of u(x) itself is assumed in writing (3.3.6a) and (3.3.6b), but the fact that
+we used values of the function from two consecutive points to define its slope implies that
+we assumed a linear approximation of the function. Thus, to compute the value of u at a
+point other than the nodes (or mesh points), linear interpolation must be used.
+Remark 9. For the model problem considered, the element matrices [K“] in (3.2.31) are
+symmetric: Kf, = K‘,. This enables one to compute Kf, (7=1,2,..., n) for j <i only.
+In other words, we need compute only the diagonal terms and the upper or lower diagonal
+terms. Because of the symmetry of the element matrices, the assembled global matrix will
+also be symmetric. Thus, we need to store only the upper triangle, including the diagonal, of
+the assembled matrix in a finite element computer program, Another property characteristic
+of the finite element method is the Sparseness of the assembled matrix. Since K;, =0, if
+global nodes / and J do not belong to the same finite element, the global coefficient matrix
+is banded, i.e., all coefficients beyond a certain distance from the diagonal are zero, The
+maximum of the distances between the diagonal element, including the latter, of a row
+and the last nonzero coefficient in that row is called the half-bandwidth. When a matrix
+is banded and symmetric, we need to store only entries in the upper or lower band of
+the matrix. Equation solvers written for the solution of banded symmetric equations are
+available for use in such cases (see Chapter 7 for additional discussion). The symmetry of
+the coefficient matrix depends on the type of the differential equation, its variational form,
+and the numbering of the finite element equations, The Sparseness of the matrix is a result of
+the finite element interpolation functions, which have nonzero values only over an element
+of the domain (i.e., so-called “compactness” property of the approximation functions),

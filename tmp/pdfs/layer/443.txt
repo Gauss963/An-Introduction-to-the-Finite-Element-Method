@@ -1,0 +1,43 @@
+CHAPTER §: SINGLE-VARIABLE PROBLEMS INTWO DIMENSIONS 433
+The constants a), b), ci, @2, bo, and ¢9 can be determined with the following conditions:
+when s=0,t=0, x=x1, y=yy
+when s=a,t=0, x=, y=y2
+when s=c,t=b, x=x3, y=y3
+We obtain
+s ec c t
+(8,0) = x1 + (xy — xy) — + [(¢ i)m — =x) +n]
+a a a b
+(8.2.57)
+Ss c c t
+Ys, =yi + (v2 — y= + [(E - t)n == +n]f
+a a a b
+Equations (8.2.57) allow us to express yy;(x, y) as Wi(s, t), which can be evaluated on the
+side connecting nodes 1 and 2 by setting  =0 in yj(s, 1):
+Vils) = Vals. 0) = VCX(s, 0), ¥(s,0))
+x)=n+(n—x=, yQ)=y+02—y)2
+a a
+For instance, we have
+Wils) = 7 ay +Ai[(1- “ns +5] +n[(1 -2)m +2n]}
+A a a a a
+1 s
+= PV ha +n+ap(1 ~ a = &
+a
+where the definitions of @), 6, and y; are used to rewrite the entire expression. Similarly,
+we have
+Va) ==, Wels) =0
+where a = hj is the length of side 1-2. We note that (5) and yo(s) are precisely the linear,
+one-dimensional, interpolation functions associated with the line element connecting nodes
+1 and 2.
+Similarly, when (x, y) are evaluated on side 3-1 of the element, we obtain
+s
+d= p> va=0, Ws) =1—
+where the s coordinate is taken along the side 3-1, with origin at node 3, and /13 is the
+length of side 1-3. Thus, evaluation of Q; involves the use of appropriate one-dimensional
+interpolation functions and the known variation of g, on the boundary.
+In general, the integral (8.2.56) over the boundary of a linear triangular element can be
+expressed as
+of= [ Wils)duls) d5-+ f Vis)ants) ds + [ Vi)anl(s) ds
+1-2 253. 3-1
+= 0), + OF, + Of (8.2.58)
+where t-j denotes integral over the line connecting node i to node j, the s coordinate is
+taken from node i to node j, with the origin at node i (see Fig. 8.2.15), and Q*, is defined

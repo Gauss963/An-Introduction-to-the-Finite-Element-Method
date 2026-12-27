@@ -1,0 +1,51 @@
+CHAPTER 13; COMPUTER IMPLEMENTATION OF 2-D PROBLEMS 679
+(Table 13.4.1 continued)
+# Data Card 14-
+YO ‘The y coordinate of gobal node 1
+DY(D ‘The y dimension of the Ith element (I = 1, NY)
+« Data Card 15
+NSPV ‘The number of specified primary variables
+Skip card 16 if NSPV =0
+«Data Card 16 :
+ISPV(I. J) Node number and local degree of freedom (DOF) number of the Ith
+specified primary variable
+ISPV(1, 1) = Node number
+ISPV(1, 2) = Local DOF number
+The do-loops on and J are: ((J = 1, 2), 1= 1, NSPV]
+Skip card 17 if NSPV = 0 or NEIGN #0
+© Data Card 17
+VSPV(1) Specified value of the Ith primary variable (I = 1, NSPV)
+Skip card 18 if NEIGN #0.
+# Data Card 18. —
+NSSV Number of (nonzero) specified secondary variables
+Skip card 19 if NSSV = 0 or NEIGN # 0,
+« Data Card 19.
+ISSV(L, J) Node number and local DOF number of the Ith specified secondary variable
+ISSV(1, 1) = Node number
+ISSV(, 2) = Local DOF number
+‘The loops on | and J are: ((J = 1, 2),1 = 1, NSSV)
+Skip card 20 if NSSV = 0 or NEIGN # 0.
+« Data Card 20_ _
+VSSV(I) Specified value of the Ith secondary variable (I = 1, NSSV)
+Data Cards 21-27 are for the single variable problems (ITYPE = 0).
+Data Card 21
+AlO Coefficients of the differential equation
+AIX
+ALY all = A10 + AIX*X + ALY*Y
+Data Card 22
+A20 Coefficients of the differential equation
+A2X
+A2Y 422 = A20+ A2X*X + A2Y*Y
+¢ Data Card 23.
+A00 Coefficient of the differential equation
+Data Card 24
+ICONV Indicator for convection boundary conditions
+ICONV = 0. No convection boundary conditions
+ICONV > 0 Convection boundary conditions present
+Data Card 25.
+NBE Number elements with convection
+¢ Data Card 26
+‘The following cards are read for each I, | = 1, NBE:
+IBN) Ith element number with convection
+BETA() Film coefficient for convection on Ith element
+TINF() ~~ Ambient temperature of the Ith element

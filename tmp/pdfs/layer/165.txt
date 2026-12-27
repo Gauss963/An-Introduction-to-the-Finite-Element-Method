@@ -1,0 +1,43 @@
+CHAPTER 3: SECOND ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MODELS 153
+For the minimum number of linear elements, give (a) the boundary conditions on the nodal
+variables (primary as well as secondary variables) and (6) the final condensed finite element
+equations for the unknowns.
+d=2.5 in. d=2in.
+8 in>fe 10 in. »|
+Steel, E, = 30 x 10° psi
+Aluminum, £, = 10 x 10° psi
+Figure P3.9
+3.10 Resolve the problem in Example 3.2.1 using the uniform mesh of three linear finite elements.
+Answer: Uy =—0.02999, Uy =—0.04257, (Q!)dey = 0.08998, (3) ey = 0.12771.
+Solve the differential equation in Example 3.2.1 for the mixed boundary conditions
+it =, ( du
+uo=0, (“
+dx
+Use the uniform mesh of three linear elements. The exact solution is
+3
+a |
+al
+Qeos(t —x) —si
+(ay = 2M ED sine | oy
+cos(1)
+Answer:
+4134, Us =0.7958, Uy = 1.1420, (0) gop =— 1.2402.
+3.12. Solve the differential equation in Example 3.2.1 for the natural (or Neumann) boundary con-
+ditions
+ay -1 (4
+dx} |g °  \dx
+Use the uniform mesh of three linear finite elements to solve the problem. Verify your solution
+with the analytical solution
+=0
+cos(1 =x) + 2cosx
+a(x) =———
+sin(1)
+Answer: U; = 1.0280, Uz = 1.3002, Us = 1.4447, Us = 1.4821.
+3.13 Solve the problem described by the following equations
+v-2
+Fe
+—<* scosmx, O<x<1; u@)=0, u(l)=0
+det
+Use the uniform mesh of three linear elements to solve the problem and compare against the
+exact solution
+(cos mx + 2x — 1)

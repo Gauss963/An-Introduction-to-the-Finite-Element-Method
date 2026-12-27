@@ -1,0 +1,42 @@
+722. AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+14.2.3 Mixed Formulations
+Higher-order differential equations place higher-order continuity on the approximation
+functions, as witnessed in the case of Euler—Bernoulli beam theory (Chapter 5) and the
+classical plate theory in Chapter 12. When the governing differential equations are second-
+or higher-order, it is possible to rewrite them as a set of lower-order differential equations
+and then develop their finite element models by using either their weak forms or weighted
+residual statements. Such alternative formulations are often considered primarily in the
+interest of using C° finite element approximations. Rewriting of higher-order differential
+equations as a set of lower-order equations requires introduction of additional variables,
+which are often physical quantities. The variables appearing in the original differential
+equations and the additional variables introduced in rewriting as a set of lower-order equa-
+tions have quite different meaning. In fact, they are like primary and secondary variables
+of the original higher-order equation. Formulations that independently approximate both
+primary and secondary variables (of the traditional formulation) are termed mixed or hybrid
+formulations. The mixed formulations in turn can be based on weak forms or weighted
+residual methods. We shall illustrate these ideas with the help of the equations governing
+the Euler—Bernoulli beam theory.
+Model Equation
+‘The equation governing the bending of beams according to the Euler-Bernoulli beam theory
+is given by [Eq, (5.2.1) with cy =0]
+ha Cw
+ae (a=) =q=t (14,2.39)
+where w is the transverse deflection, q the distributed transverse load, and EJ the bend-
+ing stiffness. As we have seen in Chapter 5, the weak-form finite element model of
+this fourth-order equation requires Hermite cubic interpolation of w that includes w and
+dw /dx as the nodal variables (i.e., a C! element). On the other hand, a weighted inte-
+gral finite element model of (14.2.39) requires an approximation of w that includes w,
+dw/dx, Eld?w/dx?, and (d/dx)(Eld?w/dx) as the nodal degrees of freedom (ie.,
+seventh-degree Hermite polynomial and C* element). To reduce the differentiability re-
+quirements on w in the weak form and include the bending moment (or stress) as a
+nodal degree of freedom, Eq. (14.2.39) can be decomposed into a pair of lower-order
+equations:
+aM ew
+—SF-4=0, -o5 - =o (EI = 0) (14.2.40)
+The assumption E/ 40 always holds in practice because neither the modulus of elasticity
+nor the moment of inertia is zero. We can develop either a weak-form finite element model
+ora weighted integral finite element model of the pair of equations in (14.2.40). These two
+models are discussed next. It is also possible to further reduce the order of the equations,
+say, to four first-order equations and then use the weighted residual method. Such a mixed
+formulation would include the deflection, rotation, bending moment, and shear force and
+will result in €° approximation of all unknowns. We will not discuss the details here.

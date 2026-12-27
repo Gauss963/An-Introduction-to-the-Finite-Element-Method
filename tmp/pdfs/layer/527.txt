@@ -1,0 +1,22 @@
+CHAPTER &: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 517
+8.42 Repeat Problem 8.41 for the domain shown in Fig. P8.42.
+Rigid wall (no flow)
+tug =1
+w b=4om uy=
+a= i2em
+Rigid wall (no flow)
+Figure P8.42
+8.43 The Prandtl theory of torsion of a cylindrical member leads to
+-~V'u=2G0 in u=0 onf
+where & is the cross section of the cylindrical member being twisted, [is the boundary of
+Q, G is the shear modulus of the material of the member, # is the angle of twist, and u is the
+stress function. Solve the equation for the case in which Q is a circular section (see Fig. P8.43)
+using the mesh of linear triangular elements. Compare the finite element solution with the exact
+solution (valid for elliptical sections with axes a and b):
+G0ab? 2
+ne @
+Usea=1,b=1, and fy =2G@ = 10.
+By symmetry, any sector can be
+~s. used as the computational domain
+SS a=1,2G0 =10
+Figure P8.43

@@ -1,0 +1,44 @@
+CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS, 97
+2.6 SUMMARY
+In this chapter, we have studied two major topics that are of immediate interest in the study
+of finite element method in the forthcoming chapters:
+1. Weighted-integral and weak formulations of differential equations
+2, Solution of boundary value problems by the Ritz and weighted-residual (e.g., the
+Galerkin, least-squares, and collocation) methods
+The weighted-integral statements are required in order to generate the necessary and
+sufficient number of algebraic equations to solye for the parameters ¢; in the approximate
+solution. Thus, the algebraic equations are equivalent to minimizing, in a weighted-integral
+sense, the error introduced in the approximation of the differential equation.
+In studying the two topics, a three-step procedure for developing the weak form of
+differential equations is presented, and methods for obtaining algebraic equations in terms
+of the unknown parameters in the approximate solution are developed. These topics are
+immediately applicable in the finite element method, which is an elementwise application
+of a variational method, Thus, the material covered in this chapter forms the core of the finite
+element method. A few remarks are in order on the classical variational methods studied here.
+* The traditional variational methods (e.g., Ritz, Galerkin, and least-squares) presented in
+Section 2.5 provide a simple means of finding spatially continuous approximate solu-
+tions to physical problems. The approximate solutions obtained via these methods are
+continuous functions of position in the domain.
+* The main limitation of classical variational methods that prevents them from being com-
+petitive with traditional finite difference methods is the difficulty encountered in con-
+structing the approximation functions. The construction process becomes more difficult
+when the domain is geometrically complex. The so-called “meshless methods” are a return
+to the classical variational methods but with a procedure to construct the approximation
+functions.
++ From the preceding discussion, it is apparent that the variational methods can provide
+a powerful means of finding approximate solutions, provided one can find a way to
+systematically construct approximation functions, for almost any geometry, that depend
+only on the differential equation being solyed and not on the boundary conditions of
+the problem. This property enables one to develop a computer program for a particular
+class of problem (each problem in the class differs from the others only in the data),
+ie., a general-purpose computer program. Since the functions must be constructed for
+a geometrically complex domain, it seems that (recall the discussion of the method of
+composites for the determination of the center of mass of an irregular shape from Chapter
+1) the region must be represented (or approximated if required) as an assemblage of
+simple geometric shapes for which the construction of approximation functions becomes
+simpler. The finite element method to be discussed in the forthcoming chapters is based
+on these ideas.
+« In the finite element method, a given domain is represented (discretized) by a collec-
+tion of geometrically simple shapes (elements), and on each element of the collection,
+the governing equation is formulated using any one of the variational methods. The ap-
+proximation functions are systematically generated for each (typical) element using the

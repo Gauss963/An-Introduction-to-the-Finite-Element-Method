@@ -1,0 +1,39 @@
+CHAPTERT: COMPUTER IMPLEMENTATION 357
+procedure used to solve the resulting system of algebraic equations (a solver is provided
+with FEM1D; see Appendix | located on the book’s website at www.mbhe.com/reddy3e).
+7.2.2 General Outline
+A typical finite element program consists of three basic units (see Fig. 7.2.1):
+1. Preprocessor
+2. Processor
+3. Postprocessor
+In the preprocessor part of the program, the input data of the problem are read in and/or
+generated. This includes the geometry (e.g., length of the domain and boundary conditions),
+the data of the problem (e.g., coefficients in the differential equation), finite element mesh
+information (e.g., element type, number of elements, element length, coordinates of the
+nodes, and connectivity matrix), and indicators for various options (e.g., print, no print,
+type of field problem analyzed, static analysis, eigenvalue analysis, transient analysis, and
+degree of interpolation).
+In the processor part, all the steps in the finite element method discussed in the preceding
+chapter, except for postprocessing, are performed. The major steps of the processor are:
+. Generation of the element matrices using numerical integration
+. Assembly of element equations
+. Imposition of the boundary conditions
+. Solution of the algebraic equations for the nodal values of the primary variables
+Rene
+PREPROCESSOR
+Read geometry and material
+data, and boundary and initial
+conditions of the problem
+a
+PROCESSOR
+nerate finite element mesh
+© Calculate element matrices
+# Assemble element equations
+# Solve the equations.
+q
+POSTPROCESSOR
+Compute the solution and its
+derivatives at desired points of
+the domain, and print/plot the
+results,
+Figure 7.2.1 The three main functional units of a finite element program.

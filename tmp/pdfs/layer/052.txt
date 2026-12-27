@@ -1,0 +1,44 @@
+40) AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+where w and v are the dependent variables and all other parameters are either constants or
+functions of position.
+A functional /(i1) is said to be /inear in u if and only if it satisfies the relation
+Mau + Bv) =al(u) + Bl(vr) (2.2.35)
+forany real numbers @ and f and dependent variables u and v. Examples of linear functionals
+are provided by
+b ,
+w= fo fix)udx+qulb), Mu.v)= / (f(x, y)u+ q(x. y)v)dxdy
+JQ
+Note that the functionals
+> dy b
+Ai (uw) =f a rr dx, h(w= [ f(x)udx +c, cis aconstant
+a AX Fa
+do not qualify as linear functionals (why?).
+A functional B(w, v) is said to be bilinear if it is linear in each of its arguments u
+and v:
+Blauy + Bur, v) = @B(uy,v) + BB(us, v) linear in the first argument (2.2.36a)
+Blu, av, + Bry) = wB(u, v;) + BB(u, vz) linear in the second argument —_(2.2.36b)
+where uw, u), U2, U, vj, and v2 are dependent variables and @ and £ are real numbers. Note
+that a bilinear functional necessarily contains two arguments (dependent variables), and it
+must be linear with respect to each argument. Examples of bilinear forms are
+b dnd
+By(u, v) = [ (pcm + q(x) at) dx + ku(ayv(a)
+it dx dx
+b ae
+By(u, ¥) = p(x)urv+q(x)— -v ] dx (22,37)
+Ja dx
+Bx(u, v) = [ (pus v +.q(x) Vu- Vy) dx
+Je
+The functionals
+i a dv\?
+(u,v) = plone + qx) (—) Jax
+Ja dx
+J dv a
+Ay(u, ¥) = Fj plxyu-u age Vide (2.2.38)
+fi dx dx
+i au\?
+2 ax
+are not linear in their arguments.
+A bilinear form B(u, v) is said to be symmetric in its arguments « and v if
+Bit, v) = B(v.u) (2.2.39)
+forall « and v. Examples of symmetric bilinear forms are provided by Bi (uw, v) and By(u, v)
+listed above. Note that By(u, v) is not symmetric.

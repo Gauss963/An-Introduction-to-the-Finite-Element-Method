@@ -1,0 +1,27 @@
+Chapter 4
+SECOND-ORDER
+DIFFERENTIAL EQUATIONS
+IN ONE DIMENSION:
+APPLICATIONS
+4.1 PRELIMINARY COMM:
+In Chapter 3 we developed weak forms and finite element models of continuum problems
+described by a fairly general second-order differential equation. For discrete systems, such
+as a network of springs or electrical circuits, no differential equations exist and the weak
+form concept is not applicable. Therefore, an alternate approach based on the laws of
+physics must be used to develop finite element models (i.e., relations between the cause
+and effect) of such systems. Physical principles can also be used to develop finite element
+models of continuum problems (as discussed in Remark 7 of Chapter 3) but the approach
+cannot be used to derive finite element models with higher-order approximation of the field
+variable.
+The objective of this chapter is two-fold. First, we derive finite element models of some
+typical discrete systems. Finite element models of discrete systems are developed using
+physical laws familiar to most engineering and applied science majors, and the approach
+requires no concept of weak form. Second, we present numerical examples of application of
+finite element models developed for both discrete systems and continuum systems. We will
+consider several examples to illustrate the steps involved in the finite element analysis of one-
+dimensional second-order differential equations arising in heat transfer, fluid mechanics, and
+solid mechanics. The examples presented here make use of the element equations already
+developed in Chapter 3, While the notation used for the dependent variables, independent
+coordinates, and data of problems from field to field is different, the reader should keep the
+common mathematical structure in mind and not get confused with the change of notation
+from problem to problem and field to field.

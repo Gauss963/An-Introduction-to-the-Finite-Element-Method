@@ -1,0 +1,26 @@
+226 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+d=4in. d=2in, S$
+, 100 kips N
+100 kips
+Sin 4 in. 0.02 in
+Steel, £,= 30x 10% psi, Aluminum, £,= 10x 106 psi
+Figure P4.26
+4.27 Analyze the stepped bar with its right end supported by a linear axial spring (see Fig. P4.27).
+The boundary condition at x = 24 in. is
+di
+FA™ + ku=0
+dx
+100 kips
+Bin. 4in. k= 10! Ibvin,
+Steel, = 30 10° psi, Aluminum, £,,= 10. 10° psi
+Figure P4.27
+4.28 A solid circular brass cylinder E), = 15 x 10° psi, d, = 0.25 in.) is encased in a hollow circular
+steel (E, = 30 x 10° psi, d,=0.21 in). A load of P = 1330 Ib compresses the assembly, as
+shown in Fig. P4.28, Determine (a) the compression, and (b) compressive forces and stresses in
+the steel shell and brass cylinder. Use the minimum number of linear finite elements. Assume
+that the Poisson effect is negligible.
+P= a |
+Figure P4.28
+4.29 A rectangular steel bar (EF, =30 x 10° psi) of length 24 in. has a slot in the middle half of its
+length, as shown in Fig. 4.29. Determine the displacement of the ends due to the axial loads
+P = 2000 Ib, Use the minimum number of linear elements.

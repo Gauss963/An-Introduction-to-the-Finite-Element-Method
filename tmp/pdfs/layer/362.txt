@@ -1,0 +1,46 @@
+CHAPTER 7: COMPUTER IMPLEMENTATION — 351
+‘Table 7.1.2 Weights and Gauss points for the Gauss-Legendre quadrature.
+:
+| Peae=d Few,
+=
+Points, &) r Weights, 10;
+0.0000000000 1 2.0000000000
+4:0.5773502692 2 1.0000000000
+0,0000000000, 3 O.8888888889
+£0.7745966692 05555555555
+£0.33998 10435 4 0.652145 1548
+£0.8611363116 03478548451
+0.0000000000 5 05688888889
+£0,5384693101 0.4786286705
+40.9061798459 0.2369268850
+£0.2386191861 6 0.4679139346
++£0.6612093865 0.3607615730
+40.9324695142 0.1713244924
+jNote that 0.57735... =1/V3, 0.77459... = /375, and
+O88... =8/9, and 0.555... = 5/9.
+where J is the Jacobian of the transformation between x anbd &. The weight factors and
+Gauss points for the Gauss-Legendre quadrature (7.1.20) are given for r=1,...,6 in
+Table 7.1.2.
+The Gauss—Legendre quadrature is more frequently used than the Newton—Cotes quadra-
+ture because it requires fewer base points (hence, a saving in computation) to achieve the
+same accuracy. The error in the approximation is zero if the (2r 4- 2)th derivative of the inte~
+grand vanishes. In other words, a polynomial of degree p is integrated exactly by employing
+r= 4p + 1) Gauss points. When p + | is odd, one should pick the nearest larger integer:
+=[j0+ »| (7.1.22)
+In finite element formulations, we encounter integrals whose integrands F are functions
+of x, Wi (x), and derivatives of Wi;(x) with respect to x, For the Gauss—Legendre quadrature,
+we must transform /(x)dx to F(€)dé in order to use the formula (7.1.20). For example,
+consider the integral
+8H dye dye
+Ki= 23
+ff Pow? eo (7.1.23)
+Using the chain rule of differentiation, we have
+ayes) avpede dw)
+= Ew £ TA24
+dx dé dx dé @eiea)
+Therefore, the integral in (7.1.23) can be written, with the help of (7.1.10), as
+. Ldye Lays
+Kt = ae ee 1.25
+i f WO Te 7 ae Jdé (7.1.25)
+ES » Foe nwi (7.1.26)
+f=)

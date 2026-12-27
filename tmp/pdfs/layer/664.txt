@@ -1,0 +1,12 @@
+(CHON TO THE FINITE ELEMENT METHOD
+AN INTRODL
+658
+square plate under a distributed transverse load.
+The next example deals with a clamped
+coefficients of the SDT
+88
+stiffnes
+sed in the evaluation of
+SU
+The mixed integration rule i:
+model,

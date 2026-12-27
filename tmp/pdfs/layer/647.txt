@@ -1,0 +1,51 @@
+CHAPTER 12: BENDING OF ELASTIC PLATES 641
+f OMe i | oe My 4 aM,
+dv 4 y a 4
+if ax ay fo ax ay J”
+3
+“aat) [at
+Pee iw
+ie mn tige
+NV axae’ * By
+av av
++f [Fecatam + Myyny) + lays * Mon)| ds (12.213)
+r, Lax y
+where v denotes the weight function, which can be interpreted as the first variation, dw = v.
+Next, we convert the derivatives of w with respect to the rectangular coordinates (x, y)
+to those with respect to the local (normal and tangential) coordinates (n, s). We use the
+identities
+a a a
+= = My — My
+ox
+an
+ai, 9a
+as’ Oy as YF
+(12.2.14)
+an
+and the definitions (12.2.9) to rewrite the boundary integrals of (12.2.13) as
+. av aD
+- f vOn a+ (Fan +2 M,.)ds
+At ir, \On as
+‘The second term in the second integral is integrated by parts to yield the expression
+~  OMys\ av
+-$ v¥( Q+— — Mra | ds (12.2.15)
+Tr, as. on
+‘The expression in parenthesis (-) is denoted by V,, and its specification is known as the
+Kirchhoff free-edge condition. We have made the assumption that [v My, |y = 0, which holds
+only when the boundary is smooth. It is clear that the weak form in (12.2.13), with the
+boundary integrals replaced by (12.2.15), is the same as that in (12.2.10).
+The weak form (12.2.10) can be expressed in vector form as (w= and w= bw)
+0= | [ow)"W + b(D,3w)" Di wW) + (D2dw)' Cow) — (Sw)"g] dx
+Q,
+-¢ [-6w)™ Mim + (Ow) Vy] ds (12.2.16)
+Te
+where w,, =(dw/dn) and
+a
+a ae
+rr ye Dy De V
+D=) 9 f. B=} — }. C=] Da Dyn 0 (12.2.17)
+Es ay?
+ay ro 0 0 Des
+axdy
+This completes the development of the CPT and its variational (or weak) form. Next,
+we develop the finite element model based on Eqs. (12.2.10) and (12.2.16).

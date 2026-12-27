@@ -1,0 +1,50 @@
+CHAPTER 7: COMPUTER IMPLEMENTATION — 373,
+(Table 7.3.2 continued)
+e Data Card 19
+NOD Connectivity of the element: NOD(N,1) = global node number corresponding.
+to the Ith node of element N (I= 1,NPE)
+READ Cards 20 and 21 only for TRUSS problems (NTYPE = 0).
+Data Card 20 (Read for each element).
+SE Young’s modulus of the material
+SL Length of the element
+SA Cross-sectional area of the element
+cs Cosine of the angle of orientation of the element
+SN Sine of the angle of orientation of the element
+Angle is measured counterclockwise from x axis
+HF Intensity of the horizontal distributed force
+«Data Card 21
+NOD(N.|) Connectivity of the element: NOD(N,1) = global node number corresponding to the
+Ith node of element N (I= I.NPE)
+© Data Card 22
+NCON Number of inclined support conditions
+SKIP Card 23 if no inclined support conditions are specified (NCON=0),
+Data Card 23 (1 = 1 to NCON)
+ICONA) Global node number of the support
+VCON(I) Angle (in degrees) between the normal and the global x-axis
+© Data Card 24
+NSPV Number of specified PRIMARY degrees of freedom
+SKIP Card 25 if no primary variables is specified (NSPV=0).
+« Data Card 25 (I= 1 to NSPY).
+ISPV(,1) Node number at which the PV is specified
+ISPV(I,2) Specified local primary degree of freedom (DOF) at the node
+VSPV(1) Specified value of the primary variable (PV)
+(will not read for eigenvalue problems)
+SKIP Card 26 for eigenvalue problems (i.e., when ITEM = 3).
+# Data Card 26
+NSSV Number of specified (nonzero)
+CONDARY variables
+SKIP Card 27 if no secondary variables is specified (NSSV=0); repeat Card 27 NSSV times.
+# Data Card 27 (I = 1 to NSSV)
+ISSV(,1) Node number at which the SV is specified
+ISSV(1,2), Specified local secondary DOF at the node
+VSSV() Specified value of the secondary variable (SV)
+« Data Card 28 -
+NNBC Number of the Newton (mixed) boundary conditions
+SKIP Card 29 if no mixed boundary condition is specified (NNBC = 0). The mixed boundary
+condition is assumed to be of the form:
+SV+VNBC *(PY — UREF) = 0. Repeat Card 29 NNBC times.
+¢ Data Card 29 (I= 1 to NNBC).
+INBC(,1) Node number at which the mixed B.C. is specified
+INBC(I.2) Local DOF of the PV and SV at the node
+VNBC() Value of the coefficient of the PV in the B.C.
+UREF(L) Reference value of the PY

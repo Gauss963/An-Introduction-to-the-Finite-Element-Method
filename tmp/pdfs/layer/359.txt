@@ -1,0 +1,42 @@
+348 an ivrropucTion To-THE FINITE ELEMENT METHOD
+variable, i.e., we # ;.: In other words, two independent meshes of elements may be used
+in the finite element formulation of a problem: one for the approximation of the geometry
++ and the other for the interpolation of the dependent variable u. Depending on the rela-
+tionship between the degree of approximation used for the coordinate transformation and
+that used for the dependent variable, the finite element formulations are classified into three
+categories:
+1. Subparametric formulations: m <n
+2. Isoparametric formulations: m =n (7.1.15)
+3. Superparametric formulations: m > n
+In subparametric formulations, the geometry is represented by lower-order elements than
+those used to approximate the dependent variable. An example of this category is provided
+by the Euler-Bernoulli beam element, where the Hermite cubic functions are used to ap-
+proximate the deflection w(x) and linear interpolation can be used, when straight beams
+are analyzed, to represent the geometry, In isoparametric formulations (which are the most
+common in practice), the same element is used to approximate the geometry as well as the
+dependent unknowns: (x) = ¥/(€). In the superparametric formulations, the geometry
+is represented with higher-order elements than those used to approximate the dependent
+variables. The superparametric formulation is seldom used in practice,
+7.1.5 Numerical Integration
+As discussed in the introduction, the evaluation of integrals of the form
+b
+[ F(x) dx (7.1.16)
+da
+by exact means is either difficult or impossible owing to the complicated form of the
+integrand F. Numerical integration is also required when the integrand is to be evaluated
+inexactly (as in the Timoshenko beam element) or when the integrand is known only at
+discrete points (e.g., experimentally obtained data).
+The basic idea behind all numerical integration techniques is to find a function P(x),
+often a polynomial, that is both a suitable approximation of F(x) and simple to integrate.
+The interpolating polynomials of degree n, denoted by P,, which interpolate the integrand
+atn + | points of the interval [a, b], often produce a suitable approximation and possess the
+desired property of simple integrability. An illustration of the approximation of the function
+F(x) by the polynomial P(x) that exactly matches the function F(x) at the indicated base
+points is given in Fig. 7.1.4(a). The exact value of (7.1.16) is given by the area under the
+solid curve, while the approximate value
+b
+[ Py(x) dx
+is given by the area under the dashed curve. It should be noted that the difference (i.e., the
+error in the approximation) E = F(x) — P,(x) is not always of the same sign, and therefore
+the overall integration error may be small (because positive errors in one part cancel negative
+errors in other parts), even when P, is nota good approximation of F.

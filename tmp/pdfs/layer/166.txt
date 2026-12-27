@@ -1,0 +1,46 @@
+154 aNiNrRODUCTION To THE FINITE ELEMENT METHOD.
+3.14 Solve the differential equation in Problem 3.13 using the mixed boundary conditions
+@=0 a)
+Waa es
+Use the uniform mesh of three linear elements to solve the problem and compare against the
+exact solution
+=0
+u(x) = — (cosmx — 1)
+Pr:
+3.15 Solve the differential equation in Problem 3.13 using the Neumann boundary conditions
+(#)| =e, (
+dx} |g > \dx
+Use the uniform mesh of three linear elements to solve the problem and compare against the
+exact solution
+=0
+leat
+cos x
+uy =
+Note: For Neumann boundary conditions, none of the primary dependent variables are speci-
+fied, and therefore the solution can be determined within an arbitrary constant for this equation
+(i.c., when the cu term is not present, the coefficient matrix is singular and cannot be inverted).
+In such cases, one of the U; should be set equal to a constant to remove the “rigid-body” mode
+(i.e, to determine the arbitrary constant in the solution).
+REFERENCES FOR ADDITIONAL READIN
+|. Crandall, S. H., Engineering Analysis, McGraw-Hill, New York, 1956.
+2. Holman. J. P., Heat Transfer, 7th ed., McGraw-Hill, New York, 1990.
+Kreith, F, and Bohn, M. S., Principles of Heat Transfer, 5th ed., West Publishing Company. St. Paul, MN,
+1993.
+4. Mikhlin, S. G., Variational Methods in Mathematical Physics, Pergamon Press, New York, 1964
+5. Mikhlin, 8. G., The Numerical Performance of Variational Methods, Wolters-Noordhoft, Groningen, 1971.
+6. Oden, J. T. and Carey, G.
+Cliffs, NJ, 1983,
+7. Oden, J.T. and Reddy, J. N., Variational Methods in Theoretical Mechanics, Springes
+1976; 2d ed., 1983.
+8. Ozisik, M. N., Heat Conduction, 2nd ed., John Wiley, New York, 1993.
+9. Reddy, J. N., Energy Principles and Variational Methods in Applied Mechanics, 2nd ed., John Wiley, New
+York, 2002.
+10, Reddy, J. N.. Applied Functional Analysis and Variational Methods in Engineering, McGraw-Hill, New York,
+1986: Krieger, Melbourne, FL, 1991
+I, Reddy, J. N. and Rasmussen, M. L., Advanced Engineering Analysis, John Wiley, New York, 1982; Krieger,
+Melbourne, FL, 1990,
+Finite Elements. Mathematical Aspects, Volume IV, Prentice-Hall, Englewood
+12. Reddy, J. N.. An Introduction to Nonlinear Finite Element Analysis, Oxtord University Press, Oxford, UK,
+2004,
+13, Rektorys, K., Variational Methods in Mathematics, Science and Engineering, Rei
+Boston, 197.

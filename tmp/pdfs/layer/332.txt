@@ -1,0 +1,42 @@
+CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS — 321
+Stable and Conditionally Stable Schemes
+Equation (6.2.11) can be written in the form
+a—(l—a@) Atyyb
+41 = Als) + Fesgiy AS
+Bet = A) + Paasgie “A a+aAtyib
+‘ oO fxr + — a) fi)
+a+adtysb
+The operator A is known as the amplification operator. Since u, is an approximate solution,
+the error Ey =ug(t,) — us at time f, (where u, is the exact solution) will influence the
+solution at f,.;. The error will grow (i.e., E, will be amplified) as we march in time if
+the magnitude of the operator is greater than I, |A| > 1. When the error grows without
+bound, the computational scheme (6.2.115) becomes unstable (i.e., solution 1, 1 becomes.
+unbounded with time). Therefore, in order for the scheme to be stable, it is necessary that
+Al sk:
+(6.2.18)
+a—(1—@) At.) b
+ees
+a+ Ay b
+The above equation places a restriction on the magnitude of the time step for certain values
+of a. When the error remains bounded for any time step [i.e., condition (6.2.1 9) is trivially
+satistied for any value of Ar], the scheme is stable. If the error remains bounded only when
+the time step remains below certain value [in order to satisfy (6.2.19)], the scheme is said
+to be conditionally stable.
+For different values of o, the time approximation scheme in (6.2.11b) yields a different
+scheme. The following well-known time-approximation schemes along with their order of
+accuracy and stability should be noted:
+(6.2.19)
+0, the forward difference (or Euler) scheme (conditionally
+stable); order of accuracy = O(At)
+the Crank—Nicolson scheme (stable); O (Ar)?
+the Galerkin method (stable); 0 (Ar)?
+, the backward difference scheme (stable); O(At) (6.2.20)
+Of these, the Crank—Nicolson method is the most commonly used scheme.
+Fully Diseretized Finite Element Equations
+We now have the tools necessary to conyert the set of ordinary differential equations (6.2.7a)
+to a set of algebraic equations in much the same way we converted a single differential
+equation (6.2.8) to an algebraic equation (6.2.1 14). Here, we work with matrix equation
+lie., [M']=[M] and [M?] = [0] in Eq. (6.2.74)]
+[M |e} + 1K fu) = (FY (6.2.21a)
+subject to the initial conditions
+{u}o = {uo} (6.2.21b)

@@ -1,0 +1,36 @@
+460 AN INTRODUCTION TO THE FINITE ELEMENT METHOD,
+The coefficient of w, k,(9T/Ix)ny +k, (VT /dy)ny, in the boundary integral is replaced
+with qn — B(T — Tre):
+aw aT aw aT ar
+o=[ hy ee gn ep Jauiy -¢ w (& ny + hy ary) ds
+Ja, Ox Ox dy dy Tr, ox
+‘ ow oT rr dw oT ddl $ ti B(T —Tx)\d
+= ; re cS cdy— wildy — BT — k
+L Mea ae Thay ay OE peed fh nels
+= Bw. T)—-KT) (8.5.4a)
+where w is the test function and B(-, -) and /(.) are the bilinear and linear forms, respectively,
+ow aT dw aT
+Bow.) = [ a a a dedy+ BwT ds
+lo, \v' ax ax) ay ay
+; (8.5.4)
+UT) = f wf dx dy woo ast wdnds
+Q, IP, JP,
+The finite element model of (8.5.4a) and (8.5.4b) is obtained by substituting the finite
+element approximation of the form,
+rap Ti y) (8.5.5)
+for T and yf for w into (8.5.4a):
+Dewy pry 5.6a)
+where
+, aye OWS ay WG
+Kem ffi 4, ED ey
+4 [( ae die ee ay ay ay
+= tw dxdy+ vids =f + 08 (8.5.66)
+Q. JT.
+Hi, = Be ¢ Wows, Php ¢ WiTs ds
+Note that by setting the heat transfer coefficient to zero, we obtain the heat conduction
+model that accounts for no convection.
+The additional coefficients Hf and P’ due to the convection boundary conditions can
+be computed by evaluating boundary integrals. These coefficients must be computed only
+for those elements and boundaries that are subjected to a convection boundary condition.
+The computation of the coefficients for the linear triangular and rectangular elements is
+presented in the following paragraphs. The coefficients Hj; and P* for a linear triangular

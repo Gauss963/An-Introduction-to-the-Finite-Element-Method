@@ -1,0 +1,41 @@
+awe ays
+_ jae BE
+WH) aye aus
+dn an
+is the determinant of the Jacobian matri
+avn
+fd
+OW
+ae
+x?
+AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+and
+re axe)? (dye\? dx Oy, +
+PvE |_| any? (aw) ax, dye
+ue AX. Dxe Ye De BK BYe | xy Aye
+ax ay dE On BE An ON DE "BE On
+aye ax Py,
+ag? ag? Og? avy
+a ee ea
+On? an? Ox? awe
+ays are ay, ay
+ag), Edn Edn
+9.17 (Continuation of Problem 9.16) Show that the Jacobian can be computed from the equation
+yf
+9.18 Find the Jacobian matrix for the nine-node quadrilateral element shown in Fig. P9.18. What
+Figure
+1-2 is related to the & coordinate by the
+PIAS
+relation
+9.19 For the eight-node element shown in Fig. P9.19, show that the x coordinate along the side
+1 I 2
+mm ned ~ Shaft ged +&)x5 + (1 = &)xg
+and that the following relations hold:
+#=2/
+et?
+a =,
+a
+Ox
+0&
+— = (xa)
+Wa

@@ -1,0 +1,23 @@
+18 an inrRopucTioN to THE FINITE ELEMENT METHOD,
+ee
+The two examples considered above illustrates how the idea of piecewise approxima-
+tion is used to approximate irregular geometry and calculate required quantities. Thus,
+subdividing a geometrically complex domain into parts that allow the evaluation of desired
+quantities is a yery natural and practical approach. The idea can be extended to approxi-
+mate functions representing physical quantities. For example, the temperature variation in
+a two-dimensional domain can be yiewed as a curved surface, and it can be approximated
+over any part of the domain, i.e., over a subdomain, by a polynomial of desired degree.
+A curved surface over a triangular subregion may be approximated by a planar surface,
+Approximate solution
+True solution surface
+on the subdomain ie
+True solution surface
+over the element domain:
+NN
+| Approximate solution
+| _g —a plane dines) —
+\7 over the element domain
+Subdomain
+(finite element)
+“% Original domain
+Figure 1.4.5 Approximation of a curved surface by a planar surface.

@@ -1,0 +1,39 @@
+CHAPTER 10; FLOWS OF VISCOUS INCOMPRESSIBLE FLUIDS 591
+using the linear elements, especially for coarse meshes, are seldom acceptable. Quadratic
+elements are known to yield more reliable results.
+10.5.4 Postcomputation of Stresses
+The analysis of a flow problem generally includes calculation of not only the velocity field
+and pressure but also the computation of the stress field. A brief discussion of the stress
+calculation is presented next.
+For a plane two-dimensional flow, the stress components (o,,, yy, Oxy) are given
+by
+av, av, avy , dv,
+Ox, = 2p 7 P, Oy =2—* — Py oyy =n( ra + a) (10.5.2)
+where jz is the viscosity of the fluid. Substitution of the finite element approximations
+(10.3.1 1a) and (10.3.11) for the velocity field and pressure into Eqs. (10.5.2) yields
+ered ay,
+On = YY? — vi - PP, oy = vi — P
+» ax * y dy >
+a aw (10.5.3)
+ow.
+oy =u (# of “)
+ii
+where P is calculated from
+P(e y= Yo dye. YP) (10.5.4)
+Jel
+for the mixed model and from
+P(x, = “75 (Be H +i “) (10.5.5)
+for the penalty model.
+The spatial derivatives of the interpolation functions in Eqs. (10.5.3) and (10.5.5) must
+be evaluated using the reduced Gauss point rule. Thus, the stresses (as well as the pressure)
+are computed using the one-point Gauss rule for linear elements and with the 2 x 2 Gauss
+rule for the quadratic elements. The stresses computed at interior integration points can
+be extrapolated to the nodes by a simple linear extrapolation procedure, and they may be
+appropriately averaged between adjacent elements to produce a continuous stress field.
+10.6 NUMERICAL EXAMPLES
+A number of simple examples of two-dimensional Stokes flows of viscous incompressible
+fluids are presented in this section [see Reddy (2004)]. The examples presented herein
+were solved using the mixed and reduced integration penalty finite element models. The
+objective here is to evaluate the accuracy of the penalty and mixed finite element models
+by comparing with the available analytical results and to illustrate the effect of the penalty
+parameter on the accuracy of the solutions.

@@ -1,0 +1,34 @@
+520
+AN INTRODUCTION TO THE FIN
+TE ELEMENT METHOD
+8.50 Determine the critical time step for the transient analysis (with @ < 4) of the problem
+8.51
+8.52
+8.53
+8.54
+8.55
+Vaal in Q; u=0 in Qar=0
+a
+by determining the maximum eigenvalue of the problem
+—Wu=hu in Q =0 on!
+The domain is a square of unit length. Use (a) one triangular element in the octant, (b) four
+linear elements in the octanta, and (c) a2 x 2 mesh of linear rectangular elements in a quadrant
+(see Fig. P8.50). Determine the critical time step for the forward difference scheme. Answer:
+(a) 4 = 24, (b) Amay = 305.549,
+ou
+on
+{a)
+(b)
+Figure P8.50
+Set up the condensed equations for the transient problem in Problem 8.50 for the a-family of
+approximation. Use the mesh shown in Fig. P8.50(6).
+Set up the condensed equations for the time-dependent analysis of the circular membrane in
+Problem 8.49.
+Determine the fundamental natural frequency of the rectangular membrane in Problem 8.48.
+Determine the critical time step based on the forward difference scheme for the time-dependent
+analysis of the circular membrane in Problem 8.49.
+(Central difference method) Consider the following matrix differential equation in time:
+(MO) +1CNO) + KU 1d
+where the superposed dot indicates differentiation with respect to time. Assume
+Fa | “ 1
+Wh = ppl = YUH (Ones (= Tan Uber — {On

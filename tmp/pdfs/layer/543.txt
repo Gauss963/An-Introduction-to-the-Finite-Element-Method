@@ -1,0 +1,33 @@
+534 AN INTRODUCTION To THE FINITE ELEMENT METHOD
+GL) (1) w= 4a-50-m
+vo= f+ 51—m
+tn
+@ v= Fa-a+m
+w= Fu +o n
+Wi=FE-HuP—m, y= ha-eP—
+Ws=FEOOP-M, w= ZED)
+€ w=0-2)0-),  ye= g(S?+ 9)
+bole bole
+(6)
+lin 2
+w= F@-DuP +m, ya= ZO- Aare)
+Y= E+ Dee+ m
+Use Eqs. (9.2.25)-+(9.2.27) to develop
+(c) § the interpolation functions
+Figure 9.2.6 Node numbers and interpolation functions for the rectangular elements of the Lagrange
+family,
+(the node numbers correspond to those in Fig. 9.2.6) of the nine-node rectangular element
+are shown in Fig. 9.2.7.
+‘The pth-order Lagrange rectangular element has the pth-degree polynomial
+=Vasxiys  Gtkspt+hiksp)
+= uw (9.2.21)
+ist
+u(x, y
+and yy; are called the pth-order Lagrange interpolation functions.
+The Lagrange interpolation functions associated with rectangular elements can be ob-
+tained from corresponding one-dimensional Lagrange interpolation functions by taking the
+tensor product of the x direction (one-dimensional) interpolation functions with the y di-
+rection (one-dimensional) interpolation functions. Let the x and y coordinates be taken
+along element sides with the origin of the coordinate system at the lower left corner of
+the rectangle. Then for an element with dimensions a and b along the x and y directions,
+respectively, the interpolation functions are given as follows:

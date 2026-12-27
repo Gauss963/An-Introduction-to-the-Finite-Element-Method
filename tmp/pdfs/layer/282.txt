@@ -1,0 +1,32 @@
+CHAPTERS: REAMS AND FRAMES = 271
+The element equations of the RIE are (@, =4E.1./G.A-K,)
+4 2h, 4 2h we o% a
+GeAcKy | —2he e+e he h2-ay | | Se _}% in 0 isan
+4h, -4 2h, 4 he ws Os rH
+=e W2—ae Ihe W+a, | | SE OY 0
+or, in alternative form (to resemble those of the EBE)
+6 —3h, —6 —3he we ri o%
+2E ele | —3he WLS+6A,) 3he H2(1.5—6A,) | | Se jo Fe Os
+Hoh} | —6 Bhe 6 3he ws 5 o
+—3he AUS —6A.) 3h. A2(1.5+6A,) # 0 OF
+(5.3.30b)
+where
+%
+a= f wigdx, ('=1,2) (8.3.31)
+Eele
+Ape ee, =12A, 5.3.32.
+° = GA KIe Ho é ¢ )
+and 1; are the linear interpolation functions.
+It is interesting to note that the element stiffness matrix (5.3.30b) of the linear RIE is
+the same as that of the CIE-1 in (5.3.22) obtained using quadratic approximation of w and
+linear approximation of W. The only difference is the load representation. In CIE-1, the
+load vector is equivalent to that of the Euler-Bernoulli beam theory, whereas in RIE it is
+based on (5.3.31), which contributes only to the force degrees of freedom and not to the
+moment degrees of freedom,
+The quadratic interpolation of both w and W with full integration of the element coeffi-
+cient matrices also suffers slightly from the shear-locking phenomenon. A uniform two-point
+quadrature rule has the desired effect on [K''], K'?], and [K”*], ie., [K''], [K'], and the
+first term of [K??] will be evaluated exactly and the second term of [K22] approximately.
+As the degree of approximation and/or the number of elements in the mesh is increased,
+shear locking will disappear and reduced integration is not necessary.
+5.3.6 Numerical Examples

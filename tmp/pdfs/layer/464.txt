@@ -1,0 +1,40 @@
+454 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+a
+f.
+fa
+@ (b) SD
+Figure 8.4.1 (a) Flow of an inviscid fluid around a cylinder (streamlines). (b) A typical mesh for a
+quadrant of the domain.
+large in size) at sites sufficiently far from the cylinder, and a fine one at closer distances to
+the cylinder [see Fig. 8.4.1(b)]. Another reason for using a refined mesh near the cylinder
+is to accurately represent the curved boundary of the domain there. In general, a refined
+mesh is required in places where acute changes in geometry, boundary conditions, loading,
+material properties, or solution occur.
+A mesh refinement should meet three conditions: (1) All the previous meshes should
+be contained in the current refined mesh; (2) every point in the body can be included within
+an arbitrarily small element at any stage of the mesh refinement; and (3) the same order
+of approximation for the solution should be retained through all stages of the refinement
+process. The last requirement eliminates comparison of two different approximations in
+two different meshes.
+When a mesh is refined, care should be taken to avoid elements with very large aspect
+ratios (i.e., the ratio of one side of an element to the other) or small angles. Recall from
+the element matrices in Eqs. (8.2.48) and (8.2.53) that the coefficient matrices depend on
+the ratios of a to b and b to a, where a and b are the lengths of elements in the x and y
+directions, respectively. If the value of a/b or b/a is very large, the resulting coefficient
+matrices are ill-conditioned (i.e., numerically not invertible). Although the safe lower and
+upper limits on b/a are believed to be 0.1 and 10, respectively, the actual values are much
+more extreme and they depend on the nature of physical phenomenon being modeled. For
+example, in the inviscid flow problem discussed above, large aspect ratios are allowed at
+the entrance of the channel.
+The words “coarse” and “fine” are relative. In any given problem, we begin with a
+finite element mesh that is believed to be adequate (based on experience and engineering
+judgement) to solve the problem at hand. Then, as a second choice, we select a mesh that
+consists of a larger number of elements (and includes the first one as a subset) to solve
+the problem once again. If there is a significant difference between the two solutions, we
+see the benefit of mesh refinement and further mesh refinement may be warranted. If the
+difference is negligibly small, further mesh refinements are not necessary. Such numerical
+experiments with mesh refinements are not always feasible in practice, mostly due to the
+computational costs involved.
+In cases where computational cost is the prime concern, we must depend on our judge-
+ment concerning what is a reasonably good mesh, which is often dictated by the geometry
+and qualitative understanding of the variations of the solution and its gradient. Since most

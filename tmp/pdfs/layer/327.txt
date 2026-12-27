@@ -1,0 +1,49 @@
+316 ax intRopuctioN To THE FINITE ELEMENT METHOD
+derivatives:
+2 2
+a a ae hg a a
+° ( a é (65 5) + e0-be fee = flit) (6.2.3a)
+at
+-—(a
+ax Vax Ox? \ ax? or
+‘The above equation is subject to appropriate boundary and initial conditions, The boundary
+conditions are of the form
+7 du a (iu
+specify u(x,t) or -—a—+—{(b
+idl
+ax) ax \ ax?
+a a,
+specify “or po (6.2.3b)
+ax ax?
+atx =0, L, and the initial conditions involve specifying
+cou(x,O) and e9u(x, 0) + e;u(x, 0) (6.2.3¢)
+where # =@u/dt. Equation (6.2.3a) describes, for example. the following physical
+problems:
+Oand b=0
+(b) Transverse motion of a cable: a=T, co =0, b=0, ¢; =p, c2 =0
+(@) Heat transfer and fluid flow: ¢:
+(c) The longitudinal motion of a rod: a= EA, b=0; if damping is not considered,
+¢,=0,2=pa
+(d) The transverse motion of an Euler—Bernoulli beam: a =0, b= El, cy =k, c) =0,
+@Q=pA
+We will consider these special cases through examples.
+6.2.2 Semidiscrete Finite Element Models
+The semidiscrete formulation involves approximation of the spatial variation of the depen-
+dent variable. The formulation follows essentially the same steps as described in Section
+3.2. The first step involves the construction of the weak form of the equation over a typical
+element. In the second step, we develop the finite element model by seeking approximation
+of the form in (6.2.1b).
+Following the three-step procedure of constructing the weak form of a differential
+equation, we can develop the weak form of (6.2.3a) over an element. Integration by parts is
+used once on the first term and twice on the second term to distribute the spatial derivatives
+equally between the weight function w and the dependent variable u:
+P i a ( du + a poe sequent au fla
+= - cou + ¢ o = x
+Lax ax) * ant are) tom tera, +g ‘
+“Taw au aw atu au Pu
+= i + be + cowu + cw 7 + cw 7 wf | dx
+ax ax * ax
+rs au) a (oa 4 ow pe th
+wil l= i
+“ox )* oe Pa ax (ax?
+Xa

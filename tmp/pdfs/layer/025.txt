@@ -1,0 +1,44 @@
+CHAPTER |; INTRODUCTION 13
+1.4 THE FINITE ELEMENT METHOD
+1.4.1 The Basic Idea
+The finite element method is a numerical method like the finite difference method but is
+more general and powerful in its application to real-world problems that involve complicated
+physics, geometry, and/or boundary conditions. In the finite element method, a given domain
+is viewed as a collection of subdomains, and over each subdomain the governing equation
+is approximated by any of the traditional variational methods. The main reason behind
+seeking approximate solution on a collection of subdomains is the fact that it is easier to
+represent a complicated function as a collection of simple polynomials, as can be seen from
+Fig. 1.4.1. Of course, each individual segment of the solution should fit with its neighbors
+in the sense that the function and possibly derivatives up to a chosen order are continuous
+at the connecting points. These ideas will be more clear in the sequel.
+1.4.2 The Basic Features
+The method is endowed with three distinct features that account for its superiority over
+other competing methods. First, a geometrically complex domain Q of the problem, such as
+the one in Fig. 1.4.2(a), is represented as a collection of geometrically simple subdomains,
+called finite elements [see Fig. 1.4.2(b)]. Each finite element Q, [Fig. 1.4.2(c)] is viewed
+as an independent domain by itself. Here the word “domain” refers to the geometric region
+over which the equations are solved. Second, over each finite element, algebraic equations
+among the quantities of interest are developed using the governing equations of the problem.
+Third, the relationships from all elements are assembled (i.¢., elements are put back into
+their original positions of the total domain) as indicated in Fig. 1.4.2(d), using certain
+interelement relationships. These statements may not make complete sense to the reader
+until some specific examples to illustrate the features are discussed in the coming pages.
+Approximations enter engineering analyses at several stages. The division of the whole
+domain into finite elements may not be exact (i.¢., the assemblage of elements, Q),, does
+not match the original domain (2), introducing error in the domain being modeled. The
+second stage is when element equations are derived. Typically, the dependent unknowns
+(uw) of the problem are approximated using the basic idea that any continuous function can be
+Ne6
+m@=> whoo
+u(x) bs)
+i
+i
+i
+i
+I
+1
+i
+i
+i
+4
+Figure 14.1 Piecewise approximation of a function.

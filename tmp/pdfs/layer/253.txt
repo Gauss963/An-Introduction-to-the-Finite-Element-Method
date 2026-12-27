@@ -1,0 +1,34 @@
+242 AN INTRODUCTION TO THE FINTTE ELEMENT METHOD
+Note that the coefficients Kf, are symmetric: Kj, = K‘,. In matrix notation, (5.2.15b) can
+be written as
+Ky, Kip Kis, Ky] (AY Ci Q
+RE, eh Rey RRL fag] Noe a
+meme ple 9 (5.2.17)
+Ky Ky KS KS, | LAS q Qs
+Ky Ki Kis Ku) (44 on
+This represents the finite element model of (5.2.1), For the case in which EJ and q are
+constant over an clement, the element stiffness matrix | K*] and force vector {F*} have the
+following specific forms [see Fig. 5.2.2(c) for the element displacement and force degrees
+of freedom]
+q
+6 3h, —6 —3h. 156 22h. 54 13h,
+Let = 2E sl, | —3Me 2h? She A? peat —22he 4h? 13h, —3h2
+A —6 3h 6 Bhe 420] 54 -13h, 156 22h,
+—3he 2 Bhe 2h? 13h = -3h2 22h, 4h?
+a1
+Hyer te fa O» (5.2.18)
+Q3
+Oy
+It can be verified that the generalized force vector in (5.2.18) represents the “statically
+equivalent” forces and moments at nodes 1 and 2 due to the uniformly distributed load
+of intensity q. over the element (see Fig, 5.2.7). For any given function q(x), (5.2.16b)
+provides a straightforward way of computing the components of the generalized force
+vector {q°}
+Ket
+a= $oq dx (5.2.19)
+Uniformly distributed load
+Statically equivalent point loads
+as computed by Eq, (5.2.19)
+doh got
+“ felt
+Figure 5.2.7 Generalized nodal forces due to uniformly distributed load.
