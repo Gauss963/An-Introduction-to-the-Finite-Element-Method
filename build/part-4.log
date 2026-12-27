@@ -1000,14 +1000,10 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10.95> on input line 5.
 ) [4] (figures/fig-4.2.3) [5] (figures/fig-4.2.4) [6]
-(figures/fig-4.2.5) [7] [8]
-Overfull \hbox (60.21866pt too wide) in paragraph at lines 180--189
-\TU/lmr/m/n/12 The units of various quantities (in metric system) are as follow
-s: [] 
- []
-
-[9]) [10] (part-4.aux)
+(figures/fig-4.2.5) [7] [8] [9] (figures/fig-4.3.1) [10] (figures/fig-4.3.2)
+[11] (figures/fig-4.3.3) [12] [13] (figures/fig-4.3.4) [14] [15] [16]) [17]
+(part-4.aux)
 Package rerunfilecheck Info: File `part-4.out' has not changed.
-(rerunfilecheck)             Checksum: 4C5FF75046F2B7305895D4711AD80520;1735.
+(rerunfilecheck)             Checksum: 4E22DBF4AA6A600B9FAA7D7A6AFDB277;2063.
  )
-Output written on part-4.xdv (10 pages, 297528 bytes).
+Output written on part-4.xdv (17 pages, 480196 bytes).

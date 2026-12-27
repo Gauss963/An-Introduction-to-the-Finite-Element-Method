@@ -1,0 +1,37 @@
+\begin{tikzpicture}[font=\footnotesize,
+ res/.style={thick,decorate,decoration={zigzag,pre length=.38cm,post length=.38cm,segment length=2.5mm,amplitude=1.4mm}},
+ terminal/.style={circle,draw,fill=white,inner sep=1.7pt}]
+\foreach \x/\w/\c/\i in {0/1.27/BodyBlue/1,1.27/1.66/FieldTeal/2,2.93/1.04/orange/3}{
+ \draw[Ink,fill=\c!18](\x,0)rectangle++(\w,3);
+ \draw[Ink,fill=\c!35](\x,3)--++(.92,.92)--++(\w,0)--++(-.92,-.92)--cycle;
+ \draw[measure](\x,.78)--node[below]{$h_\i$}(\x+\w,.78);}
+\draw[Ink,fill=orange!30](3.97,0)--++(.92,.92)--++(0,3)--++(-.92,-.92)--cycle;
+\foreach \x in {-.1,2.12,4.8}\draw[load,very thick](\x-.79,1.97)--node[above]{$q$}(\x+.79,1.97);
+\draw[Guide](.57,3.02)--(.01,3.99)node[above]{Material 1, $k_1$}
+ (2.39,3.52)--(2.59,4.5)node[above]{Material 2, $k_2$}
+ (4.57,3.3)--(5.11,3.96)node[above]{Material 3, $k_3$}
+ (4.39,1.44)--(5.46,.7)node[below,align=center]{Surface area,\\$A\ (=1)$};
+\begin{scope}[xshift=8.05cm]
+\foreach \x/\y/\w/\h/\i/\c in {0/0/1.42/3/1/BodyBlue,1.42/1.5/1.49/1.5/2/FieldTeal,1.42/0/1.49/1.5/3/orange,2.91/0/1.64/3/4/violet}{
+ \draw[Ink,fill=\c!21](\x,\y)rectangle++(\w,\h)node[midway,draw,circle,fill=white,inner sep=2pt]{$\i$};}
+\foreach \x/\t/\i in {0/1.42/1,1.42/2.91/2,2.91/4.55/3}{
+ \draw[Guide](\x,0)--(\x,-.68)(\t,0)--(\t,-.68);
+ \draw[measure](\x,-.4)--node[below]{$h_\i$}(\t,-.4);}
+\end{scope}
+\begin{scope}[shift={(-.06,-3.09)}]
+\foreach \x/\i/\c/\off in {0/1/BodyBlue/-.32,1.7/2/FieldTeal/0,3.4/3/orange/.32}{
+ \draw[res,\c](\x,0)--++(1.7,0);
+ \draw[\c](\x+.85,.16)--++(\off,.54)node[above]{$R_\i=\dfrac{h_\i}{k_\i A}$};}
+\foreach \x/\i in {0/1,1.7/2,3.4/3,5.1/4}\node[terminal,label=below:$T_\i$]at(\x,0){};
+\draw[load](1.79,-1)--(3.27,-1)node[right]{$q$};
+\end{scope}
+\begin{scope}[shift={(7.87,-3.09)}]
+\foreach \x/\y/\i/\c/\side/\s in {0/0/1/BodyBlue/above/1,1.7/.7/2/FieldTeal/above/1,1.7/-.7/3/orange/below/-1,3.4/0/4/violet/above/1}{
+ \draw[res,\c](\x,\y)--++(1.7,0);
+ \draw[\c](\x+.85,\y+.18*\s)--++(0,.26*\s)node[\side]{$R_\i=\dfrac{h_\i}{k_\i A}$};}
+\draw(1.7,-.7)--(1.7,.7)(3.4,-.7)--(3.4,.7);
+\foreach \x/\i in {0/1,1.7/2,3.4/3,5.1/4}\node[terminal]at(\x,0){};
+\node at(0,-.47){$T_1$};\node at(2.13,0){$T_2$};\node at(2.98,0){$T_3$};\node at(5.1,-.47){$T_4$};
+\draw[load](-1.23,0)--node[above]{$q$}(-.09,0)(5.2,0)--node[above]{$q$}(6.39,0);
+\end{scope}
+\end{tikzpicture}

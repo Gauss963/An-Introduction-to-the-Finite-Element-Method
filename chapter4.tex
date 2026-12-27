@@ -179,13 +179,11 @@ Convection of heat from a surface to the surrounding fluid can be increased by a
 where $P$ is the perimeter and $\beta$ is the film coefficient. Equation (4.3.7a) can be expressed in the alternative form
 \[\rho c A \frac{\partial T}{\partial t} - \frac{\partial}{\partial x} \left( k A \frac{\partial T}{\partial x} \right) + P\beta T = Ag + P\beta T_\infty\tag{4.3.7b}\]
 The units of various quantities (in metric system) are as follows:
-\begin{tabular}{cccc}
+\begin{center}\renewcommand{\arraystretch}{1.12}\begin{tabular}{cl@{\qquad}cl}
 $T$ & \textdegree{}C (celsius) & $k$ & W/(m · \textdegree{}C) \\
-
 $g$ & W/m\textsuperscript{3} & $\rho$ & kg/m\textsuperscript{3} \\
-
 $c$ & J/(kg · \textdegree{}C) & $\beta$ & W/(m\textsuperscript{2} · \textdegree{}C) \\
-\end{tabular}
+\end{tabular}\end{center}
 
 For a steady state, we set the time derivatives in (4.3.2), (4.3.3), (4.3.7a), and (4.3.7b) equal to zero. The steady-state equations for various one-dimensional systems are summarized below [see Fig.~4.3.1(b) and (c); see Eqs. (1.2.14) and (1.2.17)].
 
@@ -198,4 +196,152 @@ For a steady state, we set the time derivatives in (4.3.2), (4.3.3), (4.3.7a), a
 The essential and natural boundary conditions associated with these equations are of the form
 \[T = T_0, \quad Q + \beta A(T - T_\infty) + Q_0 = 0\]
 Equations (4.3.8)--(4.3.10) are a special case of the model equation (3.2.1) discussed in Section~3.2, with $a = kA$, $c = P\beta$, and $f \rightarrow Ag + P\beta T_\infty$. We immediately have the finite element model of Eqs. (4.3.8) and (4.3.9) from (3.2.31a) and (3.2.31b):
-\[[K^e][T^e] = \{f^e\} + \{Q^e\}\tag{4.3.11a}\]
+\[[K^e]\{T^e\} = \{f^e\} + \{Q^e\}\tag{4.3.11a}\]
+% Source PDF 177
+\origpage{165}%
+\bookfig{4.3.1}{Heat transfer in (a) fins, (b) plane wall, and (c) radially symmetric system.}
+
+Here
+\[K_{ij}^e = \int_{x_a}^{x_b} \left( kA \frac{\dd \psi_i^e}{\dd x} \frac{\dd \psi_j^e}{\dd x} + P\beta\psi_i^e\psi_j^e \right) \dd x, \quad f_i^e = \int_{x_a}^{x_b} \psi_i^e (Ag + P\beta T_\infty) \dd x\]
+\[Q_1^e = \left( -kA \frac{\dd T}{\dd x} \right) \Big|_{x_a}, \quad Q_2^e = \left( kA \frac{\dd T}{\dd x} \right) \Big|_{x_b}\tag{4.3.11b}\]
+where $Q_1^e$ and $Q_2^e$ denote heat flow \emph{into} the element at the nodes.
+
+Equation (4.3.10) is also a special case of the model boundary value problem. However, in developing the weak forms of (4.3.10), integration must be carried over a typical volume element of each system, as discussed in Section~3.4 [see Eq. (3.4.2)].
+% Source PDF 178
+\origpage{166}%
+\bookfig{4.3.2}{One-dimensional heat transfer through composite walls and their thermal circuits.}
+
+\subsection{Finite Element Models}
+
+It is interesting to note the analogy between Eq. (4.2.11) of an electric resistor and Eq. (3.3.5b) of one-dimensional heat transfer (see Remark 7 of Section~3.3):
+\[\frac{A_e k_e}{h_e} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} \begin{Bmatrix} T_1^e \\ T_2^e \end{Bmatrix} = \begin{Bmatrix} Q_1^e \\ Q_2^e \end{Bmatrix}\tag{4.3.12}\]
+If we identify \emph{thermal resistance} $R_{th}^e$ by
+\[R_{th}^e = \frac{h_e}{k_e A_e}\tag{4.3.13}\]
+Equations (4.2.11) and (4.3.12) are the same with the following correspondence:
+\[R_e \sim R_{th}^e, \quad I_i^e \sim Q_i^e, \quad V_i^e \sim T_i^e\tag{4.3.14}\]
+This allows us to model complicated problems involving both series and parallel thermal resistances. Typical problems and their electrical analogies are shown in Figure 4.3.2.
+
+\subsection{Numerical Examples}
+
+\examplehead{4.3.1}{}
+A composite wall consists of three materials, as shown in Fig.~4.3.3. The inside wall temperature is 200\textdegree{}C and the outside air temperature is 50\textdegree{}C with a convection coefficient of $\beta = 10 \text{ W (m}^2\text{-K)}$. We wish to determine the temperature along the composite wall.
+
+First, we note that the problem is governed by the equation
+\[-kA \frac{\dd^2T}{\dd x^2} = 0, \quad 0 < x < L\tag{4.3.15}\]
+% Source PDF 179
+\origpage{167}%
+\bookfig{4.3.3}{Heat transfer problem discussed in Example 4.3.1.}
+
+and is subjected to the boundary conditions
+\[T(0) = T_0, \quad \left[ kA \frac{\dd T}{\dd x} + \beta A (T - T_\infty) \right]_{x=L} = 0\tag{4.3.16}\]
+where $A$ is the area of cross section (can be taken to be equal to 1) and $k$ is the conductivity.
+
+The data is discontinuous (i.e., different values of $a_e = k_e A_e$ and $h_e$ for different elements). The source term $f = 0$ and therefore $\{f\}^{(e)} = \{0\}$ for $e = 1, 2, 3$. For a mesh of three linear elements (minimum needed), we have
+\[[\mathbf{K}]^{(1)} = \frac{k_1 A}{h_1} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} = \frac{70 \times 1}{0.02} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} = \begin{bmatrix} 3500 & -3500 \\ -3500 & 3500 \end{bmatrix}\]
+\[[\mathbf{K}]^{(2)} = \frac{k_2 A}{h_2} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} = \frac{40 \times 1}{0.025} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} = \begin{bmatrix} 1600 & -1600 \\ -1600 & 1600 \end{bmatrix}\]
+\[[\mathbf{K}]^{(3)} = \frac{k_3 A}{h_3} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} = \frac{20 \times 1}{0.04} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} = \begin{bmatrix} 500 & -500 \\ -500 & 500 \end{bmatrix}\]
+The assembled equations are
+\[\begin{bmatrix} 3500 & -3500 & 0 & 0 \\ -3500 & 3500 + 1600 & -1600 & 0 \\ 0 & -1600 & 1600 + 500 & -500 \\ 0 & 0 & -500 & 500 \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \end{Bmatrix} = \begin{Bmatrix} Q_1^1 \\ Q_2^1 + Q_1^2 \\ Q_2^2 + Q_1^3 \\ Q_2^3 \end{Bmatrix}\]
+The boundary and balance conditions are
+\[U_1 = 200, \quad Q_2^1 + Q_1^2 = 0, \quad Q_2^2 + Q_1^3 = 0, \quad Q_2^3 = -\beta A (U_4 - T_\infty) = -10 \times 1 (U_4 - 50)\]
+Hence, the condensed equations (obtained by omitting first row and column and modifying the right-hand side) for the unknown temperatures are
+\[\begin{bmatrix} 3500 + 1600 & -1600 & 0 \\ -1600 & 1600 + 500 & -500 \\ 0 & -500 & 500 \end{bmatrix} \begin{Bmatrix} U_2 \\ U_3 \\ U_4 \end{Bmatrix} = \begin{Bmatrix} 3500 \times 200 \\ 0 \\ -10U_4 + 500 \end{Bmatrix}\]
+% Source PDF 180
+\origpage{168}%
+or
+\[\begin{bmatrix} 5100 & -1600 & 0 \\ -1600 & 2100 & -500 \\ 0 & -500 & 510 \end{bmatrix} \begin{Bmatrix} U_2 \\ U_3 \\ U_4 \end{Bmatrix} = \begin{Bmatrix} 7 \times 10^5 \\ 0 \\ 500 \end{Bmatrix}\]
+The solution is given by
+\[U_1 = 200^\circ\text{C}, U_2 = 199.58^\circ\text{C}, U_3 = 198.67^\circ\text{C}, U_4 = 195.76^\circ\text{C}\]
+The condensed equations for the unknown heats (per unit area) are
+\[Q_1^{(1)} = 3500U_1 - 3500U_2 = 3500 \times 200 - 3500 \times 199.58354 = 1457.6 \text{ W/m}^2(\text{heat in})\]
+\[Q_2^{(3)} = -10 \times 1 (U_4 - 50) = -10(195.76 - 50) = -1457.6 \text{ W/m}^2(\text{heat out})\]
+It can be shown that for this problem the finite element solution for the nodal temperatures and heats coincides with the exact solution (see Remark 6 of Chapter~3), which is given by
+\[T_{\text{exact}}(x) = \begin{cases} A_1 + A_2x, & 0 < x < h_1 \\ B_1 + B_2x, & h_1 < x < h_1 + h_2 \\ C_1 + C_2x, & h_1 + h_2 < x < h_1 + h_2 + h_3 = L \end{cases}\tag{4.3.17a}\]
+where
+\[\begin{aligned} A_1 &= T_0, A_2 = \frac{T_\infty - T_0}{\Delta}, B_1 = T_0 + h_1 \left(1 - \frac{k_1}{k_2}\right) A_2 \\ B_2 &= \frac{k_1}{k_2} A_2, C_1 = T_\infty - k_1 \left(\frac{1}{\beta} + \frac{L}{k_3}\right) A_2, C_2 = \frac{k_2}{k_3} B_2 \\ \Delta &= k_1 \left( \frac{h_1}{k_1} + \frac{h_2}{k_2} + \frac{h_3}{k_3} + \frac{1}{\beta} \right) \end{aligned}\tag{4.3.17b}\]
+\examplehead{4.3.2}{}
+Rectangular fins are used to remove heat from a heated surface [see Fig.~4.3.1(a)]. The fins are exposed to ambient air at $T_\infty$. The heat transfer coefficient associated with fin material and the air is $\beta$. Assuming that heat is conducted along the length of the fin and uniform along the width and thickness directions, we wish to determine the temperature distribution along the fin and heat loss per fin for two different sets of boundary conditions.
+
+The governing differential equation and boundary conditions of the problem are
+\[-kA \frac{\dd^2T}{\dd x^2} + \beta P (T - T_\infty) = 0, \quad 0 < x < L\tag{4.3.18}\]
+\[\text{Set 1: } T(0) = T_0, \quad \left[ kA \frac{\dd T}{\dd x} + \beta A (T - T_\infty) \right]_{x=L} = 0\tag{4.3.19a}\]
+\[\text{Set 2: } T(0) = T_0, \quad T(L) = T_L\tag{4.3.19b}\]
+% Source PDF 181
+\origpage{169}%
+where $T$ is the temperature, $k$ the conductivity, $\beta$ is the heat transfer coefficient, $P$ is the perimeter, and $A$ is the area of cross section. Compared to the model equation (3.2.1), we have the following data:
+\[a = kA, \quad c = P\beta, \quad f = P\beta T_\infty\]
+For this case, $c \neq 0$, and the finite element solution at the nodes does not coincide with the exact solution.
+
+We consider a uniform mesh (i.e., $h_1 = h_2 = h_3 = h_4 = L/4$) of four linear elements (see Fig.~4.3.4). The element matrices are
+\[[K]^{(e)} = \frac{kA}{h_e} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} + \frac{P\beta h_e}{6} \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}, \quad \{f\}^{(e)} = \frac{P\beta T_\infty}{2} \begin{Bmatrix} 1 \\ 1 \end{Bmatrix}\]
+The assembled system of equations is given by ($h_1 = h_2 = h_3 = h_4 = h = L/4$)
+{\small\setlength{\arraycolsep}{3pt}\[\left(\frac{kA}{h} \begin{bmatrix} 1 & -1 & 0 & 0 & 0 \\ -1 & 2 & -1 & 0 & 0 \\ 0 & -1 & 2 & -1 & 0 \\ 0 & 0 & -1 & 2 & -1 \\ 0 & 0 & 0 & -1 & 1 \end{bmatrix} + \frac{\beta P h}{6} \begin{bmatrix} 2 & 1 & 0 & 0 & 0 \\ 1 & 4 & 1 & 0 & 0 \\ 0 & 1 & 4 & 1 & 0 \\ 0 & 0 & 1 & 4 & 1 \\ 0 & 0 & 0 & 1 & 2 \end{bmatrix} \right)\begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \end{Bmatrix}\]}
+\[=\begin{Bmatrix} Q_1^1 \\ Q_2^1 + Q_1^2 \\ Q_2^2 + Q_1^3 \\ Q_2^3 + Q_1^4 \\ Q_2^4 \end{Bmatrix}+\begin{Bmatrix} f_1^1 \\ f_2^1 + f_1^2 \\ f_2^2 + f_1^3 \\ f_2^3 + f_1^4 \\ f_2^4 \end{Bmatrix}\]
+\topic{Set 1 Boundary Conditions}
+The boundary and balance conditions are
+\[U_1=T_0,\;Q_2^1+Q_1^2=0,\; Q_2^2+Q_1^3=0,\;Q_2^3+Q_1^4=0,\;Q_2^4=-\beta A U_5+\beta A T_\infty\]
+\bookfig{4.3.4}{Finite element mesh of a rectangular fin.}
+% Source PDF 182
+\origpage{170}%
+Hence, the condensed equations are
+{\small\setlength{\arraycolsep}{3pt}\[\begin{gathered}
+ \left( \frac{kA}{h} \begin{bmatrix} 2 & -1 & 0 & 0 \\ -1 & 2 & -1 & 0 \\ 0 & -1 & 2 & -1 \\ 0 & 0 & -1 & 1 \end{bmatrix} + \frac{\beta Ph}{6} \begin{bmatrix} 4 & 1 & 0 & 0 \\ 1 & 4 & 1 & 0 \\ 0 & 1 & 4 & 1 \\ 0 & 0 & 1 & 2 + \alpha \end{bmatrix} \right) \begin{Bmatrix} U_2 \\ U_3 \\ U_4 \\ U_5 \end{Bmatrix} \\
+ = \left\{ \begin{array}{c} \left( \frac{kA}{h} - \frac{\beta Ph}{6} \right) T_0 \\ 0 \\ 0 \\ \beta A T_\infty \end{array} \right\} + \frac{\beta P T_\infty h}{2} \left\{ \begin{array}{c} 1 + 1 \\ 1 + 1 \\ 1 + 1 \\ 1 \end{array} \right\} \\
+ Q_1^1 = -f_1^1 + \left( \frac{kA}{h} + \frac{\beta Ph}{3} \right) T_0 + \left( -\frac{kA}{h} + \frac{\beta Ph}{6} \right) U_2 \\
+ Q_2^4 = -\beta A U_5 + \beta A T_\infty
+ \end{gathered}\]}
+where $\alpha = \beta A / (\beta Ph/6) = 6A/Ph$.
+
+For the choice of the following data (material of the fin is copper),
+\[k=385\ \mathrm{W(m\cdot{}^\circ C)},\quad \beta=25\ \mathrm{W(m^2\cdot{}^\circ C)},\quad T_0=100^\circ\mathrm C,\quad T_\infty=20^\circ\mathrm C\]
+\[L = 100 \text{ mm}, t = 1 \text{ mm}, b = 5 \text{ mm}\]
+we have
+\[\frac{kA}{h} = \frac{385 \times 5 \times 10^{-6}}{25 \times 10^{-3}} = 0.077, \quad \frac{\beta Ph}{6} = \frac{25 \times 12 \times 10^{-3} \times 25 \times 10^{-3}}{6} = 0.00125\]
+\[\beta P T_\infty h = 25 \times 12 \times 10^{-3} \times 20 \times 25 \times 10^{-3} = 0.15\]\[ \beta A T_\infty = 25 \times 5 \times 10^{-6} \times 20 = 0.0025\]
+\[\alpha = 6 \frac{A}{Ph} = \frac{6 \times 5}{12 \times 25} = 0.1\]
+The condensed equations for the unknown nodal temperatures become
+{\footnotesize\setlength{\arraycolsep}{2.4pt}\[\begin{gathered}
+ \left( \begin{bmatrix} 0.154 & -0.077 & 0 & 0 \\ -0.077 & 0.154 & -0.077 & 0 \\ 0 & -0.077 & 0.154 & -0.077 \\ 0 & 0 & -0.077 & 0.077 \end{bmatrix} + \begin{bmatrix} 0.005 & 0.00125 & 0 & 0 \\ 0.00125 & 0.005 & 0.00125 & 0 \\ 0 & 0.00125 & 0.005 & 0.00125 \\ 0 & 0 & 0.00125 & 0.002625 \end{bmatrix} \right) \\
+ \times \begin{Bmatrix} U_2 \\ U_3 \\ U_4 \\ U_5 \end{Bmatrix} = \left\{ \begin{array}{c} (0.077 - 0.0025) 100 \\ 0 \\ 0 \\ 25 \times 5 \times 10^{-6} \times 20 \end{array} \right\} + \left\{ \begin{array}{c} 0.15 \\ 0.15 \\ 0.15 \\ 0.075 \end{array} \right\}
+ \end{gathered}\]}
+The solution of these equations is
+\[U_1 = 100.0 ^\circ\text{C}, U_2 = 82.283 ^\circ\text{C}, U_3 = 70.732 ^\circ\text{C}, U_4 = 64.204 ^\circ\text{C}, U_5 = 62.053 ^\circ\text{C}\]
+% Source PDF 183
+\origpage{171}%
+The heat input at node 1 is
+\[Q_1^1 = -0.075 + (0.077 + 0.0025) 100 + (-0.077 + 0.00125) 82.283 = 1.642 \text{ W}\]
+The total heat loss from the surface of the fin can be calculated using
+{\small\setlength{\arraycolsep}{3pt}\[\begin{aligned} Q &= \sum_{e=1}^4 Q^e + \beta A(T(L) - T_\infty) = \sum_{e=1}^4 \int_{x_a}^{x_b} P\beta(T - T_\infty) \dd x + kA(T(L) - T_\infty) \\ &= \sum_{e=1}^4 \int_{x_a}^{x_b} P\beta(T_1^e \psi_1^e + T_2^e \psi_2^e - T_\infty) \dd x + \beta A(U_5 - T_\infty) \\ &= \sum_{e=1}^4 \beta P h_e \left( \frac{T_1^e + T_2^e}{2} - T_\infty \right) + \beta A(U_5 - T_\infty) \\ &= 0.0075 (0.5U_1 + U_2 + U_3 + U_4 + 0.5U_5 - 4T_\infty) + 25 \times 5 \times 10^{-6} (62.053 - 20) \\ &= 1.6368 + 0.00526 = 1.642 \text{ W} \end{aligned}\]}
+The exact solution of Eqs. (4.3.18) and (4.3.19a) is
+\[\frac{T(x) - T_\infty}{T_0 - T_\infty} = \left[ \frac{\cosh m(L - x) + (\beta/mk) \sinh m(L - x)}{\cosh mL + (\beta/mk) \sinh mL} \right], m^2 = \frac{\beta P}{Ak}\tag{4.3.20a}\]
+\[Q(0) = -kA \frac{\dd T}{\dd x} = (T_0 - T_\infty)M \left[ \frac{\sinh mL + (\beta/mk) \cosh mL}{\cosh mL + (\beta/mk) \sinh mL} \right], M^2 = \beta P Ak\tag{4.3.20b}\]
+Evaluating the exact solution at the nodes, we obtain
+\[T(0.025) = 82.414^\circ\text{C}, \quad T(0.05) = 70.958^\circ\text{C}, \quad T(0.075) = 64.505^\circ\text{C}, \quad T(0.1) = 62.422^\circ\text{C}\]
+and $Q_1^1 = 1.62995 \text{ W}$.
+
+Next, we consider a mesh of two quadratic elements to analyze the problem described by Eqs. (4.3.18) and (4.3.19a). The assembled equations of two quadratic elements ($h_1 = h_2 = L/2$) is
+{\small\setlength{\arraycolsep}{3pt}\[\left(\frac{kA}{3h}\begin{bmatrix} 7 & -8 & 1 & 0 & 0 \\ -8 & 16 & -8 & 0 & 0 \\ 1 & -8 & 7 + 7 & -8 & 1 \\ 0 & 0 & -8 & 16 & -8 \\ 0 & 0 & 1 & -8 & 7 \end{bmatrix} + \frac{\beta P h}{30} \begin{bmatrix} 4 & 2 & -1 & 0 & 0 \\ 2 & 16 & 2 & 0 & 0 \\ -1 & 2 & 4 + 4 & 2 & -1 \\ 0 & 0 & 2 & 16 & 2 \\ 0 & 0 & -1 & 2 & 4 \end{bmatrix} \right)\begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \end{Bmatrix}\]}
+\[= \left\{ \begin{array}{c} Q_1^1 \\ Q_2^1 \\ Q_3^1+Q_1^2 \\ Q_2^2 \\ Q_3^2 \end{array} \right\} + \frac{\beta P T_\infty h}{6} \left\{ \begin{array}{c} 1 \\ 4 \\ 1 + 1 \\ 4 \\ 1 \end{array} \right\}\]
+% Source PDF 184
+\origpage{172}%
+The boundary and balance conditions are [for boundary conditions in Eq. (4.3.19a)]
+\[U_1=T_0,\quad Q_2^1=0,\quad Q_3^1+Q_1^2=0,\quad Q_2^2=0,\quad Q_3^2=-\beta A U_5+\beta A T_\infty\]
+Hence, the condensed equations are
+{\small\setlength{\arraycolsep}{3pt}\[\left( \frac{kA}{3h} \begin{bmatrix} 16 & -8 & 0 & 0 \\ -8 & 14 & -8 & 1 \\ 0 & -8 & 16 & -8 \\ 0 & 1 & -8 & 7 \end{bmatrix} + \frac{\beta Ph}{30} \begin{bmatrix} 16 & 2 & 0 & 0 \\ 2 & 8 & 2 & -1 \\ 0 & 2 & 16 & 2 \\ 0 & -1 & 2 & 4 + \alpha \end{bmatrix} \right) \begin{Bmatrix} U_2 \\ U_3 \\ U_4 \\ U_5 \end{Bmatrix}\]}
+\[= \left\{ \begin{array}{c} \left( \frac{7kA}{3h} - \frac{4\beta Ph}{30} \right) T_0 \\ 0 \\ 0 \\ \beta A T_\infty \end{array} \right\} + \frac{\beta P T_\infty h}{6} \begin{Bmatrix} 4 \\ 2 \\ 4 \\ 1 \end{Bmatrix}\]
+where $\alpha = \beta A / (\beta Ph / 30) = 30A / Ph$.
+
+The solution of the condensed equations for the unknown temperatures is
+\[U_1 = 100.0^\circ \text{C}, U_2 = 82.374^\circ \text{C}, U_3 = 70.884^\circ \text{C}, U_4 = 64.380^\circ \text{C}, U_5 = 62.240^\circ \text{C}\]
+The heat input at node 1 is
+\[Q_1^1 = -0.05 + 0.091833 \times 100 - 0.10167 \times 82.374 + 0.012333 \times 70.884 = 1.633 \text{ W}\]
+The total heat loss from the surface of the fin can be calculated using
+{\small\setlength{\arraycolsep}{3pt}\[\begin{aligned} Q &= \sum_{e=1}^4 \int_{x_a}^{x_b} P \beta (T_1^e \psi_1^e + T_2^e \psi_2^e + T_3^e \psi_3^e - T_\infty) \dd x + \beta A (U_5 - T_\infty) \\ &= \sum_{e=1}^4 \beta P h_e \left( \frac{T_1^e + 4T_2^e + T_3^e}{6} - T_\infty \right) + \beta A (U_5 - T_\infty) \\ &= \frac{\beta P h}{6} (U_1 + 4U_2 + 2U_3 + 4U_4 + U_5 - 12T_\infty)\\ &= 1.62756 + 0.00528 = 1.633 \text{ W} \end{aligned}\]}
+\topic{Set 2 Boundary Conditions}
+For Set 2 boundary conditions (4.3.19b), the finite element boundary and balance conditions for the mesh of four linear elements are
+\[U_1 = T_0, Q_2^1 + Q_1^2 = 0, Q_2^2 + Q_1^3 = 0, Q_2^3 + Q_1^4 = 0, U_5 = T_L = 20^\circ \text{C}\]
+and the finite element solution is
+\[U_1 = 100.0^\circ \text{C}, U_2 = 73.955^\circ \text{C}, U_3 = 53.252^\circ \text{C}, U_4 = 35.842^\circ \text{C}, U_5 = 20^\circ \text{C}\]
+The heats at nodes 1 and 5 are
+\[Q_1^1 = -0.075 + (0.077 + 0.0025) 100 + (-0.077 + 0.00125) 73.955 = 2.273 \text{ W}\]
+\[Q_2^4 = -0.075 + (-0.077 + 0.00125) 35.842 + (0.077 + 0.0025) 20 = -1.2 \text{ W}\]
