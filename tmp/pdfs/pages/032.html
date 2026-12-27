@@ -1,0 +1,20 @@
+<div data-bbox="117 78 490 94" data-label="Page-Header">20 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="141 131 846 165" data-label="Text">
+<p>Equation (1.4.11) is subject to appropriate boundary conditions, for example, insulated at <math>r = R_i</math> and subjected to a temperature <math>T_0</math> at <math>r = R_0</math>:</p>
+</div>
+<div data-bbox="295 172 847 206" data-label="Equation-Block">
+<math display="block">kr \frac{dT}{dr} = 0 \quad \text{at} \quad r = R_i; \quad T(r) = T_0 \quad \text{at} \quad r = R_0 \quad (1.4.12)</math>
+</div>
+<div data-bbox="141 214 847 330" data-label="Text">
+<p>Here <math>k</math> denotes the thermal conductivity, which varies from layer to layer, <math>R_i</math> and <math>R_0</math> are the inner and outer radii of the cylinder [Fig. 1.4.6(b)], and <math>g</math> is the rate of energy generation in the medium. When it is difficult to obtain an exact solution of Eqs. (1.4.11) and (1.4.12), either because of complex geometry and material properties or because <math>g(r)</math> is a complicated function that does not allow exact evaluation of its integral, we seek an approximate one. In the finite element method, the domain <math>(R_i, R_0)</math> is divided into <math>N</math> subintervals [Fig. 1.4.6(c)], and the approximate solution is sought in the form</p>
+</div>
+<div data-bbox="214 338 847 504" data-label="Equation-Block">
+<math display="block">\begin{aligned} T_1(r) &amp;= \sum_{j=1}^n T_j^{(1)} \psi_j^{(1)}(r), \quad R_i \leq r \leq R_i + h_1 \quad (\text{first interval}) \\ T_2(r) &amp;= \sum_{j=1}^n T_j^{(2)} \psi_j^{(2)}(r), \quad R_i + h_1 \leq r \leq R_i + h_1 + h_2 \quad (\text{second interval}) \\ &amp;\vdots \\ T_N(r) &amp;= \sum_{j=1}^n T_j^{(N)} \psi_j^{(N)}(r), \quad R_i + h_1 + \dots + h_{N-1} \leq r \leq R_0 \quad (\text{Nth interval}) \quad (1.4.13) \end{aligned}</math>
+</div>
+<div data-bbox="141 514 847 698" data-label="Text">
+<p>where <math>h_e</math> denotes the length of the <math>e</math>th interval, <math>T_j</math> (the element label “<math>e</math>” is omitted in the interest of brevity) is the value of the temperature <math>T_e(r)</math> at the <math>j</math>th geometric point (called the node) of the <math>e</math>th interval, <math>\psi_j</math> are the interpolation polynomials on the <math>e</math>th interval (finite element), and <math>T_j</math> are termed the nodes values (which are unknown). Thus, the continuous function <math>T(r)</math> is approximated in each finite element by a desired degree of interpolation polynomials, and the polynomial is expressed in terms of the values of the function at a selected number of points in the interval. The number of points is equal to the number of parameters in the polynomial. For example, a linear polynomial approximation of the temperature over the interval requires two values, and hence two points, are identified in the interval. The endpoints of the interval are selected for this purpose because the two points, called nodes, also define the length of the interval (see Fig. 1.4.7). For higher-order polynomial approximations, additional nodes are</p>
+</div>
+<div data-bbox="240 733 743 890" data-label="Figure"><img/></div>
+<div data-bbox="141 901 846 935" data-label="Caption">
+<p>Figure 1.4.7 (a) Linear approximation <math>T_e(r)</math> of a function <math>T(r)</math> over an element. (b) Quadratic approximation <math>T_e(r)</math> of <math>T(r)</math>.</p>
+</div>

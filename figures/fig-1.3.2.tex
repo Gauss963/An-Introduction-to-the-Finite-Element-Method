@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \y in {0,-2.9}{
+ \draw[profile,fill=Light] (0,\y-.15) rectangle (8,\y+.15);
+ \draw[axis] (0,\y+.85)--++(1.5,0) node[right] {$x$};
+ \draw (0,\y+.63)--++(0,.45);}
+\node at (5.45,.85) {Ambient temperature, $\theta_\infty=0$};
+\node[left] at (0,0) {$\theta(0)=\theta_0=300$};
+\draw (8,0)--(8.88,.39) node[right] {$\dfrac{\dd\theta}{\dd x}+\dfrac{\beta}{k}\,\theta=0$};
+\foreach \x/\v in {0/0,8/L}{
+ \draw[Guide] (\x,-1.28)--(\x,-.83) node[above] {$x=\v$};}
+\draw[measure] (0,-1.11)--node[fill=white] {$L$} (8,-1.11);
+\foreach \x in {0,...,8} \node[dot] at (\x,-2.9) {};
+\foreach \x/\lab in {0/{x=x_0},1/x_1,2/x_2,3/x_3,7/x_n,8/{x_{n+1}}}
+ \node[below] at (\x,-3.08) {$\lab$};
+\draw[Guide] (6,-2.84)--(5.63,-2.2) node[left] {Mesh points};
+\foreach \x in {5,6}\draw[Guide] (\x,-3.17)--(\x,-3.85);
+\draw[measure] (5,-3.61)--node[below] {$\Delta x$} (6,-3.61);
+\end{tikzpicture}

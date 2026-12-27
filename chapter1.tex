@@ -1,0 +1,212 @@
+% Source PDF 13
+\chapter{Introduction}
+\origpage{1}%
+\section{General Comments}
+
+One of the most important things engineers and scientists do is to model physical phenomena. Virtually every phenomenon in nature, whether aerospace, biological, chemical, geological, or mechanical can be described, with the aid of the laws of physics or other fields in terms of algebraic, differential, and/or integral equations relating various quantities of interest. Determining the stress distribution in a pressure vessel with oddly shaped holes and numerous stiffeners and subjected to mechanical, thermal, and/or aerodynamic loads, finding the concentration of pollutants in lakes and seawater or in the atmosphere, and simulating weather in an attempt to understand and predict the formation of thunderstorms and tornadoes are a few examples of many important practical problems that engineers deal with.
+
+Analytical descriptions of physical phenomena and processes are called \emph{mathematical models}. Mathematical models of a process are developed using assumptions concerning how the process works and using appropriate axioms or laws governing the process, and they are often characterized by very complex differential and/or integral equations posed on geometrically complicated domains. Consequently, the processes to be studied, until the advent of electronic computation, were drastically simplified so that the governing equations can be solved analytically. Over the last three decades, however, computers have made it possible, with the help of suitable mathematical models and numerical methods, to solve many practical problems of engineering. The use of a numerical method and a computer to evaluate the mathematical model of a process and estimate its characteristics is called a \emph{numerical simulation}. There now exists a new and growing body of knowledge connected with the development of mathematical models and use of numerical simulations of physical systems, and it is known as \emph{computational mechanics} [1].
+
+Any numerical simulation, such as the one by the finite element method, is not an end in itself but rather an aid to design and manufacturing. There are several reasons why an engineer or a scientist should study a numerical method, especially the finite element method:
+\begin{enumerate}
+\item Most practical problems involve complicated domains (both geometry and material constitution), loads, and nonlinearities that forbid the development of analytical solutions. Therefore, the only alternative is to find approximate solutions using numerical methods.
+
+% Source PDF 14
+\origpage{2}%
+
+\item A numerical method, with the advent of a computer, can be used to investigate the effects of various parameters (e.g., geometry, material parameters, or loads) of the system on its response to gain a better understanding of the process/system being analyzed. It is cost-effective and saves time and material resources compared to the multitude of physical experiments needed to gain the same level of understanding.
+
+\item Because of the power of numerical methods and electronic computation, it is possible to include all relevant features in a mathematical model of a physical process without worrying about its solution by exact means.
+
+\item Those who are quick to use a computer program rather than \emph{think} about the problem to be analyzed may find it difficult to interpret or explain the computer-generated results. Even to develop proper input data to the computer program, a good understanding of the underlying theory of the problem as well as the numerical method (on which the computer program is based) is required.
+
+\item The finite element method and its generalizations are the most powerful computer-oriented methods ever devised to analyze practical engineering problems. Today, finite element analysis is an integral and major component in many fields of engineering design and manufacturing. Major established industries such as the automobile, aerospace, chemical, pharmaceutical, petroleum, electronics, and communications, as well as emerging technologies such as nanotechnology and biotechnology rely on the finite element method to simulate complex phenomenon at different scales for design and manufacture of high-technology products.
+\end{enumerate}
+
+\section{Mathematical Models}
+
+A \emph{mathematical model} can be broadly defined as a set of equations that expresses the essential features of a physical system in terms of variables that describe the system. The mathematical models of physical phenomena are often based on fundamental scientific laws of physics such as the principle of conservation of mass, conservation of linear momentum, and conservation of energy. Below we consider three simple examples drawn from dynamics, heat transfer, and solid mechanics to illustrate how mathematical models of physical problems are formulated.
+
+\examplehead{1.2.1}{(A Dynamics Problem)}
+
+A simple pendulum (such as the one used in a clock) consists of a bob of mass $m$ (kg) attached to one end of a rod of length $\ell$ (m) and the other end is pivoted to a fixed point $O$, as shown in Fig.~1.2.1. In order to derive the governing equation of the problem, we must make certain assumptions concerning the system (the bob and rod) consistent with the goal of the analysis. If the goal is to study the simplest linear motion of the pendulum, we assume that the bob as well as the rod are rigid (i.e., not deformable) and the rod is massless (i.e., compared to that of the bob). In addition, we assume that there is no friction at the pivot point $O$ and the resistance offered by the surrounding medium to the pendulum is also negligible.
+
+Under these assumptions, the equation governing the motion of the system can be formulated using the \emph{principle of conservation of linear momentum} (or simply Newton's second law),
+\bookfig{1.2.1}{Simple pendulum.}
+which states, in the present case, that the vector sum of externally applied forces on a system is equal to the time rate of change of the linear momentum (mass times velocity) of the system:
+% Source PDF 15
+\origpage{3}%
+\[\mathbf{F} = \frac{\dd}{\dd t} (m\mathbf{v}) = m\mathbf{a}\tag{1.2.1}\]
+where $\mathbf{F}$ is the vector sum of all forces acting on the system, $m$ is the mass of the system, $\mathbf{v}$ is the velocity vector, and $\mathbf{a}$ is the acceleration vector of the system. To write the equation governing the angular motion, we set up a coordinate system, as shown in Fig.~1.2.1. Applying Newton's second law to the $x$-direction (note that the dynamic equilibrium of forces in the $y$-direction gives the reaction force $R\,(\mathrm{N})$ in terms of the weight $mg$ of the bob), we obtain
+\[F_x = m \frac{\dd v_x}{\dd t}\tag{1.2.2}\]
+where $F_x = -mg \sin \theta$, $v_x = \ell \frac{\dd \theta}{\dd t}$, $\theta$ is the angular displacement (radians), $v_x$ is the component of velocity (m/s) along the $x$ coordinate, and $t$ denotes time (s). Thus, the equation for angular motion becomes
+\[-mg \sin \theta = m\ell \frac{\dd^2\theta}{\dd t^2} \quad \text{or} \quad \frac{\dd^2\theta}{\dd t^2} + \frac{g}{\ell} \sin \theta = 0\tag{1.2.3}\]
+Equation (1.2.3) is nonlinear on account of the term $\sin \theta$. For small angular motions (consistent with the goal of the study), $\sin \theta$ is approximated as $\theta$. Thus, the angular motion is described by the linear differential equation
+\[\frac{\dd^2\theta}{\dd t^2} + \frac{g}{\ell} \theta = 0\tag{1.2.4}\]
+Equations (1.2.3) and (1.2.4) represent mathematical models of nonlinear and linear motions, respectively, of a rigid pendulum. Their solution requires knowledge of conditions at time $t = 0$ on $\theta$ and its time derivative $\dot{\theta}$ (angular velocity). These conditions are known as the \emph{initial conditions}. Thus, the linear problem involves solving the differential equation (1.2.4) subjected to the initial conditions
+\[\theta(0) = \theta_0, \quad \frac{\dd \theta}{\dd t}(0) = v_0\tag{1.2.5}\]
+The problem described by Eqs. (1.2.4) and (1.2.5) is called an \emph{initial-value problem}.
+
+The linear problem described by Eqs. (1.2.4) and (1.2.5) can be solved analytically. The general analytical solution of the linear equation (1.2.4) ($\ddot{\theta} + \lambda^2\theta = 0$) is given by
+\[\theta(t) = A \sin \lambda t + B \cos \lambda t\tag{1.2.6}\]
+% Source PDF 16
+\origpage{4}%
+where $\lambda = \sqrt{\frac{g}{\ell}}$ and $A$ and $B$ are constants to be determined using the initial conditions in (1.2.5). We obtain
+\[A = \frac{v_0}{\lambda}, \quad B = \theta_0\tag{1.2.7}\]
+and the solution to the linear problem is
+\[\theta(t) = \frac{v_0}{\lambda} \sin \lambda t + \theta_0 \cos \lambda t\tag{1.2.8}\]
+For zero initial velocity and nonzero initial position $\theta_0$, we have
+\[\theta(t) = \theta_0 \cos \lambda t\tag{1.2.9}\]
+which represents a simple harmonic motion.
+
+If we were to solve the nonlinear equation (1.2.3) subject to the conditions in (1.2.5), we may consider using a numerical method because it is not possible to solve it exactly for large values of $\theta$. We will revisit this issue in the sequel.
+
+\examplehead{1.2.2}{(A Heat Transfer Problem)}
+
+Here we wish to derive the governing equations (i.e., develop the mathematical model) of steady-state heat transfer through a cylindrical bar of nonuniform cross section. The bar is subject to a known temperature $T_0$ ($^{\circ}\text{C}$) at the left end and exposed, both on the surface and at the right end, to a medium (such as cooling fluid or air) at temperature $T_{\infty}$. We assume that temperature is uniform at any section of the bar, $T = T(x)$. Due to the difference between the temperatures of the bar and the surrounding medium, there is convective heat transfer across the surface of the body and at the right end. The principle of conservation of energy (or the \emph{second law of thermodynamics}) can be used to derive the governing equations of the problem. The principle of conservation of energy requires that the rate of change (increase) of internal energy is equal to the sum of heat gained by conduction, convection, and internal heat generation (radiation not included). For a steady process, the time rate of internal energy is zero.
+
+Consider a volume element of length $\Delta x$ and having an area of cross section $A(x)$ ($\text{m}^2$) normal to the $x$ axis (see Fig.~1.2.2). If $q$ denotes the heat flux (heat flow per unit area, $\text{W/m}^2$), then $[Aq]_x$ is the net heat flow into the volume element at $x$, $[Aq]_{x+\Delta x}$ is the net heat flow out of the volume element at $x + \Delta x$, and $\beta P \Delta x (T_{\infty} - T)$ is the heat flow through the surface of the rod into the body. Here $\beta$ denotes the film (that is formed between the body and the medium around) conductance $[\text{W/(m}^2 \cdot \text{C)}]$, $T_{\infty}$ is the temperature of the surrounding medium, and $P$ is the perimeter (m). We also assume that there is a heat source within the rod generating energy at a rate of $g$ ($\text{W/m}^3$). In practice, such energy source can be due to nuclear fission or chemical reactions taking place within the rod, or due to the passage of electric current through the medium (i.e., volume heating). Then the energy balance gives
+\[[Aq]_x - [Aq]_{x+\Delta x} + \beta P \Delta x (T_{\infty} - T) + g A \Delta x = 0\tag{1.2.10}\]
+% Source PDF 17
+\origpage{5}%
+\bookfig{1.2.2}{Heat transfer in a bar.}
+
+or, dividing throughout by $\Delta x$,
+\[-\frac{[Aq]_{x+\Delta x} - [Aq]_x}{\Delta x} + \beta P(T_\infty - T) + Ag = 0\]
+and taking the limit $\Delta x \rightarrow 0$, we obtain
+\[-\frac{\dd}{\dd x} (Aq) + \beta P(T_\infty - T) + Ag = 0\tag{1.2.11}\]
+We can relate the heat flux $q$ (W/m\textsuperscript{2}) to the temperature gradient. Such a relation is provided by the \emph{Fourier law}
+\[q(x) = -k \frac{\dd T}{\dd x}\tag{1.2.12}\]
+where $k$ denotes the thermal conductivity [$\mathrm{W/(m\cdot{}^\circ C)}$] of the material. The minus sign on the right side of the equality in the above equation indicates that heat flows from high temperature to low temperature. Equation (1.2.12) is known as a \emph{constitutive relation} because it contains a material property.
+
+Now using the Fourier law (1.2.12) in (1.2.11), we arrive at the heat \emph{conduction equation}
+\[\frac{\dd}{\dd x} \left( kA \frac{\dd T}{\dd x} \right) + \beta P(T_\infty - T) + Ag = 0\tag{1.2.13}\]
+which can also be written as
+\[-\frac{\dd}{\dd x} \left( kA \frac{\dd T}{\dd x} \right) + \beta P(T - T_\infty) = Ag\tag{1.2.14}\]
+Equation (1.2.14) is a linear, (nonhomogeneous) second-order differential equation, which can be solved with known conditions on temperature $T$ or heat $Aq$ (not both) at a boundary
+% Source PDF 18
+\origpage{6}%
+point (e.g., ends of the bar). The known end conditions for the present case (recall the problem description at the start of this example) can be expressed as
+\[T(0) = T_0, \quad \left[ kA \frac{\dd T}{\dd x} + \beta A(T - T_\infty) \right]_{x=L} = 0\tag{1.2.15}\]
+These conditions are called \emph{boundary conditions} because they represent conditions at the boundary points of the bar. The first condition in (1.2.15) is obvious. The second condition represents the balance of heat due to conduction [$kA(\dd T/\dd x)$] and convection [$\beta A(T - T_\infty)$]. The problem described by Eqs. (1.2.14) and (1.2.15) is called, for obvious reasons, a \emph{boundary-value problem}. This completes the mathematical model development of the problem.
+
+Equations (1.2.14) and (1.2.15) can be simplified for various special cases. First let
+\[\theta \equiv T - T_\infty, \quad a \equiv kA (\text{W}\cdot\text{m}/^\circ\text{C}), \quad c \equiv \beta P [\text{W}/(\text{m}\cdot^\circ\text{C})], \quad f \equiv Ag (\text{W}/\text{m})\tag{1.2.16}\]
+so that Eqs. (1.2.14) and (1.2.15) can be written as (note that $a$ and $c$ are always positive in heat transfer problems)
+\[-\frac{\dd}{\dd x} \left( a \frac{\dd \theta}{\dd x} \right) + c\theta = f\tag{1.2.17}\]
+\[\theta(0) = T_0 - T_\infty, \quad \left[ a \frac{\dd \theta}{\dd x} + \beta A\theta \right]_{x=L} = 0\tag{1.2.18}\]
+Now if $a$ and $c$ are constant (e.g., homogeneous bar of constant cross section) and $g = 0$ (no internal heat generation), Eqs. (1.2.17) and (1.2.18) become
+\[-\frac{\dd^2\theta}{\dd x^2} + \frac{c}{a} \theta = 0, \quad \text{where } 0 < x < L\tag{1.2.19}\]
+\[\theta(0) = T_0 - T_\infty \equiv \theta_0, \quad \left[ \frac{\dd \theta}{\dd x} + \frac{\beta}{k} \theta \right]_{x=L} = 0\tag{1.2.20}\]
+The general solution of (1.2.19) ($\theta'' - m^2\theta = 0$) is
+\[\theta(x) = C_1 \cosh mx + C_2 \sinh mx, \quad m = \sqrt{\frac{c}{a}} = \sqrt{\frac{\beta P}{kA}}\tag{1.2.21a}\]
+where $C_1$ and $C_2$ are constants that can be determined using the boundary conditions (1.2.20). Using $\sinh x = (\e^x - \e^{-x})/2$ and $\cosh x = (\e^x + \e^{-x})/2$, we have
+\[C_1 = \theta_0, \quad C_2 = -\theta_0 \left[ \frac{\sinh mL + (\beta/mk) \cosh mL}{\cosh mL + (\beta/mk) \sinh mL} \right]\tag{1.2.21b}\]
+Hence, the solution of Eqs. (1.2.19) and (1.2.20) becomes
+\[\theta(x) = \theta(0) \left[ \frac{\cosh m(L - x) + (\beta/mk) \sinh m(L - x)}{\cosh mL + (\beta/mk) \sinh mL} \right]\tag{1.2.22}\]
+% Source PDF 19
+\origpage{7}%
+\examplehead{1.2.3}{(A Solid Mechanics Problem)}
+
+The last example is concerned with the mathematical formulation of the axial deformation of a bar of variable cross section. The term \emph{bar} is used in solid and structural mechanics to mean a structural element that carries only axial loads (tensile as well as compressive). Practical examples of the problem are provided by the deformation of a slender body under its own weight and by a concrete pier supporting a bridge.
+
+In the case of the concrete pier, it may be treated as a three-dimensional problem. The weight of the bridge as well as the weight of vehicles on the bridge is carried by the piers. The piers at the ends of a bridge take slightly different load than the ones in the interior. In a preliminary design of structures, we often try to obtain the orders-of-magnitude of the significant deformation and stress components in a typical pier rather than determine the detailed three-dimensional deformation and stress fields. With the former in mind, we make several simplifying assumptions to reduce the problem to a one-dimensional problem that allows us to determine the compression and associated stress in a typical pier. First, we know that the significant load taken by a pier is vertical (along the height of the pier). So the axial deformation (compression) and stress will be the significant quantities, and the lateral deformation due to the Poisson effect may be neglected. Second, we wish to consider the static case (as if all of the traffic on the bridge is standing still---like during heavy rush hour) with a magnitude of the axial load to represent the worst case scenario of heaviest traffic as well as snow fall (a quasi-static case may be included by magnifying the static loads). We may also take into account the weight (which is a volume force, called body force) of the pier itself. The governing equations of this simplified problem can be obtained using Newton's second law and a uniaxial stress--strain (constitutive) relation (note the similarity in the derivation of the equations of this solid mechanics problem with the heat transfer problem discussed earlier).
+
+\bookfig{1.2.3}{Axial deformation of a bar.}
+
+Figure 1.2.3 shows an element of length $\Delta x$ with axial forces acting at both ends of the element, where $\sigma_x$ denotes stress (i.e., force per unit area; $\mathrm{N/m}^2$) in the $x$ direction, which is taken positive downward, and $g(x)$ denotes the body force measured per unit volume ($\mathrm{N/m}^3$). Hence, $[A\sigma_x]_x$ is the net tensile force on the volume element at $x$ and $[A\sigma]_{x+\Delta x}$ is the net
+% Source PDF 20
+\origpage{8}%
+tensile force at $x + \Delta x$. Then setting the sum of the forces to zero (i.e., applying Newton's second law in the $x$-direction) yields
+\[-[A\sigma_x]_x + [A\sigma_x]_{x+\Delta x} + gA\Delta x = 0\]
+where $g(x)$ is the body force (i.e., weight of the body). Dividing throughout by $\Delta x$ and taking the limit $\Delta x \rightarrow 0$, we obtain
+\[\frac{\dd}{\dd x}(A\sigma_x) + Ag(x) = 0\tag{1.2.23}\]
+which represents the equilibrium of forces in the $x$-direction.
+
+The stress $\sigma_x$ can be related to the axial displacement using \emph{Hooke's law}
+\[\sigma_x = E\varepsilon_x, \quad \varepsilon_x = \frac{\dd u}{\dd x}\tag{1.2.24}\]
+where $E$ is Young's modulus (N/m\textsuperscript{2}), $u$ denotes the axial displacement (m), and $\varepsilon_x$ is the axial strain (m/m). Again, we see that Eq. (1.2.24) is a constitutive equation. Note that a system can have several constitutive relations, each depending on the phenomenon being studied. The study of heat transfer in a bar (with nonuniform temperature) required us to employ Fourier's law to relate temperature gradient to heat flow, and the study of deformation of the same bar (subjected to axial forces) requires us to use Hooke's law to connect stress to displacement gradient.
+
+Now using Eq. (1.2.24) in Eq. (1.2.23), we arrive at the equilibrium equation in terms of the displacement
+\[\frac{\dd}{\dd x} \left( EA \frac{\dd u}{\dd x} \right) + gA = 0, \quad 0 < x < L\tag{1.2.25}\]
+This second-order equation can be solved using known boundary conditions at $x = 0$ and $x = L$. The boundary conditions of a bar involve specifying either the displacement $u$ or the force $A\sigma_x$ at a boundary point.
+
+The known boundary conditions of the problem at hand are (see Fig.~1.2.3)
+\[u(L) = 0, \quad \left[ EA \frac{\dd u}{\dd x} \right]_{x=0} = -P\tag{1.2.26}\]
+where $P$ is the load carried by the pier (i.e., weight of the bridge and the load it carries divided by the number of piers supporting the bridge). The second boundary condition in (1.2.26) represents the force equilibrium at $x = L$. Equations (1.2.25) and (1.2.26) may not admit an analytical solution when $a = a(x)$, requiring us to seek approximate solutions using numerical methods.
+
+The analytical solution of Eq. (1.2.25) subject to the boundary conditions in (1.2.26) may be found for the simple case in which $a \equiv EA$ and $f \equiv Ag$ are constant (homogeneous and uniform cross-sectional, pier). The general solution of (1.2.25) in this case is given by
+\[u(x) = \frac{1}{a} \left( -\frac{f}{2}x^2 + C_1x + C_2 \right)\tag{1.2.27}\]
+Use of the boundary conditions (1.2.26) give $C_1 = -P$ and $C_2 = fL^2/2 - PL$, and the solution becomes
+\[u(x) = \frac{1}{E} \left[ \frac{g}{2} (L^2 - x^2) + \frac{P}{A} (L - x) \right]\tag{1.2.28}\]
+% Source PDF 21
+\origpage{9}%
+\section{Numerical Simulations}
+
+While the derivation of the governing equations for most problems is not unduly difficult, their solution by exact methods of analysis is often difficult due to geometric and material complexities. In such cases, numerical methods of analysis provide alternative means of finding solutions. By a \emph{numerical simulation} of a process, we mean the solution of the governing equations (or mathematical model) of the process using a numerical method and a computer. Numerical methods typically transform differential equations governing a continuum to a set of algebraic equations of a discrete model of the continuum that are to be solved using computers.
+
+There exist a number of numerical methods, many of which are developed to solve differential equations. In the finite difference approximation of a differential equation, the derivatives in the latter are replaced by difference quotients (or the function is expanded in a Taylor series) that involve the values of the solution at discrete mesh points of the domain. The resulting algebraic equations are solved for the values of the solution at the mesh points after imposing the boundary conditions. These ideas are illustrated with the help of two examples, one for an initial-value problem and another for a boundary-value problem.
+
+In the solution of a differential equation by a classical variational method, the equation is put into an equivalent weighted-integral form and then the approximate solution over the domain is assumed to be a linear combination ($\sum_j c_j \phi_j$) of appropriately chosen approximation functions $\phi_j$ and undetermined coefficients $c_j$. The coefficients $c_j$ are determined such that the integral statement equivalent to the original differential equation is satisfied. Various variational methods, e.g., the Ritz, Galerkin, collocation, and least-squares methods, differ from each other in the choice of the integral form, weight functions, and/or approximation functions. A more detailed discussion of variational methods will be given in Chapter~2. The classical variational methods, which are truly meshless methods, are powerful methods that provide globally continuous solutions but suffer from the disadvantage that the approximation functions for problems with arbitrary domains are difficult to construct (the modern meshless methods seem to provide a way to construct approximation functions for arbitrary domains).
+
+Here we consider two examples of numerical simulations using the finite difference method to give the reader a taste of numerical methods and, in the process, introduce the finite difference method. The examples discussed here are based on the problems introduced in Examples 1.2.1 and 1.2.2. The bar problem of Example~1.2.3 is mathematically the same as the heat transfer problem in Example~1.2.2; therefore, its numerical solution is not discussed here.
+
+\examplehead{1.3.1}{(Pendulum Problem)}
+
+Here we consider the numerical solution of Eq. (1.2.4) governing a simple pendulum. To introduce the finite difference method, we consider the first-order differential equation
+\[\frac{\dd u}{\dd t} = f(t, u)\tag{1.3.1}\]
+% Source PDF 22
+\origpage{10}%
+where $f$ is a known function of the unknown. Equation (1.3.1) must be solved for $t > 0$ subject to the (initial) condition $u(0) = u_0$. We approximate the derivative at $t_i$ by
+\[\left( \frac{\dd u}{\dd t} \right) \bigg|_{t=t_i} \approx \frac{u(t_{i+1}) - u(t_i)}{t_{i+1} - t_i}\tag{1.3.2}\]
+Note that we replaced the derivative at $t = t_i$ by its definition except that we did not take the limit $\Delta t \equiv t_{i+1} - t_i \rightarrow 0$; that is why it is an approximation. For increasingly small values of $\Delta t$, we expect the approximation to have decreasingly small error. Substituting (1.3.2) into (1.3.1) at $t = t_i$, we obtain
+\[u_{i+1} = u_i + \Delta t f(u_i, t_i), \quad u_i = u(t_i), \quad \Delta t = t_{i+1} - t_i\tag{1.3.3}\]
+Equation (1.3.3) can be solved, starting from the known value $u_0$ of $u(t)$ at $t = 0$, for $u_1 = u(t_1) = u(\Delta t)$. This process can be repeated to determine the values of $u$ at times $t = \Delta t, 2\Delta t, \dots, n\Delta t$. This is known as \emph{Euler's explicit scheme} (or first-order Runga--Kutta method), also known as the \emph{forward difference scheme}. Of course there are higher-order finite difference schemes that are more accurate than Euler's scheme, and we will not discuss them as they are outside the scope of this study. Note that we are able to convert the ordinary differential equation (1.3.1) to an algebraic equation (1.3.3) that needs to be evaluated at different times to construct the time history of $u(t)$.
+
+We now apply Euler's explicit scheme to the second-order equation (1.2.4) subjected to the initial conditions (1.2.5). To apply the procedure described above to the equation at hand, we rewrite Eq. (1.2.4) as a pair of coupled (i.e., one cannot be solved without the other) first-order equations
+\[\frac{\dd \theta}{\dd t} = v, \quad \frac{\dd v}{\dd t} = -\lambda^2\theta\tag{1.3.4}\]
+\bookfig{1.3.1}{Analytical and numerical solutions $\theta(t)$ of the simple pendulum.}
+% Source PDF 23
+\origpage{11}%
+where $\lambda^2 = g/\ell$. Applying the scheme of Eq. (1.3.3) to the equations at hand, we obtain
+\[\theta_{i+1} = \theta_i + \Delta t v_i; \quad v_{i+1} = v_i - \Delta t \lambda^2 \theta_i\tag{1.3.5}\]
+The expressions for $\theta_{i+1}$ and $v_{i+1}$ in Eq. (1.3.5) are repeatedly computed using the known solution ($\theta_i$, $v_i$) from the previous time step. At time $t = 0$, we use the known initial values ($\theta_0$, $v_0$). Thus, one needs a computer and a computer language like Fortran or C++ to implement the logic of repeatedly computing $\theta_{i+1}$ and $v_{i+1}$ with the help of Eq. (1.3.5).
+
+The numerical solutions of equation (1.3.5) for three different time steps, $\Delta t = 0.05$, $0.025$, and $0.001$, along with the exact linear solution (1.2.9) (with $\ell = 2.0$, $g = 32.2$, $\theta_0 = \pi/4$, and $v_0 = 0$) are presented in Fig.~1.3.1. The accuracy of the numerical solutions is dependent on the size of the time step; the solution is more accurate with smaller time steps. For large time steps, the solution even diverges from the true solution.
+
+\examplehead{1.3.2}{(Heat Transfer Problem)}
+
+Here we consider the boundary-value problem of Example~1.2.2. The finite difference approximation of a boundary-value problem differs from that of an initial value problem. First we divide the domain $(0, L)$ into a finite set of $N$ intervals of equal length $\Delta x$, as shown in Fig.~1.3.2. The ends of each interval is called a mesh point. Thus, there are $N + 1$ mesh points in the domain. Then we approximate the second-derivative directly using the centered difference scheme where the error is of order $O(\Delta x)^2$
+\[\left( \frac{\dd^2 \theta}{\dd x^2} \right)_{x=x_i} \approx \left( \frac{\theta_{i-1} - 2\theta_i + \theta_{i+1}}{(\Delta x)^2} \right)\tag{1.3.6}\]
+Using the above approximation in Eq. (1.2.19), we obtain
+\[\begin{aligned}
+  -(\theta_{i-1}-2\theta_i+\theta_{i+1})+(m\Delta x)^2\theta_i &=0 \\
+  \text{or}\qquad -\theta_{i-1}+[2+(m\Delta x)^2]\theta_i-\theta_{i+1} &=0
+\end{aligned}\tag{1.3.7}\]
+\bookfig{1.3.2}{Heat transfer in a bar and a typical finite difference mesh.}
+
+Equation (1.3.7) is valid for any mesh point $x = x_i$, $i = 1, 2, \dots, N$, and it contains values of $\theta$ both at $x = x_{i-1}$ and $x = x_{i+1}$. Note that Eq. (1.3.7) is not used at mesh point $x = x_0 = 0$ because the temperature is known there [see Eq. (1.2.20)]. However, use of Eq. (1.3.7) at mesh point $x = x_N = L$ requires the knowledge of the fictitious value $\theta_{N+1}$ (as we see in the sequel,
+% Source PDF 24
+\origpage{12}%
+we never have to deal with such fictitious values in the finite element method). The forward finite difference approximation of the second boundary condition in (1.2.20) at mesh point $x = L$ gives
+\[\frac{\theta_{N+1} - \theta_N}{\Delta x} + \frac{\beta}{k} \theta_N = 0\]
+from which we have
+\[\theta_{N+1} = \left(1 - \frac{\beta \Delta x}{k}\right) \theta_N\tag{1.3.8}\]
+Application of the formula (1.3.7) to mesh points at $x_1, x_2, \dots, x_N$ yields
+\[\begin{aligned} & -\theta_0 + D\theta_1 - \theta_2 = 0 \\ & -\theta_1 + D\theta_2 - \theta_3 = 0 \\ & -\theta_2 + D\theta_3 - \theta_4 = 0 \\ & \cdots\quad\cdots\quad\cdots \\ & -\theta_{N-1} + D\theta_N - \theta_{N+1} = 0 \end{aligned}\tag{1.3.9}\]
+where $D = [2 + (m\Delta x)^2]$; Eq. (1.3.9) consists of $N$ equations in $N$ unknowns, $\theta_1, \theta_2, \dots, \theta_N$.
+
+As a specific example, consider a steel rod of diameter $d = 0.02$ m, length $L = 0.05$ m, and thermal conductivity $k = 50$ W/(m·\textdegree{}C). Suppose that the temperature at the left end is $T_0 = 320$ \textdegree{}C, ambient temperature is $T_\infty = 20$ \textdegree{}C and film conductance (or heat transfer coefficient) $\beta = 100$ W/(m\textsuperscript{2}·\textdegree{}C). For this data, we have
+\[\frac{\beta}{k} = 2, \quad m^2 = \frac{\beta P}{k A} = \frac{\beta(\pi d)}{k(\pi d^2/4)} = 400, \quad \theta_0 = \theta(0) = 300\,^\circ\mathrm C\]
+For a subdivision of four intervals ($N = 4$), we have $\Delta x = 0.0125$ m and $D = 2 + (20 \times 0.0125)^2 = 2.0625$. For this case, there are four equations in four unknowns:
+\[\begin{array}{rrrrcr}
+2.0625\theta_1 & -\theta_2 & & & = & 300 \\
+-\theta_1 & +2.0625\theta_2 & -\theta_3 & & = & 0 \\
+& -\theta_2 & +2.0625\theta_3 & -\theta_4 & = & 0 \\
+& & -\theta_3 & +1.0875\theta_4 & = & 0
+\end{array}\tag{1.3.10}\]
+The above \emph{tridiagonal} system of algebraic equations can be solved using the Gauss elimination method (this is where we need a computer!). The solution is given by
+\[\{\theta\} = \{245.81, 206.98, 181.10, 166.52\}^T\]
+The analytical solution at the same points is
+\[\{\theta\} = \{248.75, 213.13, 190.90, 180.66\}^T\]
+The maximum error is about 7.8 percent. When the number of mesh points is doubled, the maximum error goes down to 4.2 percent, and it is 1 percent when the number of mesh points is increased to 32.

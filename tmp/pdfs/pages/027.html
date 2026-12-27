@@ -1,0 +1,20 @@
+<div data-bbox="677 37 897 51" data-label="Page-Header">CHAPTER 1: INTRODUCTION 15</div>
+<div data-bbox="239 89 797 417" data-label="Image"><img/></div>
+<div data-bbox="308 430 732 447" data-label="Caption">
+<p><b>Figure 1.4.3</b> Determination of the perimeter of a circle.</p>
+</div>
+<div data-bbox="167 477 875 544" data-label="Text">
+<p>that we do not know the formula (<math>P = 2\pi R</math>) for the perimeter (circumference) of a circle. Ancient mathematicians estimated the value of the perimeter of a circle by approximating it by (straight) line segments, whose lengths they were able to measure. The approximate value of the circumference is obtained by summing the lengths of the line segments used to represent it.</p>
+</div>
+<div data-bbox="167 544 875 644" data-label="Text">
+<p>The three basic features of the finite element method in the present case take the following form. First, the division of the perimeter of a circle into a collection of line segments. In theory, we need an infinite number of such line elements to represent the perimeter; otherwise, the value computed will have some error. Second, writing an equation for the quantity of interest (perimeter) over an element (line segment) in this case is exact, as we shall see. Third, assembly of elements amounts to simply adding the element lengths to obtain the total value.</p>
+</div>
+<div data-bbox="167 644 875 711" data-label="Text">
+<p>Although this is a trivial example, it illustrates several (but not all) ideas and steps involved in the finite element analysis of a problem. We outline the steps involved in computing an approximate value of the perimeter of the circle. In doing so, we introduce certain terms that are used in the finite element analysis of any problem.</p>
+</div>
+<div data-bbox="167 720 875 891" data-label="List-Group">
+<ol>
+<li>1. <i>Finite element discretization.</i> First, the domain (i.e., the perimeter of the circle) is represented as a collection of a finite number <math>n</math> of subdomains, namely, line segments [Fig. 1.4.3(b)]. This is called <i>discretization of the domain</i>. Each subdomain (i.e., line segment) is called an <i>element</i>. The collection of elements is called the <i>finite element mesh</i>. The elements are connected to each other at points called <i>nodes</i>. In the present case, we discretize the perimeter into a mesh of five (<math>n = 5</math>) line segments [Fig. 1.4.3(c)]. The line segments can be of different lengths. When all the elements are of the same length, the mesh is said to be <i>uniform</i>; otherwise, it is called a <i>nonuniform mesh</i>.</li>
+<li>2. <i>Element equations.</i> A typical element (i.e., line segment, <math>\Omega_e</math>) is isolated and its required properties, i.e., length, are computed by some appropriate means. Let <math>h_e</math> be the length of element</li>
+</ol>
+</div>
