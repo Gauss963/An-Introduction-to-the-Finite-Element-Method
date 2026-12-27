@@ -1,0 +1,36 @@
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \y/\s in {0/a,-5.55/b}{
+ \begin{scope}[yshift=\y cm]
+ \draw[axis] (0,0)--(6.8,0) node[right] {$x$};
+ \draw[axis] (0,0)--(0,4.1) node[above] {$y$};
+ \node at (3,-.49) {(\s)};
+ \end{scope}}
+\draw[profile,fill=Light] (.72,2.6) ..controls (.7,4.2) and (1.4,3.8).. (3.8,4)
+ ..controls(6.9,4.25) and (6.51,1.38).. (4.54,1.01)
+ ..controls(3.08,.55) and (.75,1.37)..cycle;
+\draw[axis] (4.46,3.06) node[above] {Geometric centroid}--(3.58,2.46);
+\foreach \y in {0,-5.55}{
+ \begin{scope}[yshift=\y cm]
+ \draw[Guide] (2.43,2.46)--(3.58,2.46)--(3.58,1.2);
+ \node[dot] at (3.58,2.46) {};
+ \draw[axis] (0,1.61)--node[above] {$\bar X$} (3.58,1.61);
+ \draw[axis] (2.91,0)--node[right] {$\bar Y$} (2.91,2.46);
+ \end{scope}}
+\begin{scope}[yshift=-5.55cm]
+\foreach \x/\lo/\hi [count=\k] in {.72/2.2/3.15,1.15/1.72/3.72,1.61/1.49/3.85,2.14/1.26/3.85,2.77/1.06/3.89,3.51/.89/3.97,4.26/.89/4,4.82/1.07/3.91,5.48/1.5/3.62,5.87/1.93/3.32,6.12/2.4/2.96}{
+ \coordinate (l\k) at (\x,\lo);\coordinate (h\k) at (\x,\hi);
+ \draw[mesh] (l\k)--(h\k);}
+\draw[profile] (l1) \foreach \k in {2,...,11}{--(l\k)} \foreach \k in {11,...,1}{--(h\k)}--cycle;
+\fill[FieldTeal,opacity=.16] (l8)--(l9)--(h9)--(h8)--cycle;
+\draw[guide] (5.15,2.48) ellipse (.57 and 1.92);
+\node[dot] at (5.14,2.52) {};
+\draw[axis] (0,2.75)--node[pos=.39,above] {$\bar x_e$} (5.14,2.75);
+\draw[axis] (5.14,0)--node[right] {$\bar y_e$} (5.14,2.52);
+\draw[axis] (5.55,3.95) to[bend left=52] (7.65,3.23);
+\draw[profile,fill=FieldTeal!12] (7.65,1.07)--(8.6,1.5)--(8.6,3.62)--(7.65,3.91)--cycle;
+\node at (8.2,4.4) {A typical element};
+\draw[measure] (7.29,1.07)--node[left] {$b_e$} (7.29,3.91);
+\draw[measure] (8.97,1.5)--node[right] {$b_{e+1}$} (8.97,3.62);
+\draw[measure] (7.65,.77)--node[below] {$h_e$} (8.6,.77);
+\end{scope}
+\end{tikzpicture}

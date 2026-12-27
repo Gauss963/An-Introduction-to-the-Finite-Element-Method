@@ -1001,8 +1001,9 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 7.
 ) [4] [5] [6] (figures/fig-1.2.3) [7] [8] [9]
-(figures/fig-1.3.1) [10] (figures/fig-1.3.2) [11]) [12] (part-1.aux)
+(figures/fig-1.3.1) [10] (figures/fig-1.3.2) [11] [12] (figures/fig-1.4.1)
+(figures/fig-1.4.2) [13] (figures/fig-1.4.3) [14] [15]) [16] (part-1.aux)
 Package rerunfilecheck Info: File `part-1.out' has not changed.
-(rerunfilecheck)             Checksum: 7D477665524980427DC408222D230D67;554.
+(rerunfilecheck)             Checksum: 7BFD059433C66C7C7548DCF35B32F8F4;1036.
  )
-Output written on part-1.xdv (12 pages, 404204 bytes).
+Output written on part-1.xdv (16 pages, 561588 bytes).

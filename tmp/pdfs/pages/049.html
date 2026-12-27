@@ -1,0 +1,53 @@
+<div data-bbox="227 38 854 51" data-label="Page-Header">CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS</div>
+<div data-bbox="875 36 900 51" data-label="Page-Header">37</div>
+<div data-bbox="145 71 900 106" data-label="Text">
+<p>the gradient and divergence theorems. In this section, we derive some useful identities for future use.</p>
+</div>
+<div data-bbox="145 117 900 153" data-label="Text">
+<p><b>Integration-by-Parts Formulae.</b> Let <math>u</math>, <math>v</math>, and <math>w</math> be sufficiently differentiable functions of the coordinate <math>x</math>. Then the following integration-by-parts formula holds:</p>
+</div>
+<div data-bbox="276 158 900 244" data-label="Equation-Block">
+<math display="block">\begin{aligned} \int_a^b w \frac{dv}{dx} dx &amp;= \int_a^b w dv = - \int_a^b v dw + [wv]_a^b \\ &amp;= - \int_a^b v \frac{dw}{dx} dx + w(b) v(b) - w(a) v(a) \end{aligned} \quad (2.2.22)</math>
+</div>
+<div data-bbox="145 250 900 285" data-label="Text">
+<p>This identity can easily be established. First, note the following identity from the product rule of differentiation:</p>
+</div>
+<div data-bbox="412 283 632 319" data-label="Equation-Block">
+<math display="block">\frac{d}{dx}(wv) = \frac{dw}{dx} v + w \frac{dv}{dx}</math>
+</div>
+<div data-bbox="145 318 239 335" data-label="Text">
+<p>Therefore,</p>
+</div>
+<div data-bbox="412 340 632 377" data-label="Equation-Block">
+<math display="block">w \frac{dv}{dx} = \frac{d}{dx}(wv) - \frac{dw}{dx} v</math>
+</div>
+<div data-bbox="145 381 809 399" data-label="Text">
+<p>Integrating both sides over the interval <math>(a, b)</math>, we obtain the identity in (2.2.22)</p>
+</div>
+<div data-bbox="318 404 727 536" data-label="Equation-Block">
+<math display="block">\begin{aligned} \int_a^b w \frac{dv}{dx} dx &amp;= \int_a^b \left[ \frac{d}{dx}(wv) - \frac{dw}{dx} v \right] dx \\ &amp;= \int_a^b \frac{d}{dx}(wv) dx - \int_a^b \frac{dw}{dx} v dx \\ &amp;= [wv]_a^b - \int_a^b \frac{dw}{dx} v dx \end{aligned}</math>
+</div>
+<div data-bbox="145 541 396 559" data-label="Text">
+<p>Next, consider the expression</p>
+</div>
+<div data-bbox="297 564 748 606" data-label="Equation-Block">
+<math display="block">\int_a^b w \frac{d^2u}{dx^2} dx = \int_a^b w \frac{d}{dx} \left( \frac{du}{dx} \right) dx = \int_a^b w \frac{dv}{dx} dx</math>
+</div>
+<div data-bbox="145 611 488 635" data-label="Text">
+<p>where <math>v \equiv \frac{du}{dx}</math>. Using (2.2.22), we obtain</p>
+</div>
+<div data-bbox="263 640 900 728" data-label="Equation-Block">
+<math display="block">\begin{aligned} \int_a^b w \frac{d^2u}{dx^2} dx &amp;= - \int_a^b v \frac{dw}{dx} dx + w(b) v(b) - w(a) v(a) \\ &amp;= - \int_a^b \frac{du}{dx} \frac{dw}{dx} dx + w(b) \frac{du}{dx} \Big|_b - w(a) \frac{du}{dx} \Big|_a \end{aligned} \quad (2.2.23a)</math>
+</div>
+<div data-bbox="145 730 169 745" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="263 748 900 791" data-label="Equation-Block">
+<math display="block">- \int_a^b \frac{du}{dx} \frac{dw}{dx} dx = \int_a^b w \frac{d^2u}{dx^2} dx + w(a) \frac{du}{dx} \Big|_a - w(b) \frac{du}{dx} \Big|_b \quad (2.2.23b)</math>
+</div>
+<div data-bbox="145 796 233 813" data-label="Text">
+<p>Similarly,</p>
+</div>
+<div data-bbox="367 818 678 905" data-label="Equation-Block">
+<math display="block">\begin{aligned} \int_a^b v \frac{d^4w}{dx^4} dx &amp;= \int_a^b v \frac{d^2}{dx^2} \frac{d^2w}{dx^2} dx \\ &amp;= \int_a^b v \frac{d^2u}{dx^2} dx \end{aligned}</math>
+</div>

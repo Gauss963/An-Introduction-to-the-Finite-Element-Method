@@ -210,3 +210,65 @@ The above \emph{tridiagonal} system of algebraic equations can be solved using t
 The analytical solution at the same points is
 \[\{\theta\} = \{248.75, 213.13, 190.90, 180.66\}^T\]
 The maximum error is about 7.8 percent. When the number of mesh points is doubled, the maximum error goes down to 4.2 percent, and it is 1 percent when the number of mesh points is increased to 32.
+% Source PDF 25
+\origpage{13}%
+\section{The Finite Element Method}
+
+\subsection{The Basic Idea}
+
+The finite element method is a numerical method like the finite difference method but is more general and powerful in its application to real-world problems that involve complicated physics, geometry, and/or boundary conditions. In the finite element method, a given domain is viewed as a collection of subdomains, and over each subdomain the governing equation is approximated by any of the traditional variational methods. The main reason behind seeking approximate solution on a collection of subdomains is the fact that it is easier to represent a complicated function as a collection of simple polynomials, as can be seen from Fig.~1.4.1. Of course, each individual segment of the solution should fit with its neighbors in the sense that the function and possibly derivatives up to a chosen order are continuous at the connecting points. These ideas will be more clear in the sequel.
+
+\subsection{The Basic Features}
+
+The method is endowed with three distinct features that account for its superiority over other competing methods. First, a geometrically complex domain $\Omega$ of the problem, such as the one in Fig.~1.4.2(a), is represented as a collection of geometrically simple subdomains, called \emph{finite elements} [see Fig.~1.4.2(b)]. Each finite element $\Omega_e$ [Fig.~1.4.2(c)] is viewed as an independent domain by itself. Here the word “domain” refers to the geometric region over which the equations are solved. Second, over each finite element, algebraic equations among the quantities of interest are developed using the governing equations of the problem. Third, the relationships from all elements are assembled (i.e., elements are put back into their original positions of the total domain) as indicated in Fig.~1.4.2(d), using certain interelement relationships. These statements may not make complete sense to the reader until some specific examples to illustrate the features are discussed in the coming pages.
+
+\bookfig{1.4.1}{Piecewise approximation of a function.}
+
+\bookfig{1.4.2}{Representation of a two-dimensional domain by a collection of triangles and quadrilaterals.}
+
+Approximations enter engineering analyses at several stages. The division of the whole domain into finite elements may not be exact (i.e., the assemblage of elements, $\Omega_h$, does not match the original domain $\Omega$), introducing error in the domain being modeled. The second stage is when element equations are derived. Typically, the dependent unknowns ($u$) of the problem are approximated using the basic idea that any continuous function can be
+% Source PDF 26
+\origpage{14}%
+represented by a linear combination of known functions $\phi_i$ and undetermined coefficients $c_i$ ($u \approx u_h = \sum c_i \phi_i$). Algebraic relations among the undetermined coefficients $c_j$ are obtained by satisfying the governing equations, in a weighted-integral sense, over each element. The approximation functions $\phi_i$ are often taken to be polynomials, and they are derived using concepts from interpolation theory. Therefore, they are termed \emph{interpolation functions}. Thus, approximation errors in the second stage are introduced both in representing the solution $u$ as well as in evaluating the integrals. Finally, errors are introduced in solving the assembled system of equations. Obviously, some of the errors discussed above can be zero. When all the errors are zero, we obtain the exact solution of the problem (which is not the case in most problems).
+
+Next, the basic ideas and some terminology of the finite element method are introduced via several simple examples. The reader should try to understand the basic features rather than to question the use of an approximation method to solve such a simple problem (which can possibly be solved exactly without using the finite element method).
+
+\examplehead{1.4.1}{(Approximation of the Perimeter of a Circle)}
+
+\bookfig{1.4.3}{Determination of the perimeter of a circle.}
+
+This discussion is an expansion of an article written by the author in 1978 for a student magazine at the University of Oklahoma (Reddy, 1978). Consider the problem of determining the perimeter (quantity of interest) of a circle of radius $R$ [see Fig.~1.4.3(a)]. We \emph{pretend}
+% Source PDF 27
+\origpage{15}%
+that we do not know the formula ($P = 2\pi R$) for the perimeter (circumference) of a circle. Ancient mathematicians estimated the value of the perimeter of a circle by approximating it by (straight) line segments, whose lengths they were able to measure. The approximate value of the circumference is obtained by summing the lengths of the line segments used to represent it.
+
+The three basic features of the finite element method in the present case take the following form. First, the division of the perimeter of a circle into a collection of line segments. In theory, we need an infinite number of such line elements to represent the perimeter; otherwise, the value computed will have some error. Second, writing an equation for the quantity of interest (perimeter) over an element (line segment) in this case is exact, as we shall see. Third, assembly of elements amounts to simply adding the element lengths to obtain the total value.
+
+Although this is a trivial example, it illustrates several (but not all) ideas and steps involved in the finite element analysis of a problem. We outline the steps involved in computing an approximate value of the perimeter of the circle. In doing so, we introduce certain terms that are used in the finite element analysis of any problem.
+\begin{enumerate}
+\item \emph{Finite element discretization.} First, the domain (i.e., the perimeter of the circle) is represented as a collection of a finite number $n$ of subdomains, namely, line segments [Fig.~1.4.3(b)]. This is called \emph{discretization of the domain}. Each subdomain (i.e., line segment) is called an \emph{element}. The collection of elements is called the \emph{finite element mesh}. The elements are connected to each other at points called \emph{nodes}. In the present case, we discretize the perimeter into a mesh of five ($n = 5$) line segments [Fig.~1.4.3(c)]. The line segments can be of different lengths. When all the elements are of the same length, the mesh is said to be \emph{uniform}; otherwise, it is called a \emph{nonuniform mesh}.
+
+\item \emph{Element equations.} A typical element (i.e., line segment, $\Omega_e$) is isolated and its required properties, i.e., length, are computed by some appropriate means. Let $h_e$ be the length of element
+
+% Source PDF 28
+\origpage{16}%
+$\Omega_e$ in the mesh. For a typical element $\Omega_e$, $h_e$ is given by [see Fig.~1.4.3(d)]
+\[h_e = 2R \sin \frac{1}{2} \theta_e\tag{1.4.1}\]
+where $R$ is the radius of the circle and $\theta_e < \pi$ is the angle subtended by the line segment. The above equations are called \emph{element equations}. Ancient mathematicians most likely made measurements, rather than using Eq. (1.4.1), to find $h_e$ (they did not know $\pi$).
+
+\item \emph{Assembly of element equations and solution.} The approximate value of the perimeter of the circle is obtained by putting together the element properties in a meaningful way; this process is called the \emph{assembly} of the element equations. It is based, in the present case, on the simple idea that the total perimeter of the polygon $\Omega_h$ (assembly of elements) is equal to the sum of the lengths of individual elements:
+\[P_h = \sum_{e=1}^n h_e\tag{1.4.2}\]
+Then $P_h$ represents an approximation to the actual perimeter, $P$. If the mesh is uniform, or $h_e$ is the same for each of the elements in the mesh, then $\theta_e = 2\pi/n$, and we have
+\[P_h = n \left( 2R \sin \frac{\pi}{n} \right)\tag{1.4.3}\]
+\item \emph{Convergence and error estimate.} For this simple problem, we know the exact solution: $P = 2\pi R$. We can estimate the error in the approximation and show that the approximate solution $P_h$ converges to the exact value $P$ in the limit as $n \rightarrow \infty$. Consider a typical element $\Omega_e$. The error in the approximation is equal to the difference between the length of the sector and that of the line segment [see Fig.~1.4.3(d)]
+\[E_e = |S_e - h_e|\tag{1.4.4}\]
+where $S_e = R\theta_e$ is the length of the sector. Thus, the error estimate for an element in the mesh is given by
+\[E_e = R \left( \frac{2\pi}{n} - 2 \sin \frac{\pi}{n} \right)\tag{1.4.5}\]
+The total error (called \emph{global error}) is given by multiplying $E_e$ by $n$:
+\[E = n E_e = 2R \left( \pi - n \sin \frac{\pi}{n} \right) = 2\pi R - P_h = P - P_h\tag{1.4.6}\]
+We now show that $E$ goes to zero as $n \rightarrow \infty$. Letting $x = 1/n$, we have
+\[P_h = 2R n \sin \frac{\pi}{n} = 2R \frac{\sin \pi x}{x}\]
+and
+\[\lim_{n \rightarrow \infty} P_h = \lim_{x \rightarrow 0} \left( 2R \frac{\sin \pi x}{x} \right) = \lim_{x \rightarrow 0} \left( 2\pi R \frac{\cos \pi x}{1} \right) = 2\pi R\tag{1.4.7}\]
+Hence, $E_h$ goes to zero as $n \rightarrow \infty$. This completes the proof of convergence.
+\end{enumerate}

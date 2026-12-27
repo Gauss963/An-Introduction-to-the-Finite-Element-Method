@@ -31,7 +31,7 @@
 \foreach \p/\q/\r in {a/b/82,b/c/-9,c/d/-125,d/a/147}{
  \foreach \t in {0,.2,...,1} \draw[load] ($(\p)!\t!(\q)$)--++(\r:.58);
  \draw[Guide] ($(\p)+(\r:.58)$)--($(\q)+(\r:.58)$);}
-\draw[Guide] (-1.42,.24)--(-2,-.55) node[below] {Inter-element flux};
+\draw[Guide] (-1.42,.24)--(-2.55,-.55) node[below] {Inter-element flux};
 \end{scope}
 \begin{scope}[shift={(7.45,-5.32)}]
 \draw[guide] \boundary;
