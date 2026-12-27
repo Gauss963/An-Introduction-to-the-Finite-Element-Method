@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small]
+\draw[axis] (0,0)--(3.17,0) node[right] {$x$};
+\draw[axis] (0,0)--(0,3) node[above] {$y$};
+\draw[load] (0,0)--(1.12,0) node[below] {$\hat{\mathbf e}_x$};
+\draw[load] (0,0)--(0,1.12) node[left] {$\hat{\mathbf e}_y$};
+\draw[profile,fill=Light] (3.47,4.15)..controls(4.54,4.95) and (6.65,5.72)..(7.2,4.1)
+ ..controls(8.18,1.43) and (6.46,.45)..(5.28,.41)
+ ..controls(3.26,.18) and (2.06,2.97)..cycle;
+\draw[FieldTeal,Stealth-Stealth] (3.36,4.26)..controls(1.54,2.45) and (3.55,-1.38)..(6.6,.63);
+\draw[Guide] (2.68,2.92)--(2.38,3.52) node[left] {$\Gamma_1$} (4.91,4.9)--(5.14,5.35) node[above] {$\Gamma_2$};
+\coordinate (P) at (7.27,3.89);
+\draw[axis,dashed] (P)--++(1.5,0) node[right] {$n_x$};
+\draw[axis,dashed] (P)--++(0,1.2) node[above] {$n_y$};
+\draw[load] (P)--++(19:1.62) node[right] {$\hat{\mathbf n}$};
+\draw[Guide] (7.04,4.45)--(7.04,3.29) node[midway,left] {$\dd y$}--(7.45,3.29);
+\draw[Guide] (7.25,3.29)--(6.99,2.88) node[below] {$\dd x$};
+\node at (5.12,2.66) {$\Omega$};
+\node at (10.56,3.14) {$\Gamma=\Gamma_1\cup\Gamma_2$};
+\node at (10.56,1.97) {$n_x=\hat{\mathbf e}_x\cdot\hat{\mathbf n},\quad n_y=\hat{\mathbf e}_y\cdot\hat{\mathbf n}$};
+\end{tikzpicture}

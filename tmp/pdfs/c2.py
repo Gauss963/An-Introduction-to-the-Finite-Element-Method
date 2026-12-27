@@ -89,3 +89,52 @@ line(578,r'''\[\begin{aligned}
  &\hspace{12em} -(A\sigma_{xx}-P)\big|_{x=L}\delta u(L)\biggr\}\dd t
 \end{aligned}\tag{2.3.66}\]''')
 edit(69,(r'E \epsilon_{xx}',r'E \varepsilon_{xx}'))
+edit(65,(r'\nu_{23}+\nu_{21}\nu_{13}}{E_1 E_2',r'\nu_{23}+\nu_{21}\nu_{13}}{E_1 E_3'))
+block(611,630,lambda s:r'''\begin{table}[htbp]
+\centering\small
+\tabcap{2.4.1}{'''+s.splitlines()[0].split('} ',1)[1]+'}\n'+s.splitlines()[1]+r'''
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xc>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Field & Primary variable $u$ & \shortstack{Coefficient*\\$a$} & Source term $f$ & \shortstack{Secondary\\variable $Q_0$}\\
+\midrule
+'''+ '\n'.join(v.replace('p^4','D^4') for v in s.splitlines() if v[0:1].isdigit()) +r'''
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\footnotesize
+'''+s.splitlines()[-1]+'\n'+r'\end{table}')
+edit(72,(r'\delta I \equiv \int',r'\delta I \equiv \delta\int'))
+block(650,657,r'''\[\begin{aligned}
+\textit{Petrov--Galerkin method:}\quad & w_i=\psi_i\ne\phi_i\\
+\textit{Galerkin’s method:}\quad & w_i=\phi_i\\
+\textit{Least squares method:}\quad & w_i=\frac{\dd}{\dd x}\left(a(x)\frac{\dd\phi_i}{\dd x}\right)\\
+\textit{Collocation method:}\quad & w_i=\delta(x-x_i)
+\end{aligned}\tag{2.4.7}\]''')
+edit(73,(r'- w f \right] \dd x \right\}',r'\right] - w f \right\}\dd x'))
+edit(74,(r'-adu/',r'-a\dd u/'),(r'\cos i$',r'\text{cosine}$'))
+edit(75,('_{x=0}^L','_{x=0}'))
+edit(77,(r'= \delta \int_0^L a \left',r'= \delta \int_0^L \frac{a}{2} \left'))
+line(767,lambda s:s.replace(r'\[\text',r'\[\begin{aligned}\text').replace('0 =','0 &=').replace('+ w(L)',r'\\ &\quad + w(L)').replace(r'\tag',r'\end{aligned}\tag'))
+edit(71,(r'\renewcommand{\arraystretch}{1.22}',r'\par\renewcommand{\arraystretch}{1.26}'),(r'\begin{tabularx}',r'\noindent\begin{tabularx}'))
+for i in [70,75]:edit(i,('adu/',r'a\dd u/'))
+edit(79,(r'\[l(u)',r'\[I(u)'))
+line(791,lambda s:s.replace(r'+ \left[ v',r'\\&\quad+ \left[ v'))
+line(797,lambda s:s.replace(r'\[w(0)',r'\[\begin{gathered}w(0)').replace(r'\quad \left( b',r'\\ \left( b').replace(r'\tag',r'\end{gathered}\tag'))
+line(822,lambda s:s.replace(r'\int_0^L \left[',r'\int_0^L v_1 \left\{').replace(r'q \right]',r'q \right\}'))
+line(823,lambda s:s.replace(r'\dd x - ',r'\dd x \\&\quad - ').replace(r'\\ &\quad + v_1',r'+v_1'))
+line(845,lambda s:s.replace(r'\[0 =',r'\[\begin{aligned}0 &=').replace('- v_1(L)',r'\\&\quad- v_1(L)').replace(r'\tag',r'\end{aligned}\tag'))
+edit(82,(r'\phi_i',r'\phi_x'),('w_{-x}','w_{,x}'),('\\quad (2.4.33b)\n \\end{aligned}',r'\end{aligned}\tag{2.4.33b}'))
+edit(83,(r'\[I((v_1',r'\[l((v_1'))
+edit(84,(r'\ell(',r'l('))
+line(890,lambda s:s.replace(r'\[0 =',r'\[\begin{aligned}0 &=').replace(r'- \int_{\Gamma_1}',r'\\&\quad - \oint_{\Gamma}').replace(r'\tag',r'\end{aligned}\tag'))
+line(892,r'''{\small\[\begin{alignedat}{2}
+\Gamma_1 &= \text{AB}\colon n_x=-1,\ n_y=0; &\quad &\text{heat flux is specified } q=\hat q(y)\\
+\Gamma_2 &= \text{BC}\colon n_x=0,\ n_y=-1; &&\text{temperature is specified } T=T_0(x)\\
+\Gamma_3 &= \text{CD}\colon n_x=1,\ n_y=0; &&\text{boundary exposed to ambient temperature } T_\infty\\
+ & &&\text{(convection) } k\frac{\partial T}{\partial n}+\beta(T-T_\infty)=0\\
+\Gamma_4 &= \text{DEFGHA}\colon &&\text{insulated boundary } \frac{\partial T}{\partial n}=0
+\end{alignedat}\tag{2.4.49}\]}''')
+edit(85,(r'\quad (2.4.50) \end{aligned}',r'\end{aligned}\tag{2.4.50}'))
+edit(86,('l(T) =','I(T) ='))
+edit(87,('[K][c]',r'[K]\{c\}'),(r'\mathbf{K}c',r'\mathbf{K}\mathbf{c}'))
