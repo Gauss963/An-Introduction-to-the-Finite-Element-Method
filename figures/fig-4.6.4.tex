@@ -1,0 +1,51 @@
+\begin{tikzpicture}[font=\footnotesize,pinpt/.style={circle,draw=Ink,fill=white,inner sep=2.4pt},
+ rod/.style={BodyBlue,line width=2.5pt},cut/.style={FieldTeal,semithick},
+ elem/.style={BodyBlue,circle,draw,inner sep=1.7pt},innerforce/.style={FieldTeal,thick,dashed,-Stealth}]
+\draw[rod] (0,0)--(3.55,0)--(3.55,3.55)--cycle;
+\draw[cut] (.4,1.58) node[above] {A}--(1.3,-1.24) node[below] {A};
+\draw[cut] (2.21,-.53) node[below] {B}--(4.32,1.58) node[right] {B};
+\draw[cut] (1.79,3.23) node[left] {C}--(4.82,2.46) node[right] {C};
+\node[elem] at (1.78,-.44) {1};
+\node[elem] at (3.16,1.5) {2};
+\node[elem] at (1.38,1.99) {3};
+\draw[axis] (1.51,0) arc(0:45:1.51) node[midway,right] {$\theta_3=45^\circ$};
+\foreach \pos/\n/\l in {(0,0)/1/above left,(3.55,0)/2/above right,(3.55,3.55)/3/above right}
+  \node[pinpt,label=\l:\n] at \pos {};
+\draw[load] (-1.57,0) node[above] {$F_{1x}$}--(-.13,0);
+\draw[load] (0,-1.43) node[right] {$F_{1y}$}--(0,-.13);
+\draw[load] (3.55,-1.43) node[right] {$F_{2y}$}--(3.55,-.13);
+\draw[load] (3.68,0)--(5.03,0) node[right] {$F_{2x}$};
+\draw[load] (3.55,5) node[above] {$2P$}--(3.55,3.68);
+\draw[load] (3.68,3.55)--(5.03,3.55) node[right] {$P$};
+\begin{scope}[shift={(8.54,1.95)}]
+ \node[above left] at (.44,1.19) {Section AA};
+ \draw[rod] (2.26,0)--(0,0)--(1.61,1.61);
+ \draw[innerforce] (1.61,1.61)--(3.03,3.03) node[above] {$R$};
+ \draw[innerforce] (2.26,0)--(4.15,0) node[right] {$H$};
+ \draw[axis] (1.28,0) arc(0:45:1.28) node[midway,right] {$\theta_3=45^\circ$};
+ \draw[load] (-1.57,0) node[below] {$F_{1x}$}--(0,0);
+ \draw[load] (0,-1.53) node[right] {$F_{1y}$}--(0,0);
+ \node[pinpt,label=above:1] at (0,0) {};
+\end{scope}
+\begin{scope}[shift={(11.08,-3.83)}]
+ \node[left] at (-.6,1.58) {Section BB};
+ \draw[rod] (-1.7,0)--(0,0)--(0,1.62);
+ \draw[innerforce] (-1.7,0)--(-3.45,0) node[left] {$H$};
+ \draw[innerforce] (0,1.62)--(0,3.22) node[right] {$Q$};
+ \draw[load] (0,-1.47) node[below] {$F_{2y}$}--(0,0);
+ \draw[load] (0,0)--(1.58,0) node[right] {$F_{2x}$};
+ \draw[axis] (1.19,0) arc(0:90:1.19) node[midway,above right] {$\theta_2=45^\circ$};
+ \node[pinpt,label=above right:2] at (0,0) {};
+\end{scope}
+\begin{scope}[shift={(3.55,-3.83)}]
+ \node[left] at (-.67,.36) {Section CC};
+ \draw[rod] (-1.27,-1.27)--(0,0)--(0,-1.08);
+ \draw[innerforce] (0,-1.08)--(0,-2.84) node[below] {$Q$};
+ \draw[innerforce] (-1.27,-1.27)--(-2.54,-2.54) node[below left] {$R$};
+ \draw[load] (0,1.54) node[above] {$2P$}--(0,0);
+ \draw[load] (0,0)--(1.51,0) node[right] {$P$};
+ \draw[axis] (225:1.34) arc(225:270:1.34);
+ \node at (-1.02,-2.17) {$\theta_3=45^\circ$};
+ \node[pinpt,label=above right:3] at (0,0) {};
+\end{scope}
+\end{tikzpicture}

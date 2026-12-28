@@ -19,7 +19,9 @@ def pairs(c,first,last,width=685,cols=1,out='compare.png'):
    if rect[3]-rect[1]<3:continue
    z=width/473
    pix=page.get_pixmap(clip=rect,matrix=fitz.Matrix(z,z))
-   clips.append(Image.frombytes('RGB',(pix.width,pix.height),pix.samples))
+   im=Image.frombytes('RGB',(pix.width,pix.height),pix.samples)
+   box=im.convert('L').point(lambda n:255 if n<216 else 0).getbbox()
+   if box:clips.append(im.crop((0,max(0,box[1]-6),im.width,min(im.height,box[3]+6))))
   old=old.crop((int(.01*old.width),44,int(.99*old.width),old.height));old=old.resize((width,int(old.height*width/old.width)))
   im=Image.new('RGB',(width*2+10,max(old.height,sum(v.height for v in clips)+8)),'white');im.paste(old)
   off=0

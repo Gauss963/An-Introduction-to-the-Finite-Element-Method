@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small]
+\foreach \a/\b in {0/-.8,9.62/10.42}{
+ \path[support] (\a,-1.14) rectangle (\b,1.14);
+ \draw[Ink,very thick] (\a,-1.14)--(\a,1.14);}
+\draw[profile,fill=Light] (0,-.61) rectangle (3.72,.61) node[midway]{Aluminum};
+\draw[profile,fill=Light] (3.72,-.33) rectangle (6.2,.33) node[midway]{Aluminum};
+\draw[FieldTeal,fill=FieldTeal!10,thick] (6.2,-.33) rectangle (7.44,.33) node[midway]{Steel};
+\draw[Guide] (1.15,.61)--(.94,.97) node[above right] {$d=4$ in.};
+\draw[Guide] (6.91,.33)--(6.66,.98) node[above left] {$d=2$ in.};
+\foreach \s in {-1,1}\draw[load] (4.84,.56*\s) node[right]{100 kips}--++(-1.12,0);
+\foreach \a in {3.72,6.2,7.44} \draw[Guide] (\a,-.73)--(\a,-1.26);
+\foreach \a/\b/\d in {0/3.72/12,3.72/6.2/8,6.2/7.44/4}
+ \draw[measure] (\a,-1.05)--(\b,-1.05) node[midway,below]{\d\ in.};
+\draw[Ink,thick] (7.44,0)--(7.8,0)--(7.92,.32)--(8.16,-.32)--(8.40,.32)--(8.64,-.32)--(8.88,.32)--(9.12,-.32)--(9.24,0)--(9.62,0);
+\draw[Guide] (8.64,-.32)--(8.45,-1.22) node[below right=-2pt]{$k=10^{10}$ lb/in.};
+\node at (4.8,-2.15){Steel, $E_s=30\times10^6$ psi,\qquad Aluminum, $E_a=10\times10^6$ psi};
+\end{tikzpicture}

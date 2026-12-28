@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \a/\b/\c/\i in {0/1.19/ForceRed/1,1.19/4.03/FieldTeal/2,4.03/6.07/BodyBlue/3}{
+ \draw[draw=\c,fill=\c!12] (\a,0) rectangle (\b,4.8);
+ \draw[measure] (\a,5.24)--(\b,5.24) node[midway,above] {$h_\i$};
+ \draw[\c] ({.5*(\a+\b)},.23)--++(-.22,-.61) node[below] {$k_\i$};
+}
+\foreach \x in {0,1.19,4.03,6.07}\draw[Guide] (\x,4.86)--(\x,5.51);
+\node[left=3pt,align=left] at (0,3.19) {$T_\infty^L=100^\circ$C\\$\beta_L=10$ W/(m$^2\cdot{}^\circ$C)};
+\node[right=3pt,align=left] at (6.07,2.61) {Air at temperature, $T_\infty^R=35^\circ$C\\
+ Film coefficient, $\beta_R=15$ W/(m$^2\cdot{}^\circ$C)\\[6pt]
+ $k_1=50$ W/(m$\cdot{}^\circ$C)\\$k_2=30$ W/(m$\cdot{}^\circ$C)\\$k_3=70$ W/(m$\cdot{}^\circ$C)\\[6pt]
+ $h_1=50$ mm\\$h_2=35$ mm\\$h_3=25$ mm};
+\end{tikzpicture}

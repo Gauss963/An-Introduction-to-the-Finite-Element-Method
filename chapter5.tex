@@ -1,0 +1,169 @@
+% Source PDF 244
+\chapter{Beams and Frames}
+\origpage{233}%
+\section{Introduction}
+
+Here we consider the finite element formulation of the one-dimensional fourth-order differential equation that arises in the Euler--Bernoulli beam theory and the pair of one-dimensional second-order equations associated with the Timoshenko beam theory. The superposition of the beam and bar elements give rise to frame elements that can be used to analyze plane frame structures. The formulations of a fourth-order equation as well as coupled second-order equations (see Problems 3.1 and 3.3) involve the same steps as described in Section~3.2 for a second-order equation, but the mathematical details are somewhat different, especially in the finite element formulation of the equations.
+
+\section{Euler--Bernoulli Beam Element}
+
+\subsection{Governing Equation}
+
+In the Euler--Bernoulli beam theory, it is assumed that plane cross sections perpendicular to the axis of the beam remain plane and perpendicular to the axis after deformation. In this theory, the transverse deflection $w$ of the beam is governed by the fourth-order differential equation
+\[\frac{\dd^2}{\dd x^2} \left( EI \frac{\dd^2 w}{\dd x^2} \right) + c_f w = q(x) \quad \text{for } 0 < x < L\tag{5.2.1}\]
+where $EI = E(x)I(x)$, $c_f = c_f(x)$, $q = q(x)$ are given functions of $x$ (i.e., data), and $w$ is the dependent variable; $E$ denotes the modulus of elasticity, $I$ the second moment of area about the $y$ axis of the beam, $q$ is the distributed transverse load, $c_f$ the elastic foundation modulus (if any), and $w$ is the transverse deflection of the beam. The sign convention used in the derivation of (5.2.1) is shown in Fig.~5.2.1. In addition to satisfying the differential equation (5.2.1), $w$ must also satisfy appropriate boundary conditions; since the equation is of fourth order, four boundary conditions are needed to solve it. The weak formulation of the equation will provide the form of these four boundary conditions. A step-by-step procedure for the finite element analysis of (5.2.1) is presented next (see Example~2.4.2).
+% Source PDF 245
+\origpage{234}%
+\bookfig{5.2.1}{(a) Typical beam with distributed load $q(x)$ and point force $F_0$ and moment $M_0$. (b) The shear force-bending moment-deflection relations and the sign convention.}
+
+\subsection{Discretization of the Domain}
+
+The domain $\Omega_e = (x_a, x_b) = (x_e, x_{e+1})$ of the straight beam [see Fig.~5.2.2(a)] is divided into a set of $N$ line elements, each element having at least the two end nodes [see Fig.~5.2.2(b)]. Although the element is geometrically the same as that used for bars, the number and form of the primary and secondary unknowns at each node are dictated by the variational formulation of the differential equation (5.2.1). In most practical problems, the discretization of a given structure into a minimum number of elements is often dictated by the geometry, loading, and material properties.
+
+\subsection{Derivation of Element Equations}
+
+We isolate a typical element $\Omega_e = (x_e, x_{e+1})$ [see Fig.~5.2.2(b)] and construct the weak form of (5.2.1) over the element. The variational formulation provides the primary and secondary variables of the problem. Then suitable approximations for the primary variables are selected, interpolation functions are developed, and the element equations are derived.
+
+\bookfig{5.2.2}{(a) Geometry and loads on a beam. (b) Finite element discretization. (c) Generalized displacements and generalized forces on a typical element.}
+
+\textbf{Weak Form.} The weak forms of problems in solid mechanics can be developed either from the principle of virtual work (i.e., the principle of virtual displacements or virtual forces) or from the governing differential equations. Here we start with a given differential equation and use the three-step procedure to obtain the weak form. Following the three-step procedure
+% Source PDF 246
+\origpage{235}%
+illustrated in Chapter~2 (see Example~2.4.2) and revisited in Section~3.2.3, we write
+\[\begin{aligned}
+ 0 &= \int_{x_e}^{x_{e+1}} v \left[ \frac{\dd^2}{\dd x^2} \left( EI \frac{\dd^2 w}{\dd x^2} \right) + c_f w - q \right] \dd x \\
+ &= \int_{x_e}^{x_{e+1}} \left[ -\frac{\dd v}{\dd x} \frac{\dd}{\dd x} \left( EI \frac{\dd^2 w}{\dd x^2} \right) + c_f v w - v q \right] \dd x + \left[ v \frac{\dd}{\dd x} \left( EI \frac{\dd^2 w}{\dd x^2} \right) \right]_{x_e}^{x_{e+1}} \\
+ &= \int_{x_e}^{x_{e+1}} \left( EI \frac{\dd^2 v}{\dd x^2} \frac{\dd^2 w}{\dd x^2} + c_f v w - v q \right) \dd x + \left[ v \frac{\dd}{\dd x} \left( EI \frac{\dd^2 w}{\dd x^2} \right) - \frac{\dd v}{\dd x} EI \frac{\dd^2 w}{\dd x^2} \right]_{x_e}^{x_{e+1}}
+ \end{aligned} \tag{5.2.2}\]
+where $v(x)$ is a weight function that is twice differentiable with respect to $x$. Note that, in the present case, the first term of the equation is integrated twice by parts, to yield two differentiations to the weight function $v$ while retaining two derivatives of the dependent variable, $w$; the result is that the differentiation is distributed equally between the weight function $v$ and the dependent variable $w$. Because of the two integration by parts, there appear two boundary expressions (see Example~2.4.2), which are to be evaluated at the two boundary points
+% Source PDF 247
+\origpage{236}%
+$x = x_a = x_e$ and $x = x_b = x_{e+1}$. Examination of the boundary terms indicates that the essential boundary conditions involve the specification of the deflection $w$ and slope $\dd w/\dd x$, and the natural boundary conditions involve the specification of the bending moment $EI \dd^2w/\dd x^2$ and shear force $(\dd/\dd x)(EI \dd^2w/\dd x^2)$ at the endpoints of the element. Thus, there are two essential boundary conditions and two natural boundary conditions; therefore, we must identify $w$ and $\dd w/\dd x$ as the primary variables at each node (so that the essential boundary conditions are included in the interpolation). The natural boundary conditions always remain in the weak form and end up on the right-hand side, $\{F^e\}$, of the matrix equation.
+
+\bookfig{5.2.3}{Deformation of a beam element.}
+
+We introduce the following notation for the secondary variables that is consistent with the sign convention in Fig.~5.2.1(b) ($\theta = -\dd w/\dd x$; see Fig.~5.2.3):
+\[\begin{aligned} Q_1^e &\equiv \left[ \frac{\dd}{\dd x} \left( EI \frac{\dd^2w}{\dd x^2} \right) \right] \Big|_{x_e} = -V(x_e) \\ Q_2^e &\equiv \left( EI \frac{\dd^2w}{\dd x^2} \right) \Big|_{x_e} = -M(x_e) \\ Q_3^e &\equiv - \left[ \frac{\dd}{\dd x} \left( EI \frac{\dd^2w}{\dd x^2} \right) \right] \Big|_{x_{e-1}} = V(x_{e+1}) \\ Q_4^e &\equiv - \left( EI \frac{\dd^2w}{\dd x^2} \right) \Big|_{x_{e-1}} = M(x_{e+1}) \end{aligned}\tag{5.2.3}\]
+where $Q_1^e$ and $Q_3^e$ denote the shear forces, and $Q_2^e$ and $Q_4^e$ denote the bending moments [see Fig.~5.2.2c]. The set $\{Q_1^e, Q_2^e, Q_3^e, Q_4^e\}$ is often referred to as the \emph{generalized forces}. The corresponding displacements and rotations are called the \emph{generalized displacements}.
+
+With the notation in (5.2.3), the weak form (5.2.2) can be expressed as
+\[\begin{aligned} 0 &= \int_{x_e}^{x_{e+1}} \left( EI \frac{\dd^2v}{\dd x^2} \frac{\dd^2w}{\dd x^2} + c_f vw - vq \right) \dd x \\ &\quad - v(x_e) Q_1^e - \left( -\frac{\dd v}{\dd x} \right) \Big|_{x_e} Q_2^e - v(x_{e+1}) Q_3^e - \left( -\frac{\dd v}{\dd x} \right) \Big|_{x_{e+1}} Q_4^e \\ &\equiv B(v, w) - l(v) \end{aligned}\tag{5.2.4}\]
+% Source PDF 248
+\origpage{237}%
+We can identify the bilinear and linear forms of the problem as
+\[\begin{aligned} B(v, w) &= \int_{x_e}^{x_{e+1}} \left( EI \frac{\dd^2 v}{\dd x^2} \frac{\dd^2 w}{\dd x^2} + c_f v w \right) \dd x \\ l(v) &= \int_{x_e}^{x_{e+1}} v q \dd x + v(x_e) Q_1^e + \left( -\frac{\dd v}{\dd x} \right) \Big|_{x_e} Q_2^e \\ &\quad + v(x_{e+1}) Q_3^e + \left( -\frac{\dd v}{\dd x} \right) \Big|_{x_{e+1}} Q_4^e \end{aligned}\tag{5.2.5}\]
+Equation (5.2.4) is a statement of the principle of virtual displacements (where $v$ denotes virtual displacement $\delta w$) for the Euler--Bernoulli beam theory. The quadratic functional, known as the \emph{total potential energy} of the isolated beam element, is given by [see Eq. (2.4.31)]
+\[\begin{aligned} \Pi_e(w) &= \int_{x_e}^{x_{e+1}} \left[ \frac{EI}{2} \left( \frac{\dd^2 w}{\dd x^2} \right)^2 + \frac{1}{2} c_f w^2 - w q \right] \dd x - w(x_e) Q_1^e - w(x_{e+1}) Q_3^e \\ &\quad - \left( -\frac{\dd w}{\dd x} \right) \Big|_{x_e} Q_2^e - \left( -\frac{\dd w}{\dd x} \right) \Big|_{x_{e+1}} Q_4^e \end{aligned}\tag{5.2.6}\]
+The first term in the square brackets represents the elastic strain energy due to bending, the second is the strain energy stored in the elastic foundation, and the third is the work done by the distributed load; the remaining terms account for the work done by the generalized forces $Q_i^e$ in moving through the respective generalized displacements of the element. Conversely, we may go from the total potential energy functional (5.2.6) to the weak form (5.2.4) by using the principle of minimum potential energy, $\delta \Pi^e = 0$.
+
+\textbf{Interpolation Functions.} The variational form (5.2.4) requires that the interpolation functions of an element be continuous with nonzero derivatives up to order two. The approximation $w_h^e(x)$ of $w(x)$ over a finite element should be such that it is twice differentiable and satisfies the interpolation properties, i.e., satisfies the following essential “boundary conditions” of the element [see Fig.~5.2.2(c)]:
+\[w_h^e(x_e) = w_1^e, \quad w_h^e(x_{e+1}) = w_2^e, \quad \theta_h^e(x_e) = \theta_1^e, \quad \theta_h^e(x_{e+1}) = \theta_2^e\tag{5.2.7}\]
+In satisfying the essential boundary conditions (5.2.7), the approximation automatically satisfies the continuity conditions. Hence, we pay attention to the satisfaction of (5.2.7), which forms the basis for the derivation of the interpolation functions of the Euler--Bernoulli beam element.
+
+Since there are a total of four conditions in an element (two per node), a four-parameter polynomial must be selected for $w_h^e$:
+\[w(x) \approx w_h^e(x) = c_1^e + c_2^e x + c_3^e x^2 + c_4^e x^3\tag{5.2.8}\]
+Note that the continuity conditions (i.e., the existence of a nonzero second derivative of $w_h^e$ in the element) are automatically met. The next step involves expressing $c_i^e$ in terms of the primary nodal variables (i.e., generalized displacements)
+\[\Delta_1^e \equiv w_h^e(x_e), \quad \Delta_2^e \equiv -\frac{\dd w_h^e}{\dd x} \Big|_{x=x_e}, \quad \Delta_3^e \equiv w_h^e(x_{e+1}), \quad \Delta_4^e \equiv -\frac{\dd w_h^e}{\dd x} \Big|_{x=x_{e+1}}\]
+% Source PDF 249
+\origpage{238}%
+such that the conditions (5.2.7) are satisfied:
+\[\begin{aligned}\Delta_1^e &= w_h^e(x_e) &&= c_1^e + c_2^e x_e + c_3^e x_e^2 + c_4^e x_e^3 \\ \Delta_2^e &= -\frac{\dd w_h^e}{\dd x} \bigg|_{x=x_e} &&= -c_2^e - 2c_3^e x_e - 3c_4^e x_e \\ \Delta_3^e &= w_h^e(x_{e+1}) &&= c_1^e + c_2^e x_{e+1} + c_3^e x_{e+1}^2 + c_4^e x_{e+1}^3 \\ \Delta_4^e &= -\frac{\dd w_h^e}{\dd x} \bigg|_{x=x_{e+1}} &&= -c_2^e - 2c_3^e x_{e+1} - 3c_4^e x_{e+1}\end{aligned}\]
+or
+\[\begin{Bmatrix} \Delta_1^e \\ \Delta_2^e \\ \Delta_3^e \\ \Delta_4^e \end{Bmatrix} = \begin{bmatrix} 1 & x_e & x_e^2 & x_e^3 \\ 0 & -1 & -2x_e & -3x_e^2 \\ 1 & x_{e+1} & x_{e+1}^2 & x_{e+1}^3 \\ 0 & -1 & -2x_{e+1} & -3x_{e+1}^2 \end{bmatrix} \begin{Bmatrix} c_1^e \\ c_2^e \\ c_3^e \\ c_4^e \end{Bmatrix}\tag{5.2.9}\]
+Inverting this matrix equation to express $c_i^e$ in terms of $\Delta_1^e$, $\Delta_2^e$, $\Delta_3^e$, and $\Delta_4^e$, and substituting the result into (5.2.8), we obtain
+\[w_h^e(x) = \Delta_1^e \phi_1^e + \Delta_2^e \phi_2^e + \Delta_3^e \phi_3^e + \Delta_4^e \phi_4^e = \sum_{j=1}^4 \Delta_j^e \phi_j^e\tag{5.2.10}\]
+where (with $x_{e+1} = x_e + h_e$)
+\[\begin{aligned}\phi_1^e &= 1 - 3 \left( \frac{x - x_e}{h_e} \right)^2 + 2 \left( \frac{x - x_e}{h_e} \right)^3 \\ \phi_2^e &= -(x - x_e) \left( 1 - \frac{x - x_e}{h_e} \right)^2 \\ \phi_3^e &= 3 \left( \frac{x - x_e}{h_e} \right)^2 - 2 \left( \frac{x - x_e}{h_e} \right)^3 \\ \phi_4^e &= -(x - x_e) \left[ \left( \frac{x - x_e}{h_e} \right)^2 - \frac{x - x_e}{h_e} \right]\end{aligned}\tag{5.2.11}\]
+Note that the cubic interpolation functions in (5.2.11) are derived by interpolating $w$ as well as its derivative $\dd w/\dd x$ at the nodes. Such polynomials are known as the \emph{Hermite family of interpolation functions}, and $\phi_i^e$ in (5.2.11) are called the \emph{Hermite cubic interpolation} (or \emph{cubic spline}) functions. Plots of the Hermite cubic interpolation functions are shown in Fig.~5.2.4.
+
+\bookfig{5.2.4}{Hermite cubic interpolations functions used in the Euler--Bernoulli beam element.}
+
+Recall that the Lagrange cubic interpolation functions are derived to interpolate a function, but not its derivatives, at the nodes. Hence, a Lagrange cubic element will have four nodes, with the dependent variable, not its derivative, as the nodal degree of freedom. Since the slope (or derivative) of the dependent variable is also required by the weak form to be continuous at the nodes for the Euler-Bernoulli beam theory, the Lagrange cubic
+% Source PDF 250
+\origpage{239}%
+interpolation of $w$, although it meets the continuity requirement for $w$, is \emph{not admissible} in the finite element approximation of the Euler--Bernoulli beam theory.
+
+The interpolation functions $\phi_i^e$ can be expressed in terms of the local coordinate $\bar{x} = x - x_e$:
+\[\begin{aligned}\phi_1^e &= 1 - 3 \left( \frac{\bar{x}}{h_e} \right)^2 + 2 \left( \frac{\bar{x}}{h_e} \right)^3,\quad & \phi_2^e &= -\bar{x} \left( 1 - \frac{\bar{x}}{h_e} \right)^2 \\ \phi_3^e &= 3 \left( \frac{\bar{x}}{h_e} \right)^2 - 2 \left( \frac{\bar{x}}{h_e} \right)^3,\quad & \phi_4^e &= -\bar{x} \left[ \left( \frac{\bar{x}}{h_e} \right)^2 - \frac{\bar{x}}{h_e} \right]\end{aligned}\tag{5.2.12}\]
+The first, second, and third derivatives of $\phi_i^e$ with respect to $\bar{x}$ are
+\[\frac{\dd \phi_1^e}{\dd \bar{x}} = -\frac{6}{h_e} \frac{\bar{x}}{h_e} \left( 1 - \frac{\bar{x}}{h_e} \right),\qquad \frac{\dd \phi_2^e}{\dd \bar{x}} = -\left[ 1 + 3 \left( \frac{\bar{x}}{h_e} \right)^2 - 4 \frac{\bar{x}}{h_e} \right]\tag{5.2.13a}\]
+\[\frac{\dd \phi_3^e}{\dd \bar{x}} = -\frac{\dd \phi_1^e}{\dd \bar{x}} = \frac{6}{h_e} \frac{\bar{x}}{h_e} \left( 1 - \frac{\bar{x}}{h_e} \right),\qquad \frac{\dd \phi_4^e}{\dd \bar{x}} = -\frac{\bar{x}}{h_e} \left( 3 \frac{\bar{x}}{h_e} - 2 \right)\]
+\[\frac{\dd^2\phi_1^e}{\dd \bar{x}^2} = -\frac{6}{h_e^2} \left( 1 - 2 \frac{\bar{x}}{h_e} \right),\qquad \frac{\dd^2\phi_2^e}{\dd \bar{x}^2} = -\frac{2}{h_e} \left( 3 \frac{\bar{x}}{h_e} - 2 \right)\tag{5.2.13b}\]
+\[\frac{\dd^2\phi_3^e}{\dd \bar{x}^2} = -\frac{\dd^2\phi_1^e}{\dd \bar{x}^2} = \frac{6}{h_e^2} \left( 1 - 2 \frac{\bar{x}}{h_e} \right),\qquad \frac{\dd^2\phi_4^e}{\dd \bar{x}^2} = -\frac{2}{h_e} \left( 3 \frac{\bar{x}}{h_e} - 1 \right)\]
+\[\frac{\dd^3\phi_1^e}{\dd \bar{x}^3} = \frac{12}{h_e^3},\qquad \frac{\dd^3\phi_2^e}{\dd \bar{x}^3} = -\frac{6}{h_e^2}\]
+\[\frac{\dd^3\phi_3^e}{\dd \bar{x}^3} = -\frac{12}{h_e^3},\qquad \frac{\dd^3\phi_4^e}{\dd \bar{x}^3} = -\frac{6}{h_e^2}\tag{5.2.13c}\]
+Plots of $\dd \phi_i^e/\dd x$ are shown in Fig.~5.2.5.
+% Source PDF 251
+\origpage{240}%
+\bookfig{5.2.5}{Plots of the first derivatives, $\dd \phi_i^e/\dd \bar{x}$, of the Hermite cubic interpolations functions.}
+
+The Hermite cubic interpolation functions (5.2.11) or (5.2.12) satisfy the following interpolations properties (see Figs.~5.2.4 and 5.2.5):
+\[\begin{aligned}\phi_1^e(x_e) &= 1 ,\quad &\phi_i^e(x_e) &= 0 \quad& (i \neq 1) \\
+\phi_3^e(x_{e+1}) &= 1 ,\quad &\phi_i^e(x_{e+1}) &= 0 \quad& (i \neq 3) \\
+\left( -\frac{\dd \phi_2^e}{\dd x} \right) \Big|_{x_e} &= 1 ,\quad &\left( -\frac{\dd \phi_i^e}{\dd x} \right) \Big|_{x_e} &= 0 \quad& (i \neq 2) \\
+\left( -\frac{\dd \phi_4^e}{\dd x} \right) \Big|_{x_{e-1}} &= 1 ,\quad &\left( -\frac{\dd \phi_i^e}{\dd x} \right) \Big|_{x_{e+1}} &= 0 \quad& (i \neq 4)\end{aligned}\tag{5.2.14a}\]
+These can be stated in compact form as $(i, j = 1, 2)$
+\[\begin{gathered}\phi_{2i-1}^e(\bar{x}_j) = \delta_{ij}, \quad \phi_{2i}^e(\bar{x}_j) = 0, \quad \sum_{i=1}^2 \phi_{2i-1}^e = 1\\ \left( \frac{\dd \phi_{2i-1}^e}{\dd x} \right) \Big|_{\bar{x}_j} = 0, \quad \left( -\frac{\dd \phi_{2i}^e}{\dd x} \right) \Big|_{\bar{x}_j} = \delta_{ij}\end{gathered}\tag{5.2.14b}\]
+where $\bar{x}_1 = 0$ and $\bar{x}_2 = h_e$ are the local coordinates of nodes 1 and 2 of the element $\Omega^e = (x_e, x_{e+1})$. The finite element solution
+\[w_h^e(x) = \Delta_1^e \phi_1^e(x) + \Delta_2^e \phi_2^e(x) + \Delta_3^e \phi_3^e(x) + \Delta_4^e \phi_4^e(x)\]
+is a linear combination of four terms, which is shown in Fig.~5.2.6 along with the actual function.
+
+\bookfig{5.2.6}{Finite element solution over an element.}
+
+It should be noted that the order of the interpolation functions derived above is the minimum required for the variational formulation (5.2.4). If a higher-order (i.e., higher than cubic) approximation of $w$ is desired, we must either identify additional primary
+% Source PDF 252
+\origpage{241}%
+unknowns at each of the two nodes or add additional nodes with the two degrees of freedom ($w$, $-\dd w/\dd x$). For example, if we add $\dd^2w/\dd x^2$ as the primary unknown at each of the two nodes or add a third node with $(w, -\dd w/\dd x)$ at each node, there will be a total of six conditions, and a fifth-order polynomial is required to interpolate the end conditions (see Problems 5.4 and 5.5). However, interelement continuity of $\dd^2w/\dd x^2$ (curvature) is not required by the weak form (5.2.4).
+
+\textbf{Finite Element Model.} The finite element model of the Euler--Bernoulli beam is obtained by substituting the finite element interpolation (5.2.10) for $w$ and the $\phi_i^e$ for the weight function $v$ into the weak form (5.2.4). Since there are four nodal variables $\Delta_i^e$, four different choices are used for $v$: $v = \phi_1^e$, $\phi_2^e$, $\phi_3^e$, and $\phi_4^e$, allowing us to obtain a set of four algebraic equations. The $i$th algebraic equation of the finite element model is (for $v = \phi_i^e$)
+\[0 = \sum_{j=1}^4 \left[ \int_{x_e}^{x_{e+1}} \left( EI \frac{\dd^2\phi_i^e}{\dd x^2} \frac{\dd^2\phi_j^e}{\dd x^2} + c_f \phi_i^e \phi_j^e \right) \dd x \right] u_j^e - \int_{x_e}^{x_{e-1}} \phi_i^e q \dd x - Q_i^e\tag{5.2.15a}\]
+or
+\[\sum_{j=1}^4 K_{ij}^e \Delta_j^e - F_i^e = 0 \text{ or } [K^e]\{\Delta^e\} = \{F^e\}\tag{5.2.15b}\]
+where
+\[K_{ij}^e = \int_{x_e}^{x_{e+1}} \left( EI \frac{\dd^2\phi_i^e}{\dd x^2} \frac{\dd^2\phi_j^e}{\dd x^2} + c_f \phi_i^e \phi_j^e \right) \dd x\tag{5.2.16a}\]
+\[F_i^e = \int_{x_e}^{x_{e+1}} \phi_i^e q \dd x + Q_i^e\tag{5.2.16b}\]
+% Source PDF 253
+\origpage{242}%
+Note that the coefficients $K_{ij}^e$ are symmetric: $K_{ij}^e = K_{ji}^e$. In matrix notation, (5.2.15b) can be written as
+\[\begin{bmatrix} K_{11}^e & K_{12}^e & K_{13}^e & K_{14}^e \\ K_{21}^e & K_{22}^e & K_{23}^e & K_{24}^e \\ K_{31}^e & K_{32}^e & K_{33}^e & K_{34}^e \\ K_{41}^e & K_{42}^e & K_{43}^e & K_{44}^e \end{bmatrix} \begin{Bmatrix} \Delta_1^e \\ \Delta_2^e \\ \Delta_3^e \\ \Delta_4^e \end{Bmatrix} = \begin{Bmatrix} q_1^e \\ q_2^e \\ q_3^e \\ q_4^e \end{Bmatrix} + \begin{Bmatrix} Q_1^e \\ Q_2^e \\ Q_3^e \\ Q_4^e \end{Bmatrix}\tag{5.2.17}\]
+This represents the finite element model of (5.2.1). For the case in which $EI$ and $q$ are constant over an element, the element stiffness matrix $[K^e]$ and force vector $\{F^e\}$ have the following specific forms [see Fig.~5.2.2(c) for the element displacement and force degrees of freedom]
+{\small\setlength{\arraycolsep}{3.4pt}\[[K^e] = \frac{2E_e I_e}{h_e^3} \begin{bmatrix} 6 & -3h_e & -6 & -3h_e \\ -3h_e & 2h_e^2 & 3h_e & h_e^2 \\ -6 & 3h_e & 6 & 3h_e \\ -3h_e & h_e^2 & 3h_e & 2h_e^2 \end{bmatrix} + \frac{c_f^e h_e}{420} \begin{bmatrix} 156 & -22h_e & 54 & 13h_e \\ -22h_e & 4h_e^2 & -13h_e & -3h_e^2 \\ 54 & -13h_e & 156 & 22h_e \\ 13h & -3h_e^2 & 22h_e & 4h_e^2 \end{bmatrix}\]}
+\[\{F^e\} = \frac{q_e h_e}{12} \begin{Bmatrix} 6 \\ -h_e \\ 6 \\ h_e \end{Bmatrix} + \begin{Bmatrix} Q_1 \\ Q_2 \\ Q_3 \\ Q_4 \end{Bmatrix}\tag{5.2.18}\]
+It can be verified that the generalized force vector in (5.2.18) represents the “statically equivalent” forces and moments at nodes 1 and 2 due to the uniformly distributed load of intensity $q_e$ over the element (see Fig.~5.2.7). For any given function $q(x)$, (5.2.16b) provides a straightforward way of computing the components of the generalized force vector $\{q^e\}$
+\[q_i^e = \int_{x_e}^{x_{e+1}} \phi_i^e q \, \dd x\tag{5.2.19}\]
+\bookfig{5.2.7}{Generalized nodal forces due to uniformly distributed load.}
+% Source PDF 254
+\origpage{243}%
+When a transverse point force $F_0^e$ is applied at a point $x_0$ inside the element, it is distributed to the element nodes by the relation [see Remark 5 in Chapter~3; Eq. (3.3.4)]:
+\[q_i^e = \int_{x_e}^{x_{e+1}} \phi_i^e(x) F_0^e \delta(x - x_0) \dd x = F_0^e \phi_i^e(x_0), \quad x_e \leq x_0 \leq x_{e+1}\tag{5.2.20}\]
+which contains both transverse forces ($q_1^e$ and $q_3^e$) and bending moments ($q_2^e$ and $q_4^e$).
+
+\subsection{Assembly of Element Equations}
+
+The assembly procedure for beam elements is the same as that used for bar elements except that we must take into account the two degrees of freedom at each node. Recall that the assembly of elements is based on: (a) interelement continuity of the primary variables (deflection and slope) and (b) interelement equilibrium of the secondary variable (shear force and bending moment) at the nodes common to elements. To demonstrate the assembly procedure, we select a two-element model (see Fig.~5.2.8). There are three global nodes and a total of six global generalized displacements and six generalized forces in the problem. The continuity of the primary variables implies the following relation between the element degrees of freedom $\Delta_i^e$ and the global degrees of freedom $U_i$ (see Fig.~5.2.8):
+\[\begin{aligned} \Delta_1^1 &= U_1, \quad \Delta_2^1 = U_2, \quad \Delta_3^1 = \Delta_1^2 = U_3 \\ \Delta_4^1 &= \Delta_2^2 = U_4, \quad \Delta_3^2 = U_5, \quad \Delta_4^2 = U_6 \end{aligned}\tag{5.2.21}\]
+\bookfig{5.2.8}{Assembly of two Euler--Bernoulli beam finite elements. (a) Continuity of generalized displacements. (b) Balance of the generalized forces.}
+% Source PDF 255
+\origpage{244}%
+In general, the equilibrium of the generalized forces at a node between two connecting elements $\Omega_e$ and $\Omega_f$ requires that
+\[\begin{aligned} Q_3^e + Q_1^f &= \text{applied external point force} \\ Q_4^e + Q_2^f &= \text{applied external bending moment} \end{aligned}\tag{5.2.22}\]
+If no external applied forces are given, the sum should be equated to zero. In equating the sums to the applied generalized forces (i.e., force or moment), the sign convention for the element force degrees of freedom [see Fig.~5.2.2(c)] should be followed. Forces are taken as positive when they act in the direction of positive $z$-axis, and moments are taken as positive when they follow the right-hand screw rule (i.e., when the thumb is along the positive $y$-axis, the four fingers show the direction of the moment). With respect to the coordinate system used in Figs.~5.2.1 and 5.2.2, \emph{forces acting downward are positive and counterclockwise moments are positive.}
+
+To impose the equilibrium of forces in (5.2.22), it is necessary to add the third and fourth equations (corresponding to the second node) of element $\Omega^e$ to the first and second equations (corresponding to the first node) of element $\Omega^f$. Consequently, the global stiffness parameters $K_{33}$, $K_{34}$, $K_{43}$, and $K_{44}$ associated with global node 2 are the superposition of the element stiffnesses:
+\[K_{33} = K_{33}^1 + K_{11}^2, \quad K_{34} = K_{34}^1 + K_{12}^2, \quad K_{43} = K_{43}^1 + K_{21}^2, \quad K_{44} = K_{44}^1 + K_{22}^2\tag{5.2.23}\]
+In general, the assembled stiffness matrix and force vector for beam elements connected in series have the forms given in Eqs. (5.2.24a) and (5.2.24b):
+{\small\setlength{\arraycolsep}{4pt}
+\newcommand{\nodegroup}[2]{\overbrace{\hspace{#1}}^{\text{Global node #2}}}
+\[[K]=
+\overset{\displaystyle\begin{array}{ccc}\nodegroup{56pt}{1}&\nodegroup{114pt}{2}&\nodegroup{56pt}{3}\end{array}}{
+\left[\begin{array}{cccccc}
+ K_{11}^1 & K_{12}^1 & K_{13}^1 & K_{14}^1 & & \\
+ K_{21}^1 & K_{22}^1 & K_{23}^1 & K_{24}^1 & & \\
+ K_{31}^1 & K_{32}^1 & K_{33}^1+K_{11}^2 & K_{34}^1+K_{12}^2 & K_{13}^2 & K_{14}^2\\
+ K_{41}^1 & K_{42}^1 & K_{43}^1+K_{21}^2 & K_{44}^1+K_{22}^2 & K_{23}^2 & K_{24}^2\\
+ & & K_{31}^2 & K_{32}^2 & K_{33}^2 & K_{34}^2\\
+ & & K_{41}^2 & K_{42}^2 & K_{43}^2 & K_{44}^2
+\end{array}\right]}
+\begin{array}{l}\Big\}\,1\\[.45em]\Big\}\,2\\[.45em]\Big\}\,3\end{array}
+\tag{5.2.24a}\]}
+\[\{F\} = \begin{Bmatrix} q_1^1 \\ q_2^1 \\ q_3^1 + q_1^2 \\ q_4^1 + q_2^2 \\ q_3^2 \\ q_4^2 \end{Bmatrix} + \begin{Bmatrix} Q_1^1 \\ Q_2^2 \\ Q_3^1 + Q_1^2 \\ Q_4^1 + Q_2^2 \\ Q_3^2 \\ Q_4^2 \end{Bmatrix}\tag{5.2.24b}\]

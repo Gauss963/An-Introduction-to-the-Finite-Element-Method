@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small]
+\foreach \a/\b/\c/\i in {0/1.18/ForceRed/1,1.18/4.72/FieldTeal/2,4.72/7.08/BodyBlue/3}{
+ \draw[measure] (\a,6.08)--(\b,6.08) node[midway,above] {$h_\i$};
+}
+\foreach \x in {0,1.18,4.72,7.08}\draw[Guide] (\x,5.73)--(\x,6.39);
+\draw[ForceRed,fill=ForceRed!13] (0,0) rectangle (1.18,5.58);
+\draw[FieldTeal,fill=FieldTeal!13] (1.18,2.79) rectangle (4.72,5.58) node[midway] {$k_2$};
+\draw[violet,fill=violet!10] (1.18,0) rectangle (4.72,2.79) node[midway] {$k_3$};
+\draw[BodyBlue,fill=Light] (4.72,0) rectangle (7.08,5.58) node[midway] {$k_4$};
+\draw[ForceRed] (.61,.24)--(.33,-.34) node[below] {$k_1$};
+\node[left=2pt] at (0,1.57) {$T_{\rm surface}=370^\circ$C};
+\node[right=2pt] at (7.08,1.57) {$T_{\rm surface}=66^\circ$C};
+\node[right=3pt,align=left] at (7.08,4.19) {$k_1=150$ W/(m$\cdot{}^\circ$C)\\$k_2=30$ W/(m$\cdot{}^\circ$C)\\$k_3=70$ W/(m$\cdot{}^\circ$C)\\$k_4=50$ W/(m$\cdot{}^\circ$C)\\[4pt]$h_1=25$ mm\\$h_2=75$ mm\\$h_3=50$ mm};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\small]
+\begin{scope}[rotate=14]
+ \path[support] (-1,-.84) rectangle (1,-1.12);
+ \draw[Ink,thick] (-1,-.84)--(1,-.84);
+ \draw[Guide] (1,-.84)--(2.33,-.84);
+ \draw[Ink] (0,0)--(-.52,-.62)--(.52,-.62)--cycle;
+ \foreach \x in {-.42,-.14,...,.42} \draw[Ink] (\x,-.73) circle(.11);
+ \draw[load,thick] (-2.12,0) node[left] {$Q_0$}--(0,0);
+ \draw[FieldTeal,-Stealth] (0,0)--(5.02,0) node[right] {$t$};
+ \draw[FieldTeal,-Stealth] (0,0)--(0,-2.7) node[below] {$n$};
+\end{scope}
+\draw[Ink,thick] (8,0)--(8,-.55);
+\path[support] (7.16,-.55) rectangle ++(1.68,-.22);
+\draw[Ink,thick] (7.16,-.55)--++(1.68,0);
+\draw[line width=6pt,BodyBlue] (0,0)--(4,2.64)--(8,0);
+\draw[line width=4.6pt,Light] (0,0)--(4,2.64)--(8,0);
+\draw[guide] (-2,0)--(0,0);
+\draw[axis] (0,0)--(5.65,0) node[right] {$x$};
+\draw[axis] (0,0)--(0,-2.59) node[below] {$z$};
+\draw[axis] (0,0)--(5.46,3.6036) node[right] {$\bar x$};
+\draw[axis] (0,0)--(1.53,-2.318) node[below] {$\bar z$};
+\draw[axis] (2.31,0) arc (0:33.425:2.31) node[above right,pos=.62] {$\theta$};
+\draw[axis] (3.95,0) arc (0:14:3.95) node[right,midway] {$\alpha$};
+\foreach \x/\y/\k/\loc in {0/0/1/above left,4/2.64/2/above left,8/0/3/above right}
+ \node[draw=BodyBlue,fill=white,circle,inner sep=2pt,label=\loc:\k] at (\x,\y) {};
+\node[draw=Guide,fill=Light,inner sep=7pt] at (4.86,-2.08) {$\begin{aligned}u_t&=u\cos\alpha+v\sin\alpha\\u_n&=-u\sin\alpha+v\cos\alpha\end{aligned}$};
+\end{tikzpicture}

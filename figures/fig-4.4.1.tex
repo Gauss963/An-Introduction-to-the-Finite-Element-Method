@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small]
+  \fill[Light] (-3.35,-1.7) rectangle (3.35,1.7);
+  \foreach \s in {-1,1}{
+    \path[support] (-3.35,1.7*\s) rectangle (3.35,2.03*\s);
+    \draw[Ink,very thick] (-3.35,1.7*\s)--(3.35,1.7*\s);
+  }
+  \draw[axis] (0,0)--(6,0) node[right] {$x$};
+  \draw[axis] (0,-1.7)--(0,3.17) node[left] {$y$};
+  \foreach \a in {-3.35,0,3.35}{
+    \draw[Guide] (\a,-1.7)--(\a,1.7);
+    \draw[profile] plot[variable=\t,domain=-1:1,samples=41] ({\a+1.9*(1-\t*\t)},1.7*\t);
+    \foreach \b in {-.84,-.56,...,.84}
+      \draw[load] (\a,1.7*\b)--({\a+1.9*(1-\b*\b)},1.7*\b);
+  }
+  \draw[measure] (-.8,-1.7)--(-.8,1.7) node[midway,right] {$2L$};
+  \node at (-1.77,2.6) {$\dd P/\dd x=\text{constant}$};
+  \draw[BodyBlue] (1.16,1.062)--(1.83,2.52) node[above] {$u(y)$};
+  \node at (0,-2.52) {(a)};
+  \draw[axis] (7.3,0)--(7.3,1.03) node[above] {$y$};
+  \draw[guide] (7.3,0)--(8.19,0);
+  \draw[profile] (8.19,-1.7)--(8.19,1.7);
+  \foreach \i in {1,2,3} \node[dot,label=right:\i] at (8.19,{1.7*(\i-2)}) {};
+  \node at (8.19,-2.52) {(b)};
+\end{tikzpicture}

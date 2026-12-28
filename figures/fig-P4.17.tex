@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small]
+\begin{scope}[rotate=16]
+ \path[profile,fill=Light] (-9.3,.33) rectangle (0,2.82);
+ \path[support] (-9.3,0) rectangle (0,.33);
+ \draw[Ink,thick] (-9.3,.33) rectangle (0,0);
+ \draw[Guide] (0,2.82)--++(1.95,0);
+ \draw[axis] (0,2.82)--(-1.42,2.82) node[above] {$z$};
+ \draw[axis] (0,2.82)--(0,1.87) node[right] {$x$};
+ \draw[Guide] (-2.44,2.82)--(-2.44,.33);
+ \draw[FieldTeal,thick] plot[domain=0:1,variable=\t,samples=48] ({-2.44-2.49*(1-\t*\t)},{2.82-2.49*\t});
+ \foreach \t in {0,.14,...,.9}
+   \draw[FieldTeal,-Stealth] (-2.44,{2.82-2.49*\t})--({-2.44-2.49*(1-\t*\t)},{2.82-2.49*\t});
+ \draw[Guide] (-4.86,2.42)--(-5.96,3.48) node[above] {Velocity distribution $w(x)$};
+ \foreach \x in {-9.3,0}\draw[guide] (\x,0)--++(0,-1.42);
+ \draw[measure] (-9.3,-.78)--(0,-.78) node[midway,above] {$L$};
+ \draw[measure] (-2.14,0) arc(180:254:2.14) node[midway,below left] {$\beta$};
+\end{scope}
+\draw[load,thick] (0,0)--(0,-2.89) node[below] {Direction of gravity};
+\end{tikzpicture}

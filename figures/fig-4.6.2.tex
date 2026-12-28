@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\footnotesize,localaxis/.style={FieldTeal,semithick,-Stealth}]
+\foreach \k in {0,1}{
+ \begin{scope}[shift={({7.53*\k},0)}]
+ \draw[axis] (0,0)--(4.98,0) node[right] {$x$};
+ \draw[axis] (0,0)--(0,3.54) node[left] {$y$};
+ \draw[profile,fill=Light,rotate=30] (0,-.16) rectangle (3.6,.16);
+ \draw[axis] (2.39,0) arc (0:30:2.39) node[midway,right] {$\theta_e$};
+ \begin{scope}[rotate=30]
+   \draw[Guide] (0,0)--(3.6,0);
+   \draw[measure] (0,1.12)--(3.6,1.12) node[pos=.74,fill=white] {$h_e$};
+   \draw[localaxis] (0,0)--(0,1.83) node[below left] {$\bar v_1^e$} node[above] {$\bar y_e$};
+   \draw[localaxis] (3.6,0)--(3.6,1.83) node[left] {$\bar v_2^e$};
+   \draw[localaxis] (-1.29,0) node[below left] {$\bar F_1^e$} node[below right] {$\bar u_1^e$}--(-.09,0);
+   \draw[localaxis] (3.6,0)--(4.87,0) node[above] {$\bar F_2^e,\ \bar u_2^e$} node[below right] {$\bar x_e$};
+ \end{scope}
+ \ifnum\k=1
+  \draw[load] (0,0)--(1.7,0) node[below] {$F_{1x}^e,\ u_1^e$};
+  \draw[load] (0,0)--(0,2.54) node[right] {$F_{1y}^e,\ v_1^e$};
+  \draw[load] (30:3.6)--++(1.79,0) node[right] {$F_{2x}^e,\ u_2^e$};
+  \draw[load] (30:3.6)--++(0,1.82) node[above] {$F_{2y}^e,\ v_2^e$};
+ \fi
+ \node[draw=Ink,circle,fill=white,inner sep=2.6pt,label=below:1] at (0,0) {};
+ \node[draw=Ink,circle,fill=white,inner sep=2.6pt,label=below right:2] at (30:3.6) {};
+ \node at (2,-1.5) {\ifnum\k=0(a)\else(b)\fi};
+ \end{scope}
+}
+\end{tikzpicture}

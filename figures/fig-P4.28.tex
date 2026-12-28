@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small]
+\fill[Guide!20] (-2.4,-1.1)--(.68,-1.1)--(2.4,1.1)--(-.68,1.1)--cycle;
+\foreach \x in {0,4.65}{
+ \begin{scope}[xshift=\x cm]
+ \draw[profile,fill=Light] (-.73,2.86)--(-.73,0) arc[start angle=180,end angle=360,x radius=.73,y radius=.32]--(.73,2.86);
+ \draw[BodyBlue,fill=BodyBlue!15] (0,2.86) ellipse (.73 and .32);
+ \draw[orange!65!black,fill=orange!25] (0,2.86) ellipse (.5 and .22);
+ \draw[densely dashed,Guide] (-.5,2.86)--(-.5,0) (.5,2.86)--(.5,0) (0,0) ellipse (.5 and .22);
+ \end{scope}}
+\fill[Ink!50] (-.98,3.1)--(-.98,2.71) arc[start angle=180,end angle=360,x radius=.98,y radius=.4]--(.98,3.1);
+\fill[Guide!25] (0,3.1) ellipse (.98 and .4);
+\draw[load,very thick] (0,4.32) node[left]{$P=1330$ lb}--(0,3.1);
+\draw[Guide] (3.11,0)--(3.85,0) (3.11,2.86)--(3.85,2.86);
+\draw[measure] (3.42,0)--(3.42,2.86) node[midway,left]{$L=4$ in.};
+\draw[orange!65!black] (4.65,2.86)--(4.04,3.58) node[above left]{Brass};
+\draw[BodyBlue] (5.25,2.86)--(5.62,3.58) node[above]{Steel};
+\end{tikzpicture}

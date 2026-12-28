@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \x/\y/\s in {0/2.53/1,2.65/-.36/-1}{
+ \path[support] (\x-.69,\y) rectangle (\x+.69,\y+.25*\s);
+ \draw[Ink,thick] (\x-.69,\y)--(\x+.69,\y);
+ \draw[Ink,fill=Guide!24] (\x-.17,\y) rectangle (\x+.17,\y-.37*\s);}
+\draw[FieldTeal,thick,fill=FieldTeal!10] (-.86,-.16) rectangle (5.04,.16);
+\draw[profile,fill=Light] (-.38,0)--(-.38,2.06) arc(180:0:.38)--(.38,0) to[bend left=13] (.19,-.26)--(.19,-2.52) arc(0:-180:.19)--(-.19,-.26) to[bend left=13] cycle;
+\foreach \x/\y in {0/0,0/2.13,0/-2.52,2.65/0,4.81/0}\draw[Ink,fill=white] (\x,\y) circle (.055);
+\node at (0,1.83){A};\node at (.2,0){B};\node[right] at (.21,-2.58){C};
+\node[right] at (2.74,0){D};\node[right] at (5.04,0){E};
+\foreach \y in {2.13,0,-2.52}\draw[Guide] (-1.37,\y)--(-.46,\y);
+\foreach \y/\l in {2.13/20,-2.52/30}\draw[measure] (-1.2,0)--(-1.2,\y) node[midway,fill=white,inner sep=1pt]{\l\ in.};
+\foreach \x in {0,2.65,4.81}\draw[Guide] (\x,.23)--(\x,.87);
+\foreach \a/\b/\l in {0/2.65/30,2.65/4.81/25}\draw[measure] (\a,.56)--(\b,.56) node[above,midway]{\l\ in.};
+\draw[BodyBlue] (0,1.46)--(1.21,2.24) node[right]{$A_1=0.4$ in.$^2$};
+\node at (3.27,1.56){$E=30\times10^6$ psi};
+\draw[BodyBlue] (0,-2.31)--(.86,-2.07) node[right]{$A_2=0.25$ in.$^2$};
+\draw[FieldTeal] (3.83,0)--(3.48,-.85) node[below left=-2pt]{Rigid member};
+\draw[load,thick] (0,-2.62)--(0,-3.34) node[below right=-3pt]{$F_1=2000$ lb};
+\draw[load,thick] (4.81,-.07)--(4.81,-1.24) node[below]{$F_2=6000$ lb};
+\end{tikzpicture}

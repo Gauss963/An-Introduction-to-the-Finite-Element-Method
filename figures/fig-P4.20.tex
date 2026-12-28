@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small]
+\draw[guide] (0,-.59)--(0,8.23);
+\foreach \s in {-1,1}{
+ \begin{scope}[xscale=\s]
+  \path[fill=Light] (1.29,0)--(1.29,6.36)--(2.82,6.36)--(2.82,0) to[bend right=23] (1.29,0);
+  \draw[BodyBlue,line width=2.6pt] (1.29,0)--(1.29,6.36) (2.82,0)--(2.82,6.36);
+  \draw[Guide] (1.29,0).. controls(1.72,.36) and (2.41,.36)..(2.82,0);
+  \draw[Guide] (1.29,3.93)--(2.82,3.93);
+  \draw[FieldTeal,thick] plot[domain=1.29:2.82,samples=40] (\x,{3.93+1.24*(2.82^2-\x^2-(2.82^2-1.29^2)*ln(2.82/\x)/ln(2.82/1.29))});
+  \foreach \u in {1.5,1.77,2.04,2.31,2.58} \draw[FieldTeal,-Stealth] (\u,3.93)--++(0,{1.24*(2.82^2-\u^2-(2.82^2-1.29^2)*ln(2.82/\u)/ln(2.82/1.29))});
+ \end{scope}
+}
+\foreach \a/\b in {1.29/.41,2.82/1.32}
+ \foreach \h in {0,.11} \draw[BodyBlue] (-\a,6.36+\h) .. controls(-.8*\a,{6.36+\b+\h}) and (.8*\a,{6.36+\b+\h}) .. (\a,6.36+\h);
+\draw[Guide] (-1.29,0) .. controls(-.91,.32) and (.91,.32)..(1.29,0);
+\draw[axis] (0,-.2)--(0,.97) node[right] {$z$};
+\draw[axis] (0,-.2)--(1.65,-.2) node[right] {$r$};
+\draw[axis] (0,2.61)--(1.29,2.61) node[above,midway] {$R_i$};
+\draw[axis] (0,1.83)--(2.82,1.83) node[above,pos=.73] {$R_0$};
+\draw[FieldTeal] (2.38,{3.93+1.24*(2.82^2-2.38^2-(2.82^2-1.29^2)*ln(2.82/2.38)/ln(2.82/1.29))})--(3.6,5.81) node[right,align=left] {Velocity\\distribution};
+\end{tikzpicture}

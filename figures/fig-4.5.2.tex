@@ -1,0 +1,40 @@
+\begin{tikzpicture}[font=\footnotesize,scale=.947,transform shape]
+\foreach \a in {0,7.34}{
+ \path[support] (\a,1.07) rectangle (\a-.24,-1.07);
+ \draw[Ink,very thick] (\a,1.07)--++(0,-2.14);
+}
+\path[profile,fill=Light] (0,.68)--(2.4,.4)--(2.4,-.4)--(0,-.68)--cycle;
+\path[fill=FieldTeal!9,draw=FieldTeal,thick] (2.4,.4) rectangle (5.4,-.4);
+\draw[BodyBlue] (1.2,.36)--(.84,1.34) node[above] {Steel $[a_1=E_sA_s(x)]$};
+\draw[FieldTeal] (4.92,.19)--(4.45,.97) node[above] {Aluminum $(a_2=E_aA_a)$};
+\draw[load] (2.4,0) node[dot] {}--(3.95,0) node[right] {$2P_0$};
+\draw[load] (5.4,0) node[dot] {}--(6.4,0) node[right] {$P_0$};
+\draw[measure] (0,-1.04)--(5.4,-1.04) node[pos=.6,above] {$L$};
+\foreach \x/\l in {2.4/h_1,5.4/L}
+ \draw[Guide] (\x,-.65)--(\x,-1.36) node[below] {$x=\l$};
+\draw[axis] (0,-2)--(1.54,-2) node[right] {$x$};
+\draw[Ink] (0,-1.65)--(0,-2.35);
+\begin{scope}[xshift=7.34cm]
+ \path[profile,fill=Light] (0,.13) rectangle (2.4,-.13);
+ \path[draw=FieldTeal,fill=FieldTeal!10] (2.4,.13) rectangle (5.4,-.13);
+ \foreach \x/\k/\d in {1.2/1/BodyBlue,4.05/2/FieldTeal}{
+   \draw[\d] (\x,.13)--++(-.26,.93) node[above] {Element} node[above=2pt,right=7mm,circle,draw,inner sep=1.6pt,yshift=2mm] {\k};
+ }
+ \foreach \x/\k in {0/1,2.4/2,5.4/3}{
+  \node[dot,inner sep=2pt] at (\x,0) {};
+  \node[above] at ({\x+(\k==1?.28:0)},.19) {\k};
+ }
+ \foreach \x/\k in {.28/1,2.21/2,2.65/1,5.3/2} \node[below] at (\x,-.14) {\k};
+ \draw[load] (2.4,0)--(3.76,0);
+ \draw[ForceRed] (2.93,0)--(3.25,-.58) node[right] {$2P_0$};
+ \draw[load] (5.4,0)--(6.73,0) node[right] {$P_0$};
+ \draw[Guide] (5.6,.47)--(6.1,.99) node[right,align=left] {Global node\\number};
+ \draw[Guide] (5.47,-.36)--(6,-.83) node[right,align=left] {Element node\\number};
+ \draw[Guide] (2.4,-.35)--++(0,-1.01) (5.4,-.58)--++(0,-.78);
+ \draw[measure] (0,-1.04)--(2.4,-1.04) node[midway,below] {$h_1$};
+ \draw[measure] (2.4,-1.04)--(5.4,-1.04) node[midway,below] {$h_2$};
+ \node at (2.7,-2) {$h_1=96$ in., $h_2=120$ in.};
+\end{scope}
+\node at (2.7,-2.69) {(a)};
+\node at (10.04,-2.69) {(b)};
+\end{tikzpicture}

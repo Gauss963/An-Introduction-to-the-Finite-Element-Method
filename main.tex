@@ -22,6 +22,17 @@
   measure/.style={Guide,thin,{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}},
   dot/.style={circle,fill=Ink,inner sep=1.45pt},mesh/.style={draw=FieldTeal,thin},
   support/.style={pattern=north east lines,pattern color=Guide},every picture/.style={line join=round}}
+\tikzset{truss/.style={BodyBlue,line width=1.8pt},joint/.style={circle,draw=BodyBlue,fill=white,inner sep=1.5pt},
+ member/.style={circle,draw=FieldTeal,text=FieldTeal,inner sep=1.45pt,font=\scriptsize},
+ pics/pinned/.style={code={
+  \draw[Ink,fill=white] (0,0)--(-.18,-.34)--(.18,-.34)--cycle;
+  \path[support] (-.29,-.34) rectangle (.29,-.54);
+  \draw[Ink,thick] (-.29,-.34)--(.29,-.34);}},
+ pics/roller/.style={code={
+  \draw[Ink,fill=white] (0,0)--(-.17,-.3)--(.17,-.3)--cycle;
+  \foreach \xx in {-.11,.11}\draw[Ink,fill=white] (\xx,-.385) circle (.085);
+  \path[support] (-.29,-.47) rectangle (.29,-.67);
+  \draw[Ink,thick] (-.29,-.47)--(.29,-.47);}}}
 \pgfmathsetseed{2006}
 \setlength{\parindent}{1.5em}
 \setlength{\emergencystretch}{2em}
@@ -88,4 +99,5 @@
 \input{chapter2}
 \input{chapter3}
 \input{chapter4}
+\input{chapter5}
 \end{document}

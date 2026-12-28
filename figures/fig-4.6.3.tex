@@ -1,0 +1,43 @@
+\begin{tikzpicture}[font=\footnotesize,element/.style={draw=FieldTeal,circle,inner sep=2.6pt,text=FieldTeal},localaxis/.style={FieldTeal,thin,-Stealth}]
+\foreach \k in {0,1}{
+ \begin{scope}[shift={({7.8*\k},0)}]
+ \draw[axis] (0,0)--(0,3.28) node[above] {$y$};
+ \draw[axis] (0,0)--(5.68,0) node[right] {$x$};
+ \draw[BodyBlue,line width=2.75pt] (0,0)--(3.9,0)--(3.9,3.9)--cycle;
+ \draw[load,thick] (3.9,5.36) node[above] {$2P=200$ kN}--(3.9,4.04);
+ \draw[load,thick] (4,3.9)--(5.02,3.9) node[right] {$P=100$ kN};
+ \ifnum\k=0
+  \foreach \x in {0,3.9}{
+    \draw[Ink,fill=Light] (\x,0)--++(-.26,-.55)--++(.52,0)--cycle;
+    \path[support] (\x-.63,-.55) rectangle ++(1.26,-.18);
+    \draw[Ink,thick] (\x-.63,-.55)--++(1.26,0);
+    \draw[Guide] (\x,-.74)--++(0,-.49);
+  }
+  \draw[measure] (0,-1.04)--(3.9,-1.04) node[midway,fill=white] {$L$};
+  \draw[measure] (4.42,0)--(4.42,3.9) node[midway,fill=white] {$L$};
+  \node[above left] at (0,.08) {A};
+  \node[above left] at (3.85,.08) {B};
+  \node[above left] at (3.85,3.94) {C};
+ \else
+  \draw[load] (-1.15,0) node[above] {$F_{1x}$}--(-.13,0);
+  \draw[load] (0,-1.16) node[right] {$F_{1y}$}--(0,-.13);
+  \draw[load] (3.9,-1.16) node[right] {$F_{2y}$}--(3.9,-.13);
+  \draw[load] (4.03,0)--(4.88,0) node[below] {$F_{2x}$};
+  \node[below left] at (-.04,-.04) {1(1,2)};
+  \node[above right] at (3.95,.08) {2(3,4)};
+  \node[above right] at (3.95,4) {3(5,6)};
+  \draw[axis] (1.41,0) arc(0:45:1.41) node[pos=.53,right] {$\theta_3=45^\circ$};
+  \draw[axis] (5.28,0) arc(0:90:1.38) node[midway,above right,inner sep=1pt] {$\theta_2=90^\circ$};
+  \node[element] at (2,-.46) {1};
+  \node[element] at (4.37,2.32) {2};
+  \node[element] at (1.38,2.36) {3};
+  \draw[localaxis] (3.41,1.66)--++(0,.75) node[above] {$\bar x$};
+  \draw[localaxis] (3.41,1.66)--++(-.75,0) node[left] {$\bar y$};
+  \draw[localaxis] (2.38,2.77)--++(.55,.55) node[above] {$\bar x$};
+  \draw[localaxis] (2.38,2.77)--++(-.55,.55) node[above] {$\bar y$};
+ \fi
+ \foreach \pos in {(0,0),(3.9,0),(3.9,3.9)} \node[draw=Ink,circle,fill=white,inner sep=2.5pt] at \pos {};
+ \node at (2,-1.78) {\ifnum\k=0(a)\else(b)\fi};
+ \end{scope}
+}
+\end{tikzpicture}

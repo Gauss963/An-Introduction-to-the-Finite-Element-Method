@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small]
+\fill[Light] (-4.37,-2) rectangle (5.67,0);
+\fill[FieldTeal!7] (-4.37,0) rectangle (5.67,2);
+\draw[Ink,line width=2.6pt] (-4.37,-2)--(5.67,-2) (-4.37,2)--(5.67,2);
+\draw[axis] (-3.05,0)--(-1.88,0) node[right] {$x$};
+\draw[axis] (-3.05,0)--(-3.05,1.25) node[right] {$y$};
+\draw[Guide] (-1,0)--(5.38,0) node[above left] {Interface};
+\draw[Ink] (0,-2)--(0,2);
+\foreach \s/\k/\col/\m in {-1/1/BodyBlue/3,1/2/FieldTeal/1}{
+ \node[left] at (0,.38*\s) {$\rho_\k$};
+ \node[left] at (0,1.1*\s) {$\mu_\k$};
+ \draw[\col,thick] plot[domain=0:1,variable=\t,samples=35] ({2.8*(\m/2+\s*\t/2-\t*\t)/\m},2*\s*\t);
+ \foreach \t in {.0625,.1875,...,.94} \draw[\col,-Stealth] (0,2*\s*\t)--({2.8*(\m/2+\s*\t/2-\t*\t)/\m},2*\s*\t);
+}
+\node[align=left,right] at (2.42,1.16) {Less dense and\\less viscous fluid};
+\node[align=left,right] at (2.25,-1.24) {Denser and\\more viscous fluid};
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\footnotesize]
+\path[profile,fill=Light] (0,-.39) rectangle (3.63,.39);
+\path[draw=FieldTeal,fill=FieldTeal!12] (3.63,-.29) rectangle (6.05,.29);
+\foreach \x/\d in {0/-.22,6.05/.22}{
+  \path[support] (\x,-.65) rectangle (\x+\d,.65);
+  \draw[Ink,thick] (\x,-.65)--(\x,.65);
+}
+\node at (1.29,0) {Steel};
+\node at (4.85,0) {Aluminum};
+\draw[load,thick] (2.65,-.56) arc[start angle=-90,end angle=-273,x radius=.42,y radius=.56] node[above] {$T=200$ lb.ft};
+\node[dot,label=right:B] at (2.42,0) {};
+\draw[BodyBlue] (.82,.19)--(.46,.86) node[above] {$d=1.5$ in};
+\draw[FieldTeal] (4.55,.23)--(4.79,.92) node[above] {$d=1$ in};
+\node at (-.48,0) {A};
+\node at (3.88,-.56) {C};
+\node at (5.8,-.53) {D};
+\foreach \x in {0,2.42,3.63,6.05} \draw[Guide] (\x,-.42)--++(0,-.64);
+\foreach \x/\y/\n in {0/2.42/2.5,2.42/3.63/1,3.63/6.05/2}
+ \draw[measure] (\x,-.91)--(\y,-.91) node[midway,below] {\n~ft};
+\end{tikzpicture}

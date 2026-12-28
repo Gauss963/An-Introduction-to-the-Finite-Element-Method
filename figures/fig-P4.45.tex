@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small]
+\draw[FieldTeal,thick,fill=FieldTeal!9] (-.22,-.2) rectangle (7.12,.2);
+\draw[FieldTeal] (-.22,0)--(-.88,-.1) node[left]{Rigid bar};
+\foreach \x/\y/\t/\b/\d in {2/-4/B/E/10,4/-3.2/C/F/8}{
+ \draw[profile,fill=Light] (\x-.14,.14) rectangle (\x+.14,\y);
+ \pic at (\x,\y){pinned};
+ \node[left] at (\x-.13,0){\t};\node[left] at (\x-.17,\y){\b};
+ \draw[Guide] (\x+.21,0)--(\x+.94,0) (\x+.21,\y)--(\x+.94,\y);
+ \draw[measure] (\x+.63,0)--(\x+.63,\y) node[midway,right]{\d\ ft.};}
+\foreach \x in {0,2,4,6.8}\draw[Guide] (\x,.24)--(\x,.96);
+\foreach \a/\b/\d in {0/2/5,2/4/5,4/6.8/7}\draw[measure] (\a,.72)--(\b,.72) node[midway,above]{\d\ ft.};
+\node at (-.32,.43){A};\node at (7.09,.43){D};
+\draw[load,thick] (0,0)--(0,-1.18) node[left]{$P_1=90$ kips};
+\draw[load,thick] (6.8,0)--(6.8,-1.18) node[right]{$P_2=80$ kips};
+\draw[BodyBlue] (2,-1.21)--(.49,-1.83)--(4,-1.06);
+\node[align=center,BodyBlue] at (-.17,-2.32){Steel bars\\$E=29\times10^6$ psi};
+\draw[BodyBlue] (2,-2.53)--(1.16,-3.34) node[left]{$A_{BE}=19.5$ in.$^2$};
+\draw[BodyBlue] (4,-2.83)--(5.19,-2.58) node[right]{$A_{CF}=16.8$ in.$^2$};
+\end{tikzpicture}

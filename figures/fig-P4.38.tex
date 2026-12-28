@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[Guide] (0,0)--(1.53,0) (0,-.58)--(0,-1.02) (4.2,-.58)--(4.2,-1.02) (2.8,2.8)--(2.8,.14) (4.2,0)--(4.2,1.35);
+\draw[measure] (0,-.82)--(4.2,-.82) node[midway,below]{15 ft.};
+\draw[measure] (2.8,.81)--(4.2,.81) node[pos=.4,below]{5 ft.};
+\draw[axis] (1.09,0) arc(0:45:1.09) node[midway,right]{$45^\circ$};
+\draw[Guide] (3.12,2.16)--(3.12,1.4) node[midway,left,inner sep=1pt]{2}--(3.5,1.4) node[midway,below,inner sep=1pt]{1};
+\draw[truss] (0,0)--(2.8,2.8)--(4.2,0);
+\foreach \x in {0,4.2}\pic at (\x,0){pinned};
+\draw[load] (2.8,2.8)--(4.02,2.8) node[right]{10 kips};
+\foreach \x/\y/\n/\p in {0/0/1/left,2.8/2.8/2/above,4.2/0/3/right}\node[joint,label=\p:\n] at (\x,\y){};
+\node[member] at (.98,1.53){1};\node[member] at (3.69,1.94){2};
+\node[right,align=left] at (4.44,1.38){$E=30$ msi\\$A_1=3$ in.$^2$\\$A_2=4$ in.$^2$};
+\end{tikzpicture}

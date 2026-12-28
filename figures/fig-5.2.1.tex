@@ -1,0 +1,47 @@
+\begin{tikzpicture}[font=\small,
+ pic coefficient/.style={FieldTeal,semithick},
+ pics/base/.style={code={
+  \draw[pic coefficient] (0,0)--(0,-.13)--(-.14,-.18)--(.14,-.27)--(-.14,-.36)--(.14,-.45)--(-.14,-.54)--(.14,-.63)--(0,-.68)--(0,-.79);
+  \draw[Ink,thick] (-.4,-.79)--(.4,-.79);
+  \path[support] (-.4,-.79) rectangle (.4,-.99);}}]
+\draw[profile,fill=Light] (0,-.2) rectangle (8.5,.2);
+\draw[axis] (0,0)--(10,0) node[right]{$x$};
+\draw[BodyBlue,fill=white] (3.5,-.2) rectangle (3.8,.2);
+\node[dot] at (3.65,0){};
+\foreach \i in {0,...,7}\pic at ({8.5*\i/7},-.2){base};
+\draw[FieldTeal] (8.65,-.61)--(9.28,-1.04) node[right]{$c_f$};
+\draw[axis] (0,-1.21)--(0,-2.19) node[left]{$z,w$};
+\draw[Guide] (8.5,-1.21)--(8.5,-1.89);
+\draw[measure] (0,-1.64)--(8.5,-1.64) node[midway,fill=white]{$L$};
+\draw[ForceRed] plot[smooth] coordinates {(0,1.26) (.65,1.47) (1.32,1.48) (2,1.4) (2.65,1.48) (4.5,2.05) (5.31,2.05) (6.58,1.69) (8.5,1.5)};
+\foreach \x/\y in {0/1.26,.5/1.44,1/1.49,1.5/1.46,2/1.4,2.5/1.45,3/1.57,3.5/1.74,4/1.91,4.5/2.05,5/2.09,5.5/2.01,6/1.86,6.5/1.71,7/1.63,7.5/1.58,8/1.54}
+ \draw[load] (\x,\y)--(\x,.22);
+\draw[ForceRed] (3.5,1.74) to[bend right] (3.07,2.42) node[left]{$q(x)$};
+\draw[load,very thick] (8.5,2.73) node[above]{$F_0$}--(8.5,.22);
+\draw[load,thick] (8.42,-.36) arc(-99:102:.61) node[pos=.65,right]{$M_0$};
+\begin{scope}[shift={(12,.17)}]
+ \path[profile,fill=Light] (0,.53)..controls(-.53,.53) and (-.86,.17)..(-.43,0)..controls(.05,-.2) and (-1.25,-.3)..(0,-.74)..controls(1.25,-.3) and (-.05,-.2)..(.43,0)..controls(.86,.17) and (.53,.53)..cycle;
+ \node[dot] at (0,0){};
+ \draw[axis] (0,0)--(-1.1,0) node[below]{$y$};
+ \draw[axis] (0,0)--(0,-1.75) node[left]{$z$};
+ \node[align=center] at (0,1.29){Beam\\cross section};
+\end{scope}
+\node at (4.25,-2.24){(a)};
+\begin{scope}[shift={(3.16,-5.04)}]
+ \draw[profile,fill=Light] (-.57,-.8) rectangle (.57,.8);
+ \node[dot] at (0,0){};
+ \pic at (0,-.8){base};
+ \draw[FieldTeal] (.16,-1.21)--(.81,-1.54) node[right]{$c_f$};
+ \draw[ForceRed] (-.57,1.66)..controls(-.22,1.47) and (.3,2.27)..(.57,1.68);
+ \foreach \x/\y in {-.57/1.66,-.19/1.72,.19/1.89,.57/1.68}\draw[load] (\x,\y)--(\x,.8);
+ \node[ForceRed] at (0,2.25){$q(x)$};
+ \draw[load] (-.78,-.69) node[below]{$V$}--(-.78,.69);
+ \draw[load] (.78,.69)--(.78,-.69) node[below]{$V$};
+ \foreach \s in {1,-1}{
+  \draw[load] (1.07*\s,-.63)..controls(1.57*\s,-.18) and (1.57*\s,.43)..(1.02*\s,.72);
+  \node[ForceRed] at (1.77*\s,0){$M$};}
+ \node[align=center] at (4.73,-.01){Forces and their\\interrelationships\\at a point in the beam};
+\end{scope}
+\node at (5.77,-7.65){$\displaystyle -\frac{\dd V}{\dd x}+c_fw=q,\qquad-\frac{\dd M}{\dd x}+V=0,\qquad M=-EI\frac{\dd^2 w}{\dd x^2}$};
+\node at (5.77,-8.51){(b)};
+\end{tikzpicture}

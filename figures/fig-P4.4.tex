@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small,resistor/.style={profile,decorate,decoration={zigzag,pre length=.88cm,post length=.88cm,segment length=4.1mm,amplitude=1.5mm}}]
+\foreach \x/\y/\r/\dir in {0/6.4/5/above,3.2/6.4/0/above,0/3.2/5/above,0/0/20/below,3.2/0/50/below}{
+ \draw[resistor] (\x,\y)--++(3.2,0);
+ \node[\dir=6pt] at (\x+1.6,\y) {$R=\r\,\Omega$};
+}
+\foreach \x/\y/\r/\dir in {0/0/5/left,0/3.2/20/left,3.2/0/10/right,3.2/3.2/10/right}{
+ \draw[resistor] (\x,\y)--++(0,3.2);
+ \node[\dir=6pt] at (\x,\y+1.6) {$R=\r\,\Omega$};
+}
+\draw[profile] (6.4,0)--(6.4,1.6) (6.4,4.8)--(6.4,6.4);
+\draw[resistor] (6.4,1.6)--++(0,3.2);
+\node[left=6pt] at (6.4,3.2) {$R=15\,\Omega$};
+\foreach \x/\y/\k/\pos in {0/0/1/left,0/3.2/2/left,0/6.4/3/left,3.2/0/4/below,3.2/3.2/5/right,3.2/6.4/6/above,6.4/0/7/right,6.4/6.4/8/right}
+ \node[dot,label=\pos:\k] at (\x,\y) {};
+\foreach \x/\k/\v in {0/1/110,6.4/7/40}
+ \draw[profile] (\x,0)--++(0,-1.26) node[below,FieldTeal] {$V_\k=\v$ V};
+\end{tikzpicture}

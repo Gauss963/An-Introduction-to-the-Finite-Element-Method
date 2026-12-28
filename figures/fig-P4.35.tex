@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[profile,fill=Light] (0,-.13) rectangle (5.8,.13);
+\draw[Ink] (0,-.13)--(-.17,-.47)--(.17,-.47)--cycle (5.8,-.3) circle (.17);
+\foreach \x in {0,5.8}{
+ \path[support] (\x-.29,-.47) rectangle (\x+.29,-.72);
+ \draw[Ink,thick] (\x-.29,-.47)--(\x+.29,-.47);
+ \draw[Guide] (\x,-.72)--(\x,-1.03);}
+\draw[measure] (0,-.88)--(5.8,-.88) node[midway,above]{$L$};
+\draw[axis] (0,0)--(2.62,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,-1.37) node[below]{$z,w$};
+\draw[ForceRed] (0,1.25)--(5.8,1.25) (2.08,1.25)--(2.72,1.76) node[right]{$q_0$};
+\foreach \i in {0,...,12}\draw[load] ({5.8*\i/12},1.25)--++(0,-1.1);
+\node at (2.9,-1.56){$EI=$ constant};
+\end{tikzpicture}

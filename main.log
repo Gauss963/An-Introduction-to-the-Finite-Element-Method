@@ -833,31 +833,31 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 (main.aux (cover.aux))
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 72.
-LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 7
-2.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 83.
+LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 8
+3.
  (ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 72.
-LaTeX Font Info:    ... okay on input line 72.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 83.
+LaTeX Font Info:    ... okay on input line 83.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -893,11 +893,11 @@ LaTeX Font Info:    ... okay on input line 72.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 72.
-Package microtype Info: Applying patch `item' on input line 72.
-Package microtype Info: Applying patch `toc' on input line 72.
-Package microtype Info: Applying patch `eqnum' on input line 72.
-Package microtype Info: Applying patch `footnote' on input line 72.
+LaTeX Info: Redefining \microtypecontext on input line 83.
+Package microtype Info: Applying patch `item' on input line 83.
+Package microtype Info: Applying patch `toc' on input line 83.
+Package microtype Info: Applying patch `eqnum' on input line 83.
+Package microtype Info: Applying patch `footnote' on input line 83.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -915,7 +915,7 @@ Package caption Info: longtable package is loaded.
 Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
 )
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 72.
+Package hyperref Info: Link coloring OFF on input line 83.
  (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -926,14 +926,14 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count360
 )
-LaTeX Info: Redefining \ref on input line 72.
-LaTeX Info: Redefining \pageref on input line 72.
-LaTeX Info: Redefining \nameref on input line 72.
+LaTeX Info: Redefining \ref on input line 83.
+LaTeX Info: Redefining \pageref on input line 83.
+LaTeX Info: Redefining \nameref on input line 83.
  (main.out) (main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-Package hyperref Info: Option `pageanchor' set `false' on input line 74.
+Package hyperref Info: Option `pageanchor' set `false' on input line 85.
 \openout2 = `cover.aux'.
 
  (cover.tex) [1
@@ -945,7 +945,7 @@ Package hyperref Info: Option `pageanchor' set `false' on input line 74.
 
 
 ]
-Package hyperref Info: Option `pageanchor' set `true' on input line 77.
+Package hyperref Info: Option `pageanchor' set `true' on input line 88.
  (publication
 (figures/imprint
 Package microtype Info: Loading generic protrusion settings for font family
@@ -1070,8 +1070,45 @@ Chapter 3.
 [129] (figures/fig-3.2.11) [130] [131] [132] (figures/fig-3.2.12)
 (figures/fig-3.2.13) [133] [134] [135] [136] [137] [138] [139] [140]
 (figures/fig-3.4.1) [141] [142] [143] [144] [145] [146] (figures/fig-P3.9)
-[147] [148]) (chapter4) [149] (main.aux (cover.aux))
+[147] [148]) (chapter4 [149]
+Chapter 4.
+[150
+
+] (figures/fig-4.2.1) [151] [152] (figures/fig-4.2.2) [153]
+(figures/fig-4.2.3) [154] (figures/fig-4.2.4) [155] (figures/fig-4.2.5)
+[156] [157] [158] (figures/fig-4.3.1) [159] (figures/fig-4.3.2) [160]
+(figures/fig-4.3.3) [161] [162] (figures/fig-4.3.4) [163] [164] [165] [166]
+(figures/fig-4.3.5) [167] [168] [169] [170] [171] (figures/fig-4.3.6)
+(figures/fig-4.3.7) [172] [173] [174] [175
+
+] (figures/fig-4.4.1) [176] [177]
+[178] (figures/fig-4.5.1) [179]
+
+Package amsmath Warning: Bracket group [K^e] at formula start!
+(amsmath)                It could be a misspelled positional argument.
+(amsmath)                If it belongs to the formula add a \relax in
+(amsmath)                front to hide it on input line 664.
+
+[180] (figures/fig-4.5.2) [181] [182] [183] (figures/fig-4.5.3) [184] [185]
+(figures/fig-4.5.4) [186] (figures/fig-4.6.1) (figures/fig-4.6.2) [187]
+[188] (figures/fig-4.6.3) [189] [190] [191] [192] (figures/fig-4.6.4) [193]
+(figures/fig-4.6.5) [194] [195] [196] [197] (figures/fig-4.6.6) [198] [199]
+[200] (figures/fig-4.6.7) [201] [202] [203] [204] [205] (figures/fig-P4.1)
+(figures/fig-P4.2) [206] (figures/fig-P4.3) (figures/fig-P4.4) [207]
+(figures/fig-P4.5) (figures/fig-P4.6) [208] (figures/fig-P4.7)
+(figures/fig-P4.8) [209] (figures/fig-P4.10) (figures/fig-P4.12) [210]
+(figures/fig-P4.14) [211] [212] (figures/fig-P4.16) (figures/fig-P4.17)
+[213] [214] (figures/fig-P4.20) [215] (figures/fig-P4.21) (figures/fig-P4.22)
+[216] (figures/fig-P4.25) [217] (figures/fig-P4.26) (figures/fig-P4.27)
+(figures/fig-P4.28) [218] (figures/fig-P4.29) (figures/fig-P4.30)
+(figures/fig-P4.31) (figures/fig-P4.32) [219] (figures/fig-P4.34) [220]
+(figures/fig-P4.35) (figures/fig-P4.36) (figures/fig-P4.38) (figures/fig-P4.39)
+(figures/fig-P4.40) (figures/fig-P4.41) [221] (figures/fig-P4.42)
+(figures/fig-P4.43) (figures/fig-P4.44) [222] (figures/fig-P4.45) [223])
+[224
+
+] (main.aux (cover.aux))
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 5ECAC128F86387E3B38783A428F7421F;11898.
+(rerunfilecheck)             Checksum: 1492D2B87DC8AD46163622DF181DD356;16772.
  )
-Output written on main.xdv (159 pages, 4444372 bytes).
+Output written on main.xdv (234 pages, 7786200 bytes).
