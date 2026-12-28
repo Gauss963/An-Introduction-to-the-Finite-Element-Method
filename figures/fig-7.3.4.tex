@@ -1,0 +1,31 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[profile,fill=BodyBlue!30] (-1.67,0)--++(0,-.23) arc[start angle=180,end angle=360,x radius=1.67,y radius=1.07]--(1.67,0);
+\draw[profile,fill=Light] (0,0) ellipse (1.67 and 1.07);
+\draw[axis] (0,0)--(0,1.49);
+\draw[axis] (0,0)--(1.181,-.757) node[midway,above right]{$R_0$};
+\draw[axis] (1.185,-.76)--(1.96,-1.257)node[right]{$r,u$};
+\draw[load] (.94,1.11) arc[start angle=60,end angle=-1,x radius=1.88,y radius=1.28] node[right]{$\omega$};
+\draw[axis] (0,-.52)--(0,-1.06);
+\draw[axis] (.47,-2.02)node[right]{$H$}--(0,-1.71)--(0,-1.31);
+\begin{scope}[shift={(5,0)}]
+\draw[profile,fill=Light] (0,0) circle (1.69);
+\foreach \a in {105,205,326}\draw[guide](0,0)--(\a:1.69);
+\draw[truss] (0,0)--(44:1.69);
+\foreach \i in {0,...,4}\node[dot] at (44:{1.69*\i/4}){};
+\node at (0,2.46){All radial lines experience the same deformation};
+\draw[Guide] (-1.91,2.13)--(-1.37,1.61)--(-.32,1.19) (-1.91,2.13)--(-.59,-.28);
+\end{scope}
+\node[Guide] at (8.83,1.65){A typical radial line};
+\draw[Guide] (7.45,1.4)--(6.38,.53)--(5.62,.58) (9.01,1.39)--(9.28,0);
+\begin{scope}[xshift=8.84cm]
+\draw[axis] (0,0)--(4.21,0) node[right]{$r,u$};
+\draw[truss] (0,0)--(3.6,0);
+\foreach \x/\i in {0/1,.9/2,1.8/3,2.7/4,3.6/5}{
+ \node[joint,label=above:\i] at (\x,0){};
+ \ifodd\i\draw[Guide,thin] (\x,-.13)--(\x,-1.06);\else\fill[BodyBlue] (\x,0) circle (.055);\fi}
+\foreach \x/\i in {0/1,1.8/2}{
+ \node[member] at (\x+.9,-.45){\i};
+ \draw[measure] (\x,-.91)--node[below]{$h$}(\x+1.8,-.91);}
+\node at (1.8,-1.77){Mesh of two quadratic elements};
+\end{scope}
+\end{tikzpicture}

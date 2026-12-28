@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[Guide] (-1.4,.14)--(1.4,.14) (-1.4,-.14)--(1.4,-.14);
+\draw[axis] (0,1.59)--(0,-1.42) node[right]{$z,w(r)$};
+\draw[axis] (0,0)--(4.71,0)node[right]{$r$};
+\foreach \d in {-1,1}{
+ \begin{scope}[xscale=\d]
+ \draw[profile,fill=Light] (1.4,-.14) rectangle (3.54,.14);
+ \draw[ForceRed] (1.4,1.49)--(3.54,1.49);
+ \foreach \j in {0,...,4}\draw[load] (1.4+.535*\j,1.49)--(1.4+.535*\j,.14);
+ \draw[measure] (0,1.03)--node[above]{$b$}(1.4,1.03);
+ \draw[measure] (0,-.77)--node[fill=white]{$a$}(3.54,-.77);
+ \draw[Guide] (3.54,-.23)--(3.54,-1);
+ \end{scope}}
+\draw[Guide] (-3.57,.14)--(-4.13,.14) (-3.57,-.14)--(-4.13,-.14);
+\draw[axis] (-4.02,.99)node[left]{$H$}--(-4.02,.14);
+\draw[axis] (-4.02,-.95)--(-4.02,-.14);
+\end{tikzpicture}

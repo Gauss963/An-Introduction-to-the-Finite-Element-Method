@@ -1,0 +1,420 @@
+% Source PDF 419
+\chapter{Single-Variable Problems in Two Dimensions}
+\origpage{409}%
+\section{Introduction}
+
+Finite element analysis of two-dimensional problems involves the same basic steps as those described for one-dimensional problems in Chapters 3--6. The analysis is somewhat complicated by the fact that two-dimensional problems are described by partial differential equations over geometrically complex regions. The boundary $\Gamma$ of a two-dimensional domain $\Omega$ is, in general, a curve. Therefore, finite elements are simple two-dimensional geometric shapes that allow approximations of a given two-dimensional domain as well as the solution over it. Thus, in two-dimensional problems we not only seek an approximate solution to a given problem on a domain, but we also approximate the domain by a suitable finite element mesh. Consequently, we will have approximation errors due to the approximation of the solution as well as discretization errors due to the approximation of the domain in the finite element analysis of two-dimensional problems. The finite element mesh (discretization) consists of simple two-dimensional elements, such as triangles, rectangles, and/or quadrilaterals, that allow unique derivation of the interpolation functions. The elements are connected to each other at nodal points on the boundaries of the elements. The ability to represent domains with irregular geometries by a collection of finite elements makes the method a valuable practical tool for the solution of boundary, initial, and eigenvalue problems arising in various fields of engineering.
+
+The objective of this chapter is to extend the basic steps discussed earlier for one-dimensional problems to two-dimensional boundary value problems involving a single dependent variable. Once again, we describe the basic steps of the finite element analysis with a model second-order partial differential equation governing a single variable. This equation arises in a number of fields including electrostatics, heat transfer, fluid mechanics, and solid mechanics (see Table~8.1.1).
+% Source PDF 420
+\origpage{410}%
+\begin{table}[H]
+\centering\tabcap{8.1.1}{Some examples of the Poisson equation}
+\small
+$\displaystyle -\nabla\cdot(k\nabla u)=f\text{ in }\Omega$\\[4pt]
+$\begin{aligned}
+\text{Natural boundary condition:}\quad &k\frac{\partial u}{\partial n}+\beta(u-u_\infty)=q\text{ on }\Gamma_q\\
+\text{Essential boundary condition:}\quad &u=\hat u\text{ on }\Gamma_u
+\end{aligned}$\par\medskip
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}>{\raggedright\arraybackslash}p{3.25cm}@{}}
+\toprule
+Field of application & Primary variable $u$ & Material constant $k$ & Source variable $f$ & Secondary variables $q$, $\frac{\partial u}{\partial x}$, $\frac{\partial u}{\partial y}$ \\
+\midrule
+Heat transfer & Temperature $T$ & Conductivity $k$ & Heat source $g$ & Heat flow due to conduction $k\frac{\partial T}{\partial n}$\newline convection $h(T-T_\infty)$ \\
+\addlinespace
+Irrotational flow of an ideal fluid & Stream function $\psi$ & Density $\rho$ & Mass production $\sigma$ & Velocities\newline
+$\frac{\partial\psi}{\partial x}=-v$\newline $\frac{\partial\psi}{\partial y}=u$\\
+\addlinespace
+ & Velocity potential $\phi$ & Density $\rho$ & Mass production $\sigma$ & $\frac{\partial\phi}{\partial x}=u$\newline $\frac{\partial\phi}{\partial y}=v$\\
+\addlinespace
+Groundwater flow & Piezometric head $\phi$ & Permeability $K$ & Recharge $f$\newline (pumping, $-f$) & Seepage $q=k\frac{\partial\phi}{\partial n}$\newline Velocities\newline $u=-k\frac{\partial\phi}{\partial x}$\newline $v=-k\frac{\partial\phi}{\partial y}$\\
+\addlinespace
+Torsion of cylindrical members & Stress function $\Psi$ & $k=1$\newline $G={}$shear modulus & $f=2$\newline $\theta={}$angle of twist per unit length & $G\theta\frac{\partial\Psi}{\partial x}=-\sigma_{yz}$\newline $G\theta\frac{\partial\Psi}{\partial y}=\sigma_{xz}$\\
+\addlinespace
+Electrostatics & Scalar potential $\phi$ & Dielectric constant $\epsilon$ & Charge density $\rho$ & Displacement flux density $D_n$\\
+\addlinespace
+Magnetostatics & Magnetic potential $\phi$ & Permeability $\mu$ & Charge density $\rho$ & Magnetic flux density $B_n$\\
+\addlinespace
+Membranes & Transverse deflection $u$ & Tension in membrane $T$ & Transversely distributed load & Normal force $q$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Boundary Value Problems}
+
+\subsection{The Model Equation}
+
+Consider the problem of finding the solution $u(x, y)$ of the second-order partial differential equation
+\[-\frac{\partial}{\partial x} \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) - \frac{\partial}{\partial y} \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right) + a_{00}u - f = 0\tag{8.2.1}\]
+for given data $a_{ij}$ ($i, j = 1, 2$), $a_{00}$ and $f$, and specified boundary conditions. The form of the boundary conditions will be apparent from the weak formulation. As a special case, we
+% Source PDF 421
+\origpage{411}%
+can obtain the Poisson equation from (8.2.1) by setting $a_{11} = a_{22} = k(x, y)$ and $a_{12} = a_{21} = a_{00} = 0$:
+\[-\nabla \cdot (k \nabla u) = f(x, y) \quad \text{in } \Omega\tag{8.2.2}\]
+where $\nabla$ is the gradient operator. If $\hat{\mathbf{i}}$ and $\hat{\mathbf{j}}$ denote the unit vectors directed along the $x$ and $y$ axes, respectively, the gradient operator can be expressed as (see Sec. 2.2.3)
+\[\nabla = \hat{\mathbf{i}} \frac{\partial}{\partial x} + \hat{\mathbf{j}} \frac{\partial}{\partial y}\]
+and (8.2.2) in the Cartesian coordinate system takes the form
+\[-\frac{\partial}{\partial x} \left( k \frac{\partial u}{\partial x} \right) - \frac{\partial}{\partial y} \left( k \frac{\partial u}{\partial y} \right) = f(x, y)\tag{8.2.3}\]
+In the following, we shall develop the finite element model of (8.2.1). The major steps are as follows:
+\begin{enumerate}
+\item Discretization of the domain into a set of finite elements.
+
+\item Weak (or weighted-integral) formulation of the governing differential equation.
+
+\item Derivation of finite element interpolation functions.
+
+\item Development of the finite element model using the weak form.
+
+\item Assembly of finite elements to obtain the global system of algebraic equations.
+
+\item Imposition of boundary conditions.
+
+\item Solution of equations.
+
+\item Postcomputation of solution and quantities of interest.
+\end{enumerate}
+
+Steps 6 and 7 remain unchanged from one-dimensional finite element analysis because at the end of Step 5 we have a set of algebraic equations whose form is independent of the dimension of the domain or nature of the problem. In the following sections, we discuss each step in detail.
+
+\subsection{Finite Element Discretization}
+
+In two dimensions there is more than one simple geometric shape that can be used as a finite element (see Fig.~8.2.1). As we shall see shortly, the interpolation functions depend not only on the number of nodes in the element and the number of unknowns per node, but also on the shape of the element. The shape of the element must be such that its geometry is uniquely defined by a set of points, which serve as the element nodes in the development of the interpolation functions. As will be discussed later in this section, a triangle is the simplest geometric shape, followed by a rectangle.
+
+\bookfig{8.2.1}{Finite element discretization of an irregular domain: (a) discretization of a domain by quadrilateral elements; and (b) a typical quadrilateral element $\Omega_e$ (with the unit normal $\hat{n}$ on the boundary $\Gamma_e$ of the element).}
+
+The representation of a given region by a set of elements (i.e., discretization or \emph{mesh generation}) is an important step in finite element analysis. The choice of element type, number of elements, and density of elements depends on the geometry of the domain, the problem to be analyzed, and the degree of accuracy desired. Of course, there are no specific formulae to obtain this information. In general, the analyst is guided by his or her technical background, insight into the physics of the problem being modeled
+% Source PDF 422
+\origpage{412}%
+
+(e.g., a qualitative understanding of the solution), and experience with finite element modeling. The general rules of mesh generation for finite element formulations include:
+\begin{enumerate}
+\item The elements that are selected should characterize the governing equations of the problem.
+
+\item The number, shape, and type (i.e., linear or quadratic) of elements should be such that the geometry of the domain is represented as accurately as desired.
+
+\item The density of elements should be such that regions of large gradients of the solution are adequately modeled (i.e., use more elements or higher-order elements in regions of large gradients).
+
+\item Mesh refinements should vary gradually from high-density regions to low-density regions. If \emph{transition elements} are used, they should be used away from critical regions (i.e., regions of large gradients). Transition elements are those that connect lower-order elements to higher-order elements (e.g., linear to quadratic).
+\end{enumerate}
+
+\subsection{Weak Form}
+
+In the development of the weak form we need only consider a typical element. We assume that $\Omega_e$ is a typical element, whether triangular or quadrilateral, of the finite element mesh, and we develop the finite element model of (8.2.1) over $\Omega_e$. Various two-dimensional elements will be discussed in the sequel.
+
+Following the three-step procedure presented in Chapters 2 and 3, we develop the weak form of (8.2.1) over the typical element $\Omega_e$. The first step is to multiply (8.2.1) with a weight function $w$, which is assumed to be differentiable once with respect to $x$ and $y$, and then integrate the equation over the element domain $\Omega_e$:
+\[0 = \int_{\Omega_e} w \left[ -\frac{\partial}{\partial x}(F_1) - \frac{\partial}{\partial y}(F_2) + a_{00}u - f \right] \dd x \dd y\tag{8.2.4a}\]
+where
+\[F_1 = a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y}, \quad F_2 = a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y}\tag{8.2.4b}\]
+% Source PDF 423
+\origpage{413}%
+In the second step we distribute the differentiation among $u$ and $w$ equally. To achieve this, we integrate the first two terms in (8.2.4a) by parts. First, we note the identities
+\[\frac{\partial}{\partial x}(w F_1) = \frac{\partial w}{\partial x} F_1 + w \frac{\partial F_1}{\partial x} \quad \text{or} \quad -w \frac{\partial F_1}{\partial x} = \frac{\partial w}{\partial x} F_1 - \frac{\partial}{\partial x}(w F_1)\tag{8.2.5a}\]
+\[\frac{\partial}{\partial y}(w F_2) = \frac{\partial w}{\partial y} F_2 + w \frac{\partial F_2}{\partial y} \quad \text{or} \quad -w \frac{\partial F_2}{\partial y} = \frac{\partial w}{\partial y} F_2 - \frac{\partial}{\partial y}(w F_2)\tag{8.2.5b}\]
+Next, we use the component form of the gradient (or divergence) theorem
+\[\int_{\Omega_e} \frac{\partial}{\partial x}(w F_1) \dd x \dd y = \oint_{\Gamma_e} w F_1 n_x \dd s\tag{8.2.6a}\]
+\[\int_{\Omega_e} \frac{\partial}{\partial y}(w F_2) \dd x \dd y = \oint_{\Gamma_e} w F_2 n_y \dd s\tag{8.2.6b}\]
+where $n_x$ and $n_y$ are the components (i.e., the direction cosines) of the unit normal vector
+\[\hat{\mathbf{n}} = n_x \hat{\mathbf{i}} + n_y \hat{\mathbf{j}} = \cos \alpha \hat{\mathbf{i}} + \sin \alpha \hat{\mathbf{j}}\tag{8.2.7}\]
+on the boundary $\Gamma_e$, and $\dd s$ is the length of an infinitesimal line element along the boundary (see Fig.~8.2.1b). Using (8.2.5a), (8.2.5b), (8.2.6a), and (8.2.6b) in (8.2.4a), we obtain
+\[\begin{aligned} 0 &= \int_{\Omega_e} \left[ \frac{\partial w}{\partial x} \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) + \frac{\partial w}{\partial y} \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right) + a_{00} w u - w f \right] \dd x \dd y \\ &\quad{}- \oint_{\Gamma_e} w \left[ n_x \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) + n_y \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right) \right] \dd s \end{aligned}\tag{8.2.8}\]
+From an inspection of the boundary integral in (8.2.8), we note that the specification of $u$ constitutes the essential boundary condition, and hence $u$ is the primary variable. The specification of the coefficient of the weight function in the boundary expression
+\[q_n \equiv n_x \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) + n_y \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right)\tag{8.2.9}\]
+constitutes the natural boundary condition; thus, $q_n$ is the secondary variable of the formulation. The function $q_n = q_n(s)$ denotes the projection of the vector $\mathbf{a} \cdot \nabla u$ along the unit normal $\hat{\mathbf{n}}$. By definition, $q_n$ is taken positive outward from the surface as we move counterclockwise along the boundary $\Gamma_e$. In most problems, the secondary variable $q_n$ is of physical interest. For example, in the case of heat transfer through an anisotropic medium, $a_{ij}$ are the conductivities of the medium, and $q_n$ is the negative of the heat flux (because of the Fourier heat conduction law) normal to the boundary of the element.
+
+The third and last step of the formulation is to use the definition (8.2.9) in (8.2.8) and write the weak form of (8.2.1) as
+\[\begin{aligned} 0 &= \int_{\Omega_e} \left[ \frac{\partial w}{\partial x} \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) + \frac{\partial w}{\partial y} \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right) + a_{00} w u - w f \right] \dd x \dd y \\ &\quad{}- \oint_{\Gamma_e} w q_n \dd s \end{aligned}\tag{8.2.10}\]
+% Source PDF 424
+\origpage{414}%
+or,
+\[B^e(w, u) = l^e(w)\tag{8.2.11a}\]
+where the bilinear form $B^e(\cdot, \cdot)$ and linear form $l^e(\cdot)$ are
+\[B^e(w, u) = \int_{\Omega_e} \left[ \frac{\partial w}{\partial x} \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) + \frac{\partial w}{\partial y} \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right) + a_{00} w u \right] \dd x \dd y\tag{8.2.11b}\]
+\[l^e(w) = \int_{\Omega_e} w f \dd x \dd y + \oint_{\Gamma_e} w q_n \dd s\]
+The weak form (or \emph{weighted integral statement}) in (8.2.10) or (8.2.11a) and (8.2.11b) is the basis of the finite element model of (8.2.1).
+
+Whenever $B^e(w, u)$ is symmetric in its arguments $w$ and $u$ [i.e., $B^e(w, u) = B^e(u, w)$], the quadratic functional associated with the variational problem (8.2.11a) can be obtained from [see Eq. (2.4.19)]
+\[I^e(w) = \frac{1}{2} B^e(w, w) - l^e(w)\tag{8.2.12a}\]
+The bilinear form in (8.2.11b) is symmetric if and only if $a_{12} = a_{21}$. Then the functional is given by
+\[\begin{aligned} I^e(w) = & \frac{1}{2} \int_{\Omega_e} \left[ a_{11} \left( \frac{\partial u}{\partial x} \right)^2 + 2a_{12} \frac{\partial u}{\partial x} \frac{\partial u}{\partial y} + a_{22} \left( \frac{\partial u}{\partial y} \right)^2 + a_{00} u^2 \right] \dd x \dd y \\ & + \int_{\Omega_e} u f \dd x \dd y + \oint_{\Gamma_e} u q_n \dd s \end{aligned}\tag{8.2.12b}\]
+\topic{Vector Form of the Variational Problem}
+It is common, especially in structural mechanics literature, to express finite element formulations in vector notation (i.e., in terms of matrices). While the vector/matrix notation is concise, it is not as transparent as the explicit form that has been used throughout the book. However, for the sake of completeness, the vector form of the variational (or weak) problem (8.2.11a) and (8.2.11b) is presented here. We shall use bold face letters for matrices of different order, including the $1 \times 1$ matrix and row and column matrices.
+
+We begin with Eq. (8.2.11a), which can be written as
+\[B^e(\mathbf{w}, \mathbf{u}) = l^e(\mathbf{w})\tag{8.2.13}\]
+where, in the present case, $\mathbf{w}$ is simply $w$ and $\mathbf{u}$ is $u$. Next, we express $B^e(\cdot, \cdot)$ and $l^e(\cdot)$ in matrix form. Let
+\[\mathbf{C} = \begin{bmatrix} a_{11} & a_{12} & 0 \\ a_{21} & a_{22} & 0 \\ 0 & 0 & a_{00} \end{bmatrix}, \quad \mathbf{D} = \begin{Bmatrix} \frac{\partial}{\partial x} \\ \frac{\partial}{\partial y} \\ 1 \end{Bmatrix}\tag{8.2.14}\]
+% Source PDF 425
+\origpage{415}%
+Then $B^e$ and $l^e$ of (8.2.11b) can be expressed as
+\[B^e(w, u) = \int_{\Omega_e} \left\{ \begin{array}{c} \frac{\partial w}{\partial x} \\ \frac{\partial w}{\partial y} \\ w \end{array} \right\}^T \begin{bmatrix} a_{11} & a_{12} & 0 \\ a_{21} & a_{22} & 0 \\ 0 & 0 & a_{00} \end{bmatrix} \left\{ \begin{array}{c} \frac{\partial u}{\partial x} \\ \frac{\partial u}{\partial y} \\ u \end{array} \right\} \dd x \dd y\tag{8.2.15a}\]
+\[l^e(w) = \int_{\Omega_e} \{w\}^T \{f\} \dd x \dd y + \oint_{\Gamma_e} \{w\}^T \{q_n\} \dd s\]
+or, simply
+\[B^e(\mathbf{w}, \mathbf{u}) = \int_{\Omega_e} (\mathbf{D}\mathbf{w})^T \mathbf{C}\mathbf{D}\mathbf{u} \dd x \dd y, \quad l^e(\mathbf{w}) = \int_{\Omega_e} \mathbf{w}^T \mathbf{f} \dd x \dd y + \int_{\Gamma_e} \mathbf{w}^T \mathbf{q} \dd s\tag{8.2.15b}\]
+\subsection{Finite Element Model}
+
+The weak form in (8.2.10) requires that the approximation chosen for $u$ should be at least linear in both $x$ and $y$ so that there are no terms in (8.2.10) that are identically zero. Since the primary variable is simply the function itself, the Lagrange family of interpolation functions is admissible.
+
+Suppose that $u$ is approximated over a typical finite element $\Omega_e$ by the expression
+\[u(x, y) \approx u_h^e(x, y) = \sum_{j=1}^n u_j^e \psi_j^e(x, y) \quad \text{or} \quad u_h^e(x, y) = (\Psi^e)^T \mathbf{u}^e\tag{8.2.16a}\]
+where $\mathbf{u}^e$ and $\Psi^e$ are $n \times 1$ vectors
+\[\mathbf{u}^e = \{u_1^e, u_2^e, u_3^e, \dots, u_n^e\}^T, \quad \Psi^e = \{\psi_1^e, \psi_2^e, \psi_3^e, \dots, \psi_n^e\}^T\tag{8.2.16b}\]
+and $u_j^e$ is the value of $u_h^e$ at the $j$th node $(x_j, y_j)$ of the element and $\psi_j^e$ are the Lagrange interpolation functions, with the property
+\[\psi_i^e(x_j, y_j) = \delta_{ij} \quad (i, j = 1, 2, \dots, n)\tag{8.2.17}\]
+In deriving the finite element equations in algebraic terms, we need not know the shape of the element $\Omega_e$ or the form of $\psi_i^e$. The specific form of $\psi_i^e$ will be developed for triangular and rectangular geometries of the element $\Omega_e$ in Section~8.2.5, and higher-order interpolation functions will be presented in Chapter~9.
+
+Substituting the finite element approximation (8.2.16a) for $u$ into the weak form (8.2.10) or (8.2.13), we obtain
+\[\begin{aligned}0 &= \int_{\Omega_e} \left[ \frac{\partial w}{\partial x} \left( a_{11} \sum_{j=1}^n u_j^e \frac{\partial \psi_j^e}{\partial x} + a_{12} \sum_{j=1}^n u_j^e \frac{\partial \psi_j^e}{\partial y} \right) \right.\\&\quad\left.{}+ \frac{\partial w}{\partial y} \left( a_{21} \sum_{j=1}^n u_j^e \frac{\partial \psi_j^e}{\partial x} + a_{22} \sum_{j=1}^n u_j^e \frac{\partial \psi_j^e}{\partial y} \right) \right.\\&\quad\left.{}+ a_{00} w \sum_{j=1}^n u_j^e \psi_j^e - w f \right] \dd x \dd y - \oint_{\Gamma_e} w q_n \dd s\end{aligned}\tag{8.2.18a}\]
+or
+\[0 = \int_{\Omega_e} (\mathbf{D}\mathbf{w})^T \mathbf{C}\mathbf{D} (\Psi^T \mathbf{u}^e) \dd x \dd y - \int_{\Omega_e} \mathbf{w}^T \mathbf{f} \dd x \dd y - \oint_{\Gamma_e} \mathbf{w}^T \mathbf{q} \dd s\tag{8.2.18b}\]
+% Source PDF 426
+\origpage{416}%
+This equation must hold for every admissible choice of weight function $w$. Since we need $n$ independent algebraic equations to solve for the $n$ unknowns, $u_1^e, u_2^e, \dots, u_n^e$, we choose $n$ linearly independent functions for $w$: $w = \psi_1^e, \psi_2^e, \dots, \psi_n^e$ (or, $\mathbf{w} = \{\psi_1^e, \psi_2^e, \dots, \psi_n^e\} = \Psi^T$). This particular choice of weight function is a natural one when the weight function is viewed as a virtual variation of the dependent unknown (i.e., $w = \delta u \approx \sum_{i=1}^n \delta u_i \psi_i$), and the resulting finite element model is known as the \emph{weak-form finite element model} or \emph{Ritz finite element model}. For each choice of $w$ we obtain an algebraic relation among $(u_1^e, u_2^e, \dots, u_n^e)$. We label the algebraic equation resulting from substitution of $\psi_1^e$ for $w$ into (8.2.18a) as the first algebraic equation, that resulting from $w = \psi_2^e$ as the second equation, and so on. Thus, the $i$th algebraic equation is obtained by substituting $w = \psi_i^e$ into (8.2.18a):
+\[\begin{gathered} 0 = \sum_{j=1}^n \left\{ \int_{\Omega_e} \left[ \frac{\partial \psi_i^e}{\partial x} \left( a_{11} \frac{\partial \psi_j^e}{\partial x} + a_{12} \frac{\partial \psi_j^e}{\partial y} \right) + \frac{\partial \psi_i^e}{\partial y} \left( a_{21} \frac{\partial \psi_j^e}{\partial x} + a_{22} \frac{\partial \psi_j^e}{\partial y} \right) \right. \right. \\ \left. \left. + a_{00} \psi_i^e \psi_j^e \right] \dd x \dd y \right\} u_j - \int_{\Omega_e} f \psi_i^e \dd x \dd y - \oint_{\Gamma_e} \psi_i^e q_n \dd s \end{gathered}\]
+or
+\[\sum_{j=1}^n K_{ij}^e u_j^e = f_i^e + Q_i^e \quad (i = 1, 2, \dots, n)\tag{8.2.19a}\]
+where
+\[\begin{gathered} K_{ij}^e = \int_{\Omega_e} \left[ \frac{\partial \psi_i^e}{\partial x} \left( a_{11} \frac{\partial \psi_j^e}{\partial x} + a_{12} \frac{\partial \psi_j^e}{\partial y} \right) + \frac{\partial \psi_i^e}{\partial y} \left( a_{21} \frac{\partial \psi_j^e}{\partial x} + a_{22} \frac{\partial \psi_j^e}{\partial y} \right) \right. \\ \left. + a_{00} \psi_i^e \psi_j^e \right] \dd x \dd y \end{gathered}\tag{8.2.19b}\]
+\[f_i^e = \int_{\Omega_e} f \psi_i^e \dd x \dd y, \quad Q_i^e = \oint_{\Gamma_e} q_n \psi_i^e \dd s\]
+In matrix notation, (8.2.19a) takes the form
+\[[K^e]\{u^e\} = \{f^e\} + \{Q^e\} \quad \text{or} \quad \mathbf{K}^e \mathbf{u}^e = \mathbf{f}^e + \mathbf{Q}^e\tag{8.2.20a}\]
+where [see Eq. (8.2.18b)]
+\[\mathbf{K}^e = \int_{\Omega_e} \mathbf{B}^T \mathbf{C} \mathbf{B} \dd x \dd y, \quad \mathbf{f}^e = \int_{\Omega_e} \Psi \mathbf{f} \dd s, \quad \mathbf{Q}^e = \int_{\Gamma_e} \Psi \mathbf{q} \dd s\tag{8.2.20b}\]
+\[\mathbf{B} = \mathbf{D} \Psi^T = \begin{bmatrix} \psi_{1,x}^e & \psi_{2,x}^e & \dots & \psi_{n,x}^e \\ \psi_{1,y}^e & \psi_{2,y}^e & \dots & \psi_{n,y}^e \\ \psi_1^e & \psi_2^e & \dots & \psi_n^e \end{bmatrix}\]
+Note that $K_{ij}^e = K_{ji}^e$ (i.e., $[K^e]$ is a symmetric matrix of order $n \times n$) only when $a_{12} = a_{21}$. Equations (8.2.20a) and (8.2.20b) represents the finite element model of (8.2.1). This completes the finite element model development. Before we discuss assembly of element equations, it is informative to consider the derivation of the interpolations $\psi_i^e$ for certain basic elements and the evaluation of the element matrices in Eqs. (8.2.19b).
+% Source PDF 427
+\origpage{417}%
+\subsection{Derivation of Interpolation Functions}
+
+The finite element approximation $u_h^e(x, y)$ over an element $\Omega_e$ must satisfy the following conditions in order for the approximate solution to converge to the true solution:
+\begin{enumerate}
+\item $u_h^e$ must be continuous as required in the weak form of the problem (i.e., all terms in the weak form are represented as nonzero values).
+
+\item The polynomials used to represent $u_h^e$ must be complete (i.e., all terms, beginning with a constant term up to the highest-order used in the polynomial, should be included in $u_h^e$).
+
+\item All terms in the polynomial should be linearly independent.
+\end{enumerate}
+
+The number of linearly independent terms in the representation of $u_h^e$ dictates the shape and number of degrees of freedom of the element. Next, we discuss some of the basic polynomials and associated elements for the model problem with a single degree of freedom per node.
+
+\topic{Triangular Element}
+An examination of the weak form (8.2.10) and the finite element matrices in (8.2.19b) shows that $\psi_i^e$ should be at least linear functions of $x$ and $y$. The complete linear polynomial in $x$ and $y$ in $\Omega_e$ is of the form
+\[u_h^e(x, y) = c_1^e + c_2^e x + c_3^e y\tag{8.2.21}\]
+where $c_i^e$ are constants. The set $\{1, x, y\}$ is linearly independent and complete. Equation (8.2.21) defines a unique plane for fixed $c_i^e$. Thus, if $u(x, y)$ is a curved surface, $u_h^e(x, y)$ approximates the surface by a plane. In particular, $u_h^e(x, y)$ is uniquely defined on a triangle by the three values of $u_h^e(x, y)$ at the vertices of the triangle (see Fig.~8.2.2). Let us denote
+\[u_h^e(x_1, y_1) = u_1^e, \quad u_h^e(x_2, y_2) = u_2^e, \quad u_h^e(x_3, y_3) = u_3^e\tag{8.2.22}\]
+\bookfig{8.2.2}{Approximation of a curved surface over a triangle by a plane.}
+% Source PDF 428
+\origpage{418}%
+where $(x_i, y_i)$ denote the coordinates of the $i$th vertex of the triangle. Note that the triangle is uniquely defined by the three pairs of coordinates $(x_i, y_i)$.
+
+The three constants $c_i^e$ ($i = 1, 2, 3$) in (8.2.21) can be expressed in terms of three nodal values $u_i^e$ ($i = 1, 2, 3$). Thus, the polynomial (8.2.21) is associated with a triangular element and there are three nodes identified, namely, the vertices of the triangle. Equations in (8.2.22) have the explicit form
+\[u_1 \equiv u_h(x_1, y_1) = c_1 + c_2x_1 + c_3y_1\]
+\[u_2 \equiv u_h(x_2, y_2) = c_1 + c_2x_2 + c_3y_2\]
+\[u_3 \equiv u_h(x_3, y_3) = c_1 + c_2x_3 + c_3y_3\]
+where the element label $e$ is omitted for simplicity. Throughout the following discussion, this format will be followed. In matrix form, we have
+\[\begin{Bmatrix} u_1 \\ u_2 \\ u_3 \end{Bmatrix} = \begin{bmatrix} 1 & x_1 & y_1 \\ 1 & x_2 & y_2 \\ 1 & x_3 & y_3 \end{bmatrix} \begin{Bmatrix} c_1 \\ c_2 \\ c_3 \end{Bmatrix} \quad \text{or} \quad \mathbf{u} = \mathbf{Ac}\tag{8.2.23}\]
+Solution of (8.2.23) for $c_i$ ($i = 1, 2, 3$) requires the inversion of the coefficient matrix $\mathbf{A}$ in (8.2.23). The inverse ceases to exist whenever any two rows or columns are the same. Two rows or columns of the coefficient matrix in (8.2.23) will be the same only when all three nodes lie on the same line. Thus, in theory, as long as the three vertices of the triangle are distinct and do not lie on a line, the coefficient matrix is invertible. However, in actual computations, if any two of the three nodes are \emph{very close} to the third node or the three nodes are almost on the same line, the coefficient matrix can be \emph{nearly singular} and numerically noninvertible. Hence, we should avoid elements with narrow geometries (see Fig.~8.2.3) in finite element meshes.
+
+\bookfig{8.2.3}{Triangular geometries that should be avoided in finite element meshes.}
+
+Inverting the coefficient matrix in (8.2.23), we obtain
+\[[A]^{-1} = \frac{1}{2A} \begin{bmatrix} \alpha_1 & \alpha_2 & \alpha_3 \\ \beta_1 & \beta_2 & \beta_3 \\ \gamma_1 & \gamma_2 & \gamma_3 \end{bmatrix}, \quad 2A = \alpha_1 + \alpha_2 + \alpha_3\]
+where $2A$ is the determinant of the matrix $\mathbf{A}$, $A$ being the area of the triangle whose three vertices are at $(x_i, y_i)$ ($i = 1, 2, 3$). Solving for $c_i$ in terms of $u_i$ (i.e., $\{c\} = [A]^{-1}\{u\}$),
+
+% Source PDF 429
+\origpage{419}%
+we obtain
+\[\begin{aligned} c_1 &= \frac{1}{2A}(\alpha_1 u_1 + \alpha_2 u_2 + \alpha_3 u_3) \\ c_2 &= \frac{1}{2A}(\beta_1 u_1 + \beta_2 u_2 + \beta_3 u_3) \\ c_3 &= \frac{1}{2A}(\gamma_1 u_1 + \gamma_2 u_2 + \gamma_3 u_3) \end{aligned}\tag{8.2.24a}\]
+where $\alpha_i$, $\beta_i$, and $\gamma_i$ are constants that depend only on the global coordinates of element nodes $(x_i, y_i)$
+\[\left. \begin{aligned} \alpha_i &= x_j y_k - x_k y_j \\ \beta_i &= y_j - y_k \\ \gamma_i &= -(x_j - x_k) \end{aligned} \right\} \quad (i \neq j \neq k; i, j, \text{ and } k \text{ permute in a natural order})\tag{8.2.24b}\]
+Substituting for $c_i$ from (8.2.24a) into (8.2.21), we obtain
+\[\begin{aligned} u_h^e(x, y) &= \frac{1}{2A} [(u_1 \alpha_1 + u_2 \alpha_2 + u_3 \alpha_3) + (u_1 \beta_1 + u_2 \beta_2 + u_3 \beta_3)x \\ &\quad + (\gamma_1 u_1 + \gamma_2 u_2 + \gamma_3 u_3)y] \\ &= \sum_{i=1}^3 u_i^e \psi_i^e(x, y) \end{aligned}\tag{8.2.25a}\]
+where $\psi_i^e$ are the linear interpolation functions for the triangular element
+\[\psi_i^e = \frac{1}{2A_e} (\alpha_i^e + \beta_i^e x + \gamma_i^e y) \quad (i = 1, 2, 3)\tag{8.2.25b}\]
+and $\alpha_i^e$, $\beta_i^e$, and $\gamma_i^e$ are the constants defined in (8.2.24b). The linear interpolation functions $\psi_i^e$ are shown in Fig.~8.2.4.
+
+The interpolation functions $\psi_i^e$ have the properties
+\[\psi_i^e(x_j^e, y_j^e) = \delta_{ij} \quad (i, j = 1, 2, 3)\tag{8.2.26a}\]
+\[\sum_{i=1}^3 \psi_i^e = 1, \quad \sum_{i=1}^3 \frac{\partial \psi_i^e}{\partial x} = 0, \quad \sum_{i=1}^3 \frac{\partial \psi_i^e}{\partial y} = 0\tag{8.2.26b}\]
+\bookfig{8.2.4}{Interpolation functions for the three-node triangle.}
+% Source PDF 430
+\origpage{420}%
+\bookfig{8.2.5}{Representation of a continuous function $u(x, y)$ by linear interpolation functions of three-node triangular elements.}
+
+Note that (8.2.24a) determines a plane surface passing through $u_1$, $u_2$, and $u_3$. Hence, use of the linear interpolation functions $\psi_i^e$ of a triangle will result in the approximation of the curved surface $u(x, y)$ by a planar function $u_h^e = \sum_{i=1}^3 u_i^e \psi_i^e$ as shown in Fig.~8.2.5. We consider an example of computing $\psi_i^e$.
+
+\examplehead{8.2.1}{}
+Consider the triangular element shown in Fig.~8.2.6. Let
+\[u_h(x, y) = c_1 + c_2 x + c_3 y = [1\quad x\quad y] \begin{Bmatrix} c_1 \\ c_2 \\ c_3 \end{Bmatrix}\]
+\bookfig{8.2.6}{The triangular element of Example 8.2.1.}
+% Source PDF 431
+\origpage{421}%
+Evaluating this polynomial at nodes 1, 2, and 3, we obtain the equations
+\[\begin{Bmatrix} u_1 \\ u_2 \\ u_3 \end{Bmatrix} = \begin{bmatrix} 1 & 2 & 1 \\ 1 & 5 & 3 \\ 1 & 3 & 4 \end{bmatrix} \begin{Bmatrix} c_1 \\ c_2 \\ c_3 \end{Bmatrix}, \quad \begin{Bmatrix} c_1 \\ c_2 \\ c_3 \end{Bmatrix} = [A]^{-1} \begin{Bmatrix} u_1 \\ u_2 \\ u_3 \end{Bmatrix}\]
+where
+\[[A]^{-1} = \begin{bmatrix} 1 & 2 & 1 \\ 1 & 5 & 3 \\ 1 & 3 & 4 \end{bmatrix}^{-1} = \frac{1}{7} \begin{bmatrix} 11 & -5 & 1 \\ -1 & 3 & -2 \\ -2 & -1 & 3 \end{bmatrix}\]
+Substituting the last expression into $u_h$, we obtain
+\[\begin{aligned} u_h(x, y) &= [1\quad x\quad y] [A]^{-1} \begin{Bmatrix} u_1 \\ u_2 \\ u_3 \end{Bmatrix}\\ &= \frac{1}{7} [11 - x - 2y, -5 + 3x - y, 1 - 2x + 3y] \begin{Bmatrix} u_1 \\ u_2 \\ u_3 \end{Bmatrix} \\ &\equiv \{\psi_1^e\quad\psi_2^e\quad\psi_3^e\} \begin{Bmatrix} u_1 \\ u_2 \\ u_3 \end{Bmatrix} = \sum_{i=1}^3 \psi_i^e u_i^e \end{aligned}\]
+where
+\[\psi_1^e = \frac{1}{7}(11 - x - 2y), \quad \psi_2^e = \frac{1}{7}(-5 + 3x - y), \quad \psi_3^e = \frac{1}{7}(1 - 2x + 3y)\]
+Alternatively, from definitions (8.2.24b), we have
+\[\begin{gathered} \alpha_1 = 5 \times 4 - 3 \times 3 = 11,\quad \alpha_2 = 3 \times 1 - 2 \times 4 = -5,\quad \alpha_3 = 2 \times 3 - 5 \times 1 = 1 \\ \beta_1 = 3 - 4 = -1,\quad \beta_2 = 4 - 1 = 3,\quad \beta_3 = 1 - 3 = -2 \\ \gamma_1 = -(5 - 3) = -2,\quad \gamma_2 = -(3 - 2) = -1,\quad \gamma_3 = -(2 - 5) = 3 \\ 2A = \alpha_1 + \alpha_2 + \alpha_3 = 7 \end{gathered}\]
+The interpolation functions are
+\[\psi_1^e = \frac{1}{7}(11 - x - 2y), \quad \psi_2^e = \frac{1}{7}(-5 + 3x - y), \quad \psi_3^e = \frac{1}{7}(1 - 2x + 3y)\]
+which are the same as those obtained earlier.
+
+\topic{Linear Rectangular Element}
+Next, consider the complete polynomial
+\[u_h^e(x, y) = c_1^e + c_2^e x + c_3^e y + c_4^e xy\tag{8.2.27}\]
+which contains four linearly independent terms and is linear in $x$ and $y$, with a bilinear term in $x$ and $y$. This polynomial requires an element with four nodes. There are two possible geometric shapes: a triangle with the fourth node at the center (or centroid) of the triangle or
+% Source PDF 432
+\origpage{422}%
+
+a rectangle with the nodes at the vertices. A triangle with a fourth node at the center does not provide a single-valued variation of $u$ at interelement boundaries, resulting in \emph{incompatible} variation of $u$ at interelement boundaries and is therefore not admissible (see Fig.~8.2.7). The linear rectangular element is a compatible element because on any side $u_h^e$ varies only linearly and there are two nodes to uniquely define it.
+
+\bookfig{8.2.7}{Incompatible four-node triangular elements.}
+
+Here we consider an approximation of the form (8.2.27) and use a rectangular element with sides $a$ and $b$ [see Fig.~8.2.8(a)]. For the sake of convenience, we choose a local coordinate system $(\bar{x}, \bar{y})$ to derive the interpolation functions. We assume that (the element label is omitted)
+\[u_h(\bar{x}, \bar{y}) = c_1 + c_2 \bar{x} + c_3 \bar{y} + c_4 \bar{x} \bar{y}\tag{8.2.28}\]
+and require
+\[\begin{aligned} u_1 &= u_h(0, 0) = c_1 \\ u_2 &= u_h(a, 0) = c_1 + c_2 a \\ u_3 &= u_h(a, b) = c_1 + c_2 a + c_3 b + c_4 a b \\ u_4 &= u_h(0, b) = c_1 + c_3 b \end{aligned}\tag{8.2.29}\]
+Solving for $c_i$ ($i = 1, \dots, 4$), we obtain
+\[\begin{aligned} c_1 &= u_1, & c_2 &= \frac{u_2 - u_1}{a} \\ c_3 &= \frac{u_4 - u_1}{b}, & c_4 &= \frac{u_3 - u_4 + u_1 - u_2}{ab} \end{aligned}\tag{8.2.30}\]
+Substituting (8.2.30) into (8.2.28), we obtain
+\[\begin{aligned} u_h(\bar{x}, \bar{y}) &= u_1 \left( 1 - \frac{\bar{x}}{a} - \frac{\bar{y}}{b} + \frac{\bar{x} \bar{y}}{ab} \right) + u_2 \left( \frac{\bar{x}}{a} - \frac{\bar{x} \bar{y}}{ab} \right) \\ &\quad{}+ u_3 \frac{\bar{x} \bar{y}}{ab} + u_4 \left( \frac{\bar{y}}{b} - \frac{\bar{x} \bar{y}}{ab} \right) \\ &= u_1^e \psi_1^e + u_2^e \psi_2^e + u_3^e \psi_3^e + u_4^e \psi_4^e = \sum_{i=1}^4 u_i^e \psi_i^e \end{aligned}\tag{8.2.31}\]
+% Source PDF 433
+\origpage{423}%
+\bookfig{8.2.8}{Linear rectangular element and its interpolation functions.}
+
+where
+\[\begin{aligned}\psi_1^e &= \left(1 - \frac{\bar{x}}{a}\right) \left(1 - \frac{\bar{y}}{b}\right), \quad \psi_2^e = \frac{\bar{x}}{a} \left(1 - \frac{\bar{y}}{b}\right) \\ \psi_3^e &= \frac{\bar{x}}{a} \frac{\bar{y}}{b}, \quad \psi_4^e = \left(1 - \frac{\bar{x}}{a}\right) \frac{\bar{y}}{b}\end{aligned}\tag{8.2.32a}\]
+or, in concise form,
+\[\psi_i^e(\bar{x}, \bar{y}) = (-1)^{i+1} \left(1 - \frac{\bar{x} + \bar{x}_i}{a}\right) \left(1 - \frac{\bar{y} + \bar{y}_i}{b}\right)\tag{8.2.32b}\]
+where $(\bar{x}_i, \bar{y}_i)$ are the $(\bar{x}, \bar{y})$ coordinates of node $i$. The interpolation functions are shown in Fig.~8.2.8(b). Once again, we have
+\[\psi_i^e(\bar{x}_j, \bar{y}_j) = \delta_{ij} \quad (i, j = 1, \dots, 4), \quad \sum_{i=1}^4 \psi_i^e = 1\tag{8.2.33}\]
+% Source PDF 434
+\origpage{424}%
+The procedure given above for the construction of the interpolation functions involves the inversion of an $n \times n$ matrix, where $n$ is the number of nodes in the element. When $n$ is large, the inversion becomes very tedious.
+
+Alternatively, the interpolation functions for rectangular element can also be obtained by taking the tensor product of the corresponding one-dimensional interpolation functions. To obtain the linear interpolation functions of a rectangular element, we take the “tensor product” of the one-dimensional linear interpolation functions (3.2.19) associated with sides 1--2 and 1--3:
+\[\begin{Bmatrix} 1 - \frac{\bar{x}}{a} \\ \frac{\bar{x}}{a} \end{Bmatrix} \begin{Bmatrix} 1 - \frac{\bar{y}}{b} \\ \frac{\bar{y}}{b} \end{Bmatrix}^T = \begin{bmatrix} \psi_1 & \psi_4 \\ \psi_2 & \psi_3 \end{bmatrix}\tag{8.2.34}\]
+The alternative procedure that makes use of the interpolation properties (8.2.33) can also be used. Here we illustrate the alternative procedure for the four-node rectangular element. Equation (8.2.26a) requires that
+\[\psi_1^e(\bar{x}_i, \bar{y}_i) = 0 \quad (i = 2, 3, 4), \quad \psi_1^e(\bar{x}_1, \bar{y}_1) = 1\]
+That is, $\psi_1^e$ is identically zero on lines $\bar{x} = a$ and $\bar{y} = b$. Hence, $\psi_1^e(\bar{x}, \bar{y})$ must be of the form
+\[\psi_1^e(\bar{x}, \bar{y}) = c_1(a - \bar{x})(b - \bar{y}) \text{ for any } c_1 \neq 0\]
+Using the condition $\psi_1^e(\bar{x}_1, \bar{y}_1) = \psi_1^e(0, 0) = 1$, we obtain $c_1 = 1/ab$. Hence,
+\[\psi_1^e(\bar{x}, \bar{y}) = \frac{1}{ab}(a - \bar{x})(b - \bar{y}) = \left(1 - \frac{\bar{x}}{a}\right)\left(1 - \frac{\bar{y}}{b}\right)\]
+Likewise, we can obtain the remaining three interpolation functions.
+
+\topic{Quadratic Elements}
+\bookfig{8.2.9}{(a) Quadratic triangular element. (b) Eight-node quadratic rectangular element. (c) Nine-node quadratic rectangular element.}
+
+A quadratic triangular element must have three nodes per side in order to define a unique quadratic variation along that side. Thus, there are a total of six nodes in a quadratic triangular element [see Fig.~8.2.9(a)]. A six-term complete polynomial that includes both $x$ and $y$ is
+\[u_h^e(x, y) = c_1 + c_2x + c_3y + c_4xy + c_5x^2 + c_6y^2\tag{8.2.35}\]
+The constants may be expressed in terms of the six nodal values by the procedure outlined for the three-node triangular element and four-node rectangular element. However, in practice the interpolation functions of higher-order elements are derived using the alternative procedure (i.e., use the interpolation properties).
+
+Similarly, a quadratic rectangular element has three nodes per side, resulting in an eight-node rectangular element [see Fig.~8.2.9(b)]. The eight-term polynomial is
+\[u_h^e(x, y) = c_1 + c_2x + c_3y + c_4xy + c_5x^2 + c_6y^2 + c_7xy^2 + c_8yx^2\tag{8.2.36}\]
+The interpolation functions of this element cannot be generated by the tensor product of one-dimensional quadratic functions (3.2.27). Indeed, the two-dimensional interpolation functions associated with the tensor product of one-dimensional quadratic functions correspond to the nine-node rectangular element [see Fig.~8.2.9(c)]. The nine-term polynomial
+% Source PDF 435
+\origpage{425}%
+
+is given by
+\[u_h^e(x, y) = c_1 + c_2x + c_3y + c_4xy + c_5x^2 + c_6y^2 + c_7xy^2 + c_8yx^2 + c_9x^2y^2\tag{8.2.37}\]
+Additional discussion on the derivation of element interpolation functions is presented in Chapter~9.
+
+\subsection{Evaluation of Element Matrices and Vectors}
+
+The exact evaluation of the element matrices $[K^e]$ and $\{f^e\}$ in (8.2.19b) is, in general, not easy. In general, they are evaluated using numerical integration techniques described in Section~9.3. However, when $a_{ij}$, $a_{00}$, and $f$ are elementwise constant, it is possible to evaluate the integrals exactly over the linear triangular and rectangular elements discussed in the previous section. The boundary integral in $\{Q^e\}$ of (8.2.19b) can be evaluated whenever $q_n$ is known. For an interior element (i.e., an element that does not have any of its sides on the boundary of the problem), the contribution from the boundary integral cancels with similar contributions from adjoining elements of the mesh (analogous to the $Q_i^e$ in the one-dimensional problems). A more detailed discussion is given below.
+
+For the sake of brevity, we rewrite $[K^e]$ in (8.2.19b) as the sum of five basic matrices $[S^{\alpha\beta}](\alpha, \beta = 0, 1, 2)$
+\[[K^e] = a_{00}[S^{00}] + a_{11}[S^{11}] + a_{12}[S^{12}] + a_{21}[S^{12}]^T + a_{22}[S^{22}]\tag{8.2.38}\]
+% Source PDF 436
+\origpage{426}%
+where $[\cdot]^T$ denotes the transpose of the enclosed matrix, and
+\[S_{ij}^{\alpha\beta} = \int_{\Omega_e} \psi_{i,\alpha} \psi_{j,\beta} \dd x \dd y\tag{8.2.39}\]
+with $\psi_{i,\alpha} \equiv \partial \psi_i / \partial x_\alpha$, $x_1 = x$, and $x_2 = y$; $\psi_{i,0} = \psi_i$. All the matrices in (8.2.38) and interpolation functions in (8.2.39) are understood to be defined over an element, i.e., all expressions and quantities should have the element label $e$, but these are omitted in the interest of brevity. We now proceed to compute the matrices in (8.2.39) and (8.2.19b) using the linear interpolation functions derived in the previous section.
+
+\topic{Element Matrices of a Linear Triangular Element}
+First, we note that integrals of polynomials over arbitrary shaped triangular domains can be evaluated exactly. To this end, let $I_{mn}$ denote the integral of the expression $x^m y^n$ over an arbitrary triangle $\Delta$
+\[I_{mn} \equiv \int_{\Delta} x^m y^n \dd x \dd y\tag{8.2.40}\]
+Then, it can be shown that
+\[\begin{aligned} I_{00} &= \int_{\Delta} x^0 y^0 \dd x \dd y = \int_{\Delta} 1 \cdot \dd x \dd y = A \quad \text{area of the triangle} \\ I_{10} &= \int_{\Delta} x^1 y^0 \dd x \dd y = \int_{\Delta} x \dd x \dd y = A\hat{x}, \quad \hat{x} = \frac{1}{3} \sum_{i=1}^3 x_i \\ I_{01} &= \int_{\Delta} x^0 y^1 \dd x \dd y = \int_{\Delta} y \dd x \dd y = A\hat{y}, \quad \hat{y} = \frac{1}{3} \sum_{i=1}^3 y_i \\ I_{11} &= \int_{\Delta} xy \dd x \dd y = \frac{A}{12} \left( \sum_{i=1}^3 x_i y_i + 9\hat{x}\hat{y} \right) \\ I_{20} &= \int_{\Delta} x^2 \dd x \dd y = \frac{A}{12} \left( \sum_{i=1}^3 x_i^2 + 9\hat{x}^2 \right) \\ I_{02} &= \int_{\Delta} y^2 \dd x \dd y = \frac{A}{12} \left( \sum_{i=1}^3 y_i^2 + 9\hat{y}^2 \right) \end{aligned}\tag{8.2.41}\]
+where $(x_i, y_i)$ are the coordinates of the vertices of the triangle. We can use the above results to evaluate integrals defined over triangular elements.
+
+Next, we evaluate $[K^e]$ and $\{f^e\}$ for linear triangular element under the assumption that $a_{ij}$ and $f$ are elementwise constant. Also, note that (see Problem 8.1)
+\[\sum_{i=1}^3 \alpha_i^e = 2A_e, \quad \sum_{i=1}^3 \beta_i^e = 0, \quad \sum_{i=1}^3 \gamma_i^e = 0\tag{8.2.42a}\]
+\[\alpha_i^e + \beta_i^e \hat{x}_e + \gamma_i^e \hat{y}_e = \frac{2}{3} A_e\tag{8.2.42b}\]
+\[\frac{\partial \psi_i}{\partial x} = \frac{\beta_i^e}{2A_e}, \quad \frac{\partial \psi_i}{\partial y} = \frac{\gamma_i^e}{2A_e}\tag{8.2.43}\]
+% Source PDF 437
+\origpage{427}%
+we obtain
+\[\begin{aligned} S_{ij}^{11} &= \frac{1}{4A} \beta_i \beta_j, \quad S_{ij}^{12} = \frac{1}{4A} \beta_i \gamma_j, \quad S_{ij}^{22} = \frac{1}{4A} \gamma_i \gamma_j \\ S_{ij}^{00} &= \frac{1}{4A} \left\{ [\alpha_i \alpha_j + (\alpha_i \beta_j + \alpha_j \beta_i) \hat{x} + (\alpha_i \gamma_j + \alpha_j \gamma_i) \hat{y}] \right. \\ &\quad \left. + \frac{1}{A} [I_{20} \beta_i \beta_j + I_{11} (\gamma_i \beta_j + \gamma_j \beta_i) + I_{02} \gamma_i \gamma_j] \right\} \end{aligned}\tag{8.2.44}\]
+In view of the identity (8.2.42b) and for an elementwise constant value of $f = f_e$, we have
+\[\begin{aligned} f_i^e &= \int_{\Delta_e} f_e \psi_i^e(x, y) \dd x \dd y = \frac{f_e}{2A_e} \int_{\Delta_e} (\alpha_i^e + \beta_i^e x + \gamma_i^e y) \dd x \dd y \\ &= \frac{f_e}{2A_e} (\alpha_i^e I_{00} + \beta_i^e I_{10} + \gamma_i^e I_{01}) \\ &= \frac{f_e}{2A_e} (\alpha_i^e A_e + \beta_i^e A_e \hat{x}_e + \gamma_i^e A_e \hat{y}_e) \\ &= \frac{1}{2} f_e (\alpha_i^e + \beta_i^e \hat{x}_e + \gamma_i^e \hat{y}_e) = \frac{1}{3} f_e A_e \end{aligned}\tag{8.2.45}\]
+The result in (8.2.45) should be obvious because for a constant source $f_e$ the total magnitude of the source (say, heat) on the element is equal to $f_e A_e$, which is then distributed equally among the three nodes, giving a nodal value of $f_e A_e / 3$.
+
+Once the coordinates of the element nodes are known, we can compute $\alpha_i^e$, $\beta_i^e$, and $\gamma_i^e$ from (8.2.24b) and substitute into (8.2.44) to obtain the element matrices, which in turn can be used in (8.2.38) to obtain the element matrix $[K^e]$. In particular, when $a_{12}$, $a_{21}$, and $a_{00}$ are zero and $a_{11}$ and $a_{22}$ are elementwise constant, Eq. (8.2.1) becomes
+\[-\left(a_{11} \frac{\partial^2 u}{\partial x^2} + a_{22} \frac{\partial^2 u}{\partial y^2}\right) - f = 0 \text{ in } \Omega_e\tag{8.2.46}\]
+and the associated element coefficient matrix for a linear triangular element is
+\[K_{ij}^e = \frac{1}{4A_e} (a_{11}^e \beta_i^e \beta_j^e + a_{22}^e \gamma_i^e \gamma_j^e)\tag{8.2.47}\]
+
+\bookfig{8.2.10}{The right-angle linear triangular element of Example 8.2.2.}
+
+\examplehead{8.2.2}{}
+Consider the right-angle triangle shown in Fig.~8.2.10(a). We wish to determine the element coefficient matrix $[K^e]$ of (8.2.47) and source vector $\{f^e\}$ associated with the Poisson equation (8.2.46). We note that the element calculations do not depend on the global coordinate system $(x, y)$. Therefore, we choose the local coordinate system $(\hat{x}, \hat{y})$ to compute $A$, $\alpha$, $\beta$, and $\gamma$ for
+% Source PDF 438
+\origpage{428}%
+
+the element. We have
+\[\begin{gathered}2A = ab, \quad \alpha_1 = ab, \quad \alpha_2 = 0, \quad \alpha_3 = 0, \\ \beta_1 = -b, \quad \beta_2 = b, \quad \beta_3 = 0, \\ \gamma_1 = -a, \quad \gamma_2 = 0, \quad \gamma_3 = a\end{gathered}\]
+\[\psi_1 = 1 - \frac{\bar{x}}{a} - \frac{\bar{y}}{b}, \quad \psi_2 = \frac{\bar{x}}{a}, \quad \psi_3 = \frac{\bar{y}}{b}\]
+and
+\[[K^e] = \frac{a_{11}^e}{2ab} \begin{bmatrix} b^2 & -b^2 & 0 \\ -b^2 & b^2 & 0 \\ 0 & 0 & 0 \end{bmatrix} + \frac{a_{22}^e}{2ab} \begin{bmatrix} a^2 & 0 & -a^2 \\ 0 & 0 & 0 \\ -a^2 & 0 & a^2 \end{bmatrix}, \quad \{f^e\} = \frac{f_e ab}{6} \begin{Bmatrix} 1 \\ 1 \\ 1 \end{Bmatrix}\tag{8.2.48}\]
+If $a_{11}^e = a_{22}^e = k_e$, for the numbering system shown in Fig.~8.2.10(a), we have
+\[[K^e] = \frac{k_e}{2ab} \begin{bmatrix} b^2 + a^2 & -b^2 & -a^2 \\ -b^2 & b^2 & 0 \\ -a^2 & 0 & a^2 \end{bmatrix}, \quad \{f^e\} = \frac{f_e ab}{6} \begin{Bmatrix} 1 \\ 1 \\ 1 \end{Bmatrix}\tag{8.2.49}\]
+In addition, if $a = b$, we have
+\[[K^e] = \frac{k_e}{2} \begin{bmatrix} 2 & -1 & -1 \\ -1 & 1 & 0 \\ -1 & 0 & 1 \end{bmatrix}, \quad \{f^e\} = \frac{f_e a^2}{6} \begin{Bmatrix} 1 \\ 1 \\ 1 \end{Bmatrix}\tag{8.2.50}\]
+We note that contents of $[K^e]$ depend, even for the same geometry, on the node numbering scheme, as shown in Figs.~8.2.10(a) and 8.2.10(b). For the same element, if the node numbering is changed, the element coefficients will change accordingly. For example, if we renumber the element nodes of the element in Fig.~8.2.10(a) to be those in Fig.~8.2.10(b), then $[K^e]$ for the element in Fig.~8.2.10(b) is obtained from (8.2.49) [which corresponds to the element numbering in Fig.~8.2.10(a)] by moving rows and columns $1 \rightarrow 3$, $3 \rightarrow 2$, and $2 \rightarrow 1$ (if the first row and column are moved after the third row and column, the last two
+% Source PDF 439
+\origpage{429}%
+moves are automatic):
+\begin{center}\input{figures/fig-8.2.10-order}\end{center}
+In addition, all elements with the same geometry and node numbering, irrespective of their orientation (i.e., rigid body rotation about an axis perpendicular to the plane of the element), have the same coefficient matrix. Elements with the same coefficient matrix are listed in Fig.~8.2.11. For uniformity, we fix the sign convention and use counterclockwise numbering scheme for the element nodes.
+
+\bookfig{8.2.11}{Coefficient matrices associated with Eq. (8.2.46) with $a_{11}^e = a_{22}^e = k_e$ for two different element node numbers of linear right-angle triangular elements.}
+
+\topic{Element Matrices of a Linear Rectangular Element}
+\bookfig{8.2.12}{A rectangular element with the global and local coordinate systems.}
+
+When the data $a_{ij}$ ($i, j = 0, 1, 2$) and $f$ of the problem is not a function of $x$ and $y$, we can use the interpolation functions in (8.2.32a), expressed in the local coordinates $(\bar{x}, \bar{y})$ that are mere translation of $(x, y)$ (see Fig.~8.2.12), to compute the element coefficients $S_{ij}^{a\beta}$ ($\alpha, \beta = 1, 2$) of Eq. (8.2.39). For example, we have
+\[S_{ij}^{00} = \int_{\Omega_e} \psi_i(x, y) \psi_j(x, y) \dd x \dd y = \int_0^a \int_0^b \psi_i \psi_j \dd \bar{x} \dd \bar{y}\]
+where $a$ and $b$ are the lengths along the $\bar{x}$ and $\bar{y}$ axes of the element. Since the integration with respect to $\bar{x}$ and $\bar{y}$ can be carried out independent of each other, integration over a
+% Source PDF 440
+\origpage{430}%
+
+rectangular element becomes a pair of line integrals. We have
+\[\begin{aligned} S_{11}^{00} &= \int_0^a \int_0^b \psi_1 \psi_1 \dd \bar{x} \dd \bar{y} = \int_0^a \int_0^b \left(1 - \frac{\bar{x}}{a}\right) \left(1 - \frac{\bar{y}}{b}\right) \left(1 - \frac{\bar{x}}{a}\right) \left(1 - \frac{\bar{y}}{b}\right) \dd \bar{x} \dd \bar{y} \\ &= \int_0^a \left(1 - \frac{\bar{x}}{a}\right)^2 \dd \bar{x} \int_0^b \left(1 - \frac{\bar{y}}{b}\right)^2 \dd \bar{y} = \frac{a}{3}\frac{b}{3} = \frac{ab}{9} \end{aligned}\]
+Similarly, we can evaluate all the matrices $[S^{\alpha\beta}]$ with the aid of the following integral identities:
+\[\begin{aligned} \int_0^a \left(1 - \frac{s}{a}\right) \dd s &= \frac{a}{2}, \quad \int_0^a \frac{s}{a} \dd s = \frac{a}{2} \\ \int_0^a \left(1 - \frac{s}{a}\right)^2 \dd s &= \frac{a}{3}, \quad \int_0^a \frac{s}{a} \left(1 - \frac{s}{a}\right) \dd s = \frac{a}{6}, \quad \int_0^a \left(\frac{s}{a}\right)^2 \dd s = \frac{a}{3} \end{aligned}\tag{8.2.51}\]
+In summary, the element matrices $[S^{\alpha\beta}]$ for a rectangular element are
+\[[S^{11}] = \frac{b}{6a} \begin{bmatrix} 2 & -2 & -1 & 1 \\ -2 & 2 & 1 & -1 \\ -1 & 1 & 2 & -2 \\ 1 & -1 & -2 & 2 \end{bmatrix}, \quad [S^{12}] = \frac{1}{4} \begin{bmatrix} 1 & 1 & -1 & -1 \\ -1 & -1 & 1 & 1 \\ -1 & -1 & 1 & 1 \\ 1 & 1 & -1 & -1 \end{bmatrix}\tag{8.2.52}\]
+\[[S^{22}] = \frac{a}{6b} \begin{bmatrix} 2 & 1 & -1 & -2 \\ 1 & 2 & -2 & -1 \\ -1 & -2 & 2 & 1 \\ -2 & -1 & 1 & 2 \end{bmatrix}, \quad [S^{00}] = \frac{ab}{36} \begin{bmatrix} 4 & 2 & 1 & 2 \\ 2 & 4 & 2 & 1 \\ 1 & 2 & 4 & 2 \\ 2 & 1 & 2 & 4 \end{bmatrix}\]
+\[\{f\} = \frac{1}{4} f_e ab \{1 \quad 1 \quad 1 \quad 1\}^T\]
+% Source PDF 441
+\origpage{431}%
+\examplehead{8.2.3}{}
+Here, we wish to determine the element coefficient matrix $[K^e]$ associated with the Poisson equation (8.2.46) over a linear rectangular element. We have
+\[[K^e] = a_{11}^e [S^{11}] + a_{22}^e [S^{22}]\]
+or
+\[[K^e] = \frac{a_{11}^e b}{6a} \begin{bmatrix} 2 & -2 & -1 & 1 \\ -2 & 2 & 1 & -1 \\ -1 & 1 & 2 & -2 \\ 1 & -1 & -2 & 2 \end{bmatrix} + \frac{a_{22}^e a}{6b} \begin{bmatrix} 2 & 1 & -1 & -2 \\ 1 & 2 & -2 & -1 \\ -1 & -2 & 2 & 1 \\ -2 & -1 & 1 & 2 \end{bmatrix}\tag{8.2.53}\]
+Note that the coefficient matrix is a function of both element aspect ratios $a/b$ and $b/a$. Therefore, elements with very large aspect ratios should not be used as they will result in an ill-conditioned matrix (i.e., very large numbers are added to very small numbers), where either $[S^{11}]$ or $[S^{22}]$ will dominate the element matrix.
+
+For $a_{11}^e = a_{22}^e = k_e$, the element coefficient matrix becomes
+\[[K^e] = \frac{k_e}{6ab} \begin{bmatrix} 2(a^2 + b^2) & a^2 - 2b^2 & -(a^2 + b^2) & b^2 - 2a^2 \\ a^2 - 2b^2 & 2(a^2 + b^2) & b^2 - 2a^2 & -(a^2 + b^2) \\ -(a^2 + b^2) & b^2 - 2a^2 & 2(a^2 + b^2) & a^2 - 2b^2 \\ b^2 - 2a^2 & -(a^2 + b^2) & a^2 - 2b^2 & 2(a^2 + b^2) \end{bmatrix}\tag{8.2.54}\]
+When the element aspect ratio is $a/b = 1$, the coefficient matrix in Eq. (8.2.54) becomes
+\[[K^e] = \frac{k_e}{6} \begin{bmatrix} 4 & -1 & -2 & -1 \\ -1 & 4 & -1 & -2 \\ -2 & -1 & 4 & -1 \\ -1 & -2 & -1 & 4 \end{bmatrix}\tag{8.2.55}\]
+\topic{Evaluation of Boundary Integrals}
+Here, we consider the evaluation of boundary integrals of the type [see Eq. (8.2.19b)]
+\[Q_i^e = \oint_{\Gamma_e} q_n^e \psi_i^e(s) \, \dd s\tag{8.2.56}\]
+where $q_n^e$ is a known function of the distance $s$ along the boundary $\Gamma_e$. It is not necessary to compute such integrals when a portion of $\Gamma_e$ does not coincide with the boundary $\Gamma$ of the total domain $\Omega$ [see Fig.~8.2.13(a)]. On portions of $\Gamma_e$ that are in the interior of the domain $\Omega$, $q_n^e$ on side $(i, j)$ of element $\Omega_e$ cancels with $q_n^f$ on side $(p, q)$ of element $\Omega_f$ when sides $(i, j)$ of element $\Omega_e$ and $(p, q)$ of element $\Omega_f$ are the same (i.e., at the interface of elements $\Omega_e$ and $\Omega_f$). This can be viewed as the equilibrium of the internal “flux” [see Fig.~8.2.13(b)]. When $\Gamma_e$ falls on the boundary of the domain $\Omega$, $q_n$ is either known as a function of $s$ [see Fig.~8.2.13(c)] or to be determined in the postcomputation. The primary variable must be specified on the portion of the boundary where $q_n$ is not specified.

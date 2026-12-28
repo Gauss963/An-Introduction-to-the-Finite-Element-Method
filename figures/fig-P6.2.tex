@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[profile,fill=Light] (0,-.16) rectangle (4.08,.16);
+\foreach \x/\s in {0/-1,5.92/1}{
+ \path[support] (\x,-.55) rectangle (\x+.35*\s,.55);
+ \draw[Ink,thick] (\x,-.55)--(\x,.55);}
+\draw[FieldTeal,thick] (4.08,0)--(4.3,0) decorate[decoration={zigzag,segment length=7pt,amplitude=4pt}]{--(5.65,0)}--(5.92,0);
+\node[above] at (5,.2){$k$};
+\draw[Guide] (1.75,.16)--(2.41,.62) node[right]{$E,A$};
+\draw[axis] (0,-.48)--(.83,-.48) node[right]{$x,u$};
+\draw[Guide] (0,-.55)--(0,-1.36) (4.08,-.67)--(4.08,-1.36);
+\draw[measure] (0,-1.12)--node[fill=white]{$L$}(4.08,-1.12);
+\end{tikzpicture}

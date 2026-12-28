@@ -1018,14 +1018,11 @@ File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 ) [7
 
 
-] [8])
+] [8] [9])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [9] [10
-
-
-] (preface
+ [10] (preface
 [11
 
 
@@ -1136,10 +1133,118 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (figures/fig-P5.signs) (figures/fig-P5.28) [276] (figures/fig-P5.29)
 (figures/fig-P5.30) [277] (figures/fig-P5.31) (figures/fig-P5.32) [278]
 (figures/fig-P5.33) (figures/fig-P5.34) [279] (figures/fig-P5.35) [280])
-[281
+(chapter6 [281
 
-] (main.aux (cover.aux))
+]
+Chapter 6.
+[282
+
+] [283] [284] [285] [286] [287] [288] [289] [290] (figures/fig-6.1.1)
+(figures/fig-6.1.2) [291] [292] (figures/fig-6.1.3) [293] [294] [295]
+(figures/fig-6.1.4) [296] [297] [298] (figures/fig-6.1.5) [299]
+(figures/fig-6.1.6) [300] [301] (figures/fig-6.1.7) [302] [303]
+(figures/fig-6.2.1) [304] [305] [306] [307] (figures/fig-6.2.2) [308] [309]
+[310] [311] [312] [313] [314] [315] [316] [317] [318] (figures/fig-6.2.3)
+(figures/fig-6.2.4) [319] [320] [321] [322] (figures/fig-6.2.5)
+(figures/fig-6.2.6) [323] (figures/fig-6.2.7) [324] [325] (figures/fig-P6.1)
+(figures/fig-P6.2) [326] (figures/fig-P6.5) (figures/fig-P6.6) [327]
+(figures/fig-P6.9) (figures/fig-P6.10) [328] [329] [330] [331]) (chapter7
+[332
+
+]
+Chapter 7.
+(figures/fig-7.1.1) [333
+
+] (figures/fig-7.1.2) [334] [335] (figures/fig-7.1.3)
+[336] [337] (figures/fig-7.1.4) [338] [339] [340] [341] [342] [343] [344]
+[345] (figures/fig-7.2.1) [346] (figures/fig-7.2.2) [347] [348] [349]
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+ [350]
+[351] [352] (figures/fig-7.2.3
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <17.28> on input line 7.
+) [353] [354] [355] [356] [357
+
+] [358
+
+] [359
+
+]
+[360
+
+] [361
+
+] [362
+
+] (figures/fig-7.3.1) [363
+
+] [364
+
+] [365
+
+] [366
+
+]
+(figures/fig-7.3.2) [367
+
+] [368
+
+] [369
+
+] (figures/fig-7.3.3) [370
+
+] [371
+
+]
+(figures/fig-7.3.4) [372
+
+] [373
+
+] [374
+
+] (figures/fig-7.3.5) [375
+
+] [376
+
+] [377
+
+]
+[378
+
+] (figures/fig-7.3.6) [379
+
+] [380
+
+] [381
+
+] [382
+
+] (figures/fig-7.3.7) [383
+
+]
+[384
+
+] (figures/fig-7.3.8) [385
+
+] [386
+
+] [387
+
+] [388
+
+] [389
+
+] (figures/fig-P7.16)
+(figures/fig-P7.17) [390] [391] (figures/fig-P7.31) [392] (figures/fig-P7.53)
+(figures/fig-P7.54) [393] [394]) [395] (main.aux (cover.aux))
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 2.02502pt have occurred.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 50DC8A966C42963255E8F2C603564042;20790.
+(rerunfilecheck)             Checksum: 506F791DBEED983241A6D77469407E70;27155.
  )
-Output written on main.xdv (293 pages, 9655016 bytes).
+Output written on main.xdv (407 pages, 12704912 bytes).

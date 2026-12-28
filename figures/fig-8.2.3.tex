@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\small]
+\begin{scope}[rotate=26.5]
+\draw[profile,fill=Light] (0,0)--(7.32,0)--(0,-.51)--cycle;
+\foreach \p in {(0,0),(7.32,0),(0,-.51)}\fill[Ink] \p circle (1.6pt);
+\draw[Guide] (0,.1)--(0,.8) (7.32,.1)--(7.32,.8) (-.1,0)--(-.69,0) (-.1,-.51)--(-.69,-.51);
+\draw[measure] (0,.57)--(7.32,.57) node[midway,above]{$L$};
+\draw[measure] (-.47,0)--(-.47,-.51) node[midway,left]{$a$};
+\node at (4.52,1.1){$L\gg a$};
+\end{scope}
+\draw[profile,fill=Light] (5,.36)--(12.8,.36)--(8.9,1.12)--cycle;
+\foreach \p in {(5,.36),(12.8,.36),(8.9,1.12)}\fill[Ink] \p circle (1.6pt);
+\draw[Guide] (5,.28)--(5,-.25) (12.8,.28)--(12.8,-.25) (8.3,1.12)--(9.72,1.12);
+\draw[measure] (5,-.04)--(12.8,-.04) node[midway,below]{$L$};
+\draw[measure] (9.33,.36)--(9.33,1.12);
+\draw[Guide] (9.33,.74) to[bend right=18] (10.76,1.8) node[above]{$h$};
+\node at (8.9,1.69){$L\gg h$};
+\node at (.32,-1.01){(a)};\node at (8.9,-1.01){(b)};
+\end{tikzpicture}

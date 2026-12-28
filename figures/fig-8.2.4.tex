@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\small]
+\draw[axis] (4.84,3.68)--(9.94,3.68) node[right]{$x$};
+\draw[axis] (4.84,3.68)--(4.84,6.57) node[left]{$y$};
+\draw[profile,fill=Light] (5.54,5.39) node[left]{1}--(8.86,4.3) node[right]{2}--(8.17,6.21) node[above]{3}--cycle;
+\foreach \p in {(5.54,5.39),(8.86,4.3),(8.17,6.21)}\fill[Ink] \p circle(1.4pt);
+\foreach \i in {1,2,3}{
+\begin{scope}[shift={({(\i-1)*5.25},0)}]
+\coordinate (a) at (0,1);\coordinate (b) at (3.04,.22);\coordinate (c) at (1.83,1.74);
+\coordinate (u) at ($(a)+(0,{(\i==1)*1})$);
+\coordinate (v) at ($(b)+(0,{(\i==2)*1})$);
+\coordinate (w) at ($(c)+(0,{(\i==3)*1})$);
+\draw[profile,fill=Light] (a)--(b)--(c)--cycle;
+\draw[FieldTeal,thick,fill=FieldTeal!24] (u)--(v)--(w)--cycle;
+\draw[guide] (a)--(u) (b)--(v) (c)--(w);
+\ifnum\i=3 \draw[guide] (a)--(c)--(b);\fi
+\foreach \p in {a,b,c,u,v,w}\fill[Ink] (\p) circle(1.4pt);
+\node[below left] at (a){1};\node[below right] at (b){2};
+\ifcase\i\or
+\node[right] at (c){3};
+\draw[measure] (-.4,1)--(-.4,2) node[midway,left]{1};
+\draw[ForceRed] (1,1.73)--(1.49,2.53) node[above]{$\psi_1$};
+\or
+\node[above] at (c){3};
+\draw[measure] (3.51,.22)--(3.51,1.22) node[midway,right]{1};
+\draw[ForceRed] (2.45,1.39)--(2.97,2.36) node[above]{$\psi_2$};
+\or
+\node[left] at (c){3};
+\draw[measure] (2.62,1.74)--(2.62,2.74) node[midway,right]{1};
+\draw[ForceRed] (2.5,.81)--(3.45,1.54) node[right]{$\psi_3$};
+\fi
+\end{scope}}
+\end{tikzpicture}

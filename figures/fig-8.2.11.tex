@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small]
+\foreach \tx/\ty/\ang/\i/\j/\k in {0/5/0/1/2/3,3.69/7.88/180/1/2/3,5.98/7.88/-90/1/2/3,8.86/5/90/1/2/3,
+0/2.88/0/2/1/3,3.69/0/180/2/1/3,5.98/0/90/2/1/3,8.86/2.88/-90/2/1/3}{
+\begin{scope}[shift={(\tx,\ty)},rotate=\ang]
+ \ifdim\ty pt<4pt\begin{scope}[yscale=-1]\else\begin{scope}\fi
+ \draw[profile,fill=Light] (0,0)--(1.92,0)--(0,2.88)--cycle;
+ \foreach \v in {(0,0),(1.92,0),(0,2.88)}\fill \v circle(1.4pt);
+ \node at (.24,.26){\i};\node at (1.43,.26){\j};\node at (.22,2.13){\k};
+ \draw[measure] (-.33,0)--(-.33,2.88) node[midway,fill=white,inner sep=2pt]{$b$};
+ \draw[measure] (0,-.31)--(1.92,-.31) node[midway,fill=white,inner sep=2pt]{$a$};
+ \end{scope}
+\end{scope}}
+\node at (4.38,4.1){(a)};\node at (4.38,-.92){(b)};
+\node[anchor=west] at (9.54,6.44){$[K^e]=\frac{k_e}{2ab}\begin{bmatrix}a^2+b^2&-b^2&-a^2\\-b^2&b^2&0\\-a^2&0&a^2\end{bmatrix}$};
+\node[anchor=west] at (9.54,1.44){$[K^e]=\frac{k_e}{2ab}\begin{bmatrix}b^2&-b^2&0\\-b^2&a^2+b^2&-a^2\\0&-a^2&a^2\end{bmatrix}$};
+\end{tikzpicture}

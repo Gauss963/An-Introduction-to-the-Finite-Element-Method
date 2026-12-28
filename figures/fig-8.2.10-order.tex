@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\footnotesize]
+\def\factor{\dfrac{k_e}{2ab}}
+\node (M) at (0,0){$\factor\begin{bmatrix}
+b^2+a^2&-b^2&-a^2\\-b^2&b^2&0\\-a^2&0&a^2\end{bmatrix}$};
+\node (N) at (5.32,0){$\factor\begin{bmatrix}
+-b^2&-a^2&b^2+a^2\\b^2&0&-b^2\\0&a^2&-a^2\end{bmatrix}$};
+\node (O) at (10.64,0){$\factor\begin{bmatrix}
+b^2&0&-b^2\\0&a^2&-a^2\\-b^2&-a^2&b^2+a^2\end{bmatrix}$};
+\draw[axis] (M.east)--(N.west);
+\draw[axis] (N.east)--(O.west);
+\draw[load,dashed] (-.51,.77) to[bend left=28] (1.52,.77);
+\draw[load,dashed] ($(N.east)+(-.34,.49)$) to[bend left=44] ($(N.east)+(-.34,-.49)$);
+\end{tikzpicture}

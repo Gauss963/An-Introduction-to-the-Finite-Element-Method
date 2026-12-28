@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small]
+\draw[Guide,dash dot] (0,0)--(4,0);
+\draw[Ink] (0,-.3)--(0,.94);
+\draw[axis] (0,.62)--(1.43,.62) node[right]{$x$};
+\foreach \x/\a in {4/{\bar x},7/\xi}{
+ \draw[FieldTeal] (\x,.32)--(\x,.96);
+ \draw[axis] (\x,.65)--++(1.4,0) node[right]{$\a$};}
+\draw[profile,fill=Light,dashed] (4,-.23) rectangle (10,.23);
+\draw[truss] (4,0)--(10,0);
+\foreach \x in {4,10}{
+ \draw[Guide] (\x,-.36)--(\x,-1.22);
+ \node[joint] at (\x,0){};}
+\draw[measure] (4,-.9)--node[below]{$h_e$}(10,-.9);
+\node[align=center,below] at (4,-1.25){$\bar x=0$\\$x=x_a$\\$\xi=-1$};
+\node[align=center,below] at (10,-1.25){$\bar x=h_e$\\$x=x_b$\\$\xi=+1$};
+\end{tikzpicture}
