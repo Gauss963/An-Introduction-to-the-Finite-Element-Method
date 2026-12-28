@@ -1,0 +1,49 @@
+<div data-bbox="277 36 887 51" data-label="Page-Header">CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS 181</div>
+<div data-bbox="132 71 419 90" data-label="Section-Header">
+<h2>4.4 FLUID MECHANICS</h2>
+</div>
+<div data-bbox="132 102 380 118" data-label="Section-Header">
+<h3>4.4.1 Governing Equations</h3>
+</div>
+<div data-bbox="132 128 892 218" data-label="Text">
+<p>All bulk matter in nature exists in one of two forms: solid or fluid. A solid body is characterized by the relative immobility of its molecules whereas a fluid state is characterized by relative mobility of its molecules. Fluids can exist either as gases or liquids. The field of fluid mechanics is concerned with the motion of fluids and the conditions affecting the motion (see Reddy and Gartling, 2001).</p>
+</div>
+<div data-bbox="132 219 892 363" data-label="Text">
+<p>The basic equations of fluid mechanics are derived from the global laws of conservation of mass, momentum, and energy. Conservation of mass gives the continuity equation, while the conservation of momentum results in the equations of motion. The conservation of energy, considered in the last section, is the first law of thermodynamics, and it results in Eqs. (4.3.8)–(4.3.10) for one-dimensional systems when thermal-fluid coupling is omitted. For additional details, see Schlichting (1979), Bird et al. (1960), and Reddy and Gartling (2001). More details are provided in Chapter 10, which is dedicated to finite element models of two-dimensional flows of viscous incompressible fluids.</p>
+</div>
+<div data-bbox="132 364 892 454" data-label="Text">
+<p>Here, we consider so-called parallel flow, where only one velocity component is different from zero resulting in all the fluid particles moving in one direction, i.e., <math>u = u(x, y, z)</math>, where <math>u</math> is the velocity component along the <math>x</math> coordinate. We assume that there are no body forces. The <math>z</math>-momentum equation requires that <math>u = u(x, y)</math>. The conservation of mass in this case reduces to</p>
+</div>
+<div data-bbox="478 465 547 501" data-label="Equation-Block">
+<math display="block">\frac{\partial u}{\partial x} = 0</math>
+</div>
+<div data-bbox="132 513 720 531" data-label="Text">
+<p>which implies that <math>u = u(y)</math>. The <math>y</math>-momentum equation simplifies to</p>
+</div>
+<div data-bbox="478 541 550 577" data-label="Equation-Block">
+<math display="block">\frac{\partial P}{\partial y} = 0</math>
+</div>
+<div data-bbox="132 589 892 624" data-label="Text">
+<p>which implies that <math>P = P(x)</math>, where <math>P</math> is the pressure. The <math>x</math>-momentum equation simplifies to</p>
+</div>
+<div data-bbox="456 633 892 672" data-label="Equation-Block">
+<math display="block">\mu \frac{d^2 u}{dy^2} = \frac{dP}{dx} \quad (4.4.1)</math>
+</div>
+<div data-bbox="132 684 541 700" data-label="Text">
+<p>The energy equation for this problem reduces to</p>
+</div>
+<div data-bbox="336 706 892 747" data-label="Equation-Block">
+<math display="block">\rho c u \frac{\partial T}{\partial x} = k \left( \frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} \right) + \mu \left( \frac{du}{dy} \right)^2 \quad (4.4.2)</math>
+</div>
+<div data-bbox="132 754 777 771" data-label="Text">
+<p>Here we are primarily interested in the finite element analysis of Eq. (4.4.1).</p>
+</div>
+<div data-bbox="132 800 387 816" data-label="Section-Header">
+<h3>4.4.2 Finite Element Model</h3>
+</div>
+<div data-bbox="132 826 892 862" data-label="Text">
+<p>Equation (4.4.1) is a special case of the model equation (3.2.1) with the following correspondence:</p>
+</div>
+<div data-bbox="304 868 892 905" data-label="Equation-Block">
+<math display="block">f = -\frac{dP}{dx}, \quad a = \mu = \text{constant}, \quad c = 0, \quad x = y \quad (4.4.3)</math>
+</div>

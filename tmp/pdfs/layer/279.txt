@@ -1,0 +1,46 @@
+268 aN INTRODUCTION TO THE FINITE ELEMENT METHOD.
+and Q&:
+6h. 5 we + ws St — SF
+vies £ (ge 4 Oe L ‘) Hie{ 22—E 5.3.21
+a ore aD (qi + Qf) +( ; the 7 ( )
+Substituting for wf from Eq, (5.3.21) into the remaining equations of (5.3.18) [i.e., eliminate
+w? from Eq. (5.3.18)] and rearranging the equations, we obtain
+6 —3h. -6 —3h, we
+—3he AAAUS+OA.) 3h, h2(1.5—6A,) | | SF
+—6 3he 6 3he ws
+—3he WUS—6A,) 3he AUS+6A,) | | SS
+ai +34 Oo
+~Hdehe 5
+- = ett 0% (5.3.22)
+G+ 34 Q
+Lae 4
+gaihe Qs
+where =! + O°. For simplicity, but without loss of generality, we will assume that
+Qf =0 (i.e., no external point force is placed at the center of the element) so that @f =q°.
+Note that the load vector is equivalent to that of the Euler—Bernoulli beam element [see Eq.
+(5.2.18)]. In fact, for uniform load q, the load vector in Eq. (5.3.22) is identical to the one in
+(5.2.18). Thus, the CIE-1 element, for all analysis steps, is exactly the same as that shown
+in Fig, 5.3.2 with the element equations given by (5.3.22). However, one must keep in mind
+that w and g/ are determined by quadratic interpolations functions.
+The second consistent interpolation element, denoted CIE-2, is based on Lagrange cubic
+interpolation of w(x) and quadratic interpolation of “(«). However, this element leads to
+7 x 7 element stiffness matrix with seven degrees of freedom (w¢, w2.w§. w§. St, 85, S$)
+per element. Elimination of the internal nodal degrees of freedom will result in a 4 x 4
+matrix. Alternatively, the same element can be derived directly by assuming Hermite cubic
+interpolation of w(x) and a dependent quadratic interpolation of W(x). This approach leads
+fo an element that yields, as a special case, the Euler-Bernoulli beam element [see Reddy
+(1997, 2000)]. The derivation is presented here for the case c4 = 0.
+The exact solution of Eqs. (5.3.2a) and (5.3.2b) for the homogeneous case (i.e., ¢ = 0)
+and when ¢; =0 is
+F if, a.
+wig =— FF (« 6 ++ ex 2 + 3x +e)
+I
+ate Gar,“ (5.3.23a)
+:
+EIQ) =o texte, (5.3.23b)
+where ¢, through cs are the constants of integration. Note that the constants ¢), ¢2, and ¢3
+appearing in (5.3.23) are the same as those in Eq. (5.3.23a). This suggests that one may
+use cubic approximation of w(x) and an interdependent quadratic approximation of V(x).
+The resulting finite element model is termed an interdependent interpolation element (IE).
+Since the solutions in (5.3.23a) and (5.3.23p) are valid also for a typical finite element
+(replace ¢; with cf), we proceed to express cf in terms of the nodal values of w and W.

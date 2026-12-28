@@ -1,0 +1,26 @@
+<div data-bbox="224 48 856 61" data-label="Page-Header">CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS</div>
+<div data-bbox="875 45 912 60" data-label="Page-Header">549</div>
+<div data-bbox="157 81 750 102" data-label="Text">
+<p>by a master element <math>\hat{\Omega}</math>. Under the transformation (9.3.1), we can write</p>
+</div>
+<div data-bbox="224 107 912 328" data-label="Equation-Block">
+<math display="block">\begin{aligned} K_{ij}^e &amp;= \int_{\Omega_e} \left( a \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} + b \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} + c \psi_i \psi_j \right) dx dy \\ &amp;= \int_{\hat{\Omega}} \left[ \hat{a} \left( J_{11}^* \frac{\partial \psi_i}{\partial \xi} + J_{12}^* \frac{\partial \psi_i}{\partial \eta} \right) \left( J_{11}^* \frac{\partial \psi_j}{\partial \xi} + J_{12}^* \frac{\partial \psi_j}{\partial \eta} \right) \right. \\ &amp;\quad \left. + \hat{b} \left( J_{21}^* \frac{\partial \psi_i}{\partial \xi} + J_{22}^* \frac{\partial \psi_i}{\partial \eta} \right) \left( J_{21}^* \frac{\partial \psi_j}{\partial \xi} + J_{22}^* \frac{\partial \psi_j}{\partial \eta} \right) + \hat{c} \psi_i \psi_j \right] J d\xi d\eta \\ &amp;\equiv \int_{\hat{\Omega}} F(\xi, \eta) d\xi d\eta \end{aligned} \quad (9.3.20)</math>
+</div>
+<div data-bbox="157 331 914 405" data-label="Text">
+<p>where <math>J_{ij}^*</math> are the elements of the inverse of the Jacobian matrix in (9.3.18), and <math>\hat{a} = a(\xi, \eta)</math>, and so on. Equations (9.3.9), (9.3.11), and (9.3.18)–(9.3.20) are valid for master elements of both rectangular and triangular geometry. The master triangular and rectangular elements for linear and quadratic triangular and quadrilateral elements are shown in Fig. 9.3.4.</p>
+</div>
+<div data-bbox="157 433 639 451" data-label="Section-Header">
+<h3>9.3.3 Integration over a Master Rectangular Element</h3>
+</div>
+<div data-bbox="157 459 914 515" data-label="Text">
+<p>Quadrature formulas for integrals defined over a rectangular master element <math>\hat{\Omega}_R</math> (such as that shown in Fig. 9.3.4) can be derived from the one-dimensional quadrature formulae presented in Section 7.6.4. We have</p>
+</div>
+<div data-bbox="224 520 914 620" data-label="Equation-Block">
+<math display="block">\begin{aligned} \int_{\hat{\Omega}_R} F(\xi, \eta) d\xi d\eta &amp;= \int_{-1}^1 \left[ \int_{-1}^1 F(\xi, \eta) d\eta \right] d\xi \approx \int_{-1}^1 \left[ \sum_{J=1}^N F(\xi, \eta_J) W_J \right] d\xi \\ &amp;\approx \sum_{J=1}^M \sum_{J=1}^N F(\xi_J, \eta_J) W_J W_J \end{aligned} \quad (9.3.21)</math>
+</div>
+<div data-bbox="157 627 914 790" data-label="Text">
+<p>where <math>M</math> and <math>N</math> denote the number of quadrature points in the <math>\xi</math> and <math>\eta</math> directions, <math>(\xi_J, \eta_J)</math> denote the Gauss points, and <math>W_J</math> and <math>W_J</math> denote the corresponding Gauss weights (see Table 7.1.2). The selection of the number of Gauss points is based on the same formula as that given in Section 7.1.5: A polynomial of degree <math>p</math> is integrated exactly employing <math>N = \text{int}[\frac{1}{2}(p+1)]</math>, i.e., the smallest integer greater than <math>\frac{1}{2}(p+1)</math>. In most cases, the interpolation functions are of the same degree in both <math>\xi</math> and <math>\eta</math>, and therefore <math>M = N</math>. When the integrand is of different degree in <math>\xi</math> and <math>\eta</math>, the number of Gauss points is selected on the basis of the largest-degree polynomial. The minimum allowable quadrature rule is one that computes the mass of the element exactly when the density is constant.</p>
+</div>
+<div data-bbox="157 791 914 919" data-label="Text">
+<p>Table 9.3.1 contains information on the selection of the integration order and the location of the Gauss points for linear, quadratic, and cubic elements. The maximum degree of the polynomial refers to the degree of the highest polynomial in <math>\xi</math> or <math>\eta</math> that is present in the integrands of the element matrices of the type in Eq. (9.3.20). Note that the polynomial degree of coefficients as well as <math>J_{ij}^*</math> and <math>J</math> should be accounted for in determining the total polynomial degree of the integrand. Of course, the coefficients <math>a</math>, <math>b</math>, and <math>c</math>, and <math>J_{ij}^*</math> in general may not be polynomials. In those cases, their functional variations must be approximated</p>
+</div>

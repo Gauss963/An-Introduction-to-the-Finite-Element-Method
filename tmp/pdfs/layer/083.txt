@@ -1,0 +1,18 @@
+CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS. 71.
+-
+_.
+'
+.
+S
+foe
+L
+)
+])
+)
+The last example of this section is concerned with a second-order differential equation
+in two dimensions, The equation arises in a number of fields, including heat transfer, stream
+function or velocity potential formulation of inviscid flows, transverse deflections of a
+membrane, torsion of a cylindrical member, and others.
+7
+s
+ane

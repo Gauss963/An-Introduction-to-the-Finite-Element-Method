@@ -1,0 +1,30 @@
+514
+AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+k=10 Wi(m-°C)
+1 5
+si £o=0 Wim?
+T= 150°C TP=50°C
+—
+Figure P8.32
+8.33 Write the finite element equations for the heats at nodes | and 13 of Problem 8.32. The answer
+should be in terms of the nodal temperatures T,, Ta..... Tie
+8.34. Write the finite clement equations associated with nodes 13, 16, and 19 for the problem shown
+in Fig. P8.34.
+T=Tycos
+8a
+k= 25Wi(m-°C), g5 = 0 Wins
+site a=1m, T= 100°C
+Insulated,
+gure P8.34
+8.35 The fin shown in Fig. P8.35 has its base maintained at 300°C and exposed to convection on its
+remaining boundary, Write the finite element equations at nodes 7 and 10.
+Conyeetion B, 1.
+k=5 Wim °C)
+B=40W/m?-°C)
+T..= 20°C
+lem
+b=2em
+‘Convection
+, T. T) = 300°C, a=8 em
+Figure P8.35
+8.36 Compute the heat loss at nodes 10 and 13 of Problem 8.35.

@@ -1,0 +1,41 @@
+<div data-bbox="148 50 531 67" data-label="Page-Header">640 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="148 86 903 126" data-label="Text">
+<p>shear force <math>V_n</math> on an edge with unit normal <math>\hat{n}</math> can be related to moments <math>M_{xx}</math>, <math>M_{yy}</math>, and <math>M_{xy}</math> on edges <math>x = \text{constant}</math> and <math>y = \text{constant}</math> by [see Reddy (2000)]</p>
+</div>
+<div data-bbox="275 135 903 217" data-label="Equation-Block">
+<math display="block">M_{nn} = M_{xx}n_x^2 + M_{yy}n_y^2 + 2M_{xy}n_xn_y, \quad V_n = \hat{Q}_n + \frac{\partial M_{ns}}{\partial s}</math>
+<math display="block">\hat{Q}_n = Q_x n_x + Q_y n_y + I_2 \left( \frac{\partial^3 w}{\partial x \partial t^2} n_x + \frac{\partial^3 w}{\partial y \partial t^2} n_y \right) \quad (12.2.9a)</math>
+</div>
+<div data-bbox="275 226 903 298" data-label="Equation-Block">
+<math display="block">M_{ns} = (M_{yy} - M_{xx})n_x n_y + M_{xy} (n_x^2 - n_y^2)</math>
+<math display="block">Q_x = \frac{\partial M_{xx}}{\partial x} + \frac{\partial M_{xy}}{\partial y}, \quad Q_y = \frac{\partial M_{xy}}{\partial x} + \frac{\partial M_{yy}}{\partial y} \quad (12.2.9b)</math>
+</div>
+<div data-bbox="144 303 900 340" data-label="Text">
+<p>where <math>(n_x, n_y)</math> are the direction cosines of the unit normal, <math>\hat{n} = n_x \hat{i} + n_y \hat{j}</math>, on the boundary <math>\Gamma_e</math>.</p>
+</div>
+<div data-bbox="176 342 861 363" data-label="Text">
+<p>Substituting (12.2.7) into (12.2.6) yields the following weak form of the problem:</p>
+</div>
+<div data-bbox="207 366 900 508" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_e} \left[ I_0 \delta w \frac{\partial^2 w}{\partial t^2} + I_2 \frac{\partial \delta w}{\partial x} \frac{\partial^3 w}{\partial x \partial t^2} + I_2 \frac{\partial \delta w}{\partial y} \frac{\partial^3 w}{\partial y \partial t^2} + 4D_{66} \frac{\partial^2 w}{\partial x \partial y} \frac{\partial^2 \delta w}{\partial x \partial y} \right. \\ \left. + \left( D_{11} \frac{\partial^2 w}{\partial x^2} + D_{12} \frac{\partial^2 w}{\partial y^2} \right) \frac{\partial^2 \delta w}{\partial x^2} + \left( D_{12} \frac{\partial^2 w}{\partial x^2} + D_{22} \frac{\partial^2 w}{\partial y^2} \right) \frac{\partial^2 \delta w}{\partial y^2} \right. \\ \left. - \delta w q \right] dx dy - \oint_{\Gamma_e} \left( -M_{nn} \frac{\partial \delta w}{\partial n} + V_n \delta w \right) ds \quad (12.2.10)</math>
+</div>
+<div data-bbox="141 511 897 549" data-label="Text">
+<p>The differential equation [i.e., the Euler–Lagrange equation resulting from (12.2.10)] governing <math>w</math> is</p>
+</div>
+<div data-bbox="204 554 897 647" data-label="Equation-Block">
+<math display="block">\frac{\partial^2}{\partial x^2} \left( D_{11} \frac{\partial^2 w}{\partial x^2} + D_{12} \frac{\partial^2 w}{\partial y^2} \right) + \frac{\partial^2}{\partial y^2} \left( D_{12} \frac{\partial^2 w}{\partial x^2} + D_{22} \frac{\partial^2 w}{\partial y^2} \right) \\ + 2 \frac{\partial^2}{\partial x \partial y} \left( 2D_{66} \frac{\partial^2 w}{\partial x \partial y} \right) = q - I_0 \frac{\partial^2 w}{\partial t^2} + I_2 \frac{\partial^2}{\partial t^2} \left( \frac{\partial^2 w}{\partial x^2} + \frac{\partial^2 w}{\partial y^2} \right) \quad (12.2.11)</math>
+</div>
+<div data-bbox="139 650 895 705" data-label="Text">
+<p>Note that the expressions in parentheses in the first three terms are the bending moments <math>-M_{xx}</math>, <math>-M_{yy}</math>, and <math>-M_{xy}</math>, respectively [see (12.2.7)]. The boundary conditions for the CPT are given below:</p>
+</div>
+<div data-bbox="340 712 895 786" data-label="Equation-Block">
+<math display="block">\text{clamped: } w = 0, \quad \frac{\partial w}{\partial n} = 0</math>
+<math display="block">\text{simply supported: } w = 0, \quad M_{nn} = 0 \quad (12.2.12)</math>
+<math display="block">\text{free: } V_n = 0, \quad M_{nn} = 0</math>
+</div>
+<div data-bbox="137 792 895 848" data-label="Text">
+<p>We do not need Eq. (12.2.11) but only the weak form (12.2.10) to develop the finite element model. Alternatively, we can construct the weak form of the governing equation (12.2.11) using the usual procedure. We obtain</p>
+</div>
+<div data-bbox="175 853 852 945" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_e} \left[ \frac{\partial^2 v}{\partial x^2} \left( D_{11} \frac{\partial^2 w}{\partial x^2} + D_{12} \frac{\partial^2 w}{\partial y^2} \right) + \frac{\partial^2 v}{\partial y^2} \left( D_{12} \frac{\partial^2 w}{\partial x^2} + D_{22} \frac{\partial^2 w}{\partial y^2} \right) \right. \\ \left. + 4D_{66} \frac{\partial^2 v}{\partial x \partial y} \frac{\partial^2 w}{\partial x \partial y} - vq + I_0 v \frac{\partial^2 w}{\partial t^2} + I_2 \left( \frac{\partial v}{\partial x} \frac{\partial^3 w}{\partial x \partial t^2} + \frac{\partial v}{\partial y} \frac{\partial^3 w}{\partial y \partial t^2} \right) \right] dx dy</math>
+</div>

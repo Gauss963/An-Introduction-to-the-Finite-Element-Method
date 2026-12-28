@@ -1,0 +1,30 @@
+<div data-bbox="116 55 502 70" data-label="Page-Header">700 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="142 109 430 126" data-label="Section-Header"><b>Example 13.4.6</b> (Elasticity Problem)</div>
+<div data-bbox="142 136 850 203" data-label="Text">
+<p>This is a plane elasticity problem with plane stress assumption (i.e., LNSTRS = 1). Here we consider both triangular and rectangular element meshes (see Fig. 13.4.6); <b>MESH2DR</b> can be used to generate the meshes (i.e., MESH = 1). For the <math>8 \times 2</math> mesh of linear elements, we have the following input parameters:</p>
+</div>
+<div data-bbox="299 213 691 229" data-label="Equation-Block">
+<math display="block">\text{ITYPE} = 2, \quad \text{IGRAD} = 1 \quad (\text{or } &gt; 0), \quad \text{ITEM} = 0</math>
+</div>
+<div data-bbox="142 239 850 273" data-label="Text">
+<p>for static analysis and ITEM = 2 for dynamic analysis. There are four specified primary variables and three nonzero specified forces for the mesh:</p>
+</div>
+<div data-bbox="297 285 693 302" data-label="Equation-Block">
+<math display="block">\text{NSSV} = 4, \quad \text{ISVP}(1, J) = (9, 1; 18, 1; 18, 2; 27, 1)</math>
+</div>
+<div data-bbox="371 310 619 326" data-label="Equation-Block">
+<math display="block">\text{VSPV}(1) = (0.0, 0.0, 0.0, 0.0)</math>
+</div>
+<div data-bbox="168 335 821 352" data-label="Equation-Block">
+<math display="block">\text{NSSV} = 3, \quad \text{ISSV}(1, J) = (1, 2; 10, 2; 19, 2), \quad \text{VSSV}(1) = (-75.0, -150.0, -75.0)</math>
+</div>
+<div data-bbox="142 364 850 398" data-label="Text">
+<p>For the <math>4 \times 1</math> mesh of nine-node quadratic elements, the data remains the same as above, except for the values of the specified forces (<math>-50.0, -200.0, -50.0</math>).</p>
+</div>
+<div data-bbox="142 398 850 449" data-label="Text">
+<p>Box 13.4.11 contains the data sets for natural vibration and transient analysis for the <math>4 \times 1</math> mesh of nine-node quadratic elements. The data for the static case follows easily from the transient case. The results were discussed in Examples 11.7.2 and 11.7.3.</p>
+</div>
+<div data-bbox="186 459 800 855" data-label="Figure"><img/></div>
+<div data-bbox="142 870 850 921" data-label="Caption">
+<p><b>Figure 13.4.6</b> Bending of a cantilever plate using the elasticity equations: (a) geometry and loading; and (b) meshes of four-node linear elements (<math>8 \times 2</math>) and nine-node quadratic elements (<math>4 \times 1</math>).</p>
+</div>

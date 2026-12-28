@@ -1,0 +1,27 @@
+217
+CHAPTER 4; SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS,
+5 Write the condensed equations for the unknown pressures and flows (use the minimum number
+of elements) for the hydraulic pipe network shown in Fig. P4.5. Answer: P) = 2Qa, P)=
+2a,and Ps= "Qa.
+R= 24
+@ given
+Figure P4.5
+4.6 Consider the hydraulic pipe network (the flow is assumed to be laminar) shown in Fig. P4.6.
+Write the condensed equations for the unknown pressures and flows (use minimum number of
+elements.)
+p istance, R= L28bhe
+nce, R=
+ipe resistance, R= Ty
+L=70m he
+D=10cm
+L=50m
+D=75em
+O=5x 104 mis
+L=55m
+L=50m Busan
+D=7.5 em
+L=60m
+D=8cem
+Figure P4.6
+4.7 Determine the maximum shear stresses in the solid steel (G; = 12 Msi) and aluminum (G, =
+4 Msi) shafts shown in Fig. P4.7.

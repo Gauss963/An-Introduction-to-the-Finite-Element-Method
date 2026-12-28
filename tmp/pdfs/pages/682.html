@@ -1,0 +1,48 @@
+<div data-bbox="115 53 500 70" data-label="Page-Header">
+    676 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="185 90 228 106" data-label="Text">
+<p>with</p>
+</div>
+<div data-bbox="318 120 872 188" data-label="Equation-Block">
+<math display="block">
+ \begin{aligned}
+ c_t &amp;= c_0 + c_x x + c_y y, &amp; a_x &amp;= a_{10} + a_{1x} x + a_{1y} y \\
+ a_y &amp;= a_{20} + a_{2x} x + a_{2y} y, &amp; f_0 &amp;= f_0 + f_x x + f_y y \\
+ a_0 &amp;= \text{constant}
+ \end{aligned} \tag{13.4.1b}
+ </math>
+</div>
+<div data-bbox="113 198 872 237" data-label="Text">
+<p>Case 2. Viscous incompressible fluid flows using the penalty function formulation of Chapter 10 [Eqs. (10.2.9) and (10.2.10) with <math>P</math> replaced by (10.4.20)]</p>
+</div>
+<div data-bbox="113 238 697 258" data-label="Text">
+<p>Case 3. The plane elasticity problems of Chapter 11 [Eq. (11.2.18a)]</p>
+</div>
+<div data-bbox="113 260 872 314" data-label="Text">
+<p>Case 4. Plate bending problems using classical plate theory [Eq. (12.2.11)] and shear deformation plate theory [Eqs. (12.3.8a)–(12.3.8c)] of Chapter 12; only rectangular elements are included</p>
+</div>
+<div data-bbox="111 324 872 401" data-label="Text">
+<p>The first category of problems is quite general and includes, as special cases, many other field problems of engineering and science. As a special case, axisymmetric problems can also be analyzed. The last three categories are specialized to linear (i.e., Stokes) viscous incompressible fluid flow, linear elasticity, and linear plate bending, respectively.</p>
+</div>
+<div data-bbox="111 399 872 455" data-label="Text">
+<p>The type of gradient of the solution computed (in subroutine <b>POSTPROC</b>) for single-variable problems (Case 1) differs for different physical problems. For heat transfer problems, we wish to compute the <math>x</math> and <math>y</math> components of heat flux</p>
+</div>
+<div data-bbox="358 466 872 503" data-label="Equation-Block">
+<math display="block">q_x = -a_x \frac{\partial u}{\partial x}, \quad q_y = -a_y \frac{\partial u}{\partial y} \tag{13.4.2}</math>
+</div>
+<div data-bbox="109 511 872 586" data-label="Text">
+<p>The same definition applies to the calculation of the velocity components in the velocity potential formulation of inviscid fluid flows [i.e., <math>q_x</math> and <math>q_y</math> of Eq. (13.4.2) are the velocity components <math>v_x</math> and <math>v_y</math>, respectively]. In the stream function formulation, the velocity components (<math>v_x</math>, <math>v_y</math>) are defined by</p>
+</div>
+<div data-bbox="366 597 872 635" data-label="Equation-Block">
+<math display="block">v_x = a_y \frac{\partial u}{\partial y}, \quad v_y = -a_x \frac{\partial u}{\partial x} \tag{13.4.3}</math>
+</div>
+<div data-bbox="109 645 872 700" data-label="Text">
+<p>The (total) stresses for multivariable problems are computed using the constitutive equations, with the strains (or strain rates for fluid flow problems) computed at the reduced Gauss points using the strain-displacement relations.</p>
+</div>
+<div data-bbox="109 700 872 885" data-label="Text">
+<p>For heat transfer problems (i.e., ITYPE = 0), the variable ICONV is used to indicate the presence (ICONV = 1) or absence (ICONV = 0) of convective boundaries. When convective boundaries are involved (i.e., ICONV = 1), the elements whose boundaries coincide with such a boundary will have additional contributions to their coefficient matrices [see Eqs. (8.5.6)–(8.5.10)]. The array IBN is used to store elements that have convective boundaries, and the array INOD is used to store the pairs of element local nodes (of elements in array IBN) that are on the convective boundary (to specify the side of the element on the convective boundary). If an element has more than one of its sides on the convective boundary, it should be repeated as many times as the number of sides on the convective boundary.</p>
+</div>
+<div data-bbox="109 886 869 942" data-label="Text">
+<p>A complete list of the input variables of the program <b>FEM2D</b> is included in Table 13.4.1, which contains an explanation of the key variables for the six classes (ITYPE = 0, 1, 2, ..., 5) of problems.</p>
+</div>

@@ -1,0 +1,52 @@
+<div data-bbox="106 73 491 91" data-label="Page-Header">364 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="104 109 863 184" data-label="Text">
+<p>the assembled matrix. The half bandwidth of a matrix is defined as follows: Let <math>N_i</math> be the number of matrix elements between the diagonal element and the last nonzero element in the <math>i</math>th row, after which all elements in that row are zero; the half-bandwidth is the maximum of <math>(N_i + 1) \times \text{NDF}</math>, where NDF is the number of degrees of freedom per node</p>
+</div>
+<div data-bbox="340 187 626 223" data-label="Equation-Block">
+<math display="block">b_I = \max_{1 \leq i \leq n} [(N_i + 1) \times \text{NDF}]</math>
+</div>
+<div data-bbox="104 227 862 264" data-label="Text">
+<p>and <math>n</math> is the number of rows in the matrix (or equations in the problem). General-purpose equation solvers are available for such banded systems of equations.</p>
+</div>
+<div data-bbox="104 264 862 369" data-label="Text">
+<p>The half-bandwidth NHBW of the assembled (i.e., global) finite element matrix can be determined in the finite element program itself. The local nature of the finite element interpolation functions (i.e., <math>\psi_i^e</math> are defined to be nonzero only over the element <math>\Omega_e</math>) is responsible for the banded character of the assembled matrix. If two global nodes do not belong to the same element, then the corresponding entries in the global matrix are zeros:</p>
+</div>
+<div data-bbox="253 382 712 425" data-label="Equation-Block">
+<math display="block">K_{IJ} = 0 \text{ if global nodes } I \text{ and } J \text{ do not correspond to} \\ \text{local nodes of the same element}</math>
+</div>
+<div data-bbox="104 435 852 454" data-label="Text">
+<p>This property enables us to determine the half-bandwidth NHBW of the assembled matrix</p>
+</div>
+<div data-bbox="149 456 860 500" data-label="Equation-Block">
+<math display="block">\text{NHBW} = \max_{1 \leq N \leq \text{NEM}} \{ \text{abs}[\text{NOD}(N, I) - \text{NOD}(N, J)] + 1 \} \times \text{NDF} \quad (7.2.7a)</math>
+</div>
+<div data-bbox="102 503 159 519" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="263 530 610 548" data-label="Equation-Block">
+<math display="block">\text{NEM} = \text{number of elements in the mesh}</math>
+</div>
+<div data-bbox="269 557 860 576" data-label="Equation-Block">
+<math display="block">\text{NPE} = \text{number of nodes per element} \quad (7.2.7b)</math>
+</div>
+<div data-bbox="266 583 699 601" data-label="Equation-Block">
+<math display="block">\text{NDF} = \text{number of degrees of freedom per element}</math>
+</div>
+<div data-bbox="102 609 860 647" data-label="Text">
+<p>For example, for one-dimensional problems with elements connected in series, the maximum difference between the nodes of an element is equal to <math>\text{NPE} - 1</math>. Hence,</p>
+</div>
+<div data-bbox="264 656 859 675" data-label="Equation-Block">
+<math display="block">\text{NHBW} = [(\text{NPE} - 1) + 1] \times \text{NDF} = \text{NPE} \times \text{NDF} \quad (7.2.8)</math>
+</div>
+<div data-bbox="102 683 860 719" data-label="Text">
+<p>Of course, NHBW is always less than or equal to the number of primary degrees of freedom in the mesh, i.e., the number of equations, NEQ.</p>
+</div>
+<div data-bbox="100 719 860 848" data-label="Text">
+<p>The logic for assembling the element matrices <math>K_{ij}^e</math> into the upper-banded form of the global coefficients <math>K_{ij}</math> is that the assembly can be skipped whenever <math>J &lt; I</math> and <math>J &gt; \text{NHBW}</math>. The main diagonal, <math>I = J</math>, of the assembled square matrix (i.e., full storage form), becomes the first column of the assembled banded matrix (i.e., banded storage form), as shown in Fig. 7.2.3. The upper diagonals (parallel to the main diagonal) take the position of respective columns in the banded matrix. Thus, the banded matrix has dimension <math>\text{NEQ} \times \text{NHBW}</math>, where NEQ denotes the total number of equations in the problem.</p>
+</div>
+<div data-bbox="100 846 858 918" data-label="Text">
+<p>The element coefficients <math>K_{ij}^n</math> and <math>f_i^n</math> of a typical element <math>\Omega_n</math> are to be assembled into the global coefficients matrix <math>[K]</math> and source vector <math>\{F\}</math>, respectively. If the <math>i</math>th node of the element is equal to the <math>I</math>th global node and the <math>j</math>th node of the element is equal to the <math>J</math>th global node, we have</p>
+</div>
+<div data-bbox="309 928 856 949" data-label="Equation-Block">
+<math display="block">K_{IJ} = K_{ij}^n, \quad F_I = F_i^n \quad (\text{for NDF} = 1) \quad (7.2.9a)</math>
+</div>

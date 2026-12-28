@@ -1,0 +1,29 @@
+<div data-bbox="129 81 502 97" data-label="Page-Header">42 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="318 117 687 343" data-label="Figure"><img/></div>
+<div data-bbox="365 358 644 375" data-label="Caption">
+<p>Figure 2.3.1 The variations of <math>u(x)</math>.</p>
+</div>
+<div data-bbox="129 421 847 441" data-label="Text">
+<p>Expanding in powers of <math>\epsilon</math> gives (treating <math>u + \epsilon v</math> and <math>u' + \epsilon v'</math> as dependent functions)</p>
+</div>
+<div data-bbox="248 445 887 565" data-label="Equation-Block">
+<math display="block">\begin{aligned}\Delta F &amp;= F(x, u, u') + \epsilon v \frac{\partial F}{\partial u} + \epsilon v \frac{\partial F}{\partial u'} + \frac{(\epsilon v)^2}{2!} \frac{\partial^2 F}{\partial u^2} \\ &amp;\quad + \frac{(\epsilon v)(\epsilon v')}{2!} \frac{\partial^2 F}{\partial u \partial u'} + \frac{(\epsilon v')^2}{2!} \frac{\partial^2 F}{\partial u^2} + \dots - F(x, u, u') \\ &amp;= \epsilon v \frac{\partial F}{\partial u} + \epsilon v' \frac{\partial F}{\partial u'} + \epsilon R_1(\epsilon)\end{aligned}\quad (2.3.2)</math>
+</div>
+<div data-bbox="129 570 653 589" data-label="Text">
+<p>where <math>\lim_{\epsilon \rightarrow 0} R_1(\epsilon) = 0</math>. The first variation of <math>F</math> is defined by</p>
+</div>
+<div data-bbox="205 598 887 728" data-label="Equation-Block">
+<math display="block">\begin{aligned}\delta F &amp;= \epsilon \left[ \lim_{\epsilon \rightarrow 0} \frac{F(x, u + \epsilon v, u' + \epsilon v') - F(x, u, u')}{\epsilon} \right] = \epsilon \left[ \lim_{\epsilon \rightarrow 0} \frac{\Delta F}{\epsilon} \right] \\ &amp;\equiv \epsilon \left[ \frac{d}{d\epsilon} (F(u + \epsilon v)) \right]_{\epsilon=0} \\ &amp;= \epsilon \left( v \frac{\partial F}{\partial u} + v' \frac{\partial F}{\partial u'} \right) = \frac{\partial F}{\partial u} \delta u + \frac{\partial F}{\partial u'} \delta u'\end{aligned}\quad (2.3.3)</math>
+</div>
+<div data-bbox="129 744 889 817" data-label="Text">
+<p>Thus, the first variation of <math>F</math> can be written in terms of the variations of the dependent variable <math>u</math> and its derivatives. Note that in the special case when <math>F = u</math>, Eq. (2.3.3) gives the result in Eq. (2.3.1). Further, note the analogy between the first variation, (2.3.3), and the total differential of <math>F</math>,</p>
+</div>
+<div data-bbox="365 820 887 857" data-label="Equation-Block">
+<math display="block">dF = \frac{\partial F}{\partial x} dx + \frac{\partial F}{\partial u} du + \frac{\partial F}{\partial u'} du' \quad (2.3.4)</math>
+</div>
+<div data-bbox="129 860 889 916" data-label="Text">
+<p>Since <math>x</math> is <i>not varied</i> during the variation of <math>u</math> to <math>u + \delta u</math>, <math>dx = 0</math> and the analogy between <math>\delta F</math> and <math>dF</math> becomes apparent, i.e., <math>\delta</math> acts as a differential operator with respect to dependent variables.</p>
+</div>
+<div data-bbox="129 915 889 972" data-label="Text">
+<p>The above discussion can be extended to two dimensions and to functions <math>F</math> that depend on more than one dependent variable in two or more dimensions. Let <math>F = F(x, y, u, v, u_x, v_x, u_y, v_y)</math>, where <math>u = u(x, y)</math> and <math>v = v(x, y)</math> are dependent variables,</p>
+</div>

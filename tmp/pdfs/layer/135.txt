@@ -1,0 +1,33 @@
+CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION; FINITEELEMENT MopeLs 123
+A(x) = Agh2—(x/L)] Area of
+cross section, Ay
+Ag = Agl2- Geib], Aer =Ad2 - ay iD
+Figure 3.2.7 Approximation of an element with linearly varying cross section by an equivalent ele-
+ment of constant cross section,
+For example, in the study of bars with linearly varying cross section (see Fig. 3.2.7)
+Awi~A
+a=EA(X)=E (4 + a )
+he
+this amounts to replacing the linearly varying cross section with a constant cross section
+within each element, the cross-sectional area of the constant section being the average area
+of the linearly varying element. Here A, denotes the cross-sectional area at x, and A,4; is
+the area at x = x47.
+Quadratic Element. For a mesh of quadratic elements, element Q, is located between
+global nodes xq = 3-1 and xp = x21. Hence,
+Reh e dws
+Ke -/ (0 + oti) aie
+het dx dx
+m( a0E4HE | veue) ag
+=f (« da aa tM vs) dx (3.2.36a)
+f= | Uifeds= |] We fedk (3.2.36b)
+al 0
+where w/(¥) @ = 1.2,3) are the Lagrange quadratic interpolation functions in (3.2.27).
+Evaluating the integrals in (3.2.36a) and (3.2.36b), we obtain
+maf ( 3 4 3,4
+meh WOR m=) aR
+3x zy? 3x ey?
+ca{ T— 2(= (-243(= ie
+re | he? () || he (i) |}
+Tae 2
+ihe tis
+Cehe

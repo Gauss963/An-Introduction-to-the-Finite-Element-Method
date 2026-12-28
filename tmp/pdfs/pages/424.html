@@ -1,0 +1,49 @@
+<div data-bbox="128 71 512 87" data-label="Page-Header">414 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="128 108 154 123" data-label="Text">
+<p>or,</p>
+</div>
+<div data-bbox="430 134 886 152" data-label="Equation-Block">
+<math display="block">B^e(w, u) = l^e(w) \quad (8.2.11a)</math>
+</div>
+<div data-bbox="128 160 601 179" data-label="Text">
+<p>where the bilinear form <math>B^e(\cdot, \cdot)</math> and linear form <math>l^e(\cdot)</math> are</p>
+</div>
+<div data-bbox="149 190 886 254" data-label="Equation-Block">
+<math display="block">B^e(w, u) = \int_{\Omega_e} \left[ \frac{\partial w}{\partial x} \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) + \frac{\partial w}{\partial y} \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right) + a_{00} w u \right] dx dy \quad (8.2.11b)</math>
+</div>
+<div data-bbox="178 248 496 288" data-label="Equation-Block">
+<math display="block">l^e(w) = \int_{\Omega_e} w f dx dy + \oint_{\Gamma_e} w q_n ds</math>
+</div>
+<div data-bbox="126 299 884 335" data-label="Text">
+<p>The weak form (or <i>weighted integral statement</i>) in (8.2.10) or (8.2.11a) and (8.2.11b) is the basis of the finite element model of (8.2.1).</p>
+</div>
+<div data-bbox="126 335 884 390" data-label="Text">
+<p>Whenever <math>B^e(w, u)</math> is symmetric in its arguments <math>w</math> and <math>u</math> [i.e., <math>B^e(w, u) = B^e(u, w)</math>], the quadratic functional associated with the variational problem (8.2.11a) can be obtained from [see Eq. (2.4.19)]</p>
+</div>
+<div data-bbox="379 396 884 432" data-label="Equation-Block">
+<math display="block">l^e(w) = \frac{1}{2} B^e(w, w) - l^e(w) \quad (8.2.12a)</math>
+</div>
+<div data-bbox="126 436 886 472" data-label="Text">
+<p>The bilinear form in (8.2.11b) is symmetric if and only if <math>a_{12} = a_{21}</math>. Then the functional is given by</p>
+</div>
+<div data-bbox="198 486 884 582" data-label="Equation-Block">
+<math display="block">\begin{aligned} l^e(w) = &amp; \frac{1}{2} \int_{\Omega_e} \left[ a_{11} \left( \frac{\partial u}{\partial x} \right)^2 + 2a_{12} \frac{\partial u}{\partial x} \frac{\partial u}{\partial y} + a_{22} \left( \frac{\partial u}{\partial y} \right)^2 + a_{00} u^2 \right] dx dy \\ &amp; + \int_{\Omega_e} u f dx dy + \oint_{\Gamma_e} u q_n ds \end{aligned} \quad (8.2.12b)</math>
+</div>
+<div data-bbox="126 616 484 633" data-label="Section-Header">
+<h3>Vector Form of the Variational Problem</h3>
+</div>
+<div data-bbox="124 643 882 753" data-label="Text">
+<p>It is common, especially in structural mechanics literature, to express finite element formulations in vector notation (i.e., in terms of matrices). While the vector/matrix notation is concise, it is not as transparent as the explicit form that has been used throughout the book. However, for the sake of completeness, the vector form of the variational (or weak) problem (8.2.11a) and (8.2.11b) is presented here. We shall use bold face letters for matrices of different order, including the <math>1 \times 1</math> matrix and row and column matrices.</p>
+</div>
+<div data-bbox="155 753 604 771" data-label="Text">
+<p>We begin with Eq. (8.2.11a), which can be written as</p>
+</div>
+<div data-bbox="427 780 882 799" data-label="Equation-Block">
+<math display="block">B^e(\mathbf{w}, \mathbf{u}) = l^e(\mathbf{w}) \quad (8.2.13)</math>
+</div>
+<div data-bbox="124 807 880 842" data-label="Text">
+<p>where, in the present case, <math>\mathbf{w}</math> is simply <math>w</math> and <math>\mathbf{u}</math> is <math>u</math>. Next, we express <math>B^e(\cdot, \cdot)</math> and <math>l^e(\cdot)</math> in matrix form. Let</p>
+</div>
+<div data-bbox="329 847 882 943" data-label="Equation-Block">
+<math display="block">\mathbf{C} = \begin{bmatrix} a_{11} &amp; a_{12} &amp; 0 \\ a_{21} &amp; a_{22} &amp; 0 \\ 0 &amp; 0 &amp; a_{00} \end{bmatrix}, \quad \mathbf{D} = \begin{bmatrix} \frac{\partial}{\partial x} \\ \frac{\partial}{\partial y} \\ 1 \end{bmatrix} \quad (8.2.14)</math>
+</div>

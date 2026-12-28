@@ -1,0 +1,47 @@
+480 aninrRopuction To THE FINTT
+ENT METHOD
+essential boundary conditions, which require v (and possibly its derivatives) to vanish at the
+boundary, and natural boundary conditions, which require the specification of the coefficient
+of v (and possibly its derivatives). Thus, we have
+Essential Boundary Conditions:
+specify v =0 or u = on the boundary (2.3.32a)
+Natural Boundary Conditions:
+oF
+specify = = Q on the boundary (2.3.32b)
+i
+where Q = —Q, at x =a and Q = Q, at x =b. Ina given problem, only one of the four
+combinations given in Eq. (2.3.31) can be specified. Problems in which all of the boundary
+conditions are of the essential type are called Dirichlet boundary-value problems, and those
+in which all of the boundary conditions are of the natural type are called Newmann boundary-
+value problems. Mixed boundary-value problems are those in which both essential and
+natural boundary conditions are specified. Essential boundary conditions are also known
+as Dirichlet or geometric boundary conditions, and natural boundary conditions are known
+as Newnann or dynamic boundary conditions.
+As a general rule, the vanishing of the variation v (or 5) at a point implies that u is
+specified there (in general, to be nonzero). The specification of u on the boundary constitutes
+the essential boundary condition. Vanishing of the coefficient of the variation v in the
+boundary expression constitutes the natural boundary condition. This rule applies to any
+functional in one, two, and three dimensions, and to integrands that are functions of one or
+more dependent variables and their derivatives of any order.
+Next consider the functional in Eq. (2.3.23), and suppose that (uw, v) are arbitrary on
+I for the moment. It is easy to identify the natural and essential boundary conditions of
+the problem from Eq. (2.3.26): In each of the pairings on boundary I’, specifying the first
+element (which contains no variations of the dependent variables) constitutes the natural
+boundary condition, and vanishing of the second element (or, equivalently, specifying the
+quantity in front of the variational operator) constitutes the essential boundary condition.
+Thus, we have either
+u = (specified) sothat 6u=0 on T (2.3.33a)
+v = 0 (specified) sothat v=0 on TF (2.3.33b)
+or
+or ar .
+ny + ny =0 on I (2.3.34a)
+auy ay
+ar ar
+n+ =0 oon PF (2.3.34b)
+doy | OY,
+Equations (2.3.33a) and (2.3.33b) represent the essential boundary conditions and
+Eqs. (2.3.34a) and (2.3.34b) the natural boundary conditions. The pair of elements (u,v)
+are called the primary variables and
+OF aF OF
+Oo; =< ny + ‘ ny and QO, =—n
+du, Ou, Duy

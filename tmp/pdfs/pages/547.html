@@ -1,0 +1,45 @@
+<div data-bbox="127 72 511 88" data-label="Page-Header">
+<p>538 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="127 108 173 124" data-label="Text">
+<p>form</p>
+</div>
+<div data-bbox="339 135 883 153" data-label="Equation-Block">
+<math display="block">\psi_1(\xi, \eta) = c(1 - \xi)(1 - \eta)(1 + \xi + \eta) \quad (9.2.29a)</math>
+</div>
+<div data-bbox="127 162 883 199" data-label="Text">
+<p>where <math>c</math> is a constant that should be determined so as to yield <math>\psi_1(-1, -1) = 1</math>. We obtain <math>c = -\frac{1}{4}</math>, and therefore</p>
+</div>
+<div data-bbox="327 206 883 241" data-label="Equation-Block">
+<math display="block">\psi_1(\xi, \eta) = -\frac{1}{4}(1 - \xi)(1 - \eta)(1 + \xi + \eta) \quad (9.2.29b)</math>
+</div>
+<div data-bbox="127 247 765 264" data-label="Text">
+<p>We can construct other interpolation functions in a similar manner. We have</p>
+</div>
+<div data-bbox="151 270 883 423" data-label="Equation-Block">
+<math display="block">\begin{aligned} \psi_1 &amp;= -\frac{1}{4}(1 - \xi)(1 - \eta)(1 + \xi + \eta), &amp; \psi_2 &amp;= \frac{1}{2}(1 - \xi^2)(1 - \eta) \\ \psi_3 &amp;= \frac{1}{4}(1 + \xi)(1 - \eta)(-1 + \xi - \eta), &amp; \psi_4 &amp;= \frac{1}{2}(1 - \xi)(1 - \eta^2) \\ \psi_5 &amp;= \frac{1}{2}(1 + \xi)(1 - \eta^2), &amp; \psi_6 &amp;= \frac{1}{4}(1 - \xi)(1 + \eta)(-1 - \xi + \eta) \\ \psi_7 &amp;= \frac{1}{2}(1 - \xi^2)(1 + \eta), &amp; \psi_8 &amp;= \frac{1}{4}(1 + \xi)(1 + \eta)(-1 + \xi + \eta) \end{aligned} \quad (9.2.30)</math>
+</div>
+<div data-bbox="127 427 637 445" data-label="Text">
+<p>Note that all the <math>\psi_i</math> for the eight-node element have the form</p>
+</div>
+<div data-bbox="211 452 883 473" data-label="Equation-Block">
+<math display="block">\psi_i = c_1 + c_2\xi + c_3\eta + c_4\xi\eta + c_5\xi^2 + c_6\eta^2 + c_7\xi^2\eta + c_8\xi\eta^2 \quad (9.2.31a)</math>
+</div>
+<div data-bbox="127 481 637 500" data-label="Text">
+<p>The derivatives of <math>\psi_i</math> with respect to <math>\xi</math> and <math>\eta</math> are of the form,</p>
+</div>
+<div data-bbox="332 506 883 587" data-label="Equation-Block">
+<math display="block">\begin{aligned} \frac{\partial \psi_i}{\partial \xi} &amp;= c_2 + c_4\eta + 2c_5\xi + 2c_7\xi\eta + c_8\eta^2 \\ \frac{\partial \xi_i}{\partial \eta} &amp;= c_3 + c_4\xi + 2c_6\eta + c_7\xi^2 + 2c_8\xi\eta \end{aligned} \quad (9.2.31b)</math>
+</div>
+<div data-bbox="127 593 883 665" data-label="Text">
+<p>Plots of <math>\psi_1</math> and <math>\psi_2</math> (the node numbers correspond to those in Fig. 9.2.8) for the eight-node serendipity element are shown in Fig. 9.2.9. It should be noted that <math>\psi_2</math> of the nine-node element is zero at the element center, whereas <math>\psi_2</math> of the eight-node element is nonzero there. The interpolation functions <math>\psi_i</math> for the twelve-node element are of the form</p>
+</div>
+<div data-bbox="171 675 883 696" data-label="Equation-Block">
+<math display="block">\psi_i = \text{terms of the form in (9.2.31a)} + c_9\xi^3 + c_{10}\eta^3 + c_{11}\xi^3\eta + c_{12}\xi\eta^3 \quad (9.2.32)</math>
+</div>
+<div data-bbox="127 705 848 723" data-label="Text">
+<p>The interpolation functions for the cubic serendipity element, which has 12 nodes, are</p>
+</div>
+<div data-bbox="161 731 848 925" data-label="Equation-Block">
+<math display="block">\begin{aligned} \psi_1 &amp;= \frac{1}{32}(1 - \xi)(1 - \eta)[-10 + 9(\xi^2 + \eta^2)], &amp; \psi_2 &amp;= \frac{9}{32}(1 - \eta)(1 - \xi^2)(1 - 3\xi) \\ \psi_3 &amp;= \frac{9}{32}(1 - \eta)(1 - \xi^2)(1 + 3\xi), \\ \psi_4 &amp;= \frac{1}{32}(1 + \xi)(1 - \eta)[-10 + 9(\xi^2 + \eta^2)] \\ \psi_5 &amp;= \frac{9}{32}(1 - \xi)(1 - \eta^2)(1 - 3\eta), &amp; \psi_6 &amp;= \frac{9}{32}(1 + \xi)(1 - \eta^2)(1 - 3\eta) \\ \psi_7 &amp;= \frac{9}{32}(1 - \xi)(1 - \eta^2)(1 + 3\eta), &amp; \psi_8 &amp;= \frac{9}{32}(1 + \xi)(1 - \eta^2)(1 + 3\eta) \end{aligned}</math>
+</div>

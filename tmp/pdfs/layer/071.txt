@@ -1,0 +1,41 @@
+(CHAPTER 2) MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS — 59
+‘Table 2.4.1 Some examples of engineering problems in which the second-order equation (2.4.14)
+and its boundary conditions (2.4.15) atise,
+1 (di dt
+~£ (eR)ar ford<x<E; uO) =a: (os) =O,
+vet
+dx \ dx dx
+Primary Source Secondary
+variable Coefticient* term variable
+Field u a f 2
+1, Cables ‘Transverse r Distributed Axial force
+deflection vertical force
+2. Bars Longitudinal EA Distributed Axial load
+displacement axial fore
+3. Heat transfer ‘Temperature k Internal heat Heat flux
+generation
+4. Pipe flow Hydrostatic pressure we Flow source Flow rate
+5. Viscous flows Velocity H Pressure gradient Stress
+6. Seepage Fluid head é Fluid flux Flow
+7. Blectrostatics Electrical potential € Charge density Electric flux
+“= Young's modulus: A = area of cross section: D = diameter of the pipe: & = thermal conductivity; j2 = viscosity; T = tension:
+© = permeability; and € = dielectric constant,
+Residual Function. Suppose that we seek an approximation of w(x) in the form
+x
+u(x) © Una) = Yeh) (0) + Gol) (2.4.2)
+j=
+and determine ¢; such that Uy (x) satisfies the differential equation (2.4.1a). Substitution
+of Uy into Eq. (2.4.1) yields
+for O<x<L (2.4.3a)
+Since the left side of the equality is now an approximate value, we cannot expect it to be
+equal, in general, to the right side of the equality. The difference
+d dUy . :
+Ric) = [awn | —fix)40 for O<x< Lb (2.4.3b)
+dx dx
+is called the residual of approximation in the differential equation. It is a function of x and
+cj. Any approximate method (especially a variational method) seeks a set of N equations
+among cj by making R equal to zero. Since it cannot be made zero identically at every point
+of the domain (as explained in Section 2.1.3), we must find an alternate way to find the
+necessary relations among c; such that R is zero. If we require R to be zero at N selected
+points of the domain, we have
+R(x, cj) =0 for x=x;, $= 1,2 (2.4.4)

@@ -1,0 +1,36 @@
+<div data-bbox="125 66 508 86" data-label="Page-Header">348 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="121 103 880 215" data-label="Text">
+<p>variable, i.e., <math>\hat{\psi}_i^e \neq \psi_i^e</math>. In other words, two independent meshes of elements may be used in the finite element formulation of a problem: one for the approximation of the geometry <math>x</math> and the other for the interpolation of the dependent variable <math>u</math>. Depending on the relationship between the degree of approximation used for the coordinate transformation and that used for the dependent variable, the finite element formulations are classified into three categories:</p>
+</div>
+<div data-bbox="119 224 877 287" data-label="List-Group">
+<ol style="list-style-type: none;">
+<li>1. Subparametric formulations: <math>m &lt; n</math></li>
+<li>2. Isoparametric formulations: <math>m = n</math></li>
+<li>3. Superparametric formulations: <math>m &gt; n</math></li>
+</ol>
+<p style="text-align: right;">(7.1.15)</p>
+</div>
+<div data-bbox="116 294 877 463" data-label="Text">
+<p>In subparametric formulations, the geometry is represented by lower-order elements than those used to approximate the dependent variable. An example of this category is provided by the Euler–Bernoulli beam element, where the Hermite cubic functions are used to approximate the deflection <math>w(x)</math> and linear interpolation can be used, when straight beams are analyzed, to represent the geometry. In isoparametric formulations (which are the most common in practice), the same element is used to approximate the geometry as well as the dependent unknowns: <math>\psi_i(x) = \hat{\psi}_i(\xi)</math>. In the superparametric formulations, the geometry is represented with higher-order elements than those used to approximate the dependent variables. The superparametric formulation is seldom used in practice.</p>
+</div>
+<div data-bbox="114 500 372 520" data-label="Section-Header">
+<h3>7.1.5 Numerical Integration</h3>
+</div>
+<div data-bbox="114 527 714 551" data-label="Text">
+<p>As discussed in the introduction, the evaluation of integrals of the form</p>
+</div>
+<div data-bbox="434 555 870 596" data-label="Equation-Block">
+<math display="block">\int_a^b F(x) dx \quad (7.1.16)</math>
+</div>
+<div data-bbox="110 597 870 673" data-label="Text">
+<p>by exact means is either difficult or impossible owing to the complicated form of the integrand <math>F</math>. Numerical integration is also required when the integrand is to be evaluated inexactly (as in the Timoshenko beam element) or when the integrand is known only at discrete points (e.g., experimentally obtained data).</p>
+</div>
+<div data-bbox="108 671 868 818" data-label="Text">
+<p>The basic idea behind all numerical integration techniques is to find a function <math>P(x)</math>, often a polynomial, that is both a suitable approximation of <math>F(x)</math> and simple to integrate. The interpolating polynomials of degree <math>n</math>, denoted by <math>P_n</math>, which interpolate the integrand at <math>n + 1</math> points of the interval <math>[a, b]</math>, often produce a suitable approximation and possess the desired property of simple integrability. An illustration of the approximation of the function <math>F(x)</math> by the polynomial <math>P_4(x)</math> that exactly matches the function <math>F(x)</math> at the indicated base points is given in Fig. 7.1.4(a). The exact value of (7.1.16) is given by the area under the solid curve, while the approximate value</p>
+</div>
+<div data-bbox="426 824 546 865" data-label="Equation-Block">
+<math display="block">\int_a^b P_4(x) dx</math>
+</div>
+<div data-bbox="105 867 864 945" data-label="Text">
+<p>is given by the area under the dashed curve. It should be noted that the difference (i.e., the error in the approximation) <math>E = F(x) - P_4(x)</math> is not always of the same sign, and therefore the overall integration error may be small (because positive errors in one part cancel negative errors in other parts), even when <math>P_4</math> is not a good approximation of <math>F</math>.</p>
+</div>

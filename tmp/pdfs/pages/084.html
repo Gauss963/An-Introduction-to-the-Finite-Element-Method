@@ -1,0 +1,52 @@
+<div data-bbox="165 75 539 92" data-label="Page-Header">72 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="221 129 844 147" data-label="Text">
+<p>The three step procedure applied to Eq. (2.4.41) results in the following equations:</p>
+</div>
+<div data-bbox="227 154 897 192" data-label="Equation-Block">
+<math display="block">\text{Step 1: } 0 = \int_{\Omega} w \left[ -\frac{\partial}{\partial x} \left( a_1 \frac{\partial u}{\partial x} \right) - \frac{\partial}{\partial y} \left( a_2 \frac{\partial u}{\partial y} \right) + a_0 u - f \right] dx dy \quad (2.4.42)</math>
+</div>
+<div data-bbox="227 195 897 271" data-label="Equation-Block">
+<math display="block">\begin{aligned} \text{Step 2: } 0 &amp;= \int_{\Omega} \left( a_1 \frac{\partial w}{\partial x} \frac{\partial u}{\partial x} + a_2 \frac{\partial w}{\partial y} \frac{\partial u}{\partial y} + a_0 w u - w f \right) dx dy \\ &amp;\quad - \oint_{\Gamma} w \left( a_1 \frac{\partial u}{\partial x} n_x + a_2 \frac{\partial u}{\partial y} n_y \right) ds \end{aligned} \quad (2.4.43)</math>
+</div>
+<div data-bbox="187 279 897 330" data-label="Text">
+<p>where we used integration by parts [or the gradient and divergence theorems, Eqs. (2.2.27b) and (2.2.28b)] to transfer differentiation from <math>u</math> to <math>w</math> so that both <math>u</math> and <math>w</math> have the same order derivatives in <math>\Omega</math>. The boundary term shows that <math>u</math> is the primary variable while</p>
+</div>
+<div data-bbox="463 338 614 372" data-label="Equation-Block">
+<math display="block">a_1 \frac{\partial u}{\partial x} n_x + a_2 \frac{\partial u}{\partial y} n_y</math>
+</div>
+<div data-bbox="187 381 381 397" data-label="Text">
+<p>is the secondary variable.</p>
+</div>
+<div data-bbox="187 416 895 467" data-label="Text">
+<p><i>Step 3:</i> The last step in the procedure is to impose the specified boundary conditions. Suppose that <math>u</math> is specified on portion <math>\Gamma_1</math> and the natural boundary condition is specified on the remaining portion <math>\Gamma_2</math> of the boundary as (see Fig. 2.4.2):</p>
+</div>
+<div data-bbox="364 478 895 511" data-label="Equation-Block">
+<math display="block">u = \hat{u} \text{ on } \Gamma_1, \quad a_1 \frac{\partial u}{\partial x} n_x + a_2 \frac{\partial u}{\partial y} n_y = \hat{g} \text{ on } \Gamma_2 \quad (2.4.44)</math>
+</div>
+<div data-bbox="187 522 895 554" data-label="Text">
+<p>Then <math>w</math> is arbitrary on <math>\Gamma_2</math> and equal to zero on <math>\Gamma_1</math>. Consequently, Eq. (2.4.43) simplifies to</p>
+</div>
+<div data-bbox="282 565 895 601" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega} \left( a_1 \frac{\partial w}{\partial x} \frac{\partial u}{\partial x} + a_2 \frac{\partial w}{\partial y} \frac{\partial u}{\partial y} + a_0 w u - w f \right) dx dy - \int_{\Gamma_2} w \hat{g} ds \quad (2.4.45)</math>
+</div>
+<div data-bbox="187 612 895 647" data-label="Text">
+<p><i>Variational Problem and Quadratic Functional:</i> The weak statement (2.4.45) can be expressed as <math>B(w, u) = \ell(w)</math>, where the bilinear form and linear form are</p>
+</div>
+<div data-bbox="327 655 895 691" data-label="Equation-Block">
+<math display="block">B(w, u) = \int_{\Omega} \left( a_1 \frac{\partial w}{\partial x} \frac{\partial u}{\partial x} + a_2 \frac{\partial w}{\partial y} \frac{\partial u}{\partial y} + a_0 w u \right) dx dy, \quad (2.4.46a)</math>
+</div>
+<div data-bbox="402 697 895 733" data-label="Equation-Block">
+<math display="block">\ell(w) = \int_{\Omega} w f dx dy + \int_{\Gamma_2} w \hat{g} ds, \quad (2.4.46b)</math>
+</div>
+<div data-bbox="187 742 473 758" data-label="Text">
+<p>The associated quadratic functional is</p>
+</div>
+<div data-bbox="329 770 895 853" data-label="Equation-Block">
+<math display="block">\begin{aligned} I(u) &amp;= \frac{1}{2} \int_{\Omega} \left[ a_1 \left( \frac{\partial u}{\partial x} \right)^2 + a_2 \left( \frac{\partial u}{\partial y} \right)^2 + a_0 u^2 \right] dx dy \\ &amp;\quad - \int_{\Omega} u f dx dy - \int_{\Gamma_2} \hat{g} u ds. \end{aligned} \quad (2.4.46c)</math>
+</div>
+<div data-bbox="187 862 893 894" data-label="Text">
+<p>In the case of transverse deflections of a membrane, <math>I(u)</math> represents the total potential energy.</p>
+</div>
+<div data-bbox="187 895 893 930" data-label="Text">
+<p>As a specific example of the Poisson equation, consider steady heat conduction in a two-dimensional domain <math>\Omega</math>, enclosed by lines AB, BC, CD, DE, EF, FG, GH, and HA, as indicated</p>
+</div>

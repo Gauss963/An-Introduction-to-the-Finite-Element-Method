@@ -1,0 +1,3 @@
+for i in pages:
+ page(i,lambda s:s.replace(r'\dd }',r'\dd}').replace(r'\dd ^',r'\dd^').replace(r'\mathbf R',r'\mathbf{R}'))
+save()

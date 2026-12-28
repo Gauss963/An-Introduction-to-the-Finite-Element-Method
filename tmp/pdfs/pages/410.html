@@ -1,0 +1,61 @@
+<div data-bbox="572 45 890 58" data-label="Page-Header">CHAPTER 7: COMPUTER IMPLEMENTATION 399</div>
+<div data-bbox="261 94 760 110" data-label="Section-Header"><b>Box 7.3.16</b> Input data files for beam vibration of Example 7.3.10.</div>
+<div data-bbox="187 124 842 353" data-label="Text">
+<p>Example 7.3.10(a): NATURAL VIBRATIONS OF A CANTILEVER BEAM (E-B; w/o RI)</p>
+<table border="1">
+<tbody>
+<tr><td>3</td><td>0</td><td>3</td><td>MODEL, NTYPE, ITEM</td></tr>
+<tr><td>0</td><td>2</td><td></td><td>IELEM, NEM</td></tr>
+<tr><td>1</td><td>1</td><td></td><td>ICONT, NPRNT</td></tr>
+<tr><td></td><td>0.0</td><td>0.5</td><td>0.5</td><td>DX(I)</td></tr>
+<tr><td></td><td>0.0</td><td>0.0</td><td></td><td>AX0, AX1</td></tr>
+<tr><td></td><td>1.0</td><td>0.0</td><td></td><td>BX0, BX1</td></tr>
+<tr><td></td><td>0.0</td><td>0.0</td><td></td><td>CX0, CX1</td></tr>
+<tr><td></td><td>2</td><td></td><td></td><td>NSPV</td></tr>
+<tr><td>1</td><td>1</td><td></td><td></td><td>ISPV(1, J)</td></tr>
+<tr><td>1</td><td>2</td><td></td><td></td><td>ISPV(2, J)</td></tr>
+<tr><td>0</td><td></td><td></td><td></td><td>NNBC</td></tr>
+<tr><td>0</td><td></td><td></td><td></td><td>NMPC</td></tr>
+<tr><td>1.0</td><td>8.3333-06</td><td></td><td></td><td>CT0, CT1</td></tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="187 370 836 598" data-label="Text">
+<p>Example 7.3.10(b): NATURAL VIB. OF A CANTILEVER BEAM (TIM element w/o RI)</p>
+<table border="1">
+<tbody>
+<tr><td>2</td><td>0</td><td>3</td><td>MODEL, NTYPE, ITEM</td></tr>
+<tr><td>1</td><td>2</td><td></td><td>IELEM, NEM</td></tr>
+<tr><td>1</td><td>1</td><td></td><td>ICONT, NPRNT</td></tr>
+<tr><td>0.0</td><td>0.5</td><td>0.5</td><td>DX(I)</td></tr>
+<tr><td>4.0E4</td><td>0.0</td><td></td><td>AX0, AX1 (nu=0.25, H=0.01)</td></tr>
+<tr><td>1.0</td><td>0.0</td><td></td><td>BX0, BX1</td></tr>
+<tr><td>0.0</td><td>0.0</td><td></td><td>CX0, CX1</td></tr>
+<tr><td>2</td><td></td><td></td><td>NSPV</td></tr>
+<tr><td>1</td><td>1</td><td></td><td>ISPV(1, J)</td></tr>
+<tr><td>1</td><td>2</td><td></td><td>ISPV(2, J)</td></tr>
+<tr><td>0</td><td></td><td></td><td>NNBC</td></tr>
+<tr><td>0</td><td></td><td></td><td>NMPC</td></tr>
+<tr><td>1.0</td><td>8.33333E-06</td><td></td><td>CT0, CT1 (L/H=100)</td></tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="157 687 490 702" data-label="Section-Header"><b>Example 7.3.11</b> (Transient Heat Transfer)</div>
+<div data-bbox="157 712 770 728" data-label="Text">
+<p>Consider the transient heat conduction in a plane wall. The governing equation is</p>
+</div>
+<div data-bbox="392 737 863 772" data-label="Equation-Block">
+<math display="block">\frac{\partial u}{\partial t} - \frac{\partial^2 u}{\partial x^2} = 0 \quad \text{for } 0 &lt; x &lt; 1 \quad (7.3.8)</math>
+</div>
+<div data-bbox="157 779 463 794" data-label="Text">
+<p>The boundary conditions considered are</p>
+</div>
+<div data-bbox="167 805 863 843" data-label="Equation-Block">
+<math display="block">\text{Set 1: } u(0, t) = 0 \quad \frac{\partial u}{\partial x}(1, t) = 0; \quad \text{Set 2: } u(0, t) = 0, \quad \left( \frac{\partial u}{\partial x} + u \right) \Big|_{t=1} = 0 \quad (7.3.9)</math>
+</div>
+<div data-bbox="157 850 445 865" data-label="Text">
+<p>and the initial condition is taken to be</p>
+</div>
+<div data-bbox="463 878 863 894" data-label="Equation-Block">
+<math display="block">u(x, 0) = 1 \quad (7.3.10)</math>
+</div>

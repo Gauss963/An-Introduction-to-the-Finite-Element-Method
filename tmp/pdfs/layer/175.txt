@@ -1,0 +1,45 @@
+CHAPTER 4 SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS — 163
+The Fourier heat conduction law for one-dimensional systems states that the heat flow
+q(x) is relate the temperature gradient @7'/0.x by the relation (with heat flow in the positive
+direction of x)
+ar
+apa” (43.1
+Ox
+where k is the thermal conductivity of the material, A the cross-sectional area, and 7°
+the temperature. The negative sign in (4.3.1) indicates that heat flows downhill on the
+temperature scale, The balance of energy requires that
+ar
+m. (kas) + Ag =pcA— (43.2)
+Ox
+where g is the heat energy generated per unit volume, p is the density, ¢ is the specific
+heat of the material, and ¢ is time, Equation (4.3.2) governs the transient heat conduction
+in a slab or fin (i.e., a one-dimensional system) when the heat flow in the normal to the
+x-direction is zero. For a plane wall, we take A = 1.
+In the case of radially symmetric problems with cylindrical geometries, (4.3.2) takes a
+different form. Consider a long cylinder of inner radius Rj, outer radius Rj, and length L.
+When L is very large compared with the diameter, it is assumed that heat flows in the radial
+direction r. The transient radially symmetric heat flow in a cylinder is governed by
+1a oT oT
+518 fo = here 43.3
+af ar) te aa 33)
+A cylindrical fuel clement of a nuclear reactor, a current-carrying electrical wire, and a
+thick-walled circular tube provide examples of one-dimensional radial systems.
+The boundary conditions for heat conduction involve specifying either the temperature
+T or the heat flow Q at a point:
+or
+T=T] or Q= kA =Qo (4.3.4)
+ax
+Itis known that when a heated surface is exposed to a cooling medium, such as air or liq-
+uid, the surface will cool faster. We say that the heat is convected away. The convection heat
+transfer between the surface and the medium in contact is given by Newton's law of cooling:
+QO=BA(T, — Toc) (4.3.5)
+where 7, is the surface temperature, 7; is the temperature of the surrounding medium,
+called the ambient temperature; and B is the convection heat transfer coefficient or film
+conductance (or film coefficient). The heat flow due to conduction and convection at a
+boundary point must be in balance with the applied flow Qo:
+or
+EAT + BA(T ~ Tx.) + On =0 (4.3.6)
+ox
+The sign of the first term in (4.3.6) is negative when the heat flow is from the fluid at Tx to
+the surface at the left end of the element, and it is positive when the heat flow is from the
+fluid at 7, to the surface at the right end.

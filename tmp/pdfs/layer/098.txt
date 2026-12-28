@@ -1,0 +1,13 @@
+N INTRODUCTION TO THE FINITE ELEMENT METHOD
+ES
+86
+ion of a bar
+ial vibrati
+namely axi
+igenvalue problem,
+ei
+with an
+4 and Reddy (2002)]
+The next example deals
+[see Example 2.
+Be

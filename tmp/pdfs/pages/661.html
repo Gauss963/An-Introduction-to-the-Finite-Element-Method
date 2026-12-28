@@ -1,0 +1,40 @@
+<div data-bbox="526 41 847 55" data-label="Page-Header">CHAPTER 12: BENDING OF ELASTIC PLATES 655</div>
+<div data-bbox="92 76 263 93" data-label="Section-Header">
+<h3>Transient Analysis</h3>
+</div>
+<div data-bbox="92 103 847 196" data-label="Text">
+<p>To solve a time-dependent problem, we must approximate the time derivatives in (12.2.20) or (12.3.20) to obtain algebraic equations relating solution <math>\Delta_{s+1}</math> at time <math>t + \Delta t</math> to solution <math>\Delta_s</math> at time <math>t_s</math>, where <math>\Delta t</math> is the time step. In the Newmark integration scheme (see Section 6.2.4), the vectors <math>\Delta_{s+1}</math> and <math>\dot{\Delta}_{s+1}</math> at time <math>t = (s + 1)\Delta t</math> are approximated by the expressions</p>
+</div>
+<div data-bbox="235 211 849 275" data-label="Equation-Block">
+<math display="block">\begin{aligned}\dot{\Delta}_{s+1} &amp;= \dot{\Delta}_s + a_1 \ddot{\Delta}_s + a_2 \ddot{\Delta}_{s+1} \\ \Delta_{s+1} &amp;= \Delta_s + \dot{\Delta}_s \Delta t + \frac{1}{2} [(1 - \gamma) \ddot{\Delta}_s + \gamma \ddot{\Delta}_{s+1}](\Delta t)^2\end{aligned}\quad (12.4.8)</math>
+</div>
+<div data-bbox="92 289 847 345" data-label="Text">
+<p>where <math>a_1 = (1 - \alpha) \Delta t</math> and <math>a_2 = \alpha \Delta t</math>, (<math>\alpha</math> and <math>\gamma</math> are parameters that control the accuracy and stability of the scheme), and the subscript <math>s</math> indicates that the vectors are evaluated at the <math>s</math>th time step (i.e., at time <math>t = s \Delta t</math>).</p>
+</div>
+<div data-bbox="123 345 511 363" data-label="Text">
+<p>Rearranging (12.3.20) and (12.4.8), we obtain</p>
+</div>
+<div data-bbox="385 379 849 401" data-label="Equation-Block">
+<math display="block">\dot{\mathbf{K}}_{s+1} \Delta_{s+1} = \dot{\mathbf{F}}_{s,s+1} \quad (12.4.9a)</math>
+</div>
+<div data-bbox="92 418 149 434" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="270 445 849 543" data-label="Equation-Block">
+<math display="block">\begin{aligned}\dot{\mathbf{K}}_{s+1} &amp;= \mathbf{K}_{s+1} + a_3 \mathbf{M}_{s+1} \\ \dot{\mathbf{F}}_{s,s+1} &amp;= \mathbf{F}_{s+1} + \mathbf{M}_{s+1} (a_3 \Delta_s + a_4 \dot{\Delta}_s + a_5 \ddot{\Delta}_s) \\ a_3 &amp;= \frac{2}{\gamma(\Delta t)^2}, \quad a_4 = a_3 \Delta t, \quad a_5 = \frac{1}{\gamma} - 1\end{aligned}\quad (12.4.9b)</math>
+</div>
+<div data-bbox="92 556 849 593" data-label="Text">
+<p>Once the solution <math>\Delta_{s+1}</math> at time <math>t_{s+1} = (s + 1)\Delta t</math> is known, the velocity and acceleration at <math>t_{s+1}</math> are computed from</p>
+</div>
+<div data-bbox="287 605 849 658" data-label="Equation-Block">
+<math display="block">\begin{aligned}\ddot{\Delta}_{s+1} &amp;= a_3 (\Delta_{s+1} - \Delta_s) - a_4 \dot{\Delta}_s - a_5 \ddot{\Delta}_s, \\ \dot{\Delta}_{s+1} &amp;= \dot{\Delta}_s + a_1 \ddot{\Delta}_s + a_2 \ddot{\Delta}_{s+1}\end{aligned}\quad (12.4.10)</math>
+</div>
+<div data-bbox="92 696 290 715" data-label="Section-Header">
+<h2>12.5 EXAMPLES</h2>
+</div>
+<div data-bbox="92 727 849 893" data-label="Text">
+<p>Here we consider several numerical examples of rectangular plates with different boundary conditions. We will use the conforming CPT(C) and nonconforming CPT(N) rectangular elements and the linear and quadratic SDT elements to present numerical results. Various types of boundary conditions on an edge of a plate element are given in Eqs. (12.2.12) and (12.3.9) for CPT and SDT, respectively. When the edge is parallel to the <math>x</math> (or <math>y</math>) axis, the normal and tangential components of a variable become the <math>y</math> and <math>x</math> (or <math>x</math> and <math>y</math>) components, respectively, of the variable. For CPT, <math>\phi_n</math> and <math>\phi_s</math> of SDT must be replaced with <math>-\partial w / \partial n</math> and <math>-\partial w / \partial s</math>, respectively. In all cases, the stresses are computed at the reduced Gauss points.</p>
+</div>
+<div data-bbox="92 894 849 949" data-label="Text">
+<p>The first example deals with the bending of a simply supported plate using CPT and SDT. The effect of reduced integration on the deflections and stresses of a simply supported plate as computed using the SDT plate element is investigated.</p>
+</div>

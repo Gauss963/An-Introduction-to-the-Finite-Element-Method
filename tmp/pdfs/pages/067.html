@@ -1,0 +1,55 @@
+<div data-bbox="229 43 903 56" data-label="Page-Header">CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS 55</div>
+<div data-bbox="149 75 904 166" data-label="Text">
+<p>where <math>\Gamma_u</math> denotes the portion of the boundary of the body where the displacement vector <math>\mathbf{u}</math> is specified. Note that the scalar product of Eq. (2.3.54) with <math>\delta \mathbf{u}</math> gives work done at point <math>\mathbf{x}</math>, because <math>\mathbf{F}</math>, <math>\mathbf{a}</math>, and <math>\mathbf{u}</math> are vector functions of position (whereas the work is a scalar). Integration of the product over the volume (and surface) of the body gives the total work done by all points in moving through their respective displacements.</p>
+</div>
+<div data-bbox="149 167 903 202" data-label="Text">
+<p>The work done on the body at time <math>t</math> by the resultant force in moving through the virtual displacement <math>\delta \mathbf{u}</math> is given by</p>
+</div>
+<div data-bbox="334 208 903 247" data-label="Equation-Block">
+<math display="block">\int_V \mathbf{f} \cdot \delta \mathbf{u} \, dV + \int_{\Gamma_x} \hat{\mathbf{i}} \cdot \delta \mathbf{u} \, dS - \int_V \vec{\sigma} : \delta \vec{\epsilon} \, dV \quad (2.3.56)</math>
+</div>
+<div data-bbox="149 255 904 369" data-label="Text">
+<p>where <math>\mathbf{f}</math> is the body force vector, <math>\hat{\mathbf{i}}</math> the specified surface traction vector, and <math>\vec{\sigma}</math> and <math>\vec{\epsilon}</math> are the stress and strain tensors. The "double-dot product" has the meaning <math>\vec{\sigma} : \delta \vec{\epsilon} = \sigma_{ij} \varepsilon_{ji}</math>. The last term in Eq. (2.3.56) represents the virtual work of internal forces stored in the body. The strains <math>\delta \vec{\epsilon}</math> are assumed to be compatible in the sense that the strain-displacement relations (2.3.42) are satisfied. The work done by the inertia force <math>m\mathbf{a}</math> in moving through the virtual displacement <math>\delta \mathbf{u}</math> is given by</p>
+</div>
+<div data-bbox="446 375 903 414" data-label="Equation-Block">
+<math display="block">\int_V \rho \frac{\partial^2 \mathbf{u}}{\partial t^2} \cdot \delta \mathbf{u} \, dV \quad (2.3.57)</math>
+</div>
+<div data-bbox="149 420 903 454" data-label="Text">
+<p>where <math>\rho</math> is the mass density (can be a function of position) of the medium. We have the result</p>
+</div>
+<div data-bbox="198 459 850 501" data-label="Equation-Block">
+<math display="block">\int_{t_0}^{t_2} \left\{ \int_V \rho \frac{\partial^2 \mathbf{u}}{\partial t^2} \cdot \delta \mathbf{u} \, dV - \left[ \int_V (\mathbf{f} \cdot \delta \mathbf{u} - \vec{\sigma} : \delta \vec{\epsilon}) \, dV + \int_{\Gamma_x} \hat{\mathbf{i}} \cdot \delta \mathbf{u} \, dS \right] \right\} dt = 0</math>
+</div>
+<div data-bbox="149 504 170 517" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="176 521 903 562" data-label="Equation-Block">
+<math display="block">\int_{t_0}^{t_2} \left[ \int_V \rho \frac{\partial \mathbf{u}}{\partial t} \cdot \frac{\partial \delta \mathbf{u}}{\partial t} \, dV + \int_V (\mathbf{f} \cdot \delta \mathbf{u} - \vec{\sigma} : \delta \vec{\epsilon}) \, dV + \int_{\Gamma_x} \hat{\mathbf{i}} \cdot \delta \mathbf{u} \, dS \right] dt = 0 \quad (2.3.58)</math>
+</div>
+<div data-bbox="149 568 903 639" data-label="Text">
+<p>In arriving at the expression in Eq. (2.3.58), integration by parts is used on the first term; the integrated terms vanish because of the initial and final conditions in Eq. (2.3.55b). Equation (2.3.58) is known as the general form of Hamilton's principle for a continuous medium (conservative or not, and elastic or not).</p>
+</div>
+<div data-bbox="149 642 903 675" data-label="Text">
+<p>For an ideal elastic body, we recall from the previous discussions that the forces <math>\mathbf{f}</math> and <math>\mathbf{t}</math> are conservative,</p>
+</div>
+<div data-bbox="352 683 903 722" data-label="Equation-Block">
+<math display="block">\delta V = - \left( \int_V \mathbf{f} \cdot \delta \mathbf{u} \, dV + \int_{\Gamma_x} \hat{\mathbf{i}} \cdot \delta \mathbf{u} \, dS \right) \quad (2.3.59a)</math>
+</div>
+<div data-bbox="149 727 778 745" data-label="Text">
+<p>and that there exists a strain energy density function <math>U_0 = U_0(\varepsilon_{ij})</math> such that</p>
+</div>
+<div data-bbox="394 752 903 790" data-label="Equation-Block">
+<math display="block">\delta U_0(\varepsilon_{ij}) = \frac{\partial U_0}{\partial \varepsilon_{ij}} \delta \varepsilon_{ij} = \sigma_{ij} \delta \varepsilon_{ij} \quad (2.3.59b)</math>
+</div>
+<div data-bbox="149 796 727 814" data-label="Text">
+<p>Substituting Eqs. (2.3.59a) and (2.3.59b) into Eq. (2.3.58), we obtain</p>
+</div>
+<div data-bbox="402 820 903 859" data-label="Equation-Block">
+<math display="block">\delta \int_{t_0}^{t_2} [K - (V + U)] dt = 0 \quad (2.3.60)</math>
+</div>
+<div data-bbox="149 865 571 883" data-label="Text">
+<p>where <math>K</math> and <math>U</math> are the kinetic and strain energies:</p>
+</div>
+<div data-bbox="351 888 903 926" data-label="Equation-Block">
+<math display="block">K = \int_V \frac{\rho}{2} \frac{\partial \mathbf{u}}{\partial t} \cdot \frac{\partial \mathbf{u}}{\partial t} \, dV, \quad U = \int_V U_0 \, dV \quad (2.3.61)</math>
+</div>

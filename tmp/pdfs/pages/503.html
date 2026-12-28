@@ -1,0 +1,49 @@
+<div data-bbox="442 40 886 55" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 493</div>
+<div data-bbox="134 74 886 148" data-label="Text">
+<p>which, when expanded, results in an <math>N</math>th-degree polynomial in <math>\lambda</math>. The <math>N</math> roots <math>\lambda_j</math> (<math>j = 1, 2, \dots, N</math>) of this polynomial give the first <math>N</math> eigenvalues of the discretized system (the continuous system, in general, has an infinite number of eigenvalues). There exist standard eigenvalue routines to solve (8.6.8), which give <math>N</math> eigenvalues and eigenvectors.</p>
+</div>
+<div data-bbox="134 167 302 184" data-label="Section-Header">
+<h3>Transient Analysis</h3>
+</div>
+<div data-bbox="134 193 887 285" data-label="Text">
+<p>Note that the form of (8.6.6b) is the same as the parabolic equation discussed in Section 6.2 [see Eq. (6.2.21a)]. Whether a problem is one-dimensional, two-dimensional, or three-dimensional, the form of the semidiscrete finite element model is the same. Therefore, the time approximation schemes discussed in Section 6.2 for parabolic equations can be readily applied.</p>
+</div>
+<div data-bbox="164 286 477 303" data-label="Text">
+<p>Using the <math>\alpha</math>-family of approximation</p>
+</div>
+<div data-bbox="268 311 889 330" data-label="Equation-Block">
+<math display="block">\{u\}_{s+1} = \{u\}_s + \Delta t [(1 - \alpha)\{\hat{u}\}_s + \alpha\{\hat{u}\}_{s+1}] \quad (0 \leq \alpha \leq 1) \quad (8.6.9)</math>
+</div>
+<div data-bbox="134 339 887 376" data-label="Text">
+<p>we can transform the ordinary differential equations (8.6.6b) into a set of algebraic equations at time <math>t_{s+1}</math>:</p>
+</div>
+<div data-bbox="404 383 889 402" data-label="Equation-Block">
+<math display="block">[\hat{K}]_{s+1}\{u\}_{s+1} = \{\hat{F}\}_{s,s+1} \quad (8.6.10a)</math>
+</div>
+<div data-bbox="134 413 189 429" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="267 437 889 520" data-label="Equation-Block">
+<math display="block">\begin{aligned} [\hat{K}]_{s+1} &amp;= [M] + a_1[K]_{s+1} \\ \{\hat{F}\} &amp;= \Delta t (\alpha\{F\}_{s+1} + (1 - \alpha)\{F\}_s) + ([M] - a_2[K]_s)\{u\}_s \\ a_1 &amp;= \alpha\Delta t, \quad a_2 = (1 - \alpha)\Delta t \end{aligned} \quad (8.6.10b)</math>
+</div>
+<div data-bbox="134 530 890 641" data-label="Text">
+<p>Equation (8.6.10a), after assembly and imposition of boundary conditions, is solved at each time step for the nodal values <math>u_j</math> at time <math>t_{s+1} = (s + 1)\Delta t</math>. At time <math>t = 0</math> (i.e., <math>s = 0</math>), the right-hand side of (8.6.10a) is computed using the initial values <math>\{u\}_0</math>; the vector <math>\{F\}</math>, which is the sum of the source vector <math>\{f\}</math> and internal flux vector <math>\{Q\}</math>, is always known for both times <math>t_s</math> and <math>t_{s+1}</math>, at all nodes at which the solution is unknown [because <math>f(x, t)</math> is a <i>known</i> function of time and the sum of <math>Q_j^s</math> at these nodes is zero].</p>
+</div>
+<div data-bbox="134 640 890 677" data-label="Text">
+<p>It should be recalled from Section 6.2 that, for different values of <math>\alpha</math>, we obtain the following well-known time approximation schemes [see Eq. (6.2.20)]:</p>
+</div>
+<div data-bbox="183 682 831 804" data-label="Equation-Block">
+<math display="block">\alpha = \begin{cases} 0, &amp; \text{the forward difference scheme (conditionally stable); } O(\Delta t) \\ \frac{1}{2}, &amp; \text{the Crank-Nicolson scheme (unconditionally stable); } O(\Delta t)^2 \\ \frac{2}{3}, &amp; \text{the Galerkin scheme (unconditionally stable); } O(\Delta t)^2 \\ 1, &amp; \text{the backward difference scheme (unconditionally stable); } O(\Delta t) \end{cases}</math>
+</div>
+<div data-bbox="134 809 656 826" data-label="Text">
+<p>For the forward difference scheme the stability requirement is</p>
+</div>
+<div data-bbox="353 831 893 869" data-label="Equation-Block">
+<math display="block">\Delta t &lt; \Delta t_{\text{cri}} = \frac{2}{(1 - 2\alpha)\lambda_{\max}}, \quad \alpha &lt; \frac{1}{2} \quad (8.6.11)</math>
+</div>
+<div data-bbox="134 875 762 893" data-label="Text">
+<p>where <math>\lambda_{\max}</math> is the largest eigenvalue of the finite element equations (8.6.8).</p>
+</div>
+<div data-bbox="164 893 880 910" data-label="Text">
+<p>We consider examples of an eigenvalue problem and a time-dependent problem next.</p>
+</div>

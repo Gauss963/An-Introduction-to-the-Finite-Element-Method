@@ -1,0 +1,41 @@
+<div data-bbox="210 41 842 54" data-label="Page-Header">CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS</div>
+<div data-bbox="861 41 897 55" data-label="Page-Header">531</div>
+<div data-bbox="167 92 873 173" data-label="Text">
+<p>The function <math>\psi_2</math> [see Fig. 9.2.4(b)] should vanish at nodes 1, 3, 4, 5, and 6, and should be equal to 1 at node 2. Equivalently, <math>\psi_2</math> should vanish along the lines connecting nodes 1 and 5, and 3 and 5. These two lines are given in terms of <math>L_1</math> and <math>L_2</math> (note that the subscripts of <math>L</math> refer to the nodes in the three-node triangular element) as <math>L_2 = 0</math> and <math>L_1 = 0</math>. Hence, we have</p>
+</div>
+<div data-bbox="327 181 872 220" data-label="Equation-Block">
+<math display="block">\psi_2 = \frac{L_2 - s_0}{s_1 - s_0} \frac{L_1 - s_0}{s_1 - s_0} = \frac{L_2 - 0}{\frac{1}{2}} \frac{L_1 - 0}{\frac{1}{2}} = 4L_1L_2 \quad (9.2.16b)</math>
+</div>
+<div data-bbox="167 226 243 241" data-label="Text">
+<p>Similarly,</p>
+</div>
+<div data-bbox="170 254 872 273" data-label="Equation-Block">
+<math display="block">\psi_3 = L_2(2L_2 - 1), \quad \psi_4 = 4L_2L_3, \quad \psi_5 = L_3(2L_3 - 1), \quad \psi_6 = 4L_1L_3 \quad (9.2.16c)</math>
+</div>
+<div data-bbox="167 284 872 320" data-label="Text">
+<p>As a last example, consider the cubic element (i.e., <math>k - 1 = 3</math>). For <math>\psi_1</math> we note that it must vanish along lines <math>L_1 = 0</math>, <math>L_1 = \frac{1}{3}</math>, and <math>L_1 = \frac{2}{3}</math>. Therefore, we have</p>
+</div>
+<div data-bbox="300 327 731 368" data-label="Equation-Block">
+<math display="block">\psi_1 = \frac{L_1 - 0}{1 - 0} \frac{L_1 - \frac{1}{3}}{1 - \frac{1}{3}} \frac{L_1 - \frac{2}{3}}{1 - \frac{2}{3}} = \frac{1}{2} L_1(3L_1 - 1)(3L_1 - 2)</math>
+</div>
+<div data-bbox="165 376 870 410" data-label="Text">
+<p>The function <math>\psi_2</math> must vanish along lines <math>L_1 = 0</math>, <math>L_2 = 0</math>, and <math>L_1 = 1/3</math> (and node 2 is at a distance of <math>2/3</math> along <math>L_1</math> and a distance of <math>1/3</math> along <math>L_2</math>)</p>
+</div>
+<div data-bbox="329 419 702 458" data-label="Equation-Block">
+<math display="block">\psi_2 = \frac{L_1 - 0}{\frac{2}{3} - 0} \frac{L_2 - 0}{\frac{1}{3} - 0} \frac{L_1 - \frac{1}{3}}{\frac{2}{3} - \frac{1}{3}} = \frac{9}{2} L_2L_1(3L_1 - 1)</math>
+</div>
+<div data-bbox="165 467 584 484" data-label="Text">
+<p>Similarly, we can derive other functions. Thus, we have</p>
+</div>
+<div data-bbox="257 492 868 668" data-label="Equation-Block">
+<math display="block">\begin{aligned} \psi_1 &amp;= \frac{1}{2} L_1(3L_1 - 1)(3L_1 - 2), &amp; \psi_2 &amp;= \frac{9}{2} L_2L_1(3L_1 - 1) \\ \psi_3 &amp;= \frac{9}{2} L_1L_2(3L_2 - 1), &amp; \psi_4 &amp;= \frac{1}{2} L_2(3L_2 - 1)(3L_2 - 2) \\ \psi_5 &amp;= \frac{9}{2} L_2L_3(3L_3 - 1), &amp; \psi_6 &amp;= \frac{9}{2} L_2L_3(3L_3 - 1) \\ \psi_7 &amp;= \frac{1}{2} L_3(3L_3 - 1)(3L_3 - 2), &amp; \psi_8 &amp;= \frac{9}{2} L_3L_1(3L_3 - 1) \\ \psi_9 &amp;= \frac{9}{2} L_1L_3(3L_1 - 1), &amp; \psi_{10} &amp;= 27L_1L_2L_3 \end{aligned} \quad (9.2.17)</math>
+</div>
+<div data-bbox="135 729 893 799" data-label="Text">
+<p>It should be pointed out that the area coordinates <math>L_i</math> facilitate not only the construction of the interpolation functions for the higher-order elements but also the integration of functions of <math>L_i</math> over line paths and areas. The following exact integration formulas prove to be useful:</p>
+</div>
+<div data-bbox="381 808 893 849" data-label="Equation-Block">
+<math display="block">\int_a^b L_1^m L_2^n ds = \frac{m!n!}{(m+n+1)!} (b-a) \quad (9.2.18a)</math>
+</div>
+<div data-bbox="318 852 893 891" data-label="Equation-Block">
+<math display="block">\int \int_{\text{area}} L_1^m L_2^n L_3^p dA = \frac{m!n!p!}{(m+n+p+2)!} 2A \quad (9.2.18b)</math>
+</div>

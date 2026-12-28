@@ -1,0 +1,73 @@
+<div data-bbox="471 44 895 57" data-label="Page-Header">CHAPTER 6. EIGENVALUE AND TIME-DEPENDENT PROBLEMS 299</div>
+<div data-bbox="165 97 871 129" data-label="Text">
+<p>For nontrivial solution (i.e., at least one of the <math>U_i</math> is nonzero), the determinant of the coefficient matrix should be zero:</p>
+</div>
+<div data-bbox="359 135 674 171" data-label="Equation-Block">
+<math display="block">\begin{vmatrix} 4 - 4\tilde{\lambda} &amp; -(2 + \tilde{\lambda}) \\ -(2 + \tilde{\lambda}) &amp; 2 + H - 2\tilde{\lambda} \end{vmatrix} = 0, \quad \tilde{\lambda} = \frac{\lambda}{12}</math>
+</div>
+<div data-bbox="165 179 187 192" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="387 199 650 217" data-label="Equation-Block">
+<math display="block">7\tilde{\lambda}^2 - 4(5 + H)\tilde{\lambda} + 4(1 + H) = 0</math>
+</div>
+<div data-bbox="165 226 871 258" data-label="Text">
+<p>The above equation is known as the <i>characteristic equation</i> of the eigenvalue problem. The two roots of this quadratic equation for <math>H = 1</math> are</p>
+</div>
+<div data-bbox="274 268 761 305" data-label="Equation-Block">
+<math display="block">\tilde{\lambda}_{1,2} = \frac{12 \pm \sqrt{(12)^2 - 7 \times 8}}{7} \rightarrow \tilde{\lambda}_1 = 0.374167, \quad \tilde{\lambda}_2 = 3.0544</math>
+</div>
+<div data-bbox="165 313 423 329" data-label="Text">
+<p>and the eigenvalues are (<math>\lambda = 12\tilde{\lambda}</math>)</p>
+</div>
+<div data-bbox="420 337 617 353" data-label="Equation-Block">
+<math display="block">\lambda_1 = 4.49, \quad \lambda_2 = 36.6529</math>
+</div>
+<div data-bbox="198 361 873 377" data-label="Text">
+<p>The eigenvectors associated with each eigenvalue can be computed from equations (6.1.34)</p>
+</div>
+<div data-bbox="317 386 720 424" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} 4 - 4\tilde{\lambda}_i &amp; -(2 + \tilde{\lambda}_i) \\ -(2 + \tilde{\lambda}_i) &amp; 3 - 2\tilde{\lambda}_i \end{bmatrix} \begin{bmatrix} U_2 \\ U_3 \end{bmatrix}^{(i)} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}, \quad i = 1, 2</math>
+</div>
+<div data-bbox="165 433 590 450" data-label="Text">
+<p>For example, for <math>\tilde{\lambda}_1 = 0.374167</math> (<math>\lambda_1 = 4.4900</math>), we have</p>
+</div>
+<div data-bbox="405 454 633 474" data-label="Equation-Block">
+<math display="block">2.5033U_2^{(1)} - 2.3742U_3^{(1)} = 0</math>
+</div>
+<div data-bbox="165 478 374 500" data-label="Text">
+<p>Taking <math>U_2^{(1)} = 1</math>, we obtain</p>
+</div>
+<div data-bbox="403 503 634 540" data-label="Equation-Block">
+<math display="block">\{U^{(1)}\} = \begin{bmatrix} U_2^{(1)} \\ U_3^{(1)} \end{bmatrix} = \begin{bmatrix} 1.0000 \\ 1.0544 \end{bmatrix}</math>
+</div>
+<div data-bbox="165 547 809 566" data-label="Text">
+<p>On the other hand, if we normalize the components, <math>(U_2^{(1)})^2 + (U_3^{(1)})^2 = 1</math>, we obtain</p>
+</div>
+<div data-bbox="403 573 634 611" data-label="Equation-Block">
+<math display="block">\{U^{(1)}\} = \begin{bmatrix} U_2^{(1)} \\ U_3^{(1)} \end{bmatrix} = \begin{bmatrix} 0.6881 \\ 0.7256 \end{bmatrix}</math>
+</div>
+<div data-bbox="165 621 873 654" data-label="Text">
+<p>In other words, we obtain a mode shape whose amplitude is not unique. Hence, the eigenfunction corresponding to <math>\lambda_1 = 4.4900</math> (<math>h = 0.5</math>) is</p>
+</div>
+<div data-bbox="245 664 787 699" data-label="Equation-Block">
+<math display="block">U^{(1)}(x) = \begin{cases} 0.6881 x/h &amp; \text{for } 0 \leq x \leq 0.5 \\ 0.6881(1-x)/h + 0.7256(2x-1)/2h &amp; \text{for } 0.5 \leq x \leq 1.0 \end{cases}</math>
+</div>
+<div data-bbox="165 708 843 724" data-label="Text">
+<p>Similarly, the eigenvector components corresponding to <math>\lambda_2 = 36.6529</math> is (not normalized)</p>
+</div>
+<div data-bbox="395 729 642 766" data-label="Equation-Block">
+<math display="block">\{U^{(2)}\} = \begin{bmatrix} U_2^{(2)} \\ U_3^{(2)} \end{bmatrix} = \begin{bmatrix} 1.0000 \\ -1.6258 \end{bmatrix}</math>
+</div>
+<div data-bbox="198 771 697 787" data-label="Text">
+<p>For a mesh of one quadratic element, the condensed equations are</p>
+</div>
+<div data-bbox="314 796 722 833" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} 1 &amp; 16 &amp; -8 \\ 3 &amp; -8 &amp; 7 + 3H \end{bmatrix} - \lambda \frac{1}{30} \begin{bmatrix} 16 &amp; 2 \\ 2 &amp; 4 \end{bmatrix} \begin{bmatrix} U_2 \\ U_3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}</math>
+</div>
+<div data-bbox="165 842 417 857" data-label="Text">
+<p>and the characteristic equation is</p>
+</div>
+<div data-bbox="328 861 710 894" data-label="Equation-Block">
+<math display="block">15\tilde{\lambda}^2 - 4(13 + 3H)\tilde{\lambda} + 12(1 + H) = 0, \quad \tilde{\lambda} = \frac{\lambda}{10}</math>
+</div>

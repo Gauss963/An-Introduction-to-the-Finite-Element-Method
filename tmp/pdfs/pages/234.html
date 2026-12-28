@@ -1,0 +1,46 @@
+<div data-bbox="125 67 513 83" data-label="Page-Header">
+    222 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="277 104 734 299" data-label="Image"><img/></div>
+<div data-bbox="448 312 556 329" data-label="Caption">
+    Figure P4.17
+</div>
+<div data-bbox="172 368 652 390" data-label="Text">
+<p><math>x = 0</math>, <math>\frac{1}{4}L</math>, <math>\frac{1}{2}L</math>, and <math>\frac{3}{4}L</math> of the domain with the exact solution</p>
+</div>
+<div data-bbox="407 399 650 437" data-label="Equation-Block">
+<math display="block">w_e = \frac{\rho g L^2 \cos \beta}{2\mu} \left[ 1 - \left( \frac{x}{L} \right)^2 \right]</math>
+</div>
+<div data-bbox="173 445 889 500" data-label="Text">
+<p>Evaluate the shear stress (<math>\tau_{xz} = -\mu dw/dx</math>) at the wall using (i) the velocity fields and (ii) the equilibrium equations, and compare with the exact value. <i>Answer:</i> (a) <math>U_1 = \frac{1}{2}f_0</math>, <math>U_2 = \frac{3}{8}f_0</math>, <math>f_0 = (\rho g \cos \beta) L^2/\mu</math>.</p>
+</div>
+<div data-bbox="131 500 889 533" data-label="List-Group">
+<p>4.18 Consider the steady laminar flow of a viscous fluid through a long circular cylindrical tube. The governing equation is</p>
+</div>
+<div data-bbox="394 543 666 579" data-label="Equation-Block">
+<math display="block">-\frac{1}{r} \frac{d}{dr} \left( r\mu \frac{dw}{dr} \right) = \frac{P_0 - P_L}{L} \equiv f_0</math>
+</div>
+<div data-bbox="173 589 889 640" data-label="Text">
+<p>where <math>w</math> is the axial (i.e., <math>z</math>) component of velocity, <math>\mu</math> is the viscosity, and <math>f_0</math> is the gradient of pressure (which includes the combined effect of static pressure and gravitational force). The boundary conditions are</p>
+</div>
+<div data-bbox="409 650 654 688" data-label="Equation-Block">
+<math display="block">\left( r \frac{dw}{dr} \right) \Big|_{r=0} = 0, \quad w(R_0) = 0</math>
+</div>
+<div data-bbox="173 696 889 730" data-label="Text">
+<p>Using the symmetry and (a) two linear elements and (b) one quadratic element, determine the velocity field and compare with the exact solution at the nodes:</p>
+</div>
+<div data-bbox="412 740 647 784" data-label="Equation-Block">
+<math display="block">w_r(r) = \frac{f_0 R_0^2}{4\mu} \left[ 1 - \left( \frac{r}{R_0} \right)^2 \right]</math>
+</div>
+<div data-bbox="131 795 889 845" data-label="List-Group">
+<p>4.19 In the problem of the flow of a viscous fluid through a circular cylinder (Problem 4.18), assume that the fluid slips at the cylinder wall; i.e., instead of assuming that <math>w = 0</math> at <math>r = R_0</math>, use the boundary condition that</p>
+</div>
+<div data-bbox="422 854 637 888" data-label="Equation-Block">
+<math display="block">kw = -\mu \frac{dw}{dr} \quad \text{at} \quad r = R_0</math>
+</div>
+<div data-bbox="173 896 886 913" data-label="Text">
+<p>in which <math>k</math> is the "coefficient of sliding friction." Solve the problem with two linear elements.</p>
+</div>
+<div data-bbox="131 916 889 951" data-label="List-Group">
+<p>4.20 Consider the steady laminar flow of a Newtonian fluid with constant density in a long annular region between two coaxial cylinders of radii <math>R_1</math> and <math>R_0</math> (see Fig. P4.20). The differential</p>
+</div>

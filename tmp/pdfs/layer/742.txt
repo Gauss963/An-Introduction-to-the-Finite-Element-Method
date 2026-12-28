@@ -1,0 +1,37 @@
+736 AN INTRODUCTION tO THE FINITE ELEMENT METHOD
+‘The resulting temperature field is depicted in Pip. 14.3.3(¢). As we might expect, the three
+dimensional soltiion is the same as the two-dimensional (in the 4 plane) solution because
+the iwo-dimensional problem is equivalent to assuming that the slab is infinitely long in the =
+direction, Thus, all planes parallel to the plane < = 0 have the same temperature distribution.
+The three-dimensional solution would have been different from the two-dimensional one if we
+had specified, for example, the temperature on the front and back faces (AEEB and DHGC),
+14.4 NONLINEAR PROBLEMS
+14.4.1 General Comments
+Many engineering problems are described by nonlinear differential equations. Under certain
+simplifying assumptions, these problems can be described by linear differential equations.
+While a small percentage (about 10 percent) of practical engineering problems require
+nonlinear analysis, it is not a trivial task to determine when to use nonlinear analysis.
+It requires a good understanding of the system being analyzed and the allowed design
+tolerances in manufacturing the system.
+In this section, we give some taste of nonlinear finite element formulations by consid-
+ering the one-dimensional problem of beam bending and two-dimensional flows of viscous
+incompressible fluids. The finite element formulation of nonlinear problems preceeds in
+much the same way as for linear problems. The main difference lies in the solution of the
+finite element algebraic equations. For more complete details and applications to nonlinear
+problems in heat transfer, fluid dynamics, and solid and structural mechanics (e.g., beams,
+plates, and shells), the reader is advised to consult the companion nonlinear finite element
+analysis book by the author (2004).
+14.4.2: Bending of Euler—Bernoulli Beams
+The equations governing the large-deflection bending of elastic beams are [see Reddy
+(2004)]
+d du 1 (dw?
+—— {FA| 4 (— f= Al
+ie (ms|st+ 3 (2) ]} f=G Gea)
+ad | .,dw[du 1 (dw)?
+where u is the longitudinal displacement, w is the transverse deflection, £ is the modulus of
+elasticity, A is the cross-sectional area, f is the axial distributed load, and q is the transverse
+loading. Under the assumption that the slope dw /dx is small compared with unity [i.e.,
+(dw /dx)(du/dx) ~0, (dw /dx)* © 0], Eqs. (14.4.1) and (14.4.2) become uncoupled and
+reduce to the bar equation (3.2.1) and beam equation (14.2.39), respectively. However, when
+the slope dw /dx is not too small, we must solve the coupled set of nonlinear equations
+(14.4.1) and (14.4.2),

@@ -1,0 +1,33 @@
+CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS — 573
+9.14 Determine the conditions on the location of node 3 of the quadrilateral element shown in
+Fig. P9.14, Show that the transformation equations are given by
+1
+x= 70 +8) 20m) +a +I
+|
+y= 70+ RO —8) +048)
+p (a,b)
+in
+Figure P9.14
+9.15 Determine the global derivatives of the interpolation functions for node 3 of the element
+shown in Fig. P9.9.
+9.16 Let the transformation between the global coordinates (x, y) and local normalized coordi-
+nates (€, 7) in a Lagrange element , be
+r= ahi, n), y= Sahn
+where (x), y;) denote the global coordinates of the element nodes. The differential lengths
+in the two coordinates are related by
+axe ax. Ye, | Ae
+= ,  dye=
+dx, gh + a Nem gb + Gan
+or
+Axe aX
+dxe|_| 0& an | [dé | _.. fdé
+i Dye AY. (i =F] dy
+aE an
+In the finite element literature, the transpose of [7 | is called the Jacobian matrix, [/]. Show
+that the derivatives of the interpolation function ¥(E, ) with respect to the global coor-
+dinates (x, y) are related to their derivatives with respect to the local coordinates (€, ) by
+owe ane
+ax ae
+=ur'!
+ave aye
+ay “on

@@ -1,0 +1,51 @@
+<div data-bbox="127 57 511 73" data-label="Page-Header">694 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="150 112 858 197" data-label="Text">
+<p>The program can also be used to analyze axisymmetric problems. For example, consider a finite cylinder of radius <math>R_0 = 1</math> m and length <math>L = 1</math> m. The bottom and top of the cylinder are maintained at <math>T_0 = 100^\circ\text{C}</math>, while the surface is exposed to an ambient temperature <math>T_\infty = 100^\circ\text{C}</math> (<math>\beta = 10\text{W/(m}^2\text{ \cdot }^\circ\text{C)}</math>). For this case, the governing differential equation is given by (8.5.11). The coefficients A10, A1X, A1Y, A20, A2X, A2Y, and A00 for <b>FEM2D</b> are</p>
+</div>
+<div data-bbox="345 207 661 223" data-label="Equation-Block">
+<math display="block">\text{A}10 = 0.0, \quad \text{A}1\text{X} = 2\pi k_+, \quad \text{A}1\text{Y} = 0.0</math>
+</div>
+<div data-bbox="345 231 661 248" data-label="Equation-Block">
+<math display="block">\text{A}20 = 0.0, \quad \text{A}2\text{X} = 2\pi k_+, \quad \text{A}2\text{Y} = 0.0</math>
+</div>
+<div data-bbox="455 257 537 271" data-label="Equation-Block">
+<math display="block">\text{A}00 = 0.0</math>
+</div>
+<div data-bbox="150 282 583 299" data-label="Text">
+<p>The uniform heat generation <math>f_0</math> (if not zero) is entered as</p>
+</div>
+<div data-bbox="363 309 642 325" data-label="Equation-Block">
+<math display="block">\text{F}0 = 0.0, \quad \text{F}\text{X} = 2\pi f_0, \quad \text{F}\text{Y} = 0.0</math>
+</div>
+<div data-bbox="150 335 855 366" data-label="Text">
+<p>For a mesh of <math>m \times n</math> mesh of linear elements, the number of elements with convective boundary will be <math>n</math>.</p>
+</div>
+<div data-bbox="150 437 550 454" data-label="Section-Header">
+<p><b>Example 13.4.3</b> (Flow around a Circular Cylinder)</p>
+</div>
+<div data-bbox="150 464 856 600" data-label="Text">
+<p>Consider the flow of an inviscid fluid around a cylinder. We shall use the stream function and velocity potential formulations to determine the velocity fields. Since the domain is not rectangular, we should use subroutine <b>MESH2DG</b> (i.e., set MESH = 2). We consider the mesh of 25 nodes and 32 triangular elements shown in Fig. 13.4.2. We have ITYPE = 0; IGRAD = 1 in the velocity potential formulation and IGRAD = 2 in the stream function formulation; ITEM = 0 and NEIGN = 0; IELTYP = 0 for triangles and IELTYP = 1 for quadrilaterals; and MESH = 2 and NPRNT = 0. The input for <b>MESH2DG</b> is given in Box 13.4.1 for triangular as well as quadrilateral elements. The partial input of the problem is given in Box 13.4.6.</p>
+</div>
+<div data-bbox="150 600 854 633" data-label="Text">
+<p>In the stream function formulation, we have NSPV = 13 and NSSV = 0; and in the velocity potential formulation, we have NSPV = 5 and NSSV = 3. The coefficients are</p>
+</div>
+<div data-bbox="187 643 814 659" data-label="Equation-Block">
+<math display="block">\text{A}10 = 1.0, \quad \text{A}20 = 1.0, \quad \text{A}1\text{X} = 0.0, \quad \text{A}1\text{Y} = 0.0, \quad \text{A}2\text{X} = 0.0, \quad \text{A}2\text{Y} = 0.0</math>
+</div>
+<div data-bbox="315 668 686 684" data-label="Equation-Block">
+<math display="block">\text{A}00 = 0.0, \quad \text{F}0 = 0.0, \quad \text{F}\text{X} = 0.0, \quad \text{F}\text{Y} = 0.0</math>
+</div>
+<div data-bbox="150 694 852 728" data-label="Text">
+<p>The partial input of the problem is given in Box 13.4.6 (see Box 13.4.1 for the mesh data). A detailed discussion of the numerical results is presented in Example 8.5.5.</p>
+</div>
+<div data-bbox="150 781 561 798" data-label="Section-Header">
+<p><b>Example 13.4.4</b> (Eigenvalue and Transient Analysis)</p>
+</div>
+<div data-bbox="150 808 853 841" data-label="Text">
+<p>We consider the eigenvalue and transient problems discussed in Examples 8.6.1 and 8.6.2. The governing differential equation is [see Eqs. (8.6.12a)–(8.6.12c)]</p>
+</div>
+<div data-bbox="238 847 762 944" data-label="Equation-Block">
+<math display="block">\frac{\partial u}{\partial t} - \left( \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \right) = 1</math>
+<math display="block">\frac{\partial u}{\partial x}(0, y, t) = 0, \quad \frac{\partial u}{\partial y}(x, 0, t) = 0, \quad u(x, 1, t) = 0, \quad u(1, y, t) = 0</math>
+<math display="block">u(x, y, 0) = 0</math>
+</div>

@@ -1,0 +1,43 @@
+590 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+When the eight-node quadratic element is used to represent the velocity field, a con-
+tinuous, bilinear pressure approximation may be selected. When a discontinuous pressure
+variation is utilized with this element, the constant pressure representation over each ele-
+ment must be used. The quadratic quadrilateral elements shown in Fig. 10.5.1 are known to
+give reliable solutions for velocity and pressure fields. Other elements may yield acceptable
+solutions for the velocity field, but the pressure field is often in error.
+10.5.3 Evaluation of Element Matrices in the Penalty Model
+The numerical evaluation of the coefficient matrices appearing in equation (10.4.27) requires
+special consideration. This aspect is discussed here for the steady-state case. For the steady-
+state flows with constant material properties, Eq. (10.4.27) is of the form
+(K, +K,)A=F (10.5.1)
+where K, is the contribution from the viscous terms and K, is the contribution from the
+penalty terms (and depends on y), which comes from the incompressibility constraint. In
+theory, as we increase the value of y, the conservation of mass is satisfied more exactly.
+However, in practice, for some large value of y, the contribution from the viscous terms
+would be negligibly small compared to the penalty terms. Thus, if K, is a nonsingular (i.c.,
+invertible) matrix, the solution of Eq. (10.5.1) for a large value of y is trivial, A =0. While
+the solution satisfies the continuity equation, it does not satisfy the momentum equations.
+In this case the discrete problem (10.5.1) is said to be overconstrained or “locked.” If K,,
+is singular, then the sum (K, +K,) is nonsingular (because K, is nonsingular), and a
+nontrivial solution to the problem is obtained.
+The numerical problem described above is eliminated by proper evaluation of the inte-
+grals in K, and K,,. It is found that if the coefficients of K, (i.c., penalty matrix coefficients)
+are evaluated using a numerical integration rule where the order is one less than that required
+to integrate them exactly, the finite element equations (10.5.1) give acceptable solutions for
+the velocity field. This technique of underintegrating the penalty terms is known in the
+literature as reduced integration. For example, if a linear quadrilateral element is used
+to approximate the velocity field, the matrix coefficients K, (as well as M for unsteady
+problems) are evaluated using the 2 x 2 Gauss—Legendre quadrature, and K,, is evaluated
+using the one-point (1 x 1) Gauss—Legendre quadrature. The one-point quadrature yields a
+singular K,,. Therefore, Eq. (10.5.1) can be solved because (K, + K,) is nonsingular and
+can be inverted (after assembly and imposition of boundary conditions) to obtain a good
+finite element solution of the original problem. When a quadratic quadrilateral element is
+used, the 3 x 3 Gauss-Legendre quadrature is used to evaluate K, and M, and the 2 x 2
+Gauss—Legendre quadrature is used to evaluate K,,. Of course, as the degree of interpolation
+goes up, or as very refined meshes are used, the resulting equations become less sensitive
+to locking.
+Concerning the postcomputation of pressure in the penalty model, the pressure should
+be computed by evaluating Eq. (10.4.20) at integration points corresponding to the reduced
+Gauss rule. This is equivalent to using an interpolation for pressure that is one order less
+than the one used for the velocity field. The pressure computed using equation (10.4.20) at
+the reduced integration points is not always reliable and accurate. The pressures predicted

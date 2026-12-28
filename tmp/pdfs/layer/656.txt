@@ -1,0 +1,39 @@
+650. aw iwrRopuction To THE FINITE ELEMENT METHOD
+using Eqs. (12.3.4) and (12.3.5)] is given by
+O= [ [fow)'W + 30" + (Sb + Didw)" AC + Diw)
+2,
++ (Dd)" C (Do) — w'g] dx — $ (501M, +w'Q,) ds (123.11)
+fi
+where
+a
+. n M, ax
+-|§ ®, = I. ~{*|. D=} 9 (12.3.12a)
+a
+x 0
+af die Diy Dia 0
+p=|0 —], s-[S d |. C=| Pp Dy 0 (12.3.12b)
+a i 0 0 Des
+dy ax
+12.3.3 Finite Element Model
+We note from the boundary integrals in (12.3.7a)-(12.3.7c) that the primary variables of
+the theory are (w, ¢,, 6) and the secondary variables are (Qu. Mun, May) (or a linear
+combination of Q,, Qy, Myy, My, and M,,). Therefore, the Lagrange interpolation of w,
+by and @, is admissible for SDT.
+We assume finite element interpolation of w.,, and @, in the form
+n
+w(x, y= wi Ov}, y)
+it a i (123.13)
+GOYD= DV SOVFEY, HOYD= VS OVIAY)
+f=! j=l
+or
+way O=0™W, b= (12.3.14)
+where
+7 0 Wo. we Oo
+1ST we fap! apt 1 BY - in A
+y= (a dd oe Ml Woo ww we
+ST = [Si S] S38}. SX So}, Wl = (wi wo wy © wad (12.3.15)
+and Wt and We are interpolation functions used for w and (@,, @y), respectively. In general,
+w} and 4? are polynomials of different degree, However, in the present study, we take
+WV} =¥} = Wj. This choice, as discussed for the Timoshenko beam element, requires the
+use of reduced integration for the evaluation of stiffness coefficients associated with the
+transverse shear strains,

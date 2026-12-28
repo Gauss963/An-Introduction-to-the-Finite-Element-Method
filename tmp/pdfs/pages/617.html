@@ -1,0 +1,47 @@
+<div data-bbox="149 49 534 68" data-label="Page-Header">
+    610 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="247 93 800 282" data-label="Image"><img/></div>
+<div data-bbox="324 297 720 317" data-label="Caption">
+    Figure 11.2.2 A thin plate in a state of plane stress.
+</div>
+<div data-bbox="142 331 903 411" data-label="Text">
+<p>An example of a plane stress problem is provided by a thin plate under external loads applied in the <math>xy</math> plane (or parallel to it) that are independent of <math>z</math>, as shown in Fig. 11.2.2. The top and bottom surfaces of the plate are assumed to be traction free, and the specified boundary forces are in the <math>xy</math> plane so that <math>f_z = 0</math> and <math>u_z = 0</math>.</p>
+</div>
+<div data-bbox="142 424 417 445" data-label="Section-Header">
+<h3>11.2.3 Summary of Equations</h3>
+</div>
+<div data-bbox="142 452 903 493" data-label="Text">
+<p>The governing equations for the two types of plane elasticity problems discussed above are summarized below, both in expanded form and vector form.</p>
+</div>
+<div data-bbox="142 503 319 522" data-label="Text">
+<p><i>Equations of Motion</i></p>
+</div>
+<div data-bbox="394 540 900 625" data-label="Equation-Block">
+<math display="block">\frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + f_x = \rho \frac{\partial^2 u_x}{\partial t^2} \quad (11.2.13a)</math>
+<math display="block">\frac{\partial \sigma_{xy}}{\partial x} + \frac{\partial \sigma_{yy}}{\partial y} + f_y = \rho \frac{\partial^2 u_y}{\partial t^2}</math>
+</div>
+<div data-bbox="138 626 162 641" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="453 654 898 677" data-label="Equation-Block">
+<math display="block">\mathbf{D}^* \boldsymbol{\sigma} + \mathbf{f} = \rho \ddot{\mathbf{u}} \quad (11.2.13b)</math>
+</div>
+<div data-bbox="136 681 896 723" data-label="Text">
+<p>where <math>f_x</math> and <math>f_y</math> denote the components of the body force vector (measured per unit volume) along the <math>x</math> and <math>y</math> directions, respectively, <math>\rho</math> is the density of the material, and</p>
+</div>
+<div data-bbox="163 726 896 784" data-label="Equation-Block">
+<math display="block">\mathbf{D}^* = \begin{bmatrix} \partial/\partial x &amp; 0 &amp; \partial/\partial y \\ 0 &amp; \partial/\partial y &amp; \partial/\partial x \end{bmatrix}, \quad \boldsymbol{\sigma} = \begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{xy} \end{bmatrix}, \quad \mathbf{f} = \begin{bmatrix} f_x \\ f_y \end{bmatrix}, \quad \mathbf{u} = \begin{bmatrix} u_x \\ u_y \end{bmatrix} \quad (11.2.13c)</math>
+</div>
+<div data-bbox="134 800 400 820" data-label="Text">
+<p><i>Strain-Displacement Relations</i></p>
+</div>
+<div data-bbox="308 835 895 876" data-label="Equation-Block">
+<math display="block">\varepsilon_{xx} = \frac{\partial u_x}{\partial x}, \quad \varepsilon_{yy} = \frac{\partial u_y}{\partial y}, \quad 2\varepsilon_{xy} = \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \quad (11.2.14a)</math>
+</div>
+<div data-bbox="134 875 159 891" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="346 897 894 956" data-label="Equation-Block">
+<math display="block">\boldsymbol{\varepsilon} = \mathbf{D}\mathbf{u}, \quad \boldsymbol{\varepsilon} = \begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \end{bmatrix}, \quad \mathbf{D} = (\mathbf{D}^*)^T \quad (11.2.14b)</math>
+</div>

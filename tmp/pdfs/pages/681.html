@@ -1,0 +1,46 @@
+<div data-bbox="437 37 872 51" data-label="Page-Header">CHAPTER 13: COMPUTER IMPLEMENTATION OF 2-D PROBLEMS <b>675</b></div>
+<div data-bbox="115 71 712 89" data-label="Text">
+<p>Here <math>(u_i, v_j)</math> are the degrees of freedom at element node <math>i</math>. Now letting</p>
+</div>
+<div data-bbox="308 100 872 117" data-label="Equation-Block">
+<math display="block">\Delta_1 = u_1, \quad \Delta_2 = v_1, \quad \Delta_3 = u_2, \quad \Delta_4 = v_2 \quad (13.3.6)</math>
+</div>
+<div data-bbox="115 127 872 182" data-label="Text">
+<p>(i.e., the third nodal variable is renamed as the second, and vice versa) and rearranging (13.3.5a) (i.e., the third equation becomes the second equation, and vice versa), we obtain</p>
+</div>
+<div data-bbox="315 188 872 290" data-label="Equation-Block">
+<math display="block">\begin{aligned} S_{11}^{11}\Delta_1 + S_{11}^{12}\Delta_2 + S_{12}^{11}\Delta_3 + S_{12}^{12}\Delta_4 &amp;= F_1^1 \\ S_{11}^{21}\Delta_1 + S_{11}^{22}\Delta_2 + S_{12}^{21}\Delta_3 + S_{12}^{22}\Delta_4 &amp;= F_1^2 \\ S_{21}^{11}\Delta_1 + S_{21}^{12}\Delta_2 + S_{22}^{11}\Delta_3 + S_{22}^{12}\Delta_4 &amp;= F_2^1 \\ S_{21}^{21}\Delta_1 + S_{21}^{22}\Delta_2 + S_{22}^{21}\Delta_3 + S_{22}^{22}\Delta_4 &amp;= F_2^2 \end{aligned} \quad (13.3.7a)</math>
+</div>
+<div data-bbox="115 299 274 316" data-label="Text">
+<p>or, in matrix form,</p>
+</div>
+<div data-bbox="457 325 872 343" data-label="Equation-Block">
+<math display="block">\mathbf{S}\Delta = \mathbf{F} \quad (13.3.7b)</math>
+</div>
+<div data-bbox="115 354 173 371" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="243 378 872 454" data-label="Equation-Block">
+<math display="block">\begin{aligned} S_{ij} &amp;= S_{\alpha\beta}^{11}, \quad S_{i,j+1} = S_{\alpha\beta}^{12}, \quad S_{i+1,j} = S_{\alpha\beta}^{21}, \quad S_{i+1,j+1} = S_{\alpha\beta}^{22} \\ F_i &amp;= F_{\alpha}^1, \quad F_{i+1} = F_{\alpha}^2 \\ i &amp;= 2\alpha - 1, \quad j = 2\beta - 1, \quad \alpha, \beta = 1, 2 \end{aligned} \quad (13.3.7c)</math>
+</div>
+<div data-bbox="115 464 875 537" data-label="Text">
+<p>The above discussion applies to any number of degrees of freedom per node (NDF). Computer implementation of the rearrangement of nodal degees of freedom and the associated equations [see Eqs.(13.3.7c)] is straightforward, and the Fortran statements of the procedure are given in Box 13.3.3.</p>
+</div>
+<div data-bbox="115 537 876 667" data-label="Text">
+<p>The Fortran statements provided in Boxes 13.3.1 through 13.3.3 should help the reader see the ease with which finite element models can be implemented in a computer. No attempt is made here to discuss equation solver and eigenvalue solver. These are considered to be extraneous to the method. The Fortran source code of <b>FEM2D</b> gives a more complete idea as to how various computational steps of finite element analysis are carried out. The program can be modified to include one's own finite element formulation. In the next section, we illustrate the capabilities and limitations of the educational program <b>FEM2D</b>.</p>
+</div>
+<div data-bbox="115 702 617 743" data-label="Section-Header">
+<h2>13.4 APPLICATIONS OF THE COMPUTER PROGRAM FEM2D</h2>
+</div>
+<div data-bbox="115 754 299 771" data-label="Section-Header">
+<h3>13.4.1 Introduction</h3>
+</div>
+<div data-bbox="115 781 875 800" data-label="Text">
+<p>The computer program <b>FEM2D</b> is developed to solve the following four types of problems:</p>
+</div>
+<div data-bbox="115 809 876 847" data-label="Text">
+<p>Case 1. Single-variable problems, including convective-type boundary conditions for heat transfer problems</p>
+</div>
+<div data-bbox="240 854 875 896" data-label="Equation-Block">
+<math display="block">c_i \left( \frac{\partial u}{\partial t} + \frac{\partial^2 u}{\partial t^2} \right) - \frac{\partial}{\partial x} \left( a_x \frac{\partial u}{\partial x} \right) - \frac{\partial}{\partial y} \left( a_y \frac{\partial u}{\partial y} \right) + a_0 u = f \quad (13.4.1a)</math>
+</div>

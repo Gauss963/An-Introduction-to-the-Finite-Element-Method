@@ -1,0 +1,159 @@
+<div data-bbox="134 72 518 89" data-label="Page-Header">
+<p>468 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="158 132 468 148" data-label="Section-Header">
+<p><i>Rectangular Element Mesh (6 Elements)</i></p>
+</div>
+<div data-bbox="158 157 866 190" data-label="Text">
+<p>For a <math>3 \times 2</math> mesh of linear rectangular elements [see Fig. 8.5.2(c)], the element coefficient matrix is given by (8.2.55)</p>
+</div>
+<div data-bbox="319 197 860 267" data-label="Equation-Block">
+<math display="block">[K^c] = \frac{k}{6} \begin{bmatrix} 4 &amp; -1 &amp; -2 &amp; -1 \\ -1 &amp; 4 &amp; -1 &amp; -2 \\ -2 &amp; -1 &amp; 4 &amp; -1 \\ -1 &amp; -2 &amp; -1 &amp; 4 \end{bmatrix}, \quad [f^c] = \{0\} \quad (8.5.27)</math>
+</div>
+<div data-bbox="158 275 866 341" data-label="Text">
+<p>The present mesh of rectangular elements is nodewise equivalent to the triangular element mesh considered in Fig. 8.5.2(b). Hence the boundary conditions in (8.5.18) and (8.5.19) are valid for the present case. The six finite element equations for the unknowns <math>U_1, U_2, U_3, U_4, U_6</math>, and <math>U_7</math> again have the same form as those in (8.5.20), with</p>
+</div>
+<div data-bbox="258 346 760 439" data-label="Equation-Block">
+<math display="block">\begin{aligned} K_{11} &amp;= K_{11}^1, \quad K_{12} = K_{12}^1, \quad K_{15} = K_{14}^1 \\ K_{16} &amp;= K_{13}^1, \quad K_{22} = K_{22}^1 + K_{11}^2, \quad K_{23} = K_{12}^2, \quad K_{25} = K_{24}^1 \\ K_{26} &amp;= K_{23}^1 + K_{14}^2, \quad K_{27} = K_{13}^2, \quad \text{etc.} \\ F_1 &amp;= Q_1^1, \quad F_2 = Q_2^1 + Q_1^2, \quad F_3 = Q_2^2 + Q_1^3, \quad F_4 = Q_3^3, \quad \text{etc.} \end{aligned}</math>
+</div>
+<div data-bbox="158 443 862 476" data-label="Text">
+<p>The equations for the unknown temperatures (i.e., condensed equations for the unknown primary variables) are</p>
+</div>
+<div data-bbox="232 486 860 606" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} 4 &amp; -1 &amp; 0 &amp; -1 &amp; -2 &amp; 0 \\ -1 &amp; 8 &amp; -1 &amp; -2 &amp; -2 &amp; -2 \\ k &amp; 0 &amp; -1 &amp; 8 &amp; 0 &amp; -2 &amp; -2 \\ 6 &amp; -1 &amp; -2 &amp; 0 &amp; 8 &amp; -2 &amp; 0 \\ -2 &amp; -2 &amp; -2 &amp; -2 &amp; 16 &amp; -2 &amp; -2 \\ 0 &amp; -2 &amp; -2 &amp; 0 &amp; -2 &amp; 16 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ U_5 \\ U_6 \\ U_7 \end{bmatrix} = \frac{k}{6} \begin{bmatrix} 0 \\ 0 \\ 0 \\ T_0 + \sqrt{3}T_0 \\ 2T_0 + \sqrt{3}T_0 + T_0 \\ \sqrt{3}T_0 + T_0 \end{bmatrix} \quad (8.5.28)</math>
+</div>
+<div data-bbox="158 625 862 657" data-label="Caption">
+<p><b>Table 8.5.1</b> Comparison of the nodal temperatures <math>T(x, y)/T_0</math>, obtained using various finite element meshes<sup>†</sup> with the analytical solution (Example 8.5.1).</p>
+</div>
+<div data-bbox="246 660 770 908" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th rowspan="2">x</th>
+<th rowspan="2">y</th>
+<th colspan="2">Triangles</th>
+<th colspan="2">Rectangles</th>
+<th rowspan="2">Analytical solution</th>
+</tr>
+<tr>
+<th>3 × 2</th>
+<th>6 × 4</th>
+<th>3 × 2</th>
+<th>6 × 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.6362</td>
+<td>0.6278</td>
+<td>0.6128</td>
+<td>0.6219</td>
+<td>0.6249</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.0</td>
+<td>—</td>
+<td>0.6064</td>
+<td>—</td>
+<td>0.6007</td>
+<td>0.6036</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.5510</td>
+<td>0.5437</td>
+<td>0.5307</td>
+<td>0.5386</td>
+<td>0.5412</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.0</td>
+<td>—</td>
+<td>0.4439</td>
+<td>—</td>
+<td>0.4398</td>
+<td>0.4419</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>0.0</td>
+<td>0.3181</td>
+<td>0.3139</td>
+<td>0.3064</td>
+<td>0.3110</td>
+<td>0.3124</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>0.0</td>
+<td>—</td>
+<td>0.1625</td>
+<td>—</td>
+<td>0.1610</td>
+<td>0.1617</td>
+</tr>
+<tr>
+<td>0.0</td>
+<td>1.0</td>
+<td>0.7214</td>
+<td>0.7148</td>
+<td>0.7030</td>
+<td>0.7102</td>
+<td>0.7125</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>1.0</td>
+<td>—</td>
+<td>0.6904</td>
+<td>—</td>
+<td>0.6880</td>
+<td>0.6882</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.6248</td>
+<td>0.6190</td>
+<td>0.6088</td>
+<td>0.6150</td>
+<td>0.6171</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>1.0</td>
+<td>—</td>
+<td>0.5054</td>
+<td>—</td>
+<td>0.5022</td>
+<td>0.5038</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>1.0</td>
+<td>0.3607</td>
+<td>0.3574</td>
+<td>0.3515</td>
+<td>0.3551</td>
+<td>0.3563</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>1.0</td>
+<td>—</td>
+<td>0.1850</td>
+<td>—</td>
+<td>0.1838</td>
+<td>0.1844</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="246 916 510 931" data-label="Footnote">
+<p><sup>†</sup>See Fig. 8.5.2 for the geometry and meshes.</p>
+</div>

@@ -1,0 +1,58 @@
+<div data-bbox="476 48 897 61" data-label="Page-Header">CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS 341</div>
+<div data-bbox="152 82 900 116" data-label="Text">
+<p><b>6.21</b> A bar of length <math>L</math> moving with velocity <math>v_0</math> strikes a spring of stiffness <math>k</math>. Determine the motion <math>u(x, t)</math> from the instant when the end <math>x = 0</math> strikes the spring. Use one linear element.</p>
+</div>
+<div data-bbox="152 118 900 167" data-label="Text">
+<p><b>6.22</b> A uniform rod of length <math>L</math> and mass <math>m</math> is fixed at <math>x = 0</math> and loaded with a mass <math>M</math> at <math>x = L</math>. Determine the motion <math>u(x, t)</math> of the system when the mass <math>M</math> is subjected to a force <math>P_0</math>. Use one linear element. <i>Answer:</i></p>
+</div>
+<div data-bbox="306 176 786 214" data-label="Equation-Block">
+<math display="block">u_2(t) = c(1 - \cos \lambda t), \quad c = \frac{P_0 L}{AE}, \quad \lambda = \sqrt{3} \frac{a}{L} \left( \frac{3M}{AL} + m \right)^{-1}</math>
+</div>
+<div data-bbox="152 225 900 257" data-label="Text">
+<p><b>6.23</b> The flow of liquid in a pipe, subjected to a surge-of-pressure wave (i.e., a water hammer), experiences a surge pressure <math>p</math>, which is governed by the equation</p>
+</div>
+<div data-bbox="377 269 716 306" data-label="Equation-Block">
+<math display="block">\frac{\partial^2 p}{\partial t^2} - c^2 \frac{\partial^2 p}{\partial x^2} = 0, \quad c^2 = \frac{1}{m} \left( \frac{1}{k} + \frac{D}{bE} \right)^{-1}</math>
+</div>
+<div data-bbox="193 316 902 382" data-label="Text">
+<p>where <math>m</math> is the mass density and <math>K</math> the bulk modulus of the fluid, <math>D</math> is the diameter and <math>b</math> the thickness of the pipe, and <math>E</math> is the modulus of elasticity of the pipe material. Determine the pressure <math>p(x, t)</math> using one linear finite element for the following boundary and initial conditions:</p>
+</div>
+<div data-bbox="320 392 776 423" data-label="Equation-Block">
+<math display="block">p(0, t) = 0, \quad \frac{\partial p}{\partial x}(L, t) = 0, \quad p(x, 0) = p_0, \quad \dot{p}(x, 0) = 0</math>
+</div>
+<div data-bbox="152 433 902 482" data-label="Text">
+<p><b>6.24</b> Consider the problem of determining the temperature distribution of a solid cylinder, initially at a uniform temperature <math>T_0</math> and cooled in a medium of zero temperature (i.e., <math>T_\infty = 0</math>). The governing equation of the problem is</p>
+</div>
+<div data-bbox="436 493 660 527" data-label="Equation-Block">
+<math display="block">\rho c \frac{\partial T}{\partial t} - \frac{1}{r} \frac{\partial}{\partial r} \left( r k \frac{\partial T}{\partial r} \right) = 0</math>
+</div>
+<div data-bbox="193 539 414 554" data-label="Text">
+<p>The boundary conditions are</p>
+</div>
+<div data-bbox="389 566 709 603" data-label="Equation-Block">
+<math display="block">\frac{\partial T}{\partial r}(0, t) = 0, \quad \left( r k \frac{\partial T}{\partial r} + \beta T \right) \Big|_{r=R} = 0</math>
+</div>
+<div data-bbox="193 612 902 662" data-label="Text">
+<p>The initial condition is <math>T(r, t) = T_0</math>. Determine the temperature distribution <math>T(r, t)</math> using one linear element. Take <math>R = 2.5</math> cm, <math>k = 215</math> W/(m·°C), <math>\beta = 525</math> W/(m·°C), <math>T_0 = 130^\circ\text{C}</math>, <math>\rho = 2700</math> kg/m<sup>3</sup>, and <math>c = 0.9</math> kJ/(kg·°C). What is the heat loss at the surface? Formulate the problem.</p>
+</div>
+<div data-bbox="152 666 902 699" data-label="Text">
+<p><b>6.25</b> Determine the nondimensional temperature <math>\theta(r, t)</math> in the region bounded by two long cylindrical surfaces of radii <math>R_1</math> and <math>R_2</math>. The dimensionless heat conduction equation is</p>
+</div>
+<div data-bbox="446 710 650 745" data-label="Equation-Block">
+<math display="block">-\frac{1}{r} \frac{\partial}{\partial r} \left( r \frac{\partial \theta}{\partial r} \right) + \frac{\partial \theta}{\partial t} = 0</math>
+</div>
+<div data-bbox="193 756 472 771" data-label="Text">
+<p>with boundary and initial conditions</p>
+</div>
+<div data-bbox="379 782 720 815" data-label="Equation-Block">
+<math display="block">\frac{\partial \theta}{\partial r}(R_1, t) = 0, \quad \theta(R_2, t) = 1, \quad \theta(r, 0) = 0</math>
+</div>
+<div data-bbox="152 824 902 857" data-label="Text">
+<p><b>6.26</b> Show that (6.2.28a), (6.2.28b), (6.2.29a), and (6.2.29b) can be reworked to match the form in Eq. (6.2.38) as</p>
+</div>
+<div data-bbox="472 871 625 888" data-label="Equation-Block">
+<math display="block">[H]\{\ddot{u}\}_{s+1} = \{\tilde{F}\}_{s+1}</math>
+</div>
+<div data-bbox="193 901 403 919" data-label="Text">
+<p>and define <math>[H]</math> and <math>\{\tilde{F}\}_{s+1}</math>.</p>
+</div>

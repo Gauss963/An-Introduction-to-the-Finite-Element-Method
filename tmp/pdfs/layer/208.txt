@@ -1,0 +1,31 @@
+196 aN inrRODUCTION TO THE FINITE ELEMENT METHOD
+Premultiplying both sides of the above equation with rey" and noting that (7°! =| 71",
+we obtain
+ITER UT YAY = (FY) or [KAS = (FF (4.6.6)
+where
+[KS IPR, (Y= Ee (4.6.7)
+Carrying out the indicated matrix multiplications, we obtain
+cos? 4sin 20, —cos? 0, —}sin 26,
+bei in? le in?
+| 3 sin 26, sin’ 0, —zsin20, —sin? 6,
+ey = Bete | 38020, he mre raRtity
+he — cos" @, 5 sin 20, cos? Oe 7 sin 26,
+—ysin20. —sin’@, 5 sin20, sin” 0,
+Fe Fi cos. Fi) cos
+Fe Fi sind, fi sin,
+ya dt bad dy disind (4.6.9)
+FS Fy cos 0. F508 0,
+Fe FS sind, F5sin®,
+where f; are computed using Eq. (3.2.31) [also see Eq. (3.2.34)]
+fie
+fiz f LEW) az (4.6.10)
+0
+Equations (4.6.8) and (4.6.9) provide the means to compute the element stiffness matrix
+[K*] and force vector {F°}, respectively, both referred to the global coordinate system, of
+a bar element oriented at an angle @,. The assembly of elements with their stiffness matrix
+and force vector in the global coordinates follows the same ideas as discussed before except
+that we must note that each node now has two displacement degrees of freedom. These
+ideas are illustrated in the following example.
+avs The ged
+erenies
+Ups

@@ -1,0 +1,22 @@
+CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS — 551
+Table 9.3.1 Selection of the integration order and location of the Gauss points for linear, quadratic,
+and cubic quadrilateral elements (nodes not shown).
+Maximum = Orderof Order of Location of
+Element polynomial integration the integration points*
+type degree (rxr) residual in master element
+Constant (r= 1) 0 toll own)
+Linear (r =2) 2 2x2 own’)
+Quadratic (r = 3) 4 GBx3) O(h®)
+&=- 0861
+1 =0.861..~~
+Cubic (= 4) 6 x4 ons) 17 9889.--
+=~ 0.339..--
+=~ 0861..--
+*See Table 6.1.2 for the integration points and weights for each coofdinate direction,
+SS
+i
+si
+), From
+SARS
+Wy
+C

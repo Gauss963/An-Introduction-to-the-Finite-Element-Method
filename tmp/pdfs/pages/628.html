@@ -1,0 +1,31 @@
+<div data-bbox="625 37 884 51" data-label="Page-Header">CHAPTER 11: PLANE ELASTICITY 621</div>
+<div data-bbox="166 73 849 301" data-label="Image"><img/></div>
+<div data-bbox="238 315 780 332" data-label="Caption">
+<p><b>Figure 11.6.1</b> Plane elasticity problem with global degrees of freedom.</p>
+</div>
+<div data-bbox="130 366 889 500" data-label="Text">
+<p>elastic structure and the finite element mesh used in Fig. 11.6.1(a). There are eight nodes in the mesh; hence, the total size of the assembled stiffness matrix will be <math>16 \times 16</math>, and the force vector will be <math>16 \times 1</math>. The first two rows and columns of the global stiffness matrix, for example, correspond to the global degrees (1, 2) of freedom at global node 1, which has contributions from nodes 2 and 3 of elements 1 and 2, respectively, as indicated in Fig. 11.6.1(b). Thus, the contributions to global coefficients <math>K_{ij}</math> (<math>I, J = 1, 2</math>) come from <math>K_{ij}^1</math> (<math>i, j = 3, 4</math>) and <math>K_{ij}^2</math> (<math>i, j = 5, 6</math>).</p>
+</div>
+<div data-bbox="130 496 889 533" data-label="Text">
+<p>For instance, the global stiffness matrix coefficients <math>K_{11}</math>, <math>K_{12}</math>, <math>K_{13}</math>, <math>K_{15}</math>, <math>K_{22}</math>, <math>K_{33}</math>, and <math>K_{34}</math> are known in terms of the element coefficients as follows:</p>
+</div>
+<div data-bbox="211 539 890 588" data-label="Equation-Block">
+<math display="block">\begin{aligned} K_{11} &amp;= K_{55}^1 + K_{33}^2, \quad K_{22} = K_{66}^1 + K_{44}^2, \quad K_{12} = K_{56}^1 + K_{34}^2, \quad K_{13} = K_{51}^1 \\ K_{33} &amp;= K_{11}^1 + K_{55}^3 + K_{33}^4, \quad K_{34} = K_{12}^1 + K_{56}^3 + K_{34}^4, \quad K_{15} = 0 \end{aligned} \quad (11.6.1)</math>
+</div>
+<div data-bbox="130 597 890 689" data-label="Text">
+<p>Note that <math>K_{34}</math>, for example, denotes the coupling stiffness coefficient between the third (<math>u_x</math>) and fourth (<math>u_y</math>) global displacement degrees of freedom, both of which are at global node 2. On the other hand, <math>K_{13}</math> denotes the coupling coefficient between the first displacement degree of freedom (<math>u_x</math>) at global node 1 and third global displacement degree (<math>u_x</math>) of freedom at global node 2. Similar arguments apply for the assembly of the force vector.</p>
+</div>
+<div data-bbox="130 689 890 745" data-label="Text">
+<p>With regard to the specification of the displacements (the primary degrees of freedom) and forces (the secondary degrees of freedom) in a finite element mesh, we have the following four distinct possibilities:</p>
+</div>
+<div data-bbox="246 753 771 827" data-label="List-Group">
+<ul style="list-style-type: none;">
+<li>Case 1: <math>u_x</math> and <math>u_y</math> are specified (and <math>t_x</math> and <math>t_y</math> are unknown)</li>
+<li>Case 2: <math>u_x</math> and <math>t_y</math> are specified (and <math>t_x</math> and <math>u_y</math> are unknown)</li>
+<li>Case 3: <math>t_x</math> and <math>u_y</math> are specified (and <math>u_x</math> and <math>t_y</math> are unknown)</li>
+<li>Case 4: <math>t_x</math> and <math>t_y</math> are specified (and <math>u_x</math> and <math>u_y</math> are unknown)</li>
+</ul>
+</div>
+<div data-bbox="130 833 892 926" data-label="Text">
+<p>In general, only one of the quantities of each of the pairs (<math>u_x</math>, <math>t_x</math>) and (<math>u_y</math>, <math>t_y</math>) is known at a nodal point in the mesh. As discussed in Chapter 9, we are required to make a decision as to which degree of freedom is known when singular points (i.e., points at which both displacement and force degrees of freedom are known or when two different values of the same degree of freedom are specified) are encountered.</p>
+</div>

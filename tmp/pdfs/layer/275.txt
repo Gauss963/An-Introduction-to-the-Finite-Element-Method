@@ -1,0 +1,40 @@
+264 aN INTRODUCTION TO THE FINITE ELEMENT METHOD
+5.3.3 General Finite Element Model
+A close examination of the terms in (5.3.5) shows that both w and are differentiated
+only once with respect to x. Since the primary variables are the dependent unknowns
+themselves (and do not include their derivatives), the Lagrange interpolation of both w and
+W is admissible here. The minimum admissible degree of interpolation is linear, so that
+dw /dx #0 and dW /dx #0, The variables w and W do not have the same physical units;
+they can be interpolated, in general, with different degrees of interpolation.
+Let us consider Lagrange interpolation of w and W in the form
+we Dwi), wv s
+jal j=l
+iw? (5.3.8)
+where y/\" and y/”) are the Lagrange interpolation functions of degree m — 1 and n — 1,
+respectively. In general, m and 7 are independent of each other, although m =n is most
+common, However, when m =n =2 (i.e., linear interpolation of both w and W is used: see
+Fig. 5.3.2), the derivative of w is
+(& wh wi
+dk} hy
+which is elementwise-constant. The rotation WY, being linear, is not consistent with that
+predicted by w(x). For thin beams, the transverse shear deformation is negligible, and we
+must have YW = —dw /d.x, which requires
+Xb % eta we we
+sf +55 ee
+as ote he
+or, equivalently (by equating like coefficients on both sides),
+Sixp— S$xu=—-WS— wh, S§— Se =0
+which in turn requires
+ws — we
+sj=S;=-—+ (5.3.9)
+This implies that W(x) is a constant, i.e.
+Xp - X
+wy = se (5.3.10)
+he
+& OF=—M(x,) Q=M(xp)
+SD? SSS 2
+we wy
+d 2 OF= Vix)
+(a) (b)
+Figure 5.3.2 Linear Timoshenko beam finite element. (a) Generalized displacements. (b) Generalized
+forces.

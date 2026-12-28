@@ -1,0 +1,46 @@
+<div data-bbox="448 44 890 57" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 451</div>
+<div data-bbox="186 108 860 147" data-label="Equation-Block">
+<math display="block">q_x^\epsilon(x, y) = -k \frac{\partial u_x^\epsilon}{\partial y} = - \sum_{i=1}^n u_i^\epsilon \frac{\partial \psi_i^\epsilon}{\partial y}, \quad q_x^\epsilon(x, y) = -k \frac{\partial u_x^\epsilon}{\partial x} = - \sum_{i=1}^n u_i^\epsilon \frac{\partial \psi_i^\epsilon}{\partial x} \quad (8.3.25b)</math>
+</div>
+<div data-bbox="161 156 866 239" data-label="Text">
+<p>The negative sign in the definition of fluxes is dictated by the physics of the problem. Here we interpreted the problem at hand to be one of heat transfer. Note that for a linear triangular element, <math>q_x</math> and <math>q_y</math> are constants over an entire element, whereas <math>q_x</math> is linear in <math>y</math> and <math>q_y</math> is linear in <math>x</math> for a linear rectangular element. For example, consider element 1 of mesh T1 of triangular elements</p>
+</div>
+<div data-bbox="297 245 860 300" data-label="Equation-Block">
+<math display="block">q_x^1(x, y) = -\frac{k}{2A_1} \sum_{i=1}^3 u_i^1 \beta_i^1 = -2(U_2 - U_1) = 0.16667 \quad (8.3.26a)</math>
+</div>
+<div data-bbox="297 296 717 333" data-label="Equation-Block">
+<math display="block">q_y^1(x, y) = -\frac{k}{2A_1} \sum_{i=1}^3 u_i^1 \gamma_i^1 = -2(U_3 - U_2) = 0.10417</math>
+</div>
+<div data-bbox="161 337 866 370" data-label="Text">
+<p>Clearly, the gradients (and hence the components of flux) are constant. For element 1 of mesh R1 rectangular element (four elements) we have</p>
+</div>
+<div data-bbox="229 381 860 445" data-label="Equation-Block">
+<math display="block">q_x^1(x, y) = -k \sum_{i=1}^4 u_i^1 \frac{\partial \psi_i^1}{\partial x} = 2U_1(1 - 2y) - 2U_2(1 - 2y) - 4yU_3 + 4yU_4 \\ q_y^1(0.25, 0.25) = 0.11785 \quad (8.3.26b)</math>
+</div>
+<div data-bbox="229 450 790 517" data-label="Equation-Block">
+<math display="block">q_x^1(x, y) = -k \sum_{i=1}^4 u_i^1 \frac{\partial \psi_i^1}{\partial y} = 2U_1(1 - 2x) - 2U_2(1 - 2x) - 4xU_3 + 4xU_4 \\ q_y^1(0.25, 0.25) = 0.11785</math>
+</div>
+<div data-bbox="161 527 866 561" data-label="Text">
+<p>Plots of <math>q_x</math>, obtained by mesh T1 (8 elements) and mesh T2 (16 elements) of linear triangular elements as a function of <math>x</math> (for <math>y = 0.0</math>) are shown in Fig. 8.3.5.</p>
+</div>
+<div data-bbox="161 561 863 611" data-label="Text">
+<p>The computation of <i>isolines</i>, i.e., lines of constant <math>u</math>, for linear finite elements is straightforward. Suppose that we wish to find <math>u = u_0</math> (constant) isoline. On a side of a linear triangle or rectangular element, the solution <math>u</math> varies according to the equation</p>
+</div>
+<div data-bbox="418 620 598 653" data-label="Equation-Block">
+<math display="block">u_y^\epsilon(x) = u_1^\epsilon + \frac{u_2^\epsilon - u_1^\epsilon}{h} s</math>
+</div>
+<div data-bbox="158 661 863 711" data-label="Text">
+<p>where <math>s</math> is the local coordinate with its origin at node 1 of the side, <math>(u_1^\epsilon, u_2^\epsilon)</math> are the nodal values (see Fig. 8.3.6), and <math>h</math> is the length of the side. Then, if <math>u \equiv u_0</math> lies on the line (i.e., <math>u_1^\epsilon &lt; u_0 &lt; u_2^\epsilon</math> or <math>u_2^\epsilon &lt; u_0 &lt; u_1^\epsilon</math>), the point <math>s_0</math> at which <math>U^\epsilon(s_0) = u_0</math> is given by</p>
+</div>
+<div data-bbox="442 719 860 758" data-label="Equation-Block">
+<math display="block">s_0 = \frac{(u_0 - u_1^\epsilon)h}{(u_2^\epsilon - u_1^\epsilon)} \quad (8.3.27)</math>
+</div>
+<div data-bbox="158 766 863 816" data-label="Text">
+<p>Similar equations apply for other sides of the element. Since the solution varies linearly between any two points of linear elements, the isoline is determined by joining two points on any two sides of the element for which (8.3.27) gives a positive value (and <math>s_0 &lt; h</math>).</p>
+</div>
+<div data-bbox="158 815 863 849" data-label="Text">
+<p>For quadratic elements, isolines are determined by finding three points <math>s_i</math> in the element at which <math>u_x^\epsilon(s_i) = u_0</math> (<math>i = 1, 2</math>, and 3):</p>
+</div>
+<div data-bbox="401 858 860 895" data-label="Equation-Block">
+<math display="block">\frac{s_0}{h} = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} &gt; 0 \quad (8.3.28a)</math>
+</div>

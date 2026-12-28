@@ -1,0 +1,215 @@
+<div data-bbox="235 135 283 970" data-label="Caption">
+<p><b>Table 7.31</b> Meaning of the program variables for various field problems. Subscripts 0, 1, and 2 on the variables denote the constant, linear, and quadratic coefficients of the variables, respectively, (e.g., <math>f_0</math>, <math>f_1</math>, <math>f_2</math> denotes the coefficients in <math>f(x) = f_0 + f_1 \cdot x + f_2 \cdot x^2</math>).</p>
+</div>
+<div data-bbox="283 148 796 958" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th>Field problem</th>
+<th>MODEL</th>
+<th>NTYPE</th>
+<th>ITEM<sup>†</sup></th>
+<th>AX0</th>
+<th>AX1</th>
+<th>BX0</th>
+<th>BX1</th>
+<th>CX0</th>
+<th>CX1</th>
+<th>FX0</th>
+<th>FX1</th>
+<th>FX2</th>
+<th>CT0<sup>‡</sup></th>
+<th>CT1<sup>‡</sup></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Plane wall</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td><math>k_0</math></td>
+<td><math>k_1</math></td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td><math>f_0</math></td>
+<td><math>f_1</math></td>
+<td><math>f_2</math></td>
+<td><math>\rho_0</math></td>
+<td><math>\rho_1</math></td>
+</tr>
+<tr>
+<td>2. Heat Exchanger fin</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td><math>(kA)_0</math></td>
+<td><math>(kA)_1</math></td>
+<td>0.0</td>
+<td>0.0</td>
+<td><math>c_1</math></td>
+<td><math>c_1</math></td>
+<td><math>f_0</math></td>
+<td><math>f_1</math></td>
+<td><math>f_2</math></td>
+<td><math>\rho_0</math></td>
+<td><math>\rho_1</math></td>
+</tr>
+<tr>
+<td>3. Radially symmetric heat transfer</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0.0</td>
+<td><math>k_1</math></td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td><math>f_1</math></td>
+<td><math>f_2</math></td>
+<td>0.0</td>
+<td><math>\rho_1</math></td>
+<td></td>
+</tr>
+<tr>
+<td>4. Viscous flow through channels</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td><math>\mu_0</math></td>
+<td><math>\mu_1</math></td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td><math>f_0</math></td>
+<td><math>f_1</math></td>
+<td><math>f_2</math></td>
+<td><math>\rho_0</math></td>
+<td><math>\rho_1</math></td>
+</tr>
+<tr>
+<td>5. Viscous flow through pipes</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0.0</td>
+<td><math>\mu_1</math></td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td><math>f_1</math></td>
+<td><math>f_2</math></td>
+<td>0.0</td>
+<td><math>\rho_1</math></td>
+<td></td>
+</tr>
+<tr>
+<td>6. Unidirectional seepage</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td><math>\mu_0</math></td>
+<td><math>\mu_1</math></td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td><math>f_0</math></td>
+<td><math>f_1</math></td>
+<td><math>f_2</math></td>
+<td>0.0</td>
+<td><math>\rho_1</math></td>
+</tr>
+<tr>
+<td>7. Radially symmetric seepage (ground water flow)</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td><math>\mu_1</math></td>
+<td><math>\mu_1</math></td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td><math>f_0</math></td>
+<td><math>f_1</math></td>
+<td><math>f_2</math></td>
+<td><math>\rho_0</math></td>
+<td><math>\rho_1</math></td>
+</tr>
+<tr>
+<td>8. Axial deformation of a bar</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td><math>(AE)_0</math></td>
+<td><math>(AE)_1</math></td>
+<td>0.0</td>
+<td>0.0</td>
+<td><math>c_0</math></td>
+<td><math>c_1</math></td>
+<td><math>f_0</math></td>
+<td><math>f_1</math></td>
+<td><math>f_2</math></td>
+<td><math>(\rho A)_0</math></td>
+<td><math>(\rho A)_1</math></td>
+</tr>
+<tr>
+<td>9. Radially symmetric deformation of a disk (plane stress)</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td><math>E_1</math></td>
+<td><math>E_2</math></td>
+<td><math>v_{12}</math></td>
+<td><math>H</math></td>
+<td><math>c_0</math></td>
+<td><math>c_1</math></td>
+<td><math>f_0</math></td>
+<td><math>f_1</math></td>
+<td><math>f_2</math></td>
+<td><math>(\rho A)_0</math></td>
+<td><math>(\rho A)_1</math></td>
+</tr>
+<tr>
+<td>10. Radially symmetric deformation of a cylinder (plane strain)</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td><math>E_1</math></td>
+<td><math>E_2</math></td>
+<td><math>v_{12}</math></td>
+<td><math>H</math></td>
+<td><math>c_0</math></td>
+<td><math>c_2</math></td>
+<td><math>f_0</math></td>
+<td><math>f_1</math></td>
+<td><math>f_2</math></td>
+<td><math>(\rho A)_0</math></td>
+<td><math>(\rho A)_1</math></td>
+</tr>
+<tr>
+<td>11. Euler-Bernoulli beam theory</td>
+<td>3</td>
+<td>0</td>
+<td>2</td>
+<td>0.0</td>
+<td>0.0</td>
+<td><math>(E/\rho_0)</math></td>
+<td><math>(E/\rho_1)</math></td>
+<td><math>c_0</math></td>
+<td><math>c_1</math></td>
+<td><math>f_0</math></td>
+<td><math>f_1</math></td>
+<td><math>f_2</math></td>
+<td><math>\rho A</math></td>
+<td><math>\rho_1</math></td>
+</tr>
+</tbody>
+</table>
+</div>

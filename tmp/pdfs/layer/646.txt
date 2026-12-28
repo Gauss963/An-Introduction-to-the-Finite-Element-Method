@@ -1,0 +1,51 @@
+640 an uvreopuction To THE FINITE ELEMENT METHOD
+shear force V,, on an edge with unit normal f can be related to moments Myx, Myy, and
+My, on edges x = constant and y = constant by [see Reddy (2000)]
+~  OMys
+Min = Mun + Myr? +2M nny, Vy = On + =e
+as
+rs aw aw
+Qn = Qins + Oyny +b (> aa + sy (12.2.9a)
+axare”' ” ayar
+Mus = (Myy — Myx )niity + Myy (02 — 2)
+0, = WM | aMay. 0, = Bie 4 aM
+12.2.91
+ax ay ; hy
+ax ay
+where (n,, ny) are the direction cosines of the unit normal, f= n,i + yj, on the boundary
+Fes
+Substituting (12.2.7) into (12.2.6) yields the following weak form of the problem:
+rs ks aw Pr ddw Ow adw atw aw a°dw
+= w
+og Le ae Tan axart * 2 ay dyer  axdy Oxdy
+Pw aw \ a6w aw aw) sw
+D Dp v a (, D.
++( geet opr) oy +( ae ae) rr
+a8
+= awa] dx dy -$ (-1 St op v,aw) ds (12.2.10)
+Tr an
+The differential equation [i.e., the Euler-Lagrange equation resulting from (12.2.10)]
+governing w is
+a aw Pw a aw ow
+D D -(D + Ds
+a Ng t nat) + ga ( aye + De “)
+a aw aw (ew aw
+2 2D, =q-I h— 12.2.1
++ ay ( we) d— hog then (3 : ) ( )
+Note that the expressions in parentheses in the first three terms are the bending moments
+~My, —Myy, and —M,,, respectively [see (12.2.7)]. The boundary conditions for the CPT
+are given below:
+aw
+clamped: w =0, — =0
+on
+simply supported: w =0, Myx =0 (12.2.12)
+free: Vi =0, Min = 0
+We do not need Eq. (12.2.11) but only the weak form (12.2.10) to develop the finite
+element model. Alternatively, we can construct the weak form of the governing equation
+(12.2.11) using the usual procedure. We obtain
+a aw aw Py aw Pw
+0= D D D Dy.
+[ [- ( wart Be ) + eal aa Oe =)
+ev aw ow av Bw av aw
+4D — vq + hv I xd
++ 4D eoa cay axay OE + eae +b (# axae + dy aa) ‘ila

@@ -1,0 +1,42 @@
+112) awintropectioy To THE FINITE ELEMENT METHOD
+of the quadratic functional /(), d/° =0, where
+e 1 e ye
+I(u) = 5 Buu) — Uw)
+i a a (Mt) +e dx
+2 ads
+-{ tof dx — w(ei)Qi — u64)Q> (3.2.10)
+Thus, the relationship between the weak form and the minimum of quadratic functional /°
+is obvious |cf. (3.2.9)]:
+0=d1 =B (wu) —VOw), w=du
+The statement 5/° = 0 in solid and structural mechanics is also known as the principle
+of minimum total potential energy, When (3.2.1) describes the axial deformation of a bar,
+SB (uu) represents the elastic strain energy stored in the bar element, /*() represents the
+work done by applied forces, and /°(u),is the total potential energy (I1*) of the bar element,
+‘Thus, the finite element model can be developed using either the statement of the principle of
+minimum total potential energy of an element or the weak form of the governing equations
+of an element. However, this choice is restricted to those problems where the minimum
+of a quadratic finctional /°(«) corresponds to the governing equations. On the other hand,
+we can always construct a weak form of any set of differential equations, linear or not,
+of order 2 and higher. Finite element formulations do not require the existence of the
+functional /¢(u); they only need weighted-integral statements or weak forms. However,
+when the functional /*(w) exists with an extremum (i.e., minimum or maximum principle),
+existence and uniqueness of solution to the variational problem and its discrete analog can
+be established, In all problems discussed in this book, the variational problem is derivable
+from a quadratic functional.
+Step 2. Approximate Solution
+Recall that in the traditional variational methods, approximate solutions are sought over the
+total domain 2 = (0, L) at once. Consequently, the approximate solution [a (xv) © Uy (x) =
+¥ cj) (x) + @o(x)] is required to satisfy the boundary conditions of the problem. This
+places severe restrictions on the derivation of the approximation functions @ (x) and @y(x),
+especially when discontinuities exist in the geometry, material properties, and/or loading
+of the problem (see Chapter 2 for details), The finite element method overcomes this short-
+coming by seeking approximate solution (3.2.3) over each element. Obviously, geometry
+of the element should be simpler than that of the whole domain, and the geometry should
+allow a systematic derivation of the approximation functions, as we shall see shortly.
+‘To put the elements back together into their original positions, i.e., connect the approx-
+imate solution from each element to form a continuous solution over the whole domain,
+we require the solution to be the same at points common to the elements. Therefore, we
+identify the end points of each line element as the element nodes, which play the role
+of interpolation points (or base points) in constructing the approximation functions oyer
+an element. Depending on the degree of polynomial approximation used to represent the
+solution, additional nodes may be identified inside the element.

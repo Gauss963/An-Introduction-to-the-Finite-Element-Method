@@ -1,0 +1,20 @@
+504 aN INTRODUCTION TO-THE FINITE ELEMENT METHOD
+8.7 SUMMARY
+A step by step procedure for finite element formulation of second-order equations in two
+dimensions with a single dependent variable is presented. The Poisson equation in two
+dimensions is used to illustrate the steps involved. The steps include: weak formulation of
+the equation, finite element model development, derivation of the interpolation functions,
+for linear triangular and rectangular elements, evaluation of element matrices and vectors,
+assembly of element equations, solution of equations, and postcomputation of the gradi-
+ent of the solution. A number of illustrative problems of heat transfer (conduction and
+convection), fluid mechanics, and solid mechanics are discussed. Finally, the eigenvalue
+and time-dependent problems associated with the model equation are also discussed. This
+chapter constitutes the heart of the finite element analysis of two-dimensional problems in
+Chapters 10-12.
+PROBLEMS
+Note: Most problems require some formulative effort (sketching a mesh when it is not given, cal-
+culations of element matrices and source vectors in some cases, assembling equations, identify-
+ing the boundary conditions in terms of the nodal variables, writing condensed equations, and
+so on). In some cases, a complete solution is required. When the problem size is large, essential
+steps of setting up the problem are required. Many of these problems will be solved by FEM2D in
+Chapter 13.

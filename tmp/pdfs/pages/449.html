@@ -1,0 +1,40 @@
+<div data-bbox="455 45 900 58" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 439</div>
+<div data-bbox="260 76 795 125" data-label="Equation-Block">
+<math display="block">\begin{aligned} &amp; K_{31}^1 U_1 + (K_{32}^1 + K_{41}^2) U_2 + (K_{33}^1 + K_{44}^2) U_3 + K_{42}^2 U_4 + K_{43}^2 U_5 \\ &amp;= f_3^1 + f_4^2 + (Q_3^1 + Q_4^2) \end{aligned}</math>
+</div>
+<div data-bbox="145 133 900 170" data-label="Text">
+<p>Now we can impose the conditions in (8.2.62c) by setting appropriate portions of the expressions in parenthesis on the right-hand side of the above equations to zero:</p>
+</div>
+<div data-bbox="254 176 780 283" data-label="Equation-Block">
+<math display="block">\begin{aligned} Q_2^1 + Q_1^2 &amp;= (Q_{21}^1 + Q_{22}^1 + Q_{23}^1) + (Q_{11}^2 + Q_{12}^2 + Q_{13}^2 + Q_{14}^2) \\ &amp;= Q_{21}^1 + Q_{23}^1 + (Q_{22}^1 + Q_{14}^2) + Q_{11}^2 + Q_{12}^2 + Q_{13}^2 \\ Q_3^1 + Q_4^2 &amp;= (Q_{31}^1 + Q_{32}^1 + Q_{33}^1) + (Q_{41}^2 + Q_{42}^2 + Q_{43}^2 + Q_{44}^2) \\ &amp;= Q_{31}^1 + Q_{33}^1 + (Q_{32}^1 + Q_{44}^2) + Q_{41}^2 + Q_{42}^2 + Q_{43}^2 \end{aligned}</math>
+</div>
+<div data-bbox="143 288 897 344" data-label="Text">
+<p>The underlined terms are zero by the balance requirement (8.2.62c). The remaining terms of each equation will be either known because <math>q_n</math> is known on the boundary or remain unknown because the primary variable is specified on the boundary.</p>
+</div>
+<div data-bbox="141 344 897 451" data-label="Text">
+<p>In general, when several elements are connected, the assembly of the elements is carried out by putting element coefficients <math>K_{ij}^e</math>, <math>f_i^e</math>, and <math>Q_i^e</math> into proper locations of the global coefficient matrix and right-hand column vectors. This is done by means of the connectivity relations, i.e., correspondence of the local node number to the global node number. For example, if global node number 3 corresponds to node 3 of element 1 and node 4 of element 2, then we have</p>
+</div>
+<div data-bbox="268 462 764 486" data-label="Equation-Block">
+<math display="block">F_3 = F_3^1 + F_4^2 \equiv f_3^1 + f_4^2 + Q_3^1 + Q_4^2, \quad K_{33} = K_{33}^1 + K_{44}^2</math>
+</div>
+<div data-bbox="140 493 894 533" data-label="Text">
+<p>If global node numbers 2 and 3 correspond, respectively, to nodes 2 and 3 of element 1 and nodes 1 and 4 of element 2, then global coefficients <math>K_{22}</math>, <math>K_{23}</math>, and <math>K_{33}</math> are given by</p>
+</div>
+<div data-bbox="265 540 765 564" data-label="Equation-Block">
+<math display="block">K_{22} = K_{22}^1 + K_{11}^2, \quad K_{23} = K_{23}^1 + K_{14}^2, \quad K_{33} = K_{33}^1 + K_{44}^2</math>
+</div>
+<div data-bbox="140 572 713 591" data-label="Text">
+<p>Similarly, the source components of global nodes 2 and 3 are added:</p>
+</div>
+<div data-bbox="378 599 650 620" data-label="Equation-Block">
+<math display="block">F_2 = F_2^1 + F_1^2, \quad F_3 = F_3^1 + F_4^2</math>
+</div>
+<div data-bbox="138 627 880 648" data-label="Text">
+<p>For the two-element mesh shown in Fig. 8.2.17(a), the assembled equations are given by</p>
+</div>
+<div data-bbox="209 656 894 776" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} K_{11}^1 &amp; K_{12}^1 &amp; K_{13}^1 &amp; 0 &amp; 0 \\ K_{21}^1 &amp; K_{22}^1 + K_{11}^2 &amp; K_{23}^1 + K_{14}^2 &amp; K_{12}^2 &amp; K_{13}^2 \\ K_{31}^1 &amp; K_{32}^1 + K_{41}^2 &amp; K_{33}^1 + K_{44}^2 &amp; K_{42}^2 &amp; K_{43}^2 \\ 0 &amp; K_{21}^2 &amp; K_{24}^2 &amp; K_{22}^2 &amp; K_{23}^2 \\ 0 &amp; K_{31}^2 &amp; K_{34}^2 &amp; K_{32}^2 &amp; K_{33}^2 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \end{bmatrix} = \begin{bmatrix} F_1^1 \\ F_2^1 + F_1^2 \\ F_3^1 + F_2^2 \\ F_2^2 \\ F_3^2 \end{bmatrix} \quad (8.2.64)</math>
+</div>
+<div data-bbox="135 785 892 915" data-label="Text">
+<p>The assembly procedure described above can be used to assemble elements of any shape and type. The procedure can be implemented in a computer, as described for one-dimensional problems, with the help of the array [B] (program variable is NOD). For hand calculations, the readers are required to use the procedure described above. For example, consider the finite element mesh shown in Fig. 8.2.17(b). The location (4,4) of the global coefficient matrix contains <math>K_{33}^1 + K_{11}^2 + K_{14}^2</math>. The location 4 in the assembled column vector contains <math>F_3^1 + F_1^2 + F_1^3</math>. Locations (1,5), (1,6), (1,7), (2,5), (2,6), (2,7), (3,6), (3,7), and (4,7) of the</p>
+</div>

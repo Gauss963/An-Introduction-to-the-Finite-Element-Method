@@ -1,0 +1,47 @@
+CHAPTER 7: COMPUTER IMPLEMENTATION 361
+the Timoshenko beam theory:
+@ leak, (v4 ”)]4
+at ; ps sine
+dx dx f 4
+d dy dw
+—— [fi GAK,{¥+— )=0
+£( 4 uf +7)
+AX=GAK,, CX=cy(x), FX =q(x), BX=El
+- MODEL = 2, NTYPE = 1 (RIE) or MODEL = 2, NTYPE = 3 (CIE) Axisymmetric
+bending of circular plates using the shear deformation plate theory:
+lfd ld
+=e E (My) Mo] + 0, = ~ >. (FOr) —q=0
+r Ldr vrdr
+dy ow dv ow dw
+My =D(—+v—). Mo =D(v2=+—), @,=K,Gn(o4™
+dry dr r dr
+6. MODEL = 3, NTYPE = 0 Bending of straight beams using the Euler-Bernoulli
+beam theory:
+w
+& (dw "1 — ; F ;
+aa (El az ) tera), BX =El, CX =cy(x), FX =qix)
+MODEL=3,NTYPE=1  Axisymmetric bending of circular plates using the classical
+plate theory:
+ld f{dfld;dw
+peo drt | to ee
+rar \"dr [Fa--*)]} tenr=g
+MODEL = 4, NTYPE =0 Two-node truss element.
+MODEL = 4, NTYPE=1 Two-node Euler—-Bernoulli frame element,
+10. MODEL = 4, NTYPE = 2 Two-node Timoshenko frame element,
+7”
+= ip
+The time-dependent option is exercised through variable ITEM:
+ITEM = 0 static analysis
+ITEM = 1 _ first-order time derivative (.e., parabolic) problems
+ITEM = 2 second-order time derivative (i.¢., hyperbolic) problems
+The element matrices are evaluated using the Gauss—Legendre quadrature except for
+MODEL = 4, where the explicit forms of element coefficients are programmed in the
+interest of computational efficiency,
+The element shape functions SF and their derivatives GDSF are evaluated at the Gauss
+points in subroutine SHAPEID. The gaussian weights and points associated with two-,
+three-, four-, and five-point integration are stored in arrays GAUSWT and GAUSPT, re-
+spectively. The nth column of GAUSWT, for example, contains the weights corresponding
+to the n-point Gauss—Legendre quadrature rule:
+GAUSPT (i, ) = ith Gauss point corresponding to the n-point Gauss rule
+The yariable NGP is used to denote the number of Gauss points, which is selected to
+achieve good accuracy. As noted earlier, the linear, quadratic and cubic interpolation

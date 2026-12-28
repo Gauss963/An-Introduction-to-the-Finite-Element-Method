@@ -1,0 +1,44 @@
+<div data-bbox="102 73 486 89" data-label="Page-Header">520 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="102 105 790 127" data-label="Text">
+<p><b>8.50</b> Determine the critical time step for the transient analysis (with <math>\alpha \leq \frac{1}{2}</math>) of the problem</p>
+</div>
+<div data-bbox="322 138 688 170" data-label="Equation-Block">
+<math display="block">\frac{\partial u}{\partial t} - \nabla^2 u = 1 \quad \text{in } \Omega; \quad u = 0 \quad \text{in } \Omega \quad \text{at } t = 0</math>
+</div>
+<div data-bbox="145 177 573 195" data-label="Text">
+<p>by determining the maximum eigenvalue of the problem</p>
+</div>
+<div data-bbox="367 205 641 222" data-label="Equation-Block">
+<math display="block">-\nabla^2 u = \lambda u \quad \text{in } \Omega; \quad u = 0 \quad \text{on } \Gamma</math>
+</div>
+<div data-bbox="145 233 860 304" data-label="Text">
+<p>The domain is a square of unit length. Use (a) one triangular element in the octant, (b) four linear elements in the octanta, and (c) a <math>2 \times 2</math> mesh of linear rectangular elements in a quadrant (see Fig. P8.50). Determine the critical time step for the forward difference scheme. <i>Answer:</i> (a) <math>\lambda = 24</math>, (b) <math>\lambda_{max} = 305.549</math>.</p>
+</div>
+<div data-bbox="177 333 794 630" data-label="Figure"><img/></div>
+<div data-bbox="430 649 537 665" data-label="Caption">
+<p>Figure P8.50</p>
+</div>
+<div data-bbox="110 697 869 734" data-label="Text">
+<p><b>8.51</b> Set up the condensed equations for the transient problem in Problem 8.50 for the <math>\alpha</math>-family of approximation. Use the mesh shown in Fig. P8.50(b).</p>
+</div>
+<div data-bbox="110 734 869 770" data-label="Text">
+<p><b>8.52</b> Set up the condensed equations for the time-dependent analysis of the circular membrane in Problem 8.49.</p>
+</div>
+<div data-bbox="110 770 853 790" data-label="Text">
+<p><b>8.53</b> Determine the fundamental natural frequency of the rectangular membrane in Problem 8.48.</p>
+</div>
+<div data-bbox="110 790 870 826" data-label="Text">
+<p><b>8.54</b> Determine the critical time step based on the forward difference scheme for the time-dependent analysis of the circular membrane in Problem 8.49.</p>
+</div>
+<div data-bbox="110 826 820 846" data-label="Text">
+<p><b>8.55</b> (<i>Central difference method</i>) Consider the following matrix differential equation in time:</p>
+</div>
+<div data-bbox="377 855 651 875" data-label="Equation-Block">
+<math display="block">[M]\{\ddot{U}\} + [C]\{\dot{U}\} + [K]\{U\} = \{F\}</math>
+</div>
+<div data-bbox="156 886 759 905" data-label="Text">
+<p>where the superposed dot indicates differentiation with respect to time. Assume</p>
+</div>
+<div data-bbox="213 911 818 947" data-label="Equation-Block">
+<math display="block">\{\ddot{U}\}_n = \frac{1}{(\Delta t)^2} (\{U\}_{n-1} - 2\{U\}_n + \{U\}_{n+1}), \quad \{\dot{U}\}_n = \frac{1}{2(\Delta t)} (\{U\}_{n+1} - \{U\}_{n-1})</math>
+</div>

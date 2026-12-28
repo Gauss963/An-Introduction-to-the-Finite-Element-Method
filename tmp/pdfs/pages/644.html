@@ -1,0 +1,22 @@
+<div data-bbox="161 56 546 74" data-label="Page-Header">
+<p>638 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="250 96 814 677" data-label="Image"><img/></div>
+<div data-bbox="152 688 914 726" data-label="Caption">
+<p><b>Figure 12.2.1</b> (a) Undeformed and deformed geometries of an edge in CPT. (b) Bending moments and shear forces on a plate element.</p>
+</div>
+<div data-bbox="152 743 437 762" data-label="Section-Header">
+<h3>12.2.2 Virtual Work Statement</h3>
+</div>
+<div data-bbox="150 770 914 812" data-label="Text">
+<p>The principle of virtual displacements (12.1.2) applied to a plate finite element occupying a volume <math>V_e</math> and whose midplane is <math>\Omega_e</math> takes the form [Reddy (1999, 2002)]</p>
+</div>
+<div data-bbox="290 813 912 965" data-label="Equation-Block">
+<math display="block">
+ \begin{aligned}
+ 0 = \int_{V_e} &amp; \left[ \rho z^2 \left( \frac{\partial \delta w}{\partial x} \frac{\partial^3 w}{\partial x \partial t^2} + \frac{\partial \delta w}{\partial y} \frac{\partial^3 w}{\partial y \partial t^2} \right) + \rho \delta w \frac{\partial^2 w}{\partial t^2} \right. \\
+ &amp; \left. + \delta \varepsilon_{xx} \sigma_{xx} + \delta \varepsilon_{yy} \sigma_{yy} + 2 \delta \varepsilon_{xy} \sigma_{xy} \right] dV \\
+ &amp; - \int_{\Omega_e} q \delta w \, dx \, dy - \oint_{\Gamma_e} \left( -M_{nn} \frac{\partial \delta w}{\partial n} + V_n \delta w \right) ds
+ \end{aligned} \tag{12.2.4}
+ </math>
+</div>

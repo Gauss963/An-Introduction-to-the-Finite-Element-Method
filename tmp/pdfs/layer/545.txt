@@ -1,0 +1,32 @@
+536 aN INTRODUCTION TO THE FINITE ELEMENT METHOD
+where the two vectors are the one-dimensional interpolation functions along the x and y
+directions, respectively. We obtain
+he Ewe EER
+= #1) reer
+pth Order
+i "s t = : ‘ (9.2.25)
+Vn ‘y for} Lepr
+Wrtt Wopr2 --. Wn
+c=(pt+Ip+l,  n=(p+)?
+where f;(x) and g;(y) are the pth-order interpolants in x and y, respectively. For example,
+the polynomial
+f= (§ — BiG — &2)>- + — GE — Bis) E — Sp 4)
+ee Bi = BG — Ba) & — GAVE — Ba) — Ep)
+(where &; is the € coordinate of node i) is the pth-degree interpolation polynomial in &
+that vanishes at points &, 2, ..., & 1, €i41,---, €pi1. We recall that (x, y) are the element
+coordinates.
+It is convenient (for numerical integration purposes) to express the interpolation func-
+tions in (9,2.22)-(9.2.25) in terms of the natural coordinates & and 7:
+(9.2.26)
+2x -—x))-a Ay-—y)—b
+g= ; n=
+a b
+where x, and y; are the global coordinates of node | in the local x and y coordinates. For
+a coordinate system with origin fixed at node | and coordinates parallel to the sides of the
+element, we have x; = y; =0. In this case, the quadratic interpolation functions in (9.2.24)
+can be written in terms of the natural coordinates € and 7 as
+(9.2.27)
+1 ‘
+WwW = 7E-Ea—-9), Ws= (1 —&)(1 = 9?)
+I 2 2 | 2 2
+W=-30-FQ—1),  We= FE +E

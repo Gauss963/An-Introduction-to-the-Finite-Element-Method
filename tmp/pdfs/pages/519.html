@@ -1,0 +1,57 @@
+<div data-bbox="447 40 890 53" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 509</div>
+<div data-bbox="136 74 892 107" data-label="Text">
+<p><b>8.16</b> Repeat Problem 8.15 when the line source has varying source, <math>q(s) = q_0 s/L</math>, where <math>s</math> is the coordinate along the line source.</p>
+</div>
+<div data-bbox="136 111 757 127" data-label="Text">
+<p><b>8.17</b> Consider the following partial differential equation governing the variable <math>u</math>:</p>
+</div>
+<div data-bbox="367 131 704 166" data-label="Equation-Block">
+<math display="block">c \frac{\partial u}{\partial t} - \frac{\partial}{\partial x} \left( a \frac{\partial u}{\partial x} \right) - \frac{\partial}{\partial y} \left( b \frac{\partial u}{\partial y} \right) - f_0 = 0</math>
+</div>
+<div data-bbox="178 172 737 187" data-label="Text">
+<p>where <math>c</math>, <math>a</math>, <math>b</math>, and <math>f_0</math> are constants. Assume an approximation of the form</p>
+</div>
+<div data-bbox="366 196 704 211" data-label="Equation-Block">
+<math display="block">u_h(x, y, t) = (1-x)yu_1(t) + x(1-y)u_2(t)</math>
+</div>
+<div data-bbox="178 221 539 236" data-label="Text">
+<p>where <math>u_1</math> and <math>u_2</math> are nodal values of <math>u</math> at time <math>t</math>.</p>
+</div>
+<div data-bbox="184 246 892 298" data-label="List-Group">
+<p>(a) Develop the fully discretized finite element model of the equation.<br/>
+    (b) Evaluate the element coefficient matrices and source vector for a square element of dimension 1 unit by 1 unit (so that the evaluation of the integrals is made easy).</p>
+</div>
+<div data-bbox="214 304 892 336" data-label="Text">
+<p><b>Note:</b> You should not be concerned with this nonconventional approximation of the dependent unknown but just use it as given to answer the question.</p>
+</div>
+<div data-bbox="136 347 386 362" data-label="Text">
+<p><b>8.18</b> Solve the Laplace equation</p>
+</div>
+<div data-bbox="422 367 651 402" data-label="Equation-Block">
+<math display="block">-\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right) = 0 \quad \text{in } \Omega</math>
+</div>
+<div data-bbox="178 407 892 457" data-label="Text">
+<p>on a rectangle, when <math>u(0, y) = u(a, y) = u(x, 0) = 0</math> and <math>u(x, b) = u_0(x)</math>. Use the symmetry and (a) a mesh of <math>2 \times 2</math> triangular elements and (b) a mesh of <math>2 \times 2</math> rectangular elements (see Fig. P8.18). Compare the finite element solution with the exact solution</p>
+</div>
+<div data-bbox="395 463 674 501" data-label="Equation-Block">
+<math display="block">u(x, y) = \sum_{n=1}^{\infty} A_n \sin \frac{n\pi x}{a} \sinh \frac{n\pi y}{b}</math>
+</div>
+<div data-bbox="178 508 230 521" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="372 523 701 559" data-label="Equation-Block">
+<math display="block">A_n = \frac{2}{a \sinh(n\pi b/a)} \int_0^a u_0(x) \sin \frac{n\pi x}{a} dx</math>
+</div>
+<div data-bbox="178 563 892 595" data-label="Text">
+<p>Take <math>a = b = 1</math>, and <math>u_0(x) = \sin \pi x</math> in the computations. For this case, the exact solution becomes</p>
+</div>
+<div data-bbox="437 598 636 630" data-label="Equation-Block">
+<math display="block">u(x, y) = \frac{\sin \pi x \sinh \pi y}{\sinh \pi}</math>
+</div>
+<div data-bbox="178 633 892 666" data-label="Text">
+<p><b>Answer:</b> For a <math>2 \times 2</math> mesh of triangles, <math>U_4 = 0.23025</math> and <math>U_5 = 0.16281</math>; for a <math>2 \times 2</math> mesh of rectangles, <math>U_4 = 0.1520</math> and <math>U_5 = 0.1075</math>.</p>
+</div>
+<div data-bbox="376 686 650 877" data-label="Figure"><img/></div>
+<div data-bbox="457 893 563 908" data-label="Caption">
+<p>Figure P8.18</p>
+</div>

@@ -1,0 +1,35 @@
+<div data-bbox="158 77 533 94" data-label="Page-Header">76 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="157 112 916 223" data-label="Text">
+<p>As stated earlier, for symmetric bilinear forms the Ritz method can also be viewed as seeking a solution of the form in (2.5.3) in which the parameters <math>c_j</math> are determined by minimizing the quadratic functional <math>I(u)</math> in (2.5.2). After substituting <math>U_N</math> from (2.5.3) for <math>u</math> into (2.5.2) and integrating, the functional <math>I(u)</math> becomes an ordinary function of the parameters <math>c_1, c_2, \dots, c_N</math>. Then the necessary condition for the minimization of <math>I(c_1, c_2, \dots, c_N)</math> is that its partial derivatives with respect to each of the parameters be zero:</p>
+</div>
+<div data-bbox="367 227 914 267" data-label="Equation-Block">
+<math display="block">\frac{\partial I}{\partial c_1} = 0, \quad \frac{\partial I}{\partial c_2} = 0, \quad \dots, \quad \frac{\partial I}{\partial c_N} = 0 \quad (2.5.6)</math>
+</div>
+<div data-bbox="157 270 914 380" data-label="Text">
+<p>Thus, there are <math>N</math> linear algebraic equations in <math>N</math> unknowns, <math>c_j</math> (<math>j = 1, 2, \dots, N</math>). These equations are exactly the same as those in (2.5.4) for all problems for which the variational problem (2.5.1) is equivalent to <math>\delta I = 0</math>. Of course, when <math>B(\cdot, \cdot)</math> is not symmetric, we do not have a quadratic functional. In other words, (2.5.4a) is more general than (2.5.6), and they are the same when <math>B(\cdot, \cdot)</math> is bilinear and symmetric. In all problems of interest in the present study, we shall have a symmetric bilinear form.</p>
+</div>
+<div data-bbox="157 399 443 417" data-label="Section-Header">
+<h3>2.5.3 Approximation Functions</h3>
+</div>
+<div data-bbox="155 426 914 536" data-label="Text">
+<p>Returning to the approximation <math>U_N</math> in (2.5.3), we wish to discuss the selection of the approximation functions <math>\phi_j</math> and <math>\phi_0</math> for the Ritz method. First, we note that <math>U_N</math> must satisfy only the specified essential boundary conditions of the problem, since the specified natural boundary conditions are included in the variational problem (2.5.1). The particular form of <math>U_N</math> in (2.5.3) facilitates satisfaction of specified boundary conditions. To see this, suppose that the approximate solution is sought in the form</p>
+</div>
+<div data-bbox="438 543 626 590" data-label="Equation-Block">
+<math display="block">U_N(x) = \sum_{j=1}^N c_j \phi_j(x)</math>
+</div>
+<div data-bbox="155 597 912 634" data-label="Text">
+<p>and suppose that the specified essential boundary condition is <math>u(x_0) = u_0</math>. Then <math>U_N</math> must also satisfy the condition <math>U_N(x_0) = u_0</math> at a boundary point <math>x = x_0</math>:</p>
+</div>
+<div data-bbox="453 641 612 687" data-label="Equation-Block">
+<math display="block">\sum_{j=1}^N c_j \phi_j(x_0) = u_0</math>
+</div>
+<div data-bbox="153 693 912 819" data-label="Text">
+<p>Since <math>c_j</math> are unknown parameters to be determined, it is not easy to choose <math>\phi_j(x)</math> such that the above relation holds. If <math>u_0 = 0</math>, then we can select all <math>\phi_j</math> such that <math>\phi_j(x_0) = 0</math> and satisfy the condition <math>U_N(x_0) = 0</math>. By writing the approximate solution <math>U_N</math> in the form (2.5.3), a sum of a homogeneous part <math>\sum c_j \phi_j(x)</math> and a nonhomogeneous part <math>\phi_0(x)</math>, we require <math>\phi_0(x)</math> to satisfy the specified essential boundary conditions while the homogeneous part vanishes at the same boundary point where the essential boundary condition is specified. This follows from</p>
+</div>
+<div data-bbox="315 823 747 927" data-label="Equation-Block">
+<math display="block">U_N(x_0) = \sum_{j=1}^N c_j \phi_j(x_0) + \phi_0(x_0)</math>
+<math display="block">u_0 = \sum_{j=1}^N c_j \phi_j(x_0) + u_0 \rightarrow \sum_{j=1}^N c_j \phi_j(x_0) = 0</math>
+</div>
+<div data-bbox="154 933 650 953" data-label="Text">
+<p>which is satisfied, for arbitrary <math>c_j</math>, by choosing <math>\phi_j(x_0) = 0</math>.</p>
+</div>

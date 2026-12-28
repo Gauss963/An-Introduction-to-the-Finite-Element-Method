@@ -1,0 +1,61 @@
+<div data-bbox="285 56 894 69" data-label="Page-Header">CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS <b>199</b></div>
+<div data-bbox="164 106 869 140" data-label="Text">
+<p>where <math>(U_1, V_1)</math> and <math>(F_{1x}, F_{1y})</math> denote the <math>x</math> and <math>y</math> components of the displacement and external forces, respectively, at the global node <math>l</math>.</p>
+</div>
+<div data-bbox="164 159 361 176" data-label="Section-Header">
+<h3>Boundary Conditions</h3>
+</div>
+<div data-bbox="164 186 625 202" data-label="Text">
+<p>The specified displacement and force degrees of freedom are</p>
+</div>
+<div data-bbox="329 214 869 231" data-label="Equation-Block">
+<math display="block">U_1 = V_1 = U_2 = V_2 = 0, \quad F_{1x} = P, \quad F_{1y} = -2P \quad (4.6.17)</math>
+</div>
+<div data-bbox="164 243 869 311" data-label="Text">
+<p>The first two boundary conditions correspond to the horizontal and vertical displacements at node 1, the next two correspond to the horizontal and vertical displacements at node 2, and the last correspond to the force boundary conditions at node 3. The unknowns are: the displacements <math>(U_3, V_3)</math> of node 3 and forces <math>(F_{1x}, F_{1y})</math> at node 1 and forces <math>(F_{2x}, F_{2y})</math> at node 2.</p>
+</div>
+<div data-bbox="164 328 363 346" data-label="Section-Header">
+<h3>Condensed Equations</h3>
+</div>
+<div data-bbox="164 355 869 389" data-label="Text">
+<p>The condensed equations for the unknown displacements <math>(U_3, V_3)</math> are obtained from the last two equations of the system, as indicated by the dotted lines in (4.6.13)</p>
+</div>
+<div data-bbox="349 397 869 441" data-label="Equation-Block">
+<math display="block">\frac{EA}{L} \begin{bmatrix} 0.3536 &amp; 0.3536 \\ 0.3536 &amp; 1.3536 \end{bmatrix} \begin{bmatrix} U_3 \\ V_3 \end{bmatrix} = \begin{bmatrix} P \\ -2P \end{bmatrix} \quad (4.6.18)</math>
+</div>
+<div data-bbox="164 450 869 482" data-label="Text">
+<p>and the condensed equations for the unknown reactions are (from the first four equations of the system)</p>
+</div>
+<div data-bbox="334 494 869 572" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} F_{1x} \\ F_{1y} \\ F_{2x} \\ F_{2y} \end{bmatrix} = \frac{EA}{L} \begin{bmatrix} -0.3536 &amp; -0.3536 \\ -0.3536 &amp; -0.3536 \\ 0.0 &amp; 0.0 \\ 0.0 &amp; -1.0 \end{bmatrix} \begin{bmatrix} U_3 \\ V_3 \end{bmatrix} \quad (4.6.19)</math>
+</div>
+<div data-bbox="164 596 529 613" data-label="Section-Header">
+<h3>Solution of the Finite Element Equations</h3>
+</div>
+<div data-bbox="164 622 520 639" data-label="Text">
+<p>Solving Eqs. (4.6.18) for <math>U_3</math> and <math>U_6</math>, we obtain</p>
+</div>
+<div data-bbox="324 647 869 682" data-label="Equation-Block">
+<math display="block">U_3 = (3 + 2\sqrt{2}) \frac{PL}{EA} = 5.828 \frac{PL}{EA}, \quad V_3 = -\frac{3PL}{EA} \quad (4.6.20)</math>
+</div>
+<div data-bbox="164 687 584 704" data-label="Text">
+<p>and the reaction forces are computed using Eq. (4.6.19)</p>
+</div>
+<div data-bbox="343 716 869 733" data-label="Equation-Block">
+<math display="block">F_{1x} = -P, \quad F_{1y} = -P, \quad F_{2x} = 0.0, \quad F_{2y} = 3P \quad (4.6.21)</math>
+</div>
+<div data-bbox="164 755 318 771" data-label="Section-Header">
+<h3>Postcomputation</h3>
+</div>
+<div data-bbox="164 781 630 798" data-label="Text">
+<p>The stress in each member can be computed from the relation</p>
+</div>
+<div data-bbox="443 807 869 843" data-label="Equation-Block">
+<math display="block">\sigma^e = -\frac{\bar{P}_1^e}{A_e} = \frac{\bar{P}_2^e}{A_e} \quad (4.6.22)</math>
+</div>
+<div data-bbox="164 851 650 871" data-label="Text">
+<p>where <math>\bar{P}_1^e</math> and <math>\bar{P}_2^e</math> can be determined from the element equations</p>
+</div>
+<div data-bbox="379 879 869 923" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} \bar{P}_1^e \\ \bar{P}_2^e \end{bmatrix} = \frac{A_e E_e}{h_e} \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} \begin{bmatrix} \bar{u}_1^e \\ \bar{u}_2^e \end{bmatrix} \quad (4.6.23)</math>
+</div>

@@ -1,0 +1,43 @@
+540 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+‘Table 9.2.1 Interpolation functions for the linear and quadratic Lagrange rectangular elements,
+quadratic serendipity element, and Hermite cubic rectangular elements.'
+Element type Interpolation functions Remarks
+Lagrange element
+Linear 41 +&0)0 + m0) Node i=1,....4
+Quadratic Wi = $801 + >) mo(t + m0) Comer node i
+vs = Sno + mot — 2) Side node i, & =0
+Wi = bed + Go) — 9?) Side node i, nj =0
+Wi =U —&)0 — 9) Interior node i
+Serendipity element
+Quadratic Wi = 41+ G9) +00 + 0 — 1) Comer node i
+wi = 40 —87)(1 +00) Side node i, & =0
+Wi =40 +H) =P) Side node é, 1; =0
+Hermite cubic element
+Nonconforming element — [L=4i—N) +1, P= 1. Ad
+Variable « 1 = KE + GPE — D+ NM —D
+Derivative (u/Ax) 914) =— BEE + HP hy — DG + PO — 2)
+Derivative (du/ay) 9142 =— KE +8 Go — Din + MP — Vd
+Derivative (92u/Axdy) — yi4a= TEE + Eo — Dan r+ mo — 1)
+Conforming element [=3G 41, f=1..,41
+Variable w 1 = G0 + DO + A+ Go + no — 8 — 0)
+Derivative (9u/ix) e141 = be (E0 +1) — Dano + D
+Derivative (@u/Ay) 9142 = tno + Dero + 1? G0 =D)
+E=(x—x)/a, 7 =() — yo)/b. GO = EK. NO= MM
+| See Fig, 9.2.10 for the coordinate system (&;, 9/) denote the natural coordinates of the ith node of the element; (xe, yp) are
+the global coordinates of the center of the element; and 2a and 2b are the sides of the rectangular element.
+of (w, @u/Ax, 8u/Ay) at each node. The node numbering system in Table 9.2.1 refers to that
+used in Fig, 9.2.10.
+9.3 NUMERICAL INTEGRATION
+9.3.1 Preliminary Comments
+An accurate representation of irregular domains (i.¢., domains with curved boundaries) can
+be accomplished by the use of refined meshes and/or irregularly shaped curvilinear elements,
+For example, a nonrectangular region cannot be represented accurately using rectangular
+elements; however, it can be represented by quadrilateral elements. Since the interpolation
+functions are easily derivable for a rectangular element and it is easier to evaluate integrals
+over rectangular geometries, we transform the finite element integral statements defined
+over quadrilaterals to a rectangle. The transformation results in complicated expressions in
+terms of the coordinates used for the rectangular element. Therefore, numerical integration
+is used to evaluate such complicated expressions. Numerical integration schemes, such as
+the Gauss-Legendre numerical integration scheme, require the integral to be evaluated on
+a specific domain or with respect to a specific coordinate system. The Gauss—Legendre
+quadrature, for example, requires the integral to be expressed over a square region 2 of

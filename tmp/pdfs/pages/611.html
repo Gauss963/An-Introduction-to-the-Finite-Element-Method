@@ -1,0 +1,47 @@
+<div data-bbox="468 39 887 53" data-label="Page-Header">CHAPTER 10: FLOWS OF VISCOUS INCOMPRESSIBLE FLUIDS 603</div>
+<div data-bbox="129 73 274 92" data-label="Section-Header">
+<h2>PROBLEMS</h2>
+</div>
+<div data-bbox="170 103 887 153" data-label="List-Group">
+<p><b>10.1</b> Consider Eqs. (10.2.1) and (10.2.2) in cylindrical coordinates <math>(r, \theta, z)</math>. For axisymmetric flows of viscous incompressible fluids (i.e., flow field is independent of <math>\theta</math> coordinate), we have</p>
+</div>
+<div data-bbox="378 162 887 197" data-label="Equation-Block">
+<math display="block">\rho \frac{\partial u}{\partial t} = \frac{1}{r} \frac{\partial}{\partial r} (r \sigma_{rr}) - \frac{\sigma_{\theta\theta}}{r} + \frac{\partial \sigma_{rz}}{\partial z} + f_r \quad (1)</math>
+</div>
+<div data-bbox="375 199 887 234" data-label="Equation-Block">
+<math display="block">\rho \frac{\partial w}{\partial t} = \frac{1}{r} \frac{\partial}{\partial r} (r \sigma_{rz}) + \frac{\partial \sigma_{zz}}{\partial z} + f_z \quad (2)</math>
+</div>
+<div data-bbox="463 235 887 270" data-label="Equation-Block">
+<math display="block">\frac{1}{r} \frac{\partial}{\partial r} (r u) + \frac{\partial w}{\partial z} = 0 \quad (3)</math>
+</div>
+<div data-bbox="213 278 264 293" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="183 299 887 356" data-label="Equation-Block">
+<math display="block">\sigma_{rr} = -P + 2\mu \frac{\partial u}{\partial r}, \quad \sigma_{\theta\theta} = -P + 2\mu \frac{u}{r}, \quad \sigma_{zz} = -P + 2\mu \frac{\partial w}{\partial z}, \quad \sigma_{rz} = \mu \left( \frac{\partial u}{\partial z} + \frac{\partial w}{\partial r} \right) \quad (4)</math>
+</div>
+<div data-bbox="213 369 887 403" data-label="Text">
+<p>Develop the semidiscrete finite element model of the equation by the pressure-velocity formulation.</p>
+</div>
+<div data-bbox="170 406 887 516" data-label="List-Group">
+<p><b>10.2</b> Develop the semidiscrete finite element model of the equations in Problem 10.1 using the penalty function formulation.</p>
+<p><b>10.3</b> Write the fully discretized finite element equations of the finite element models in Problems 10.1 and 10.2. Use the <math>\alpha</math>-family of approximation.</p>
+<p><b>10.4</b> The equations governing unsteady slow flow of viscous, incompressible fluids in the <math>(x, y)</math> plane can be expressed in terms of vorticity <math>\zeta</math> and stream function <math>\psi</math>:</p>
+</div>
+<div data-bbox="385 523 681 557" data-label="Equation-Block">
+<math display="block">\rho \frac{\partial \zeta}{\partial t} - \mu \nabla^2 \zeta = 0, \quad -2\zeta - \nabla^2 \psi = 0</math>
+</div>
+<div data-bbox="213 564 890 615" data-label="Text">
+<p>Develop the semidiscrete finite element model of the equations. Discuss the meaning of the secondary variables. Use <math>\alpha</math>-family of approximation to reduce the ordinary differential equations to algebraic equations.</p>
+</div>
+<div data-bbox="129 618 890 653" data-label="List-Group">
+<p><b>10.5–10.7</b> For the viscous flow problems given in Figs. P10.5–P10.7, give the specified primary and secondary degrees of freedom and their values.</p>
+</div>
+<div data-bbox="139 687 514 869" data-label="Figure"><img/></div>
+<div data-bbox="271 886 379 903" data-label="Caption">
+<p>Figure P10.5</p>
+</div>
+<div data-bbox="528 725 887 869" data-label="Figure"><img/></div>
+<div data-bbox="650 886 761 902" data-label="Caption">
+<p>Figure P10.6</p>
+</div>

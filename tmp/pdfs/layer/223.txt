@@ -1,0 +1,29 @@
+(CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS 211.
+4.6.5 Constraint Equations: A Direct Approach
+Here, we present an exact method by which constraint equations of the type in (4.6.32a)
+and (4.6.32) can be included in the assembled equations for the unknowns. The method
+involves expressing the global displacement degrees of freedom at the node with a constraint
+in terms of the local displacement degrees of freedom so that the boundary conditions can
+be readily imposed.
+Recall from Eqs. (4.6.2) and (4.6.32) that the displacements (i, 6), referred to the local
+coordinate system (£, $) at a point, are related to the displacements (u, v), referred to the
+global coordinates system (x, y), by
+("| -| cenit ml i = tiemdn (4.6.51a)
+a) iM —sinp cosp vy.
+and the inverse relation is given by
+(4.6.51b)
+ue=ATG,, where =| ac am
+—sinp cosp
+where the subscript “c” refers to the constrained degrees of freedom. Since we wish to
+express the global displacements at a given node in terms of the local displacements at a
+specific node, we construct the transformation of the whole (global) system as
+{7} [0] [0]
+[T]}=]| 10] [A] [0] (4.6.52)
+fo) fo) 1
+Thus, all displacement degrees of freedom that are not constrained are unaffected and
+only global displacements that are constrained are transformed to the local displacements.
+Further, note that the transformation matrix [A] is placed in [7] in such a way that only the
+constrained degrees of freedom are transformed. We have
+Al I 0 07 fA!
+ue t=|0 AT Ol} a } oaa=TTA (4.6.53)
+Ae 0 0 T] [A

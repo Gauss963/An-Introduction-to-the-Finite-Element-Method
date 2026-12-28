@@ -1,0 +1,52 @@
+<div data-bbox="536 36 876 51" data-label="Page-Header">CHAPTER 14: PRELIME TO ADVANCED TOPICS 713</div>
+<div data-bbox="117 71 876 127" data-label="Text">
+<p>equation. In the present case, <math>\psi_j</math> should be once-differentiable with respect to <math>x</math>. Consequently, the Lagrange family of interpolation functions (i.e., <math>C^0</math> approximations) are admissible.</p>
+</div>
+<div data-bbox="117 128 876 238" data-label="Text">
+<p>The only requirements on the weight function <math>w</math> are that it (a) be integrable in the sense that (14.2.3) can be evaluated and (b) belong to a linearly independent set <math>\{w_i\}_{i=1}^n</math> so that the resulting algebraic equations are solvable. The <math>i</math>th algebraic equation is obtained by replacing <math>w</math> in (14.2.3) with <math>w_i</math>. Different choices for the set <math>\{w_i\}</math> have been suggested, and the resulting models bear the names of the original scientists who suggested them. The best-known choices for <math>w_i</math> are given below.</p>
+</div>
+<div data-bbox="117 249 877 372" data-label="List-Group">
+<ol>
+<li>1. Petrov–Galerkin method: <math>w_i = \phi_i</math> and <math>\phi_i \neq \psi_i</math></li>
+<li>2. Bubnov–Galerkin method: <math>w_i = \psi_i</math></li>
+<li>3. Collocation method: <math>w_i = \delta(x - x_i)</math>, the Dirac delta function <span style="float: right;">(14.2.4)</span></li>
+<li>4. Subdomain method: <math>w_i = \delta_{ij}</math> (i.e., <math>w_i = 1</math> in the <math>i</math>th subdomain)</li>
+<li>5. Least-squares method: <math>w_i = A(\psi_i)</math>, where <math>A</math> is the operator in the differential equation <math>Au = f</math></li>
+</ol>
+</div>
+<div data-bbox="117 381 877 436" data-label="Text">
+<p>Although the least-squares method is listed as a member of weighted residual methods, it is based on the idea of minimizing the error (<math>R_e</math>) introduced in the approximation of an equation. The finite element models of (14.2.1), based on various methods, are discussed next.</p>
+</div>
+<div data-bbox="117 455 870 473" data-label="Text">
+<p><i>The Petrov–Galerkin Model.</i> Substitute (14.2.3) for <math>u</math> and <math>w = \phi_i</math> into (14.2.2) to obtain</p>
+</div>
+<div data-bbox="315 480 879 525" data-label="Equation-Block">
+<math display="block">0 = \sum_{j=1}^n K_{ij} u_j - f_i \quad \text{or} \quad [K^e]\{u^e\} = \{f^e\} \quad (14.2.5a)</math>
+</div>
+<div data-bbox="117 534 177 550" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="257 553 879 596" data-label="Equation-Block">
+<math display="block">K_{ij}^e = \int_{x_a}^{x_b} \left( a \phi_i^e \frac{d\psi_j^e}{dx} + c \phi_i^e \psi_j^e \right) dx, \quad f_i^e = \int_{x_a}^{x_b} \phi_i^e f dx \quad (14.2.5b)</math>
+</div>
+<div data-bbox="117 609 879 647" data-label="Text">
+<p><i>The Bubnov–Galerkin Model.</i> Here we substitute <math>w = \psi_i^e</math> into (14.2.3) to obtain the finite element model</p>
+</div>
+<div data-bbox="427 656 879 675" data-label="Equation-Block">
+<math display="block">[K^e]\{u^e\} = \{f^e\} \quad (14.2.6a)</math>
+</div>
+<div data-bbox="117 687 177 702" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="253 711 879 755" data-label="Equation-Block">
+<math display="block">K_{ij}^e = \int_{x_a}^{x_b} \left( a \psi_i^e \frac{d\psi_j^e}{dx} + c \psi_i^e \psi_j^e \right) dx, \quad f_i^e = \int_{x_a}^{x_b} \psi_i^e f dx \quad (14.2.6b)</math>
+</div>
+<div data-bbox="117 774 879 831" data-label="Text">
+<p><i>Collocation Model.</i> In this case, we take <math>w = \delta(x - x_i)</math>, the Dirac delta function. The collocation points <math>x_i</math> can be chosen arbitrarily, usually as the quadrature points in <math>\Omega_e = [x_a, x_b]</math>. We have</p>
+</div>
+<div data-bbox="289 834 879 875" data-label="Equation-Block">
+<math display="block">K_{ij}^e = a(x_i) \frac{d\psi_j^e}{dx}(x_i) + c(x_i) \psi_j^e(x_i), \quad f_i^e = f(x_i) \quad (14.2.7)</math>
+</div>
+<div data-bbox="117 888 879 926" data-label="Text">
+<p><i>Subdomain Model.</i> In this model the element domain <math>\Omega_e</math> is subdivided further into <math>n</math> subdomains. The weight function for the <math>i</math>th subdomain <math>\Omega_i^e</math> is unity over the subdomain</p>
+</div>

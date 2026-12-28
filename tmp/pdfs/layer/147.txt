@@ -1,0 +1,32 @@
+CHAPTER 3; SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MODELS 135
+where N is the number of elements in the mesh. Depending on the value of x, the corre-
+sponding element equation from (3.2.61) is used. The derivative of the solution is obtained
+by differentiating (3.2.61):
+= ale
+dx 4 / dx
+ah i (3.2.62)
+duN Sy der
+ra i ax
+Note that the derivative duj,/dx of the finite element approximation uj, based on
+Lagrange interpolation is discontinuous, for any order element, at the nodes connecting
+different elements because the continuity of the derivative of the finite element solution at
+the connecting nodes is not imposed. In the case of linear elements, the derivative of the
+solution is constant within each element (see Fig. 3.2.11).
+The secondary variables Q§ can be computed in two different ways. In Eq. (3.2.58),
+we determined the unknown secondary variables Q}, Qj, and Q} from the assembled
+equations of the problem in Fig. 3.2.10. Since the assembled equations often represent
+the equilibrium relations of a system, the Qf computed from them will be denoted by
+(Q7equit. The Qf can also be determined using the definitions in (3.2.6), replacing w with
+U. We shall denote Q4 computed in this way by (Qj )act. Since (Q4)acr are calculated
+using the approximate solution w{, they are not as accurate as (Q4 )equii- However, in finite
+element computer codes, (Q4)acr are calculated instead of (Q4 )equil- This is primarily due
+to computational reasons. Recall that, in arriving at the results in (3.2.58), we used part
+of the assembled coefficient matrix. In the numerical solution of simultaneous algebraic
+equations in a computer, the original assembled coefficient matrix is often modified, and
+therefore the coefficients needed for the determination of the secondary variables are not
+available, unless they are saved in an additional array. For the problem in Fig. 3.2.10, we
+(eH)
+dul
+dx
+u(x) du? Discontinuity
+Figure 3.2.11 Gradient of the finite element solution.

@@ -1,0 +1,91 @@
+<div data-bbox="172 51 557 67" data-label="Page-Header">658 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="196 105 906 138" data-label="Text">
+<p>the nine-node rectangular element. The Gauss point locations for various meshes are given below.</p>
+</div>
+<div data-bbox="377 148 712 207" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th><math>2 \times 2Q4</math></th>
+<th><math>4 \times 4Q4</math></th>
+<th><math>2 \times 2Q9</math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.125<i>a</i></td>
+<td>0.0625<i>a</i></td>
+<td>0.05283<i>a</i></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="196 229 906 280" data-label="Text">
+<p>In Table 12.5.1, F denotes full integration for all terms, and M denotes mixed integration: full integration for bending terms and reduced integration for the shear terms. The following observations can be made from the results of Table 12.5.1:</p>
+</div>
+<div data-bbox="196 298 908 477" data-label="List-Group">
+<ol>
+<li>1. The nine-node element gives virtually the same results for full (<math>3 \times 3</math> Gauss rule) and mixed (<math>3 \times 3</math> and <math>2 \times 2</math> Gauss rules for bending and shear terms, respectively) integrations. However, the results obtained using the mixed integration are closest to the exact solution.</li>
+<li>2. Full integration gives less accurate results than mixed integration, and the error increases with an increase in side-to-thickness ratio (<i>a</i>/<i>h</i>). This implies that mixed integration is essential for thin plates, especially when modeled by lower-order elements.</li>
+<li>3. Full integration results in smaller errors for quadratic elements and refined meshes than for linear elements and/or coarser meshes.</li>
+<li>4. The conforming plate finite element CPT(C) gives more accurate results when compared with the nonconforming plate element CPT(N).</li>
+</ol>
+</div>
+<div data-bbox="172 523 931 578" data-label="Text">
+<p>The next example deals with a clamped square plate under a distributed transverse load. The mixed integration rule is used in the evaluation of stiffness coefficients of the SDT model.</p>
+</div>
+<div data-bbox="196 613 328 630" data-label="Section-Header">
+<h3>Example 12.5.2</h3>
+</div>
+<div data-bbox="196 639 908 725" data-label="Text">
+<p>Consider an isotropic (<math>v = 0.3</math>) square plate under a uniform load of intensity <math>q_0</math>. We shall consider clamped boundary conditions (see Fig. 12.5.2). Note that, for the case of the conforming displacement model based on CPT, we must also specify the boundary conditions on the cross-derivative <math>\partial^2 w / \partial x \partial y</math>. Once again, we exploit the biaxial symmetry and model only a quadrant of the plate.</p>
+</div>
+<div data-bbox="196 724 908 793" data-label="Text">
+<p>The center deflection <math>\bar{w} = w(0, 0)D \times 10^2/q_0a^4</math> [where <math>D = Eh^3/12(1 - v^2)</math>] and center normal stress <math>\sigma_x = \sigma_y(A, A) \times 10/q_0</math> as obtained using uniform meshes of the two types of elements, CPT(N) and CPT(C), are presented in Table 12.5.2. In both models, the values of <i>A</i> used are given in the following table.</p>
+</div>
+<div data-bbox="302 806 804 934" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th rowspan="2">Element type</th>
+<th colspan="4">Location A</th>
+</tr>
+<tr>
+<th>1 × 1</th>
+<th>2 × 2</th>
+<th>4 × 4</th>
+<th>8 × 8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mesh for CPT &amp; SDT(L)</td>
+<td>1 × 1</td>
+<td>2 × 2</td>
+<td>4 × 4</td>
+<td>8 × 8</td>
+</tr>
+<tr>
+<td>Mesh for SDT(Q)</td>
+<td></td>
+<td>1 × 1</td>
+<td>2 × 2</td>
+<td>4 × 4</td>
+</tr>
+<tr>
+<td>CPT model</td>
+<td>0.05635<i>a</i></td>
+<td>0.02817<i>a</i></td>
+<td>0.01400<i>a</i></td>
+<td>0.03125<i>a</i></td>
+</tr>
+<tr>
+<td>SDT model</td>
+<td>linear<br/>quadratic</td>
+<td>0.25<i>a</i><br/>—</td>
+<td>0.125<i>a</i><br/>0.1057<i>a</i></td>
+<td>0.03125<i>a</i><br/>0.02642<i>a</i></td>
+</tr>
+</tbody>
+</table>
+</div>

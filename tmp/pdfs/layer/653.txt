@@ -1,0 +1,26 @@
+(CHAPTER 12; BENDING OF ELASTIC PLaTEs 647
+Yaz
+%
+Figure 12.3.1 Undeformed and deformed geometries of an edge in SDT.
+displacement field
+Wy, Zt) = U(X, 0) + 26x, yf)
+WX, ¥Z1) = Uy (x, YO) + Zhy(X, yO) (12.3.1)
+WAX, Ys 2.0) = u(x, y= why, yd)
+where (u,, uy, u;=Ww) are the displacements of a point on the midplane in the (x, y, z
+coordinate directions, and ¢, and @y are rotations of the transverse normal about the y and
+—Xx axes, respectively. Since (u,, uy) are uncoupled from (w, @, @,), we develop the
+equations governing (w, ¢,, @y).
+The bending strains associated with (12.3.1) are
+Ob: 8b:
+“ax ax
+é , a6
+xx z—~ z i
+Ey Evy
+yy os, yy ; .
+Qe b= +—)}. Wey | = 4oz + (12.3.2)
+ax y x
+exe : Wer: aa
+aw
+2ey2 oy + ae 26ey. 4 ™
+wee ct
+Note that the transverse shear strains are nonzero and ¢,,

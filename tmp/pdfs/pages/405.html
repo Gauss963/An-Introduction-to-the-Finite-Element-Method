@@ -1,0 +1,90 @@
+<div data-bbox="130 79 515 96" data-label="Page-Header">394 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="164 129 852 160" data-label="Caption">
+<p><b>Box 7.3.13</b> Input and edited output files for the cantilever beam problem of Example 7.3.7 (Timoshenko beam element).</p>
+</div>
+<div data-bbox="164 184 746 200" data-label="Caption">
+<p>Example 7.3.7: CLAMPED AND SPRING-SUPPORTED BEAM (Timoshenko)</p>
+</div>
+<div data-bbox="191 199 783 525" data-label="Table">
+<table border="1">
+<tbody>
+<tr><td>2</td><td>0</td><td>0</td><td></td><td>MODEL, NTYPE, ITEM</td></tr>
+<tr><td>1</td><td>2</td><td></td><td></td><td>IELEM, NEM</td></tr>
+<tr><td>0</td><td>1</td><td></td><td></td><td>ICONT, NPRNT</td></tr>
+<tr><td></td><td>3</td><td></td><td></td><td>NNM</td></tr>
+<tr><td>1</td><td>2</td><td>4.0</td><td></td><td>NOD(1,J), GLX(1)</td></tr>
+<tr><td></td><td>4.0E6</td><td>0.0</td><td></td><td>AX0, AX1</td><td>| Data for</td></tr>
+<tr><td></td><td>1.0E6</td><td>0.0</td><td>(L/H = 10)</td><td>BX0, BX1</td><td>| Element 1</td></tr>
+<tr><td></td><td>0.0</td><td>0.0</td><td></td><td>CX0, CX1</td><td>|</td></tr>
+<tr><td></td><td>0.0</td><td>0.0</td><td>0.0</td><td>FX0, FX1, FX2</td><td>|</td></tr>
+<tr><td>2</td><td>3</td><td>6.0</td><td></td><td>NOD(2,J), GLX(2)</td></tr>
+<tr><td></td><td>4.0E6</td><td>0.0</td><td></td><td>AX0, AX1</td><td>| Data for</td></tr>
+<tr><td></td><td>1.0E6</td><td>0.0</td><td></td><td>BX0, BX1</td><td>| Element 2</td></tr>
+<tr><td></td><td>0.0</td><td>0.0</td><td></td><td>CX0, CX1</td><td>|</td></tr>
+<tr><td></td><td>0.0</td><td>16.666667</td><td>0.0</td><td>FX0, FX1, FX2</td><td>|</td></tr>
+<tr><td>2</td><td></td><td></td><td></td><td>NSPV</td></tr>
+<tr><td>1</td><td>1</td><td>0.0</td><td></td><td>ISPV(1,J), VSPV(1)</td></tr>
+<tr><td>1</td><td>2</td><td>0.0</td><td></td><td>ISPV(2,J), VSPV(2)</td></tr>
+<tr><td>0</td><td></td><td></td><td></td><td>NSSV</td></tr>
+<tr><td>1</td><td></td><td></td><td></td><td>NNBC (with spring)</td></tr>
+<tr><td>3</td><td>1</td><td>1.0E4</td><td>0.0</td><td>INBC(1,1), INBC(1,2), VNBC(1), UREF</td></tr>
+<tr><td>0</td><td></td><td></td><td></td><td>NMPC</td></tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="280 546 650 562" data-label="Text">
+<hr/>
+<p>OUTPUT from program FEM1D by J. N. REDDY</p>
+<hr/>
+</div>
+<div data-bbox="176 577 759 593" data-label="Caption">
+<p>Example 7.3.7: CLAMPED AND SPRING-SUPPORTED BEAM (Timoshenko)</p>
+</div>
+<div data-bbox="176 607 374 624" data-label="Text">
+<p>Properties of Element = 2</p>
+</div>
+<div data-bbox="280 624 679 701" data-label="Table">
+<table border="1">
+<tbody>
+<tr><td>Element length, H</td><td></td><td>= 0.6000E+01</td></tr>
+<tr><td>AX0 = 0.4000E+07</td><td>AX1 = 0.0000E+00</td><td></td></tr>
+<tr><td>BX0 = 0.1000E+07</td><td>BX1 = 0.0000E+00</td><td></td></tr>
+<tr><td>CX0 = 0.0000E+00</td><td>CX1 = 0.0000E+00</td><td></td></tr>
+<tr><td>FX0 = 0.0000E+00</td><td>FX1 = 0.1667E+02</td><td>FX2 = 0.00</td></tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="176 717 433 733" data-label="Text">
+<p>Element coefficient matrix, {ELK}:</p>
+</div>
+<div data-bbox="214 732 733 795" data-label="Table">
+<table border="1">
+<tbody>
+<tr><td>0.66667E+06</td><td>-0.20000E+07</td><td>-0.66667E+06</td><td>-0.20000E+07</td></tr>
+<tr><td>-0.20000E+07</td><td>0.61667E+07</td><td>0.20000E+07</td><td>0.583333E+07</td></tr>
+<tr><td>-0.66667E+06</td><td>0.20000E+07</td><td>0.66667E+06</td><td>0.20000E+07</td></tr>
+<tr><td>-0.20000E+07</td><td>0.583333E+07</td><td>0.20000E+07</td><td>0.61667E+07</td></tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="176 810 397 826" data-label="Text">
+<p>Element source vector, {ELF}:</p>
+</div>
+<div data-bbox="214 825 733 841" data-label="Table">
+<table border="1">
+<tbody>
+<tr><td>0.10000E+03</td><td>0.00000E+00</td><td>0.20000E+03</td><td>0.00000E+00</td></tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="186 866 507 882" data-label="Text">
+<p>SOLUTION (values of PVs) at the NODES:</p>
+</div>
+<div data-bbox="182 896 833 928" data-label="Table">
+<table border="1">
+<tbody>
+<tr><td>0.00000E+00</td><td>0.00000E+00</td><td>0.38273E-02</td><td>-0.18473E-02</td><td>0.16727E-01</td></tr>
+<tr><td>-0.24364E-02</td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>

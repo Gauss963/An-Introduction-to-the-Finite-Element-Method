@@ -1,0 +1,45 @@
+CHAPTER 1% COMPUTER IMPLEMENTATION OF2-D PRopLEMS ~— 705,
+PROBLEMS
+Note that most of the problems may be analyzed using FEM2D. The results obtained from the program
+should be evaluated for their accuracy in the light of analytical solutions for qualitative understanding
+of the solutions of the problems. New problems can be generated from those given here by changing
+the problem data, mesh, type of element, etc. For time-dependent problems, the time step (whose
+order of magnitude is given by the critical time step) and number of time steps should be chosen such
+that the solution pattern is established or a steady state is reached. When specific material properties
+are not given, use values such that the solution can be interpreted as the nondimensional solution of
+the problem.
+General Field Problems (Chapter 8)
+13.1 Investigate the convergence of solutions to Problem 8.18 using 2 x 2,4 x 4, and 8 x 8 meshes
+of linear triangular elements, and compare the results (in graphical or tabular form) with the
+analytical solution.
+Repeat Problem 13.1 with rectangular elements.
+Repeat Problem 13.1 for the case uo(x) = I (see Problem 8.19 for the analytical solution)
+13.4. Repeat Problem 13.3 with rectangular elements.
+13.5 Investigate the convergence of the solution to Problem 8.23 using 2 x 2.4 x 4, and 8 x 8
+meshes of linear triangular elements and equivalent meshes of quadratic triangular elements.
+Answer: For a4 x 4 mesh of quadratic triangles, the values of u(x, 0.125) at nodes 11 through
+17 are 0.1145, 0.1977, 0.2829, 0.3787, 0.4880, 0.6111, and 0.7436.
+13.6 Repeat Problem 13.5 using rectangular elements. Answer: For a 4x4 mesh of quadratic
+rectangles, the values of u(x, 0.125) at nodes 11 through 17 are 0.1165, 0.1982, 0.2834,
+0.3789, 0.4884, 0.6114, and 0.7449.
+Analyze the axisymmetric problem in Problem 8.26 using 4 x 1 and 8 x | linear rectangular
+elements, and compare the solution with the exact solution. Answer: For a 8 x | mesh the
+values at r= 0, 0.005, 0.01, 0.015 and 0.02 are: Uy = 150.53, Uy = 147.05, Us = 137.59, and
+U; = 121.91. The exact values are 7, = 150.0, 7, = 146.875, 7; = 137.50, and Ty = 121.875.
+13.8 Analyze the axisymmetric problem in Problem 8.27 using 4 x 4 and 8 x 8 meshes of linear
+rectangular elements.
+13.9 Analyze Problem 8.18 for eigenvalues (take ¢= 1.0), using a 4x 4 uniform mesh of tri-
+angular elements, Calculate the critical time step for a parabolic equation. Answer! Atyy =
+2.172% 10-4,
+13.10 Analyze Problem 8.18 using a 4 x 4 mesh of triangles for transient response. Assume zero
+initial conditions, Use a = 0.5 and Ar = 0.001. Investigate the stability of the solution when
+@=0.0 and At =0.0025, The number of time steps should be such that the solution reaches
+its peak value or a steady state,
+ad
+Ee
+13.11 Analyze Problem 8.23 for transient response (take ¢= 1.0) using a 4 x 4 mesh of linear
+rectangular elements and a 2 x 2 mesh of nine-node quadratic rectangular elements. Assume
+zero initial conditions. Investigate the stability and accuracy of the Crank-Nicolson scheme
+(a =0.5) and the forward difference scheme (« = 0).
+13.12 Repeat Problem 13.11 for the axisymmetric problem in Fig. P8.27, Assume zero initial condi-
+tions.

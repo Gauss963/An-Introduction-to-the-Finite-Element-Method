@@ -1,0 +1,58 @@
+<div data-bbox="468 46 894 59" data-label="Page-Header">CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS 293</div>
+<div data-bbox="140 78 596 96" data-label="Text">
+<p><math>A</math>, <math>\rho</math>, and <math>c</math> are constants, the solution of Eq. (6.1.6) is</p>
+</div>
+<div data-bbox="333 102 894 134" data-label="Equation-Block">
+<math display="block">U(x) = C \sin \alpha x + D \cos \alpha x, \quad \alpha^2 = \frac{\rho c}{k} \quad (6.1.8)</math>
+</div>
+<div data-bbox="138 139 894 265" data-label="Text">
+<p>where <math>C</math> and <math>D</math> are constants of integration. Boundary conditions of the problem are used to find algebraic relations among <math>C</math> and <math>D</math>. The algebraic relations can be expressed in matrix form as <math>[A - \alpha[B]]\{V\} = \{0\}</math>, where <math>[A]</math> and <math>[B]</math> depend, in general, on <math>k</math>, <math>c</math>, and <math>\rho</math>, and <math>\{V\}</math> is the vector of integration constants <math>C</math> and <math>D</math>. Since <math>C</math> and <math>D</math> both cannot be zero (otherwise, we obtain the trivial solution), we require the determinant of the coefficient matrix <math>[A] - \alpha[B]</math> to be zero. This results in an algebraic eigenvalue problem whose solution yields <math>\alpha</math> (hence, <math>\lambda</math>) and <math>\{V\} = (C, D)</math>.</p>
+</div>
+<div data-bbox="138 266 894 302" data-label="Text">
+<p>To fix the ideas, consider Eq. (6.1.6) subject to the boundary conditions (e.g., a fin with specified temperature at <math>x = 0</math> and insulated at <math>x = L</math>)</p>
+</div>
+<div data-bbox="387 308 894 349" data-label="Equation-Block">
+<math display="block">U(0) = 0, \quad \left[ kA \frac{dU}{dx} \right]_{x=L} = 0 \quad (6.1.9)</math>
+</div>
+<div data-bbox="138 353 894 406" data-label="Text">
+<p>We note that nonhomogeneous boundary conditions can be converted to homogeneous boundary conditions by a change of variables. Using the above boundary conditions in (6.1.8), we obtain</p>
+</div>
+<div data-bbox="307 416 718 434" data-label="Equation-Block">
+<math display="block">0 = C \cdot 0 + D \cdot 1, \quad 0 = \alpha (C \cos \alpha L - D \sin \alpha L)</math>
+</div>
+<div data-bbox="138 446 160 461" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="296 465 894 504" data-label="Equation-Block">
+<math display="block">\left( \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix} - \alpha \begin{bmatrix} 0 &amp; 0 \\ \cos \alpha L &amp; -\sin \alpha L \end{bmatrix} \right) \left\{ C \right\} = \begin{bmatrix} 0 \\ 0 \end{bmatrix} \quad (6.1.10)</math>
+</div>
+<div data-bbox="138 509 894 545" data-label="Text">
+<p>For nontrivial solution (i.e., not both <math>C</math> and <math>D</math> are equal to zero), we set the determinant of the coefficient matrix in (6.1.10) to zero and obtain (since <math>\alpha</math> cannot be zero)</p>
+</div>
+<div data-bbox="360 551 662 586" data-label="Equation-Block">
+<math display="block">\cos \alpha L = 0 \rightarrow \alpha_n L = \frac{(2n-1)\pi}{2}</math>
+</div>
+<div data-bbox="138 590 894 626" data-label="Text">
+<p>Hence, the homogeneous solution becomes [note that the constant <math>K</math> of Eq. (6.1.7) is absorbed into <math>C_n</math>]</p>
+</div>
+<div data-bbox="196 632 894 676" data-label="Equation-Block">
+<math display="block">u^h(x, t) = \sum_{n=1}^{\infty} C_n e^{-\lambda_n t} \sin \alpha_n x, \quad \lambda_n = \alpha_n^2 \left( \frac{k}{\rho c} \right), \quad \alpha_n = \frac{(2n-1)\pi}{2L} \quad (6.1.11)</math>
+</div>
+<div data-bbox="136 683 892 702" data-label="Text">
+<p>The constants <math>C_n</math> are determined using the initial condition of the problem, <math>u(x, 0) = u_0(x)</math>:</p>
+</div>
+<div data-bbox="365 708 657 751" data-label="Equation-Block">
+<math display="block">u^h(x, 0) = \sum_{n=1}^{\infty} C_n \sin \alpha_n x = u_0(x)</math>
+</div>
+<div data-bbox="136 757 892 793" data-label="Text">
+<p>Multiplying both sides with <math>\sin \alpha_m x</math>, integrating over the interval <math>(0, L)</math>, and making use of the orthogonality condition</p>
+</div>
+<div data-bbox="336 801 894 852" data-label="Equation-Block">
+<math display="block">\int_0^L \sin \alpha_n x \sin \alpha_m x \, dx = \begin{cases} 0, &amp; \text{if } m \neq n \\ \frac{L}{2}, &amp; \text{if } m = n \end{cases} \quad (6.1.12)</math>
+</div>
+<div data-bbox="136 857 221 873" data-label="Text">
+<p>we obtain</p>
+</div>
+<div data-bbox="384 877 894 918" data-label="Equation-Block">
+<math display="block">C_n = \frac{2}{L} \int_0^L u_0(x) \sin \alpha_n x \, dx \quad (6.1.13)</math>
+</div>

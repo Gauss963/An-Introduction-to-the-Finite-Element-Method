@@ -1,0 +1,43 @@
+616) aNuNtRODUCTION TO THE FINITE PLEMENT METHOD
+The strains are
+e=Du=DVA=BA,. o=CBA (11.4.3)
+where D is defined earlier in Bq. (11.2.146) and B is a 3 x 2n matrix
+aw dy é
+oh o WR 9 1. ate 0
+ax ax Ox
+avn dye avn
+=pw=-|0 “ 6 = 9
+B=DwW ay ay ay (11.4.4)
+av, OW, OW. On an OWn
+dy ax ay ax ay ax
+Substituting Eq. (11.4.1) for w, and w,, setting w;) = yy; and w2=y; [to obtain the
+ith algebraic equation associated with each of the weak statements in Eqs. (11.3.8a) and
+(11.3.85)], and writing the resulting algebraic equations in matrix form, we obtain
+M1 11] fed] PIR KV] fw) fury
+[i In| vir fo a I x] Fesf [weap A?
+where
+Mj; = | php; dx dy
+2,
+I OW). Oth aWy
+i= ff n(n eae Me wee ax dy
+Ox a. dy day
+KR - rel =f h (cn Yn Oy ont ay; oH) dvity fates
+2. x
+‘ax ay dy a
+, ayia aw
+Kea Wel cag tt SHE ep TEBE ety
+it = fs ax Ox ay ay
+F =f fbi fe dx dy +f hit ds,
+-[ Ii fy dxdy+ hyfity ds
+Dy wT.
+The body forces f, and f, are measured per unit area where the coefficient matrix in®),
+for example, corresponds to the coefficient of uy (second variable) in the first equation, i.e.,
+the first superscript corresponds to the equation number and the second one to the variable
+number.
+To obtain the vector form of the finite element model, we substitute (11.4.1b) into the
+virtual work statement (11.3.4)
+=f h(SA)" (B'CBA} + pW WA) dx — [ noaytw'tax— f h(SA)'W"t ds
+Qe FQ. Te
+= (6A)" (K°A® + MAS — FF — Q*) (11.4.7)
+Since the aboye equation holds for any arbitrary variations 5A, it follows (from the funda-
+mental lemma of variational calculus) that the coefficient of 5A in the expression (11.4.7)

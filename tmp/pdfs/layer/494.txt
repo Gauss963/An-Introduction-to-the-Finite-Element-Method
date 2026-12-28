@@ -1,0 +1,4 @@
+AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+484
+This completes the section on fluid mechanics problems that are cast in terms of a single
+dependent unknown, such as the stream function or velocity potential. We return to fluid

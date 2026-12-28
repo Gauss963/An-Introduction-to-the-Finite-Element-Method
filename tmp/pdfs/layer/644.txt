@@ -1,0 +1,15 @@
+638 aN INTRODUCTION To THE FINTTE ELEMENT METHOD
+y
+fa)
+(b)
+Figure 12.2.1 (a) Undeformed and deformed geometries of an edge in CPT. (b) Bending moments
+and shear forces on a plate element.
+12.2.2 Virtual Work Statement
+The principle of virtual displacements (12.1.2) applied to a plate finite element occupying
+a volume V, and whose midplane is , takes the form [Reddy (1999, 2002)]
+o=[ 2 (dw Fw 4 ode aw BBS aw
+“hdl? Vax anae t ay ane) +O op
++ Sésx Ory +5205, +2800 dV
+dow
+-[ gdw dx dy -4 (-H ae + v,aw) ds (12.2.4)
+2, T mn

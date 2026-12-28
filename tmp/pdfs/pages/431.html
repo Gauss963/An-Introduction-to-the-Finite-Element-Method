@@ -1,0 +1,53 @@
+<div data-bbox="450 41 893 54" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 421</div>
+<div data-bbox="162 92 707 109" data-label="Text">
+<p>Evaluating this polynomial at nodes 1, 2, and 3, we obtain the equations</p>
+</div>
+<div data-bbox="303 116 726 170" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} u_1 \\ u_2 \\ u_3 \end{bmatrix} = \begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 1 &amp; 5 &amp; 3 \\ 1 &amp; 3 &amp; 4 \end{bmatrix} \begin{bmatrix} c_1 \\ c_2 \\ c_3 \end{bmatrix}, \quad \begin{bmatrix} c_1 \\ c_2 \\ c_3 \end{bmatrix} = [A]^{-1} \begin{bmatrix} u_1 \\ u_2 \\ u_3 \end{bmatrix}</math>
+</div>
+<div data-bbox="162 178 213 193" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="329 201 696 257" data-label="Equation-Block">
+<math display="block">[A]^{-1} = \begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 1 &amp; 5 &amp; 3 \\ 1 &amp; 3 &amp; 4 \end{bmatrix}^{-1} = \frac{1}{7} \begin{bmatrix} 11 &amp; -5 &amp; 1 \\ -1 &amp; 3 &amp; -2 \\ -2 &amp; -1 &amp; 3 \end{bmatrix}</math>
+</div>
+<div data-bbox="162 265 540 281" data-label="Text">
+<p>Substituting the last expression into <math>u_h</math>, we obtain</p>
+</div>
+<div data-bbox="158 290 864 400" data-label="Equation-Block">
+<math display="block">\begin{aligned} u_h(x, y) &amp;= \{1 - x - y\} [A]^{-1} \begin{bmatrix} u_1 \\ u_2 \\ u_3 \end{bmatrix} = \frac{1}{7} (11 - x - 2y, -5 + 3x - y, 1 - 2x + 3y) \begin{bmatrix} u_1 \\ u_2 \\ u_3 \end{bmatrix} \\ &amp;\equiv \{\psi_1^c, \psi_2^c, \psi_3^c\} \begin{bmatrix} u_1 \\ u_2 \\ u_3 \end{bmatrix} = \sum_{i=1}^3 \psi_i^c u_i^c \end{aligned}</math>
+</div>
+<div data-bbox="162 408 212 423" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="230 430 795 463" data-label="Equation-Block">
+<math display="block">\psi_1^c = \frac{1}{7}(11 - x - 2y), \quad \psi_2^c = \frac{1}{7}(-5 + 3x - y), \quad \psi_3^c = \frac{1}{7}(1 - 2x + 3y)</math>
+</div>
+<div data-bbox="192 471 568 487" data-label="Text">
+<p>Alternatively, from definitions (8.2.24b), we have</p>
+</div>
+<div data-bbox="208 500 817 589" data-label="Equation-Block">
+<math display="block">\begin{aligned} \alpha_1 &amp;= 5 \times 4 - 3 \times 3 = 11, &amp; \alpha_2 &amp;= 3 \times 1 - 2 \times 4 = -5, &amp; \alpha_3 &amp;= 2 \times 3 - 5 \times 1 = 1 \\ \beta_1 &amp;= 3 - 4 = -1, &amp; \beta_2 &amp;= 4 - 1 = 3, &amp; \beta_3 &amp;= 1 - 3 = -2 \\ \gamma_1 &amp;= -(5 - 3) = -2, &amp; \gamma_2 &amp;= -(3 - 2) = -1, &amp; \gamma_3 &amp;= -(2 - 5) = 3 \\ &amp; 2A = \alpha_1 + \alpha_2 + \alpha_3 = 7 \end{aligned}</math>
+</div>
+<div data-bbox="162 601 397 617" data-label="Text">
+<p>The interpolation functions are</p>
+</div>
+<div data-bbox="230 626 795 659" data-label="Equation-Block">
+<math display="block">\psi_1^c = \frac{1}{7}(11 - x - 2y), \quad \psi_2^c = \frac{1}{7}(-5 + 3x - y), \quad \psi_3^c = \frac{1}{7}(1 - 2x + 3y)</math>
+</div>
+<div data-bbox="162 667 498 683" data-label="Text">
+<p>which are the same as those obtained earlier.</p>
+<hr/>
+</div>
+<div data-bbox="135 756 395 773" data-label="Section-Header">
+<h2>Linear Rectangular Element</h2>
+</div>
+<div data-bbox="135 784 473 801" data-label="Text">
+<p>Next, consider the complete polynomial</p>
+</div>
+<div data-bbox="366 810 893 830" data-label="Equation-Block">
+<math display="block">u_h^c(x, y) = c_1^c + c_2^c x + c_3^c y + c_4^c xy \quad (8.2.27)</math>
+</div>
+<div data-bbox="135 838 893 893" data-label="Text">
+<p>which contains four linearly independent terms and is linear in <math>x</math> and <math>y</math>, with a bilinear term in <math>x</math> and <math>y</math>. This polynomial requires an element with four nodes. There are two possible geometric shapes: a triangle with the fourth node at the center (or centroid) of the triangle or</p>
+</div>

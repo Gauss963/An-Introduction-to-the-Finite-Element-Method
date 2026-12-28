@@ -1,0 +1,37 @@
+<div data-bbox="475 40 892 54" data-label="Page-Header">CHAPTER 10: FLOWS OF VISCOUS INCOMPRESSIBLE FLUIDS 581</div>
+<div data-bbox="137 74 892 112" data-label="Text">
+<p>The problem described by weak forms (10.3.5)–(10.3.7) can be restated as a variational problem of finding <math>(v_x, v_y, P)</math> such that</p>
+</div>
+<div data-bbox="340 120 892 166" data-label="Equation-Block">
+<math display="block">\begin{aligned} B_t(\mathbf{w}, \mathbf{v}) + B_v(\mathbf{w}, \mathbf{v}) - \bar{B}_p(\mathbf{w}, P) &amp;= l(\mathbf{w}) \\ -B_p(w_3, \mathbf{v}) &amp;= 0 \end{aligned} \quad (10.3.8)</math>
+</div>
+<div data-bbox="137 176 713 194" data-label="Text">
+<p>holds for all <math>(w_1, w_2, w_3)</math> and <math>t &gt; 0</math>. Here, we have used the notation</p>
+</div>
+<div data-bbox="287 203 892 243" data-label="Equation-Block">
+<math display="block">\mathbf{w} = \begin{bmatrix} w_1 \\ w_2 \end{bmatrix}, \quad \mathbf{v} = \begin{bmatrix} v_x \\ v_y \end{bmatrix}, \quad \mathbf{f} = \begin{bmatrix} f_x \\ f_y \end{bmatrix}, \quad \mathbf{t} = \begin{bmatrix} t_x \\ t_y \end{bmatrix} \quad (10.3.9)</math>
+</div>
+<div data-bbox="137 253 892 310" data-label="Text">
+<p>Since <math>w_i</math> are linearly independent of each other, the sum of the three equations in (10.3.5)–(10.3.7) is the same as the three individual equations. Thus, the bilinear forms <math>B_t(\mathbf{w}, \mathbf{v})</math>, <math>B_v(\mathbf{w}, \mathbf{v})</math>, <math>\bar{B}_p(\mathbf{w}, P)</math>, and <math>B_p(w_3, \mathbf{v})</math>, and the linear form <math>l(\mathbf{w})</math> are defined by</p>
+</div>
+<div data-bbox="354 319 892 540" data-label="Equation-Block">
+<math display="block">\begin{aligned} B_t(\mathbf{w}, \mathbf{v}) &amp;= \int_{\Omega_x} \rho \mathbf{w}^T \dot{\mathbf{v}} \, d\mathbf{x} \\ B_v(\mathbf{w}, \mathbf{v}) &amp;= \int_{\Omega_x} (\mathbf{D}\mathbf{w})^T \mathbf{C} (\mathbf{D}\mathbf{v}) \, d\mathbf{x} \\ \bar{B}_p(\mathbf{w}, P) &amp;= \int_{\Omega_x} (\mathbf{D}_1^T \mathbf{w})^T P \, d\mathbf{x} \\ B_p(w_3, \mathbf{v}) &amp;= \int_{\Omega_x} (w_3)^T (\mathbf{D}_1^T \mathbf{v}) \, d\mathbf{x} \\ l(\mathbf{w}) &amp;= \int_{\Omega_x} \mathbf{w}^T \mathbf{f} \, d\mathbf{x} + \oint_{\Gamma_x} \mathbf{w}^T \mathbf{t} \, ds \end{aligned} \quad (10.3.10a)</math>
+</div>
+<div data-bbox="139 548 194 563" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="214 570 892 687" data-label="Equation-Block">
+<math display="block">\mathbf{D} = \begin{bmatrix} \frac{\partial}{\partial x} &amp; 0 \\ 0 &amp; \frac{\partial}{\partial y} \\ \frac{\partial}{\partial y} &amp; \frac{\partial}{\partial x} \end{bmatrix}, \quad \mathbf{D}_1 = \begin{bmatrix} \frac{\partial}{\partial x} \\ \frac{\partial}{\partial y} \end{bmatrix}, \quad \mathbf{C} = \mu \begin{bmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix} \quad (10.3.10b)</math>
+</div>
+<div data-bbox="139 694 894 750" data-label="Text">
+<p>The transpose of a scalar (or <math>1 \times 1</math> matrix) used in the Eq. (10.3.10a) may look a bit strange at the moment, but it is necessary to obtain the correct form of the finite element model, as will be seen shortly.</p>
+</div>
+<div data-bbox="139 778 400 795" data-label="Section-Header">
+<h3>10.3.2 Finite Element Model</h3>
+</div>
+<div data-bbox="139 806 895 899" data-label="Text">
+<p>An examination of the weak form reveals that <math>v_x</math> and <math>v_y</math> are the primary variables that should be made continuous at interelement boundaries, while <math>P</math> is a nodal variable that need not be made continuous across the interelement boundaries. Therefore, the Lagrange family of finite elements can be used for <math>(v_x, v_y, P)</math>. The weak form shows that the minimum continuity requirements on <math>(v_x, v_y, P)</math> are:</p>
+</div>
+<div data-bbox="350 908 686 926" data-label="Equation-Block">
+<math display="block">(v_x, v_y) \text{ linear in } x \text{ and } y, \quad P \text{ constant}</math>
+</div>

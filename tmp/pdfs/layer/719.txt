@@ -1,0 +1,38 @@
+CHAPTER 14: PRELUDE TO ApyANCED TorIcs. 713
+equation. In the present case, y; should be once-differentiable with respect to x. Con-
+sequently, the Lagrange family of interpolation functions (i.e., C° approximations) are
+admissible.
+The only requirements on the weight function w are that it (a) be integrable in the sense
+that (14.2.3) can be evaluated and (b) belong to a linearly independent set {w;}/_, so that
+the resulting algebraic equations are solvable. The ith algebraic equation is obtained by
+replacing w in (14.2.3) with w;. Different choices for the set {w;} have been suggested,
+and the resulting models bear the names of the original scientists who suggested them. The
+best-known choices for w; are given below.
+1. Petrov-Galerkin method: w; = and @ 4 vj
+2. Bubnov—Galerkin method: w; = Wj
+3. Collocation method: w; = 8(x —x;), the Dirac delta function (14.2.4)
+4, Subdomain method: w; = 4); (i.e., w; = | in the ith subdomain)
+5. Least-squares method: w; = A(¥;), where A is the operator in the differential equation
+Au= f
+Although the least-squares method is listed as a member of weighted residual methods, it is
+based on the idea of minimizing the error (R.) introduced in the approximation of an equa-
+tion. The finite element models of (14.2.1), based on various methods, are discussed next.
+The Petrov-Galerkin Model. Substitute (14.2.3) for u and w = gj into (14.2.2) to obtain
+0= >> Kijujy— for Ku = U9 (14.2.5a)
+j=l
+where
+[ pe f dx (14.2.5b)
+The Bubnov—Galerkin Model. Here we substitute w = yf into (14.2.3) to obtain the finite
+element model
+[Ki = (79 (14.2.6a)
+where
+Xb d Xs
+Ke= f (ov + vis) dx, fi =[ wie fdx (14.2.6)
+dx, ax whe
+Collocation Model. In this case, we take w = 5(x —.x;), the Dirac delta function. The
+collocation points x; can be chosen arbitrarily, usually as the quadrature points in Q. =
+[Xo xp]. We have
+ayy é if
+Ki, Faa)—| Oa) Fewer), ff = fou) (14.2.7)
+Subdomain Model. In this model the element domain Q, is subdivided further into n
+subdomains. The weight function for the ith subdomain Q° is unity over the subdomain

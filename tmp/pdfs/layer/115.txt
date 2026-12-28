@@ -1,0 +1,32 @@
+Chapter 3
+SECOND-ORDER
+DIFFERENTIAL EQUATIONS
+IN ONE DIMENSION: FINITE
+ELEMENT MODELS
+3.1 BACKGROUND
+The traditional variational methods (e.g.. the Ritz, Galerkin, and least-squares) described
+in Chapter 2 cease to be effective because of a serious shortcoming, namely, the diffi-
+culty in constructing the approximation functions. The approximation functions, apart from
+satisfying continuity, linear independence, completeness, and essential boundary condi-
+tions, are arbitrary; the selection becomes even more difficult when the given domain is
+geometrically complex. Since the quality of the approximation is directly affected by the
+choice of the approximation functions, it is discomforting to know that there exists no sys-
+tematic procedure to construct them. Because of this shortcoming, despite the simplicity
+in obtaining approximate solutions, the traditional yariational methods of approximation
+were never regarded as competitive computationally when compared with traditional finite
+difference schemes. The finite element method overcomes the shortcomings of the tradi-
+tional variational methods by providing a systematic way of constructing the approximation
+functions.
+Ideally speaking, an effective computational method should haye the following
+features:
+1, It should have a sound mathematical as well as physical basis (i.e., yield convergent
+solutions and be applicable to practical problems).
+2. It should not have limitations with regard to the geometry, the phy:
+the domain, or the nature of the “loading.”
+3. The formulative procedure should be independent of the shape of the domain and the
+specific form of the boundary conditions.
+ical composition of
+4. It should be flexible enough to allow different degrees of approximation without refor-
+mulating the entire problem.
+5. It should involve a systematic procedure that can be automated for use on digital
+computers.

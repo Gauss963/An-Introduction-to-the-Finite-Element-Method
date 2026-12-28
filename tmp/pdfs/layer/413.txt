@@ -1,0 +1,40 @@
+402 an INTRODUCTION TO THE FINITE ELEMENT METHOD
+7.1 Evaluate the integrals in Example 7.1.1 using the Newton—Cotes formula and Gauss—
+Legendre quadrature when yj are the quadratic interpolation functions
+he (-=*) (1-22=*)=-ha-o
+-) (1-2 )=0-8)
+|
+=e +8)
+7.2, Use Newton—Cotes integration formula to evaluate
+sf 2 Nb
+ku= f (4) dx, Gu=f (di ax
+where @ are the Hermite cubic interpolation functions [see Eqs. (5.2.12), (5.2.13a), and
+(5.2.136)]. Answer: r=2: Ky) = 12/h° (exact), Gy, =0.398148h.
+7.3 Use Gauss-Legendre quadrature to evaluate the integrals of Problem 7.2 for the case in
+which the interpolation functions @; are the fifth-order Hermite polynomials of Problem
+5.4. Answer: Ki, = 2h, Gy = {SA (exact).
+7.4 Repeat Problem 7.3 for the case in which the interpolation functions ¢; are the fifth-order
+Hermite polynomials of Problem 5.5. Answer: Ky, = 323, Gui = ae (exact).
+Section 7.2
+Computer Exercises (use FEM1D)
+7.5 Solve the problem
+dT av
+EY as pet ear — rey) =
+( T) Ov, [« a+r ~T, ]
+veh
+using two and four linear elements. Compare the results with the exact solution, Use the
+following data: L = 0.02 m, k =20 W/(m -°C), go = 10° Wim", Qo = 10? W, Tx. =50°C,
+f = 500 Wim °C).
+7.6 Solve Problem 7.5 using two quadratic elements.
+7.7 Solve the heat transfer problem in Example 4.3.3 (Set 1), using (a) four linear elements
+and (b) two quadratic elements (see Table 4.3.1).
+7.8 Solve the axisymmetric problem in Example 4.3.4 using four quadratic elements and
+compare the solution with that obtained using eight linear elements and the exact solution
+of Table 4.3.2.
+Solve the one-dimensional flow problem of Example 4.4.1 (Set 1), for dP /dx = —24,
+using eight linear elements (see Figure 4.4.1), Compare the finite element results with the
+exact solution (4.4.20).
+7:
+&
+7.10 Solve the Couette flow problem in Example 4.4.1 (Set 2) using four quadratic elements,
+Compare the finite element solution with the exact solution.

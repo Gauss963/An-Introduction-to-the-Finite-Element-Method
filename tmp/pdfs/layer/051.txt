@@ -1,0 +1,48 @@
+(CHAPTER 2; MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS — 39.
+boundary [see Fig. 2.2.3(b)]. The direction cosines ny and ny of the unit vector A can be
+written as
+ny =cos(e, A) =e, A, ty =C08(y. A) =8, (2.2.29)
+where cos(x, fi), for example, is the cosine of the angle between the positive x direction
+and the unit vector A.
+The following identities, which can be derived using the gradient and divergence
+theorems, will be useful in the sequel. Let w and G be scalar functions defined in a
+two-dimensional domain Q. Then
+[ow dxdy =-fome dxdy+ | fiwGds (2.2.30a)
+2 2 r
+and
+oi IG
+-[f (VG) w dxdy= [ Vw -VG dxdy — $ — w ds (2.2.30b)
+Q a pr On
+where 0/4” denotes the normal derivative operator,
+a a a
+=A Van tay
+an ay
+The following component form of (2.2.30a), with an appropriate change of variables,
+is useful in the sequel:
+5G
+{ 2 diye ~fe Y Gdxdy + ¢ nw G ds (2.2.32a)
+JQ Ox
+aG w
+w— axrdy =— | “ Gadxay +f nywGds (2.2.32)
+a oy a Oy r
+Equations (2.2.32a) and (2.2.32b) can easily be established by means of (2.2.27b).
+2.2.4 Linear and Bilinear Functionals
+Consider the integral expression of the form
+i du
+T(u) =f F(x,uw)dx, u=u(x), ul = er (2.2.33)
+where the integrand F(x, u, u’) is a given function of the coordinate x (independent vari-
+able), dependent variable u, and its derivative du/dx. For a given real function «=u(x),
+7 (u) is a real number. Therefore, / can be viewed as an operator that transforms functions
+u(x) into real numbers, and such operators are called functionals. We shall use the term
+“functional” to describe functions defined by integrals whose arguments themselves are
+functions. Thus, loosely speaking, a functional is a “function of functions.” A formal defi-
+nition from functional analysis is that a functional is an operator / mapping functions u from
+a linear vector space into real number field. The following integrals qualify as functionals:
+°
+Tu) =| (roo +409) dx + Pu(a)
+a
+Tu, v) = f
+AQ
+du dv t
+P(e) — + ats syu) dxdy + i Quds (2.2.34)
+x Jt

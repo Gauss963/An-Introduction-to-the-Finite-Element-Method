@@ -1,0 +1,31 @@
+<div data-bbox="117 65 501 81" data-label="Page-Header">266 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="117 102 873 141" data-label="Text">
+<p>Substitution of (5.3.8) for <math>w</math> and <math>\Psi</math>, and <math>v_1 = \psi_i^{(1)}</math> and <math>v_2 = \psi_i^{(2)}</math> into the weak forms (5.3.5), we obtain the following finite element equations of the Timoshenko beam element:</p>
+</div>
+<div data-bbox="263 153 873 254" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 &amp;= \sum_{j=1}^m K_{ij}^{11} w_j + \sum_{j=1}^n K_{ij}^{12} s_j - F_i^1 \quad (i = 1, 2, \dots, m) \\ 0 &amp;= \sum_{j=1}^m K_{ij}^{21} w_j + \sum_{j=1}^n K_{ij}^{22} s_j - F_i^2 \quad (i = 1, 2, \dots, n) \end{aligned} \quad (5.3.14)</math>
+</div>
+<div data-bbox="117 268 173 283" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="227 293 873 489" data-label="Equation-Block">
+<math display="block">\begin{aligned} K_{ij}^{11} &amp;= \int_{x_a}^{x_b} \left( GAK_s \frac{d\psi_i^{(1)}}{dx} \frac{d\psi_j^{(1)}}{dx} + c_j \psi_i^{(1)} \psi_j^{(1)} \right) dx \\ K_{ij}^{12} &amp;= \int_{x_a}^{x_b} GAK_s \frac{d\psi_i^{(1)}}{dx} \psi_j^{(2)} dx = K_{ji}^{21} \quad (\text{i.e., } [K^{21}] = [K^{12}]^T) \\ K_{ij}^{22} &amp;= \int_{x_a}^{x_b} \left( EI \frac{d\psi_i^{(2)}}{dx} \frac{d\psi_j^{(2)}}{dx} + GAK_s \psi_i^{(2)} \psi_j^{(2)} \right) dx \\ F_i^1 &amp;= \int_{x_a}^{x_b} q \psi_i^{(1)} dx + Q_{2i-1}, \quad F_i^2 = Q_{2i} \end{aligned} \quad (5.3.15)</math>
+</div>
+<div data-bbox="117 500 873 535" data-label="Text">
+<p>In the interest of clarity, the element label <math>e</math> on the quantities is omitted. Equations (5.3.14) can be written in matrix form as</p>
+</div>
+<div data-bbox="332 544 873 593" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} [K^{11}] &amp; [K^{12}] \\ [K^{21}] &amp; [K^{22}] \end{bmatrix} \left\{ \begin{bmatrix} \{w\} \\ \{s\} \end{bmatrix} \right\} = \left\{ \begin{bmatrix} \{F^1\} \\ \{F^2\} \end{bmatrix} \right\} \quad (5.3.16)</math>
+</div>
+<div data-bbox="117 604 873 658" data-label="Text">
+<p>The finite element model in (5.3.16) with the coefficients given in (5.3.15) is the most general displacement finite element model of the Timoshenko beam theory. It can be used to obtain a number of special finite element models, as discussed next.</p>
+</div>
+<div data-bbox="117 700 479 717" data-label="Section-Header">
+<h3>5.3.4 Consistent Interpolation Elements</h3>
+</div>
+<div data-bbox="117 728 876 854" data-label="Text">
+<p>The first consistent interpolation element (CIE) that we will consider is the one in which quadratic interpolation is used for <math>w</math> and linear interpolation for <math>\Psi</math> so that <math>dw/dx</math> and <math>\Psi</math> are of the same order polynomial (and hence, no shear locking occurs). That is, we select <math>\psi_i^{(1)}</math> to be quadratic polynomials and <math>\psi_i^{(2)}</math> to be linear polynomials. For this choice of interpolation, <math>[K^{11}]</math> is <math>3 \times 3</math>, <math>[K^{12}]</math> is <math>3 \times 2</math>, and <math>[K^{22}]</math> is <math>2 \times 2</math>. The explicit forms of the matrices, when <math>EI</math> and <math>GAK_s</math> are constant, are (note that some of the matrix coefficients are readily available from Chapter 3)</p>
+</div>
+<div data-bbox="217 866 770 935" data-label="Equation-Block">
+<math display="block">[K^{11}] = \frac{G_e A_e K_s}{3h_e} \begin{bmatrix} 7 &amp; -8 &amp; 1 \\ -8 &amp; 16 &amp; -8 \\ 1 &amp; -8 &amp; 7 \end{bmatrix} + \frac{c_j^e h_e}{30} \begin{bmatrix} 4 &amp; 2 &amp; -1 \\ 2 &amp; 16 &amp; 2 \\ -1 &amp; 2 &amp; 4 \end{bmatrix}</math>
+</div>

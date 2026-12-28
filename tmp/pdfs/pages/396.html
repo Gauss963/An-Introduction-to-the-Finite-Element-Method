@@ -1,0 +1,138 @@
+<div data-bbox="577 35 894 48" data-label="Page-Header">CHAPTER 7: COMPUTER IMPLEMENTATION 385</div>
+<div data-bbox="165 87 870 120" data-label="Text">
+<p>where <math>E_1</math> is the modulus along the radial direction and <math>E_2</math> is the modulus in the circumferential direction. This information is supplied to the program through the following variables:</p>
+</div>
+<div data-bbox="234 127 801 144" data-label="Equation-Block">
+<math display="block">AX0(= E_1) = 1.0, AX1(= E_2) = 1.0, BX0(= v_{12}) = 0.3, BX1(= H) = 1.0</math>
+</div>
+<div data-bbox="297 152 737 168" data-label="Equation-Block">
+<math display="block">CX0 = 0.0, CX1 = 0.0, FX0 = 0.0, FX1 = 1.0, FX2 = 0.0</math>
+</div>
+<div data-bbox="165 182 384 197" data-label="Text">
+<p>The boundary conditions are</p>
+</div>
+<div data-bbox="220 205 814 224" data-label="Equation-Block">
+<math display="block">u(0) = 0 \text{ (by symmetry), } Q_1^\dagger = -(r\sigma, )_0 = 0 \text{ at } r = R_0 \text{ (stress-free condition)}</math>
+</div>
+<div data-bbox="165 232 870 265" data-label="Text">
+<p>Since the secondary variable is homogeneous, there is no need to include it in the data (NSSV=0). We have <math>NSPV = 1</math>, <math>NNBC = 0</math>, and <math>NMPC = 0</math> with</p>
+</div>
+<div data-bbox="333 270 702 286" data-label="Equation-Block">
+<math display="block">ISPV(1, 1) = 1, ISPV(1, 2) = 1, VSPV(1) = 0.0</math>
+</div>
+<div data-bbox="165 292 870 325" data-label="Text">
+<p>The input data and modified output for this problem are presented in Boxes 7.3.9 and 7.3.10, respectively.</p>
+</div>
+<div data-bbox="257 333 777 349" data-label="Text">
+<p><b>Box 7.3.9</b> Input data for the rotating disk problem of Example 7.3.5.</p>
+</div>
+<div data-bbox="280 359 757 593" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th colspan="2">Example 7.3.5: Deformation of a circular disk (2 quadratic elements)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 1 0</td>
+<td>MODEL, NTYPE, ITEM</td>
+</tr>
+<tr>
+<td>2 2</td>
+<td>IELEM, NEM</td>
+</tr>
+<tr>
+<td>1 1</td>
+<td>ICONT, NPRNT</td>
+</tr>
+<tr>
+<td>0.0 0.50</td>
+<td>DX(I)</td>
+</tr>
+<tr>
+<td>1.0 1.0</td>
+<td>AX0, AX1</td>
+</tr>
+<tr>
+<td>0.3 1.0</td>
+<td>BX0, BX1</td>
+</tr>
+<tr>
+<td>0.0 0.0</td>
+<td>CX0, CX1</td>
+</tr>
+<tr>
+<td>0.0 1.0</td>
+<td>FX0, FX1, FX2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>NSPV</td>
+</tr>
+<tr>
+<td>1 1 0.0</td>
+<td>ISPV(1,1), ISPV(1, 2), VSPV(1)</td>
+</tr>
+<tr>
+<td>0</td>
+<td>NSSV</td>
+</tr>
+<tr>
+<td>0</td>
+<td>NNBC</td>
+</tr>
+<tr>
+<td>0</td>
+<td>NMPC</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="264 615 770 631" data-label="Text">
+<p><b>Box 7.3.10</b> Output for the rotating disk problem of Example 7.3.5.</p>
+</div>
+<div data-bbox="267 643 775 907" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th colspan="2">OUTPUT from program FEM1D by J.N. REDDY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2">Example 7.3.5: Deformation of a circular disk (2 quadratic elements)</td>
+</tr>
+<tr>
+<td colspan="2">*** ANALYSIS OF MODEL 1, AND TYPE 1 PROBLEM ***</td>
+</tr>
+<tr>
+<td colspan="2">MODEL=1, NTYPE=0: A problem described by MODEL EQ. 1</td>
+</tr>
+<tr>
+<td colspan="2">MODEL=1, NTYPE=1: A circular DISK (PLANE STRESS)</td>
+</tr>
+<tr>
+<td colspan="2">MODEL=1, NTYPE=1: A circular DISK (PLANE STRAIN)</td>
+</tr>
+<tr>
+<td colspan="2">MODEL=2, NTYPE=0: A Timoshenko BEAM (RIE) problem</td>
+</tr>
+<tr>
+<td colspan="2">MODEL=2, NTYPE=1: A Timoshenko PLATE (RIE) problem</td>
+</tr>
+<tr>
+<td colspan="2">MODEL=2, NTYPE=2: A Timoshenko BEAM (CIE) problem</td>
+</tr>
+<tr>
+<td colspan="2">MODEL=2, NTYPE=2: A Timoshenko PLATE (CIE) problem</td>
+</tr>
+<tr>
+<td colspan="2">MODEL=3, NTYPE=0: A Euler-Bernoulli BEAM problem</td>
+</tr>
+<tr>
+<td colspan="2">MODEL=3, NTYPE=0: A Euler-Bernoulli Circular plate</td>
+</tr>
+</tbody>
+</table>
+</div>

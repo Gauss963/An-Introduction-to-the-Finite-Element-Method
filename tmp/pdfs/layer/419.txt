@@ -1,0 +1,28 @@
+Chapter 8
+SINGLE-VARIABLE
+PROBLEMS IN TWO
+DIMENSIONS
+8.1 INTRODUCTION
+Finite element analysis of two-dimensional problems involves the same basic steps as
+those described for one-dimensional problems in Chapters 3-6. The analysis is somewhat
+complicated by the fact that two-dimensional problems are described by partial differen-
+tial equations over geometrically complex regions. The boundary TP’ of a two-dimensional
+domain @ is, in general, a curve. Therefore, finite elements are simple two-dimensional
+geometric shapes that allow approximations of a given two-dimensional domain as well
+as the solution over it. Thus, in two-dimensional problems we not only seek an approx-
+imate solution to a given problem on a domain, but we also approximate the domain by
+a suitable finite element mesh. Consequently, we will haye approximation errors due to
+the approximation of the solution as well as discretization errors due to the approximation
+of the domain in the finite element analysis of two-dimensional problems. The finite ele-
+ment mesh (discretization) consists of simple two-dimensional elements, such as triangles,
+rectangles, and/or quadrilaterals, that allow unique derivation of the interpolation functions.
+The elements are connected to each other at nodal points on the boundaries of the elements.
+The ability to represent domains with irregular geometries by a collection of finite ele-
+ments makes the method a valuable practical tool for the solution of boundary, initial, and
+eigenvalue problems arising in various fields of engineering.
+The objective of this chapter is to extend the basic steps discussed earlier for one-
+dimensional problems to two-dimensional boundary value problems involving a single
+dependent variable. Once again, we describe the basic steps of the finite element analysis
+with a model second-order partial differential equation governing a single variable. This
+equation arises in a number of fields including electrostatics, heat transfer, fluid mechanics,
+and solid mechanics (see Table 8.1.1).

@@ -1,0 +1,49 @@
+<div data-bbox="121 58 506 74" data-label="Page-Header">
+<p>738 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="177 101 816 228" data-label="Image"><img/></div>
+<div data-bbox="119 241 877 276" data-label="Caption">
+<p><b>Figure 14.4.1</b> Nonlinear Euler-Bernoulli beam element based on linear interpolation of the axial displacement <math>u</math> and Hermite cubic interpolation of the transverse deflection <math>w</math>.</p>
+</div>
+<div data-bbox="119 325 176 341" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="227 344 877 547" data-label="Equation-Block">
+<math display="block">
+ \begin{aligned}
+ K_{ij}^{11} &amp;= \int_{x_a}^{x_b} EA \frac{d\psi_i}{dx} \frac{d\psi_j}{dx} dx, \quad K_{ij}^{12} = \int_{x_b}^{x_b} \frac{1}{2} EA \frac{dw}{dx} \frac{d\psi_i}{dx} \frac{d\phi_j}{dx} dx \\
+ K_{ij}^{22} &amp;= \int_{x_a}^{x_b} EI \frac{d^2\phi_i}{dx^2} \frac{d^2\phi_j}{dx^2} dx + \int_{x_a}^{x_b} \frac{1}{2} EA \left( \frac{dw}{dx} \right)^2 \frac{d\phi_i}{dx} \frac{d\phi_j}{dx} dx \\
+ K_{ji}^{21} &amp;= \int_{x_a}^{x_b} EA \frac{dw}{dx} \frac{d\phi_j}{dx} \frac{d\psi_i}{dx} dx, \quad F_i^1 = \int_{x_a}^{x_b} \psi_i f dx + Q_{3i-2} \\
+ F_i^2 &amp;= \int_{x_a}^{x_b} \phi_i q dx + Q_{i+1} \quad \begin{cases} I=1 &amp; \text{if } i=1 \text{ or } 2 \\ I=2 &amp; \text{if } i=3 \text{ or } 4 \end{cases}
+ \end{aligned} \tag{14.4.6b}
+ </math>
+</div>
+<div data-bbox="119 553 754 572" data-label="Text">
+<p>This completes the finite element model of the nonlinear bending of beams.</p>
+</div>
+<div data-bbox="119 599 624 618" data-label="Section-Header">
+<h3>14.4.3 The Navier-Stokes Equations in Two Dimensions</h3>
+</div>
+<div data-bbox="119 627 877 681" data-label="Text">
+<p>When the inertial effects are larger than the viscous effects, Eqs. (10.2.9) and (10.2.10) must be modified to include the convective terms, i.e., the following Navier-Stokes equations must be solved:</p>
+</div>
+<div data-bbox="181 686 877 825" data-label="Equation-Block">
+<math display="block">
+ \begin{aligned}
+ \rho \left( v_x \frac{\partial v_x}{\partial x} + v_y \frac{\partial v_x}{\partial y} \right) - \mu \left[ 2 \frac{\partial^2 v_x}{\partial x^2} + \frac{\partial}{\partial y} \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) \right] + \frac{\partial P}{\partial x} &amp;= f_x \\
+ \rho \left( v_x \frac{\partial v_y}{\partial x} + v_y \frac{\partial v_y}{\partial y} \right) - \mu \left[ \frac{\partial}{\partial x} \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) + 2 \frac{\partial^2 v_y}{\partial y^2} \right] + \frac{\partial P}{\partial y} &amp;= f_y \tag{14.4.7} \\
+ \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} &amp;= 0
+ \end{aligned}
+ </math>
+</div>
+<div data-bbox="119 830 877 866" data-label="Text">
+<p>where <math>\rho</math> is the density of the fluid and all the other symbols have the same meaning as in Chapter 10.</p>
+</div>
+<div data-bbox="119 867 877 905" data-label="Text">
+<p>Here, we present the penalty finite element model of the Navier-Stokes equations (14.4.7) over an element, i.e., replace the pressure <math>P</math> by</p>
+</div>
+<div data-bbox="393 911 877 951" data-label="Equation-Block">
+<math display="block">
+ P = -\gamma \left( \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} \right) \tag{14.4.8}
+ </math>
+</div>

@@ -1,0 +1,53 @@
+<div data-bbox="147 76 527 92" data-label="Page-Header">138 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="171 128 877 162" data-label="Text">
+<p>The secondary variables can be computed using either the definition or from the element equations. We have</p>
+</div>
+<div data-bbox="337 168 718 207" data-label="Equation-Block">
+<math display="block">(Q_1^1)_{def} \equiv \left( -a \frac{du_1^1}{dx} \right) \Big|_{x=0} = \frac{U_1 - U_2}{h} = 0.09293</math>
+</div>
+<div data-bbox="337 214 704 252" data-label="Equation-Block">
+<math display="block">(Q_2^4)_{def} \equiv \left( a \frac{du_4^4}{dx} \right) \Big|_{x=1} = \frac{U_5 - U_4}{h} = 0.15676</math>
+</div>
+<div data-bbox="329 260 674 281" data-label="Equation-Block">
+<math display="block">(Q_1^1)_{equil} = K_{11}^1 U_1 + K_{12}^1 U_2 - f_1^1 = 0.09520</math>
+</div>
+<div data-bbox="329 289 674 310" data-label="Equation-Block">
+<math display="block">(Q_2^4)_{equil} = K_{21}^4 U_4 + K_{22}^4 U_5 - f_2^4 = 0.26386</math>
+</div>
+<div data-bbox="171 325 877 361" data-label="Text">
+<p><b>Quadratic Elements.</b> The element coefficient matrix is given by [see Eq. (3.2.37a), with <math>a_e = 1</math>, <math>c_e = -1</math>, <math>h_e = \frac{1}{2}</math>]</p>
+</div>
+<div data-bbox="235 369 812 423" data-label="Equation-Block">
+<math display="block">[K^*] = \frac{1}{60} \begin{bmatrix} 276 &amp; -322 &amp; 41 \\ -322 &amp; 624 &amp; -322 \\ 41 &amp; -322 &amp; 276 \end{bmatrix} = \begin{bmatrix} 4.6000 &amp; -5.3667 &amp; 0.6833 \\ -5.3667 &amp; 10.4000 &amp; -5.3667 \\ 0.6833 &amp; -5.3667 &amp; 4.6000 \end{bmatrix}</math>
+</div>
+<div data-bbox="171 432 447 450" data-label="Text">
+<p>The coefficients <math>f_i^e</math> are evaluated as</p>
+</div>
+<div data-bbox="388 453 588 487" data-label="Equation-Block">
+<math display="block">f_1^e = -\frac{h_e}{60} (-h_e^2 + 10x_a^2)</math>
+</div>
+<div data-bbox="388 491 660 525" data-label="Equation-Block">
+<math display="block">f_2^e = -\frac{h_e}{15} (3h_e^2 + 10x_a^2 + 10x_a^2 h_e)</math>
+</div>
+<div data-bbox="388 529 660 562" data-label="Equation-Block">
+<math display="block">f_3^e = -\frac{h_e}{60} (9h_e^2 + 20x_a^2 + 20x_a h_e)</math>
+</div>
+<div data-bbox="171 570 500 591" data-label="Text">
+<p><b>Element 1.</b> (<math>h_1 = \frac{1}{2}</math>, <math>x_a = 0</math>, <math>x_b = h_1 = \frac{1}{2}</math>):</p>
+</div>
+<div data-bbox="343 598 713 617" data-label="Equation-Block">
+<math display="block">f_1^1 = 0.00208, \quad f_2^1 = -0.02500, \quad f_3^1 = -0.01875</math>
+</div>
+<div data-bbox="171 627 578 647" data-label="Text">
+<p><b>Element 2.</b> (<math>h_2 = \frac{1}{2}</math>, <math>x_a = h_1 = \frac{1}{2}</math>, <math>x_b = h_1 + h_2 = 1</math>):</p>
+</div>
+<div data-bbox="335 655 720 676" data-label="Equation-Block">
+<math display="block">f_1^2 = -0.01875, \quad f_2^2 = -0.19167, \quad f_3^2 = -0.08125</math>
+</div>
+<div data-bbox="207 688 474 703" data-label="Text">
+<p>The assembled set of equations are</p>
+</div>
+<div data-bbox="273 711 779 925" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} 4.6000 &amp; -5.3667 &amp; 0.6833 &amp; 0 &amp; 0 \\ -5.3667 &amp; 10.4000 &amp; -5.3667 &amp; 0 &amp; 0 \\ 0.6833 &amp; -5.3667 &amp; 9.2000 &amp; -5.3667 &amp; 0.6833 \\ 0 &amp; 0 &amp; -5.3667 &amp; 10.4000 &amp; -5.3667 \\ 0 &amp; 0 &amp; 0.6833 &amp; -5.3667 &amp; 4.6000 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \end{bmatrix}</math>
+<math display="block">= - \begin{pmatrix} -0.00208 \\ 0.02500 \\ 0.03750 \\ 0.19167 \\ 0.08125 \end{pmatrix} + \begin{pmatrix} Q_1^1 \\ Q_2^1 \\ Q_3^1 + Q_4^1 \\ Q_5^2 \\ Q_3^2 \end{pmatrix}</math>
+</div>

@@ -1,0 +1,36 @@
+162 AN iNrRO_LCTION To THE FINITE ELEMENT METHOD,
+_ 128 wh,
+(a)
+Figure 4.2.5 Flow of viscous fluids through pipes.
+flow of viscous fluids through circular pipes is given by
+1 dP ay
+rem il [iyi (EE 2.13
+by peal (7) | (4.2.13a)
+where dP/dx is the pressure gradient, d is the diameter of the pipe, and jz is the viscosity of
+the fluid [see Fig. 4.2.5(a)]. The volume rate of flow, Q, is obtained by integrating v, over
+the pipe cross section. Thus, the relationship between Q and the pressure gradient dP/dx
+is given by the equation
+ad‘ dP
+128 dx
+(4.2.13b)
+The negative sign indicates that the flow is in the direction of negative pressure gradient.
+Equation (4.2.13) can be used to develop a relationship between the nodal values of
+the volume rate of flow, (Q{, Q5) and the pressure, (Pf, Py), of a pipe element of length
+h. and diameter d,. The volume rate of flow entering node | is given by [see Fig. 4.2.5(b)]
+xd?
+Of = e_ (ps — pe
+O=— pen, ~ *)
+Similarly, the volume rate of flow entering node 2 is
+ad*
+Heke pe— pe
+2 128hh, | )
+Thus, we have
+aT a 0) [ae .
+ee a a (4.2.14)
+28h, |-1 1 | PF oF
+‘The constant, R. = 128j1h,/2d/ is called the pipe resistance, in analogy with the electrical
+resistance [see Eq. (4.2.11)].
+4.3 HEAT TRANSFER
+4.3.1 Governing Equations
+The equations governing conduction heat transfer were discussed in Example 1.2.2. Here
+we briefly-review the pertinent equations for our use.

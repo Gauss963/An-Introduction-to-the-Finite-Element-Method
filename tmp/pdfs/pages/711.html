@@ -1,0 +1,26 @@
+<div data-bbox="454 45 887 58" data-label="Page-Header">CHAPTER 13: COMPUTER IMPLEMENTATION OF 2-D PROBLEMS 705</div>
+<div data-bbox="131 78 276 97" data-label="Section-Header">
+<h2>PROBLEMS</h2>
+</div>
+<div data-bbox="131 108 890 243" data-label="Text">
+<p>Note that most of the problems may be analyzed using <b>FEM2D</b>. The results obtained from the program should be evaluated for their accuracy in the light of analytical solutions for qualitative understanding of the solutions of the problems. New problems can be generated from those given here by changing the problem data, mesh, type of element, etc. For time-dependent problems, the time step (whose order of magnitude is given by the critical time step) and number of time steps should be chosen such that the solution pattern is established or a steady state is reached. When specific material properties are not given, use values such that the solution can be interpreted as the nondimensional solution of the problem.</p>
+</div>
+<div data-bbox="131 281 457 299" data-label="Section-Header">
+<h3>General Field Problems (Chapter 8)</h3>
+</div>
+<div data-bbox="131 309 890 886" data-label="List-Group">
+<ul style="list-style-type: none; padding-left: 0;">
+<li>13.1 Investigate the convergence of solutions to Problem 8.18 using <math>2 \times 2</math>, <math>4 \times 4</math>, and <math>8 \times 8</math> meshes of linear triangular elements, and compare the results (in graphical or tabular form) with the analytical solution.</li>
+<li>13.2 Repeat Problem 13.1 with rectangular elements.</li>
+<li>13.3 Repeat Problem 13.1 for the case <math>u_0(x) = 1</math> (see Problem 8.19 for the analytical solution).</li>
+<li>13.4 Repeat Problem 13.3 with rectangular elements.</li>
+<li>13.5 Investigate the convergence of the solution to Problem 8.23 using <math>2 \times 2</math>, <math>4 \times 4</math>, and <math>8 \times 8</math> meshes of linear triangular elements and equivalent meshes of quadratic triangular elements.<br/><i>Answer:</i> For a <math>4 \times 4</math> mesh of quadratic triangles, the values of <math>u(x, 0.125)</math> at nodes 11 through 17 are 0.1145, 0.1977, 0.2829, 0.3787, 0.4880, 0.6111, and 0.7436.</li>
+<li>13.6 Repeat Problem 13.5 using rectangular elements. <i>Answer:</i> For a <math>4 \times 4</math> mesh of quadratic rectangles, the values of <math>u(x, 0.125)</math> at nodes 11 through 17 are 0.1165, 0.1982, 0.2834, 0.3789, 0.4884, 0.6114, and 0.7449.</li>
+<li>13.7 Analyze the axisymmetric problem in Problem 8.26 using <math>4 \times 1</math> and <math>8 \times 1</math> linear rectangular elements, and compare the solution with the exact solution. <i>Answer:</i> For a <math>8 \times 1</math> mesh the values at <math>r = 0</math>, 0.005, 0.01, 0.015 and 0.02 are: <math>U_1 = 150.53</math>, <math>U_3 = 147.05</math>, <math>U_5 = 137.59</math>, and <math>U_7 = 121.91</math>. The exact values are <math>T_1 = 150.0</math>, <math>T_2 = 146.875</math>, <math>T_3 = 137.50</math>, and <math>T_4 = 121.875</math>.</li>
+<li>13.8 Analyze the axisymmetric problem in Problem 8.27 using <math>4 \times 4</math> and <math>8 \times 8</math> meshes of linear rectangular elements.</li>
+<li>13.9 Analyze Problem 8.18 for eigenvalues (take <math>c = 1.0</math>), using a <math>4 \times 4</math> uniform mesh of triangular elements. Calculate the critical time step for a parabolic equation. <i>Answer:</i> <math>\Delta t_{\text{cri}} = 2.172 \times 10^{-3}</math>.</li>
+<li>13.10 Analyze Problem 8.18 using a <math>4 \times 4</math> mesh of triangles for transient response. Assume zero initial conditions. Use <math>\alpha = 0.5</math> and <math>\Delta t = 0.001</math>. Investigate the stability of the solution when <math>\alpha = 0.0</math> and <math>\Delta t = 0.0025</math>. The number of time steps should be such that the solution reaches its peak value or a steady state.</li>
+<li>13.11 Analyze Problem 8.23 for transient response (take <math>c = 1.0</math>) using a <math>4 \times 4</math> mesh of linear rectangular elements and a <math>2 \times 2</math> mesh of nine-node quadratic rectangular elements. Assume zero initial conditions. Investigate the stability and accuracy of the Crank–Nicolson scheme (<math>\alpha = 0.5</math>) and the forward difference scheme (<math>\alpha = 0</math>).</li>
+<li>13.12 Repeat Problem 13.11 for the axisymmetric problem in Fig. P8.27. Assume zero initial conditions.</li>
+</ul>
+</div>

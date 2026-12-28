@@ -1,0 +1,49 @@
+<div data-bbox="212 42 892 57" data-label="Page-Header">CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MODELS 145</div>
+<div data-bbox="134 75 892 168" data-label="Text">
+<p><b>Remark 10.</b> The balance (or “equilibrium”) of the secondary variables <math>Q_i^e</math> at the interelement boundaries is expressed by (3.2.43). This amounts to imposing the condition that the secondary variable <math>adu/dx</math> at the node, where <math>u</math> is the actual solution, be continuous. However, this does not imply continuity of <math>adu_h^e/dx</math>, where <math>u_h^e</math> is the finite element solution. Thus, we have</p>
+</div>
+<div data-bbox="402 178 892 198" data-label="Equation-Block">
+<math display="block">Q_2^e + Q_1^{e+1} = 0 \quad \text{or} \quad Q_0 \quad (3.3.7)</math>
+</div>
+<div data-bbox="134 209 167 225" data-label="Text">
+<p>but</p>
+</div>
+<div data-bbox="318 227 892 275" data-label="Equation-Block">
+<math display="block">\left( a \frac{du_h^e}{dx} \right) \Big|_{x_e} + \left( -a \frac{du_h^{e+1}}{dx} \right) \Big|_{x_e} \neq 0 \quad \text{or} \quad Q_0 \quad (3.3.8)</math>
+</div>
+<div data-bbox="134 281 892 335" data-label="Text">
+<p>In most books on the finite element method, this point is not made clear to the reader. These books consider the quadratic form or weak form of the total problem and omit the sum of the interelement contributions (for linear elements),</p>
+</div>
+<div data-bbox="438 344 892 392" data-label="Equation-Block">
+<math display="block">\sum_{e=1}^N \left( \sum_{i=1}^2 Q_i^e u_i^e \right) \quad (3.3.9)</math>
+</div>
+<div data-bbox="134 400 892 456" data-label="Text">
+<p>in the quadratic form (or functional) of the problem. However, this amounts to imposing equilibrium conditions of the form (3.3.8). When the secondary variable is specified to be nonzero (say, <math>Q_0</math>) at an interelement boundary (say, at global node 2), we have</p>
+</div>
+<div data-bbox="448 462 579 483" data-label="Equation-Block">
+<math display="block">Q_2^1 + Q_1^2 = Q_0</math>
+</div>
+<div data-bbox="134 491 892 528" data-label="Text">
+<p>In other books, <math>Q_0</math> is included in the functional as <math>Q_0 U_2</math>, where <math>U_2</math> is the value of <math>u</math> at global node 2.</p>
+</div>
+<div data-bbox="134 527 892 601" data-label="Text">
+<p>To fully understand the difference between the direct use of the global statement versus using the assembly of element equations, consider the model problem described by Eqs. (3.2.1) and (3.2.2) with <math>c = 0</math>. The variational form of these equations over the entire domain is given by</p>
+</div>
+<div data-bbox="340 608 892 650" data-label="Equation-Block">
+<math display="block">0 = \int_0^L \left( a \frac{dv}{dx} \frac{du}{dx} - vq \right) dx - v(L) Q_0 \quad (3.3.10)</math>
+</div>
+<div data-bbox="134 658 892 713" data-label="Text">
+<p>When <math>u</math> is approximated by functions that are defined only on a local interval (which is the case in the finite element method), use of the above variational form implies the omission of the sum of the interelement contributions of (3.3.9).</p>
+</div>
+<div data-bbox="134 712 892 750" data-label="Text">
+<p>Consider a mesh of three linear elements. Since <math>\psi_i^e</math> (<math>e = 1, 2, 3</math>) is zero in any element <math>\Omega_f</math> for <math>e \neq f</math>, the (global) finite element solution for the entire domain is given by</p>
+</div>
+<div data-bbox="338 759 892 806" data-label="Equation-Block">
+<math display="block">u_h(x) = \sum_{e=1}^3 \left( \sum_{i=1}^2 u_i^e \psi_i^e \right) \equiv \sum_{l=1}^4 U_l \Phi_l(x) \quad (3.3.11)</math>
+</div>
+<div data-bbox="134 815 892 853" data-label="Text">
+<p>where <math>\Phi_l(x)</math> (<math>l = 1, 2, 3, 4</math>) are the piecewise-continuous global interpolation functions (see Fig. 3.2.9),</p>
+</div>
+<div data-bbox="340 860 892 909" data-label="Equation-Block">
+<math display="block">\Phi_l(x) = \begin{cases} \psi_2^{(l-1)}(x) &amp; \text{for } x_{l-1} \leq x \leq x_l \\ \psi_1^{(l)}(x) &amp; \text{for } x_l \leq x \leq x_{l+1} \end{cases} \quad (3.3.12)</math>
+</div>

@@ -1,0 +1,45 @@
+<div data-bbox="290 42 843 55" data-label="Page-Header">CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS</div>
+<div data-bbox="862 40 898 55" data-label="Page-Header">167</div>
+<div data-bbox="252 91 790 292" data-label="Figure"><img/></div>
+<div data-bbox="276 306 763 323" data-label="Caption">
+<p><b>Figure 4.3.3</b> Heat transfer problem discussed in Example 4.3.1.</p>
+</div>
+<div data-bbox="168 333 497 349" data-label="Text">
+<p>and is subjected to the boundary conditions</p>
+</div>
+<div data-bbox="335 355 875 393" data-label="Equation-Block">
+<math display="block">T(0) = T_0, \quad \left[ kA \frac{dT}{dx} + \beta A (T - T_\infty) \right]_{x=L} = 0 \quad (4.3.16)</math>
+</div>
+<div data-bbox="168 396 863 414" data-label="Text">
+<p>where <math>A</math> is the area of cross section (can be taken to be equal to 1) and <math>k</math> is the conductivity.</p>
+</div>
+<div data-bbox="168 413 874 463" data-label="Text">
+<p>The data is discontinuous (i.e., different values of <math>a_e = k_e A_e</math> and <math>h_e</math> for different elements). The source term <math>f = 0</math> and therefore <math>\{f\}^{(e)} = \{0\}</math> for <math>e = 1, 2, 3</math>. For a mesh of three linear elements (minimum needed), we have</p>
+</div>
+<div data-bbox="240 472 796 517" data-label="Equation-Block">
+<math display="block">[\mathbf{K}]^{(1)} = \frac{k_1 A}{h_1} \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} = \frac{70 \times 1}{0.02} \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} = \begin{bmatrix} 3500 &amp; -3500 \\ -3500 &amp; 3500 \end{bmatrix}</math>
+</div>
+<div data-bbox="240 520 796 566" data-label="Equation-Block">
+<math display="block">[\mathbf{K}]^{(2)} = \frac{k_2 A}{h_2} \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} = \frac{40 \times 1}{0.025} \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1600 &amp; -1600 \\ -1600 &amp; 1600 \end{bmatrix}</math>
+</div>
+<div data-bbox="240 571 776 616" data-label="Equation-Block">
+<math display="block">[\mathbf{K}]^{(3)} = \frac{k_3 A}{h_3} \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} = \frac{20 \times 1}{0.04} \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} = \begin{bmatrix} 500 &amp; -500 \\ -500 &amp; 500 \end{bmatrix}</math>
+</div>
+<div data-bbox="197 624 419 640" data-label="Text">
+<p>The assembled equations are</p>
+</div>
+<div data-bbox="237 648 796 729" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} 3500 &amp; -3500 &amp; 0 &amp; 0 \\ -3500 &amp; 3500 + 1600 &amp; -1600 &amp; 0 \\ 0 &amp; -1600 &amp; 1600 + 500 &amp; -500 \\ 0 &amp; 0 &amp; -500 &amp; 500 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \end{bmatrix} = \begin{bmatrix} Q_1^1 \\ Q_2^1 + Q_1^1 \\ Q_2^2 + Q_1^1 \\ Q_3^1 \end{bmatrix}</math>
+</div>
+<div data-bbox="197 735 511 751" data-label="Text">
+<p>The boundary and balance conditions are</p>
+</div>
+<div data-bbox="201 761 835 782" data-label="Equation-Block">
+<math display="block">U_1 = 200, \quad Q_2^1 + Q_1^1 = 0, \quad Q_2^2 + Q_1^1 = 0, \quad Q_3^1 = -\beta A (U_4 - T_\infty) = -10 \times 1 (U_4 - 50)</math>
+</div>
+<div data-bbox="165 793 872 826" data-label="Text">
+<p>Hence, the condensed equations (obtained by omitting first row and column and modifying the right-hand side) for the unknown temperatures are</p>
+</div>
+<div data-bbox="257 834 776 896" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} 3500 + 1600 &amp; -1600 &amp; 0 \\ -1600 &amp; 1600 + 500 &amp; -500 \\ 0 &amp; -500 &amp; 500 \end{bmatrix} \begin{bmatrix} U_2 \\ U_3 \\ U_4 \end{bmatrix} = \begin{bmatrix} 3500 \times 200 \\ 0 \\ -10U_4 + 500 \end{bmatrix}</math>
+</div>

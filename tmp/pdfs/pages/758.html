@@ -1,0 +1,66 @@
+<div data-bbox="103 56 486 71" data-label="Page-Header">
+    752 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="151 92 860 141" data-label="Text">
+<p>where <math>u</math> and <math>q</math> are the dependent variables, and <math>k</math> and <math>f</math> are given functions of position <math>(x, y)</math> in a two-dimensional domain <math>\Omega</math>. Derive the finite element formulation of the equations in the form</p>
+</div>
+<div data-bbox="325 148 687 212" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} [K^{11}] &amp; [K^{12}] &amp; [K^{13}] \\ [K^{22}] &amp; [K^{23}] &amp; \\ \text{symm.} &amp; [K^{33}] &amp; \end{bmatrix} \begin{bmatrix} \{u\} \\ \{q^1\} \\ \{q^2\} \end{bmatrix} = \begin{bmatrix} \{F^1\} \\ \{F^2\} \\ \{F^3\} \end{bmatrix}</math>
+</div>
+<div data-bbox="151 223 657 238" data-label="Text">
+<p><i>Caution:</i> Do not eliminate the variable <math>u</math> from the given equations.</p>
+</div>
+<div data-bbox="109 241 860 276" data-label="Text">
+<p><b>14.7</b> Compute the element coefficient matrices <math>[K^{06}]</math> and vectors <math>\{F^\alpha\}</math> of Problem 14.6 using linear triangular elements for all variables. Assume that <math>k</math> is a constant.</p>
+</div>
+<div data-bbox="109 280 565 296" data-label="Text">
+<p><b>14.8</b> Repeat Problem 14.7 with linear rectangular elements.</p>
+</div>
+<div data-bbox="109 300 790 316" data-label="Text">
+<p><b>14.9</b> Consider the following form of the governing equations of the classical plate theory:</p>
+</div>
+<div data-bbox="324 327 860 374" data-label="Equation-Block">
+<math display="block">-\left(\frac{\partial^2 M_{xx}}{\partial x^2} - 4D_{66}\frac{\partial^4 w}{\partial x^2 \partial y^2} + \frac{\partial^2 M_{yy}}{\partial y^2}\right) = q \quad (a)</math>
+</div>
+<div data-bbox="372 383 626 417" data-label="Equation-Block">
+<math display="block">\frac{\partial^2 w}{\partial x^2} = -(\bar{D}_{22}M_{xx} + \bar{D}_{12}M_{yy}),</math>
+</div>
+<div data-bbox="372 427 860 461" data-label="Equation-Block">
+<math display="block">\frac{\partial^2 w}{\partial y^2} = -(\bar{D}_{12}M_{xx} + \bar{D}_{11}M_{yy}) \quad (b)</math>
+</div>
+<div data-bbox="151 472 860 505" data-label="Text">
+<p>where <math>M_{xx}</math> and <math>M_{yy}</math> are the bending moments, <math>w</math> is the transverse deflection, <math>q</math> is the distributed load, <math>v</math> is the Poisson ratio, and</p>
+</div>
+<div data-bbox="374 514 637 549" data-label="Equation-Block">
+<math display="block">\bar{D}_{ij} = \frac{D_{ij}}{D_0}, \quad D_0 = D_{11}D_{22} - D_{12}^2</math>
+</div>
+<div data-bbox="151 559 782 575" data-label="Text">
+<p>(a) Give the weak form of the equations, and (b) assume approximation of the form</p>
+</div>
+<div data-bbox="291 587 720 628" data-label="Equation-Block">
+<math display="block">w = \sum_{i=1}^4 w_i \psi_i^1, \quad M_{xx} = \sum_{i=1}^2 M_{xi} \psi_i^2, \quad M_{yy} = \sum_{i=1}^2 M_{yi} \psi_i^3</math>
+</div>
+<div data-bbox="151 639 574 655" data-label="Text">
+<p>to develop the (mixed) finite element model in the form</p>
+</div>
+<div data-bbox="324 666 687 729" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} [K^{11}] &amp; [K^{12}] &amp; [K^{13}] \\ [K^{22}] &amp; [K^{23}] &amp; \\ \text{symm.} &amp; [K^{33}] &amp; \end{bmatrix} \begin{bmatrix} \{w\} \\ \{M_x\} \\ \{M_y\} \end{bmatrix} = \begin{bmatrix} \{F^1\} \\ \{F^2\} \\ \{F^3\} \end{bmatrix}</math>
+</div>
+<div data-bbox="151 738 603 756" data-label="Text">
+<p>Comment on the choice of the functions <math>\psi_i^\alpha</math> for <math>\alpha = 1, 2, 3</math>.</p>
+</div>
+<div data-bbox="105 760 320 775" data-label="Text">
+<p><b>14.10</b> Use the interpolation</p>
+</div>
+<div data-bbox="291 786 721 828" data-label="Equation-Block">
+<math display="block">w = \sum_{i=1}^4 w_i \psi_i^1, \quad M_{xx} = \sum_{i=1}^2 M_{xi} \psi_i^2, \quad M_{yy} = \sum_{i=1}^2 M_{yi} \psi_i^3</math>
+</div>
+<div data-bbox="157 840 197 854" data-label="Text">
+<p>with</p>
+</div>
+<div data-bbox="209 861 804 894" data-label="Equation-Block">
+<math display="block">\psi_i^1 = \left(1 - \frac{x}{a}\right) \left(1 - \frac{y}{b}\right), \quad \psi_2^1 = \frac{x}{a} \left(1 - \frac{y}{b}\right), \quad \psi_3^1 = \frac{x}{a} \frac{y}{b}, \quad \psi_4^1 = \left(1 - \frac{x}{a}\right) \frac{y}{b}</math>
+</div>
+<div data-bbox="321 915 691 947" data-label="Equation-Block">
+<math display="block">\psi_1^2 = 1 - \frac{x}{a}, \quad \phi_2^2 = \frac{x}{a}, \quad \psi_1^3 = 1 - \frac{y}{b}, \quad \psi_2^3 = \frac{y}{b}</math>
+</div>

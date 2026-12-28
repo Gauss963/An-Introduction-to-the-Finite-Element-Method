@@ -1,0 +1,40 @@
+i)
+-
+7
+yy
+]
+oo
+_.
+AN INTRODUCTION 10 THE FINITE ELEMENT METHOD,
+602
+17
+Wy
+-
+SS
+yy
+Ly)
+10.7 SUMMARY
+Finite element models of the equations governing two-dimensional flows of viscous, incom-
+pressible fluids are developed. Two different types of finite element models are presented: (1)
+P) as the primary nodal degrees of
+yy
+with (vy,
+freedom and (2) the penalty finite element model with (v,,
+pressure finite element model,
+the velocity
+vy) as the primary nodal degrees
+of freedom. In the penalty function method, the pressure is calculated from the velocity field
+terms associated with the incompressibility or divergence-free
+condition on the velocity field). Both triangular and rectangular elements are discussed. In
+in the postcomputation. The coefficient matrix in the penalty finite element model is evalu-
+ated using mixed integration: full integration for the viscous terms and reduced integration
+for the penalty terms (i.e.
+Reddy and Gartling (2001), and Reddy (2004). These
+books also contain extensive references to the literature on finite element analysis of fluid
+flow problems.
+, triangular elements do not yield accurate pressure fields. The linear and quadratic
+quadrilateral elements are more reliable for pressure as well as for velocity fields in the
+penalty finite element model.
+A more complete treatment of finite element models of fluid flow can be found in the
+books by Gresho and Sani (1998).
+general,

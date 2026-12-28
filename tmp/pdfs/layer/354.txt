@@ -1,0 +1,35 @@
+Chapter 7
+COMPUTER
+IMPLEMENTATION
+7.1 NUMERICAL INTEGRATION
+7.11 Background
+The finite element method, like most numerical methods, conyerts a continuum problem toa
+discrete one (i.¢., converting a system with an infinite number of degrees of freedom into one
+with a finite number of degrees of freedom). The finite element model of a system ultimately
+represents a set of algebraic equations among the values of the dependent variables of the sys-
+tem at the selected nodes of the domain. The coefficients of the algebraic equations are typi-
+cally integrals of approximation functions multiplied by the data of the problem. Exact evalu-
+ation of these integrals is not always possible because of the algebraic complexity of the data
+a(x), b(x), c(x), and f(x) in the mathematical model. In such cases, it is natural to seek nu-
+merical evaluation of these integral expressions. Numerical evaluation of the coefficient ma-
+trices is also useful in problems with constraints, where reduced integration techniques are
+used (e.g., the reduced integration element of the Timoshenko beam theory in Section 5.3).
+Numerical evaluation of integrals, called numerical integration or numerical quadra-
+ture, involves approximation of the integrand by a polynomial of sufficient degree, because
+the integral of a polynomial can be evaluated exactly. For example, consider the integral,
+hy
+taf F(x) dx (7.1.1)
+x
+We approximate the function (x) by a polynomial
+N
+FO) ® DO Fi) (7.1.2)
+m1
+where F; denotes the yalue of F(x) at the /th point of the interval [x,,.x»] and W(x)
+are polynomials of degree N — 1, The representation (7.1.2) can be viewed as the finite
+element interpolation of #'(x), where F; is the value of the function at the /th node. The
+interpolation can be of the Lagrange type or the Hermite type.
+Substitution of (7.1.2) into (7.1.1) and evaluation of the integral gives an approximate
+value of /. For example, suppose that we choose linear interpolation of F(x). Then N = 2,
+Wi = (ty —X)/h, Wo = — xy)/ ht, and
+1
+1=sh hi +h), A= FO). Fy, = F(x») (7.1.3)

@@ -1,0 +1,29 @@
+<div data-bbox="635 41 897 54" data-label="Page-Header">CHAPTER 11: PLANE ELASTICITY 615</div>
+<div data-bbox="141 74 900 149" data-label="Text">
+<p>and <math>y</math>) interpolation is required. The simplest elements that satisfy those requirements are the linear triangular and linear quadrilateral elements. Although <math>u_x</math> and <math>u_y</math> are independent of each other, they are the components of the displacement vector. Therefore, both components should be approximated using the same type and degree of interpolation.</p>
+</div>
+<div data-bbox="141 149 900 186" data-label="Text">
+<p>Let <math>u_x</math> and <math>u_y</math> be approximated by the finite element interpolations (the element label <math>e</math> is omitted in the interest of brevity)</p>
+</div>
+<div data-bbox="322 192 900 238" data-label="Equation-Block">
+<math display="block">u_x \approx \sum_{j=1}^n u_x^j \psi_j(x, y), \quad u_y \approx \sum_{j=1}^n u_y^j \psi_j(x, y) \quad (11.4.1a)</math>
+</div>
+<div data-bbox="141 245 166 260" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="300 262 900 302" data-label="Equation-Block">
+<math display="block">\mathbf{u} = \begin{bmatrix} u_x \\ u_y \end{bmatrix} = \Psi \Delta, \quad \mathbf{w} = \delta \mathbf{u} = \begin{bmatrix} w_1 = \delta u_x \\ w_2 = \delta u_y \end{bmatrix} = \Psi \delta \Delta \quad (11.4.1b)</math>
+</div>
+<div data-bbox="141 309 199 325" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="332 327 900 402" data-label="Equation-Block">
+<math display="block">\begin{aligned} \Psi &amp;= \begin{bmatrix} \psi_1 &amp; 0 &amp; \psi_2 &amp; 0 &amp; \dots &amp; \psi_n &amp; 0 \\ 0 &amp; \psi_1 &amp; 0 &amp; \psi_2 &amp; \dots &amp; 0 &amp; \psi_n \end{bmatrix} \\ \Delta &amp;= \begin{bmatrix} u_x^1 &amp; u_y^1 &amp; u_x^2 &amp; u_y^2 &amp; \dots &amp; u_x^n &amp; u_y^n \end{bmatrix}^T \end{aligned} \quad (11.4.2)</math>
+</div>
+<div data-bbox="141 408 902 612" data-label="Text">
+<p>At the moment, we will not restrict <math>\psi_j</math> to any specific element so that the finite element formulation to be developed is valid for any admissible element. For example, if a linear triangular element (<math>n=3</math>) is used, we have two <math>(u_x^1, u_y^1)</math> (<math>i=1, 2, 3</math>) degrees of freedom per node and a total of six nodal displacements per element [see Fig. 11.4.1(a)]. For a linear quadrilateral element, there are a total of eight nodal displacements per element [see Fig. 11.4.1(b)]. Since the first derivatives of <math>\psi_i</math> for a triangular element are elementwise constant, all the strains <math>(\varepsilon_{xx}, \varepsilon_{yy}, \varepsilon_{xy})</math> computed for the linear triangular element are elementwise constant. Therefore, the linear triangular element for plane elasticity problems is known as the <i>constant-strain triangular (CST) element</i>. For a quadrilateral element the first derivatives of <math>\psi_i</math> are not constant: <math>\partial \psi_i^e / \partial \xi</math> is linear in <math>\eta</math> and constant in <math>\xi</math>, and <math>\partial \psi_i^e / \partial \eta</math> is linear in <math>\xi</math> and constant in <math>\eta</math>.</p>
+</div>
+<div data-bbox="202 663 839 879" data-label="Image"><img/></div>
+<div data-bbox="141 894 900 928" data-label="Caption">
+<p><b>Figure 11.4.1</b> (a) Linear triangular element and (b) linear quadrilateral element for plane elasticity problems.</p>
+</div>

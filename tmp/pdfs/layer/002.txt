@@ -1,0 +1,22 @@
+The McGraw ‘Hill Companies
+AN INTRODUCTION TO THE FINITE ELEMENT METHOD, THIRD EDITION
+International Edition 2006
+Exclusive rights by McGraw-Hill Education (Asia), for manufacture and export. This book cannot
+be re-exported from the country to which it is sold by McGraw-Hill. The International Edition is
+not available in North America.
+Published by McGraw-Hill, a business unit of The McGraw-Hill Companies, Inc. 1221 Avenue of
+the Americas, New York, NY 10020, Copyright © 2006,.1993, 1984 by The McGraw-Hill
+Companies, Inc. All rights reserved. No part of this publication may be reproduced or distributed in
+any form or by any means, or stored ina database or retrieval system, without the prior written
+consent of The McGraw-Hill Companies, Inc., including, but not limited to, in any network or other
+electronic storage or transmission, or broadcast for distance learning.
+Some ancillaries, including electronic and print components, may not be available to customers
+outside the United States.
+10 09 08 07 06 05 04 03 02 O1
+20 09 08 07 06 05
+CTF BIE
+Connecting Rod image courtesy of MSC.Software® Corporation, www.msesoftware.com
+Library of Congress Control Number: 2004058177
+When ordering this tifle, use ISBN 007-124473-5
+Printed in Singapore
+www.mhhe.com

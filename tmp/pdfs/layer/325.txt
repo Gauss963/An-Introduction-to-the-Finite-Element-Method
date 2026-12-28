@@ -1,0 +1,35 @@
+314 aNINTRODUCTION TOTHE FINCTE ELEMENT METHOD
+We close this section with a note that eigenvalue problems (for natural vibration and
+buckling analysis) of frame structures can be formulated using the ideas discussed in Section
+5.4. The transformed element equations are of the form
+[KYA} —o? [MAY =(0%}, [KA — NGA = {0%}
+[KYSITT RUT, (MSI MT, (G(T IG UT
+(6.1.56)
+6.2 TIME-DEPENDENT PROBLEMS
+6.2.1 Introduction
+In this section, we develop the finite element models of one-dimensional time-dependent
+problems and describe time approximation schemes to convert ordinary differential equa-
+tions in time to algebraic equations. We consider finite element models of the time-dependent
+version of the differential equations studied in Chapters 3 and 5. These include the second-
+order (in space) parabolic (i.¢., first time derivative) and hyperbolic (i.e., second time deriva-
+tive) equations and fourth-order hyperbolic equations arising in connection with the bending
+of beams [see Eqs. (6.1.2), (6.1.14), (6.1.36), (6.1.43a), and (6.1.43)].
+Finite element models of time-dependent problems can be developed in two alternative
+ways: (a) coupled formulation in which the time ¢ is treated as an additional coordinate
+along with the spatial coordinate x and (b) decoupled formulation where time and spatial
+variations are assumed to be separable. Thus, the approximation in the two formulations
+takes the form
+n
+u(x,t) Suh (x,t) = VaeHe, 1) (coupled formulation) (6.2.1a)
+es
+a
+u(x,t) © uh (x,t) = Vwovwa (decoupled formulation) (6.2.1b)
+j=
+where Welx, 1) are time-space (two-dimensional) interpolation functions and i; are the
+nodal values that are independent of x and t, where a (x) are the usual one-dimensional
+interpolation functions in spatial coordinate x only and the nodal values u(t) are functions
+of time ¢ only. Derivation of the interpolation functions in two coordinates will be discussed
+in Chapters 8 and 9 in connection with the finite element analysis of two-dimensional prob-
+lems. Space-time coupled finite element formulations are not common, and they have not
+been adequately studied. In this section, we consider the space-time decoupled formulation
+only.

@@ -1,0 +1,46 @@
+<div data-bbox="98 59 480 74" data-label="Page-Header">750 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="98 94 609 112" data-label="Text">
+<p>The global finite element solution is given by <math>(U_1 = U_N = 0)</math></p>
+</div>
+<div data-bbox="404 118 856 165" data-label="Equation-Block">
+<math display="block">u_h = \sum_{l=2}^{N-1} U_l \Phi_l \quad (14.5.32)</math>
+</div>
+<div data-bbox="98 171 854 209" data-label="Text">
+<p>where <math>\Phi_l</math> are the linear global interpolation functions shown in Fig. 3.2.9. From the definition of the variational problem, we have</p>
+</div>
+<div data-bbox="210 216 856 257" data-label="Equation-Block">
+<math display="block">\int_0^L \left( \frac{du}{dx} - \frac{du_h}{dx} - \Phi_l \hat{f} \right) dx = 0 \quad \text{for each } l = 2, \dots, N-1 \quad (14.5.33)</math>
+</div>
+<div data-bbox="98 264 856 302" data-label="Text">
+<p>where <math>\hat{f} = f/a</math>. The exact solution also satisfies this equation. Hence, by subtracting the finite element equation (14.5.33) from the exact solution, we obtain</p>
+</div>
+<div data-bbox="251 308 702 349" data-label="Equation-Block">
+<math display="block">\int_0^L \left( \frac{du}{dx} - \frac{du_h}{dx} \right) \frac{d\Phi_l}{dx} dx = 0 \quad (I = 2, \dots, N-1)</math>
+</div>
+<div data-bbox="98 353 854 392" data-label="Text">
+<p>Since we have <math>\Phi_l = 0</math> for <math>x \leq (I+1)h</math> and <math>x \geq (I-1)h</math>, and <math>d\Phi_l/dx = 1/h</math> for <math>(I-1)h \leq x \leq Ih</math> and <math>d\Phi_l/dx = -1/h</math> for <math>Ih \leq x \leq (I+1)h</math>, it follows that</p>
+</div>
+<div data-bbox="160 397 856 439" data-label="Equation-Block">
+<math display="block">\int_{(I-1)h}^{Ih} \left( \frac{du}{dx} - \frac{du_h}{dx} \right) \frac{1}{h} dx + \int_{Ih}^{(I+1)h} \left( \frac{du}{dx} - \frac{du_h}{dx} \right) \left( -\frac{1}{h} \right) dx = 0 \quad (14.5.34)</math>
+</div>
+<div data-bbox="98 445 647 464" data-label="Text">
+<p>for <math>I = 2, 3, \dots, N-1</math>. Denoting <math>\epsilon(x) = u(x) - u_h(x)</math>, we have</p>
+</div>
+<div data-bbox="310 470 647 509" data-label="Equation-Block">
+<math display="block">\frac{1}{h}(\epsilon_I - \epsilon_{I-1}) + \left( -\frac{1}{h} \right)(\epsilon_{I+1} - \epsilon_I) = 0</math>
+</div>
+<div data-bbox="98 515 123 529" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="257 532 859 569" data-label="Equation-Block">
+<math display="block">\frac{1}{h}(-\epsilon_{I-1} + 2\epsilon_I - \epsilon_{I+1}) = 0 \quad (I = 2, 3, \dots, N-1) \quad (14.5.35)</math>
+</div>
+<div data-bbox="98 574 859 647" data-label="Text">
+<p>where <math>\epsilon_I = \epsilon(Ih)</math> (i.e., the value of <math>\epsilon</math> at <math>x = Ih</math>). Since <math>\epsilon_0 = \epsilon_N = 0</math> (because both <math>u</math> and <math>u_h</math> satisfy the essential boundary conditions), it follows from the above homogeneous equations that the solution is trivial: <math>\epsilon_1 = \epsilon_2 = \dots = \epsilon_{N-1} = 0</math>. This implies that the finite element solution coincides with the exact solution at the nodes.</p>
+</div>
+<div data-bbox="101 677 292 695" data-label="Section-Header">
+<h2>14.6 SUMMARY</h2>
+</div>
+<div data-bbox="101 705 860 947" data-label="Text">
+<p>Three advanced topics have been discussed in this chapter: (1) weighted residual and mixed finite element formulations of differential equations; (2) finite element models of three-dimensional problems; and (3) finite element models of nonlinear equations. The weighted residual models discussed include the Petrov–Galerkin model, Bubnov–Galerkin model, collocation model, subdomain model, and least-squares model. First- and second-order differential equations have been considered. Three-dimensional finite element models of heat transfer, flows of viscous incompressible fluids, and elasticity have been also presented. A library of interpolation functions of some commonly used three-dimensional finite elements have been presented. Nonlinear finite element models of the Euler–Bernoulli beam theory and the Navier–Stokes equations governing two-dimensional viscous incompressible flows have been developed. Two iterative schemes, Picard and Newton–Raphson, for solving nonlinear algebraic equations have been discussed. Finally, various types of errors in the finite element approximation of differential equations have been discussed and different</p>
+</div>

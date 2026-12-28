@@ -1,0 +1,9 @@
+735
+CHAPTER 14; PRELUDE TO ADVANCED TOPICS,
+14.3.5 A Numerical Example
+Here, we consider an example of heat conduction in a three-dimensional solid. The prob-
+lem is analyzed using program FEM3D.
+FEMSD is not discussed here.
+which is an extension of FEM2D. The program
+Hy
+_

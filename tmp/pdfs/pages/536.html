@@ -1,0 +1,20 @@
+<div data-bbox="191 41 879 55" data-label="Page-Header">CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS 527</div>
+<div data-bbox="125 73 881 238" data-label="Text">
+<p>The location of the entries in Pascal's triangle gives a symmetric location of nodal points in elements that will produce exactly the right number of nodes to define a Lagrange interpolation of any degree. It should be noted that the Lagrange family of triangular elements (of order greater than zero) should be used for second-order problems that require only the dependent variables (not their derivatives) of the problem to be continuous at interelement boundaries. It can be easily seen that the <math>p</math>th-degree polynomial associated with the <math>p</math>th-order Lagrange element, when evaluated on the boundary of the element, yields a <math>p</math>th-degree polynomial in the boundary coordinate. For example, the quadratic polynomial associated with the quadratic (six-node) triangular element shown in Fig. 9.2.2(a) is given by</p>
+</div>
+<div data-bbox="288 243 880 266" data-label="Equation-Block">
+<math display="block">u^e(x, y) = a_1 + a_2x + a_3y + a_4xy + a_5x^2 + a_6y^2 \quad (9.2.4)</math>
+</div>
+<div data-bbox="125 273 333 292" data-label="Text">
+<p>The derivatives of <math>u^e</math> are</p>
+</div>
+<div data-bbox="273 294 880 332" data-label="Equation-Block">
+<math display="block">\frac{\partial u^e}{\partial x} = a_2 + a_4y + 2a_5x, \quad \frac{\partial u^e}{\partial y} = a_3 + a_4x + 2a_6y \quad (9.2.5)</math>
+</div>
+<div data-bbox="125 337 881 410" data-label="Text">
+<p>The element shown in Fig. 9.2.2(a) is an arbitrary quadratic triangular element. By rotating and translating the <math>(x, y)</math> coordinate system, we obtain the <math>(s, t)</math> coordinate system [see Fig. 9.2.2(b)]. Since the transformation from the <math>(x, y)</math> system to the <math>(s, t)</math> system involves only rotation (which is linear) and translation, a <math>k</math>th-degree polynomial in the <math>(x, y)</math></p>
+</div>
+<div data-bbox="170 450 830 848" data-label="Figure"><img/></div>
+<div data-bbox="120 861 879 912" data-label="Caption">
+<p><b>Figure 9.2.2</b> Variation of a function along the interelement boundaries of higher-order Lagrange elements: (a) a quadratic triangular element and (b) interelement continuity of a quadratic interpolation function.</p>
+</div>

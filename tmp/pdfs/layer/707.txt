@@ -1,0 +1,8 @@
+701
+CHAPTER 13: COMPUTER IMPLEMENTATION OF 2-D PROBLEMS
+ith plate bending problems (see Chapter 12).
+y
+ie
+yy,
+,
+The next two examples are concerned wi

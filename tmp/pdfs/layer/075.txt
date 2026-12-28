@@ -1,0 +1,48 @@
+(CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS. 63,
+point, only one of the pair (w, Q) can be specified. For a fourth-order equation, such as that
+for the classical (i.e., Euler-Bernoulli) theory of beams, there are two of each kind (i.e., two
+PVs and two SVs), as will be illustrated later (see Example 2.4.2). In general, a 2mth-order
+differential equation require m integration by parts to transfer m derivatives from u to w and
+therefore there will be m boundary terms involving m primary variables and m secondary
+variables, i.e., m pairs of primary and secondary variables.
+Returning to Eq. (2.4.10), we rewrite it using the notation of (2.4.11):
+L L
+o-f gd du, 7 yide— wall
+0 dx dx dx Jy
+[ dw du sa ( du ( du )
+5 Se om —(wa—=n —(wa—n,
+L Mea ae Ee (oe) | org | an
+ir ae da
+st [ alt ht wy ew — WO (2.4.12)
+F
+dx dx
+Equation (2.4.12) is called the weak form of the differential equation (2.4.1a). The word
+“weak” refers to the reduced (i.e., weakened) continuity of «, which is required to be
+twice-differentiable in the weighted-integral statement (2.4.9) but only once-differentiable
+in (2.4.12).
+Step 3. The third and last step of the weak formulation is to impose the actual boundary
+conditions of the problem under consideration. It is here that we require the weight function
+w to vanish at boundary points where the essential boundary conditions are specified, i.e., w’
+is required to satisfy the homogeneous form of the specified essential boundary conditions
+of the problem (recall Section 2.3). In weak formulations, the weight function has the
+meaning of a virtual change (or variation) of the primary variable w ~ du. If a primary
+variable is specified at a point, the virtual change there must be zero. For the problem at
+hand, the boundary conditions are given in (2.4.16). By the rules of classification of the
+boundary conditions, = ug is the essential boundary condition and (adu/dx)|y-. = Oy
+is the natural boundary condition. Thus, the weight function w is required to satisfy w (OQ) =
+O because u(0) = uo. Since w(0) =0 and
+du du
+tL) = (an, = =Q
+or) (a ) af (oe) Wien
+Eq. (2.4.12) reduces to the expression
+1 "i
+o=[ Dy F hie iE bth (2.4.13)
+OY de dx
+which is the weak form equivalent to the original differential equation (2.4.1a) and the
+natural boundary condition (2.4.14). This completes the steps involved in the development
+of the weak form of a differential equation.
+The terms “variational form” and “weak form” will be used interchangeably. The weak
+form of a differential equation is a weighted-integral statement equivalent to the differential
+equation and the specified natural boundary condition of the problem. Note that the weak
+form exists for all problems—linear or nonlinear—that are described by second- and higher-
+order differential equations. When the differential equation is linear and of even order, the

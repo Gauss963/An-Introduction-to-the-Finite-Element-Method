@@ -1,0 +1,223 @@
+<div data-bbox="557 37 879 51" data-label="Page-Header">CHAPTER 12: BENDING OF ELASTIC PLATES 657</div>
+<div data-bbox="147 90 853 124" data-label="Text">
+<p>For a linear (four-node) rectangular element of SDT, the contribution of a uniformly distributed load <math>q_0</math> is given by</p>
+</div>
+<div data-bbox="354 138 850 177" data-label="Equation-Block">
+<math display="block">f_i = \int_0^{h_x} \int_0^{h_y} q_0 \psi_i \, dx \, dy = \frac{1}{4} h_x h_y q_0 \quad (12.5.4)</math>
+</div>
+<div data-bbox="147 188 853 255" data-label="Text">
+<p>where <math>h_x</math> and <math>h_y</math> are the plane-form dimensions of the element. This contribution goes to the first, fourth, seventh, and tenth nodal degrees of freedom of the element (corresponding to <math>w</math>). For CPT, the nodal forces due to the uniform transverse load of intensity <math>q_0</math> are computed using the definition</p>
+</div>
+<div data-bbox="421 268 850 304" data-label="Equation-Block">
+<math display="block">f_i = \int_{\Omega_x} q_0 \psi_i \, dx \, dy \quad (12.5.5)</math>
+</div>
+<div data-bbox="147 318 853 368" data-label="Text">
+<p>The effect of reduced integration, thickness, and mesh on the center deflection and normal stress <math>\sigma_{xx}</math> is investigated, and the results are presented in Table 12.5.1. The displacement and stress are nondimensionalized as</p>
+</div>
+<div data-bbox="261 385 850 423" data-label="Equation-Block">
+<math display="block">\bar{w} = \frac{w(0, 0) E h^3 \times 10^2}{q_0 a^4}, \quad \bar{\sigma}_{xx} = \left(\frac{h}{a}\right)^2 \frac{1}{q_0} \sigma_{xx} \left(A, A, \pm \frac{1}{2} h\right) \quad (12.5.6)</math>
+</div>
+<div data-bbox="147 441 853 476" data-label="Text">
+<p>where <math>A</math> is the Gauss-point location with respect to the <math>(x, y)</math> system located at the center of the plate (see Fig. 12.5.1), Q4 denotes the four-node rectangular element, and Q9</p>
+</div>
+<div data-bbox="147 517 853 565" data-label="Caption">
+<p><b>Table 12.5.1</b> The effect of reduced integration, thickness, and mesh refinement on the center deflections and stresses of a simply supported, isotropic (<math>v = 0.25</math>), square plate under a uniform transverse load of intensity <math>q_0</math> (Example 12.5.1).</p>
+</div>
+<div data-bbox="147 567 853 831" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th rowspan="2"><math>a/h</math></th>
+<th rowspan="2">Integ.</th>
+<th colspan="2">1 × 1<br/>Linear</th>
+<th colspan="2">2 × 2<br/>Linear</th>
+<th colspan="2">4 × 4<br/>Linear</th>
+<th colspan="2">2 × 2<br/>Quadratic</th>
+<th colspan="2">Exact <math>\uparrow</math></th>
+</tr>
+<tr>
+<th><math>\bar{w}</math></th>
+<th><math>\sigma_x</math></th>
+<th><math>\bar{w}</math></th>
+<th><math>\sigma_x</math></th>
+<th><math>\bar{w}</math></th>
+<th><math>\sigma_x</math></th>
+<th><math>\bar{w}</math></th>
+<th><math>\sigma_x</math></th>
+<th><math>\bar{w}</math></th>
+<th><math>\sigma_x</math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="2">10</td>
+<td>F</td>
+<td>0.964</td>
+<td>0.018</td>
+<td>2.474</td>
+<td>0.119</td>
+<td>3.883</td>
+<td>0.216</td>
+<td>4.770</td>
+<td>0.290</td>
+<td>4.791</td>
+<td>0.276</td>
+</tr>
+<tr>
+<td>M</td>
+<td>3.950</td>
+<td>0.095</td>
+<td>4.712</td>
+<td>0.235</td>
+<td>4.773</td>
+<td>0.266</td>
+<td>4.799</td>
+<td>0.272</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td rowspan="2">20</td>
+<td>F</td>
+<td>0.270</td>
+<td>0.005</td>
+<td>0.957</td>
+<td>0.048</td>
+<td>2.363</td>
+<td>0.138</td>
+<td>4.570</td>
+<td>0.268</td>
+<td>4.625</td>
+<td>0.276</td>
+</tr>
+<tr>
+<td>M</td>
+<td>3.669</td>
+<td>0.095</td>
+<td>4.524</td>
+<td>0.235</td>
+<td>4.603</td>
+<td>0.266</td>
+<td>4.633</td>
+<td>0.272</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td rowspan="2">40</td>
+<td>F</td>
+<td>0.070</td>
+<td>0.001</td>
+<td>0.279</td>
+<td>0.014</td>
+<td>0.944</td>
+<td>0.056</td>
+<td>4.505</td>
+<td>0.270</td>
+<td>4.584</td>
+<td>0.276</td>
+</tr>
+<tr>
+<td>M</td>
+<td>3.599</td>
+<td>0.095</td>
+<td>4.375</td>
+<td>0.235</td>
+<td>4.560</td>
+<td>0.266</td>
+<td>4.592</td>
+<td>0.271</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td rowspan="2">50</td>
+<td>F</td>
+<td>0.005</td>
+<td>0.000</td>
+<td>0.182</td>
+<td>0.009</td>
+<td>0.652</td>
+<td>0.039</td>
+<td>4.496</td>
+<td>0.267</td>
+<td>4.579</td>
+<td>0.276</td>
+</tr>
+<tr>
+<td>M</td>
+<td>3.590</td>
+<td>0.095</td>
+<td>4.472</td>
+<td>0.235</td>
+<td>4.555</td>
+<td>0.266</td>
+<td>4.587</td>
+<td>0.271</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td rowspan="2">100</td>
+<td>F</td>
+<td>0.011</td>
+<td>0.000</td>
+<td>0.047</td>
+<td>0.002</td>
+<td>0.182</td>
+<td>0.011</td>
+<td>4.482</td>
+<td>0.266</td>
+<td>4.572</td>
+<td>0.276</td>
+</tr>
+<tr>
+<td>M</td>
+<td>3.579</td>
+<td>0.095</td>
+<td>4.465</td>
+<td>0.235</td>
+<td>4.548</td>
+<td>0.266</td>
+<td>4.580</td>
+<td>0.272</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td rowspan="2">CPT(N)</td>
+<td></td>
+<td>5.643</td>
+<td>0.260</td>
+<td>4.857</td>
+<td>0.274</td>
+<td>4.643</td>
+<td>0.276</td>
+<td>—</td>
+<td>—</td>
+<td>4.570</td>
+<td>0.276</td>
+</tr>
+<tr>
+<td>CPT(C)</td>
+<td></td>
+<td>4.638</td>
+<td>0.262</td>
+<td>4.574</td>
+<td>0.272</td>
+<td>4.570</td>
+<td>0.275</td>
+<td>—</td>
+<td>—</td>
+<td>4.570</td>
+<td>0.276</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="144 842 863 871" data-label="Text">
+<p><math>\bar{w} = w E h^3 \times 10^2 / q_0 a^4</math>, <math>\sigma_x = \sigma_x(A, A, \pm h) h^2 / q_0 a^2</math>, <math>A = \frac{1}{2} a(1 \times 1 \text{ linear})</math>, <math>\frac{1}{2} a(2 \times 2 \text{ linear})</math>, <math>\frac{1}{16} a(4 \times 4 \text{ linear})</math>, <math>0.05283a</math> (<math>2 \times 2</math> quadratic).</p>
+</div>
+<div data-bbox="144 871 277 885" data-label="Text">
+<p><sup>1</sup> From Reddy (2002).</p>
+</div>

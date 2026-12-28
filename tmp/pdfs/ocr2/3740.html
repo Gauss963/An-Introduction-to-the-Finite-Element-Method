@@ -1,0 +1,25 @@
+<div data-bbox="588 95 920 128" data-label="Page-Header">CHAPTER 7: COMPUTER IMPLEMENTATION 363</div>
+<div data-bbox="132 178 310 220" data-label="Text">
+<p>over the range of <math>I</math>:</p>
+</div>
+<div data-bbox="351 253 919 308" data-label="Equation-Block">
+<math display="block">\text{ELK}(i, j) = \text{ELK}(i, j) + G_{ij}^e(\xi_I) J W_I \quad (7.2.6)</math>
+</div>
+<div data-bbox="130 322 920 519" data-label="Text">
+<p>Since <math>[K^e]</math>, <math>[M^e]</math>, <math>\{f^e\}</math> are evaluated for <math>e = 1, 2, \dots</math>, NEM, where NEM denotes the number of elements in the mesh, we must initialize all arrays that are being evaluated using the Gauss-Legendre quadrature. The initialization must be made outside of the Gauss-Legendre quadrature loop.</p>
+</div>
+<div data-bbox="129 522 920 714" data-label="Text">
+<p>The computation of coefficients <math>K_{ij}^e</math> in (7.2.5a) requires evaluation of <math>a</math>, <math>c</math>, <math>\psi_i</math>, and <math>d\psi_i/d\xi</math> at the Gauss point <math>\xi_I</math>. Hence, inside the loop on <math>I</math>, we call subroutine <b>SHAPE1D</b> to evaluate <math>\psi_i</math>, <math>d\psi_i/dx = (d\psi_i/d\xi)/J</math>. Fortran statements to evaluate <math>[K^e]</math> and <math>\{f^e\}</math> are given below.</p>
+</div>
+<div data-bbox="160 747 352 789" data-label="Text">
+<p>DO 100 NI = 1,NGP</p>
+</div>
+<div data-bbox="160 805 387 851" data-label="Text">
+<p>XI = GAUSPT(NI,NGP)</p>
+</div>
+<div data-bbox="136 864 706 911" data-label="Text">
+<p>C Call subroutine SHP1D to evaluate the interpolation functions</p>
+</div>
+<div data-bbox="136 921 711 964" data-label="Text">
+<p>C (SF) and their global derivatives (GDSF) at the Gauss point XI</p>
+</div>

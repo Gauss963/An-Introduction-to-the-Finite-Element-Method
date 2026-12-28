@@ -1,0 +1,56 @@
+<div data-bbox="213 43 892 57" data-label="Page-Header">CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MODELS 153</div>
+<div data-bbox="182 77 893 127" data-label="Text">
+<p>For the minimum number of linear elements, give (a) the boundary conditions on the nodal variables (primary as well as secondary variables) and (b) the final condensed finite element equations for the unknowns.</p>
+</div>
+<div data-bbox="263 164 763 311" data-label="Image"><img/></div>
+<div data-bbox="460 328 557 344" data-label="Caption">
+<p>Figure P3.9</p>
+</div>
+<div data-bbox="142 388 893 404" data-label="List-Group">
+<p>3.10 Resolve the problem in Example 3.2.1 using the uniform mesh of three linear finite elements.</p>
+</div>
+<div data-bbox="182 404 830 421" data-label="Text">
+<p>Answer: <math>U_2 = -0.02999</math>, <math>U_3 = -0.04257</math>, <math>(Q_1^1)_{def} = 0.08998</math>, <math>(Q_2^3)_{def} = 0.12771</math>.</p>
+</div>
+<div data-bbox="142 424 813 440" data-label="List-Group">
+<p>3.11 Solve the differential equation in Example 3.2.1 for the mixed boundary conditions</p>
+</div>
+<div data-bbox="427 451 643 488" data-label="Equation-Block">
+<math display="block">u(0) = 0, \quad \left( \frac{du}{dx} \right) \Big|_{x=1} = 1</math>
+</div>
+<div data-bbox="182 497 700 513" data-label="Text">
+<p>Use the uniform mesh of three linear elements. The exact solution is</p>
+</div>
+<div data-bbox="389 519 683 554" data-label="Equation-Block">
+<math display="block">u(x) = \frac{2 \cos(1-x) - \sin x}{\cos(1)} + x^2 - 2</math>
+</div>
+<div data-bbox="182 564 727 582" data-label="Text">
+<p>Answer: <math>U_2 = 0.4134</math>, <math>U_3 = 0.7958</math>, <math>U_4 = 1.1420</math>, <math>(Q_1^1)_{def} = -1.2402</math>.</p>
+</div>
+<div data-bbox="142 585 893 617" data-label="List-Group">
+<p>3.12 Solve the differential equation in Example 3.2.1 for the <i>natural</i> (or Neumann) boundary conditions</p>
+</div>
+<div data-bbox="403 625 670 663" data-label="Equation-Block">
+<math display="block">\left( \frac{du}{dx} \right) \Big|_{x=0} = 1, \quad \left( \frac{du}{dx} \right) \Big|_{x=1} = 0</math>
+</div>
+<div data-bbox="182 672 893 704" data-label="Text">
+<p>Use the uniform mesh of three linear finite elements to solve the problem. Verify your solution with the analytical solution</p>
+</div>
+<div data-bbox="388 715 683 748" data-label="Equation-Block">
+<math display="block">u(x) = \frac{\cos(1-x) + 2 \cos x}{\sin(1)} + x^2 - 2</math>
+</div>
+<div data-bbox="182 758 677 774" data-label="Text">
+<p>Answer: <math>U_1 = 1.0280</math>, <math>U_2 = 1.3002</math>, <math>U_4 = 1.4447</math>, <math>U_3 = 1.4821</math>.</p>
+</div>
+<div data-bbox="142 777 607 794" data-label="List-Group">
+<p>3.13 Solve the problem described by the following equations</p>
+</div>
+<div data-bbox="340 804 734 838" data-label="Equation-Block">
+<math display="block">-\frac{d^2 u}{dx^2} = \cos \pi x, \quad 0 &lt; x &lt; 1; \quad u(0) = 0, \quad u(1) = 0</math>
+</div>
+<div data-bbox="182 847 893 879" data-label="Text">
+<p>Use the uniform mesh of three linear elements to solve the problem and compare against the exact solution</p>
+</div>
+<div data-bbox="420 878 652 911" data-label="Equation-Block">
+<math display="block">u(x) = \frac{1}{\pi^2} (\cos \pi x + 2x - 1)</math>
+</div>

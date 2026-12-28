@@ -1,0 +1,43 @@
+<div data-bbox="102 75 475 91" data-label="Page-Header">54 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="127 128 401 145" data-label="Section-Header">
+<h3>Strain-Displacement Relations:</h3>
+</div>
+<div data-bbox="207 152 834 231" data-label="Equation-Block">
+<math display="block">\begin{aligned} \varepsilon_{xx} &amp;= \frac{\partial u}{\partial x}; &amp; \varepsilon_{yy} &amp;= \frac{\partial v}{\partial y}; &amp; \varepsilon_{zz} &amp;= \frac{\partial w}{\partial z} \\ \varepsilon_{xy} &amp;= \frac{1}{2} \left( \frac{\partial u}{\partial y} + \frac{\partial v}{\partial x} \right); \varepsilon_{xz} &amp;= \frac{1}{2} \left( \frac{\partial u}{\partial z} + \frac{\partial w}{\partial x} \right); \varepsilon_{yz} &amp;= \frac{1}{2} \left( \frac{\partial v}{\partial z} + \frac{\partial w}{\partial y} \right) \end{aligned} \quad (2.3.51)</math>
+</div>
+<div data-bbox="127 238 826 257" data-label="Text">
+<p>where <math>(u, v, w)</math> are the displacements of a point along the <math>(x, y, z)</math> coordinates, respectively.</p>
+</div>
+<div data-bbox="127 270 394 287" data-label="Section-Header">
+<h3>Stress Equilibrium Equations:</h3>
+</div>
+<div data-bbox="358 295 836 405" data-label="Equation-Block">
+<math display="block">\begin{aligned} \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{yz}}{\partial z} + f_x &amp;= 0 \\ \frac{\partial \sigma_{xz}}{\partial x} + \frac{\partial \sigma_{yx}}{\partial y} + \frac{\partial \sigma_{yz}}{\partial z} + f_y &amp;= 0 \\ \frac{\partial \sigma_{xz}}{\partial x} + \frac{\partial \sigma_{yz}}{\partial y} + \frac{\partial \sigma_{zz}}{\partial z} + f_z &amp;= 0 \end{aligned} \quad (2.3.52)</math>
+</div>
+<div data-bbox="127 422 630 439" data-label="Section-Header">
+<h3>Stress-Traction Relations (Cauchy's formula; see Fig. 2.3.3):</h3>
+</div>
+<div data-bbox="373 452 837 513" data-label="Equation-Block">
+<math display="block">\begin{aligned} \sigma_{xx}n_x + \sigma_{xy}n_y + \sigma_{xz}n_z &amp;= t_x \\ \sigma_{xy}n_x + \sigma_{yy}n_y + \sigma_{yz}n_z &amp;= t_y \\ \sigma_{xz}n_x + \sigma_{yz}n_y + \sigma_{zz}n_z &amp;= t_z \end{aligned} \quad (2.3.53)</math>
+</div>
+<div data-bbox="105 593 349 609" data-label="Section-Header">
+<h3>2.3.6 Hamilton's Principle</h3>
+</div>
+<div data-bbox="105 617 864 747" data-label="Text">
+<p>The principle of minimum total potential energy is limited to static equilibrium of solids. Hamilton's principle is a generalization of the principle of virtual displacements (see Reddy, 2002) to dynamics (i.e., time-dependent response) of solids. The principle assumes that the system under consideration is characterized by two energy functions: <i>kinetic energy</i> <math>K</math> and <i>potential energy</i> <math>\Pi</math>. For <i>continuous</i> systems (i.e., systems that cannot be described by a finite number of generalized coordinates), the energies can be expressed in terms of the dependent variables (which are functions of position) of the problem.</p>
+</div>
+<div data-bbox="139 746 864 764" data-label="Text">
+<p>Newton's second law of motion for a continuous body can be written in general terms as</p>
+</div>
+<div data-bbox="434 773 864 789" data-label="Equation-Block">
+<math display="block">\mathbf{F} - m\mathbf{a} = \mathbf{0} \quad (2.3.54)</math>
+</div>
+<div data-bbox="107 800 866 910" data-label="Text">
+<p>where <math>m</math> is the mass, <math>\mathbf{a}</math> the acceleration vector, and <math>\mathbf{F}</math> is the resultant of <i>all</i> forces acting on the body. The actual path <math>\mathbf{u} = \mathbf{u}(\mathbf{x}, t)</math> followed by a material particle in position <math>\mathbf{x}</math> in the body is varied, consistent with kinematic (essential) boundary conditions, to <math>\mathbf{u} + \delta\mathbf{u}</math>, where <math>\delta\mathbf{u}</math> is the admissible variation (or virtual displacement) of the path. We suppose that the varied path differs from the actual path except at initial and final times, <math>t_1</math> and <math>t_2</math>, respectively. Thus, an admissible variation <math>\delta\mathbf{u}</math> satisfies the conditions,</p>
+</div>
+<div data-bbox="395 918 866 936" data-label="Equation-Block">
+<math display="block">\delta\mathbf{u} = \mathbf{0} \text{ on } \Gamma_u \text{ for all } t \quad (2.3.55a)</math>
+</div>
+<div data-bbox="346 944 866 962" data-label="Equation-Block">
+<math display="block">\delta\mathbf{u}(\mathbf{x}, t_1) = \delta\mathbf{u}(\mathbf{x}, t_2) = \mathbf{0} \text{ for all } \mathbf{x} \quad (2.3.55b)</math>
+</div>

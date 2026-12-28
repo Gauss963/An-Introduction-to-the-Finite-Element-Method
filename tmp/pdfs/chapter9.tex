@@ -1,0 +1,786 @@
+% Source PDF 534
+\chapter{Interpolation Functions, Numerical Integration, and Modeling Considerations}
+\origpage{525}%
+\section{Introduction}
+
+In the previous chapter we studied the finite element analysis of a model second-order equation and its analogues in the fields of heat transfer, fluid mechanics, and solid mechanics. As part of this study we developed the interpolation functions for the basic elements, namely, the linear triangular and rectangular elements. These elements, which were developed in connection with the finite element analysis of a second-order partial differential equation in a single variable, are useful in all finite element models that admit Lagrange interpolation of the primary variables of the weak formulation. Thus, if a library of interpolation functions is available, then we can select admissible functions for the model from the library.
+
+The objective of this chapter is to develop a library of two-dimensional triangular and rectangular elements of the Lagrange family, i.e., elements over which only the function---not its derivatives---are interpolated. The Hermite cubic interpolation functions are also presented, without a derivation, for the sake of completeness and reference. Once we have elements of different shapes and order at our disposal, we can choose appropriate elements and associated interpolation functions for a given problem. The regularly shaped elements, called \emph{master elements}, for which interpolation functions are developed here, can be used for numerical evaluation of integrals defined on irregular elements. Of course, this requires a transformation of the geometry from the actual element shape to an associated master element. Section~9.3 deals with the transformation and numerical integration.
+
+\section{Element Library}
+
+\subsection{Triangular Elements}
+
+The linear (three-node) triangular element was developed in Section~8.2.5. Higher-order triangular elements (i.e., triangular elements with interpolation functions of higher degree) can be systematically developed with the help of the so-called \emph{Pascal's triangle}, which
+% Source PDF 535
+\origpage{526}%
+\bookfig{9.2.1}{Topmost six rows of Pascal's triangle for the generation of the Lagrange family of triangular elements.}
+
+contains the terms of polynomials of various degrees in the two coordinates $x$ and $y$, as shown in Fig.~9.2.1. Here $x$ and $y$ denote some local coordinates; they do not, in general, represent the global coordinates of the problem. We can view the position of the terms as the nodes of the triangle, with the constant term and the first and last terms of a given row being the vertices of the triangle. Of course, the shape of the triangle is arbitrary---not necessarily an equilateral triangle, as might appear from the position of the terms in Pascal's triangle. For example, a triangular element of order 2 (i.e., the degree of the polynomial is 2) contains six nodes, as can be seen from the third row of Pascal's triangle. The position of the six nodes in the triangle is at the three vertices and at the midpoints of the three sides. The polynomial involves six constants, which can be expressed in terms of the nodal values of the variable being interpolated:
+\[u = \sum_{i=1}^6 u_i \psi_i(x, y)\tag{9.2.1}\]
+where $\psi_i$ are the quadratic interpolation functions obtained following the same procedure as that used for the linear element in Section~8.2. In general, a $p$th-order triangular element has a number of $n$ nodes
+\[n = \frac{1}{2}(p+1)(p+2)\tag{9.2.2}\]
+and a complete polynomial of $p$th degree is given by
+\[u(x, y) = \sum_{i=1}^n a_i x^r y^s = \sum_{j=1}^n u_j \psi_j, \quad r + s \leq p\tag{9.2.3}\]
+% Source PDF 536
+\origpage{527}%
+The location of the entries in Pascal's triangle gives a symmetric location of nodal points in elements that will produce exactly the right number of nodes to define a Lagrange interpolation of any degree. It should be noted that the Lagrange family of triangular elements (of order greater than zero) should be used for second-order problems that require only the dependent variables (not their derivatives) of the problem to be continuous at interelement boundaries. It can be easily seen that the $p$th-degree polynomial associated with the $p$th-order Lagrange element, when evaluated on the boundary of the element, yields a $p$th-degree polynomial in the boundary coordinate. For example, the quadratic polynomial associated with the quadratic (six-node) triangular element shown in Fig.~9.2.2(a) is given by
+\[u^e(x, y) = a_1 + a_2x + a_3y + a_4xy + a_5x^2 + a_6y^2\tag{9.2.4}\]
+The derivatives of $u^e$ are
+\[\frac{\partial u^e}{\partial x} = a_2 + a_4y + 2a_5x, \quad \frac{\partial u^e}{\partial y} = a_3 + a_4x + 2a_6y\tag{9.2.5}\]
+The element shown in Fig.~9.2.2(a) is an arbitrary quadratic triangular element. By rotating and translating the $(x, y)$ coordinate system, we obtain the $(s, t)$ coordinate system [see Fig.~9.2.2(b)]. Since the transformation from the $(x, y)$ system to the $(s, t)$ system involves only rotation (which is linear) and translation, a $k$th-degree polynomial in the $(x, y)$
+
+\bookfig{9.2.2}{Variation of a function along the interelement boundaries of higher-order Lagrange elements: (a) a quadratic triangular element and (b) interelement continuity of a quadratic interpolation function.}
+% Source PDF 537
+\origpage{528}%
+coordinate system is still a $k$th-degree polynomial in the $(s, t)$ system:
+\[u^e(s, t) = \hat{a}_1 + \hat{a}_2s + \hat{a}_3t + \hat{a}_4st + \hat{a}_5s^2 + \hat{a}_6t^2\tag{9.2.6}\]
+where $\hat{a}_i$ ($i = 1, 2, \dots, 6$) are constants that depend on $a_i$ and the angle of rotation $\alpha$. Now by setting $t = 0$, we get the restriction of $u$ to side 1--2--3 of element $\Omega_e$:
+\[u^e(s, 0) = \hat{a}_1 + \hat{a}_2s + \hat{a}_5s^2\tag{9.2.7}\]
+which is a quadratic polynomial in $s$. If a neighboring element $\Omega_f$ has its side 5--4--3 in common with side 1--2--3 of element $\Omega_e$, then the function $u$ on side 5--4--3 of element $\Omega_f$ is also a quadratic polynomial
+\[u^f(s, 0) = \hat{b}_1 + \hat{b}_2s + \hat{b}_5s^2\tag{9.2.8}\]
+Since the polynomials are uniquely defined by the same nodal values $U_1 = u_1^e = u_5^f$, $U_2 = u_2^e = u_4^f$, and $U_3 = u_3^e = u_3^f$, we have $u^e(s, 0) = u^f(s, 0)$ and hence the function $u$ is uniquely defined on the interelement boundary of elements $e$ and $f$.
+
+The ideas discussed above can be easily extended to three dimensions, in which case Pascal's triangle takes the form of a Christmas tree and the elements are of a pyramid shape, called tetrahedral elements. We shall not elaborate on this any further because the scope of the present study is limited to two-dimensional elements only. A brief introduction to three-dimensional elements is presented in Chapter~14.
+
+Recall from (8.2.21)--(8.2.25) that the procedure for deriving the interpolation functions involves the inversion of a $n \times n$ matrix, where $n$ is the number of terms in the polynomial used to represent a function. When $n > 3$, this procedure is algebraically very tedious, and therefore we should devise an alternative way of developing the interpolation functions, as was discussed for one-dimensional elements in Chapter~3.
+
+The alternative derivation of the interpolation functions for the higher-order Lagrange family of triangular elements is simplified by use of the \emph{area} coordinates $L_i$. For triangular elements it is possible to construct three nondimensionalized coordinates $L_i$ ($i = 1, 2, 3$) that relate respectively to the sides directly opposite nodes 1, 2, and 3 such that (see Fig.~9.2.3)
+\[L_i = \frac{A_i}{A} \quad A = \sum_{i=1}^3 A_i\tag{9.2.9}\]
+\bookfig{9.2.3}{Definition of the natural coordinates of a triangular element.}
+% Source PDF 538
+\origpage{529}%
+where $A_i$ is the area of the triangle formed by nodes $j$ and $k$ and an arbitrary point $P$ in the element, and $A$ is the total area of the element. For example, $A_1$ is the area of the shaded triangle, which is formed by nodes 2 and 3 and point $P$. The point $P$ is at a perpendicular distance of $s$ from the side connecting nodes 2 and 3. We have $A_1 = \frac{1}{2}bs$ and $A = \frac{1}{2}bh$. Hence,
+\[L_1 = \frac{A_1}{A} = \frac{s}{h}\]
+Clearly, $L_1$ is zero on side 2--3 (hence, zero at nodes 2 and 3) and has a value of unity at node 1. Thus, $L_1$ is the interpolation function associated with node 1. Similarly, $L_2$ and $L_3$ are the interpolation functions associated with nodes 2 and 3, respectively. In summary, we have
+\[\psi_i = L_i\tag{9.2.10}\]
+for a linear triangular element. We shall use $L_i$ to construct interpolation functions for higher-order triangular elements.
+
+Consider a higher-order element with $k$ nodes (equally spaced) per side [see Fig.~9.2.4(a)]. Then the total number of nodes in the element is given by
+\[n = \sum_{i=0}^{k-1} (k-i) = k + (k-1) + \dots + 1 = \frac{1}{2}k(k+1)\tag{9.2.11}\]
+\bookfig{9.2.4}{Construction of the element interpolation functions of the Lagrange triangular elements: (a) an arbitrary $(k-1)$th-order element; and (b) linear, quadratic, and cubic elements.}
+% Source PDF 539
+\origpage{530}%
+and the degree of the interpolation functions is equal to $k - 1$. For example, for the quadratic element we have $k - 1 = 2$ and $n = 6$. Let the corner (i.e., vertex) nodes be denoted by $I$, $J$, and $K$, and let $h_I$ be the perpendicular distance of the node $I$ from the side connecting $J$ and $K$. Then the distance $s_p$ to the $p$th row parallel to side $J - K$ (under the assumption that the nodes are equally spaced along the sides and the rows) is given in nondimensional form by
+\[s_p = \frac{p}{k-1}, \quad s_0 = 0, \quad s_{k-1} = 1\tag{9.2.12}\]
+The interpolation function $\psi_I$ should be zero at the nodes on the lines $L_I = 0, 1/(k-1), \dots, p/(k-1)$ ($p = 0, 1, \dots, k-2$), and $\psi_I$ should be equal to 1 at $L_I = s_{k-1}$. Thus, we have the necessary information for constructing the interpolation function $\psi_I$ for vertex node $I$ ($I = 1, 2, 3$):
+\[\psi_I = \frac{(L_I - s_0)(L_I - s_1)(L_I - s_2) \cdots (L_I - s_{k-2})}{(s_{k-1} - s_0)(s_{k-1} - s_1) \cdots (s_{k-1} - s_{k-2})} = \prod_{p=0}^{k-2} \frac{L_I - s_p}{s_{k-1} - s_p}\tag{9.2.13}\]
+Similar expressions can be derived for nodes located at other than the vertices. In general, $\psi_i$ for node $i$ is given by
+\[\psi_i = \prod_{j=1}^{k-1} \frac{f_j}{f_j^i}\tag{9.2.14}\]
+where $f_j$ are functions of $L_1$, $L_2$, and $L_3$, and $f_j^i$ is the value of $f_j$ at node $i$. The functions $f_j$ are derived from the equations of $k - 1$ lines that pass through all the nodes except node $i$. The procedure is illustrated below via an example.
+
+\examplehead{9.2.1}{}
+
+First, consider the triangular element that has two nodes per side (i.e., $k = 2$). This is the linear triangular element with the total number of nodes equal to three ($n = 3$). For node 1 [see Fig.~9.2.4(b)], we have $k - 2 = 0$ and
+\[x_0 = 0, \quad x_1 = 1, \quad \psi_1 = \frac{L_1 - x_0}{x_1 - x_0} = L_1\tag{9.2.15a}\]
+Similarly, for $\psi_2$ and $\psi_3$, we obtain
+\[\psi_2 = L_2, \quad \psi_3 = L_3\tag{9.2.15b}\]
+Next, consider the triangular element with three nodes per side ($k = 3$). The total number of nodes is equal to six. For node 1, we have
+\[x_0 = 0, \quad x_1 = \frac{1}{2}, \quad x_2 = 1\]
+\[\psi_1 = \frac{L_1 - x_0}{x_2 - x_0} \frac{L_1 - x_1}{x_2 - x_1} = L_1(2L_1 - 1)\tag{9.2.16a}\]
+% Source PDF 540
+\origpage{531}%
+The function $\psi_2$ [see Fig.~9.2.4(b)] should vanish at nodes 1, 3, 4, 5, and 6, and should be equal to 1 at node 2. Equivalently, $\psi_2$ should vanish along the lines connecting nodes 1 and 5, and 3 and 5. These two lines are given in terms of $L_1$ and $L_2$ (note that the subscripts of $L$ refer to the nodes in the three-node triangular element) as $L_2 = 0$ and $L_1 = 0$. Hence, we have
+\[\psi_2 = \frac{L_2 - s_0}{s_1 - s_0} \frac{L_1 - s_0}{s_1 - s_0} = \frac{L_2 - 0}{\frac{1}{2}} \frac{L_1 - 0}{\frac{1}{2}} = 4L_1L_2\tag{9.2.16b}\]
+Similarly,
+\[\psi_3 = L_2(2L_2 - 1), \quad \psi_4 = 4L_2L_3, \quad \psi_5 = L_3(2L_3 - 1), \quad \psi_6 = 4L_1L_3\tag{9.2.16c}\]
+As a last example, consider the cubic element (i.e., $k - 1 = 3$). For $\psi_1$ we note that it must vanish along lines $L_1 = 0$, $L_1 = \frac{1}{3}$, and $L_1 = \frac{2}{3}$. Therefore, we have
+\[\psi_1 = \frac{L_1 - 0}{1 - 0} \frac{L_1 - \frac{1}{3}}{1 - \frac{1}{3}} \frac{L_1 - \frac{2}{3}}{1 - \frac{2}{3}} = \frac{1}{2} L_1(3L_1 - 1)(3L_1 - 2)\]
+The function $\psi_2$ must vanish along lines $L_1 = 0$, $L_2 = 0$, and $L_1 = 1/3$ (and node 2 is at a distance of $2/3$ along $L_1$ and a distance of $1/3$ along $L_2$)
+\[\psi_2 = \frac{L_1 - 0}{\frac{2}{3} - 0} \frac{L_2 - 0}{\frac{1}{3} - 0} \frac{L_1 - \frac{1}{3}}{\frac{2}{3} - \frac{1}{3}} = \frac{9}{2} L_2L_1(3L_1 - 1)\]
+Similarly, we can derive other functions. Thus, we have
+\[\begin{aligned} \psi_1 &= \frac{1}{2} L_1(3L_1 - 1)(3L_1 - 2), & \psi_2 &= \frac{9}{2} L_2L_1(3L_1 - 1) \\ \psi_3 &= \frac{9}{2} L_1L_2(3L_2 - 1), & \psi_4 &= \frac{1}{2} L_2(3L_2 - 1)(3L_2 - 2) \\ \psi_5 &= \frac{9}{2} L_2L_3(3L_3 - 1), & \psi_6 &= \frac{9}{2} L_2L_3(3L_3 - 1) \\ \psi_7 &= \frac{1}{2} L_3(3L_3 - 1)(3L_3 - 2), & \psi_8 &= \frac{9}{2} L_3L_1(3L_3 - 1) \\ \psi_9 &= \frac{9}{2} L_1L_3(3L_1 - 1), & \psi_{10} &= 27L_1L_2L_3 \end{aligned}\tag{9.2.17}\]
+It should be pointed out that the area coordinates $L_i$ facilitate not only the construction of the interpolation functions for the higher-order elements but also the integration of functions of $L_i$ over line paths and areas. The following exact integration formulas prove to be useful:
+\[\int_a^b L_1^m L_2^n \dd s = \frac{m!n!}{(m+n+1)!} (b-a)\tag{9.2.18a}\]
+\[\int \int_{\text{area}} L_1^m L_2^n L_3^p \dd A = \frac{m!n!p!}{(m+n+p+2)!} 2A\tag{9.2.18b}\]
+% Source PDF 541
+\origpage{532}%
+where $m, n$, and $p$ are arbitrary (positive) integers, $A$ is the area of the domain of integration, and $m!$ denotes the factorial of $m$ ($0! = 1$). Of course, we should transform the integrals from the $x$ and $y$ coordinates to $L_i$ coordinates using the transformation,
+\[x = \sum_{i=1}^n x_i L_i \quad y = \sum_{i=1}^n y_i L_i\tag{9.2.19}\]
+where $(x_i, y_i)$ are the global coordinates of the $i$th node of the element.
+
+\subsection{Rectangular Elements}
+
+Analogous to the Lagrange family of triangular elements (see Fig.~9.2.1), the Lagrange family of rectangular elements can be developed from a rectangular array as shown in Fig.~9.2.5. Since a linear rectangular element has four corners (hence, four nodes), the polynomial should have the first four terms $1, x, y$, and $xy$ (which form a parallelogram in Pascal's triangle and a rectangle in the array given in Fig.~9.2.5). The coordinates $(x, y)$ are usually taken to be the element (i.e., local) coordinates. In general, a $p$th-order Lagrange rectangular element has $n$ nodes, with
+\[n = (p+1)^2 \quad (p=0, 1, \dots)\]
+and the associated polynomial contains the terms from the $p$th parallelogram or the $p$th rectangle in Fig.~9.2.5. When $p=0$, it is understood (as in triangular elements) that the node is at the center of the element (i.e., the variable is a constant on the entire element). The Lagrange quadratic rectangular element has nine nodes, and the associated polynomial is given by
+\[u(x, y) = a_1 + a_2x + a_3y + a_4xy + a_5x^2 + a_6y^2 + a_7x^2y + a_8xy^2 + a_9x^2y^2\tag{9.2.20a}\]
+\[\frac{\partial u}{\partial x} = a_2 + a_4y + 2a_5x + 2a_7xy + a_8y^2 + 2a_9xy^2\]
+\[\frac{\partial u}{\partial y} = a_3 + a_4x + 2a_6y + a_7x^2 + 2a_8xy + 2a_9x^2y\tag{9.2.20b}\]
+The polynomial contains the complete polynomial of the second degree plus the third-degree terms $x^2y$ and $xy^2$ and also the $x^2y^2$ term. Four of the nine nodes are placed at the four corners, four at the midpoints of the sides, and one at the center of the element. The polynomial is uniquely determined by specifying its values at each of the nine nodes. Moreover, along the sides of the element, the polynomial is quadratic (with three terms---as can be seen by setting $y=0$) and is determined by its values at the three nodes on that side. If two rectangular elements share a side and the polynomial is required to have the same values from both elements at the three nodes of the elements, then $u$ is uniquely defined along the entire side (shared by the two elements). Note that the normal derivatives of $u$ approximated by the quadratic Lagrange polynomials is quadratic in the tangential direction and linear in the normal direction (i.e., $\partial u/\partial x$ is quadratic in $y$ and linear in $x$, and $\partial u/\partial y$ is quadratic in $x$ and linear in $y$). Plots of $\psi_1$, $\psi_2$, and $\psi_5$
+% Source PDF 542
+\origpage{533}%
+\bookfig{9.2.5}{Lagrange and screendipity families of rectangular finite elements:}
+% Source PDF 543
+\origpage{534}%
+\bookfig{9.2.6}{Node numbers and interpolation functions for the rectangular elements of the Lagrange family.}
+
+(the node numbers correspond to those in Fig.~9.2.6) of the nine-node rectangular element are shown in Fig.~9.2.7.
+
+The $p$th-order Lagrange rectangular element has the $p$th-degree polynomial
+\[\begin{aligned}
+ u(x, y) &= \sum_{i=1}^n a_i x^j y^k & (j + k \leq p + 1; j, k \leq p) \\
+ &= \sum_{i=1}^n u_i \psi_i & (9.2.21)
+ \end{aligned}\]
+and $\psi_i$ are called the $p$th-order Lagrange interpolation functions.
+
+The Lagrange interpolation functions associated with rectangular elements can be obtained from corresponding one-dimensional Lagrange interpolation functions by taking the tensor product of the $x$ direction (one-dimensional) interpolation functions with the $y$ direction (one-dimensional) interpolation functions. Let the $x$ and $y$ coordinates be taken along element sides with the origin of the coordinate system at the lower left corner of the rectangle. Then for an element with dimensions $a$ and $b$ along the $x$ and $y$ directions, respectively, the interpolation functions are given as follows:
+% Source PDF 544
+\origpage{535}%
+\bookfig{9.2.7}{Geometric variation of the Lagrange interpolation functions at nodes 1, 2, and 5 (see Fig. 9.2.6) of the nine-node quadratic element.}
+
+Linear ($p = 1$)
+\[\begin{bmatrix} \psi_1 & \psi_3 \\ \psi_2 & \psi_4 \end{bmatrix} = \begin{pmatrix} 1 - \frac{x}{a} \\ \frac{x}{a} \end{pmatrix} \left\{ 1 - \frac{y}{b} & \frac{y}{b} \right\} \\
+ = & \left[ \begin{pmatrix} 1 - \frac{x}{a} \\ \frac{x}{a} \end{pmatrix} \begin{pmatrix} 1 - \frac{y}{b} \end{pmatrix} \begin{pmatrix} 1 - \frac{x}{a} & \frac{y}{b} \\ \frac{x}{a} & \frac{y}{b} \end{pmatrix} \right]\tag{9.2.22}\]
+Quadratic ($p = 2$)
+\[\begin{bmatrix} \psi_1 & \psi_4 & \psi_7 \\ \psi_2 & \psi_5 & \psi_8 \\ \psi_3 & \psi_6 & \psi_9 \end{bmatrix} = \left\{ \begin{array}{c} \frac{\left( x - \frac{1}{2}a \right) (x - a)}{\left( -\frac{1}{2}a \right) (-a)} \\ \frac{x(x - a)}{\frac{1}{2}a\left(\frac{1}{2}a - a\right)} \\ \frac{x\left(x - \frac{1}{2}a\right)}{a\left(\frac{1}{2}a\right)} \end{array} \right\} \left\{ \begin{array}{c} \frac{\left( y - \frac{1}{2}b \right) (y - b)}{\frac{1}{2}b^2} \\ \frac{y(y - b)}{-\frac{1}{4}b^2} \\ \frac{y(y - b/2)}{\frac{1}{2}b^2} \end{array} \right\}^T\tag{9.2.23}\]
+% Source PDF 545
+\origpage{536}%
+where the two vectors are the one-dimensional interpolation functions along the $x$ and $y$ directions, respectively. We obtain
+\[\begin{aligned}\psi_1 &= \left(1 - \frac{2x}{a}\right) \left(1 - \frac{x}{a}\right) \left(1 - \frac{2y}{b}\right) \left(1 - \frac{y}{b}\right), & \psi_2 &= \frac{4x}{a} \left(1 - \frac{x}{a}\right) \left(1 - \frac{2y}{b}\right) \left(1 - \frac{y}{b}\right) \\ \psi_3 &= \frac{x}{a} \left(\frac{2x}{a} - 1\right) \left(1 - \frac{2y}{b}\right) \left(1 - \frac{y}{b}\right), & \psi_4 &= \left(1 - \frac{2x}{a}\right) \left(1 - \frac{x}{a}\right) \frac{4y}{b} \left(1 - \frac{y}{b}\right) \\ \psi_5 &= \frac{4x}{a} \left(1 - \frac{x}{a}\right) \frac{4y}{b} \left(1 - \frac{y}{b}\right), & \psi_6 &= \frac{x}{a} \left(\frac{2x}{a} - 1\right) \frac{4y}{b} \left(1 - \frac{y}{b}\right) \\ \psi_7 &= \left(1 - \frac{2x}{a}\right) \left(1 - \frac{x}{a}\right) \frac{y}{b} \left(\frac{2y}{b} - 1\right), & \psi_8 &= \frac{4x}{a} \left(1 - \frac{x}{a}\right) \frac{y}{b} \left(\frac{2y}{b} - 1\right) \\ \psi_9 &= \frac{x}{a} \left(\frac{2x}{a} - 1\right) \frac{y}{b} \left(\frac{2y}{b} - 1\right)\end{aligned}\tag{9.2.24}\]
+\topic{pth Order}
+\[\begin{bmatrix} \psi_1 & \psi_{p+2} & \dots & \psi_k \\ \psi_2 & & & \\ \vdots & \ddots & & \vdots \\ \psi_p & & & \ddots \\ \psi_{p+1} & \psi_{2p+2} & \dots & \psi_n \end{bmatrix} = \begin{bmatrix} f_1 \\ f_2 \\ \vdots \\ f_{p+1} \end{bmatrix} \begin{bmatrix} g_1 \\ g_2 \\ \vdots \\ g_{p+1} \end{bmatrix}^T \tag{9.2.25}\]
+\[k = (p+1)p + 1, \quad n = (p+1)^2\]
+where $f_i(x)$ and $g_i(y)$ are the $p$th-order interpolants in $x$ and $y$, respectively. For example, the polynomial
+\[f_i(\xi) = \frac{(\xi - \xi_1)(\xi - \xi_2) \cdots (\xi - \xi_{i-1})(\xi - \xi_{i+1}) \cdots (\xi - \xi_{p+1})}{(\xi_i - \xi_1)(\xi_i - \xi_2) \cdots (\xi_i - \xi_{i-1})(\xi_i - \xi_{i+1}) \cdots (\xi_i - \xi_{p+1})} \tag{9.2.26}\]
+(where $\xi_i$ is the $\xi$ coordinate of node $i$) is the $p$th-degree interpolation polynomial in $\xi$ that vanishes at points $\xi_1, \xi_2, \dots, \xi_{i-1}, \xi_{i+1}, \dots, \xi_{p+1}$. We recall that $(x, y)$ are the element coordinates.
+
+It is convenient (for numerical integration purposes) to express the interpolation functions in (9.2.22)--(9.2.25) in terms of the natural coordinates $\xi$ and $\eta$:
+\[\xi = \frac{2(x - x_1) - a}{a}, \quad \eta = \frac{2(y - y_1) - b}{b} \tag{9.2.27}\]
+where $x_1$ and $y_1$ are the global coordinates of node 1 in the local $x$ and $y$ coordinates. For a coordinate system with origin fixed at node 1 and coordinates parallel to the sides of the element, we have $x_1 = y_1 = 0$. In this case, the quadratic interpolation functions in (9.2.24) can be written in terms of the natural coordinates $\xi$ and $\eta$ as
+\[\begin{aligned}\psi_1 &= \frac{1}{4}(\xi - \xi^2)(\eta - \eta^2), & \psi_5 &= (1 - \xi^2)(1 - \eta^2) \\ \psi_2 &= -\frac{1}{2}(1 - \xi^2)(\eta - \eta^2), & \psi_6 &= \frac{1}{2}(\xi + \xi^2)(1 - \eta^2)\end{aligned}\]
+% Source PDF 546
+\origpage{537}%
+\[\begin{aligned}\psi_3 &= -\frac{1}{4}(\xi + \xi^2)(\eta - \eta^2), & \psi_7 &= -\frac{1}{4}(\xi - \xi^2)(\eta + \eta^2) & (9.2.28) \\ \psi_4 &= -\frac{1}{2}(\xi - \xi^2)(1 - \eta^2), & \psi_8 &= \frac{1}{2}(1 - \xi^2)(\eta + \eta^2) \\ \psi_9 &= \frac{1}{4}(\xi + \xi^2)(\eta + \eta^2)\end{aligned}\]
+The reader should be cautioned that the subscripts of $\psi_i$ refer to the node numbering used in Fig.~9.2.6. For any renumbering of the nodes, the subscripts of the interpolation functions should be changed accordingly.
+
+\subsection{The Serendipity Elements}
+
+Since the internal nodes of the higher-order elements of the Lagrange family do not contribute to the interelement connectivity, they can be condensed out at the element level so that the size of the element matrices is reduced. Alternatively, we can use the so-called serendipity elements to avoid the internal nodes present in the Lagrange elements. The serendipity elements are those rectangular elements which have no interior nodes. In other words, all the node points are on the boundary of the element. The interpolation functions for serendipity elements cannot be obtained using tensor products of one-dimensional interpolation functions. Instead, an alternative procedure that employs the interpolation properties in (8.2.33) is used. Here we illustrate how to construct the interpolation functions for the eight-node (quadratic) element using the natural coordinates $(\xi, \eta)$.
+
+The interpolation function for node 1 should take on a value of zero at nodes 2, 3, ..., 8, and a value of unity at node 1. Equivalently, $\psi_1$ should vanish on the sides defined by the equations $1 - \xi = 0$, $1 - \eta = 0$, and $1 + \xi + \eta = 0$ (see Fig.~9.2.8). Therefore, $\psi_1$ is of the
+
+\bookfig{9.2.8}{Node numbers and interpolation functions associated with the serendipity family of elements.}
+% Source PDF 547
+\origpage{538}%
+form
+\[\psi_1(\xi, \eta) = c(1 - \xi)(1 - \eta)(1 + \xi + \eta)\tag{9.2.29a}\]
+where $c$ is a constant that should be determined so as to yield $\psi_1(-1, -1) = 1$. We obtain $c = -\frac{1}{4}$, and therefore
+\[\psi_1(\xi, \eta) = -\frac{1}{4}(1 - \xi)(1 - \eta)(1 + \xi + \eta)\tag{9.2.29b}\]
+We can construct other interpolation functions in a similar manner. We have
+\[\begin{aligned} \psi_1 &= -\frac{1}{4}(1 - \xi)(1 - \eta)(1 + \xi + \eta), & \psi_2 &= \frac{1}{2}(1 - \xi^2)(1 - \eta) \\ \psi_3 &= \frac{1}{4}(1 + \xi)(1 - \eta)(-1 + \xi - \eta), & \psi_4 &= \frac{1}{2}(1 - \xi)(1 - \eta^2) \\ \psi_5 &= \frac{1}{2}(1 + \xi)(1 - \eta^2), & \psi_6 &= \frac{1}{4}(1 - \xi)(1 + \eta)(-1 - \xi + \eta) \\ \psi_7 &= \frac{1}{2}(1 - \xi^2)(1 + \eta), & \psi_8 &= \frac{1}{4}(1 + \xi)(1 + \eta)(-1 + \xi + \eta) \end{aligned}\tag{9.2.30}\]
+Note that all the $\psi_i$ for the eight-node element have the form
+\[\psi_i = c_1 + c_2\xi + c_3\eta + c_4\xi\eta + c_5\xi^2 + c_6\eta^2 + c_7\xi^2\eta + c_8\xi\eta^2\tag{9.2.31a}\]
+The derivatives of $\psi_i$ with respect to $\xi$ and $\eta$ are of the form,
+\[\begin{aligned} \frac{\partial \psi_i}{\partial \xi} &= c_2 + c_4\eta + 2c_5\xi + 2c_7\xi\eta + c_8\eta^2 \\ \frac{\partial \xi_i}{\partial \eta} &= c_3 + c_4\xi + 2c_6\eta + c_7\xi^2 + 2c_8\xi\eta \end{aligned}\tag{9.2.31b}\]
+Plots of $\psi_1$ and $\psi_2$ (the node numbers correspond to those in Fig.~9.2.8) for the eight-node serendipity element are shown in Fig.~9.2.9. It should be noted that $\psi_2$ of the nine-node element is zero at the element center, whereas $\psi_2$ of the eight-node element is nonzero there. The interpolation functions $\psi_i$ for the twelve-node element are of the form
+\[\psi_i = \text{terms of the form in (9.2.31a)} + c_9\xi^3 + c_{10}\eta^3 + c_{11}\xi^3\eta + c_{12}\xi\eta^3\tag{9.2.32}\]
+The interpolation functions for the cubic serendipity element, which has 12 nodes, are
+\[\begin{aligned} \psi_1 &= \frac{1}{32}(1 - \xi)(1 - \eta)[-10 + 9(\xi^2 + \eta^2)], & \psi_2 &= \frac{9}{32}(1 - \eta)(1 - \xi^2)(1 - 3\xi) \\ \psi_3 &= \frac{9}{32}(1 - \eta)(1 - \xi^2)(1 + 3\xi), \\ \psi_4 &= \frac{1}{32}(1 + \xi)(1 - \eta)[-10 + 9(\xi^2 + \eta^2)] \\ \psi_5 &= \frac{9}{32}(1 - \xi)(1 - \eta^2)(1 - 3\eta), & \psi_6 &= \frac{9}{32}(1 + \xi)(1 - \eta^2)(1 - 3\eta) \\ \psi_7 &= \frac{9}{32}(1 - \xi)(1 - \eta^2)(1 + 3\eta), & \psi_8 &= \frac{9}{32}(1 + \xi)(1 - \eta^2)(1 + 3\eta) \end{aligned}\]
+% Source PDF 548
+\origpage{539}%
+\bookfig{9.2.9}{Graphical representation of the interpolation functions associated with nodes 1 and 2 of the eight-node serendipity element (see Fig. 9.2.8).}
+\[\begin{aligned}
+ \psi_9 &= \frac{1}{32}(1 - \xi)(1 + \eta)[-10 + 9(\xi^2 + \eta^2)], & \psi_{10} &= \frac{9}{32}(1 + \eta)(1 - \xi^2)(1 - 3\xi) \\
+ \psi_{11} &= \frac{9}{32}(1 + \eta)(1 - \xi^2)(1 + 3\xi), \\
+ \psi_{12} &= \frac{1}{32}(1 + \xi)(1 + \eta)[-10 + 9(\xi^2 + \eta^2)] \tag{9.2.33}
+ \end{aligned}\]
+\subsection{Hermite Cubic Interpolation Functions}
+
+In the above discussion, we developed only the Lagrange interpolation functions for triangular and rectangular elements. The Hermite family of interpolation functions (which interpolate the function and its derivatives) were not discussed. We recall that such functions are required in the finite element formulation of fourth-order (or higher-order) differential equations (e.g., the Euler--Bernoulli beam theory of Chapter~4 and the classical or Kirchhoff plate theory of Chapter~12). For the sake of completeness, while not presenting the details of the derivation, the Hermite cubic interpolation functions for two rectangular elements are summarized in Table~9.2.1. The first one is based on the interpolation of $(u, \partial u / \partial x, \partial u / \partial y, \partial^2 u / \partial x \partial y)$ at each node, and the second one is based on the interpolation
+% Source PDF 549
+\origpage{540}%
+\textbf{Table~9.2.1} Interpolation functions for the linear and quadratic Lagrange rectangular elements, quadratic serendipity element, and Hermite cubic rectangular elements.\textsuperscript{1}
+\begin{tabular}{ccc}
+Element type & Interpolation functions & Remarks \\
+\textbf{Lagrange element} \\
+
+\emph{Linear} & $\frac{1}{4}(1 + \xi_0)(1 + \eta_0)$ & Node $i = 1, \dots, 4$ \\
+
+\emph{Quadratic} & $\psi_i = \frac{1}{2}\xi_0(1 + \xi_0)\eta_0(1 + \eta_0)$ 
+$\psi_i = \frac{1}{2}\eta_0(1 + \eta_0)(1 - \xi^2)$ 
+$\psi_i = \frac{1}{2}\xi_0(1 + \xi_0)(1 - \eta^2)$ 
+$\psi_i = (1 - \xi^2)(1 - \eta^2)$ & Corner node $i$ Side node $i, \xi_i = 0$ Side node $i, \eta_i = 0$ Interior node $i$ \\
+
+\textbf{Serendipity element} \\
+
+\emph{Quadratic} & $\psi_i = \frac{1}{4}(1 + \xi_0)(1 + \eta_0)(\xi_0 + \eta_0 - 1)$ 
+$\psi_i = \frac{1}{2}(1 - \xi^2)(1 + \eta_0)$ 
+$\psi_i = \frac{1}{2}(1 + \xi_0)(1 - \eta^2)$ & Corner node $i$ Side node $i, \xi_i = 0$ Side node $i, \eta_i = 0$ \\
+
+\textbf{Hermite cubic element} \\
+
+\emph{Nonconforming element} \\
+
+Variable $u$ & $[I = 4(i - 1) + 1, i = 1, \dots, 4]$ &  \\
+
+Derivative $(\partial u / \partial x)$ & $\varphi_I = \frac{1}{16}(\xi + \xi_i)^2(\xi_0 - 2)(\eta + \eta_i)^2(\eta_0 - 2)$ &  \\
+
+Derivative $(\partial u / \partial y)$ & $\varphi_{I+1} = -\frac{1}{16}\xi_i(\xi + \xi_i)^2(\xi_0 - 1)(\eta + \eta_i)^2(\eta_0 - 2)$ &  \\
+
+Derivative $(\partial^2 u / \partial x \partial y)$ & $\varphi_{I+2} = -\frac{1}{16}(\xi + \xi_i)^2(\xi_0 - 2)\eta_i(\eta + \eta_i)^2(\eta_0 - 1)$ &  \\
+
+Derivative $(\partial^2 u / \partial x \partial y)$ & $\varphi_{I+3} = \frac{1}{16}\xi_i(\xi + \xi_i)^2(\xi_0 - 1)\eta_i(\eta + \eta_i)^2(\eta_0 - 1)$ &  \\
+
+\emph{Conforming element} \\
+
+Variable $u$ & $[I = 3(i - 1) + 1, i = 1, \dots, 4]$ &  \\
+
+Derivative $(\partial u / \partial x)$ & $\varphi_I = \frac{1}{8}(\xi_0 + 1)(\eta_0 + 1)(2 + \xi_0 + \eta_0 - \xi^2 - \eta^2)$ &  \\
+
+Derivative $(\partial u / \partial y)$ & $\varphi_{I+1} = \frac{1}{8}\xi_i(\xi_0 + 1)^2(\xi_0 - 1)(\eta_0 + 1)$ &  \\
+
+Derivative $(\partial u / \partial y)$ & $\varphi_{I+2} = \frac{1}{8}\eta_i(\xi_0 + 1)(\eta_0 + 1)^2(\eta_0 - 1)$ &  \\
+
+ & $\xi = (x - x_c)/a, \eta = (y - y_c)/b, \xi_0 = \xi\xi_i, \eta_0 = \eta\eta_i$ &  \\
+\end{tabular}
+
+\textsuperscript{1} See Fig.~9.2.10 for the coordinate system; $(\xi_i, \eta_i)$ denote the natural coordinates of the $i$th node of the element; $(x_c, y_c)$ are the global coordinates of the center of the element; and $2a$ and $2b$ are the sides of the rectangular element.
+
+of $(u, \partial u / \partial x, \partial u / \partial y)$ at each node. The node numbering system in Table~9.2.1 refers to that used in Fig.~9.2.10.
+
+\section{Numerical Integration}
+
+\subsection{Preliminary Comments}
+
+An accurate representation of irregular domains (i.e., domains with curved boundaries) can be accomplished by the use of refined meshes and/or irregularly shaped curvilinear elements. For example, a nonrectangular region cannot be represented accurately using rectangular elements; however, it can be represented by quadrilateral elements. Since the interpolation functions are easily derivable for a rectangular element and it is easier to evaluate integrals over rectangular geometries, we transform the finite element integral statements defined over quadrilaterals to a rectangle. The transformation results in complicated expressions in terms of the coordinates used for the rectangular element. Therefore, numerical integration is used to evaluate such complicated expressions. Numerical integration schemes, such as the Gauss--Legendre numerical integration scheme, require the integral to be evaluated on a specific domain or with respect to a specific coordinate system. The Gauss--Legendre quadrature, for example, requires the integral to be expressed over a square region $\hat{\Omega}$ of
+% Source PDF 550
+\origpage{541}%
+\bookfig{9.2.10}{Triangular and rectangular elements with the standard node numbering system. (a) linear and quadratic triangular elements; (b) linear and quadratic Lagrange elements; and (c) Hermite cubic element.}
+
+dimension 2 by 2 and the coordinate system $(\xi, \eta)$ to be such that $-1 \leq (\xi, \eta) \leq 1$. The transformation of the geometry and the variable coefficients of the differential equation from the problem coordinates $(x, y)$ to the coordinates $(\xi, \eta)$ results in algebraically complex expressions, and they preclude analytical (i.e., exact) evaluation of the integrals. Thus, the transformation of a given integral expression, defined over element $\Omega_c$, to one of the domain $\hat{\Omega}$ facilitates the numerical integration. Each element of the finite element mesh is transformed to $\hat{\Omega}$ only for the purpose of numerically evaluating the integrals. The element $\hat{\Omega}$ is called a \emph{master element}. For example, every quadrilateral element can be transformed to a square element with side 2 that facilitates the use of Gauss--Legendre quadrature to evaluate integrals defined over the quadrilateral element.
+
+The transformation between $\Omega_c$ and $\hat{\Omega}$ [or equivalently, between $(x, y)$ and $(\xi, \eta)$] is accomplished by a coordinate transformation of the form
+\[x = \sum_{j=1}^m x_j^e \hat{\psi}_j^e(\xi, \eta) \quad y = \sum_{j=1}^m y_j^e \hat{\psi}_j^e(\xi, \eta)\tag{9.3.1}\]
+% Source PDF 551
+\origpage{542}%
+\bookfig{9.3.1}{Mapping of a master rectangular element to an arbitrary quadrilateral element of a finite element mesh.}
+
+where $\hat{\psi}_j^e$ denote the finite element interpolation functions of the master element $\hat{\Omega}$. Although the Lagrange interpolation of the geometry is implied by Eq. (9.3.1), we can also use Hermite interpolation. Consider, as an example, the master element shown in Fig.~9.3.1. The coordinates in the master element are chosen to be the natural coordinates $(\xi, \eta)$ such that $-1 \leq (\xi, \eta) \leq 1$. This choice is dictated by the limits of integration in the Gauss-Legendre quadrature rule, which is used to evaluate the integrals. For this case, the $\hat{\psi}_j^e$ denote the interpolation functions of the four-node rectangular element shown in Fig.~9.3.1 (i.e., $m = 4$). The transformation (9.3.1) maps a point $(\xi, \eta)$ in the master element $\hat{\Omega}$ onto a point $(x, y)$ in element $\Omega_e$ and vice versa if the Jacobian of the transformation is positive-definite. The transformation maps the line $\xi = 1$ in $\hat{\Omega}$ to the line defined parametrically by $x = x(1, \eta)$ and $y = y(1, \eta)$ in the $(x, y)$ plane. For instance, consider the line $\xi = 1$ in the master element $\hat{\Omega}$. We have
+\[\begin{aligned}
+ x(1, \eta) &= \sum_{i=1}^4 x_i \hat{\psi}_i(1, \eta) = x_1 \cdot 0 + \frac{1}{2} x_2(1 - \eta) + \frac{1}{2} x_3(1 + \eta) + x_4 \cdot 0 \\
+ &= \frac{1}{2}(x_2 + x_3) + \frac{1}{2}(x_3 - x_2)\eta \tag{9.3.2} \\
+ y(1, \eta) &= \sum_{i=1}^4 y_i \hat{\psi}_i(1, \eta) = \frac{1}{2}(y_2 + y_3) + \frac{1}{2}(y_3 - y_2)\eta
+ \end{aligned}\]
+Clearly, $x$ and $y$ are linear functions of $\eta$. Therefore, they define a straight line. Similarly, the lines $\xi = -1$ and $\eta = \pm 1$ are mapped into straight lines in the element $\Omega_e$. In other words, the master element $\hat{\Omega}$ is transformed, under the linear transformation, into a quadrilateral element (i.e., a four-sided element whose sides are not parallel) in the $(x, y)$ plane.
+% Source PDF 552
+\origpage{543}%
+Conversely, every quadrilateral element of a mesh can be transformed to the same four-node square (master) element $\hat{\Omega}$ in the $(\xi, \eta)$ plane (see Fig.~9.3.1).
+
+In general, the dependent variable(s) of the problem are approximated by expressions of the form,
+\[u(x, y) = \sum_{j=1}^n u_j^c \psi_j^c(x, y)\tag{9.3.3}\]
+The interpolation functions $\psi_j^c$ used for the approximation of the dependent variable are, in general, different from $\hat{\psi}_j^c$ used in the approximation of the geometry. Depending on the relative degree of approximations used for the geometry [see Eq. (9.3.1)] and the dependent variable(s) [see Eq. (9.3.3)], the finite element formulations are classified into three categories.
+\begin{enumerate}
+\item \emph{Superparametric} ($m > n$): The approximation used for the geometry is higher order than that used for the dependent variable.
+
+\item \emph{Isoparametric} ($m = n$): Equal degree of approximation is used for both geometry and dependent variables.
+
+\item \emph{Subparametric} ($m < n$): Higher-order approximation of the dependent variable is used. (9.3.4)
+\end{enumerate}
+
+For example, in the finite element analysis of the Euler--Bernoulli beams, we used linear Lagrange interpolation of the geometry,
+\[x = \sum_{j=1}^2 x_j^c \hat{\psi}_j^c(\xi) = x_A + \frac{1}{2} h_e(1 + \xi)\tag{9.3.5}\]
+whereas the Hermite cubic interpolation was used to approximate the transverse deflection. Such formulation falls into the subparametric category. Since the axial displacement is approximated by the linear Lagrange interpolation functions, it can be said that isoparametric formulation is used for the axial displacement. Superparametric formulations are rarely used. Also, the approximation of the geometry by Hermite family of interpolation functions is not common.
+
+\subsection{Coordinate Transformations}
+
+It should be noted that the transformation of a quadrilateral element of a mesh to the master element $\hat{\Omega}$ is solely for the purpose of numerically evaluating the integrals. \emph{No transformation of the physical domain or elements is involved in the finite element analysis.} The resulting algebraic equations of the finite element formulation are always among the nodal values of the physical domain. Different elements of the finite element mesh can be generated from the same master element by assigning the global coordinates of the elements (see Fig.~9.3.1). Master elements of different order define different transformations and hence different collections of finite element meshes. For example, a cubic-order master rectangular element can be used to generate a mesh of cubic curvilinear quadrilateral elements. Thus, with the help of an appropriate master element, any arbitrary element of a mesh can be generated. However, the transformations of a master element should be such that there exist no spurious gaps between elements and no element overlaps occur. The elements in Figs.~9.2.6 and 9.2.8 can be used as master elements.
+% Source PDF 553
+\origpage{544}%
+When a typical element of the finite element mesh is transformed to its master element for the purpose of numerically evaluating integrals, the integrand also must be expressed in terms of the coordinates $(\xi, \eta)$ of the master element. For example, consider the element coefficients
+\[K_{ij}^e = \int_{\Omega^e} \left[ a(x, y) \frac{\partial \psi_i^e}{\partial x} \frac{\partial \psi_j^e}{\partial x} + b(x, y) \frac{\partial \psi_i^e}{\partial y} \frac{\partial \psi_j^e}{\partial y} + c(x, y) \psi_i^e \psi_j^e \right] \dd x \dd y\tag{9.3.6}\]
+The integrand (i.e., the expression in the square brackets under the integral) is a function of the global coordinates $x$ and $y$. We must rewrite it in terms of $\xi$ and $\eta$ using the transformation (9.3.1). Note that the integrand contains not only functions but also derivatives with respect to the global coordinates $(x, y)$. Therefore, we must relate $\partial \psi_i^e / \partial x$ and $\partial \psi_i^e / \partial y$ to $\partial \psi_i^e / \partial \xi$ and $\partial \psi_i^e / \partial \eta$ using the transformation (9.3.1).
+
+The functions $\psi_i^e(x, y)$ can be expressed in terms of the local coordinates $\xi$ and $\eta$ by means of Eq. (9.3.1). Hence, by the chain rule of partial differentiation, we have
+\[\begin{aligned} \frac{\partial \psi_i^e}{\partial \xi} &= \frac{\partial \psi_i^e}{\partial x} \frac{\partial x}{\partial \xi} + \frac{\partial \psi_i^e}{\partial y} \frac{\partial y}{\partial \xi} \\ \frac{\partial \psi_i^e}{\partial \eta} &= \frac{\partial \psi_i^e}{\partial x} \frac{\partial x}{\partial \eta} + \frac{\partial \psi_i^e}{\partial y} \frac{\partial y}{\partial \eta} \end{aligned}\tag{9.3.7a}\]
+or, in matrix notation
+\[\begin{bmatrix} \frac{\partial \psi_i^e}{\partial \xi} \\ \frac{\partial \psi_i^e}{\partial \eta} \end{bmatrix} = \begin{bmatrix} \frac{\partial x}{\partial \xi} & \frac{\partial y}{\partial \xi} \\ \frac{\partial x}{\partial \eta} & \frac{\partial y}{\partial \eta} \end{bmatrix} \begin{bmatrix} \frac{\partial \psi_i^e}{\partial x} \\ \frac{\partial \psi_i^e}{\partial y} \end{bmatrix} \equiv [J] \begin{bmatrix} \frac{\partial \psi_i^e}{\partial x} \\ \frac{\partial \psi_i^e}{\partial y} \end{bmatrix}\tag{9.3.7b}\]
+which gives the relation between the derivatives of $\psi_i^e$ with respect to the global and local coordinates. The matrix $[J]$ is called the \emph{Jacobian matrix} of the transformation (9.3.1):
+\[[J] = \begin{bmatrix} \frac{\partial x}{\partial \xi} & \frac{\partial y}{\partial \xi} \\ \frac{\partial x}{\partial \eta} & \frac{\partial y}{\partial \eta} \end{bmatrix}\tag{9.3.8}\]
+Note from the expression given for $K_{ij}^e$ in Eq. (9.3.6) that we must relate $\partial \psi_i^e / \partial x$ and $\partial \psi_i^e / \partial y$ to $\partial \psi_i^e / \partial \xi$ and $\partial \psi_i^e / \partial \eta$, whereas Eq. (9.3.7) provides the inverse relations. Therefore, Eq. (9.3.7b) must be inverted
+\[\begin{bmatrix} \frac{\partial \psi_i^e}{\partial x} \\ \frac{\partial \psi_i^e}{\partial y} \end{bmatrix} = [J]^{-1} \begin{bmatrix} \frac{\partial \psi_i^e}{\partial \xi} \\ \frac{\partial \psi_i^e}{\partial \eta} \end{bmatrix}\tag{9.3.9}\]
+This requires that the Jacobian matrix $[J]$ be nonsingular.
+
+Although it is possible to write the relationship (9.3.9) directly by means of the chain rule,
+\[\begin{aligned} \frac{\partial \psi_i^e}{\partial x} &= \frac{\partial \psi_i^e}{\partial \xi} \frac{\partial \xi}{\partial x} + \frac{\partial \psi_i^e}{\partial \eta} \frac{\partial \eta}{\partial x} \\ \frac{\partial \psi_i^e}{\partial y} &= \frac{\partial \psi_i^e}{\partial \xi} \frac{\partial \xi}{\partial y} + \frac{\partial \psi_i^e}{\partial \eta} \frac{\partial \eta}{\partial y} \end{aligned}\tag{9.3.10}\]
+% Source PDF 554
+\origpage{545}%
+it is not possible to evaluate $\partial\xi/\partial x$, $\partial\xi/\partial y$, $\partial\eta/\partial x$, and $\partial\eta/\partial y$ directly from the transformation equation (9.3.1). The transformation equation (9.3.1) allows direct evaluation of $\partial x/\partial\xi$, $\partial x/\partial\eta$, $\partial y/\partial\xi$, and $\partial y/\partial\eta$, and therefore $[J]$, as discussed next.
+
+Using the transformation (9.3.1), we can write
+\[\begin{aligned}\frac{\partial x}{\partial\xi} &= \sum_{j=1}^m x_j \frac{\partial \hat{\psi}_j^e}{\partial\xi}, & \frac{\partial y}{\partial\xi} &= \sum_{j=1}^m y_j \frac{\partial \hat{\psi}_j^e}{\partial\xi} \\ \frac{\partial x}{\partial\eta} &= \sum_{j=1}^m x_j \frac{\partial \hat{\psi}_j^e}{\partial\eta}, & \frac{\partial y}{\partial\eta} &= \sum_{j=1}^m y_j \frac{\partial \hat{\psi}_j^e}{\partial\eta}\end{aligned}\tag{9.3.11a}\]
+and
+\[\begin{aligned}[J] &= \begin{bmatrix} \frac{\partial x}{\partial\xi} & \frac{\partial y}{\partial\xi} \\ \frac{\partial x}{\partial\eta} & \frac{\partial y}{\partial\eta} \end{bmatrix} = \begin{bmatrix} \sum_{i=1}^m x_i \frac{\partial \hat{\psi}_i}{\partial\xi} & \sum_{i=1}^m y_i \frac{\partial \hat{\psi}_i}{\partial\xi} \\ \sum_{i=1}^m x_i \frac{\partial \hat{\psi}_i}{\partial\eta} & \sum_{i=1}^m y_i \frac{\partial \hat{\psi}_i}{\partial\eta} \end{bmatrix} \\ &= \begin{bmatrix} \frac{\partial \hat{\psi}_1}{\partial\xi} & \frac{\partial \hat{\psi}_2}{\partial\xi} & \dots & \frac{\partial \hat{\psi}_m}{\partial\xi} \\ \frac{\partial \hat{\psi}_1}{\partial\eta} & \frac{\partial \hat{\psi}_2}{\partial\eta} & \dots & \frac{\partial \hat{\psi}_m}{\partial\eta} \end{bmatrix} \begin{bmatrix} x_1 & y_1 \\ x_2 & y_2 \\ \vdots & \vdots \\ x_m & y_m \end{bmatrix}\end{aligned}\tag{9.3.11b}\]
+Thus, given the global coordinates $(x_j, y_j)$ of element nodes and the interpolation functions $\hat{\psi}_j^e$ used for geometry, the Jacobian matrix can be evaluated using Eq. (9.3.8). Note that $\hat{\psi}_j^e$ are different, in general, from $\psi_j^e$ used in the approximation of the dependent variables.
+
+In order to compute the global derivatives of $\psi_i^e$ (i.e., derivatives of $\psi_i^e$ with respect to $x$ and $y$), Eq. (9.3.9) requires inversion of the Jacobian matrix. A necessary and sufficient condition for $[J]^{-1}$ to exist is that the determinant $|J|$, called the Jacobian $J$, be nonzero at every point $(\xi, \eta)$ in $\hat{\Omega}$:
+\[J \equiv \det[J] = \frac{\partial x}{\partial\xi} \frac{\partial y}{\partial\eta} - \frac{\partial x}{\partial\eta} \frac{\partial y}{\partial\xi} > 0\tag{9.3.12}\]
+From Eq. (9.3.12) it is clear that the functions $\xi = \xi(x, y)$ and $\eta = \eta(x, y)$ must be continuous, differentiable, and invertible. Moreover, the transformation should be algebraically simple so that the Jacobian matrix can be easily evaluated. Transformations of the form in Eq. (9.3.1) satisfy these requirements and the requirement that no spurious gaps between elements or overlapping of elements should occur. We consider an example to illustrate the invertibility requirements.
+
+\examplehead{9.3.1}{}
+
+Consider the three-element mesh of quadrilaterals shown in Fig.~9.3.2. The master element is the four-node square. Elements 1 and 2 have counterclockwise element node numbering consistent with the node numbering in the master element, and element 3 has node numbering
+% Source PDF 555
+\origpage{546}%
+\bookfig{9.3.2}{Examples of transformations of the master rectangular element $\Omega_R$.}
+
+opposite to that of the master element. Elements 1 and 3 are \emph{convex} domains in the sense that the line segment connecting any two arbitrary points of a convex domain lies entirely in the element. Clearly, element 2 is not convex because, for example, the line segment joining nodes 1 and 3 is not entirely inside the element. In the following paragraphs, we investigate the effect of node numbering and element convexity on the transformations from the master element to each of the three elements.
+
+First, we compute the elements of the Jacobian matrix (the interpolation functions are given in Fig.~9.3.2)
+\[\begin{aligned}\frac{\partial x}{\partial \xi} &= \sum_{i=1}^4 x_i \frac{\partial \psi_i}{\partial \xi} = \frac{1}{4} [-x_1(1-\eta) + x_2(1-\eta) + x_3(1+\eta) - x_4(1+\eta)] \\ \frac{\partial x}{\partial \eta} &= \sum_{i=1}^4 x_i \frac{\partial \psi_i}{\partial \eta} = \frac{1}{4} [-x_1(1-\xi) - x_2(1+\xi) + x_3(1+\xi) + x_4(1+\xi)] \\ \frac{\partial y}{\partial \xi} &= \sum_{i=1}^4 y_i \frac{\partial \psi_i}{\partial \xi} = \frac{1}{4} [-y_1(1-\eta) + y_2(1-\eta) + y_3(1+\eta) - y_4(1+\eta)] \\ \frac{\partial y}{\partial \eta} &= \sum_{i=1}^4 y_i \frac{\partial \psi_i}{\partial \eta} = \frac{1}{4} [-y_1(1-\xi) - y_2(1+\xi) + y_3(1+\xi) + y_4(1+\xi)]\end{aligned}\tag{9.3.13}\]
+Next, we evaluate the Jacobian for each of the elements.
+% Source PDF 556
+\origpage{547}%
+\textbf{Element 1.} We have $x_1 = x_4 = 0$, $x_2 = x_3 = 2$; $y_1 = y_2 = 0$, $y_3 = 3$, $y_4 = 5$. The transformation and Jacobian are given by
+\[x = 2\psi_2 + 2\psi_3 = 1 + \xi, \quad y = 3\psi_3 + 5\psi_4 = (1 + \eta) \left(2 - \frac{1}{3}\xi\right)\tag{9.3.14a}\]
+\[J = \det[J] = \begin{vmatrix} \frac{\partial x}{\partial \xi} & \frac{\partial y}{\partial \xi} \\ \frac{\partial x}{\partial \eta} & \frac{\partial y}{\partial \eta} \end{vmatrix} = \begin{vmatrix} 1 & -\frac{1}{2}(1 + \eta) \\ 0 & 2 - \frac{1}{2}\xi \end{vmatrix} = \frac{1}{2}(4 - \xi) > 0\tag{9.3.14b}\]
+Clearly, the Jacobian is linear in $\xi$, and for all values of $\xi$ in $-1 \leq \xi \leq 1$, it is positive. Therefore, the transformation (9.3.14a) is invertible:
+\[1 + \xi = x, \quad 1 + \eta = \frac{2y}{5 - x}\]
+\textbf{Element 2.} Here we have $x_1 = x_4 = 2$, $x_2 = 3$, $x_3 = 5$, $y_1 = 0$, $y_2 = 2$, and $y_3 = y_4 = 3$. The transformation and the Jacobian are given by
+\[x = 3 + \xi + \frac{1}{2}\eta + \frac{1}{2}\xi\eta, \quad y = 2 + \frac{1}{2}\xi + \eta - \frac{1}{2}\xi\eta\tag{9.3.15a}\]
+\[J = \begin{vmatrix} \frac{\partial x}{\partial \xi} & \frac{\partial y}{\partial \xi} \\ \frac{\partial x}{\partial \eta} & \frac{\partial y}{\partial \eta} \end{vmatrix} = \begin{vmatrix} 1 + \frac{1}{2}\eta & \frac{1}{2}(1 - \eta) \\ \frac{1}{2}(1 + \xi) & 1 - \frac{1}{2}\xi \end{vmatrix} = \frac{3}{4}(1 + \eta - \xi)\tag{9.3.15b}\]
+The Jacobian is \emph{not} nonzero everywhere in the master element. It is zero along the line $\xi = 1 + \eta$, and it is negative in the shaded area of the master element (see Fig.~9.3.2). Moreover, this area is mapped into the shaded area outside element 2. Thus, elements with any interior angle greater than $\pi$ should not be used in any finite element mesh.
+
+\textbf{Element 3.} We have $x_1 = 2$, $x_2 = 0$, $x_3 = x_4 = 5$, $y_1 = y_4 = 3$, and $y_2 = y_3 = 5$. The transformation and the Jacobian become (note that the nodes are numbered clockwise)
+\[x = 3 - \frac{1}{2}\xi + 2\eta + \frac{1}{2}\xi\eta, \quad y = 4 + \xi\tag{9.3.16a}\]
+\[J = \begin{vmatrix} \frac{\partial x}{\partial \xi} & \frac{\partial y}{\partial \xi} \\ \frac{\partial x}{\partial \eta} & \frac{\partial y}{\partial \eta} \end{vmatrix} = \begin{vmatrix} -\frac{1}{2}(1 - \eta) & 1 \\ 2 + \frac{1}{2}\xi & 0 \end{vmatrix} = \sim \left(2 + \frac{1}{2}\xi\right) < 0\tag{9.3.16b}\]
+The negative Jacobian indicates that a right-hand coordinate system is mapped into a left-hand coordinate system. Such coordinate transformations should be avoided.
+
+The above example illustrates, for the four-node master element, that nonconvex elements are not admissible in finite element meshes. In general, any interior angle $\theta$ (see Fig.~9.3.3) should not be too small or too large because the Jacobian $J = (|dr_1||dr_2| \sin \theta)/\dd \xi \dd \eta$ will be very small. Similar restrictions hold for higher-order master elements. Additional restrictions also exist for higher-order elements. For example, for higher-order triangular and rectangular elements, the placing of the side and interior nodes is restricted.
+% Source PDF 557
+\origpage{548}%
+\bookfig{9.3.3}{Some restrictions on element transformations.}
+
+For the eight-node rectangular element, it can be shown that the side nodes should be placed at a distance greater than or equal to a quarter of the length of the side from either corner node (see Fig.~9.3.3).
+
+Returning to numerical evaluation of integrals, we have from Eq. (9.3.9),
+\[\left\{ \frac{\partial \psi_i^e}{\partial x} \left. \right| \begin{array}{c} \frac{\partial \psi_i^e}{\partial x} \\ \frac{\partial \psi_i^e}{\partial y} \end{array} \right\} = [J]^{-1} \left\{ \frac{\partial \psi_i^e}{\partial \xi} \left. \right| \begin{array}{c} \frac{\partial \psi_i^e}{\partial \xi} \\ \frac{\partial \psi_i^e}{\partial \eta} \end{array} \right\} \equiv [J^*] \left\{ \frac{\partial \psi_i^e}{\partial \xi} \left. \right| \begin{array}{c} \frac{\partial \psi_i^e}{\partial \xi} \\ \frac{\partial \psi_i^e}{\partial \eta} \end{array} \right\}\tag{9.3.17}\]
+where $J_{ij}^*$ is the element in position $(i, j)$ of the inverse of the Jacobian matrix,
+\[[J]^{-1} \equiv [J^*] = \begin{bmatrix} J_{11}^* & J_{12}^* \\ J_{21}^* & J_{22}^* \end{bmatrix}\tag{9.3.18}\]
+The element area $\dd A = \dd x \dd y$ in element $\Omega_e$ is transformed to
+\[\dd A \equiv \dd x \dd y = J \dd \xi \dd \eta\tag{9.3.19}\]
+in the master element $\hat{\Omega}$.
+
+Equations (9.3.9), (9.3.11), (9.3.18), and (9.3.19) provide the necessary relations to transform integral expressions on any element $\Omega_e$ to an associated master element $\hat{\Omega}$. For instance, consider the integral expression in Eq. (9.3.6) where $a = a(x, y)$, $b = b(x, y)$, and $c = c(x, y)$ are functions of $x$ and $y$. Suppose that the mesh of finite elements is generated
+% Source PDF 558
+\origpage{549}%
+by a master element $\hat{\Omega}$. Under the transformation (9.3.1), we can write
+\[\begin{aligned} K_{ij}^e &= \int_{\Omega_e} \left( a \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} + b \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} + c \psi_i \psi_j \right) \dd x \dd y \\ &= \int_{\hat{\Omega}} \left[ \hat{a} \left( J_{11}^* \frac{\partial \psi_i}{\partial \xi} + J_{12}^* \frac{\partial \psi_i}{\partial \eta} \right) \left( J_{11}^* \frac{\partial \psi_j}{\partial \xi} + J_{12}^* \frac{\partial \psi_j}{\partial \eta} \right) \right. \\ &\quad \left. + \hat{b} \left( J_{21}^* \frac{\partial \psi_i}{\partial \xi} + J_{22}^* \frac{\partial \psi_i}{\partial \eta} \right) \left( J_{21}^* \frac{\partial \psi_j}{\partial \xi} + J_{22}^* \frac{\partial \psi_j}{\partial \eta} \right) + \hat{c} \psi_i \psi_j \right] J \dd \xi \dd \eta \\ &\equiv \int_{\hat{\Omega}} F(\xi, \eta) \dd \xi \dd \eta \end{aligned}\tag{9.3.20}\]
+where $J_{ij}^*$ are the elements of the inverse of the Jacobian matrix in (9.3.18), and $\hat{a} = a(\xi, \eta)$, and so on. Equations (9.3.9), (9.3.11), and (9.3.18)--(9.3.20) are valid for master elements of both rectangular and triangular geometry. The master triangular and rectangular elements for linear and quadratic triangular and quadrilateral elements are shown in Fig.~9.3.4.
+
+\subsection{Integration over a Master Rectangular Element}
+
+Quadrature formulas for integrals defined over a rectangular master element $\hat{\Omega}_R$ (such as that shown in Fig.~9.3.4) can be derived from the one-dimensional quadrature formulae presented in Section~7.6.4. We have
+\[\begin{aligned} \int_{\hat{\Omega}_R} F(\xi, \eta) \dd \xi \dd \eta &= \int_{-1}^1 \left[ \int_{-1}^1 F(\xi, \eta) \dd \eta \right] \dd \xi \approx \int_{-1}^1 \left[ \sum_{J=1}^N F(\xi, \eta_J) W_J \right] \dd \xi \\ &\approx \sum_{J=1}^M \sum_{J=1}^N F(\xi_J, \eta_J) W_J W_J \end{aligned}\tag{9.3.21}\]
+where $M$ and $N$ denote the number of quadrature points in the $\xi$ and $\eta$ directions, $(\xi_J, \eta_J)$ denote the Gauss points, and $W_J$ and $W_J$ denote the corresponding Gauss weights (see Table~7.1.2). The selection of the number of Gauss points is based on the same formula as that given in Section~7.1.5: A polynomial of degree $p$ is integrated exactly employing $N = \text{int}[\frac{1}{2}(p+1)]$, i.e., the smallest integer greater than $\frac{1}{2}(p+1)$. In most cases, the interpolation functions are of the same degree in both $\xi$ and $\eta$, and therefore $M = N$. When the integrand is of different degree in $\xi$ and $\eta$, the number of Gauss points is selected on the basis of the largest-degree polynomial. The minimum allowable quadrature rule is one that computes the mass of the element exactly when the density is constant.
+
+Table~9.3.1 contains information on the selection of the integration order and the location of the Gauss points for linear, quadratic, and cubic elements. The maximum degree of the polynomial refers to the degree of the highest polynomial in $\xi$ or $\eta$ that is present in the integrands of the element matrices of the type in Eq. (9.3.20). Note that the polynomial degree of coefficients as well as $J_{ij}^*$ and $J$ should be accounted for in determining the total polynomial degree of the integrand. Of course, the coefficients $a$, $b$, and $c$, and $J_{ij}^*$ in general may not be polynomials. In those cases, their functional variations must be approximated
+% Source PDF 559
+\origpage{550}%
+\bookfig{9.3.4}{Linear and quadratic master finite elements and their typical counterparts in the problem coordinate system.}
+
+by a suitable polynomial (for example, by a binomial series) in order to determine the polynomial degree of the integrand.
+
+The $N \times N$ Gauss point locations are given by the \emph{tensor product} of one-dimensional Gauss points $\xi_I$:
+\[\left\{ \begin{array}{l} \xi_1 \\ \xi_2 \\ \vdots \\ \xi_N \end{array} \right\} \{\xi_1, \xi_2, \dots, \xi_N\} \equiv \begin{bmatrix} (\xi_1, \xi_1) & (\xi_1, \xi_2) & \dots & (\xi_1, \xi_N) \\ (\xi_2, \xi_1) & \ddots & & \vdots \\ \vdots & & \ddots & \\ (\xi_N, \xi_1) & \dots & & (\xi_N, \xi_N) \end{bmatrix}\tag{9.3.22}\]
+The values of $\xi_I$ ($I = 1, 2, \dots, N$) are presented in Table~9.3.1 (also, see Table~7.1.2).
+
+The next two examples illustrate the evaluation of the Jacobian and element matrices on rectangular elements.
+% Source PDF 560
+\origpage{551}%
+\textbf{Table~9.3.1} Selection of the integration order and location of the Gauss points for linear, quadratic, and cubic quadrilateral elements (nodes not shown).
+
+*See Table~6.1.2 for the integration points and weights for each coordinate direction.
+
+\examplehead{9.3.2}{}
+
+Consider the quadrilateral element $\Omega_1$ shown in Fig.~9.3.2. We wish to evaluate $\partial \psi_i / \partial x$ and $\partial \psi_i / \partial y$ at $(\xi, \eta) = (0, 0)$ and $(\frac{1}{2}, \frac{1}{2})$ using the isoparametric formulation (i.e., $\hat{\psi}_i = \psi_i$). From
+% Source PDF 561
+\origpage{552}%
+Eq. (9.3.11b) we have
+\[[J] = \begin{bmatrix} \frac{\partial x}{\partial \xi} & \frac{\partial y}{\partial \xi} \\ \frac{\partial x}{\partial \eta} & \frac{\partial y}{\partial \eta} \end{bmatrix} = \frac{1}{4} \begin{bmatrix} -(1-\eta) & 1-\eta & 1+\eta & -(1+\eta) \\ -(1-\xi) & -(1+\xi) & 1+\xi & 1-\xi \end{bmatrix} \begin{bmatrix} 0.0 & 0.0 \\ 2.0 & 0.0 \\ 2.0 & 3.0 \\ 0.0 & 5.0 \end{bmatrix} \\ = \begin{bmatrix} 1 & -\frac{1}{2}(1+\eta) \\ 0 & \frac{1}{2}(4-\xi) \end{bmatrix}\]
+The inverse of the Jacobian matrix is given by
+\[[J]^{-1} = \begin{bmatrix} 1 & \frac{1+\eta}{4-\xi} \\ 0 & \frac{2}{4-\xi} \end{bmatrix}, \quad J_{11}^* = 1, \quad J_{21}^* = 0, \quad J_{12}^* = \frac{1+\eta}{4-\xi}, \quad J_{22}^* = \frac{2}{4-\xi}\]
+From (9.3.9), we have
+\[\frac{\partial \psi_i}{\partial x} = \frac{\partial \psi_i}{\partial \xi} + \frac{1+\eta}{4-\xi} \frac{\partial \psi_i}{\partial \eta}, \quad \frac{\partial \psi_i}{\partial y} = \frac{2}{4-\xi} \frac{\partial \psi_i}{\partial \eta}\]
+where
+\[\psi_i = \frac{1}{4}(1 + \xi \xi_i)(1 + \eta \eta_i), \quad \frac{\partial \psi_i}{\partial \xi} = \frac{1}{4} \xi_i (1 + \eta \eta_i), \quad \frac{\partial \psi_i}{\partial \eta} = \frac{1}{4} \eta_i (1 + \xi \xi_i)\tag{9.3.23}\]
+$(\xi_i, \eta_i)$ being the coordinates of the $i$th node in the master element (see Fig.~9.3.2):
+\begin{tabular}{ccc}
+Node & $\xi_i$ & $\eta_i$ \\
+1 & -1 & -1 \\
+
+2 & 1 & -1 \\
+
+3 & 1 & 1 \\
+
+4 & -1 & 1 \\
+\end{tabular}
+
+Thus, we have
+\[\begin{aligned} \frac{\partial \psi_i}{\partial x} &= \frac{1}{4} \xi_i (1 + \eta \eta_i) + \frac{1}{4} \left( \frac{1+\eta}{4-\xi} \right) \eta_i (1 + \xi \xi_i) \\ \frac{\partial \psi_i}{\partial y} &= \frac{1}{4} \frac{2}{(4-\xi)} \eta_i (1 + \xi \xi_i) \end{aligned}\]
+In particular, at $(\xi, \eta) = (0, 0)$ the derivatives of $\psi_i$ with respect to the global coordinates $(x, y)$ are
+\[\frac{\partial \psi_i}{\partial x} = \frac{1}{4} \xi_i + \frac{1}{16} \eta_i, \quad \frac{\partial \psi_i}{\partial y} = \frac{1}{8} \eta_i\]
+% Source PDF 562
+\origpage{553}%
+and at $(\xi, \eta) = (0.5, 0.5)$ they are
+\[\frac{\partial \psi_i}{\partial x} = \frac{1}{8} \xi_i (2 + \eta_i) + \frac{3}{56} \eta_i (2 + \xi_i), \quad \frac{\partial \psi_i}{\partial y} = \frac{1}{14} \eta_i (2 + \xi_i)\]
+\examplehead{9.3.3}{}
+
+Consider the quadrilateral element in Fig.~9.3.5. We wish to compute the following element matrices using the Gauss-Legendre quadrature:
+\[\begin{aligned} S_{ij}^{00} &= \int_{\Omega} \psi_i \psi_j \, \dd x \, \dd y, & S_{ij}^{11} &= \int_{\Omega} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} \, \dd x \, \dd y \\ S_{ij}^{22} &= \int_{\Omega} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} \, \dd x \, \dd y, & S_{ij}^{12} &= \int_{\Omega} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial y} \, \dd x \, \dd y \end{aligned}\tag{9.3.24}\]
+The transformation equations are
+\[\begin{aligned} x &= 0 \cdot \hat{\psi}_1 + 5\hat{\psi}_2 + 4\hat{\psi}_3 + 1 \cdot \hat{\psi}_4 = \frac{1}{4} (10 + 8\xi - 2\xi\eta) \\ y &= 0 \cdot \hat{\psi}_1 - 1 \cdot \hat{\psi}_2 + 5\hat{\psi}_3 + 4\hat{\psi}_4 = \frac{1}{4} (8 + 10\eta + 2\xi\eta) \end{aligned}\]
+the Jacobian matrix and its inverse are
+\[[J] = \begin{bmatrix} \frac{\partial x}{\partial \xi} & \frac{\partial y}{\partial \xi} \\ \frac{\partial x}{\partial x} & \frac{\partial y}{\partial y} \\ \frac{\partial \eta}{\partial \eta} & \frac{\partial \eta}{\partial \eta} \end{bmatrix} = \frac{1}{4} \begin{bmatrix} 8 - 2\eta & 2\eta \\ -2\xi & 10 + 2\xi \end{bmatrix}, \quad J = \frac{1}{4} [(4 - \eta)(5 + \xi) + \xi\eta] = \frac{1}{4} (20 + 4\xi - 5\eta)\]
+\[[J]^{-1} = \frac{1}{4J} \begin{bmatrix} 10 + 2\xi & -2\eta \\ 2\xi & 8 - 2\eta \end{bmatrix}, \quad J_{11}^* = \frac{10 + 2\xi}{20 + 4\xi - 5\eta}, \quad J_{12}^* = -\frac{2\eta}{20 + 4\xi - 5\eta}\]
+\[J_{21}^* = \frac{2\xi}{20 + 4\xi - 5\eta}, \quad J_{22}^* = \frac{8 - 2\eta}{20 + 4\xi - 5\eta}\]
+\bookfig{9.3.5}{Geometry of the bilinear element used in Example 9.3.3.}
+% Source PDF 563
+\origpage{554}%
+The matrix $[J]$ transforms base vectors $\hat{e}_i = (1, 0)$ and $\hat{e}_j = (0, 1)$ in the $xy$ system to the base vectors $\hat{e}_i$ and $\hat{e}_j$ in the $\xi\eta$ system
+\[\frac{1}{4} \begin{bmatrix} 8-2\eta & 2\eta \\ -2\xi & 10+2\xi \end{bmatrix} \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \frac{1}{4} \begin{bmatrix} 8-2\eta \\ 2\eta \end{bmatrix}, \quad \frac{1}{4} \begin{bmatrix} 8-2\eta & 2\eta \\ -2\xi & 10+2\xi \end{bmatrix} \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \frac{1}{4} \begin{bmatrix} -2\xi \\ 10+2\xi \end{bmatrix}\]
+or
+\[\hat{e}_i = \frac{1}{4} [(8-2\eta)\hat{e}_i + 2\eta\hat{e}_j], \quad \hat{e}_j = \frac{1}{4} [-2\xi\hat{e}_i + (10+2\xi)\hat{e}_j]\]
+Hence, the area element $dxdy$ in the $xy$ system is related to the area element $\dd \xi \dd \eta$ in the $\xi\eta$ system by
+\[\dd x \dd y = \frac{1}{16} \begin{bmatrix} 8-2\eta & -2\xi \\ 2\eta & 10+2\xi \end{bmatrix} \dd \xi \dd \eta = J \dd \xi \dd \eta\tag{9.3.25}\]
+The coefficients $S_{ij}^{(0)}$ and $S_{ij}^{(1)}$, for example, can be expressed in natural coordinates (for numerical evaluation) as
+\[\begin{aligned} S_{ij}^{(0)} &= \int_{\Omega_x} \psi_i \psi_j \dd x \dd y = \int_{-1}^1 \int_{-1}^1 \psi_i \psi_j J \dd \xi \dd \eta \\ S_{ij}^{(1)} &= \int_{\Omega_x} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} \dd x \dd y \\ &= \int_{-1}^1 \int_{-1}^1 \left( J_{11}^* \frac{\partial \psi_i}{\partial \xi} + J_{12}^* \frac{\partial \psi_j}{\partial \eta} \right) \left( J_{11}^* \frac{\partial \psi_i}{\partial \xi} + J_{12}^* \frac{\partial \psi_j}{\partial \eta} \right) J \dd \xi \dd \eta \end{aligned}\]
+where $\partial \psi_i / \partial \xi$ and $\partial \psi_i / \partial \eta$ are given by Eqs. (9.3.23). Note that the integrand of $S_{ij}^{(0)}$ is a polynomial of the order $p=3$ in each coordinate $\xi$ and $\eta$. Hence, $N = M = [(p+1)/2] = 2$ will evaluate $S_{ij}$ exactly. For example, consider the coefficient $S_{11}^{(0)}$
+\[\begin{aligned} S_{11}^{(0)} &= \int_{\Omega_x} \psi_1 \psi_1 \dd x \dd y = \int_{-1}^1 \int_{-1}^1 \psi_1 \psi_1 J \dd \xi \dd \eta \\ &= \frac{1}{64} \int_{-1}^1 \int_{-1}^1 (1-\xi)^2 (1-\eta)^2 (20+4\xi-5\eta) \dd \xi \dd \eta \\ &= \frac{1}{64} \sum_{i,j=1}^2 (1-\xi_i)^2 (1-\eta_j)^2 (20+4\xi_i-5\eta_j) \end{aligned}\]
+where $(\xi_i, \eta_i)$ are the Gauss points
+\[\begin{aligned} (\xi_1, \eta_2) &= \left( -\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}} \right), \quad (\xi_2, \eta_1) = \left( \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}} \right) \\ (\xi_1, \eta_1) &= \left( -\frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}} \right), \quad (\xi_2, \eta_1) = \left( \frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}} \right) \end{aligned}\]
+% Source PDF 564
+\origpage{555}%
+We have
+\[\begin{aligned} S_{11}^{(0)} &= \frac{1}{64} \left[ \left(1 + \frac{1}{\sqrt{3}}\right)^4 \left(20 - \frac{4}{\sqrt{3}} + \frac{5}{\sqrt{3}}\right) + \left(1 + \frac{1}{\sqrt{3}}\right)^2 \left(1 - \frac{1}{\sqrt{3}}\right)^2 \left(20 - \frac{4}{\sqrt{3}} - \frac{5}{\sqrt{3}}\right) \right. \\ &\quad \left. + \left(1 - \frac{1}{\sqrt{3}}\right)^2 \left(1 + \frac{1}{\sqrt{3}}\right)^2 \left(20 + \frac{4}{\sqrt{3}} + \frac{5}{\sqrt{3}}\right) + \left(1 - \frac{1}{\sqrt{3}}\right)^4 \left(20 + \frac{4}{\sqrt{3}} - \frac{5}{\sqrt{3}}\right) \right] \\ &= \frac{1}{64} \left[ \frac{1120}{9} + \frac{160}{9} + \frac{32}{3\sqrt{3}} \left(-\frac{4}{\sqrt{3}} + \frac{5}{\sqrt{3}}\right) \right] = \frac{1312}{576} = 2.27778 \end{aligned}\]
+Similarly, consider the coefficient $S_{12}^{(1)}$:
+\[\begin{aligned} S_{12}^{(1)} &= \int_{\Omega_x} \frac{\partial \psi_1}{\partial x} \frac{\partial \psi_2}{\partial x} \dd x \dd y \\ &= \int_{-1}^1 \int_{-1}^1 \left( J_{11}^* \frac{\partial \psi_1}{\partial \xi} + J_{12}^* \frac{\partial \psi_1}{\partial \eta} \right) \left( J_{11}^* \frac{\partial \psi_2}{\partial \xi} + J_{12}^* \frac{\partial \psi_2}{\partial \eta} \right) J \dd \xi \dd \eta \\ &= \frac{1}{64} \int_{-1}^1 \int_{-1}^1 [-(10 + 2\xi)(1 - \eta) + 2\eta(1 - \xi)] [(10 + 2\xi)(1 - \eta) + 2\eta(1 - \xi)] \\ &\quad \times \frac{1}{(20 + 4\xi - 5\eta)} \dd \xi \dd \eta \\ &= \frac{1}{64} \int_{-1}^1 \int_{-1}^1 [-(10 + 2\xi)^2(1 - \eta)^2 + 4\eta^2(1 - \xi)^2] \frac{1}{(20 + 4\xi - 5\eta)} \dd \xi \dd \eta \end{aligned}\]
+which is a ratio of polynomials. Hence, we do not expect to evaluate the integral exactly. The integrand varies, approximately, as a quadratic polynomial in each $\xi$ and $\eta$. Hence, we may use the two-point Gauss integration to evaluate the integral
+\[\begin{aligned} S_{12}^{(1)} &= \frac{1}{64} \int_{-1}^1 \int_{-1}^1 [-(10 + 2\xi)^2(1 - \eta)^2 + 4\eta^2(1 - \xi)^2] \frac{1}{(20 + 4\xi - 5\eta)} \dd \xi \dd \eta \\ &\approx \sum_{i,j=1}^2 [-(10 + 2\xi_i)^2(1 - \eta_j)^2 + 4\eta_j^2(1 - \xi_i)^2] \frac{1}{64(20 + 4\xi_i - 5\eta_j)} \\ &= \left[ -\left(10 - \frac{2}{\sqrt{3}}\right)^2 \left(1 + \frac{1}{\sqrt{3}}\right)^2 + \frac{4}{3} \left(1 + \frac{1}{\sqrt{3}}\right)^2 \right] \frac{1}{64 \left(20 + \frac{1}{\sqrt{3}}\right)} \\ &\quad + \left[ -\left(10 + \frac{2}{\sqrt{3}}\right)^2 \left(1 + \frac{1}{\sqrt{3}}\right)^2 + \frac{4}{3} \left(1 - \frac{1}{\sqrt{3}}\right)^2 \right] \frac{1}{64 \left(20 + \frac{9}{\sqrt{3}}\right)} \\ &\quad + \left[ -\left(10 - \frac{2}{\sqrt{3}}\right)^2 \left(1 - \frac{1}{\sqrt{3}}\right)^2 + \frac{4}{3} \left(1 + \frac{1}{\sqrt{3}}\right)^2 \right] \frac{1}{64 \left(20 - \frac{9}{\sqrt{3}}\right)} \\ &\quad + \left[ -\left(10 + \frac{2}{\sqrt{3}}\right)^2 \left(1 - \frac{1}{\sqrt{3}}\right)^2 + \frac{4}{3} \left(1 - \frac{1}{\sqrt{3}}\right)^2 \right] \frac{1}{64 \left(20 - \frac{1}{\sqrt{3}}\right)} = -0.36892 \end{aligned}\]
+A three-point integration gives $S_{11}^{(0)} = -0.36998$.
+% Source PDF 565
+\origpage{556}%
+Evaluating the integrals in Eq. (9.3.24) using $2 \times 2$ quadrature rule, we obtain
+\[[S^{00}] = \begin{bmatrix} 2.27778 & 1.25000 & 0.55556 & 1.00000 \\ 1.25000 & 2.72222 & 1.22222 & 0.55556 \\ 0.55556 & 1.22222 & 2.16667 & 0.97222 \\ 1.00000 & 0.55556 & 0.97222 & 1.72222 \end{bmatrix} \quad (\text{exact})\]
+\[[S^{11}] = \begin{bmatrix} 0.40995 & -0.36892 & -0.20479 & 0.16376 \\ -0.36892 & 0.34516 & 0.25014 & -0.22639 \\ -0.20479 & 0.25014 & 0.43155 & -0.47690 \\ 0.16376 & -0.22639 & -0.47690 & 0.53953 \end{bmatrix} \quad (\text{inexact})\]
+\[[S^{22}] = \begin{bmatrix} 0.26237 & 0.16389 & -0.13107 & -0.29520 \\ 0.16389 & 0.22090 & -0.23991 & -0.14489 \\ -0.13107 & -0.23991 & 0.27619 & 0.09478 \\ -0.29520 & -0.14489 & 0.09478 & 0.34530 \end{bmatrix} \quad (\text{inexact})\]
+\[[S^{12}] = \begin{bmatrix} 0.24731 & 0.25156 & -0.25297 & -0.24589 \\ -0.24844 & -0.25090 & 0.25172 & 0.24762 \\ -0.25297 & -0.24828 & 0.24671 & 0.25454 \\ 0.25411 & 0.24762 & -0.24546 & -0.25627 \end{bmatrix} \quad (\text{inexact})\]
+These matrices would have been exact if the element had its sides parallel to the coordinate system (i.e., for a rectangular element). The values are accurate enough to yield good solutions for most problems (depends on the problem).
+
+To see the effect of skewed elements on the accuracy of the results, we revisit the problem in Example~8.3.1. We consider the nine-element mesh shown in the figure below and investigate the effect of skewness (measured in terms of the angle $\alpha$) on the solution accuracy. The same number of Gauss points ($2 \times 2$) as in the case of a regular mesh are used. The results are summarized below (compare with the results in Table~8.3.1). The results are not very sensitive to the mesh distortion.
+\begin{tabular}{cccc}
+$\alpha = 0^\circ$ & $\alpha = 15^\circ$ & $\alpha = 30^\circ$ & $\alpha = 45^\circ$ \\
+0.3014 & 0.2972 & 0.3017 & 0.2972 \\
+\end{tabular}
+% Source PDF 566
+\origpage{557}%
+\subsection{Integration over a Master Triangular Element}
+
+In the preceding section we discussed numerical integration on quadrilateral elements that can be used to represent very general geometries as well as field variables in a variety of problems. Here we discuss numerical integration on triangular elements. Since quadrilateral elements can be geometrically distorted, it is possible to distort a quadrilateral element to obtain a required triangular element by moving the position of the corner nodes to one of the neighboring nodes. In actual computation, this is achieved by assigning the same global node number to two corner nodes of the quadrilateral element. Thus, master triangular elements can be obtained in a natural way from associated master rectangular elements. Here we discuss the transformations from an arbitrary triangular element to an arbitrary triangular element.
+
+We choose the unit right isosceles triangle [see Fig.~9.3.6(a)] as the master element. An arbitrary triangular element $\Omega_e$ can be generated from the master triangular element $\hat{\Omega}_T$ by transformation of the form (9.3.1). The coordinate lines $\xi = 0$ and $\eta = 0$ in $\hat{\Omega}_T$ correspond to the skew curvilinear coordinate lines 1--3 and 1--2 in $\Omega_e$. For the three-node triangular element, the transformation (9.3.1) is taken to be
+\[x = \sum_{i=1}^3 x_i \hat{\psi}_i(\xi, \eta), \quad y = \sum_{i=1}^3 y_i \hat{\psi}_i(\xi, \eta)\tag{9.3.26}\]
+where $\hat{\psi}_i(\xi, \eta)$ are the interpolation functions of the master three-node triangular element [see Fig.~9.3.6(b)],
+\[\hat{\psi}_1 = 1 - \xi - \eta, \quad \hat{\psi}_2 = \xi, \quad \hat{\psi}_3 = \eta\tag{9.3.27}\]
+The inverse transformation from element $\Omega_e$ to $\hat{\Omega}_T$ is given by inverting Eqs. (9.3.26):
+\[\begin{aligned} \xi &= \frac{1}{2A} [(x - x_1)(y_3 - y_1) - (y - y_1)(x_3 - x_1)] \\ \eta &= \frac{1}{2A} [(x - x_1)(y_1 - y_2) + (y - y_1)(x_2 - x_1)] \end{aligned}\tag{9.3.28}\]
+where $A$ is the area of $\Omega_e$.
+
+With the help of (9.3.28), we can show that the interpolation functions in (8.2.25b) are equivalent to the $\hat{\psi}_i$ in Eqs. (9.3.27). Moreover, the area coordinates $L_i$ in (9.2.9) are also equivalent to $\hat{\psi}_i$. The interpolation functions for the linear and higher-order triangular elements can be obtained from the area coordinates, as described in Section~9.2.
+
+The Jacobian matrix for the linear triangular element is given by
+\[[J]^{-1} = \begin{bmatrix} x_2 - x_1 & y_2 - y_1 \\ x_3 - x_1 & y_3 - y_1 \end{bmatrix} = \begin{bmatrix} \gamma_3 & -\beta_3 \\ -\gamma_2 & \beta_2 \end{bmatrix}\tag{9.3.29}\]
+where $\beta_i$ and $\gamma_i$ are the constants defined in (8.2.24b). The inverse of the Jacobian matrix is given by
+\[[J]^{-1} = \frac{1}{J} \begin{bmatrix} \beta_2 & \beta_3 \\ \gamma_2 & \gamma_3 \end{bmatrix}, \quad J = \beta_2 \gamma_3 - \gamma_2 \beta_3 = 2A\tag{9.3.30}\]
+% Source PDF 567
+\origpage{558}%
+(a)
+
+(b)
+
+\bookfig{9.3.6}{Triangular master finite element and its transformations: (a) general transformation; and (b) linear transformation of a master element to a triangular element.}
+
+The relations in (9.3.9) for isoparametric formulation with linear triangular elements have the explicit form,
+\[\begin{aligned}
+ \frac{\partial \psi_1}{\partial x} &= -\frac{\beta_2 + \beta_3}{2A} = \frac{\beta_1}{2A}, & \frac{\partial \psi_1}{\partial y} &= -\frac{\gamma_2 + \gamma_3}{2A} = \frac{\gamma_1}{2A} \\
+ \frac{\partial \psi_2}{\partial x} &= \frac{\beta_2}{2A}, & \frac{\partial \psi_2}{\partial y} &= \frac{\gamma_2}{2A}, & \frac{\partial \psi_3}{\partial x} &= \frac{\beta_3}{2A}, & \frac{\partial \psi_3}{\partial y} &= \frac{\gamma_3}{2A}
+ \end{aligned}
+ \tag{9.3.31}\]
+In a general case, the derivatives of $\psi_i$ with respect to the global coordinates can be computed from Eqs.(9.3.9), which take the form
+\[\begin{aligned}
+ \frac{\partial \psi_i}{\partial x} &= \frac{\partial \psi_i}{\partial L_1} \frac{\partial L_1}{\partial x} + \frac{\partial \psi_i}{\partial L_2} \frac{\partial L_2}{\partial x} \\
+ \frac{\partial \psi_i}{\partial y} &= \frac{\partial \psi_i}{\partial L_1} \frac{\partial L_1}{\partial y} + \frac{\partial \psi_i}{\partial L_2} \frac{\partial L_2}{\partial y}
+ \end{aligned}
+ \tag{9.3.32a}\]
+or
+\[\left\{ \frac{\partial \psi_i}{\partial x} \right\} = [J]^{-1} \left\{ \frac{\partial \psi_i}{\partial L_1} \right\}, [J] = \begin{bmatrix} \frac{\partial x}{\partial L_1} & \frac{\partial y}{\partial L_1} \\ \frac{\partial \psi_i}{\partial L_1} & \frac{\partial y}{\partial L_2} \end{bmatrix}
+ \tag{9.3.32b}\]
+% Source PDF 568
+\origpage{559}%
+Note that only $L_1$ and $L_2$ are treated as linearly independent coordinates, because $L_3 = 1 - L_1 - L_2$.
+
+After transformation, integrals on $\hat{\Omega}_T$ have the form
+\[\int_{\hat{\Omega}_T} G(\xi, \eta) \dd \xi \dd \eta = \int_{\hat{\Omega}_T} \hat{G}(L_1, L_2, L_3) dL_1 dL_2\tag{9.3.33}\]
+which can be approximated by the quadrature formula
+\[\int_{\hat{\Omega}_T} \hat{G}(L_1, L_2, L_3) dL_1 dL_2 \approx \frac{1}{2} \sum_{i=1}^N W_i \hat{G}(S_i)\tag{9.3.34}\]
+where $W_i$ and $S_i$ denote the weights and integration points of the quadrature rule. Table~9.3.2 contains the location of integration points and weights for one-, three-, and seven-point quadrature rules over triangular elements. For evaluation of integrals whose integrands are polynomials of degree higher than five (in any of the area coordinates), the reader should consult books on numerical integration [e.g., see Froberg (1969) and Carnahan, et al. (1969)].
+
+\textbf{Table~9.3.2} Quadrature points and weights for triangular elements.
+
+\textsuperscript{†} $\alpha_1 = 0.797\ 426\ 985\ 353$; $\beta_1 = 0.101\ 286\ 507\ 323$; $\alpha_2 = 0.059\ 715\ 871\ 789$; $\beta_2 = 0.470\ 142\ 064\ 105$; $W_2 = 0.125\ 939\ 180\ 544$; $W_3 = 0.132\ 394\ 152\ 788$.
+% Source PDF 569
+\origpage{560}%
+\examplehead{9.3.4}{}
+
+Consider the quadratic triangular element shown in Fig.~9.3.7. We wish to calculate $\partial \psi_1 / \partial x$, $\partial \psi_1 / \partial y$, $\partial \psi_4 / \partial x$, and $\partial \psi_4 / \partial y$ at the point $(x, y) = (2, 4)$ and evaluate the integral of the product $(\partial \psi_1 / \partial x)(\partial \psi_4 / \partial x)$.
+
+Since the element has straight edges, its geometry is defined by the interpolation functions of the corner nodes (i.e., subparametric formulation can be used). Note that if the element is curvilinear, we cannot use three corner nodes only to describe the geometry exactly (hence, the isoparametric formulation must be used). For the element at hand, we have
+\[\begin{aligned} x &= \sum_{i=1}^3 x_i L_i = 7L_2 + 2L_3 = 2 - 2L_1 + 5L_2 \\ y &= \sum_{i=1}^3 y_i L_i = 2L_2 + 6L_3 = 6 - 6L_1 - 4L_2 \end{aligned}\tag{9.3.35a}\]
+\[[J] = \begin{bmatrix} -2 & -6 \\ 5 & -4 \end{bmatrix}, \quad [J]^{-1} = \frac{1}{38} \begin{bmatrix} -4 & 6 \\ -5 & -2 \end{bmatrix}\]
+\[\begin{bmatrix} \frac{\partial \psi_1}{\partial x} \\ \frac{\partial \psi_1}{\partial y} \end{bmatrix} = \frac{1}{38} \begin{bmatrix} -4 & 6 \\ -5 & -2 \end{bmatrix} \begin{bmatrix} \frac{\partial \psi_1}{\partial L_1} \\ \frac{\partial \psi_1}{\partial L_2} \end{bmatrix} = \begin{bmatrix} -\frac{4(4L_1 - 1)}{38} \\ -\frac{5(4L_1 - 1)}{38} \end{bmatrix}\tag{9.3.35b}\]
+\[\begin{bmatrix} \frac{\partial \psi_4}{\partial x} \\ \frac{\partial \psi_4}{\partial y} \end{bmatrix} = \frac{1}{38} \begin{bmatrix} -4 & 6 \\ -5 & -2 \end{bmatrix} \begin{bmatrix} \frac{\partial \psi_4}{\partial L_1} \\ \frac{\partial \psi_4}{\partial L_2} \end{bmatrix} = \frac{1}{38} \begin{bmatrix} -16L_2 + 24L_1 \\ -20L_2 - 8L_1 \end{bmatrix}\]
+where $\psi_1 = L_1(2L_1 - 1)$ and $\psi_4 = 4L_1L_2$ [see Eq. (9.2.16) and Fig.~9.2.4(b)], so that
+\[\frac{\partial \psi_1}{\partial L_1} = L_1 - 1, \quad \frac{\partial \psi_1}{\partial L_2} = 0, \quad \frac{\partial \psi_4}{\partial L_1} = 4L_2, \quad \frac{\partial \psi_4}{\partial L_2} = 4L_1\]
+\bookfig{9.3.7}{A quadratic triangular element in the global $(x, y)$ and local coordinate systems (Example 9.3.4).}
+% Source PDF 570
+\origpage{561}%
+For the point $(2, 4)$, the area coordinates can be calculated from Eqs. (9.3.35a):
+\[2 = 7L_2 + 2L_3, \quad 4 = 2L_2 + 6L_3\]
+Once $L_2$ and $L_3$ are computed from the above relations, $L_1$ is found from the relation $L_1 = 1 - L_2 - L_3$. We have
+\[L_1 = \frac{5}{19}, \quad L_2 = \frac{2}{19}, \quad L_3 = \frac{12}{19}\]
+Evaluating $\partial\psi_4/\partial x$ and $\partial\psi_4/\partial y$ at the point $(2, 4)$, we obtain
+\[\begin{aligned}\frac{\partial\psi_1}{\partial x} &= -\frac{2}{19}\left(\frac{20}{19} - 1\right) = -\frac{2}{361} \\ \frac{\partial\psi_1}{\partial y} &= -\frac{5}{38}\left(4 \times \frac{5}{19} - 1\right) = -\frac{5}{722} \\ \frac{\partial\psi_4}{\partial x} &= -\frac{16}{(19)^2} + \frac{60}{(19)^2} = \frac{44}{361} \\ \frac{\partial\psi_4}{\partial y} &= -\frac{20}{(19)^2} - \frac{20}{(19)^2} = -\frac{40}{361}\end{aligned}\tag{9.3.36}\]
+The integral of $(\partial\psi_1/\partial x)(\partial\psi_4/\partial x)$ over the quadratic element is ($J = 38$)
+\[\int_{\Omega_T} \frac{\partial\psi_1}{\partial x} \frac{\partial\psi_4}{\partial x} \dd x \dd y = -\frac{4J}{361} \int_0^1 \int_0^{1-L_2} (4L_1 - 1)(6L_1 - 4L_2)dL_1 dL_2\]
+Since the integrand is quadratic in $L_1$ and bilinear in $L_1$ and $L_2$, we use the three-point quadrature (see Table~9.3.2) to evaluate the integral exactly [see Eq. (9.3.34)]:
+\[\begin{aligned}&-\frac{4J}{361} \int_0^1 \int_0^{1-L_2} (4L_1 - 1)(6L_1 - 4L_2)dL_1 dL_2 \\ &= -\frac{1 \cdot 4 \times 38 \cdot 1}{2 \cdot 361 \cdot 3} \left[ \left(\frac{4}{2} - 1\right) \left(\frac{6}{2} - 0\right) + \left(\frac{4}{2} - 1\right) \left(\frac{6}{2} - \frac{4}{2}\right) + (0 - 1) \left(0 - \frac{4}{2}\right) \right] \\ &= -\frac{8}{19}\end{aligned}\tag{9.3.37}\]
+The result can be verified using the exact integration formula in (9.2.18b):
+\[\int_{\Omega_T} \frac{\partial\psi_1}{\partial x} \frac{\partial\psi_4}{\partial x} \dd x \dd y = \frac{4}{361} \left[ 6 \times \frac{1}{3!} - 4 \times \frac{1}{3!} - 24 \times \frac{2!}{4!} + 16 \times \frac{1}{4!} \right] 2A = -\frac{8}{19}\]
+The area $A$ of the triangle is equal to 19, and therefore we obtain the same result as above.
+
+\section{Modeling Considerations}
+
+\subsection{Preliminary Comments}
+
+Numerical simulation of a physical processes requires (a) a mathematical model that describes the process and (b) a numerical method to analyze the mathematical model. In
+% Source PDF 571
+\origpage{562}%
+the development of a mathematical model we often make a set of assumptions about the process (e.g., constitutive behavior, loads, and boundary conditions) to derive the mathematical relationships governing the system. The mathematical model, which is often in the form of differential equations, is used to gain an understanding of how the corresponding process works. If the relationships are simple, it is possible to obtain \emph{exact} information on the quantities of interest. This is known as the \emph{analytic} solution. However, most practical problems are too complicated to allow analytical solutions of the models. Hence, these mathematical models must be studied by numerical methods, such as the finite element method.
+
+Finite element analysis is a numerical simulation of a physical process. Therefore, finite element modeling involves assumptions concerning the representation of the system and/or its behavior. Valid assumptions can be made only if we have a qualitative understanding of how the process or system works. A good knowledge of the basic principles governing the process and the finite element theory enable the development of a good numerical model of the actual process.
+
+Here we discuss several aspects of development of finite element models. Guidelines concerning element geometries, mesh refinements, and load representations are given.
+
+\subsection{Element Geometries}
+
+Recall from Section~9.3 that the numerical evaluation of integrals over actual elements involves a coordinate transformation from the actual element to a master element. The transformation is acceptable if and only if every point in the actual element is mapped uniquely into a point in the master element, and vice versa. Such mappings are termed \emph{one-to-one}. This requirement can be expressed as [see Eq. (9.3.12)]
+\[J^e \equiv \det[J^e] > 0 \quad \text{everywhere in the element } \Omega_e.\tag{9.4.1}\]
+where $[J^e]$ is the Jacobian matrix in Eq. (9.3.11b). Geometrically, the Jacobian $J^e$ represents the ratio of an area element in the real element to the corresponding area element in the master element,
+\[\dd A \equiv \dd x \dd y = J^e \dd \xi \dd \eta\]
+If $J^e$ is zero, then a nonzero area element in the real element is mapped into zero area in the master element, which is unacceptable. Also, if $J^e < 0$, a right-handed coordinate system is mapped into a left-handed coordinate system.
+
+In general, the Jacobian is a function of $\xi$ and $\eta$, implying that the real element is nonuniformly mapped into the master element, i.e., the element is distorted. Excessive distortion of elements is not good because a nonzero area element can be mapped into a zero or nearly zero area.
+
+To ensure $J^e > 0$ and keep within the extreme limits of acceptable distortion, certain geometric shapes of real elements must be avoided. For example, the interior angle at each vertex of a triangular element should not be equal to either $0^\circ$ or $180^\circ$. Indeed, in practice the angle should reasonably be larger than $0^\circ$ and smaller than $180^\circ$ to avoid numerical ill-conditioning of element matrices. Although the acceptable range depends on the problem, the range $15^\circ - 165^\circ$ can be used as a guide. Figure 9.4.1 shows elements with unacceptable vertex angles for straight-sided and curved-sided elements.
+% Source PDF 572
+\origpage{563}%
+\bookfig{9.4.1}{Finite elements with unacceptable vertex angles: (a) linear quadrilateral elements; (b) linear triangular elements; and (c) quadratic triangular elements. The angles marked are either too small compared with $0^\circ$ or too large compared with $180^\circ$.}
+
+For higher-order Lagrange elements (also called the $C^0$ elements), the locations of the interior nodes contribute to the element distortion, and therefore they are constrained to lie within certain distance from the vertex nodes. For example, in the case of a quadratic element the midside node should be at a distance not less than one-fourth of the length of the side from the vertex nodes (see Fig.~9.4.2). When the midside node is located exactly at a distance of one-fourth of the side length from a vertex, the element exhibits special properties (see Problem 9.19). Such elements, called \emph{quarter-point elements}, are used in fracture mechanics problems to represent an inverse square-root singularity in the gradient of the solution at the nearest vertex node.
+
+\subsection{Mesh Generation}
+
+Generation of a finite element mesh for a given problem should follow the guidelines listed below:
+\begin{enumerate}
+\item The mesh should represent the geometry of the computational domain and load representation accurately.
+\end{enumerate}
+% Source PDF 573
+\origpage{564}%
+\bookfig{9.4.2}{Range of acceptable locations of the midside nodes for quadratic elements: (a) eight-node quadratic element and six-node quadratic triangular element; and (b) the quarter-point quadrilateral element.}
+\begin{enumerate}
+\item The mesh should be such that large gradients in the solution are adequately represented.
+
+\item The mesh should not contain elements with unacceptable geometries, especially in regions of large gradients.
+\end{enumerate}
+
+Within the above guidelines, the mesh used can be \emph{coarse} (i.e., have few elements) or \emph{refined} (i.e., have many elements), and may consist of one or more orders and types of elements (e.g., linear and quadratic, triangular and quadrilateral). A judicious choice of element order and type could save computational cost while giving accurate results. It should be noted that the choice of elements and mesh is problem-dependent. What works well for one problem may not work well for another problem. An analyst with physical insight into the process being simulated can make a better choice of elements and mesh for the problem at hand. We should start with a coarse mesh that meets the three requirements listed above, exploit symmetries available in the problem, and evaluate the results thus obtained in light of physical understanding and approximate analytical and/or experimental information. These results can be used to guide subsequent mesh refinements and analyses.
+
+Generation of meshes of single element type is easy because elements of the same degree are compatible with each other (see Fig.~9.4.3). Mesh refinements involve several options. Refine the mesh by subdividing existing elements into two or more elements of the same type [see Fig.~9.4.4(a)]. This is called the \emph{h-version mesh refinement}. Alternatively, existing elements can be replaced by elements of higher order [see Fig.~9.4.4(b)]. This type of refinement is called the \emph{p-version mesh refinement}. The \emph{h}, \emph{p-version mesh refinement}, in which elements are subdivided into two or more elements in some places and replaced with higher-order elements in other places. Generally, local mesh refinements should be such that very small elements are not placed adjacent to very large ones (see Fig.~9.4.5).
+% Source PDF 574
+\origpage{565}%
+\bookfig{9.4.3}{Connecting elements of the same order. The $C^0$ elements of the same order ensure the $C^0$ continuity along the element interfaces: (a) linear elements; and (b) quadratic and cubic elements.}
+
+Combining elements of different \emph{kinds} naturally arises in solid and structural mechanics problems. For example, plate bending elements (2-D) can be connected to a beam element (1-D). If the plate element is based on the classical plate theory (see Chapter~12), the beam element should be one based on the Euler--Bernoulli beam theory so that they have the same degrees of freedom at the connecting node. When a plane elasticity element (see Chapter~11) is connected to a beam element, which are not compatible with the former
+
+\bookfig{9.4.4}{The (a) $h$-version and (b) $p$-version mesh refinements.}
+% Source PDF 575
+\origpage{566}%
+\bookfig{9.4.5}{Finite element mesh refinements. Meshes shown in (a) and (c) are acceptable, and those shown in (b) and (d) are unacceptable.}
+
+in terms of the degrees of freedom at the nodes, we must construct a special element that makes the transition from the 2-D plane elasticity element to the 1-D beam element (see Problem 11.8). Such elements are called \emph{transition elements}.
+
+Combining elements of different order, say linear to quadratic elements, may be necessary to accomplish local mesh refinements. There are two ways to do this. One way is to use a transition element, which has different number of nodes on different sides [see Fig.~9.4.6(a)]. The other way is to impose a condition that constrains the midside node
+
+\bookfig{9.4.6}{Combining different order elements: (a) use of a transition element that has three sides linear and one side quadratic; and (b) use of a linear constraint equation to connect a linear side to a quadratic side.}
+% Source PDF 576
+\origpage{567}%
+\bookfig{9.4.7}{Various types of incompatible connections of finite elements. In all cases the interelement continuity of the function is violated along the connecting side.}
+
+to have the same value as that experienced at the node by the lower-order element [see Fig.~9.4.6(b)]. However, such combinations do not enforce interelement continuity of the solution along the entire interface. Figure 9.4.7 contains element connections that do not satisfy the $C^0$ continuity along the connecting sides. Use of transition elements and constraint conditions in local mesh refinements is a common practice. Figure 9.4.8 shows a few examples of such refinements.
+
+\subsection{Load Representation}
+
+Computation of the nodal contributions of a distributed boundary source was discussed in Chapter~8 [see Eq. (8.2.56)]. The accuracy of the result depends on the element and mesh used to represent the domain. For example, in heat transfer problems the boundary source
+% Source PDF 577
+\origpage{568}%
+\bookfig{9.4.8}{Some examples of local mesh refinements; (a) with compatible ($C^0$-continuous) elements; (b) with transition elements (or when constraint conditions are imposed) between linear elements; and (c) with transition elements between quadratic elements. In (b) and (c), the transition elements can be between linear and quadratic, and quadratic and cubic elements, respectively.}
+
+is the heat flux across (i.e., normal to) the boundary. Use of linear elements, for example, to represent the boundary will change the actual distribution (see Fig.~9.4.9). Of course, $h$-version or $p$-version mesh refinements will improve the representation of the boundary flux.
+
+Another situation where representation of boundary forces is subject to different interpretations is found when the force is due to contact between two bodies. For example, a solid plate in contact with a circular disc generates a reactive force that can be represented either as a point load or as a locally distributed force. Representation of the contact force
+
+\bookfig{9.4.9}{Approximation of the boundary fluxes in the finite element method; (a) actual geometry of the domain and distribution of flux; (b) approximation of the domain by linear finite elements and associated representation of the boundary flux; and (c) approximation of the domain by quadratic finite elements and associated representation of the boundary flux.}
+% Source PDF 578
+\origpage{569}%
+\bookfig{9.4.10}{Representation of contact pressure developed between two bodies; (a) geometry of the bodies in contact; (b) representation of the contact pressure as a point load; and (c) representation of the contact pressure as a distributed surface load. In the latter case, often the surface area of the distributed force is unknown.}
+
+between deformable bodies as a point load is an approximation of the true distribution. A sine distribution might be more realistic representation of the actual force (see Fig.~9.4.10).
+
+\section{Summary}
+
+In this chapter three major topics have been discussed: (1) Lagrange interpolation functions for triangular and rectangular elements; (2) numerical integration to evaluate integral expressions over triangular and rectangular elements; and (3) some modeling guidelines. Interpolation functions for linear, quadratic, and cubic triangular elements are developed using the area coordinates. Linear, quadratic, and cubic interpolation functions for Lagrange and serendipity family of rectangular elements are also developed. A systematic description of numerical evaluation of integral expressions involving interpolation functions and their derivatives with respect to global coordinates has been presented. This development is
+% Source PDF 579
+\origpage{570}%
+suitable for computer implementation, as will be seen in Chapter~13. Modeling is an art that can be improved by experience and understanding of physical interactions involved in the process. It is necessary to critically evaluate the computed results before using them. The guidelines are given to encourage good modeling practice, and they should be followed to determine the actual “working” model.
+
+\backsection{Problems}
+
+9.1 Show that the interpolation functions for the three-node equilateral triangular element given in Fig.~P9.1 are
+\[\psi_1 = \frac{1}{2} \left( 1 - \xi - \frac{1}{\sqrt{34}} \eta \right), \quad \psi_2 = \frac{1}{2} \left( 1 + \xi - \frac{1}{\sqrt{34}} \eta \right), \quad \psi_3 = \frac{1}{\sqrt{34}} \eta\]
+Figure P9.1
+
+9.2 Show that the interpolation functions that involve the term $\xi^2 + \eta^2$ for the five-node rectangular element shown in Fig.~P9.2 are given by
+\[\psi_1 = 0.25(-\xi - \eta + \xi \eta) + 0.125(\xi^2 + \eta^2)\]
+\[\psi_2 = 0.25(\xi - \eta - \xi \eta) + 0.125(\xi^2 + \eta^2)\]
+\[\psi_3 = 0.25(\xi + \eta + \xi \eta) + 0.125(\xi^2 + \eta^2)\]
+\[\psi_4 = 0.25(-\xi + \eta - \xi \eta) + 0.125(\xi^2 + \eta^2)\]
+\[\psi_5 = 1 - 0.5(\xi^2 + \eta^2)\]
+Figure P9.2
+% Source PDF 580
+\origpage{571}%
+9.3 Calculate the interpolation functions $\psi_i(x, y)$ for the quadratic triangular element shown in Fig.~P9.3. \emph{Hint:} Use Eq. (9.2.16), where $L_i$ are given by Eq. (9.2.9).
+
+Figure P9.3
+
+9.4 Determine the interpolation function $\psi_{14}$ in terms of the area coordinates, $L_i$ for the triangular element shown in Fig.~P9.4. 
+    Answer: $32L_1L_2L_3(4L_2 - 1)$.
+
+Figure P9.4
+
+Figure P9.6
+
+9.5 Derive the interpolation function of a corner node in a cubic serendipity element.
+
+
+9.6 Consider the five-node element shown in Fig.~P9.6. Using the basic linear and quadratic interpolations along the coordinate directions $\xi$ and $\eta$, derive the interpolation functions for the element. Note that the element can be used as a transition element connecting four-node elements to eight- or nine-node elements.
+
+
+9.7 (\emph{Nodeless variables}) Consider the four-node rectangular element with interpolation of the form
+\[u = \sum_{i=1}^4 u_i \psi_i + \sum_{i=1}^4 c_i \phi_i\]
+where $u_i$ are the nodal values and $c_i$ are arbitrary constants. Determine the form of $\psi_i$ and $\phi_i$ for the element.
+
+9.8--9.10 Determine the Jacobian matrix and the transformation equations for the elements given in Fig.~P9.8--P9.10.
+% Source PDF 581
+\origpage{572}%
+Figure P9.8
+
+Figure P9.9
+
+Figure P9.10
+
+Figure P9.12
+
+9.11 Using the Gauss-Legendre quadrature, determine the contribution of a constant distributed source to nodal points of the four-node finite element in Fig.~P9.9.
+
+9.12 For a 12-node serendipity (cubic) element, as illustrated in Fig.~P9.12, show that the Jacobian $J = J_{11}$ is
+\[\begin{aligned}
+ J &= 0.4375 + 0.84375(b-a) + 0.5625\eta - 0.84375(b-a)\eta \\
+ &\quad + 1.125\xi - 0.5625(a+b)\xi - 1.125\eta\xi + 0.5625(a+b)\eta\xi \\
+ &\quad + 1.6875\xi^2 - 2.53125(b-a)\xi^2 - 1.6875\eta\xi^2 + 2.53125(b-a)\eta\xi^2
+ \end{aligned}\]
+What can you conclude from the requirement $J > 0$?
+
+9.13 Determine the Jacobian of the eight-node rectangular element of Fig.~P9.13 in terms of the parameter $a$.
+
+Figure P9.13
+% Source PDF 582
+\origpage{573}%
+9.14 Determine the conditions on the location of node 3 of the quadrilateral element shown in Fig.~P9.14. Show that the transformation equations are given by
+\[x = \frac{1}{4}(1 + \xi) [2(1 - \eta) + a(1 + \eta)]\]
+\[y = \frac{1}{4}(1 + \eta) [2(1 - \xi) + b(1 + \xi)]\]
+Figure P9.14
+
+9.15 Determine the global derivatives of the interpolation functions for node 3 of the element shown in Fig.~P9.9.
+
+
+9.16 Let the transformation between the global coordinates $(x, y)$ and local normalized coordinates $(\xi, \eta)$ in a Lagrange element $\Omega_e$ be
+\[x = \sum_{i=1}^m x_i \hat{\psi}_i(\xi, \eta), \quad y = \sum_{i=1}^m y_i \hat{\psi}_i(\xi, \eta)\]
+where $(x_i, y_i)$ denote the global coordinates of the element nodes. The differential lengths in the two coordinates are related by
+\[dx_e = \frac{\partial x_e}{\partial \xi} \dd \xi + \frac{\partial x_e}{\partial \eta} \dd \eta, \quad dy_e = \frac{\partial y_e}{\partial \xi} \xi + \frac{\partial y_e}{\partial \eta} \dd \eta\]
+or
+\[\left\{ dx_e \right\} = \begin{bmatrix} \frac{\partial x_e}{\partial \xi} & \frac{\partial x_e}{\partial \eta} \\ \frac{\partial y_e}{\partial \xi} & \frac{\partial y_e}{\partial \eta} \end{bmatrix} \begin{bmatrix} \dd \xi \\ \dd \eta \end{bmatrix} = [J] \begin{bmatrix} \dd \xi \\ \dd \eta \end{bmatrix}\]
+In the finite element literature, the transpose of $[J]$ is called the Jacobian matrix, $[J]$. Show that the derivatives of the interpolation function $\psi_i^e(\xi, \eta)$ with respect to the global coordinates $(x, y)$ are related to their derivatives with respect to the local coordinates $(\xi, \eta)$ by
+\[\begin{bmatrix} \frac{\partial \psi_i^e}{\partial x} \\ \frac{\partial \psi_i^e}{\partial y} \end{bmatrix} = [J]^{-1} \begin{bmatrix} \frac{\partial \psi_i^e}{\partial \xi} \\ \frac{\partial \psi_i^e}{\partial \eta} \end{bmatrix}\]
+% Source PDF 583
+\origpage{574}%
+and
+\[\begin{bmatrix} \frac{\partial^2 \psi_i^e}{\partial x^2} \\ \frac{\partial^2 \psi_i^e}{\partial y^2} \\ \frac{\partial^2 \psi_i^e}{\partial x \partial y} \end{bmatrix} = \begin{bmatrix} \left( \frac{\partial x_e}{\partial \xi} \right)^2 & \left( \frac{\partial y_e}{\partial \xi} \right)^2 & 2 \frac{\partial x_e}{\partial \xi} \frac{\partial y_e}{\partial \xi} \\ \left( \frac{\partial x_e}{\partial \eta} \right)^2 & \left( \frac{\partial y_e}{\partial \eta} \right)^2 & 2 \frac{\partial x_e}{\partial \eta} \frac{\partial y_e}{\partial \eta} \\ \frac{\partial x_e}{\partial \xi} \frac{\partial x_e}{\partial \eta} & \frac{\partial y_e}{\partial \xi} \frac{\partial y_e}{\partial \eta} & \frac{\partial x_e}{\partial \eta} \frac{\partial y_e}{\partial \xi} + \frac{\partial x_e}{\partial \xi} \frac{\partial y_e}{\partial \eta} \end{bmatrix}^{-1} \\
+ \times \begin{bmatrix} \frac{\partial^2 \psi_i^e}{\partial \xi^2} \\ \frac{\partial^2 \psi_i^e}{\partial \eta^2} \\ \frac{\partial^2 \psi_i^e}{\partial \xi \partial \eta} \end{bmatrix} - \begin{bmatrix} \frac{\partial^2 x_e}{\partial \xi^2} & \frac{\partial^2 y_e}{\partial \xi^2} \\ \frac{\partial^2 x_e}{\partial \eta^2} & \frac{\partial^2 y_e}{\partial \eta^2} \\ \frac{\partial^2 x_e}{\partial \xi \partial \eta} & \frac{\partial^2 y_e}{\partial \xi \partial \eta} \end{bmatrix} \begin{bmatrix} \frac{\partial \psi_i^e}{\partial x} \\ \frac{\partial \psi_i^e}{\partial y} \end{bmatrix}\]
+9.17 (Continuation of Problem 9.16) Show that the Jacobian can be computed from the equation
+\[[J] = \begin{bmatrix} \frac{\partial \psi_1^e}{\partial \xi} & \frac{\partial \psi_2^e}{\partial \xi} & \dots & \frac{\partial \psi_n^e}{\partial \xi} \\ \frac{\partial \psi_1^e}{\partial \eta} & \frac{\partial \psi_2^e}{\partial \eta} & \dots & \frac{\partial \psi_n^e}{\partial \eta} \end{bmatrix} \begin{bmatrix} x_1^e & y_1^e \\ x_2^e & y_2^e \\ \vdots & \vdots \\ x_n^e & y_n^e \end{bmatrix}\]
+9.18 Find the Jacobian matrix for the nine-node quadrilateral element shown in Fig.~P9.18. What is the determinant of the Jacobian matrix?
+
+Figure P9.18
+
+9.19 For the eight-node element shown in Fig.~P9.19, show that the $x$ coordinate along the side 1--2 is related to the $\xi$ coordinate by the relation
+\[x = -\frac{1}{2}\xi(1-\xi)x_1^e + \frac{1}{2}\xi(1+\xi)x_2^e + (1-\xi^2)x_3^e\]
+and that the following relations hold:
+\[\xi = 2\left(\frac{x}{a}\right)^{1/2} - 1, \quad \frac{\partial x}{\partial \xi} = (xa)^{1/2}\]
+% Source PDF 584
+\origpage{575}%
+Figure P9.19
+
+Also, show that
+\[\begin{aligned}
+ u_h(x, 0) &= - \left[ 2 \left( \frac{x}{a} \right)^{1/2} - 1 \right] \left[ 1 - \left( \frac{x}{a} \right)^{1/2} \right] u_1^\epsilon \\
+ &\quad + \left[ -1 + 2 \left( \frac{x}{a} \right)^{1/2} \right] \left( \frac{x}{a} \right)^{1/2} u_2^\epsilon + 4 \left[ \left( \frac{x}{a} \right)^{1/2} - \frac{x}{a} \right] u_5^\epsilon \\
+ \frac{\partial u_h}{\partial x} \Big|_{(x,0)} &= - \frac{1}{(xa)^{1/2}} \left\{ \frac{1}{2} \left[ 3 - 4 \left( \frac{x}{a} \right)^{1/2} \right] u_1^\epsilon + \frac{1}{2} \left[ -1 + 4 \left( \frac{x}{a} \right)^{1/2} \right] u_2^\epsilon \right. \\
+ &\quad \left. + 2 \left[ 1 - 2 \left( \frac{x}{a} \right)^{1/2} \right] u_5^\epsilon \right\}
+ \end{aligned}\]
+Thus, $\partial u_h / \partial x$ grows at a rate of $(xa)^{-1/2}$ as $x$ approaches zero along the side 1--2. In other words, we have a $x^{-1/2}$ singularity at node 1. Such elements are used in fracture mechanics problems.
+
+\textbf{9.20} Using the tensor product of the one-dimensional Hermite cubic interpolation functions, obtain the Hermite cubic interpolation functions (16 of them) for the four-node rectangular element.
+
+\backsection{References for Additional Reading}
+\begin{enumerate}
+\item Burnett, D. S., \emph{Finite Element Analysis from Concepts to Applications}, Addison-Wesley Publishing Company, Reading, MA, 1987.
+
+\item Carnahan, B., Luther, H. A., and Wilkes, J. O., \emph{Applied Numerical Methods}, John Wiley, New York, 1969.
+
+\item Cowper, G. R., "Gaussian Quadrature Formulas for Triangles," \emph{International Journal for Numerical Methods in Engineering}, \textbf{7}, 405--408, 1973.
+
+\item Froberg, C. E., \emph{Introduction to Numerical Analysis}, Addison-Wesley, Reading, MA, 1969.
+
+\item Hammer, P. C., Marlowe, O. P., and Stroud, A. H., "Numerical Integration over Simplexes and Cones," \emph{Mathematics Tables Aids Comp.}, National Research Council (Washington), \textbf{10}, 130--137, 1956.
+
+\item Irons, B. M., "Quadrature Rules for Brick-Based Finite Elements," \emph{International Journal for Numerical Methods in Engineering}, \textbf{3}, 293--294, 1971.
+
+\item Loxan, A. N., Davids, N., and Levenson, A., "Table of the Zeros of the Legendre Polynomials of Order 1--16 and the Weight Coefficients for Gauss' Mechanical Quadrature Formula," \emph{Bulletin of the American Mathematical Society}, \textbf{48}, 739--743, 1942.
+
+\item Reddy, C. T. and Shippy, D. J., "Alternative Integration Formulae for Triangular Finite Elements," \emph{International Journal for Numerical Methods in Engineering}, \textbf{17}, 133--139, 1981.
+
+\item Silvester, P., "Newton-Cotes Quadrature Formulae for $N$-Dimensional Simplexes," \emph{Proceedings of 2nd Canadian Congress of Applied Mechanics} (Waterloo, Ontario, Canada), 1969.
+
+\item Stroud, A. H. and Secrest, D., \emph{Gaussian Quadrature Formulas}, Prentice-Hall, Engelwood Cliffs, NJ, 1966.
+\end{enumerate}

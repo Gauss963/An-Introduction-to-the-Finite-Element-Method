@@ -1,0 +1,31 @@
+<div data-bbox="125 51 509 69" data-label="Page-Header">
+    652 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="215 88 797 270" data-label="Equation-Block">
+<math display="block">
+ \begin{aligned}
+ \mathbf{F}^1 &amp;= \int_{\Omega_x} \Psi^1 q \, d\mathbf{x} + \oint_{\Gamma_x} \Psi^1 Q_n \, ds, \quad \mathbf{F}^2 = \oint_{\Gamma_x} (\Psi^2)^T \mathbf{M}_{nn} \, ds \\
+ \mathbf{B}_1 &amp;= \mathbf{D}_1(\Psi^1)^T = \begin{bmatrix} \psi_{1,x}^1 &amp; \psi_{2,x}^1 &amp; \dots &amp; \psi_{n,x}^1 \\ \psi_{1,y}^1 &amp; \psi_{2,y}^1 &amp; \dots &amp; \psi_{n,y}^1 \end{bmatrix}_{(2 \times n)} \\
+ \mathbf{B} &amp;= \mathbf{D}\Psi^2 = \begin{bmatrix} \psi_{1,x}^2 &amp; 0 &amp; \psi_{2,x}^2 &amp; 0 &amp; \dots &amp; \psi_{m,x}^2 &amp; 0 \\ 0 &amp; \psi_{1,y}^2 &amp; 0 &amp; \psi_{2,y}^2 &amp; \dots &amp; 0 &amp; \psi_{m,y}^2 \\ \psi_{1,y}^2 &amp; \psi_{1,x}^2 &amp; \psi_{2,y}^2 &amp; \psi_{2,x}^2 &amp; \dots &amp; \psi_{m,y}^2 &amp; \psi_{m,x}^2 \end{bmatrix}_{(3 \times 2m)}
+ \end{aligned}
+ </math>
+</div>
+<div data-bbox="151 272 879 296" data-label="Text">
+<p>The element equations (12.3.16) and (12.3.18) both can be written in compact form as</p>
+</div>
+<div data-bbox="426 297 879 320" data-label="Equation-Block">
+<math display="block">\mathbf{M}\ddot{\Delta} + \mathbf{K}\Delta = \mathbf{F} \quad (12.3.20)</math>
+</div>
+<div data-bbox="118 320 879 470" data-label="Text">
+<p>where <math>\Delta = \{\mathbf{W} \mathbf{S}\}^T</math>. The element stiffness matrix <math>\mathbf{K}</math> and mass matrix <math>\mathbf{M}</math> in (12.3.20) are of order <math>(n + 2m) \times (n + 2m)</math>, where <math>n</math> is the number of nodes per the Lagrange element used for <math>w</math> and <math>m</math> is the number of nodes per the Lagrange element used for <math>\phi_x</math> and <math>\phi_y</math>. The individual matrices in (12.3.18) have the following dimensions: <math>\mathbf{M}^{11}</math> is <math>n \times n</math>; <math>\mathbf{M}^{22}</math> is <math>2m \times 2m</math>; <math>\mathbf{K}^{11}</math> is <math>n \times n</math>; <math>\mathbf{K}^{12}</math> is <math>n \times 2m</math>; <math>\mathbf{K}^{22}</math> is <math>2m \times 2m</math>; <math>\mathbf{F}^1</math> is <math>n \times 1</math>; and <math>\mathbf{F}^2</math> is <math>2m \times 1</math>. When equal interpolation is used, <math>\psi_i^1 = \psi_i^2</math>, the four-node quadrilateral element has a total of 12 degrees of freedom and the nine-node quadrilateral element has 27 degrees of freedom (see Fig. 12.3.2).</p>
+</div>
+<div data-bbox="118 488 545 509" data-label="Section-Header">
+<h3>12.3.4 Shear Locking and Reduced Integration</h3>
+</div>
+<div data-bbox="118 517 879 558" data-label="Text">
+<p>The transverse shear strains (i.e., terms involving <math>A_{44}</math> and <math>A_{55}</math>) in the element equations of SDT present computational difficulties when the side-to-thickness ratio, <math>a/h</math>, of the plate</p>
+</div>
+<div data-bbox="228 562 756 908" data-label="Image"><img/></div>
+<div data-bbox="113 922 871 958" data-label="Caption">
+<p><b>Figure 12.3.2</b> Linear and quadratic rectangular elements for SDT with three degrees of freedom (<math>w, \phi_x, \phi_y</math>) per node.</p>
+</div>

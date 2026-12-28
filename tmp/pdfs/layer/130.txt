@@ -1,0 +1,25 @@
+V18 an ixrRopuction To THE FINITE E
+6)
+Figure 3.2.6 One-dimensional Lagrange quadratic element and its interpolation functions:
+(a) geometry of the element; (b) interpolation functions.
+The interpolation properties (3.2.18a) and (3.2.186) can be used to construct the
+Lagrange interpolation functions of any degree. For example, the quadratic interpolation
+functions (3.2.27) can be derived using the interpolation property (3.2.18a). Since yj (<)
+must vanish at nodes 2 and 3, ie., at ¥= 4h, and x =h-, respectively, wf (X) is of the
+form
+‘ 1
+WiE) =CiK — She VE — he)
+‘The constant C, is determined such that wf is equal to | at x =0:
+1 2
+1=C,- gh —he) or Cy=2fhe
+This gives
+WG) = FG shoe —ny= (1-2) (1 =
+which is identical to that in (3.2.27). The other two interpolations functions can be derived
+in a similar manner.
+Although a detailed discussion is presented here on how to construct the Lagrange
+interpolation functions for one-dimensional elements, they are readily available in books
+on numerical analysis, and their derivation is independent of the physics of the problem to
+be solved. Their derivation depends only on the geometry of the element and the number
+and location of the nodes, The number of nodes must be equal to the number of terms in
+the polynomial. Thus, the interpolation functions derived above are useful not only in the
+finite element approximation of the problem at hand but also in all problems that admit

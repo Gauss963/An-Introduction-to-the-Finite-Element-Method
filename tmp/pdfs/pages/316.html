@@ -1,0 +1,44 @@
+<div data-bbox="460 41 884 54" data-label="Page-Header">CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS 305</div>
+<div data-bbox="265 74 884 187" data-label="Equation-Block">
+<math display="block">K_{ij}^{22} = \int_{x_a}^{x_b} \left( EI \frac{d\psi_i^e}{dx} \frac{d\psi_j^e}{dx} + GAK_s \psi_i^e \psi_j^e \right) dx</math>
+<math display="block">M_{ij}^{11} = \int_{x_a}^{x_b} \rho A \psi_i^e \psi_j^e dx, \quad M_{ij}^{22} = \int_{x_a}^{x_b} \rho I \psi_i^e \psi_j^e dx</math>
+<math display="block">F_j^1 = Q_{2i-1}, \quad F_i^2 = Q_{2i} \quad (6.1.48a)</math>
+</div>
+<div data-bbox="273 191 884 281" data-label="Equation-Block">
+<math display="block">Q_1^e \equiv - \left[ GAK_s \left( S + \frac{dW}{dx} \right) \right] \Big|_{x_a}, \quad Q_2^e \equiv - \left( EI \frac{dS}{dx} \right) \Big|_{x_a}</math>
+<math display="block">Q_3^e \equiv \left[ GAK_s \left( S + \frac{dW}{dx} \right) \right] \Big|_{x_b}, \quad Q_4^e \equiv \left( EI \frac{dS}{dx} \right) \Big|_{x_b} \quad (6.1.48b)</math>
+</div>
+<div data-bbox="132 286 884 321" data-label="Text">
+<p>For the choice of linear interpolation functions, Eq. (6.1.47) has the explicit form (after rearranging the nodal variables)</p>
+</div>
+<div data-bbox="216 327 884 485" data-label="Equation-Block">
+<math display="block">[K^e] = \left( \frac{2E_e I_e}{\mu_0 h_e^3} \right) \begin{bmatrix} 6 &amp; -3h_e &amp; -6 &amp; -3h_e \\ -3h_e &amp; h_e^2(1.5 + 6\Lambda_e) &amp; 3h_e &amp; h_e^2(1.5 - 6\Lambda_e) \\ -6 &amp; 3h_e &amp; 6 &amp; 3h_e \\ -3h_e &amp; h_e^2(1.5 - 6\Lambda_e) &amp; 3h_e &amp; h_e^2(1.5 + 6\Lambda_e) \end{bmatrix}</math>
+<math display="block">[M^e] = \frac{\rho^e A_e}{6} \begin{bmatrix} 2 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 2r_e &amp; 0 &amp; r_e \\ 1 &amp; 0 &amp; 2 &amp; 0 \\ 0 &amp; r_e &amp; 0 &amp; 2r_e \end{bmatrix}, \quad r_e = \frac{I_e}{A_e} \quad (6.1.49a)</math>
+</div>
+<div data-bbox="367 500 884 537" data-label="Equation-Block">
+<math display="block">\Lambda_e = \frac{E_e I_e}{G_e A_e K_s h_e^2}, \quad \mu_0 = 12\Lambda_e \quad (6.1.49b)</math>
+</div>
+<div data-bbox="132 555 884 626" data-label="Text">
+<p>For Hermite cubic interpolation of <math>W(x)</math> and related quadratic approximation of <math>S(x)</math> [i.e., <i>interdependent interpolation element</i> (IIE)], the resulting mass matrix is cumbersome and depends on the stiffness parameters (<math>E</math> and <math>G</math>). We will not consider it here [see Reddy (1999b, 2000)].</p>
+</div>
+<div data-bbox="155 658 274 673" data-label="Section-Header">
+<h3>Example 6.1.2</h3>
+</div>
+<div data-bbox="155 684 860 716" data-label="Text">
+<p>Consider a uniform beam of rectangular cross section (<math>B \times H</math>), fixed at <math>x = 0</math> and free at <math>x = L</math> (i.e., a cantilever beam). We wish to determine the first four flexural frequencies of the beam.</p>
+</div>
+<div data-bbox="187 717 523 732" data-label="Text">
+<p>The boundary conditions of the structure are</p>
+</div>
+<div data-bbox="236 741 860 780" data-label="Equation-Block">
+<math display="block">W(0) = 0, \quad \frac{dW}{dx} = 0, \quad \left[ EI \frac{d^2 W}{dx^2} \right]_{x=L} = 0, \quad \left[ EI \frac{d^3 W}{dx^3} \right]_{x=L} = 0 \quad (6.1.50a)</math>
+</div>
+<div data-bbox="155 787 457 803" data-label="Text">
+<p>in the Euler-Bernoulli beam theory and</p>
+</div>
+<div data-bbox="203 811 860 849" data-label="Equation-Block">
+<math display="block">W(0) = 0, \quad S(0) = 0, \quad \left[ EI \frac{dS}{dx} \right]_{x=L} = 0, \quad \left[ GAK_s \left( \frac{dW}{dx} + S \right) \right]_{x=L} = 0 \quad (6.1.50b)</math>
+</div>
+<div data-bbox="155 857 860 890" data-label="Text">
+<p>in the Timoshenko beam theory. The first two terms in each case are the essential (or geometric) boundary conditions and the last two are the natural (or force) boundary conditions.</p>
+</div>

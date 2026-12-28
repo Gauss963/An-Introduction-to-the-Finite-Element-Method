@@ -1,0 +1,33 @@
+412 axiytronticnion 10 THE FINITE ELEMENT METHOD.
+(by
+Figure 8.2.1 Finite clement discretization of an irregular domain: (a) discretization of a domain by
+quadrilateral elements; and (b) a typical quadrilateral element Q, (with the unit normal
+fion the boundary I’, of the element)
+(e.g., a qualitative understanding of the solution), and experience with finite element mod-
+cling. The general rules of mesh generation for finite element formulations include:
+1. The elements that are selected should characterize the governing equations of the
+problem.
+2. The number, shape, and type (i.¢., linear or quadratic) of elements should be such that
+the geometry of the domain is represented as accurately as desired.
+. The density of elements should be such that regions of large gradients of the solution
+are adequately modeled (i.e., use more elements or higher-order elements in regions of
+large gradients).
+4. Mesh refinements should vary gradually from high-density regions to low-density re-
+gions. If transition elements are used, they should be used away from critical regions
+(ie., regions of large gradients). Transition elements are those that connect lower-order
+elements to higher-order elements (e.g., linear to quadratic).
+w
+8.2.3 Weak Form
+In the development of the weak form we need only consider a typical element. We as-
+sume that Q, is a typical element, whether triangular or quadrilateral, of the finite element
+mesh, and we develop the finite element model of (8.2.1) over Q.. Various two-dimensional
+elements will be discussed in the sequel.
+Following the three-step procedure presented in Chapters 2 and 3, we develop the weak
+form of (8.2.1) over the typical element Q,. The first step is to multiply (8.2.1) with a weight
+function w, which is assumed to be differentiable once with respect to x and y, and then
+integrate the equation over the element domain Q, :
+o=f fF FF) +a — F cay (8.2.4a)
+es ax ay
+where
+Asa ae. Ee  + Ge: (8.2.40)
+‘ : y

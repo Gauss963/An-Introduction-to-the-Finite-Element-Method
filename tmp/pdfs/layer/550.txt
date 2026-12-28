@@ -1,0 +1,29 @@
+CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING ConsiprRations — 541.
+ne
+ra
+(b)
+© Nodes with function values only (w)
++ Nodes with values of the function (uv) and 2b
+au Ou
+ax” dy” axdy
+its derivatives
+(e)
+Figure 9.2.10 Triangular and rectangular elements with the standard node numbering system. (a)
+linear and quadratic triangular elements; (b) linear and quadratic Lagrange elements;
+and (c) Hermite cubic element.
+dimension 2 by 2 and the coordinate system (€,7) to be such that —1 < (€,) <1. The
+transformation of the geometry and the variable coefficients of the differential equation
+from the problem coordinates (x, y) to the coordinates (&, 17) results in algebraically com-
+plex expressions, and they preclude analytical (i-e., exact) evaluation of the integrals. Thus,
+the transformation of a given integral expression, defined over element Q,, to one on the
+domain 9 facilitates the numerical integration. Each element of the finite element mesh is
+transformed to Q only for the purpose of numerically evaluating the integrals, The element
+is called a master element. For example, every quadrilateral element can be transformed
+to a square element with side 2 that facilitates the use of Gauss—Legendre quadrature to
+evaluate integrals defined over the quadrilateral element.
+The transformation between Q, and & for equivalently, between (x, y) and (&, )] is
+accomplished by a coordinate transformation of the form
+m mi
+x= oxen) »
+j=l j=
+vm (93.1)

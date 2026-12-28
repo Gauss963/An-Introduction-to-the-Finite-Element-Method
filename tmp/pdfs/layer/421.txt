@@ -1,0 +1,41 @@
+CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS = 411.
+can obtain the Poisson equation from (8.2.1) by setting a); =a@22 = k(x, y) and a2 =a) =
+aq = 0:
+—V-(kVu)= f(x,y) inQ (8.2.2)
+where V is the gradient operator. If i and j denote the unit vectors directed along the x and
+y axes, respectively, the gradient operator can be expressed as (see Sec. 2.2.3)
+C:)
+v=i—
+ax Tay
+and (8.2.2) in the Cartesian coordinate system takes the form
+a(,au\ 9 (, au .
+— 2 (eH) - 2 (KE) = Fo. (8.2.3)
+In the following, we shall develop the finite element model of (8.2.1). The major steps
+are as follows:
+. Discretization of the domain into a set of finite elements,
+. Weak (or weighted-integral) formulation of the governing differential equation.
+. Derivation of finite element interpolation functions.
+. Development of the finite element model using the weak form.
+. Assembly of finite elements to obtain the global system of algebraic equations.
+. Imposition of boundary conditions.
+. Solution of equations.
+. Postcomputation of solution and quantities of interest.
+SPIN AWEREYWNHS
+Steps 6 and 7 remain unchanged from one-dimensional finite element analysis because at
+the end of Step 5 we have a set of algebraic equations whose form is independent of the
+dimension of the domain or nature of the problem. In the following sections, we discuss
+each step in detail.
+8.2.2 Finite Element Discretization
+In two dimensions there is more than one simple geometric shape that can be used as a
+finite element (see Fig, 8.2.1). As we shall see shortly, the interpolation functions depend
+not only on the number of nodes in the element and the number of unknowns per node, but
+also on the shape of the element. The shape of the element must be such that its geometry
+is uniquely defined by a set of points, which serve as the element nodes in the development
+of the interpolation functions. As will be discussed later in this section, a triangle is the
+simplest geometric shape, followed by a rectangle.
+The representation of a given region by a set of elements (i.e., discretization or mesh
+generation) is an important step in finite element analysis. The choice of element type,
+number of elements, and density of elements depends on the geometry of the domain,
+the problem to be analyzed, and the degree of accuracy desired. Of course, there are
+no specific formulae to obtain this information. In general, the analyst is guided by his
+or her technical background, insight into the physics of the problem being modeled

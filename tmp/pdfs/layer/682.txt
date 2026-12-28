@@ -1,0 +1,41 @@
+676 aN INTRODUCTION ToTHE FINITE ELEMENT METHOD
+with
+Cp = COP EX + Cy, Ay =A + ik + ayy
+Ay = day + AzyX + a2y¥,— fo= fot fx + fyy (13.4.1b)
+ay = constant
+Case 2. Viscous incompressible fluid flows using the penalty function formulation of
+Chapter 10 [Eqs. (10.2.9) and (10.2.10) with P replaced by (10.4.20)]
+Case 3. The plane elasticity problems of Chapter 11 [Eq. (11.2.18a)]
+Case 4. Plate bending problems using classical plate theory [Eg. (12.2.11)] and shear de-
+formation plate theory [Eqs. (12.3.8a)-(12.3.8¢)] of Chapter 12; only rectangular
+elements are included
+The first category of problems is quite general and includes, as special cases, many other
+field problems of engineering and science. As a special case, axisymmetric problems can
+also be analyzed. The last three categories are specialized to linear (i.¢., Stokes) viscous
+incompressible fluid flow, linear elasticity, and linear plate bending, respectively.
+The type of gradient of the solution computed (in subroutine POSTPROC) for single-
+variable problems (Case 1) differs for different physical problems. For heat transfer prob-
+lems, we wish to compute the x and y components of heat flux
+dana, w=—ay (13.4.2)
+The same definition applies to the calculation of the velocity components in the velocity
+potential formulation of inviscid fluid flows [i.e., g, and gy of Eq. (13.4.2) are the veloc-
+ity components v, and v,, respectively]. In the stream function formulation, the velocity
+components (v,, vy) are defined by
+nema mnt (13.4.3)
+dy ax
+The (total) stresses for multivariable problems are computed using the constitutive
+equations, with the strains (or strain rates for fluid flow problems) computed at the reduced
+Gauss points using the strain-displacement relations.
+For heat transfer problems (i.e., ITYPE = 0), the variable [CONV is used to indicate
+the presence (ICONV = 1) or absence (ICONV = 0) of convective boundaries. When
+convective boundaries are involved (i.e., ICONV = 1), the elements whose boundaries
+coincide with such a boundary will have additional contributions to their coefficient matrices
+[see Eqs. (8.5.6)-(8.5.10)]. The array IBN is used to store elements that have convective
+boundaries, and the array INOD is used to store the pairs of element local nodes (of elements
+in array IBN) that are on the convective boundary (to specify the side of the element on
+the convective boundary). If an element has more than one of its sides on the convective
+boundary, it should be repeated as many times as the number of sides on the convective
+boundary.
+A complete list of the input variables of the program FEM2D is included in
+Table 13.4.1, which contains an explanation of the key variables for the six classes (ITYPE =
+0,1,2,...,5) of problems.

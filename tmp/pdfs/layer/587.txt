@@ -1,0 +1,46 @@
+CHAPTER 10; FLOWS OF VISCOUS INCOMPRESSIBLE FLUIDS 579
+Using the constitutive relations (10.2.4) and (10.2.5), the momentum and continuity
+equations in a flow domain Q can be expressed as
+avy a (. dave) aT (avy , dv \] , OP
+= fy = -fe=0 (1029
+eo ax ( uk a) dy [«(F +o) | tae 7 * quo)
+avy a7 (avy , dv a tn) ap
+- -=(2 = fy=0 (102.10
+Por” ax [« (> uae ay ay) * ay 7 ( b
+avy avy
+—=0 (102.11
+Bae ont ( )
+and the boundary stress components in (10.2.7) become
+av, du, dv,
+ho= yee —P)aytpe Be Bee Yn,
+Ox oy ax
+; F ff onl (10,2.12)
+hy = # Bee Oey nyt pa Se ny
+ay ° ax ay
+Thus, we have three partial differential equations (10.2.9)-(10.2.11) in three unknowns
+(Ux, Vy, P).
+In the present study, we shall consider two different finite element models of Eqs.
+(10.2.9)-(10.2.11). The first one is a natural and direct formulation of Eqs. (10.2.9)—
+(10.2.11) in (v,, vy, P) and is known as the velocity-pressure formulation or mixed formu-
+lation. The second model is based on the interpretion that the continuity equation (10.2.1 1)
+is an additional relation among the velocity components (i.e., a constraint on v, and vy);
+the constraint is satisfied in a least-squares (i.e., approximate) sense. This particular method
+of including the constraint in the formulation is known as the penalty function method,
+and the formulation is termed the penalty formulation. It is informative to note that the
+velocity-pressure formulation is the same as the Lagrange multiplier formulation, and the
+Lagrange multiplier turns out to be the negative of the pressure.
+10.3 VELOCITY-PRESSURE FORMULATION
+10.3.1 Weak Formulation
+The weak forms of Eqs. (10.2.9}-(10.2.1 1) over an element Q, can be obtained by the three-
+step procedure discussed in Chapter 8. We multiply the three equations, (10.2. 1)-(10.2.3)
+wherein (o4,, Fxy, Oyy) are known in terms of (v,, vy, P) through Eqs. (10.2.4) and (10.2.5),
+with three different weight functions (w), w2, w3), integrate over the element, and integrate
+by parts (i.e., apply the Green-Gauss theorem) to obtain the following weak forms:
+OVy Dox, — DOxy
+O= — Boxe _ OO _ 6 aeay
+hy wt [> aH ax ay Sx |dx dy
+vy dw) aw,
+= yy + Ons + —— Ory — Wife |avdy
+[ [om at a Ot ay wife xdy
++¢ Wy (Oty + Oxyny) ds (10.3.1)
+ia

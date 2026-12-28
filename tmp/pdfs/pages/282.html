@@ -1,0 +1,43 @@
+<div data-bbox="622 37 887 51" data-label="Page-Header">CHAPTER 5: BEAMS AND FRAMES 271</div>
+<div data-bbox="161 67 672 88" data-label="Text">
+<p>The element equations of the RIE are (<math>\alpha_e = 4E_e I_e / G_e A_e K_e</math>)</p>
+</div>
+<div data-bbox="153 94 887 191" data-label="Equation-Block">
+<math display="block">\frac{G_e A_e K_s}{4h_e} \begin{bmatrix} 4 &amp; -2h_e &amp; -4 &amp; -2h_e \\ -2h_e &amp; h_e^2 + \alpha_e &amp; 2h_e &amp; h_e^2 - \alpha_e \\ -4 &amp; 2h_e &amp; 4 &amp; 2h_e \\ -2h_e &amp; h_e^2 - \alpha_e &amp; 2h_e &amp; h_e^2 + \alpha_e \end{bmatrix} \begin{bmatrix} w_1^e \\ S_1^e \\ w_2^e \\ S_2^e \end{bmatrix} = \begin{bmatrix} Q_1^e \\ Q_2^e \\ Q_3^e \\ Q_4^e \end{bmatrix} + \begin{bmatrix} q_1^e \\ 0 \\ q_2^e \\ 0 \end{bmatrix} \quad (5.3.30a)</math>
+</div>
+<div data-bbox="128 198 578 217" data-label="Text">
+<p>or, in alternative form (to resemble those of the EBE)</p>
+</div>
+<div data-bbox="134 221 887 340" data-label="Equation-Block">
+<math display="block">\frac{2E_e I_e}{\mu_0 h_e^3} \begin{bmatrix} 6 &amp; -3h_e &amp; -6 &amp; -3h_e \\ -3h_e &amp; h_e^2(1.5 + 6\Lambda_e) &amp; 3h_e &amp; h_e^2(1.5 - 6\Lambda_e) \\ -6 &amp; 3h_e &amp; 6 &amp; 3h_e \\ -3h_e &amp; h_e^2(1.5 - 6\Lambda_e) &amp; 3h_e &amp; h_e^2(1.5 + 6\Lambda_e) \end{bmatrix} \begin{bmatrix} w_1^e \\ S_1^e \\ w_2^e \\ S_2^e \end{bmatrix} = \begin{bmatrix} q_1^e \\ 0 \\ q_2^e \\ 0 \end{bmatrix} + \begin{bmatrix} Q_1^e \\ Q_2^e \\ Q_3^e \\ Q_4^e \end{bmatrix} \quad (5.3.30b)</math>
+</div>
+<div data-bbox="128 347 185 362" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="364 367 887 407" data-label="Equation-Block">
+<math display="block">q_i^e = \int_{x_0}^{x_0} \psi_i^e q \, dx, \quad (i = 1, 2) \quad (5.3.31)</math>
+</div>
+<div data-bbox="360 413 887 452" data-label="Equation-Block">
+<math display="block">\Lambda_e = \frac{E_e I_e}{G_e A_e K_s h_e^2}, \quad \mu_0 = 12\Lambda_e \quad (5.3.32)</math>
+</div>
+<div data-bbox="126 457 500 476" data-label="Text">
+<p>and <math>\psi_i</math> are the linear interpolation functions.</p>
+</div>
+<div data-bbox="125 476 884 584" data-label="Text">
+<p>It is interesting to note that the element stiffness matrix (5.3.30b) of the linear RIE is the same as that of the CIE-1 in (5.3.22) obtained using quadratic approximation of <math>w</math> and linear approximation of <math>\Psi</math>. The only difference is the load representation. In CIE-1, the load vector is equivalent to that of the Euler–Bernoulli beam theory, whereas in RIE it is based on (5.3.31), which contributes only to the force degrees of freedom and not to the moment degrees of freedom.</p>
+</div>
+<div data-bbox="125 585 884 695" data-label="Text">
+<p>The quadratic interpolation of both <math>w</math> and <math>\Psi</math> with full integration of the element coefficient matrices also suffers slightly from the shear-locking phenomenon. A uniform two-point quadrature rule has the desired effect on <math>[K^{11}]</math>, <math>[K^{12}]</math>, and <math>[K^{22}]</math>, i.e., <math>[K^{11}]</math>, <math>[K^{12}]</math>, and the first term of <math>[K^{22}]</math> will be evaluated exactly and the second term of <math>[K^{22}]</math> approximately. As the degree of approximation and/or the number of elements in the mesh is increased, shear locking will disappear and reduced integration is not necessary.</p>
+</div>
+<div data-bbox="123 725 367 743" data-label="Section-Header">
+<h3>5.3.6 Numerical Examples</h3>
+</div>
+<div data-bbox="147 782 267 798" data-label="Section-Header">
+<h4>Example 5.3.1</h4>
+</div>
+<div data-bbox="147 808 853 842" data-label="Text">
+<p>Consider a simply supported beam under distributed transverse load of intensity <math>q_0</math>. The following data is used in computing the numerical values:</p>
+</div>
+<div data-bbox="253 852 746 886" data-label="Equation-Block">
+<math display="block">E = 10^6, \quad \nu = 0.25, \quad K_s = \frac{5}{6}, \quad q_0 = 1, \quad I = \frac{bH^3}{12}, \quad A = bH, \quad b = 1</math>
+</div>

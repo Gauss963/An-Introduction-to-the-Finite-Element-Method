@@ -1,0 +1,67 @@
+<div data-bbox="470 50 893 64" data-label="Page-Header">CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS 297</div>
+<div data-bbox="164 103 869 136" data-label="Text">
+<p>where <math>k</math> is the thermal conductivity, <math>\rho</math> the density, and <math>c_0</math> the specific heat at constant pressure. Equation (6.1.28a) is also known as the <i>diffusion equation</i> with diffusion coefficient <math>\alpha = k/\rho c_0</math>.</p>
+</div>
+<div data-bbox="164 136 869 186" data-label="Text">
+<p>We consider two sets of boundary conditions, each being representative of a different scenario for <math>x = L</math>. It amounts to solving Eq. (6.1.28a) and (6.1.28b) for two different sets of boundary conditions.</p>
+</div>
+<div data-bbox="164 195 869 228" data-label="Text">
+<p><b>Set 1.</b> If the heat transfer coefficient at the surfaces of the wall is assumed to be infinite, the boundary conditions can be expressed as</p>
+</div>
+<div data-bbox="358 240 870 257" data-label="Equation-Block">
+<math display="block">T(0, t) = T_\infty, \quad T(L, t) = T_\infty \quad \text{for } t &gt; 0 \quad (6.1.29a)</math>
+</div>
+<div data-bbox="196 270 856 286" data-label="Text">
+<p><b>Set 2.</b> If we assume that the wall at <math>x = L</math> is subjected to ambient temperature, we have</p>
+</div>
+<div data-bbox="333 295 870 332" data-label="Equation-Block">
+<math display="block">T(0, t) = T_\infty, \quad \left[ k \frac{\partial T}{\partial x} + \beta(T - T_\infty) \right] \Big|_{x=L} = 0 \quad (6.1.29b)</math>
+</div>
+<div data-bbox="196 340 870 356" data-label="Text">
+<p>Equation (6.1.28a) can be normalized to make the boundary conditions homogeneous. Let</p>
+</div>
+<div data-bbox="345 364 687 400" data-label="Equation-Block">
+<math display="block">\alpha = \frac{k}{\rho c_0}, \quad \bar{x} = \frac{x}{L}, \quad \bar{t} = \frac{\alpha t}{L^2}, \quad u = \frac{T - T_\infty}{T_0 - T_\infty}</math>
+</div>
+<div data-bbox="164 407 879 440" data-label="Text">
+<p>The differential equation (6.1.28a), initial condition (6.1.28b), and boundary conditions (6.1.29a) and (6.1.29b) become</p>
+</div>
+<div data-bbox="450 444 870 478" data-label="Equation-Block">
+<math display="block">-\frac{\partial^2 u}{\partial x^2} + \frac{\partial u}{\partial t} = 0 \quad (6.1.30a)</math>
+</div>
+<div data-bbox="368 493 870 510" data-label="Equation-Block">
+<math display="block">u(0, t) = 0, \quad u(1, t) = 0 \quad u(x, 0) = 1 \quad (6.1.30b)</math>
+</div>
+<div data-bbox="329 527 870 563" data-label="Equation-Block">
+<math display="block">u(0, t) = 0, \quad \left( \frac{\partial u}{\partial x} + H u \right) \Big|_{x=1} = 0, \quad H = \frac{\beta L}{k} \quad (6.1.30c)</math>
+</div>
+<div data-bbox="164 572 653 588" data-label="Text">
+<p>where the bars over <math>x</math> and <math>t</math> are omitted in the interest of brevity.</p>
+</div>
+<div data-bbox="164 589 870 621" data-label="Text">
+<p>Solution of (6.1.30a) and (6.1.30b) by separation-of-variables technique (or substitute <math>u = Ue^{-\lambda t}</math>) leads to the solution of the eigenvalue problem</p>
+</div>
+<div data-bbox="352 626 870 660" data-label="Equation-Block">
+<math display="block">-\frac{d^2 U}{dx^2} - \lambda U = 0, \quad U(0) = 0, \quad U(1) = 0 \quad (6.1.31a)</math>
+</div>
+<div data-bbox="164 664 568 679" data-label="Text">
+<p>whereas solution of (6.1.30a) and (6.1.30c) results in</p>
+</div>
+<div data-bbox="250 687 870 725" data-label="Equation-Block">
+<math display="block">-\frac{d^2 U}{dx^2} - \lambda U = 0, \quad U(0) = 0, \quad \left( \frac{dU}{dx} + HU \right) \Big|_{x=1} = 0 \quad (6.1.31b)</math>
+</div>
+<div data-bbox="164 733 820 750" data-label="Text">
+<p>This differential equation is a special case of Eq. (6.1.21) with <math>a = 1</math>, <math>c = 0</math>, and <math>c_0 = 1</math>.</p>
+</div>
+<div data-bbox="164 750 870 782" data-label="Text">
+<p>For a linear element, the element equations (6.1.27a) have the explicit form [see Eq. (3.2.34) for element matrices]</p>
+</div>
+<div data-bbox="278 791 870 827" data-label="Equation-Block">
+<math display="block">\left( \frac{1}{h_e} \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} - \lambda \frac{h_e}{6} \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix} \right) \begin{bmatrix} u_1^e \\ u_2^e \end{bmatrix} = \begin{bmatrix} Q_1^e \\ Q_2^e \end{bmatrix} \quad (6.1.32a)</math>
+</div>
+<div data-bbox="164 836 723 852" data-label="Text">
+<p>For a quadratic element, we have [see Eq. (3.2.37a) for element matrices]</p>
+</div>
+<div data-bbox="204 860 870 913" data-label="Equation-Block">
+<math display="block">\left( \frac{1}{3h_e} \begin{bmatrix} 7 &amp; -8 &amp; 1 \\ -8 &amp; 16 &amp; -8 \\ 1 &amp; -8 &amp; 7 \end{bmatrix} - \lambda \frac{h_e}{30} \begin{bmatrix} 4 &amp; 2 &amp; -1 \\ 2 &amp; 16 &amp; 2 \\ -1 &amp; 2 &amp; 4 \end{bmatrix} \right) \begin{bmatrix} u_1^e \\ u_2^e \\ u_3^e \end{bmatrix} = \begin{bmatrix} Q_1^e \\ 0 \\ Q_3^e \end{bmatrix} \quad (6.1.32b)</math>
+</div>

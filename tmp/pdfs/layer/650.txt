@@ -1,0 +1,32 @@
+644) aNinrRODUCTION To THE FINtTE ELEMENT METHOD
+Figure 12.2.2 A nonconforming triangular element with three degrees of freedom (wv, dw /ax.
+dw /dy) per node.
+nonconforming elements. Thus, the four-node rectangular element with w represented by
+(12.2.24) is a nonconforming element. Despite this deficiency, the element is known to give
+good results, A similar discussion leads to the conclusion that the three-node triangular
+element is nonconforming. In addition, the triangular element is found to have convergence
+problems and singular behavior for certain meshes.
+Triangular Elements
+An effective nonconforming triangular element (the BCIZ triangle) was developed by Baze-
+ley, Cheung, Irons, and Zienkiewicz (1965), and it consists of three degrees of freedom
+(w, —dw /dy, Ow /dx) at the three vertex nodes (see Fig. 12.2.2). The interpolation func-
+tions for the triangular element can be expressed in terms of the area coordinates as
+v1 Ly + Liky + LiL; — LyL3 — £23
+~ 231(L3L7 — 0.5£123) — x12(L7?L2 + 0.5L 93)
+~3 ya (La ht + 0.5Li03) — yi(LiLb2 + 0.5L 493)
+Ly + £33 + L3h) — Lol} — bt}
+= J t12(L1L3 — 0.5L 123) — xp3(L3L3 + 0.5L )93) (12.2.26)
+yin(LL3 + 0.5L 123) — y23(L3L3 + 0.5L 123)
+13+ L3L) + 132 — Lah} — b3L3
+493(LaL§ — 0.5423) — x3 (L3L1 + 0.5L 133)
+yo(LoL§ + 0.5L123) — yy (L3Ly + 0.5L 193)
+po
+where L133 = Ly L2L3,x4j =x) — xj,and yyy = yj — Yj, Qi, yj) being the global coordinates
+of the ith node.
+A conforming triangular element due to Clough and Tocher (1965) is an assemblage of
+three triangles as shown in Fig. 12.2.3 [Clough and Felippa (1968) developed a quadrilateral
+element by dividing it into four triangles and each triangle divided into three subtriangles].
+The normal slope continuity is enforced at the midside nodes between the subtriangles. In
+the ith subtriangle, the transverse deflection is represented by the polynomial
+w(x, y) =a + a5 + ahn + ae? +alén tain? + ale) +akén® + ainé? + align?
+(12,2.27)

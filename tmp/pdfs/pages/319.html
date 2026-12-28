@@ -1,0 +1,170 @@
+<div data-bbox="133 73 517 90" data-label="Page-Header">
+    308 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="158 128 864 144" data-label="Text">
+<p>Setting the determinant of the coefficient matrix to zero, we obtain the characteristic equation</p>
+</div>
+<div data-bbox="286 154 733 187" data-label="Equation-Block">
+<math display="block">\tilde{\lambda}^2 - 3(1 + 3s^2 + 12s^2\Lambda)\tilde{\lambda} + 108s^2 = 0, \quad \tilde{\lambda} = \frac{\rho AL^4 \Lambda}{EI} \omega^2</math>
+</div>
+<div data-bbox="158 195 512 211" data-label="Text">
+<p>where <math>s</math> is the length-to-height ratio, <math>s = L/H</math>.</p>
+</div>
+<div data-bbox="189 212 533 228" data-label="Text">
+<p>When the rotary inertia is neglected, we have</p>
+</div>
+<div data-bbox="459 236 558 270" data-label="Equation-Block">
+<math display="block">\tilde{\lambda} = \frac{12\Lambda}{1 + 4\Lambda}</math>
+</div>
+<div data-bbox="158 277 662 294" data-label="Text">
+<p>To further simplify the expression, we assume <math>v = 0.25</math> and obtain</p>
+</div>
+<div data-bbox="407 306 609 342" data-label="Equation-Block">
+<math display="block">\omega^2 = \frac{12}{(1 + H^2/L^2)} \frac{EI}{\rho AL^4}</math>
+</div>
+<div data-bbox="158 354 191 370" data-label="Text">
+<p>and</p>
+</div>
+<div data-bbox="251 382 770 425" data-label="Equation-Block">
+<math display="block">\frac{L}{H} = 100; \quad \omega = \frac{3,4639}{L^2} \sqrt{\frac{EI}{\rho A}}, \quad \frac{L}{H} = 10; \quad \omega = \frac{3,4469}{L^2} \sqrt{\frac{EI}{\rho A}}</math>
+</div>
+<div data-bbox="158 438 864 473" data-label="Text">
+<p>The exact frequency is <math>\tilde{\omega} = 3.5158</math> for <math>L/H = 100</math> and <math>\tilde{\omega} = 3.5092</math> for <math>L/H = 10</math>, where <math>\tilde{\omega}_i = \omega_i (L^2 \sqrt{\rho A/EI})</math>. If the rotary inertia is included, we obtain</p>
+</div>
+<div data-bbox="254 485 770 527" data-label="Equation-Block">
+<math display="block">\frac{L}{H} = 100; \quad \omega = \frac{3,4639}{L^2} \sqrt{\frac{EI}{\rho A}}; \quad \frac{L}{H} = 10; \quad \omega = \frac{3,4413}{L^2} \sqrt{\frac{EI}{\rho A}}</math>
+</div>
+<div data-bbox="158 543 864 626" data-label="Text">
+<p>The frequencies obtained by the Euler-Bernoulli beam elements and Timoshenko beam elements (RIE) are shown in Table 6.1.2 for two different values of the length-to-height ratio <math>L/H</math>. The value <math>L/H = 100</math> makes the effect of shear deformation negligible, and we obtain essentially the same result as in the Euler-Bernoulli beam theory. Since the frequencies are normalized, <math>\tilde{\omega} = \omega L^2 \sqrt{(\rho A/EI)}</math>, it is necessary only to select the values of <math>v</math> and <math>L/H</math>. For</p>
+</div>
+<div data-bbox="158 663 864 695" data-label="Caption">
+<p><b>Table 6.1.2</b> Natural frequencies of a cantilever beam according to Timoshenko beam theory (TBT) and Euler-Bernoulli beam theory (EBT) [<math>\tilde{\omega} = \omega L^2 (\rho A/EI)^{1/2}</math>].</p>
+</div>
+<div data-bbox="164 699 856 907" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th rowspan="2">Mesh</th>
+<th colspan="4"><math>L/H = 100</math></th>
+<th colspan="4"><math>L/H = 10</math></th>
+</tr>
+<tr>
+<th><math>\tilde{\omega}_1</math></th>
+<th><math>\tilde{\omega}_2</math></th>
+<th><math>\tilde{\omega}_3</math></th>
+<th><math>\tilde{\omega}_4</math></th>
+<th><math>\tilde{\omega}_1</math></th>
+<th><math>\tilde{\omega}_2</math></th>
+<th><math>\tilde{\omega}_3</math></th>
+<th><math>\tilde{\omega}_4</math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4L</td>
+<td>3.5406</td>
+<td>25.6726</td>
+<td>98.3953</td>
+<td>417.1330</td>
+<td>3.5137</td>
+<td>24.1345</td>
+<td>80.2244</td>
+<td>189.9288</td>
+</tr>
+<tr>
+<td>8L</td>
+<td>3.5223</td>
+<td>22.8851</td>
+<td>68.8937</td>
+<td>151.8431</td>
+<td>3.4956</td>
+<td>21.7004</td>
+<td>60.6297</td>
+<td>119.2798</td>
+</tr>
+<tr>
+<td>16L</td>
+<td>3.5174</td>
+<td>22.2350</td>
+<td>63.3413</td>
+<td>127.5434</td>
+<td>3.4908</td>
+<td>21.1257</td>
+<td>56.4714</td>
+<td>104.6799</td>
+</tr>
+<tr>
+<td>2Q</td>
+<td>3.5214</td>
+<td>23.3226</td>
+<td>78.3115</td>
+<td>328.3250</td>
+<td>3.4947</td>
+<td>22.0762</td>
+<td>67.0884</td>
+<td>181.0682</td>
+</tr>
+<tr>
+<td>4Q</td>
+<td>3.5161</td>
+<td>22.1054</td>
+<td>63.3271</td>
+<td>133.9828</td>
+<td>3.4895</td>
+<td>21.0103</td>
+<td>56.4572</td>
+<td>108.6060</td>
+</tr>
+<tr>
+<td>8Q</td>
+<td>3.5158</td>
+<td>22.0280</td>
+<td>61.7325</td>
+<td>121.4458</td>
+<td>3.4892</td>
+<td>20.4421</td>
+<td>55.2405</td>
+<td>100.7496</td>
+</tr>
+<tr>
+<td>EBT<sup>†</sup></td>
+<td>3.5158</td>
+<td>22.0226</td>
+<td>61.6179</td>
+<td>120.6152</td>
+<td>3.4892</td>
+<td>20.9374</td>
+<td>55.1530</td>
+<td>100.2116</td>
+</tr>
+<tr>
+<td>TBT<sup>†</sup></td>
+<td>3.5158</td>
+<td>22.0315</td>
+<td>61.6774</td>
+<td>120.8300</td>
+<td>3.5092</td>
+<td>21.7425</td>
+<td>59.8013</td>
+<td>114.2898</td>
+</tr>
+<tr>
+<td>EBT<sup>†</sup></td>
+<td>3.5160</td>
+<td>22.0345</td>
+<td>61.6972</td>
+<td>120.9019</td>
+<td>3.5160</td>
+<td>22.0345</td>
+<td>61.6972</td>
+<td>120.9019</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="164 914 378 928" data-label="Footnote">
+<p><sup>†</sup> Rotary inertia is included (Exact).</p>
+</div>
+<div data-bbox="164 929 650 944" data-label="Footnote">
+<p><sup>†</sup> Rotary inertia is neglected; the results are independent of the ratio <math>L/H</math> (Exact).</p>
+</div>

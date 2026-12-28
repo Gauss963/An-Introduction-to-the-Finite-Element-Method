@@ -1,0 +1,55 @@
+<div data-bbox="542 36 879 50" data-label="Page-Header">CHAPTER 14: PRELUDE TO ADVANCED TOPICS 717</div>
+<div data-bbox="122 70 731 90" data-label="Text">
+<p>Substituting <math>\psi_i^e</math> for the weight function <math>w</math> and (14.2.21) for <math>u</math>, we obtain</p>
+</div>
+<div data-bbox="315 93 879 141" data-label="Equation-Block">
+<math display="block">0 = \sum_{j=1}^4 K_{ij}^e u_j^e - f_i^e, \quad \text{or} \quad [K^e]\{u^e\} = \{f^e\} \quad (14.2.23a)</math>
+</div>
+<div data-bbox="122 145 178 160" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="263 164 879 206" data-label="Equation-Block">
+<math display="block">K_{ij}^e = \int_{x_0}^{x_b} \left[ -\psi_i^e \frac{d}{dx} \left( a \frac{d\phi_j^e}{dx} \right) \right] dx, \quad f_i^e = \int_{x_0}^{x_b} \psi_i^e f dx \quad (14.2.23b)</math>
+</div>
+<div data-bbox="122 211 780 231" data-label="Text">
+<p>Equation (14.2.23a) is the Petrov–Galerkin model of (14.2.20) when <math>\phi_i^e \neq \psi_i^e</math>.</p>
+</div>
+<div data-bbox="122 229 879 267" data-label="Text">
+<p>For different choices of <math>\psi_i^e</math> in (14.2.23b), we obtain different finite element models. These are presented below.</p>
+</div>
+<div data-bbox="122 285 674 305" data-label="Text">
+<p><i>The Bubnov–Galerkin Model.</i> For <math>\psi_i^e = \phi_i^e</math>, (14.2.23b) becomes</p>
+</div>
+<div data-bbox="263 311 879 353" data-label="Equation-Block">
+<math display="block">K_{ij}^e = \int_{x_0}^{x_b} \left[ -\phi_i^e \frac{d}{dx} \left( a \frac{d\phi_j^e}{dx} \right) \right] dx, \quad f_i^e = \int_{x_0}^{x_b} \phi_i^e f dx \quad (14.2.24)</math>
+</div>
+<div data-bbox="122 367 736 388" data-label="Text">
+<p><i>Least-Squares Model.</i> For <math>\psi_i^e = A(\phi_i^e) \equiv -(d/dx)(ad\phi_i^e/dx)</math>, we have</p>
+</div>
+<div data-bbox="144 394 879 436" data-label="Equation-Block">
+<math display="block">K_{ij}^e = \int_{x_0}^{x_b} \frac{d}{dx} \left( a \frac{d\phi_i^e}{dx} \right) \frac{d}{dx} \left( a \frac{d\phi_j^e}{dx} \right) dx, \quad f_i^e = - \int_{x_0}^{x_b} \frac{d}{dx} \left( a \frac{d\phi_i^e}{dx} \right) f dx \quad (14.2.25)</math>
+</div>
+<div data-bbox="122 450 693 470" data-label="Text">
+<p><i>Collocation Model.</i> For <math>\psi_i^e = \delta(x - x_i)</math>, (14.2.23b) takes the form</p>
+</div>
+<div data-bbox="293 476 879 520" data-label="Equation-Block">
+<math display="block">K_{ij}^e = - \left\{ \frac{d}{dx} \left[ a(x) \frac{d\phi_j^e}{dx}(x) \right] \right\}_{x=x_i}, \quad f_i^e = f(x_i) \quad (14.2.26)</math>
+</div>
+<div data-bbox="122 525 423 543" data-label="Text">
+<p>where <math>x_i</math> are the collocation points.</p>
+</div>
+<div data-bbox="122 543 884 748" data-label="Text">
+<p>While the Bubnov–Galerkin and least-squares models have the same form as the Ritz model, i.e., they are defined by integral expressions, the collocation model does not. In the latter, we simply evaluate the coefficient matrices and column vector at the collocation points, instead of evaluating the integral expressions. The number of collocation points should be equal to the number of unknowns after imposition of the boundary conditions of the problem. For second-order equations, we have two boundary conditions and <math>2(N+1)</math> nodal degrees of freedom for an <math>N</math>-element model. Hence, a total of <math>2N</math> collocation points, two per element, are needed. Also, note that the coefficient matrix in (14.2.26) is of order <math>2 \times 4</math> (<math>i = 1, 2</math>), and there is no overlap of element matrices because there is no summation of equations over the number of elements. However, the continuity conditions on nodal variables are imposed in all the other models.</p>
+</div>
+<div data-bbox="149 777 279 794" data-label="Section-Header">
+<h3>Example 14.2.2</h3>
+</div>
+<div data-bbox="149 804 440 821" data-label="Text">
+<p>Consider the boundary value problem</p>
+</div>
+<div data-bbox="348 828 853 866" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left[ (1+x) \frac{du}{dx} \right] = 0 \quad \text{for } 0 &lt; x &lt; 1 \quad (14.2.27a)</math>
+</div>
+<div data-bbox="369 875 853 913" data-label="Equation-Block">
+<math display="block">u(0) = 0, \quad \left[ (1+x) \frac{du}{dx} \right]_{x=1} = 1 \quad (14.2.27b)</math>
+</div>

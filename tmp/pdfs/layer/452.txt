@@ -1,0 +1,43 @@
+442 ax yropucTiON To THE FINITE ELEMENT METHOD
+where w is the weight function and g,, is the normal flux
+ou . ou
+= (anstn +angtn,) (8.2.71)
+Note that the weak form (8.2.70) does not differ significantly from that developed for
+model (8.2.1) when a); = a2; = 0. The only difference is the presence of r in the integrand,
+Consequently, (8.2.70) can be obtained as a special case of (8.2.10) for ago = 4ooX, a4) =
+41x, a2) = dgpx, and f = fx; the coordinates r and z are treated like « and y, respectively.
+Finite Element Model
+Let us assume that u(r, 2) is approximated by the finite element interpolation us, over the
+element Q,
+= a yicr2) (8.2.72)
+j=!
+The interpolation functions y{(r,z) are the same as those developed in (8.2.25a) and
+(8.2.32a) for linear triangular and rectangular elements, with x =r and y =z. Substitution
+of (8.2.72) for u and yf for w into the weak form gives the ith equation of the finite element
+usury,
+model
+‘ 4 OME OW aU OE ; :
+0= » f (at + ax 7 + do Wet |r dr dz lu
+—| wWifrdrdz— i Wiquds (8.2.73)
+Q Tt
+or
+O= 0 Kins — ff - 0} (8.2.74)
+where
+r drdz
+or ar az
+awe aye a oye
+| (@ ka auf + ano ys We
+: ; (8.2.74b)
+f= | vifrarac. Of= 4 Wards
+Qy TT
+The evaluation of the integrals in Kj, and f° for polynomial forms of 4;; and f is possible.
+However, we evaluate them numerically using the numerical integration methods discussed
+in Chapter 7 for one-dimensional cases (see Section 7.1.5) and reviewed in Chapter 9 for
+two-dimensional problems. This completes the development of finite element model of an
+axisymmetric problem,
+8.3 A NUMERICAL EXAMPLE
+‘The model equation in (8.2.1) arises in many fields of engineering and applied sciences, and
+some examples are given in Table 8.1.1. The application of the finite element model devel-
+oped in Sections 8.2.2-8.2.8 to problems governed by the Poisson equations is discussed
+here. This example is designed to illustrate selection of the computational domain, choice
+of elements and mesh, assembly of element equations, imposition of boundary conditions,

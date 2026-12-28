@@ -1,0 +1,45 @@
+76 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+As stated earlier, for symmetric bilinear forms the Ritz method can also be viewed as
+seeking a solution of the form in (2.5.3) in which the parameters ¢ are determined by mini-
+mizing the quadratic functional / (w) in (2.5.2). After substituting Uy from (2.5.3) for w into
+(2.5.2) and integrating, the functional / (wz) becomes an ordinary function of the parameters
+1, €2,...€v. Then the necessary condition for the minimization of 1(¢), C2, ..., cy) is that
+its partial derivatives with respect to each of the parameters be zero:
+at or al
+—=0, —=0, --, = =0 (2.5.6)
+dey deg dew
+Thus, there are N linear algebraic equations in N unknowns, c; (j =1,2,+--, N). These
+equations are exactly the same as those in (2.5.4) for all problems for which the variational
+problem (2.5.1) is equivalent to 6/ =0, Of course, when B(-. -) is not symmetric, we do
+not have a quadratic functional. In other words, (2.5.4a) is more general than (2.5.6), and
+they are the same when B(:, -) is bilinear and symmetric. In all problems of interest in the
+present study, we shall havea symmetric bilinear form.
+2.5.3 Approximation Functions
+Returning to the approximation Uy in (2.5.3), we wish to discuss the selection of the
+approximation functions @; and @y for the Ritz method. First, we note that Uy must satisfy
+only the specified essential boundary conditions of the problem, since the specified natural
+boundary conditions are included in the variational problem (2.5.1). The particular form of
+Uy in (2.5.3) facilitates satisfaction of specified boundary conditions. To see this, suppose
+that the approximate solution is sought in the form
+N
+Iy (x) = > ej) (2)
+ram
+and suppose that the specified essential boundary condition is (xp) =o. Then Uy must
+also satisfy the condition Uy (xg) = ug at a boundary point x = xp:
+N
+6); (0) =o
+j=
+Since ¢; are unknown parameters to be determined, it is not easy to choose @ (x) such that
+the aboye relation holds. If ug = 0, then we can select all @; such that @ (xo) = 0 and satisfy
+the condition Uy (a) =0. By writing the approximate solution Uy in the form (2.5.3),
+a sum of a homogeneous part }° cj@;(x) and a nonhomogeneous part (x), we require
+p(x) to satisfy the specified essential boundary conditions while the homogeneous part
+vanishes at the same boundary point where the essential boundary condition is specified.
+This follows from
+x
+Uy (x0) = J ej) (80) + do(xX0)
+i=
+N N
+to = Yj) lt) +0 > Yj) =0
+j=l j=l
+which is satisfied, for arbitrary cj, by choosing @; (xo) =0.

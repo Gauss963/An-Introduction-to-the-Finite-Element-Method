@@ -1,0 +1,28 @@
+<div data-bbox="134 35 519 52" data-label="Page-Header">
+    242 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="134 70 890 106" data-label="Text">
+<p>Note that the coefficients <math>K_{ij}^e</math> are symmetric: <math>K_{ij}^e = K_{ji}^e</math>. In matrix notation, (5.2.15b) can be written as</p>
+</div>
+<div data-bbox="287 109 889 207" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} K_{11}^e &amp; K_{12}^e &amp; K_{13}^e &amp; K_{14}^e \\ K_{21}^e &amp; K_{22}^e &amp; K_{23}^e &amp; K_{24}^e \\ K_{31}^e &amp; K_{32}^e &amp; K_{33}^e &amp; K_{34}^e \\ K_{41}^e &amp; K_{42}^e &amp; K_{43}^e &amp; K_{44}^e \end{bmatrix} \begin{bmatrix} \Delta_1^e \\ \Delta_2^e \\ \Delta_3^e \\ \Delta_4^e \end{bmatrix} = \begin{bmatrix} q_1^e \\ q_2^e \\ q_3^e \\ q_4^e \end{bmatrix} + \begin{bmatrix} Q_1^e \\ Q_2^e \\ Q_3^e \\ Q_4^e \end{bmatrix} \quad (5.2.17)</math>
+</div>
+<div data-bbox="132 212 889 284" data-label="Text">
+<p>This represents the finite element model of (5.2.1). For the case in which <math>EI</math> and <math>q</math> are constant over an element, the element stiffness matrix <math>[K^e]</math> and force vector <math>\{F^e\}</math> have the following specific forms [see Fig. 5.2.2(c) for the element displacement and force degrees of freedom]</p>
+</div>
+<div data-bbox="129 289 889 389" data-label="Equation-Block">
+<math display="block">[K^e] = \frac{2E_e I_e}{h_e^3} \begin{bmatrix} 6 &amp; -3h_e &amp; -6 &amp; -3h_e \\ -3h_e &amp; 2h_e^2 &amp; 3h_e &amp; h_e^2 \\ -6 &amp; 3h_e &amp; 6 &amp; 3h_e \\ -3h_e &amp; h_e^2 &amp; 3h_e &amp; 2h_e^2 \end{bmatrix} + \frac{c_f^e h_e}{420} \begin{bmatrix} 156 &amp; -22h_e &amp; 54 &amp; 13h_e \\ -22h_e &amp; 4h_e^2 &amp; -13h_e &amp; -3h_e^2 \\ 54 &amp; -13h_e &amp; 156 &amp; 22h_e \\ 13h &amp; -3h_e^2 &amp; 22h_e &amp; 4h_e^2 \end{bmatrix}</math>
+</div>
+<div data-bbox="129 397 886 491" data-label="Equation-Block">
+<math display="block">\{F^e\} = \frac{q_e h_e}{12} \begin{bmatrix} 6 \\ -h_e \\ 6 \\ h_e \end{bmatrix} + \begin{bmatrix} Q_1 \\ Q_2 \\ Q_3 \\ Q_4 \end{bmatrix} \quad (5.2.18)</math>
+</div>
+<div data-bbox="128 496 884 588" data-label="Text">
+<p>It can be verified that the generalized force vector in (5.2.18) represents the “statically equivalent” forces and moments at nodes 1 and 2 due to the uniformly distributed load of intensity <math>q_e</math> over the element (see Fig. 5.2.7). For any given function <math>q(x)</math>, (5.2.16b) provides a straightforward way of computing the components of the generalized force vector <math>\{q^e\}</math></p>
+</div>
+<div data-bbox="421 593 884 634" data-label="Equation-Block">
+<math display="block">q_i^e = \int_{x_e}^{x_{e+1}} \phi_i^e q \, dx \quad (5.2.19)</math>
+</div>
+<div data-bbox="236 652 768 877" data-label="Image"><img/></div>
+<div data-bbox="227 892 777 911" data-label="Caption">
+<p>Figure 5.2.7 Generalized nodal forces due to uniformly distributed load.</p>
+</div>

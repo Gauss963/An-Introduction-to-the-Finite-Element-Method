@@ -1,0 +1,54 @@
+<div data-bbox="457 41 843 54" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS</div>
+<div data-bbox="862 39 903 54" data-label="Page-Header">415</div>
+<div data-bbox="147 73 548 92" data-label="Text">
+<p>Then <math>B^e</math> and <math>l^e</math> of (8.2.11b) can be expressed as</p>
+</div>
+<div data-bbox="268 98 903 246" data-label="Equation-Block">
+<math display="block">B^e(w, u) = \int_{\Omega_e} \left[ \begin{array}{c} \frac{\partial w}{\partial x} \\ \frac{\partial w}{\partial y} \\ w \end{array} \right]^T \begin{bmatrix} a_{11} &amp; a_{12} &amp; 0 \\ a_{21} &amp; a_{22} &amp; 0 \\ 0 &amp; 0 &amp; a_{00} \end{bmatrix} \left\{ \begin{array}{c} \frac{\partial u}{\partial x} \\ \frac{\partial u}{\partial y} \\ u \end{array} \right\} dx dy \quad (8.2.15a)</math>
+<math display="block">l^e(w) = \int_{\Omega_e} \{w\}^T \{f\} dx dy + \oint_{\Gamma_e} \{w\}^T \{q_n\} ds</math>
+</div>
+<div data-bbox="147 251 233 269" data-label="Text">
+<p>or, simply</p>
+</div>
+<div data-bbox="167 274 903 314" data-label="Equation-Block">
+<math display="block">B^e(\mathbf{w}, \mathbf{u}) = \int_{\Omega_e} (\mathbf{D}\mathbf{w})^T \mathbf{C}\mathbf{D}\mathbf{u} dx dy, \quad l^e(\mathbf{w}) = \int_{\Omega_e} \mathbf{w}^T \mathbf{f} dx dy + \int_{\Gamma_e} \mathbf{w}^T \mathbf{q} ds \quad (8.2.15b)</math>
+</div>
+<div data-bbox="147 335 394 352" data-label="Section-Header">
+<h3>8.2.4 Finite Element Model</h3>
+</div>
+<div data-bbox="147 362 903 434" data-label="Text">
+<p>The weak form in (8.2.10) requires that the approximation chosen for <math>u</math> should be at least linear in both <math>x</math> and <math>y</math> so that there are no terms in (8.2.10) that are identically zero. Since the primary variable is simply the function itself, the Lagrange family of interpolation functions is admissible.</p>
+</div>
+<div data-bbox="176 436 860 454" data-label="Text">
+<p>Suppose that <math>u</math> is approximated over a typical finite element <math>\Omega_e</math> by the expression</p>
+</div>
+<div data-bbox="261 456 903 500" data-label="Equation-Block">
+<math display="block">u(x, y) \approx u_h^e(x, y) = \sum_{j=1}^n u_j^e \psi_j^e(x, y) \quad \text{or} \quad u_h^e(x, y) = (\Psi^e)^T \mathbf{u}^e \quad (8.2.16a)</math>
+</div>
+<div data-bbox="147 502 437 520" data-label="Text">
+<p>where <math>\mathbf{u}^e</math> and <math>\Psi^e</math> are <math>n \times 1</math> vectors</p>
+</div>
+<div data-bbox="284 525 903 550" data-label="Equation-Block">
+<math display="block">\mathbf{u}^e = \{u_1^e, u_2^e, u_3^e, \dots, u_n^e\}^T, \quad \Psi^e = \{\psi_1^e, \psi_2^e, \psi_3^e, \dots, \psi_n^e\}^T \quad (8.2.16b)</math>
+</div>
+<div data-bbox="144 556 903 594" data-label="Text">
+<p>and <math>u_j^e</math> is the value of <math>u_h^e</math> at the <math>j</math>th node <math>(x_j, y_j)</math> of the element and <math>\psi_j^e</math> are the Lagrange interpolation functions, with the property</p>
+</div>
+<div data-bbox="360 602 903 622" data-label="Equation-Block">
+<math display="block">\psi_i^e(x_j, y_j) = \delta_{ij} \quad (i, j = 1, 2, \dots, n) \quad (8.2.17)</math>
+</div>
+<div data-bbox="144 630 903 702" data-label="Text">
+<p>In deriving the finite element equations in algebraic terms, we need not know the shape of the element <math>\Omega_e</math> or the form of <math>\psi_i^e</math>. The specific form of <math>\psi_i^e</math> will be developed for triangular and rectangular geometries of the element <math>\Omega_e</math> in Section 8.2.5, and higher-order interpolation functions will be presented in Chapter 9.</p>
+</div>
+<div data-bbox="144 703 900 738" data-label="Text">
+<p>Substituting the finite element approximation (8.2.16a) for <math>u</math> into the weak form (8.2.10) or (8.2.13), we obtain</p>
+</div>
+<div data-bbox="208 744 903 847" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_e} \left[ \frac{\partial w}{\partial x} \left( a_{11} \sum_{j=1}^n u_j^e \frac{\partial \psi_j^e}{\partial x} + a_{12} \sum_{j=1}^n u_j^e \frac{\partial \psi_j^e}{\partial y} \right) + \frac{\partial w}{\partial y} \left( a_{21} \sum_{j=1}^n u_j^e \frac{\partial \psi_j^e}{\partial x} + a_{22} \sum_{j=1}^n u_j^e \frac{\partial \psi_j^e}{\partial y} \right) + a_{00} w \sum_{j=1}^n u_j^e \psi_j^e - w f \right] dx dy - \oint_{\Gamma_e} w q_n ds \quad (8.2.18a)</math>
+</div>
+<div data-bbox="144 853 166 866" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="247 866 903 905" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_e} (\mathbf{D}\mathbf{w})^T \mathbf{C}\mathbf{D} (\Psi^T \mathbf{u}^e) dx dy - \int_{\Omega_e} \mathbf{w}^T \mathbf{f} dx dy - \oint_{\Gamma_e} \mathbf{w}^T \mathbf{q} ds \quad (8.2.18b)</math>
+</div>

@@ -1,0 +1,46 @@
+<div data-bbox="475 45 900 59" data-label="Page-Header">CHAPTER 6. EIGENVALUE AND TIME-DEPENDENT PROBLEMS 327</div>
+<div data-bbox="147 77 900 114" data-label="Text">
+<p>and thus saving computational time. The explicit nature of (6.2.44) has motivated analysts to find rational ways of diagonalizing the mass matrix.</p>
+</div>
+<div data-bbox="147 114 900 151" data-label="Text">
+<p>There are several ways of constructing diagonal mass matrices, also known as <i>lumped mass matrices</i>. The <i>row-sum</i> and <i>proportional lumping</i> techniques are discussed here.</p>
+</div>
+<div data-bbox="147 184 325 201" data-label="Section-Header">
+<h3>Row-Sum Lumping</h3>
+</div>
+<div data-bbox="147 211 900 245" data-label="Text">
+<p>The sum of the elements of each row of the consistent mass matrix is used as the diagonal element:</p>
+</div>
+<div data-bbox="344 251 900 295" data-label="Equation-Block">
+<math display="block">M_{ii}^e = \sum_{j=1}^n \int_{x_a}^{x_b} \rho \psi_i^e \psi_j^e dx = \int_{x_a}^{x_b} \rho \psi_i^e dx \quad (6.2.45)</math>
+</div>
+<div data-bbox="147 302 900 340" data-label="Text">
+<p>where the property <math>\sum_{j=1}^n \psi_j^e = 1</math> of the interpolation functions is used. When <math>\rho</math> is constant, (6.2.45) gives</p>
+</div>
+<div data-bbox="308 346 900 447" data-label="Equation-Block">
+<math display="block">\begin{aligned} [M^e]_L &amp;= \frac{\rho h_e}{2} \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} \quad (\text{linear element}) \\ [M^e]_L &amp;= \frac{\rho h_e}{6} \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 4 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix} \quad (\text{quadratic element}) \end{aligned} \quad (6.2.46)</math>
+</div>
+<div data-bbox="147 453 747 472" data-label="Text">
+<p>Compare these lumped mass matrices with the consistent mass matrices</p>
+</div>
+<div data-bbox="286 477 900 577" data-label="Equation-Block">
+<math display="block">\begin{aligned} [M^e]_C &amp;= \frac{\rho h_e}{6} \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix} \quad (\text{linear element}) \\ [M^e]_C &amp;= \frac{\rho h_e}{30} \begin{bmatrix} 4 &amp; 2 &amp; -1 \\ 2 &amp; 16 &amp; 2 \\ -1 &amp; 2 &amp; 4 \end{bmatrix} \quad (\text{quadratic element}) \end{aligned} \quad (6.2.47)</math>
+</div>
+<div data-bbox="144 583 846 602" data-label="Text">
+<p>Here subscripts <math>L</math> and <math>C</math> refer to lumped and consistent mass matrices, respectively.</p>
+</div>
+<div data-bbox="144 628 350 646" data-label="Section-Header">
+<h3>Proportional Lumping</h3>
+</div>
+<div data-bbox="144 656 900 708" data-label="Text">
+<p>Here the diagonal elements of the lumped mass matrix are computed to be proportional to the diagonal elements of the consistent mass matrix while conserving the total mass of the element:</p>
+</div>
+<div data-bbox="214 717 900 761" data-label="Equation-Block">
+<math display="block">M_{ii}^e = \alpha \int_{x_a}^{x_b} \rho \psi_i^e \psi_i^e dx, \quad \alpha = \int_{x_a}^{x_b} \rho dx / \int_{x_a}^{x_b} \int_{x_a}^{x_b} \rho \psi_i^e \psi_i^e dx \quad (6.2.48)</math>
+</div>
+<div data-bbox="142 769 898 806" data-label="Text">
+<p>For constant <math>\rho</math>, proportional lumping gives the same lumped mass matrices as those obtained in the row-sum technique for the Lagrange linear and quadratic elements.</p>
+</div>
+<div data-bbox="142 806 898 917" data-label="Text">
+<p>The use of a lumped mass matrix in transient analyses can save computational time in two ways. First, for forward difference schemes, lumped mass matrices result in explicit algebraic equations not requiring matrix inversions. Second, the critical time step required for conditionally stable schemes is larger, and hence less computational time is required when lumped mass matrices are used. To see this, consider the stability criterion in (6.2.31) for the case <math>\alpha = \frac{1}{2}</math> and <math>\beta = 0</math>. For a one linear element model of a uniform bar of stiffness</p>
+</div>

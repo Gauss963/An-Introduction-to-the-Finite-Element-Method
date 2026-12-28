@@ -1,0 +1,32 @@
+CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MopELs 109
+Element Q, = (x,.%))
+Ax)
+u(xp) =U,
+du > (die
+ds 7 («|
+v= Xp
+Figure 3.2.3 Finite element discretization of a one-dimensional domain for the model problem in
+(3.2.1). (a) A typical finite element from the finite element mesh. (b) A typical element,
+with the definition of the primary (wv) and secondary (Q) variables at the element nodes.
+Step 1. Weak Form and Minimum of a Quadratic Functional
+In the finite element method, we seek an approximate solution to (3.2.1) over each finite
+element, The polynomial approximation of the solution within a typical finite element Q,
+is assumed to be of the form
+n
+Wi, = oui wie) (3.2.3)
+j=l
+where uv“ are the values of the solution w(x) at the nodes of the finite element Q,, and yf are
+the approximation functions over the element. The particular form in (3.2.3) will be derived
+in the next section, Note that the approximation in (3.2.3) differs from the one used in the
+Ritz method in that 4 (x) is now replaced with u6y/< (and hy = 0), and u§ plays the role of
+undetermined parameters and y/* the role of approximation functions. As we shall see later,
+writing the approximation in terms of the nodal values of the solution is necessitated by the
+fact that the continuity of «() between elements can be readily imposed. The coefficients
+u, are determined such that (3.2.1) is satisfied in a weighted-integral sense. As discussed
+in Chapter 2, the necessary and sufficient number of algebraic relations among the w can
+be obtained by recasting the differential equation (3.2.1) in.a weighted-integral form:
+* d {du
+=f wl “uF 3.2)
+0 { «| rr (aot) +e fax (3.24)
+where w (7) denotes the weight function and Q. = (xj, x») is the domain of a typical element
+[see Fig. 3.2.3(a)]. For u ~ us, and each independent choice of w, we obtain an independent

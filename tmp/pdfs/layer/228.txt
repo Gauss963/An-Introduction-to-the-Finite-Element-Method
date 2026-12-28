@@ -1,0 +1,25 @@
+216 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+4.2 Repeat Problem 4.1 for the system of linear springs shown in Fig, P4.2,
+Pp
+Figure P4.2
+4.3 Consider the direct current electric network shown in Fig, P4.3. We wish to determine the
+voltages V and currents / in the network using the finite element method. Set up the algebraic
+equations (i.c., condensed equations) for the unknown voltages and currents.
+3 R=300 4 R=350
+Ol W=10V
+R=5Q R=109
+. 96 V,=200V
+R=15Q " R=5Q
+Figure P4.3
+4.4 Repeat Problem 4.3 for the direct current el
+tric network shown in Fig. P4.4.
+R=50
+6 R=02
+3 8
+R=200
+5)
+R=50
+1 7
+R=20 4 R=500
+= 10V
+Figure P4.4

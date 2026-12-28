@@ -1,0 +1,27 @@
+94 > ANINTRODUCTION TO THE FINITE ELEMENT METHOD
+Comparison of (2.5.60a) with (2.5.56b) shows that yj; =9R/dc;. If A is a linear operator,
+i = A(@;), and (2.5.60a) becomes
+vif Ach) AGbs) dx] = [ADEE ~ Atdnt ax
+or 7
+Ac=F (2.5.60b)
+where
+Ag= { AG)A)) ax. Fy = ALF — A@o)] ax (2.5.60¢)
+Note that the coefficient matrix Aj; is symmetric, but it involves the same order of differ-
+entiation as in the governing differential equation A(u) — f =0.
+The Collocation Method. In the collocation method, we seek an approximate solution
+Uy to (2.5.52) in the form of (2.5.55) by requiring the residual to vanish identically at NV
+selected points x! =(x', y', z') @ =1,2,..., N) in the domain Q
+ROE Y=O = 1,2...) (2.5.61)
+The selection of the points x‘ is crucial in obtaining a well-conditioned system of equations
+and ultimately in obtaining an accurate solution. The collocation method can be shown to
+be a special case of (2.5.56b) with wi; =4(x — x‘), where 5(x) is the Dirac delta function,
+which is defined by
+I f(x)8(x— &) dx= f(é) (2.5.62)
+With this choice of weight functions, the weighted-residual statement (2.5.56b) becomes
+[ 5(x—x') R(X, cj) dx=0
+5 2
+R(x',cj)=0 (2.5.63)
+We consider an example to illustrate the use of various types of weighted-residual methods.
+Lene aun
+a
+_

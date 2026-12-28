@@ -1,0 +1,33 @@
+<div data-bbox="287 61 842 74" data-label="Page-Header">CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS</div>
+<div data-bbox="859 61 897 74" data-label="Page-Header">223</div>
+<div data-bbox="189 95 440 110" data-label="Text">
+<p>equation for this case is given by</p>
+</div>
+<div data-bbox="407 120 677 155" data-label="Equation-Block">
+<math display="block">-\frac{1}{r} \frac{d}{dr} \left( r\mu \frac{dw}{dr} \right) = \frac{P_1 - P_2}{L} \equiv f_0</math>
+</div>
+<div data-bbox="189 164 897 230" data-label="Text">
+<p>where <math>w</math> is the velocity along the cylinders (i.e., the <math>z</math> component of velocity), <math>\mu</math> is the viscosity, <math>L</math> is the length of the region along the cylinders in which the flow is fully developed, and <math>P_1</math> and <math>P_2</math> are the pressures at <math>z = 0</math> and <math>z = L</math>, respectively (<math>P_1</math> and <math>P_2</math> represent the combined effect of static pressure and gravitational force).</p>
+</div>
+<div data-bbox="219 231 440 247" data-label="Text">
+<p>The boundary conditions are</p>
+</div>
+<div data-bbox="424 261 658 277" data-label="Equation-Block">
+<math display="block">w = 0 \quad \text{at} \quad r = R_0 \quad \text{and} \quad R_i</math>
+</div>
+<div data-bbox="189 290 897 322" data-label="Text">
+<p>Solve the problem using (a) two linear elements and (b) one quadratic element, and compare the finite element solutions with the exact solution at the nodes:</p>
+</div>
+<div data-bbox="345 329 734 374" data-label="Equation-Block">
+<math display="block">w_r(r) = \frac{f_0 R_0^2}{4\mu} \left[ 1 - \left( \frac{r}{R_0} \right)^2 + \frac{1 - k^2}{\ln(1/k)} \ln \left( \frac{r}{R_0} \right) \right]</math>
+</div>
+<div data-bbox="343 410 689 708" data-label="Image"><img/></div>
+<div data-bbox="458 723 566 739" data-label="Caption">
+<p>Figure P4.20</p>
+</div>
+<div data-bbox="185 761 895 827" data-label="Text">
+<p>where <math>k = R_i/R_0</math>. Determine the shear stress <math>\tau_{rz} = -\mu dw/dr</math> at the walls using (i) the velocity field and (ii) the equilibrium equations, and compare with the exact values. (Note that the steady laminar flow of a viscous fluid through a long cylinder or a circular tube can be obtained as a limiting case of <math>k \rightarrow 0</math>.)</p>
+</div>
+<div data-bbox="143 831 895 930" data-label="List-Group">
+<p>4.21 Consider the steady laminar flow of two immiscible incompressible fluids in a region between two parallel stationary plates under the influence of a pressure gradient. The fluid rates are adjusted such that the lower half of the region is filled with fluid I (the denser and more viscous fluid) and the upper half is filled with fluid II (the less dense and less viscous fluid), as shown in Fig. P4.21. We wish to determine the velocity distributions in each region using the finite element method.</p>
+</div>

@@ -1,0 +1,32 @@
+<div data-bbox="447 41 892 55" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 435</div>
+<div data-bbox="158 111 866 423" data-label="Image"><img/></div>
+<div data-bbox="159 435 866 452" data-label="Caption">
+<p><b>Figure 8.2.16</b> Evaluation of boundary integrals in the finite element analysis (Example 8.2.4).</p>
+</div>
+<div data-bbox="159 475 866 508" data-label="Text">
+<p><b>Case 2.</b> <math>q(s) = q_0 s / h_{12}</math> (linear variation), linear element. The equations are the same as above except that the flux is linear. We have</p>
+</div>
+<div data-bbox="159 516 866 556" data-label="Equation-Block">
+<math display="block">Q_1^c = \oint_{\Gamma_s} q_n(s) \psi_1(s) \, ds = \int_0^{h_{12}} \left( q_0 \frac{s}{h_{12}} \right) (\psi_1)_{1-2} \, ds + \int_0^{h_{31}} (0)(\psi_1)_{3-1} \, ds = Q_{11}^c = \frac{1}{6} q_0 h_{12}</math>
+</div>
+<div data-bbox="159 558 866 597" data-label="Equation-Block">
+<math display="block">Q_2^c = \oint_{\Gamma_s} q_n(s) \psi_2(s) \, ds = \int_0^{h_{12}} \left( q_0 \frac{s}{h_{12}} \right) (\psi_2)_{1-2} \, ds + \int_0^{h_{33}} (0)(\psi_2)_{2-3} \, ds = Q_{21}^c = \frac{1}{3} q_0 h_{12}</math>
+</div>
+<div data-bbox="159 616 866 651" data-label="Text">
+<p><b>Case 3.</b> <math>q(s) = q_0 = \text{constant}</math>, quadratic triangular element. In this case, quadratic interpolation functions must be used. We have <math>(Q_4^c = Q_5^c = Q_6^c = 0)</math></p>
+</div>
+<div data-bbox="263 660 760 699" data-label="Equation-Block">
+<math display="block">Q_1^c = \oint_{\Gamma_s} q_n(s) \psi_1(s) \, ds = \int_0^{h_{13}} q_0 (\psi_1)_{1-2-3} \, ds = Q_{11}^c = \frac{1}{6} q_0 h_{13}</math>
+</div>
+<div data-bbox="263 702 760 742" data-label="Equation-Block">
+<math display="block">Q_2^c = \oint_{\Gamma_s} q_n(s) \psi_2(s) \, ds = \int_0^{h_{13}} q_0 (\psi_2)_{1-2-3} \, ds = Q_{21}^c = \frac{4}{6} q_0 h_{13}</math>
+</div>
+<div data-bbox="263 744 760 784" data-label="Equation-Block">
+<math display="block">Q_3^c = \oint_{\Gamma_s} q_n(s) \psi_3(s) \, ds = \int_0^{h_{13}} q_0 (\psi_3)_{1-2-3} \, ds = Q_{31}^c = \frac{1}{6} q_0 h_{13}</math>
+</div>
+<div data-bbox="159 791 209 806" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="250 812 770 890" data-label="Equation-Block">
+<math display="block">\begin{aligned} (\psi_1)_{1-2-3} &amp;= \left(1 - \frac{s}{h_{13}}\right) \left(1 - \frac{2s}{h_{13}}\right), \quad (\psi_2)_{1-2-3} = 4 \frac{s}{h_{13}} \left(1 - \frac{s}{h_{13}}\right) \\ (\psi_3)_{1-2-3} &amp;= -\frac{s}{h_{13}} \left(1 - \frac{2s}{h_{13}}\right) \end{aligned}</math>
+</div>

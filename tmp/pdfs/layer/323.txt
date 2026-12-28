@@ -1,0 +1,17 @@
+FINITE ELEMENT METHOD
+AN INTRODUCTION TO THE
+312
+lity
+The stabil
+Eq. (6.1.49).
+in
+given
+is
+rix [K“]
+aU
+ffness mi:
+i
+For the linear RIE, the sti
+matrix is given by
+1.55)
+<

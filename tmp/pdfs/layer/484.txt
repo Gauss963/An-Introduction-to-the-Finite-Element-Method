@@ -1,0 +1,31 @@
+474 ax uvrropuction To-THE FINITE ELEMENT METHOD
+and (8.5.37) takes the form
+ey low Law
+F
+= oe oe ee
+ar? * ror a
+There exists an alternative formulation of the potential flow equations (8.5.35a) and
+(8.5.35b). We can introduce a function # (x, y), called the velocity potential, such that the
+condition of irrotational flow, Eq. (8.5.35e) is identically satisfied:
+(8.5.40)
+a a
+eed #4, vy = ~ (8.5.41)
+Then the continuity equation (8.5.35c) takes the form,
+—V*¢=0 (8.5.42)
+Comparing (8.5.39) with (8.5.41), we note that
+ap dy ap ay
+ax by" dy ax
+The velocity potential has the physical significance that lines of constant ¢ are lines along
+which there is no change in velocity. The equipotential lines and streamlines intersect at
+right angles.
+Although both y and ¢ are governed by the Laplace equation, the boundary conditions
+on them are different in a flow problem, as should be evident by the definitions (8.5.39) and
+(8.5.41). In this section, we consider applications of the finite element method to potential
+flows, i.e., the solution of (8.5.36) and (8.5.43).
+We consider two examples of fluid flow. The first one deals with a groundwater flow
+problem and the second with the flow around a cylindrical body. In discussing these prob-
+lems, emphasis is placed on certain modeling aspects, data generation, and postprocessing
+of solutions. Evaluation of element matrices and assembly are amply illustrated in previous
+examples and will not be discussed as it takes substantial space to write the assembled
+equations even for the crude meshes used in these examples.
+(8.5.43)

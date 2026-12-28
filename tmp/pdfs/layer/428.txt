@@ -1,0 +1,33 @@
+418 aN INTRODUCTION TO THE FINITE ELEMENT METHOD.
+where (x;, y;) denote the coordinates of the ith vertex of the triangle. Note that the triangle
+is uniquely defined by the three pairs of coordinates (x;, y;).
+The three constants cf (i= 1, 2,3) in (8.2.21) can be expressed in terms of three
+nodal values uf (i = 1, 2, 3). Thus, the polynomial (8.2.21) is associated with a triangular
+element and there are three nodes identified, namely, the vertices of the triangle. Equations
+in (8.2.22) have the explicit form
+Uy = Up(Xy, Y=) + €Qx, +0391
+Hy = Uy (X2, ¥2) = C1 + C242 + C392
+3 = Uy (%3, V3) = C1 + C2X3 + C33
+where the element label e is omitted for simplicity. Throughout the following discussion,
+this format will be followed. In matrix form, we have
+uy Pom om] fer
+watb=/l x2 2 C2 or u=Ac
+M3 1x3 ys] [es
+Solution of (8.2.23) for ¢; (i = 1, 2, 3) requires the inyersion of the coefficient matrix
+A in (8.2.23), The inverse ceases to exist whenever any two rows or columns are the same.
+Two rows or columns of the coefficient matrix in (8.2.23) will be the same only when all
+three nodes lie on the same line. Thus, in theory, as long as the three vertices of the triangle
+are distinct and do not lie on a line, the coefficient matrix is invertible. However, in actual
+computations, if any two of the three nodes are very close to the third node or the three nodes
+are almost on the same line, the coefficient matrix can be nearly singular and numerically
+noninvertible. Hence, we should avoid elements with narrow geometries (see Fig. 8.2.3) in
+finite element meshes.
+Inverting the coefficient matrix in (8.2.23), we obtain
+» fer a os
+tay! = 57 Bio po Bal, 2A=a)+a2+03
+nN v2 YS
+where 2A is the determinant of the matrix A, A being the area of the triangle whose three
+vertices are at (x;, yj) (i= 1,2, 3). Solving for ¢; in terms of u; (i... {ec} =[AT{u}),
+h
+(a) (b)
+Figure 8.2.3 Triangular geometries that should be avoided in finite element meshes.

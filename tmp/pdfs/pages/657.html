@@ -1,0 +1,25 @@
+<div data-bbox="558 40 880 54" data-label="Page-Header">CHAPTER 12: BENDING OF ELASTIC PLATES <b>651</b></div>
+<div data-bbox="124 73 880 110" data-label="Text">
+<p>Substituting (12.3.13) into (12.3.7a)–(12.3.7c), we obtain the finite element model in expanded form</p>
+</div>
+<div data-bbox="252 115 880 261" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} [M^{11}] &amp; [0] &amp; [0] \\ &amp; [M^{22}] &amp; [0] \\ \text{symmetric} &amp; &amp; [M^{33}] \end{bmatrix} \begin{bmatrix} \{\ddot{w}\} \\ \{\ddot{S}^x\} \\ \{\ddot{S}^y\} \end{bmatrix} + \begin{bmatrix} [K^{11}] &amp; [K^{12}] &amp; [K^{13}] \\ &amp; [K^{22}] &amp; [K^{23}] \\ \text{symmetric} &amp; &amp; [K^{33}] \end{bmatrix} \begin{bmatrix} \{w\} \\ \{S^x\} \\ \{S^y\} \end{bmatrix} = \begin{bmatrix} \{F^1\} \\ \{F^2\} \\ \{F^3\} \end{bmatrix} \quad (12.3.16)</math>
+</div>
+<div data-bbox="124 266 181 282" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="231 286 880 706" data-label="Equation-Block">
+<math display="block">\begin{aligned} M_{ij}^{11} &amp;= I_0 M_{ij}, \quad M_{ij}^{22} = M_{ij}^{33} = I_2 M_{ij}, \quad M_{ij} = \int_{\Omega_e} \psi_i \psi_j \, dx \, dy \\ K_{ij}^{11} &amp;= \int_{\Omega_e} \left( A_{55} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} + A_{44} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} \right) \, dx \, dy \\ K_{ij}^{12} &amp;= \int_{\Omega_e} A_{55} \frac{\partial \psi_i}{\partial x} \psi_j \, dx \, dy \\ K_{ij}^{13} &amp;= \int_{\Omega_e} A_{44} \frac{\partial \psi_i}{\partial y} \psi_j \, dx \, dy \\ K_{ij}^{22} &amp;= \int_{\Omega_e} \left( D_{11} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} + D_{66} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} + A_{55} \psi_i \psi_j \right) \, dx \, dy \\ K_{ij}^{23} &amp;= \int_{\Omega_e} \left( D_{12} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial y} + D_{66} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial x} \right) \, dx \, dy \\ K_{ij}^{33} &amp;= \int_{\Omega_e} \left( D_{66} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} + D_{22} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} + A_{44} \psi_i \psi_j \right) \, dx \, dy \\ F_i^1 &amp;= \int_{\Omega_e} q \psi_i \, dx \, dy + \oint_{\Gamma_e} Q_n \psi_i \, ds \\ F_i^2 &amp;= \oint_{\Gamma_e} \hat{M}_{nn} \psi_i \, ds, \quad F_i^3 = \oint_{\Gamma_e} \hat{M}_{ns} \psi_i \, ds \end{aligned} \quad (12.3.17)</math>
+</div>
+<div data-bbox="124 711 880 730" data-label="Text">
+<p>The vector of the finite element model is obtained by substituting (12.3.14) into (12.3.11):</p>
+</div>
+<div data-bbox="265 734 880 785" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} \mathbf{M}^{11} &amp; \mathbf{0} \\ \mathbf{0} &amp; \mathbf{M}^{22} \end{bmatrix} \begin{bmatrix} \ddot{\mathbf{W}} \\ \ddot{\mathbf{S}} \end{bmatrix} + \begin{bmatrix} \mathbf{K}^{11} &amp; \mathbf{K}^{12} \\ \mathbf{K}^{21} &amp; \mathbf{K}^{22} \end{bmatrix} \begin{bmatrix} \mathbf{W} \\ \mathbf{S} \end{bmatrix} = \begin{bmatrix} \mathbf{F}^1 \\ \mathbf{F}^2 \end{bmatrix} \quad (12.3.18)</math>
+</div>
+<div data-bbox="124 790 756 809" data-label="Text">
+<p>where [see Eqs. (12.3.12a) and (12.3.12b) for the definitions of <math>\mathbf{D}</math>, <math>\mathbf{D}_1</math>, etc.]</p>
+</div>
+<div data-bbox="201 813 880 942" data-label="Equation-Block">
+<math display="block">\begin{aligned} \mathbf{M}^{11} &amp;= \int_{\Omega_e} I_0 \Psi^1 (\Psi^1)^T \, d\mathbf{x}, \quad \mathbf{M}^{22} = \int_{\Omega_e} I_2 (\Psi^2)^T (\Psi^2) \, d\mathbf{x} \\ \mathbf{K}^{11} &amp;= \int_{\Omega_e} \mathbf{B}_1^T \mathbf{A} \mathbf{B}_1 \, d\mathbf{x}, \quad \mathbf{K}^{12} = \int_{\Omega_e} \mathbf{B}_1^T \mathbf{A} \Psi^2 \, d\mathbf{x} = (\mathbf{K}^{21})^T \\ \mathbf{K}^{22} &amp;= \int_{\Omega_e} [(\Psi^2)^T \mathbf{A} \Psi^2 + \mathbf{B}^T \mathbf{C} \mathbf{B}] \, d\mathbf{x} \end{aligned} \quad (12.3.19)</math>
+</div>

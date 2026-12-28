@@ -1,0 +1,43 @@
+108 AN INTRODUCTION To THE FINITE ELEMENT METHOD.
+concern, since it is a straight line. We must, however, seek a suitable approximation of the
+solution over each subdomain (i.e., finite element).
+The number of elements into which the total domain is divided in a problem de-
+pends mainly on the geometry of the domain and on the desired accuracy of the solu-
+tion. In the one-dimensional problem at hand, geometry is simple enough to represent
+it exactly. Since the exact solution is not known a priori, we may begin with a num-
+ber of elements that are considered to be reasonable. Most often, the analyst has know!l-
+edge of the qualitative behavior of the solution, and this helps to choose a starting mesh
+Whenever a problem is solved by the finite element method for the first time, we are
+required to investigate the convergence of the finite element solution by gradually refin-
+ing the mesh (i.e., increasing the number of elements) and comparing the solution with
+those obtained by higher-order elements. The order of an element refers to the degree of
+polynomial used to represent the solution over the element. This is made clearer in the
+sequel.
+3.2.3 Derivation of Element Equations
+Next, we develop the algebraic equations among the unknown parameters, much the same
+way as we did in the Ritz and Galerkin methods discussed in Chapter 2 [see Eq. (2.5.5)].
+The main difference here is that we work with a finite element (i.e., subdomain) as opposed
+to the total domain. This step results in a matrix equation of the form [K“]{e*} =(F*},
+which is called the finite element model of the original equation. Since the element is
+physically connected to its neighbors, the resulting algebraic equations will contain more
+unknowns (cs as well as /°s are unknown in the element equations) than the number of
+algebraic equations. Then it becomes necessary to put the elements together (i.¢., assembly)
+to eliminate the extra unknowns. This process is discussed in Section 3.2.5.
+The derivation of finite element equations, i.e., algebraic equations among the
+unknown parameters of the finite clement approximation, involves the following three
+steps:
+1. Construet the weighted-residual or weak form of the differential equation.
+2. Assume the form of the approximate solution over a typical finite element.
+3. Derive the finite element equations by substituting the approximate solution into the
+weighted-residual or weak form.
+A typical element Q, = (xq, x») [see Fig. 3.2.3(a)], whose endpoints have the coordi-
+nates x =x, and x = xp, is isolated from the mesh. We seek an approximate solution to the
+governing differential equation over the element. In principle, any method that allows the
+derivation of necessary algebraic relations among the nodal values of the dependent variable
+can be used, In this book we develop the algebraic equations using the Ritz method, which
+is based on the weak form of the differential equation, Other methods, such as the least-
+squares method, may also be used to construct the finite element equations. Apart from the
+method used to derive the algebraic equations, the steps presented in this book for the Ritz,
+(or weak-form Galerkin) finite element models are the same for other methods. The three
+steps in the derivation of finite element equations associated with the model differential
+equation over a typical element of the mesh are discussed next.

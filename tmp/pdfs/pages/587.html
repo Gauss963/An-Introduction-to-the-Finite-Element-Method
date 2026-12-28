@@ -1,0 +1,37 @@
+<div data-bbox="474 41 894 56" data-label="Page-Header">CHAPTER 10: FLOWS OF VISCOUS INCOMPRESSIBLE FLUIDS <b>579</b></div>
+<div data-bbox="138 76 894 114" data-label="Text">
+<p>Using the constitutive relations (10.2.4) and (10.2.5), the momentum and continuity equations in a flow domain <math>\Omega</math> can be expressed as</p>
+</div>
+<div data-bbox="232 118 894 159" data-label="Equation-Block">
+<math display="block">\rho \frac{\partial v_x}{\partial t} - \frac{\partial}{\partial x} \left( 2\mu \frac{\partial v_x}{\partial x} \right) - \frac{\partial}{\partial y} \left[ \mu \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) \right] + \frac{\partial P}{\partial x} - f_x = 0 \quad (10.2.9)</math>
+</div>
+<div data-bbox="232 163 894 204" data-label="Equation-Block">
+<math display="block">\rho \frac{\partial v_y}{\partial t} - \frac{\partial}{\partial x} \left[ \mu \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) \right] - \frac{\partial}{\partial y} \left( 2\mu \frac{\partial v_y}{\partial y} \right) + \frac{\partial P}{\partial y} - f_y = 0 \quad (10.2.10)</math>
+</div>
+<div data-bbox="651 207 894 246" data-label="Equation-Block">
+<math display="block">\frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} = 0 \quad (10.2.11)</math>
+</div>
+<div data-bbox="138 253 607 271" data-label="Text">
+<p>and the boundary stress components in (10.2.7) become</p>
+</div>
+<div data-bbox="239 275 894 362" data-label="Equation-Block">
+<math display="block">\begin{aligned} t_x &amp;= \left( 2\mu \frac{\partial v_x}{\partial x} - P \right) n_x + \mu \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) n_y &amp;&amp; \text{on } \Gamma \\ t_y &amp;= \mu \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) n_x + \left( 2\mu \frac{\partial v_y}{\partial y} - P \right) n_y \end{aligned} \quad (10.2.12)</math>
+</div>
+<div data-bbox="138 367 894 406" data-label="Text">
+<p>Thus, we have three partial differential equations (10.2.9)–(10.2.11) in three unknowns <math>(v_x, v_y, P)</math>.</p>
+</div>
+<div data-bbox="138 404 897 591" data-label="Text">
+<p>In the present study, we shall consider two different finite element models of Eqs. (10.2.9)–(10.2.11). The first one is a natural and direct formulation of Eqs. (10.2.9)–(10.2.11) in <math>(v_x, v_y, P)</math> and is known as the <i>velocity-pressure formulation</i> or <i>mixed formulation</i>. The second model is based on the interpretion that the continuity equation (10.2.11) is an additional relation among the velocity components (i.e., a constraint on <math>v_x</math> and <math>v_y</math>); the constraint is satisfied in a least-squares (i.e., approximate) sense. This particular method of including the constraint in the formulation is known as the <i>penalty function method</i>, and the formulation is termed the <i>penalty formulation</i>. It is informative to note that the velocity-pressure formulation is the same as the Lagrange multiplier formulation, and the Lagrange multiplier turns out to be the negative of the pressure.</p>
+</div>
+<div data-bbox="141 616 666 635" data-label="Section-Header">
+<h3>10.3 VELOCITY-PRESSURE FORMULATION</h3>
+</div>
+<div data-bbox="141 647 375 664" data-label="Section-Header">
+<h4>10.3.1 Weak Formulation</h4>
+</div>
+<div data-bbox="141 674 897 767" data-label="Text">
+<p>The weak forms of Eqs. (10.2.9)–(10.2.11) over an element <math>\Omega_e</math> can be obtained by the three-step procedure discussed in Chapter 8. We multiply the three equations, (10.2.1)–(10.2.3) wherein <math>(\sigma_{xx}, \sigma_{xy}, \sigma_{yy})</math> are known in terms of <math>(v_x, v_y, P)</math> through Eqs. (10.2.4) and (10.2.5), with three different weight functions <math>(w_1, w_2, w_3)</math>, integrate over the element, and integrate by parts (i.e., apply the Green–Gauss theorem) to obtain the following weak forms:</p>
+</div>
+<div data-bbox="274 771 897 903" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 &amp;= \int_{\Omega_e} w_1 \left[ \rho \frac{\partial v_x}{\partial t} - \frac{\partial \sigma_{xx}}{\partial x} - \frac{\partial \sigma_{xy}}{\partial y} - f_x \right] dx dy \\ &amp;= \int_{\Omega_e} \left[ \rho w_1 \frac{\partial v_x}{\partial t} + \frac{\partial w_1}{\partial x} \sigma_{xx} + \frac{\partial w_1}{\partial y} \sigma_{xy} - w_1 f_x \right] dx dy \\ &amp;\quad + \oint_{\Gamma_x} w_1 (\sigma_{xx} n_x + \sigma_{xy} n_y) ds \end{aligned} \quad (10.3.1)</math>
+</div>

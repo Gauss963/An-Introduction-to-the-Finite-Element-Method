@@ -1,0 +1,33 @@
+654 AN INTRODUCTION To THE FINITE ELEMENT METHOD
+N,
+‘ex
+Figure 12.4.1 Biaxial compression of a rectangular plate.
+Then Eq, (12.3.20) takes the form of an eigenvalue problem:
+(Ké —aPM‘) Ag =0 (12.4.3)
+Buckling Analysis
+For buckling analysis (i-e., to determine the value of the in-plane compressive forces at
+which the plate buckles; also see Fig. 12.4.1), we replace the mass matrix in (12.4.3) with
+the stability matrix G and w? with the buckling load A. This expression comes from the
+in-plane force due to the nonlinear inplane strains (underlined);
+— 1 (aw)? aw _1 (dw)? ow
+fe lax) ~*ar” "2 lay) ~ ae
+aw aw aw
+2a
+ax by dxdy
+(12.4.4)
+For CPT, G is given by
+y 2% 807 |g BAM) | 5, (IG: AG) | AY BY;
+Gy=f Iw My + Mey i\laxdy (1245
+J [ [ oe as Tay Oy Th las ay By oe yl eree O24)
+where Nx, Nyy, and N,, are the applied in-plane force resultants. The eigenvalue i repre-
+sents the ratio of the actual buckling load to the applied in-plane forces:
+Nex Nyy _ Nyy
+jee US NN 12.4.6
+“New Nw My 124)
+For SDT, only M'! [see Eq. (12.3.18)] is replaced by G, where
+rT. aw aw. AW ayy. (AWA), . IV IY)
+Ge= | |x. My Ney ded
+Y [| de ts t Nene ay Tete be fy ox HE
+(12.4.7)
+and M*’ is set equal to zero. Hence, the stability matrix is non-positive-definite, requiring
+special eigenvalue solvers for SDT.

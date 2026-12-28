@@ -1,0 +1,36 @@
+416 — aNINTRODUCTION TO THE FINITE ELEMENT METHOD
+This equation must hold for every admissible choice of weight function w. Since we need
+n independent algebraic equations to solve for the n unknowns, u{, v5, ..., u%, we choose
+1 linearly independent functions for w: w =f, WSs... Uh (On W= (Uf WS. WEI=
+W"), This particular choice of weight function is a natural one when the weight function
+is viewed as a virtual variation of the dependent unknown (i.e., w= du)", dur),
+and the resulting finite element model is known as the weak-form finite element model or
+Ritz, finite element model. For each choice of w we obtain an algebraic relation among
+(uj, u5,..., uf). We label the algebraic equation resulting from substitution of w* for w
+into (8.2.18a) as the first algebraic equation, that resulting from w= as the second
+equation, and so on. Thus, the ith algebraic equation is obtained by substituting w = Wf
+into (8.2.184):
+a an; 3 a OWS ays
+=f Vign ds
+T,
+eo a} -[on ff dx dy
+Qe
+or
+WKH OF Gat 2m (8.2.19a)
+where
+iy aye ave) awe (as aye
+Rie Hi f f
+i [| ax Wag, Pang, JT ay (ge Per ay
+tanbivs Jaxay (8.2.19)
+fi= [oi dvdy, OF=$ ali ds
+In matrix notation, (8.2.19a) takes the form
+[Ku =(f+{O%} or Keuv=f +Q° (8.2.20a)
+where [see Eq. (8.2.18b)]
+n= f B'CB dx dy, r= { Wid, gn Waqds
+2. Q. Te
+(8.2.20b)
+Note that Ki = Kj; (ie., [K°] is a symmetric matrix of order n x a) only when ay =
+41. Equations (8.2.20a) and (8.2.20h) represents the finite element model of (8.2.1). This
+completes the finite element model development. Before we discuss assembly of element
+equations, it is informative to consider the derivation of the interpolations yf for certain
+basic elements and the evaluation of the element matrices in Eqs. (8.2.19b).

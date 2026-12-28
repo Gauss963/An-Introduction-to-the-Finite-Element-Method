@@ -1,0 +1,37 @@
+238 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+such that the conditions (5.2.7) are satisfied:
+= w(x) eh + Ohne + cha? + ofa}
+e  _awy Ket ‘
+AS =-—- rey — 2e5xe— 3ehx,
+dx |,-, 7
+AQ =WAGe =e thre tehr2y +3,
+dwe
+se Se — ehtep) — efron
+dx NXet1
+or
+€ 2 3 ae
+As Lox Er: Es q
+» m
+AS O -t 2x, -3x2 | | os
+“T= ‘ ; : (5.2.9)
+AS To xep1 Xe4t Nett |
+AS O -1 -2rey, 3x2, | [ct
+Inverting this matrix equation to express c’ in terms of A‘, AS, AS, and A§, and substituting
+the result into (5.2.8), we obtain
+4
+Wil) = AOL + ASGs + ASP + Alot = D> ACHE (5.2.10)
+j=l
+where (with x24) =x, + he)
+(5.2.11)
+= 2 i
+6) = (a —%) le =") -% |
+Note that the cubic interpolation functions in (5.2.11) are derived by interpolating w as well
+as its derivative dw /dx at the nodes. Such polynomials are known as the Hermite family
+of interpolation functions, and @f in (5.2.11) are called the Hermite cubic interpolation
+(or cubic spline) functions. Plots of the Hermite cubic interpolation functions are shown in
+Fig. 5.2.4.
+Recall that the Lagrange cubic interpolation functions are derived to interpolate a func-
+tion, but not its derivatives, at the nodes. Hence, a Lagrange cubic element will have four
+nodes, with the dependent variable, not its derivative, as the nodal degree of freedom.
+Since the slope (or derivative) of the dependent variable is also required by the weak form
+to be continuous at the nodes for the Euler-Bernoulli beam theory, the Lagrange cubic

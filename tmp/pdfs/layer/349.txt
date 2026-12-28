@@ -1,0 +1,37 @@
+338 aN INTRODUCTION TO:THE FINTTE ELEMENT METHOD
+6.2. Determine the first two longitudinal frequencies of a rod (with Young’s modulus E, area of
+cross section A, and length L) that is fixed at one end (say, at_x=0) and supported axially at
+the other end (at x =) by a linear elastic spring (with spring constant k), as shown in Fig,
+P6.1:
+au Pu
+“FATS + PAT =0 for0<x<b
+=0
+sol
+u(0)=0, (at +k)
+dx
+Use (a) two linear finite elements and (b) one quadratic element in the domain to solve the
+problem. Answer: (a) ‘The characteristic equation is 7A? — (10 + 4c)A + (1 +2c)=0, =
+KL/2EA, k= (ph? /6E)or.
+6.3 Determine the smallest natural frequency of a beam with clamped ends and of constant cros
+sectional area A, moment of inertia /, and length L., Use the symmetry and two Euler-Bernoulli
+beam elements in the half beam.
+6.4 Resolve the above problem with two RIEs in the half-beam.
+ue
+tn
+Consider a beam (of Young’s modulus E, shear modulus G, area of cross section A, second
+moment area about the axis of bending /, and length L) with its left end (x =0) clamped and
+its right end (x = L) supported vertically by a linear elastic spring (see Fig. P6.5). Determine
+the fundamental natural frequency using (a) one Euler-Bernoulli beam element and (b) one
+‘Timoshenko beam element (IIE) (use the same mass matrix in both elements).
+E,G,A,T
+Figure P6.5
+6.6 Considera simply supported beam (of Young’s modulus £, mass density p, area of cross section
+A, second moment of area about the axis of bending /, and length L) with an elastic support at
+the center of the beam (see Fig. P6.6). Determine the fundamental natural frequency using the
+minimum number of Euler-Bernoulli beam elements. Answer: The characteristic polynomial
+is 455A? —2(129 + )A +3 + 2c=0.
+ASE Pinned here
+Le
+Figure P6.6
+6.7 Determine the critical buckling load of a cantilever beam (A, 7. L, E) using (a) one Buler-
+Bernoulli beam element and (b) one Timoshenko beam element.

@@ -1,0 +1,35 @@
+CHAPTER M4: PRELUDE TO. ADVANCED Tories. 717
+Substituting yf for the weight function w and (14.2.21) for u, we obtain
+0= 9 Kis -
+Ki=f [- ue (2) a dx, -[ Wi f'dx (14.2.23b)
+Equation (14,2.23a) is the Petroy—Galerkin model of (14.2.20) when $f #4 w/-
+For different choices of yf in (14.2.23b), we obtain different finite element models.
+These are presented below.
+or [K*]{u}=(f"} (14.2.23a)
+where
+The Bubnov—Galerkin Model. For yf = $f, (14.2.23b) becomes
+x=] [-# fa ¢ (ath Jax ff -[° o f dx (14.2.24)
+Least-Squares Model. For i = A($?) = —(d/dx)(add® jx), we have
+fd (age dps ~ df des
+new ff? & d. = [2 (et) fas 042.25
+u [ z(a tl) & (0 a) wf [ 4, (aft) as ‘ )
+Collocation Model. For Wi = 5(« — x;), 14.2.230) takes the form
+d dd;
+a=-[F i [action || . f=fen (14.2.26)
+dx r=8)
+where x; are the collocation points.
+While the Bubnoy—Galerkin and least-squares models have the same form as the Ritz
+model, i.e., they are defined by integral expressions, the collocation model does not. In
+the latter, we simply evaluate the coefficient matrices and column vector at the collocation
+points, instead of evaluating the integral expressions. The number of collocation points
+should be equal to the number of unknowns after imposition of the boundary conditions of
+the problem. For second-order equations, we have two boundary conditions and 2(N + 1)
+nodal degrees of freedom for an N-element model, Hence, a total of 2N collocation points,
+two per element, are needed. Also, note that the coefficient matrix in (14.2.26) is of order
+2x 4 (i =1, 2), and there is no overlap of element matrices because there is no summation
+of equations over the number of elements. However, the continuity conditions on nodal
+variables are imposed in all the other models.
+“Example 14.2.2 — = = :
+~ Consider the boundary value problem
+42.270)
+4.2.27b)

@@ -1,0 +1,34 @@
+<div data-bbox="117 54 500 69" data-label="Page-Header">208 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="142 106 847 140" data-label="Text">
+<p>These constraints bring in an additional degree of freedom, namely <math>U_5</math>, into the equations. Hence, the assembled equations before including the constraint conditions are</p>
+</div>
+<div data-bbox="198 154 848 260" data-label="Equation-Block">
+<math display="block">10^6 \begin{bmatrix} 116.67 &amp; 0 &amp; -116.67 &amp; 0 &amp; 0 \\ 0 &amp; 300 &amp; 0 &amp; -300 &amp; 0 \\ -116.67 &amp; 0 &amp; 116.67 &amp; 0 &amp; 0 \\ 0 &amp; -300 &amp; 0 &amp; 300 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \end{bmatrix} = \begin{bmatrix} Q_1^1 \\ Q_2^1 \\ Q_2^1 \\ Q_2^2 \\ F_2 \end{bmatrix} \quad (4.6.45)</math>
+</div>
+<div data-bbox="142 273 850 307" data-label="Text">
+<p>The last row and column of the above equation are added to facilitate the addition of penalty terms. Without the addition of the penalty contributions the last equation is nonsensical.</p>
+</div>
+<div data-bbox="142 306 850 374" data-label="Text">
+<p>Using the procedure developed in this section, we can include the constraints, <math>3U_1 - U_5 = 0</math> and <math>1.8U_2 - U_5 = 0</math> into assembled equations (4.6.43). The value of the penalty parameter is selected to be <math>\gamma = (300 \times 10^6)10^4</math>. The stiffness additions due to the two constraints are <math>(\beta_1 = 3, \beta_2 = 1.8, \beta_3 = -1, \text{ and } \beta_{15} = \beta_{25} = 0)</math>.</p>
+</div>
+<div data-bbox="275 392 850 540" data-label="Equation-Block">
+<math display="block">\begin{aligned} 1 &amp; \quad \quad \quad 5 \\ 1 &amp; \begin{bmatrix} (3)^2\gamma &amp; 3(-1)\gamma \end{bmatrix} = 10^{10} \begin{bmatrix} 2700.00 &amp; -900.00 \\ (-1)3\gamma &amp; (-1)^2\gamma \end{bmatrix} = 10^{10} \begin{bmatrix} -900.00 &amp; 300.00 \end{bmatrix} \\ 2 &amp; \quad \quad \quad 5 \\ 2 &amp; \begin{bmatrix} (1.8)^2\gamma &amp; (-1)1.8\gamma \end{bmatrix} = 10^{10} \begin{bmatrix} 9722.00 &amp; -540.00 \\ (-1)1.8\gamma &amp; (-1)^2\gamma \end{bmatrix} = 10^{10} \begin{bmatrix} -540.00 &amp; 300.00 \end{bmatrix} \end{aligned} \quad (4.6.46)</math>
+</div>
+<div data-bbox="142 557 850 590" data-label="Text">
+<p>The force additions are zero on account of <math>\beta_{15} = \beta_{25} = 0</math>. Hence, the modified finite element equations become</p>
+</div>
+<div data-bbox="167 603 850 729" data-label="Equation-Block">
+<math display="block">10^6 \begin{bmatrix} 27,000,117 &amp; 0 &amp; -117 &amp; 0 &amp; -9,000,000 \\ 0 &amp; 9,720,300 &amp; 0 &amp; -300 &amp; -5,400,000 \\ -116.67 &amp; 0 &amp; 117 &amp; 0 &amp; 0 \\ 0 &amp; -300 &amp; 0 &amp; 300 &amp; 0 \\ -9,000,000 &amp; -5,400,000 &amp; 0 &amp; 0 &amp; 6,000,000 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \end{bmatrix} = \begin{bmatrix} Q_1^1 \\ Q_2^1 \\ Q_2^1 \\ Q_2^2 \\ F_2 \end{bmatrix} \quad (4.6.47)</math>
+</div>
+<div data-bbox="142 744 368 760" data-label="Text">
+<p>The condensed equations are</p>
+</div>
+<div data-bbox="209 774 850 836" data-label="Equation-Block">
+<math display="block">10^6 \begin{bmatrix} 27,000,117 &amp; 0 &amp; -9,000,000 \\ 0 &amp; 9,720,300 &amp; -5,400,000 \\ -9,000,000 &amp; -5,400,000 &amp; 6,000,000 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 30 \times 10^3 \end{bmatrix} \quad (4.6.48)</math>
+</div>
+<div data-bbox="142 851 816 868" data-label="Text">
+<p>whose solution (using an equation solver) is (deflections are in the direction of the force)</p>
+</div>
+<div data-bbox="202 886 850 902" data-label="Equation-Block">
+<math display="block">U_1 = 0.09474 \text{ (mm)}, \quad U_2 = 0.15789 \text{ (mm)}, \quad U_3 = 0.28422 \text{ (mm)} \quad (4.6.49a)</math>
+</div>

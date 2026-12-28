@@ -1,0 +1,34 @@
+234 aN INTRODUCTION TO THE FINITE ELEMENT METHOD.
+ga).
+Beam
+cross section
+eee
+aw (a)
+qx)
+m Forces and their
+M M interrelationships
+fat a point in the beam
+<a
+dM Py
+Ween ena
+a de
+(b)
+Figure 5.2.1 (a) Typical beam with distributed load g(x) and point force #) and moment My. (b) The
+shear force-bending moment-deflection relations and the sign convention.
+5.2.2 Discretization of the Domain
+The domain 2. = (44 .«») = (Xe. Xe+1) of the straight beam [see Fig. 5.2.2(a)] is divided into
+a set of N line elements, each element having at least the two end nodes [see Fig. 5.2.2(b)].
+Although the element is geometrically the same as that used for bars, the number and form of
+the primary and secondary unknowns at each node are dictated by the variational formulation
+of the differential equation (5.2.1). In most practical problems, the discretization of a given
+structure into a minimum number of elements is often dictated by the geometry, loading,
+and material properties.
+5.2.3 Derivation of Element Equations
+We isolate a typical element Q, = (x, .¥e41) [See Fig. 5.2.2(b)] and construct the weak
+form of (5.2.1) over the element. The variational formulation provides the primary and
+secondary variables of the problem. Then suitable approximations for the primary variables
+are selected, interpolation functions are developed, and the element equations are derived.
+Weak Form. The weak forms of problems in solid mechanics can be developed either from
+the principle of virtual work (i.e., the principle of virtual displacements or virtual forces) or
+from the governing differential equations. Here we start with a given differential equation
+and use the three-step procedure to obtain the weak form. Following the three-step procedure

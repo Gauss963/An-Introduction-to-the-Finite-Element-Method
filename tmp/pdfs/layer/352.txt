@@ -1,0 +1,45 @@
+CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS — 341.
+6.21 A bar of length L moving with velocity vp strikes a spring of stiffness k. Determine the motion
+u(x, 1) from the instant when the end x =0 strikes the spring. Use one linear element.
+6.22 A uniform rod of length L and mass m7 is fixed at x =0 and loaded with a mass M atx = L.
+Determine the motion u(x. 1) of the system when the mass M is subjected to a force Py. Use
+one linear element. Answer:
+i (t) = e(1 — cost),
+a (3M .
+A=vV3—(—
+h vae (Te +m)
+6.23 The flow of liquid in a pipe, subjected to a surge-of-pressure wave (i.e., a water hammer),
+experiences a surge pressure p, which is governed by the equation
+aui(i,? '
+On Nk" bE
+where m is the mass density and K the bulk modulus of the fluid, D is the diameter and b
+the thickness of the pipe, and £ is the modulus of elasticity of the pipe material, Determine
+the pressure p(x, 1) using one linear finite element for the following boundary and initial
+conditions:
+p(0, 1) =0, PuL.=0, P(X.O)= po. p(x, 0)=0
+i
+6.24 Consider the problem of determining the temperature distribution of a solid cylinder, initially
+at a uniform temperature Ty and cooled in a medium of zero temperature (i.¢., Tx, =0). The
+governing equation of the problem is
+ar 1a (or
+go tt rko =o
+Be ot rar G c )
+‘The boundary conditions are
+=0
+rk
+Tan=o, (m5 +87)
+or or
+The initial condition is T(r, 1) = Tp. Determine the temperature distribution T(r, 1) using one
+linear element. ‘Take R = 2.5 em,k = 215 Wm °C), B = 525 W'm-°C), Ty = 130°C, p = 2700
+kg/m?, and ¢ = 0.9 ki/(kg:°C), What is the heat loss at the surface? Formulate the problem.
+6.25 Determine the nondimensional temperature @(r, 1) in the region bounded by two long cylindrical
+surfaces of radii Ry and Rp. The dimensionless heat conduction equation is
+1a a0 ae
+rar Var )t
+with boundary and initial conditions
+Ri. =0. OR2.,0=1, A(r,0)=0
+r
+6.26 Show that (6.2.28a), (6.2.28b), (6.2.29a), and (6.2.29) can be reworked to match the form in
+Eq. (6.2.38) as
+Ui} = (Flea
+and define [H] and {F}..1.

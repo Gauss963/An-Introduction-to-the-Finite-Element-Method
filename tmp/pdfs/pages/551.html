@@ -1,0 +1,22 @@
+<div data-bbox="137 73 520 89" data-label="Page-Header">
+<p>542 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="253 108 785 446" data-label="Image"><img/></div>
+<div data-bbox="137 463 894 495" data-label="Caption">
+<p><b>Figure 9.3.1</b> Mapping of a master rectangular element to an arbitrary quadrilateral element of a finite element mesh.</p>
+</div>
+<div data-bbox="137 523 894 744" data-label="Text">
+<p>where <math>\hat{\psi}_j^e</math> denote the finite element interpolation functions of the master element <math>\hat{\Omega}</math>. Although the Lagrange interpolation of the geometry is implied by Eq. (9.3.1), we can also use Hermite interpolation. Consider, as an example, the master element shown in Fig. 9.3.1. The coordinates in the master element are chosen to be the natural coordinates <math>(\xi, \eta)</math> such that <math>-1 \leq (\xi, \eta) \leq 1</math>. This choice is dictated by the limits of integration in the Gauss-Legendre quadrature rule, which is used to evaluate the integrals. For this case, the <math>\hat{\psi}_j^e</math> denote the interpolation functions of the four-node rectangular element shown in Fig. 9.3.1 (i.e., <math>m = 4</math>). The transformation (9.3.1) maps a point <math>(\xi, \eta)</math> in the master element <math>\hat{\Omega}</math> onto a point <math>(x, y)</math> in element <math>\Omega_e</math> and vice versa if the Jacobian of the transformation is positive-definite. The transformation maps the line <math>\xi = 1</math> in <math>\hat{\Omega}</math> to the line defined parametrically by <math>x = x(1, \eta)</math> and <math>y = y(1, \eta)</math> in the <math>(x, y)</math> plane. For instance, consider the line <math>\xi = 1</math> in the master element <math>\hat{\Omega}</math>. We have</p>
+</div>
+<div data-bbox="217 750 894 886" data-label="Equation-Block">
+<math display="block">
+ \begin{aligned}
+ x(1, \eta) &amp;= \sum_{i=1}^4 x_i \hat{\psi}_i(1, \eta) = x_1 \cdot 0 + \frac{1}{2} x_2(1 - \eta) + \frac{1}{2} x_3(1 + \eta) + x_4 \cdot 0 \\
+ &amp;= \frac{1}{2}(x_2 + x_3) + \frac{1}{2}(x_3 - x_2)\eta \tag{9.3.2} \\
+ y(1, \eta) &amp;= \sum_{i=1}^4 y_i \hat{\psi}_i(1, \eta) = \frac{1}{2}(y_2 + y_3) + \frac{1}{2}(y_3 - y_2)\eta
+ \end{aligned}
+ </math>
+</div>
+<div data-bbox="137 892 894 965" data-label="Text">
+<p>Clearly, <math>x</math> and <math>y</math> are linear functions of <math>\eta</math>. Therefore, they define a straight line. Similarly, the lines <math>\xi = -1</math> and <math>\eta = \pm 1</math> are mapped into straight lines in the element <math>\Omega_e</math>. In other words, the master element <math>\hat{\Omega}</math> is transformed, under the linear transformation, into a quadrilateral element (i.e., a four-sided element whose sides are not parallel) in the <math>(x, y)</math> plane.</p>
+</div>

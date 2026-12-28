@@ -1,0 +1,18 @@
+166 AN INTRODUCTION TO THE FINITE ELEMENT METHOD,
+Material 2, ky
+SS
+aeet
+Figure 4.3.2 One-dimensional heat transfer through composite walls and their thermal circuits.
+4.3.2 Finite Element Models
+It is interesting to note the analogy between Eq. (4.2.11) of an electric resistor and Eq.
+(3.3.56) of one-dimensional heat transfer (see Remark 7 of Section 3.3):
+Acke | 1 —l | [rr |_ for
+If we identify thermal resistance Rf, by
+he
+eo 4.3.13
+th A ( )
+Equations (4.2.11) and (4.3.12) are the same with the following correspondence:
+Rem Re, Ih Of, VE ~ TE (4.3.14)
+This allows us to model complicated problems involving both series and parallel thermal
+resistances. Typical problems and their electrical analogies are shown in Figure 4.3.2.
+4.3.3 Numerical Examples

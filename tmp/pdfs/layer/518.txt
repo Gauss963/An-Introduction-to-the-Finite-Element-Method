@@ -1,0 +1,16 @@
+508 an inrRODUCTION TO THE FINITE ELEMENT METHOD
+8.13 Compute the global source vector corresponding to the nonzero specified boundary flux for the
+finite element meshes of linear elements shown in Fig. P8.13.
+d
+a. oars
+2cm 2cm 2cem 2cm
+Figure P8.13
+8.14 Repeat Problem 8.13 for the finite element mesh of quadratic elements shown in Fig, P8.14.
+| |p|
+2em lem 1.4 om
+m= 0
+Figure P8.14
+8.15 A line source of intensity qo is located across the triangular element shown in Fig. P8.15.
+Compute the element source vector.
+(4,5)
+Figure P8.15

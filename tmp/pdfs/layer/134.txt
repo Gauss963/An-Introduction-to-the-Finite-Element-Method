@@ -1,0 +1,40 @@
+122) ax iytropuction To THE FINITE ELEMENT METHOD
+or, in the local coordinate system ¥,
+Ki = | (« ht +eniys) de, ff=] fof ax
+,
+“dk dk 0
+where x =x} + ¥ and
+dye dye
+dx =dx, oe
+us ‘ dx dx
+The Wf can be expressed in terms of ¥ as [see (3.2.19)]
+WIG) Sl X/he WER) =H/he
+We can compute Kj, and by evaluating the integrals. We have
+ae
+1
+=< atch
+K5, (by symmetry)
+ee i at tet) gen” 4 Ps
+y= ea —— bee — | dt=— + -ch,
+ah hake * “hate he * 3
+; he . x . ie
+n= (-2) ds
+x 1
+tm Lak = = folle
+fh A tf he FEL
+Thus, for constant f,, the total source fh. is equally distributed to the two nodes. The
+coefficient matrix and column vector are
+af tL -1], chef? 1] a
+meme ic 6 f 2 w=
+Ifa =aex and ¢ =c,, the coefficient matrix [K®] can be evaluated as
+te fhe hea 1-1] cm, [2 4
+ff am a : 3.2.3:
+ie i ( ) yh i+ 6 i :] Say)
+The reader should verify this. Note that when a is a linear function of x, this is equiva-
+lent to replacing a in the coefficient matrix with its average value [compare (3.2.34) with
+(3.2.35)]:
+Similarly,
+(3.2.34)
+1
+davg > 2
+Xe + Xe 41) de

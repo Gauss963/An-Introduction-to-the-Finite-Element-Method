@@ -1,0 +1,36 @@
+438 AN INTRODUCTION 10 THE FINITE ELEMENT METHOD
+where hf, denotes length of the side connecting node p to node q of element Q,. The above
+equations can be written in the form,
+/ avs av f gow; ds =0, [ avias f gevids=0 — (8.2.62b)
+d s hi i
+1 2
+Ny 1 2 Nig
+or
+Q},+07,=0, @)4+0%,=0 (8.2.62c)
+where Q*, denotes the part of Qf that comes from side J of element e:
+= [aie ds
+The sides of triangular and quadrilateral elements are numbered as shown in Fig. 8.2.17(a).
+These balance relations must be imposed in assembling the element equations. We note that
+Q;, is only a portion of Qf [see Eqs. (8.2.56) and (8.2.58b)].
+The element equations of the two-element mesh shown in Fig. 8.2.17(a) are writ-
+ten first. For the model problem at hand, there is only one primary degree of freedom
+(NDF = 1) per node. For the triangular element, the element equations are of the form
+Kiya, + Kiguh + Kis = f} +O}
+Kjyui + Kus + Kins = fi +} (8.2.63a)
+Kia + Kiuh + Kiwl = f+}
+For the quadrilateral element, the element equations are given by
+KRiyuy + Rus + Kaus + Kiang = fe + OF
+Kojuy + Kaus + Kaye + Kiang = fF + O3
+Khu + Kia + Kp + Ragu = f+ Oj
+(8.2.63b)
+In order to impose the balance of secondary variables in (8.2.62c), it is required that we add
+the second equation of element | to the first equation of element 2, and also add the third
+equation of element | to the fourth equation of element 2:
+(Kau) + Khia + Kaus) + (Kiet + Kinng + Kind + Kj)
+=(f2 + 93) + (fi + 27)
+(Kjiuy + Kou) + Khanh) + (Kj + Kin + Kaus + Kina)
+= (fi + @3) + (Fi + @3)
+Using the global-variable notation in (8.2.60), we can rewrite the above equations as [which
+amounts to imposing continuity of the primary variables in (8.2.60)]:
+K3,U; + (Ky + Kj) U2 + (Kay + Kf) Us + KiUa + KG Us
+=f + fi +(Q3+ 9)

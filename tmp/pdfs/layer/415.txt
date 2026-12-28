@@ -1,0 +1,47 @@
+404 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+elements by comparing with the exact solution (from Reddy (2002)]
+‘ 2
+qua ry?
+oie fe
+wer) we (2)']
+where D = EH*/12(1 — v?), qo is the intensity of the distributed load, a is the radius
+of the plate, H is its thickness, and v is Poisson’s ratio (v0.25). Tabulate the center
+deflection.
+7.29 Repeat Problem 7.28 with the RIE Timoshenko plate element for a/H = 10. Use four
+and eight linear elements and two and four quadratic elements and tabulate the center
+deflection. Take F = 10’, v =0.25, and K, =5/6. The exact solution is [see page 403 of
+Reddy (2002)]
+4 x7? 2 x
+oe ry qa rye
+ney fam wi i=("
+w= aD [ () ] + 4K.GH [ (2) |
+7.30 Repeat Problem 7.29 with the Timoshenko plate element (CIE) (and linear elements) for
+a/H =10.
+Consider an annular plate of outer radius a, and an inner radius b, and thickness H. If
+the plate is simply supported at the outer edge and subjected to a uniformly distributed
+load qu (see Fig. P7.31), analyze the problem using the EulerBernoulli plate element.
+Compare the four-element solution with the analytical solution [from Reddy (2002)]
+7.3)
+i
+goa ryt 2m ry) 4aop? or
+ae {-1+ (2) +e [-Ey) 1-¥ ioe (*)|
+B+ v0 -B)—40 +B, = B40) +40 + v)K
+&
+i)
+=e
+where E is the modulus of elasticity, H the thickness, and v Poisson’s ratio. Take E = 107,
+» =0.3, and b/a =0.25.
+b b
+1.7 — oe ol
+1, w(r)
+EW
+12(1 — v?)
+b
+logp, B=7, D=
+Figure P7.31
+7.32. Repeat Problem 7.31 with (a) four linear elements and (b) two quadratic Timoshenko
+(RIE) elements for a/ H = 10.
+7.33-7.47 Analyze the truss problems in Figures P4.38-P4.44 and frame problems in Figures P5.28—
+P5.35,
+7.48 Consider the axial motion of an elastic bar, governed by the second-order equation
+forO<x <L

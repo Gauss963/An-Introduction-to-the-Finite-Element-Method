@@ -1,0 +1,48 @@
+440 aN INTRODUCTION TO THE FINITE ELEMENT METHOD,
+global matrix contain zeros because K;,; = 0 when global nodes / and J do not correspond
+to nodes of the same element in the mesh.
+This completes the first five steps in the finite element modeling of the model equa-
+tion (8.2.1). The next two steps of the analysis, namely, the imposition of boundary condi-
+tions and solution of equations will remain the same as for one-dimensional problems. The
+postprocessing of the solution for two-dimensional problems is discussed next.
+8.2.8 Postcomputations
+The finite element solution at any point (x, y) in an element Q, is given by
+n
+ui Ce, 9) = Yo user, y) (8.2.65)
+a
+and its derivatives are computed from (8.2.65) as
+a
+=S a, = . 8.2.66
+ax ye ax ay a ay S268)
+Equations (8.2.65) and (8.2.66) can be used to compute the solution and its derivatives at
+any point (x, y) in the element. It is useful to generate, by the interpolation of (8.2.65),
+information needed to plot contours of ui, and its gradient.
+The derivatives of uj, will not be continuous at interelement boundaries because con-
+tinuity of the derivatives is not imposed during the assembly procedure. The weak form
+of the equations suggests that the primary variable is u, which is to be carried as the
+nodal variable. If additional variables, such as higher-order derivatives of the dependent
+unknown, are carried as nodal variables in the interest of making them continuous across
+interelement boundaries, the degree of interpolation (or order of the element) increases.
+In addition, the continuity of higher-order derivatives that are not identified as the pri-
+mary variables may violate the physical principles of the problem. For example, making
+du/dx continuous will violate the requirement that g, (=a); du/9x) be continuous at the
+interface of two dissimilar materials because a,, is different for the two materials at the
+interface.
+For the linear triangular element, the derivatives are constants within each element:
+aye od ayy
+7 Hi
+i
+te 4, ote is
+Wag erase eee’ te ike
+a. it a (8.2.67)
+i aati BR Fe
+ax 22a,” fy 2Ae
+j=l
+For linear rectangular elements, 9U°/0xX is linear in ¥ and duj,/d¥ is linear in ¥ [see
+(8.2.32b)|:
+ane (1-248 a
+axa b }) ay b a
+(8.2.68)
+ou, 1g P+. ou, i E+E
+bed —iy2ae{ 1— 22), a ye (yy — FES
+ae a uy ved b ay Py, yg a

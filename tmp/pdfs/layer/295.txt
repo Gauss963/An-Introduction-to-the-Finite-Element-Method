@@ -1,0 +1,24 @@
+284 AN INTRODUCTION TO THE FINITE ELEMENT METHOD,
+Zi
+Figure P5.8
+1 kN Steel members
+(E,= 200 GPa)
+200 Nim
+SkN-m
+Figure P5.10
+h=4m, Ef = 50x 10°N-m?, Fy = 5 KN
+F\=2 KN, qg= 10° N/m, a= 0.1 m
+Figure P5.12
+1000 Ib
+600 Ib/fi.
+EL= 6X 108 Ib-in?
+Figure P5.7
+Steel members (E, = 30 x 10%psi)
+200 Ibvin.
+fee — iain, oat,
+Figure P5.9
+go> 400 Nim
+EL=4 x 108 N-m
+Figure P5.11
+qo = 500 Nim Fy= 1000 N
+Figure P5.13

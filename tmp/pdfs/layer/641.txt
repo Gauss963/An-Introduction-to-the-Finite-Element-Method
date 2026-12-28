@@ -1,0 +1,34 @@
+Chapter 12
+BENDING OF ELASTIC PLATES
+12.1 INTRODUCTION
+The term “plate” refers to solid bodies that are bounded by two parallel planes whose
+lateral dimensions are large compared with the separation between them (i.e., thickness of
+the plate), as shown in Fig. 12.1.1. In most cases, the thickness is no greater than one-tenth of
+the smallest in-plane dimension. Geometrically, plate problems are similar to the plane stress
+problems considered in Chapter 11 except that plates are also subjected to transverse loads
+(.e., loads perpendicular to the plane of the plate) that cause bending about axes in the plane
+of the plate. In other words, a plate is a two-dimensional analog of a beam (see Chapter 5).
+Because of the smallness of the thickness dimension, it is often not necessary to model plates
+using three-dimensional elasticity theory. Simple two-dimensional theories that account for
+the kinematics of bending deformation of thin bodies subjected to transverse loads have
+been developed, and they are known as plate theories. An overview of plate theories can be
+found in Reddy (1999, 2002, 2004a).
+Governing equations of displacement-based plate theories are derived using the prin-
+ciple of virtual displacements [see Reddy (1999, 2002)]. As we shall see shortly (and has
+already been shown in Chapter | 1), the principle of virtual displacements directly yields the
+weak forms of the governing equations. The starting point in the development of the govern-
+ing equations of a plate theory is to choose a displacement field. Typically, the displacement
+components are selected in the form of a linear combination of unknown functions and pow-
+ers of the thickness coordinate z so that certain kinematics (i.e., geometry of deformation)
+of the plate are represented. For example, if u;(x, y, z. £) is the ith displacement component
+in the plate, it is expanded in the form
+N
+wx y2= SOO, yD) (12.1.1)
+=
+where ul) are functions of (x, y) that are to be determined, (x, y) are the in-plane coordi-
+nates, z is the thickness coordinate, and ¢ denotes time.
+The principle of virtual displacements or Hamilton's principle [see Reddy (1999, 2002)]
+requires
+te
+o=f [SK —(6U + 86V)|dt (12.1.2)
+4

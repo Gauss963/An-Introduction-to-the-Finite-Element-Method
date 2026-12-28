@@ -1,0 +1,23 @@
+<div data-bbox="458 36 884 50" data-label="Page-Header">CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS 335</div>
+<div data-bbox="270 83 746 414" data-label="Figure"><img/></div>
+<div data-bbox="157 429 863 462" data-label="Caption">
+<p><b>Figure 6.2.6</b> Center transverse deflection versus time for a clamped beam subjected to an initial transverse deflection (<math>\Delta t = 0.005</math>, <math>\alpha = 0.5</math>, and <math>\gamma = 0.5</math>).</p>
+</div>
+<div data-bbox="157 473 863 511" data-label="Text">
+<p>where <math>B</math> is the width and <math>H</math> the height of the beam, and <math>I = \frac{1}{12}BH^3</math>, <math>v = 0.25</math>, and <math>K_1 = \frac{5}{6}</math> are used in arriving at the last expression. Similarly,</p>
+</div>
+<div data-bbox="405 519 863 552" data-label="Equation-Block">
+<math display="block">\rho I = \rho \frac{1}{12} BH^3 = \frac{1}{12} \rho AH^2 \quad (6.2.55)</math>
+</div>
+<div data-bbox="157 560 687 575" data-label="Text">
+<p>Thus, the governing equations of the TBT for the problem at hand are</p>
+</div>
+<div data-bbox="420 585 863 619" data-label="Equation-Block">
+<math display="block">\frac{\partial^2 w}{\partial t^2} - \frac{4}{H^2} \frac{\partial}{\partial x} \left( \frac{\partial w}{\partial x} + \Psi \right) = 0 \quad (6.2.56a)</math>
+</div>
+<div data-bbox="349 625 863 660" data-label="Equation-Block">
+<math display="block">\frac{H^2}{12} \frac{\partial^2 \Psi}{\partial t^2} - \frac{\partial^2 \Psi}{\partial x^2} + \frac{4}{H^2} \left( \frac{\partial w}{\partial x} + \Psi \right) = 0 \quad (6.2.56b)</math>
+</div>
+<div data-bbox="157 671 866 888" data-label="Text">
+<p>The values of <math>w(0.5, t)</math> as obtained using the Euler-Bernoulli and Timoshenko elements (both elements include the rotary inertia) for various numbers of elements are presented in Table 6.2.2. The time step is taken to be <math>\Delta t = 0.005</math>, which is smaller than the critical time step of the two-element mesh of the Euler-Bernoulli beam element when <math>\gamma = \frac{1}{3}</math>. Plots of <math>w(0.5, t)</math> obtained with two and four linear Timoshenko beam elements, two quadratic Timoshenko beam elements for <math>L/H = 100</math> (since <math>L = 1.0</math>, we take <math>H = 0.01</math>; for <math>L/H = 100</math> the shear deformation effect is negligible) along with the two-element solution of the Euler-Bernoulli beam element are shown in Fig. 6.2.7. The two linear element mesh of TBT beam elements predicts transient response that differs significantly from the EBT solution, and the TBT solution converges to the EBT solution as the number of elements or the degree of approximation is increased. Should we use conditionally stable schemes, it can be shown that the Timoshenko beam element requires larger <math>\Delta t_{\text{cri}}</math> than the Euler-Bernoulli beam element. This is because, as <math>L/H</math> is decreased, the <math>\omega_{\text{max}}</math> predicted by the TBT is smaller than that predicted by the EBT.</p>
+</div>

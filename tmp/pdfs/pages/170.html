@@ -1,0 +1,43 @@
+<div data-bbox="129 64 513 81" data-label="Page-Header">
+    158 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="152 119 578 137" data-label="Text">
+<p>In matrix form, the above equations can be expressed as</p>
+</div>
+<div data-bbox="287 145 860 228" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} k_1 &amp; -k_1 &amp; 0 &amp; 0 \\ -k_1 &amp; k_1 + k_2 + k_3 &amp; -k_2 &amp; -k_3 \\ 0 &amp; -k_2 &amp; k_2 &amp; 0 \\ 0 &amp; -k_3 &amp; 0 &amp; k_3 \end{bmatrix} \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \end{bmatrix} = \begin{bmatrix} F_1 \\ F_2 \\ F_3 \\ F_4 \end{bmatrix} \quad (4.2.4b)</math>
+</div>
+<div data-bbox="150 236 860 285" data-label="Text">
+<p>Next, we identify the boundary conditions and impose them on Eq. (4.2.4b). From Fig. 4.2.1, it is clear that the displacements of nodes 1, 3, and 4 are zero, and the force at node 2 is specified to be <math>P</math>:</p>
+</div>
+<div data-bbox="381 299 860 316" data-label="Equation-Block">
+<math display="block">U_1 = U_3 = U_4 = 0, \quad F_2 = P \quad (4.2.5)</math>
+</div>
+<div data-bbox="150 325 860 363" data-label="Text">
+<p>Thus, there are four unknowns (<math>F_1 = F_1^{(1)}</math>, <math>U_2</math>, <math>F_4 = F_2^{(2)}</math>, <math>F_4 = F_3^{(3)}</math>) and four equations. Using the second equation in (4.2.4a), we determine <math>U_2</math> (condensed equation for the displacement)</p>
+</div>
+<div data-bbox="332 373 860 408" data-label="Equation-Block">
+<math display="block">(k_1 + k_2 + k_3)U_2 = P \text{ or } U_2 = \frac{P}{k_1 + k_2 + k_3} \quad (4.2.6)</math>
+</div>
+<div data-bbox="150 418 857 452" data-label="Text">
+<p>The forces <math>F_1</math>, <math>F_3</math>, and <math>F_4</math> can be calculated using equations 1, 3, and 4 of (4.2.4a). The condensed equations for forces are</p>
+</div>
+<div data-bbox="353 466 857 586" data-label="Equation-Block">
+<math display="block">\begin{aligned} F_1 &amp;= F_1^{(1)} = -k_1 U_2 = -\frac{Pk_1}{k_1 + k_2 + k_3} \\ F_3 &amp;= F_2^{(2)} = -k_2 U_2 = -\frac{Pk_2}{k_1 + k_2 + k_3} \\ F_4 &amp;= F_2^{(3)} = -k_3 U_2 = -\frac{Pk_3}{k_1 + k_2 + k_3} \end{aligned} \quad (4.2.7)</math>
+</div>
+<hr/>
+<div data-bbox="122 651 411 668" data-label="Section-Header">
+<h2>4.2.2 Torsion of Circular Shafts</h2>
+</div>
+<div data-bbox="122 679 881 752" data-label="Text">
+<p>Another problem that can be directly formulated as a discrete element is the torsion of circular shafts. From a course on mechanics of deformable solids, the angle of twist <math>\theta</math> of a constant cross-section circular cylindrical member is related to the torque <math>T</math> (about the axis of the member) by [see Fig. 4.2.2(a)]</p>
+</div>
+<div data-bbox="452 763 879 798" data-label="Equation-Block">
+<math display="block">T = \frac{GJ}{L}\theta \quad (4.2.8)</math>
+</div>
+<div data-bbox="120 809 879 881" data-label="Text">
+<p>where <math>J</math> is the polar moment of area, <math>L</math> is the length, and <math>G</math> is the shear modulus of the material of the shaft. The above equation can be used to write a relationship between the end torques (<math>T_1^e</math>, <math>T_2^e</math>) and the end twists (<math>\theta_1^e</math>, <math>\theta_2^e</math>) of a circular cylindrical member of length <math>h_e</math> [see Fig. 4.2.2(b)]:</p>
+</div>
+<div data-bbox="307 892 686 930" data-label="Equation-Block">
+<math display="block">T_1^e = \frac{G_e J_e}{h_e} (\theta_1^e - \theta_2^e), \quad T_2^e = \frac{G_e J_e}{h_e} (\theta_2^e - \theta_1^e)</math>
+</div>

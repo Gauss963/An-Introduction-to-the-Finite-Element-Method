@@ -1,0 +1,46 @@
+<div data-bbox="448 44 892 59" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 411</div>
+<div data-bbox="137 78 892 116" data-label="Text">
+<p>can obtain the Poisson equation from (8.2.1) by setting <math>a_{11} = a_{22} = k(x, y)</math> and <math>a_{12} = a_{21} = a_{00} = 0</math>:</p>
+</div>
+<div data-bbox="387 124 893 142" data-label="Equation-Block">
+<math display="block">-\nabla \cdot (k \nabla u) = f(x, y) \quad \text{in } \Omega \quad (8.2.2)</math>
+</div>
+<div data-bbox="137 148 893 189" data-label="Text">
+<p>where <math>\nabla</math> is the gradient operator. If <math>\hat{\mathbf{i}}</math> and <math>\hat{\mathbf{j}}</math> denote the unit vectors directed along the <math>x</math> and <math>y</math> axes, respectively, the gradient operator can be expressed as (see Sec. 2.2.3)</p>
+</div>
+<div data-bbox="444 197 583 234" data-label="Equation-Block">
+<math display="block">\nabla = \hat{\mathbf{i}} \frac{\partial}{\partial x} + \hat{\mathbf{j}} \frac{\partial}{\partial y}</math>
+</div>
+<div data-bbox="137 245 650 264" data-label="Text">
+<p>and (8.2.2) in the Cartesian coordinate system takes the form</p>
+</div>
+<div data-bbox="352 273 893 312" data-label="Equation-Block">
+<math display="block">-\frac{\partial}{\partial x} \left( k \frac{\partial u}{\partial x} \right) - \frac{\partial}{\partial y} \left( k \frac{\partial u}{\partial y} \right) = f(x, y) \quad (8.2.3)</math>
+</div>
+<div data-bbox="137 322 893 358" data-label="Text">
+<p>In the following, we shall develop the finite element model of (8.2.1). The major steps are as follows:</p>
+</div>
+<div data-bbox="137 369 829 535" data-label="List-Group">
+<ol>
+<li>1. Discretization of the domain into a set of finite elements.</li>
+<li>2. Weak (or weighted-integral) formulation of the governing differential equation.</li>
+<li>3. Derivation of finite element interpolation functions.</li>
+<li>4. Development of the finite element model using the weak form.</li>
+<li>5. Assembly of finite elements to obtain the global system of algebraic equations.</li>
+<li>6. Imposition of boundary conditions.</li>
+<li>7. Solution of equations.</li>
+<li>8. Postcomputation of solution and quantities of interest.</li>
+</ol>
+</div>
+<div data-bbox="137 544 896 617" data-label="Text">
+<p>Steps 6 and 7 remain unchanged from one-dimensional finite element analysis because at the end of Step 5 we have a set of algebraic equations whose form is independent of the dimension of the domain or nature of the problem. In the following sections, we discuss each step in detail.</p>
+</div>
+<div data-bbox="137 653 458 669" data-label="Section-Header">
+<h3>8.2.2 Finite Element Discretization</h3>
+</div>
+<div data-bbox="137 680 898 807" data-label="Text">
+<p>In two dimensions there is more than one simple geometric shape that can be used as a finite element (see Fig. 8.2.1). As we shall see shortly, the interpolation functions depend not only on the number of nodes in the element and the number of unknowns per node, but also on the shape of the element. The shape of the element must be such that its geometry is uniquely defined by a set of points, which serve as the element nodes in the development of the interpolation functions. As will be discussed later in this section, a triangle is the simplest geometric shape, followed by a rectangle.</p>
+</div>
+<div data-bbox="137 807 899 916" data-label="Text">
+<p>The representation of a given region by a set of elements (i.e., discretization or <i>mesh generation</i>) is an important step in finite element analysis. The choice of element type, number of elements, and density of elements depends on the geometry of the domain, the problem to be analyzed, and the degree of accuracy desired. Of course, there are no specific formulae to obtain this information. In general, the analyst is guided by his or her technical background, insight into the physics of the problem being modeled</p>
+</div>

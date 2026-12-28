@@ -1,0 +1,37 @@
+320) AN INTRODUCTION TO ‘THE FINITE ELEMENT METHOD
+time T (or the solution reaches a steady state), At the very beginning, i.e., » =0, the solution
+uy, is calculated using the initial value uo:
+a~(—a@) Anb la fit —a) fol
+ata An vo Pan a+aAtb AD)
+We may also develop a time approximation scheme using the finite element method. To
+this end, we consider the problem in (6.2.8). We wish to determine u#,,.; in terms of w,. The
+weighted-integral form of (6.2.8) over the time interval (f,, t...1) 1s
+a
+o=f ve (at + bu -r) dt
+hy
+where v is the weight function. Assuming a solution of the form
+u(t) aww
+ial
+where y(t) are interpolation functions of order (n — 1). The Galerkin finite element model
+is obtained by substituting the above approximation for w and v= yy; into (6.2.13). We
+obtain
+(Alte) =F} (6.2.14)
+where
+ay=f Wil n (a4 “ti + b,) F; ={” Wilt) f(t) dt (6.2.15)
+Equation (6.2.14) is valid with the time interval (¢,, f,4.,), and it represents a relationship be-
+tween the values u), #2, ..., #). Which are the values of w at time f,, ty 4 Ar/(n—1)> fs-42A0/Mn—1)>
+«+41, respectively, This would yield a multistep approximation scheme.
+To obtain a single-step approximation scheme, i.e., write u.,) in terms of uy only, we
+assume linear approximation (i.e., 2 =2)
+u(t) =a Wi(t) + yy 1Wr(t)
+where y(t) = "4" and yo(t) = 5%. In the same fashion, f (1) can be represented in terms
+of its values at f, and f,..2
+FD = fowl) + frrivrlt)
+For this choice of approximation, Eq. (6.2.15) becomes
+af-1 1 bArf2 1 Us Atl fs
+GE eet aD iilehed one
+Assuming that u, is known, we solve for u,,, from the second equation in (6.2.16)
+2bAt bat Se, 2fs+
+(04 a) aser=(0— SE) ct ar (SE) (6.2.17)
+Comparing Eq. (6.2.17) with Eq. (6.2.1 1a), we find that the Galerkin scheme is a special
+case of the w-family of approximation, with a = 2/3.

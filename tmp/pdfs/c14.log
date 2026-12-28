@@ -1,0 +1,88 @@
+717 omitting title Chapter~14PRELUDE TO ADVANCED TOPICS
+717 Section-Header \section{Introduction}
+717 Section-Header \section{Alternative Finite Element Models}
+717 Section-Header \subsection{Introductory Comments}
+718 Section-Header \subsection{Weighted Residual Finite Element Models}
+718 Section-Header \topic{First-Order Equation in One Dimension}
+721 Caption 143 93 850 125 \textbf{Table~14.2.1} Comparison of the numerical solution of (14.2.1) with the 
+721 Table 232 128 760 217 \begin{tabular}{cccccc}
+Nodal values & Bubnov-Galerkin & Collocation & Subdomain
+721 Section-Header \topic{Second-Order Equations in One Dimension}
+724 Caption 138 460 844 494 \textbf{Table~14.2.2} Comparison of weighted residual finite element solutions\t
+724 Table 160 500 817 867 \begin{tabular}{cccccc}
+$x$ & Exact & Collocation & Bubnov-- Galerkin & Least- s
+724 Footnote 160 875 820 903 \textsuperscript{1}The first and third rows for each value of $x$ corresponds to
+724 Footnote \textsuperscript{1}The first and third rows for each value o
+725 Section-Header \topic{Second-Order Equations in Two Dimensions}
+726 Figure 139 432 853 880 
+726 Caption 140 893 847 927 \textbf{Figure 14.2.1} (a) Domain, boundary conditions and (b) finite element me
+727 Caption 121 416 830 449 \textbf{Table~14.2.3} Comparison of the various finite element solutions\textsup
+727 Table 145 452 811 849 \begin{tabular}{cccccccccc}
+$x$ & $y$ & Exact & $u(x, y)$ & $\partial u/\partial
+727 Footnote 149 857 817 901 \textsuperscript{1}The first line in each case corresponds to the solution obtai
+727 Footnote \textsuperscript{1}The first line in each case corresponds t
+728 Section-Header \subsection{Mixed Formulations}
+728 Section-Header \topic{Model Equation}
+729 Section-Header \topic{Weak-Form Mixed Finite Element Model}
+729 Image 192 739 796 862 
+729 Caption 119 877 877 928 \textbf{Figure 14.2.2} (a) Generalized displacements and (b) generalized forces 
+730 Section-Header \topic{Weighted Residual Mixed Finite Element Model}
+731 Section-Header \section{Three-Dimensional Problems}
+732 Section-Header \subsection{Heat Transfer}
+732 Image 145 694 833 895 
+732 Caption 113 910 870 944 \textbf{Figure 14.3.1} A three-dimensional domain $\Omega$, its boundary $\Gamma
+733 Section-Header \subsection{Flows of Viscous Incompressible Fluids}
+734 Section-Header \subsection{Elasticity}
+735 Section-Header \topic{\emph{Strain-Displacement Relations}}
+735 Section-Header \topic{\emph{Equations of Motion}}
+735 Section-Header \topic{\emph{Stress-Strain (or Constitutive) Relations}}
+736 Section-Header \topic{\emph{Boundary Conditions}}
+737 Section-Header \subsection{Three-Dimensional Finite Elements}
+738 Figure 135 93 820 739 
+738 Caption 99 751 861 790 \textbf{Figure 14.3.2} Linear and quadratic tetrahedral, prism, and brick elemen
+740 Section-Header \topic{\emph{Linear and Quadratic Prism Elements}}
+740 Section-Header \topic{\emph{Linear and Quadratic Tetrahedral Elements}}
+741 Section-Header \subsection{A Numerical Example}
+741 Figure 135 362 875 849 
+741 Caption 150 863 857 898 \textbf{Figure 14.3.3} Heat conduction in an isotropic slab. (a) Geometry and bo
+742 Section-Header \section{Nonlinear Problems}
+742 Section-Header \subsection{General Comments}
+742 Section-Header \subsection{Bending of Euler--Bernoulli Beams}
+744 Image 177 101 816 228 
+744 Caption 119 241 877 276 \textbf{Figure 14.4.1} Nonlinear Euler-Bernoulli beam element based on linear in
+744 Section-Header \subsection{The Navier-Stokes Equations in Two Dimensions}
+745 Section-Header \subsection{Solution Methods for Nonlinear Algebraic Equations}
+746 Section-Header \subsection{Numerical Examples}
+747 Caption 150 629 855 660 \textbf{Table~14.4.1} Finite element results for the deflections of a clamped-cl
+747 Table 203 667 797 887 \begin{tabular}{ccccc}
+Load $q_0$ & Direct iteration & Newton-Raphson iteration 
+747 Footnote 203 893 447 907 * Number of iterations taken to converge.
+747 Footnote * Number of iterations taken to converge.
+748 Figure 269 110 714 416 
+748 Caption 240 426 740 445 Figure 14.4.2 Load versus deflection curves for a clamped beam.
+748 Caption 134 706 843 740 Table~14.4.2 Velocity $v_i$ (0.5, y) obtained with linear and quadratic elements
+748 Table 149 745 809 918 \begin{tabular}{ccccccc}
+$\gamma$ $Re$ & $8 \times 8L$ & $4 \times 4Q9$ \\
+
+100(
+748 Footnote 149 924 627 940 * Number in parentheses denotes the number of iterations taken for convergence.
+748 Footnote * Number in parentheses denotes the number of iterations tak
+749 Figure 313 94 688 365 
+749 Caption 217 379 779 398 \textbf{Figure 14.4.3} Velocity $v_x(0.5, y)$ versus $y$ for various Reynolds nu
+749 Section-Header \section{Errors in Finite Element Analysis}
+749 Section-Header \subsection{Types of Errors}
+750 Section-Header \subsection{Measures of Errors}
+751 Figure 257 77 760 219 
+751 Caption 129 230 890 268 \textbf{Figure 14.5.1} Different measures of the error $E = u - u_h$ between the
+751 Section-Header \subsection{Convergence and Accuracy of Solutions}
+754 Caption 130 791 837 823 \textbf{Table~14.5.1} The $L_2$ error and error in the energy norm of the soluti
+754 Table 220 826 746 926 \begin{tabular}{cccccc}
+$h$ & $\log_{10} h$ & $\|e\|_0$ & $\log_{10} \|e\|_0$ & 
+755 Figure 286 96 729 342 
+755 Caption 154 354 863 422 \textbf{Figure 14.5.2} Plots of the $L_2$ and energy norms of errors versus the 
+756 Section-Header \section{Summary}
+757 Section-Header \backsection{Problems}
+757 Section-Header \section{Consider the second-order equation}
+757 Section-Header \section{Evaluate the coefficient matrices $[K^{ab}]$ in Problem 14.1 for $a$ = 
+759 Section-Header \backsection{References for Additional Reading}
+14 through 761

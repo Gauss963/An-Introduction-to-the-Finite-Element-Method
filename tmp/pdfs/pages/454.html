@@ -1,0 +1,34 @@
+<div data-bbox="140 57 523 72" data-label="Page-Header">444 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="164 116 467 132" data-label="Section-Header">
+<h3>Selection of the Computational Domain</h3>
+</div>
+<div data-bbox="164 143 871 278" data-label="Text">
+<p>When the given domain <math>\Omega</math> exhibits solution symmetries, it is sufficient to solve the problem on a portion of <math>\Omega</math> that provides the solution on the entire domain. A problem possesses symmetry of the solution about a line only when symmetry of the (a) geometry, (b) material properties, (c) source variation, and (d) boundary conditions exist about the line. Whenever a portion of the domain is modeled to exploit symmetries available in the problem, the lines of symmetries become a portion of the boundary of the computational domain. On lines of symmetry, the normal derivative of the solution (i.e., derivative of the solution with respect to the coordinate normal to the line of symmetry) is zero:</p>
+</div>
+<div data-bbox="398 282 866 315" data-label="Equation-Block">
+<math display="block">q_n = \frac{\partial u}{\partial n} = \frac{\partial u}{\partial x} n_x + \frac{\partial u}{\partial y} n_y = 0 \quad (8.3.2)</math>
+</div>
+<div data-bbox="164 321 871 490" data-label="Text">
+<p>The problem at hand has the geometric symmetry about the <math>x = 0</math> and <math>y = 0</math> axes; since the coefficients describing the material behavior, <math>a_{ij}</math>, are either zero or unity, material symmetry about the <math>x = 0</math> and <math>y = 0</math> axes is automatically met. The symmetry of source variation is dictated by <math>f</math>. Since it is uniform, i.e., <math>f = f_0</math>, constant, the data is symmetric with respect to the <math>x = 0</math> and <math>y = 0</math> axes. Lastly, the boundary conditions are symmetric with respect to the <math>x = 0</math> and <math>y = 0</math> axes. Thus, the solution is symmetric about the <math>x = 0</math> and <math>y = 0</math> axes, and hence, a quadrant of the domain can be used as the computational domain [see Fig. 8.3.1(b)]. The solution is also symmetric about the diagonal lines, and an octant can be used as the computational domain [see Fig. 8.3.1(c)]. In the latter case, a mesh of only rectangular elements cannot be used.</p>
+</div>
+<div data-bbox="164 491 871 559" data-label="Text">
+<p>While it is possible to mix triangular and rectangular elements to represent the computational domain as well as the solution, in much of this book we shall use only one type of element at a time. Two different finite element meshes for the triangular and rectangular computational domains are shown in Figs. 8.3.2 and 8.3.3, respectively.</p>
+</div>
+<div data-bbox="164 574 468 590" data-label="Section-Header">
+<h3>Solution by Linear Triangular Elements</h3>
+</div>
+<div data-bbox="164 600 871 684" data-label="Text">
+<p>Due to the symmetry along the diagonal <math>x = y</math>, we model the triangular domain shown in Fig. 8.3.1(c). As a first choice we use a uniform mesh of four linear triangular elements, as shown in Fig. 8.3.2(a), to represent the domain (mesh T1), and then use the refined mesh (mesh T2) shown in Fig. 8.3.2(b) to compare the solutions. In the present case, there is no discretization error involved because the geometry is exactly represented.</p>
+</div>
+<div data-bbox="164 686 871 803" data-label="Text">
+<p>The elements 1, 3, and 4 are identical in orientation as well as geometry. Element 2 is geometrically identical to element 1, except that it is oriented differently. If we number the local nodes of element 2 to match those of element 1, then all four elements have the same element matrices, and it is necessary to compute them only for element 1. When the element matrices are computed on a computer, such considerations are not taken into account. In solving the problem by hand, we use the similarity between a master element (element 1) and the other elements in the mesh to avoid unnecessary computations.</p>
+</div>
+<div data-bbox="164 805 871 854" data-label="Text">
+<p>We consider element 1 as the typical element. The element is exactly the same as the one shown in Fig. 8.2.1(b). Hence, the element coefficient matrix and source vector are (the reader should independently verify this)</p>
+</div>
+<div data-bbox="283 863 866 926" data-label="Equation-Block">
+<math display="block">[K^1] = \frac{1}{2ab} \begin{bmatrix} b^2 &amp; -b^2 &amp; 0 \\ -b^2 &amp; a^2 + b^2 &amp; -a^2 \\ 0 &amp; -a^2 &amp; a^2 \end{bmatrix}, \quad [f^1] = \frac{f_0 ab}{6} \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} \quad (8.3.4)</math>
+</div>
+<div data-bbox="164 936 506 952" data-label="Text">
+<p>where in the present case <math>a = b = A/2 = 0.5</math>.</p>
+</div>

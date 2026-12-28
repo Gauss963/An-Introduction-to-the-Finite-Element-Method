@@ -1,0 +1,93 @@
+<div data-bbox="127 66 513 83" data-label="Page-Header">378 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="320 115 690 133" data-label="Text">
+<p>(Box 7.3.3 is continued from the previous page)</p>
+</div>
+<div data-bbox="273 168 623 184" data-label="Text">
+<p>OUTPUT from program FEM1D by J. N. REDDY</p>
+</div>
+<div data-bbox="260 211 684 228" data-label="Text">
+<p>Example 7.3.1: Heat transfer in a rod (2 quadratic elements)</p>
+</div>
+<div data-bbox="300 236 637 345" data-label="Text">
+<pre>Element type (0, Hermite, &gt; 0, Lagrange) .= 2
+No. of deg. of freedom per node, NDF ....= 1
+No. of elements in the mesh, NEM .....= 2
+No. of total DOF in the model, NEQ .....= 5
+No. of specified primary DOF, NSPV .....= 1
+No. of specified secondary DOF, NSSV .....= 0
+No. of specified Newton B. C.: NNBC .....= 0</pre>
+</div>
+<div data-bbox="273 354 556 370" data-label="Text">
+<p>Global coordinates of the nodes, {GLX}:</p>
+</div>
+<div data-bbox="273 370 744 386" data-label="Text">
+<pre>0.00000 E+00 0.12500E-01 0.25000E-01 0.37500E-01 0.50000E-01</pre>
+</div>
+<div data-bbox="273 395 514 410" data-label="Text">
+<p>Element coefficient matrix, {ELK}:</p>
+</div>
+<div data-bbox="273 411 593 457" data-label="Text">
+<pre>0.94667E+02 -0.10600E+03 0.13000E+02
+-0.10600E+03 0.21867E+03 -0.10600E+03
+0.13000E+02 -0.10600E+03 0.94667E+02</pre>
+</div>
+<div data-bbox="269 467 479 482" data-label="Text">
+<p>Element source vector, {ELF}:</p>
+</div>
+<div data-bbox="273 482 557 497" data-label="Text">
+<pre>0.25000E-01 0.10000E+00 0.25000E-01</pre>
+</div>
+<div data-bbox="269 509 574 524" data-label="Text">
+<p>SOLUTION (values of PVs) at the NODES:</p>
+</div>
+<div data-bbox="273 524 748 540" data-label="Text">
+<pre>0.30000E+03 0.25170E+03 0.21923E+03 0.20052E+03 0.19442E+03</pre>
+</div>
+<div data-bbox="263 556 579 660" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th>X</th>
+<th>P.Variable</th>
+<th>S.Variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.00000E+00</td>
+<td>0.30000E+03</td>
+<td>-0.44971E+04</td>
+</tr>
+<tr>
+<td>0.25000E-01</td>
+<td>0.21924E+03</td>
+<td>-0.19642E+04</td>
+</tr>
+<tr>
+<td>0.25000E-01</td>
+<td>0.21924E+03</td>
+<td>-0.20014E+04</td>
+</tr>
+<tr>
+<td>0.50000E-01</td>
+<td>0.19443E+03</td>
+<td>0.16471E+02</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="147 738 607 756" data-label="Section-Header">
+<p><b>Example 7.3.2</b> (Steady Heat Transfer in a Composite Wall)</p>
+</div>
+<div data-bbox="147 764 854 797" data-label="Text">
+<p>Here we consider the composite wall problem of Example 4.3.1. The governing equations of the problem are</p>
+</div>
+<div data-bbox="420 800 854 836" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left( kA \frac{dT}{dx} \right) = 0, \quad 0 &lt; x &lt; L \quad (7.3.2a)</math>
+</div>
+<div data-bbox="300 840 854 880" data-label="Equation-Block">
+<math display="block">T(0) = T_0, \quad \left[ kA \frac{dT}{dx} + \beta A(T - T_\infty) \right]_{x=L} = 0 \quad (7.3.2b)</math>
+</div>
+<div data-bbox="147 885 854 937" data-label="Text">
+<p>This is a problem with <i>discontinuous data</i> (ICONT = 0) because <math>a = kA</math> is discontinuous (as well as <math>h_1 \neq h_2 \neq h_3</math>). For a three-element (nonuniform) mesh of linear elements (see Figure 7.3.2), the input data and edited output are given in Box 7.3.4.</p>
+</div>

@@ -1,0 +1,53 @@
+<div data-bbox="449 39 875 54" data-label="Page-Header">CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS 303</div>
+<div data-bbox="120 72 876 110" data-label="Text">
+<p><i>rotary inertia</i> term. Equation (6.1.36) can be formulated as an eigenvalue problem in the interest of finding the frequency of natural vibration by assuming periodic motion</p>
+</div>
+<div data-bbox="406 116 876 137" data-label="Equation-Block">
+<math display="block">w(x, t) = W(x)e^{-i\omega t} \quad (6.1.37)</math>
+</div>
+<div data-bbox="120 145 876 183" data-label="Text">
+<p>where <math>\omega</math> is the frequency of natural transverse motion and <math>W(x)</math> is the mode shape of the transverse motion. Substitution of Eq. (6.1.37) into (6.1.36) yields</p>
+</div>
+<div data-bbox="305 188 876 229" data-label="Equation-Block">
+<math display="block">\frac{d^2}{dx^2} \left( EI \frac{d^2 W}{dx^2} \right) - \lambda \left( \rho A W - \rho I \frac{d^2 W}{dx^2} \right) = 0 \quad (6.1.38)</math>
+</div>
+<div data-bbox="120 236 243 254" data-label="Text">
+<p>where <math>\lambda = \omega^2</math>.</p>
+</div>
+<div data-bbox="152 256 507 273" data-label="Text">
+<p>The weak form of Eq. (6.1.38) is given by</p>
+</div>
+<div data-bbox="178 279 876 368" data-label="Equation-Block">
+<math display="block">0 = \int_{x_0}^{x_h} \left( EI \frac{d^2 v}{dx^2} \frac{d^2 W}{dx^2} - \lambda \rho A v W - \lambda \rho I \frac{dv}{dx} \frac{dW}{dx} \right) dx + \left\{ v \left[ \frac{d}{dx} \left( EI \frac{d^2 W}{dx^2} \right) + \lambda \rho I \frac{dW}{dx} \right] \right\}_{x_0}^{x_h} + \left[ \left( -\frac{dv}{dx} \right) EI \frac{d^2 W}{dx^2} \right]_{x_0}^{x_h} \quad (6.1.39)</math>
+</div>
+<div data-bbox="120 373 878 428" data-label="Text">
+<p>where <math>v</math> is the weight function. Note that the rotary inertia term contributes to the shear force term, giving rise to an effective shear force that must be known at a boundary point when the deflection is unknown at the point.</p>
+</div>
+<div data-bbox="120 428 878 464" data-label="Text">
+<p>To obtain the finite element model of Eq. (6.1.39), assume finite element approximation of the form</p>
+</div>
+<div data-bbox="406 468 878 514" data-label="Equation-Block">
+<math display="block">W(x) = \sum_{j=1}^4 \Delta_j^e \phi_j^e(x) \quad (6.1.40)</math>
+</div>
+<div data-bbox="120 520 878 558" data-label="Text">
+<p>where <math>\phi_j^e</math> are the Hermite cubic polynomials [see Eqs. (5.2.11) and (5.2.12)], and obtain the finite element model</p>
+</div>
+<div data-bbox="371 565 878 586" data-label="Equation-Block">
+<math display="block">([K^e] - \omega^2 [M^e]) \{\Delta^e\} = \{Q^e\} \quad (6.1.41a)</math>
+</div>
+<div data-bbox="120 597 180 613" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="189 616 878 679" data-label="Equation-Block">
+<math display="block">K_{ij}^e = \int_{x_0}^{x_h} EI \frac{d^2 \phi_i^e}{dx^2} \frac{d^2 \phi_j^e}{dx^2} dx, \quad M_{ij}^e = \int_{x_0}^{x_h} \left( \rho A \phi_i^e \phi_j^e + \rho I \frac{d\phi_i^e}{dx} \frac{d\phi_j^e}{dx} \right) dx \quad (6.1.41b)</math>
+</div>
+<div data-bbox="194 685 878 775" data-label="Equation-Block">
+<math display="block">Q_1^e \equiv \left[ \frac{d}{dx} \left( EI \frac{d^2 W}{dx^2} \right) + \lambda \rho I \frac{dW}{dx} \right] \Big|_{x_0}^{x_h}, \quad Q_2^e \equiv \left[ EI \frac{d^2 W}{dx^2} \right] \Big|_{x_0}^{x_h}</math>
+<math display="block">Q_3^e \equiv - \left[ \frac{d}{dx} \left( EI \frac{d^2 W}{dx^2} \right) + \lambda \rho I \frac{dW}{dx} \right] \Big|_{x_h}^{x_0}, \quad Q_4^e \equiv - \left[ EI \frac{d^2 W}{dx^2} \right] \Big|_{x_h}^{x_0} \quad (6.1.41c)</math>
+</div>
+<div data-bbox="120 789 880 826" data-label="Text">
+<p>For constant values of <math>EI</math> and <math>\rho A</math>, the stiffness matrix <math>[K^e]</math> and mass matrix <math>[M^e]</math> are</p>
+</div>
+<div data-bbox="268 830 670 907" data-label="Equation-Block">
+<math display="block">[K^e] = \frac{2E_e I_e}{h_e^3} \begin{bmatrix} 6 &amp; -3h_e &amp; -6 &amp; -3h_e \\ -3h_e &amp; 2h_e^2 &amp; 3h_e &amp; h_e^2 \\ -6 &amp; 3h_e &amp; 6 &amp; 3h_e \\ -3h_e &amp; h_e^2 &amp; 3h_e &amp; 2h_e^2 \end{bmatrix}</math>
+</div>

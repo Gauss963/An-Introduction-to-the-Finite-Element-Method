@@ -1,0 +1,31 @@
+<div data-bbox="151 70 536 87" data-label="Page-Header">
+<p>130 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="175 106 879 353" data-label="Diagram"><img/></div>
+<div data-bbox="236 367 823 384" data-label="Caption">
+<p><b>Figure 3.2.10</b> The geometry and finite element mesh of a three-bar structure.</p>
+</div>
+<div data-bbox="151 445 912 590" data-label="Text">
+<p>Note that the discussion of assembly in Eqs. (3.2.49) and (3.2.50) is based on the assumption that elements are connected in series. In general, several elements can be connected at a global node, and the elements do not have to be consecutively numbered. In that case, the coefficients coming from all elements connected at that global node will add up. For example, consider the structure consisting of three bar elements shown in Fig. 3.2.10. Suppose that the connecting bar is rigid (i.e., not deformable) and is constrained to remain horizontal at all times. Then the continuity and force balance conditions for the structure are</p>
+</div>
+<div data-bbox="345 605 912 629" data-label="Equation-Block">
+<math display="block">u_2^1 = u_1^3 = u_2^2 = U_3, \quad Q_2^1 + Q_1^3 + Q_2^2 = 2P \quad (3.2.51)</math>
+</div>
+<div data-bbox="151 645 912 681" data-label="Text">
+<p>To enforce these conditions, we must add the second equation of element 1, the first equation of element 3, and the second equation of element 2:</p>
+</div>
+<div data-bbox="283 692 912 747" data-label="Equation-Block">
+<math display="block">\begin{aligned} &amp; (K_{21}^1 u_1^1 + K_{22}^1 u_2^1) + (K_{11}^3 u_1^3 + K_{12}^3 u_2^3) + (K_{21}^2 u_1^2 + K_{22}^2 u_2^2) \\ &amp; = f_2^1 + f_1^3 + f_2^2 + Q_2^1 + Q_1^3 + Q_2^2 \end{aligned} \quad (3.2.52)</math>
+</div>
+<div data-bbox="151 755 912 791" data-label="Text">
+<p>We note the following correspondence of local and global nodal values (see Fig. 3.2.10):</p>
+</div>
+<div data-bbox="302 797 756 819" data-label="Equation-Block">
+<math display="block">u_1^1 = U_1, \quad u_1^2 = U_2, \quad u_2^1 = u_1^3 = u_2^2 = U_3, \quad u_2^3 = U_4</math>
+</div>
+<div data-bbox="151 827 366 845" data-label="Text">
+<p>Hence, (3.2.52) becomes</p>
+</div>
+<div data-bbox="309 860 750 944" data-label="Equation-Block">
+<math display="block">\begin{aligned} &amp; K_{21}^1 U_1 + K_{21}^2 U_2 + (K_{22}^1 + K_{11}^3 + K_{22}^2) U_3 + K_{12}^3 U_4 \\ &amp; = f_2^1 + f_1^3 + f_2^2 + Q_2^1 + Q_1^3 + Q_2^2 \\ &amp; = f_2^1 + f_1^3 + f_2^2 + 2P \end{aligned}</math>
+</div>

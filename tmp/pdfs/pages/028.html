@@ -1,0 +1,55 @@
+<div data-bbox="118 71 491 87" data-label="Page-Header">16 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="165 125 730 142" data-label="Text">
+<p><math>\Omega_e</math> in the mesh. For a typical element <math>\Omega_e</math>, <math>h_e</math> is given by [see Fig. 1.4.3(d)]</p>
+</div>
+<div data-bbox="442 150 823 183" data-label="Equation-Block">
+<math display="block">h_e = 2R \sin \frac{1}{2} \theta_e \quad (1.4.1)</math>
+</div>
+<div data-bbox="165 189 848 240" data-label="Text">
+<p>where <math>R</math> is the radius of the circle and <math>\theta_e &lt; \pi</math> is the angle subtended by the line segment. The above equations are called <i>element equations</i>. Ancient mathematicians most likely made measurements, rather than using Eq. (1.4.1), to find <math>h_e</math> (they did not know <math>\pi</math>).</p>
+</div>
+<div data-bbox="142 243 848 326" data-label="List-Group">
+<p>3. <i>Assembly of element equations and solution.</i> The approximate value of the perimeter of the circle is obtained by putting together the element properties in a meaningful way; this process is called the <i>assembly</i> of the element equations. It is based, in the present case, on the simple idea that the total perimeter of the polygon <math>\Omega_h</math> (assembly of elements) is equal to the sum of the lengths of individual elements:</p>
+</div>
+<div data-bbox="458 336 823 375" data-label="Equation-Block">
+<math display="block">P_h = \sum_{e=1}^n h_e \quad (1.4.2)</math>
+</div>
+<div data-bbox="165 384 848 418" data-label="Text">
+<p>Then <math>P_h</math> represents an approximation to the actual perimeter, <math>P</math>. If the mesh is uniform, or <math>h_e</math> is the same for each of the elements in the mesh, then <math>\theta_e = 2\pi/n</math>, and we have</p>
+</div>
+<div data-bbox="428 427 823 458" data-label="Equation-Block">
+<math display="block">P_h = n \left( 2R \sin \frac{\pi}{n} \right) \quad (1.4.3)</math>
+</div>
+<div data-bbox="142 468 848 551" data-label="List-Group">
+<p>4. <i>Convergence and error estimate.</i> For this simple problem, we know the exact solution: <math>P = 2\pi R</math>. We can estimate the error in the approximation and show that the approximate solution <math>P_h</math> converges to the exact value <math>P</math> in the limit as <math>n \rightarrow \infty</math>. Consider a typical element <math>\Omega_e</math>. The error in the approximation is equal to the difference between the length of the sector and that of the line segment [see Fig. 1.4.3(d)]</p>
+</div>
+<div data-bbox="449 563 823 580" data-label="Equation-Block">
+<math display="block">E_e = |S_e - h_e| \quad (1.4.4)</math>
+</div>
+<div data-bbox="165 593 848 625" data-label="Text">
+<p>where <math>S_e = R\theta_e</math> is the length of the sector. Thus, the error estimate for an element in the mesh is given by</p>
+</div>
+<div data-bbox="405 639 823 674" data-label="Equation-Block">
+<math display="block">E_e = R \left( \frac{2\pi}{n} - 2 \sin \frac{\pi}{n} \right) \quad (1.4.5)</math>
+</div>
+<div data-bbox="165 687 680 705" data-label="Text">
+<p>The total error (called <i>global error</i>) is given by multiplying <math>E_e</math> by <math>n</math>:</p>
+</div>
+<div data-bbox="262 716 823 747" data-label="Equation-Block">
+<math display="block">E = n E_e = 2R \left( \pi - n \sin \frac{\pi}{n} \right) = 2\pi R - P_h = P - P_h \quad (1.4.6)</math>
+</div>
+<div data-bbox="165 759 698 776" data-label="Text">
+<p>We now show that <math>E</math> goes to zero as <math>n \rightarrow \infty</math>. Letting <math>x = 1/n</math>, we have</p>
+</div>
+<div data-bbox="392 785 617 816" data-label="Equation-Block">
+<math display="block">P_h = 2R n \sin \frac{\pi}{n} = 2R \frac{\sin \pi x}{x}</math>
+</div>
+<div data-bbox="165 824 197 839" data-label="Text">
+<p>and</p>
+</div>
+<div data-bbox="247 847 823 880" data-label="Equation-Block">
+<math display="block">\lim_{n \rightarrow \infty} P_h = \lim_{x \rightarrow 0} \left( 2R \frac{\sin \pi x}{x} \right) = \lim_{x \rightarrow 0} \left( 2\pi R \frac{\cos \pi x}{1} \right) = 2\pi R \quad (1.4.7)</math>
+</div>
+<div data-bbox="165 890 743 907" data-label="Text">
+<p>Hence, <math>E_h</math> goes to zero as <math>n \rightarrow \infty</math>. This completes the proof of convergence.</p>
+</div>

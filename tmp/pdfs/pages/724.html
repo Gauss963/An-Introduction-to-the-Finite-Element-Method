@@ -1,0 +1,199 @@
+<div data-bbox="114 50 500 68" data-label="Page-Header">718 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="140 105 420 123" data-label="Text">
+<p>The exact solution of this problem is</p>
+</div>
+<div data-bbox="437 137 842 153" data-label="Equation-Block">
+<math display="block">u = \ln(1 + x) \quad (14.2.28)</math>
+</div>
+<div data-bbox="140 164 780 183" data-label="Text">
+<p>We wish to solve the problem using various weighted residual finite element models.</p>
+</div>
+<div data-bbox="140 183 846 217" data-label="Text">
+<p>Consider a two-element discretization of the problem. There are three nodes and six degrees of freedom. The known degrees of freedom for the weighted residual models are</p>
+</div>
+<div data-bbox="417 232 842 251" data-label="Equation-Block">
+<math display="block">U_1 = 0, \quad U_6 = 0.5 \quad (14.2.29)</math>
+</div>
+<div data-bbox="140 267 846 301" data-label="Text">
+<p>whereas, in the four-element Ritz model (i.e., the weak-form finite element model) with linear elements, they are</p>
+</div>
+<div data-bbox="415 317 842 336" data-label="Equation-Block">
+<math display="block">U_1 = 0, \quad Q_3 = 1.0 \quad (14.2.30)</math>
+</div>
+<div data-bbox="138 352 846 437" data-label="Text">
+<p>For the collocation model, the two-point Gauss–Legendre quadrature points are used as the collocation points. The two- and four-element finite element solutions obtained from three weighted residual finite element models, all using the Hermite cubic polynomials, are compared with the exact solution and the solution of the weak-form finite element model in Table 14.2.2. All the models give accurate results.</p>
+</div>
+<div data-bbox="138 460 844 494" data-label="Caption">
+<p><b>Table 14.2.2</b> Comparison of weighted residual finite element solutions<sup>1</sup> with the exact solution of the problem in (14.2.27a) and (14.2.27b).</p>
+</div>
+<div data-bbox="160 500 817 867" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th><math>x</math></th>
+<th>Exact</th>
+<th>Collocation</th>
+<th>Bubnov–<br/>Galerkin</th>
+<th>Least-<br/>squares</th>
+<th>Ritz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.00</td>
+<td><math>u</math></td>
+<td>0.00000</td>
+<td>0.00000</td>
+<td>0.00000</td>
+<td>0.00000</td>
+</tr>
+<tr>
+<td><math>u'</math></td>
+<td>1.00000</td>
+<td>0.99930</td>
+<td>0.99604</td>
+<td>0.99902</td>
+<td>0.99612</td>
+</tr>
+<tr>
+<td><math>u''</math></td>
+<td>1.00000</td>
+<td>0.99967</td>
+<td>0.99930</td>
+<td>0.99993</td>
+<td>0.99930</td>
+</tr>
+<tr>
+<td>0.25</td>
+<td><math>u</math></td>
+<td>0.22314</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><math>u</math></td>
+<td>0.22314</td>
+<td>0.22326</td>
+<td>0.22313</td>
+<td>0.22315</td>
+<td>0.22313</td>
+</tr>
+<tr>
+<td><math>u'</math></td>
+<td>0.80000</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><math>u''</math></td>
+<td>0.80000</td>
+<td>0.80028</td>
+<td>0.80004</td>
+<td>0.79997</td>
+<td>0.80004</td>
+</tr>
+<tr>
+<td>0.50</td>
+<td><math>u</math></td>
+<td>0.40547</td>
+<td>0.40487</td>
+<td>0.40537</td>
+<td>0.40554</td>
+</tr>
+<tr>
+<td><math>u</math></td>
+<td>0.40547</td>
+<td>0.40562</td>
+<td>0.40546</td>
+<td>0.40547</td>
+<td>0.40546</td>
+</tr>
+<tr>
+<td><math>u'</math></td>
+<td>0.66667</td>
+<td>0.66299</td>
+<td>0.66707</td>
+<td>0.66645</td>
+<td>0.66728</td>
+</tr>
+<tr>
+<td><math>u''</math></td>
+<td>0.66667</td>
+<td>0.66646</td>
+<td>0.66673</td>
+<td>0.66665</td>
+<td>0.66674</td>
+</tr>
+<tr>
+<td>0.75</td>
+<td><math>u</math></td>
+<td>0.55962</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><math>u</math></td>
+<td>0.55962</td>
+<td>0.55975</td>
+<td>0.55961</td>
+<td>0.55962</td>
+<td>0.55961</td>
+</tr>
+<tr>
+<td><math>u'</math></td>
+<td>0.57143</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><math>u''</math></td>
+<td>0.57143</td>
+<td>0.57123</td>
+<td>0.57146</td>
+<td>0.57142</td>
+<td>0.57148</td>
+</tr>
+<tr>
+<td>1.00</td>
+<td><math>u</math></td>
+<td>0.69315</td>
+<td>0.69202</td>
+<td>0.69309</td>
+<td>0.69324</td>
+</tr>
+<tr>
+<td><math>u</math></td>
+<td>0.69315</td>
+<td>0.69325</td>
+<td>0.69314</td>
+<td>0.69315</td>
+<td>0.69315</td>
+</tr>
+<tr>
+<td><math>u'</math></td>
+<td>0.50000</td>
+<td>0.50000</td>
+<td>0.50000</td>
+<td>0.50000</td>
+<td>0.50102</td>
+</tr>
+<tr>
+<td><math>u''</math></td>
+<td>0.50000</td>
+<td>0.50000</td>
+<td>0.50000</td>
+<td>0.50000</td>
+<td>0.50010</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="160 875 820 903" data-label="Footnote">
+<p><sup>1</sup>The first and third rows for each value of <math>x</math> corresponds to two elements and the second and fourth rows to four elements.</p>
+</div>

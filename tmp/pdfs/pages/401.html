@@ -1,0 +1,64 @@
+<div data-bbox="117 59 500 76" data-label="Page-Header">390 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="307 113 683 131" data-label="Text">
+<p>(Box 7.3.11 is continued from the previous page)</p>
+</div>
+<div data-bbox="162 159 417 176" data-label="Text">
+<p>Element coefficient matrix, [ELK]:</p>
+</div>
+<div data-bbox="170 192 379 225" data-label="Equation-Block">
+<math display="block">\begin{array}{ll} 0.80000E+07 &amp; -0.80000E+07 \\ -0.80000E+07 &amp; 0.80000E+07 \end{array}</math>
+</div>
+<div data-bbox="162 241 417 258" data-label="Text">
+<p>Element coefficient matrix, [ELK]:</p>
+</div>
+<div data-bbox="170 274 379 306" data-label="Equation-Block">
+<math display="block">\begin{array}{ll} 0.40000E+07 &amp; -0.40000E+07 \\ -0.40000E+07 &amp; 0.40000E+07 \end{array}</math>
+</div>
+<div data-bbox="162 322 417 339" data-label="Text">
+<p>Element coefficient matrix, [ELK]:</p>
+</div>
+<div data-bbox="170 355 377 387" data-label="Equation-Block">
+<math display="block">\begin{array}{ll} 0.00000E+00 &amp; 0.00000E+00 \\ 0.00000E+00 &amp; 0.00000E+00 \end{array}</math>
+</div>
+<div data-bbox="162 404 482 420" data-label="Text">
+<p>SOLUTION (values of PVs) at the NODES:</p>
+</div>
+<div data-bbox="170 437 837 453" data-label="Equation-Block">
+<math display="block">\begin{array}{lllll} 0.10000E-03 &amp; 0.24000E-03 &amp; 0.00000E+00 &amp; 0.00000E+00 &amp; 0.32001E-03 \end{array}</math>
+</div>
+<div data-bbox="162 469 403 485" data-label="Text">
+<p>Forces at the constrained points:</p>
+</div>
+<div data-bbox="170 502 411 517" data-label="Equation-Block">
+<math display="block">\begin{array}{ll} 0.80001E+03 &amp; 0.95999E+03 \end{array}</math>
+</div>
+<div data-bbox="145 573 694 591" data-label="Text">
+<p>The next two examples deal with beams and frames of Chapter 5.</p>
+</div>
+<div data-bbox="138 630 563 647" data-label="Section-Header">
+<p><b>Example 7.3.7</b> (Clamped and Spring-Supported Beam)</p>
+</div>
+<div data-bbox="138 656 846 740" data-label="Text">
+<p>Consider the spring-supported cantilever beam shown in Figure 7.3.6. We solve the problem first using the Euler-Bernoulli beam element (MODEL=3, NTYPE=0, IELEM=0) and then using the Timoshenko beam element (MODEL=2, NTYPE=0 or 2, IELEM=1,2, or 3). Since the loading is discontinuous, we set ICONT=0. A minimum of two elements are required to model the problem (i.e., NEM=2).</p>
+</div>
+<div data-bbox="170 740 507 758" data-label="Text">
+<p>If we take <math>EI = 1.0E6</math> (i.e., <math>10^6 \text{ lb}\cdot\text{ft}^2</math>), then</p>
+</div>
+<div data-bbox="346 766 632 800" data-label="Equation-Block">
+<math display="block">GAK = \frac{E}{2(1+\nu)} BH \frac{5}{6} = \frac{EI}{1+\nu} \frac{5}{H^2}</math>
+</div>
+<div data-bbox="138 808 784 826" data-label="Text">
+<p>For <math>L/H = 10</math>, we have <math>H = 1.0</math> because <math>L = 10 \text{ ft}</math>. For the choice <math>\nu = 0.25</math>, we have</p>
+</div>
+<div data-bbox="375 833 605 851" data-label="Equation-Block">
+<math display="block">GAK = 4EI/H^2 = 4 \times 10^6 \text{ lb}</math>
+</div>
+<div data-bbox="138 860 240 876" data-label="Text">
+<p>Thus, we use</p>
+</div>
+<div data-bbox="288 884 689 901" data-label="Equation-Block">
+<math display="block">AX0 = 0.0, \quad AX1 = 0.0, \quad BX0(=EI) = 1.0 \times 10^6</math>
+</div>
+<div data-bbox="338 908 641 925" data-label="Equation-Block">
+<math display="block">BX1 = 0.0, \quad CX0 = 0.0, \quad CX1 = 0.0</math>
+</div>

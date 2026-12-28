@@ -1,0 +1,49 @@
+30) AN INTRODUCTION TO THE FINITE ELEMENT METHOD,
+that satisfies the boundary conditions (2.1.26) of the problem for any values of c, and cz
+because
+A
+690) =1, ()
+x
+(0) =0, (#4) =Oforf=1,2 (2.1.5)
+dx
+x1
+To make U> satisfy the differential equation (2.1.24), we must have
+dU, PU,
+Le treba 3e2(a? — 1) — 21x — 60047
++ er(x? — 2x) Fen(x* — 3x) + 1=0 (2.1.6)
+Since this expression must be zero for any value of x, the coefficients of the various powers
+of x must be zero:
+14 2e; +37 = 0
+—(6c) +32) = 0
+ey —9er = 0.
+c2=0
+‘The above relations are inconsistent; hence, there is no solution to the equations. On the
+other hand, we can require the approximate solution Uy to satisfy the differential equation
+(2.1.2a) in the weighted-integral sense,
+1
+| w(x)Rdx =0 1.7)
+0
+where R denotes the left side of the equality in (2.1.6) and is called the residual,
+dU Puy |
+fae _,¢ Un +ty
+dx de
+and w(x) is called a weight function. From (2.1.7), we obtain as many linearly independent
+equations as there are linearly independent functions for w(x). The number of linearly
+independent choices of w must be restricted to N =2 so that we have exactly the same
+number of equations as the number of unknown coefficients, c;. For example, in the present
+example, if we take w = | and w =x, we obtain
+i 1 1 1
+o- [| b+ Rex = (1+ 2cy + 3e2) + 5 (Ge) — Bea) + 5 (er — 9e2) + Ger
+fi 2 5
+' 1 1 1 1
+o= [ a Rd = 5(1 + 2€1 +3¢2) +5 (—661 ~ 3ea) + 4 (C1 — Ser) + 502
+or
+2 Sur Ba attge! ‘8
+<q t+-@Q=l, Ta+me=sz 2.4.
+ge Fe att 9 2
+which provides two linearly independent equations for ¢, and ¢ (whose solution is cy = 32
+and cy =—
+The above discussion clearly demonstrates the need for weighted-integral statements
+of the type in (2.1.7); they provide the means for obtaining as many algebraic equations
+100
+1m),

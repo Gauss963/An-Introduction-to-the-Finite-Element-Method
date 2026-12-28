@@ -1,0 +1,53 @@
+<div data-bbox="625 52 889 66" data-label="Page-Header">CHAPTER 5: BEAMS AND FRAMES 283</div>
+<div data-bbox="189 85 890 119" data-label="List-Group">
+<p>5.3 The differential equations governing axisymmetric bending of circular plates according to the shear deformation plate theory are</p>
+</div>
+<div data-bbox="493 132 890 165" data-label="Equation-Block">
+<math display="block">-\frac{1}{r} \frac{d}{dr} (rQ_r) - q = 0 \quad (1)</math>
+</div>
+<div data-bbox="395 177 890 213" data-label="Equation-Block">
+<math display="block">-\frac{1}{r} \left[ \frac{d}{dr} (rM_{rr}) - M_{\theta\theta} \right] + Q_r = 0 \quad (2)</math>
+</div>
+<div data-bbox="222 227 272 241" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="338 250 723 284" data-label="Equation-Block">
+<math display="block">M_{rr} = D \left( \frac{d\Psi}{dr} + v \frac{\Psi}{r} \right), \quad M_{\theta\theta} = D \left( v \frac{d\Psi}{dr} + \frac{\Psi}{r} \right)</math>
+</div>
+<div data-bbox="346 290 552 325" data-label="Equation-Block">
+<math display="block">Q_r = K_s G H \left( \Psi + \frac{dw}{dr} \right)</math>
+</div>
+<div data-bbox="222 335 890 385" data-label="Text">
+<p>where <math>D = EH^3/[12(1-v^2)]</math> and <math>H</math> is the plate thickness. Develop (a) the weak form of the equations over an element and (b) the finite element model of the equations.</p>
+</div>
+<div data-bbox="189 389 890 455" data-label="List-Group">
+<p>5.4 Consider the fourth-order equation (5.2.1) and its weak form (5.2.4). Suppose that a two-node element is employed, with <i>three</i> primary variables at each node: <math>w</math>, <math>\theta</math>, and <math>\kappa</math>, where <math>\theta = dw/dx</math> and <math>\kappa = d^2w/dx^2</math>. Show that the associated Hermite interpolation functions are given by</p>
+</div>
+<div data-bbox="259 469 800 506" data-label="Equation-Block">
+<math display="block">\phi_1 = 1 - 10 \frac{\bar{x}^3}{h^3} + 15 \frac{\bar{x}^4}{h^4} - 6 \frac{\bar{x}^5}{h^5}, \quad \phi_2 = \bar{x} \left( 1 - 6 \frac{\bar{x}^2}{h^2} + 8 \frac{\bar{x}^3}{h^3} - 3 \frac{\bar{x}^4}{h^4} \right)</math>
+</div>
+<div data-bbox="259 519 750 557" data-label="Equation-Block">
+<math display="block">\phi_3 = \frac{\bar{x}^2}{2} \left( 1 - 3 \frac{\bar{x}}{h} + 3 \frac{\bar{x}^2}{h^2} - \frac{\bar{x}^3}{h^3} \right), \quad \phi_4 = 10 \frac{\bar{x}^3}{h^3} - 15 \frac{\bar{x}^4}{h^4} + 6 \frac{\bar{x}^5}{h^5}</math>
+</div>
+<div data-bbox="259 569 756 607" data-label="Equation-Block">
+<math display="block">\phi_5 = -\bar{x} \left( 4 \frac{\bar{x}^2}{h^2} - 7 \frac{\bar{x}^3}{h^3} + 3 \frac{\bar{x}^4}{h^4} \right), \quad \phi_6 = \frac{\bar{x}^2}{2} \left( \frac{\bar{x}}{h} - 2 \frac{\bar{x}^2}{h^2} + \frac{\bar{x}^3}{h^3} \right)</math>
+</div>
+<div data-bbox="222 620 673 637" data-label="Text">
+<p>where <math>\bar{x}</math> is the element coordinate with the origin at node 1.</p>
+</div>
+<div data-bbox="189 640 889 705" data-label="List-Group">
+<p>5.5 Consider the weak form (5.2.4) of the EBE. Use a three-node element with two degrees of freedom (<math>w, \theta</math>), where <math>\theta \equiv -dw/dx</math>. Derive the Hermite interpolation functions for the element. Compute the element stiffness matrix and force vector. <i>Partial answer:</i></p>
+</div>
+<div data-bbox="375 713 685 748" data-label="Equation-Block">
+<math display="block">\phi_1 = 1 - 23 \frac{\bar{x}^2}{h^2} + 66 \frac{\bar{x}^3}{h^3} - 68 \frac{\bar{x}^4}{h^4} + 24 \frac{\bar{x}^5}{h^5}</math>
+</div>
+<div data-bbox="186 756 887 789" data-label="List-Group">
+<p>5.6–5.20 Use the minimum number of Euler–Bernoulli beam finite elements to analyze the beam problems shown in Figs. P5.6–P5.20. In particular, give:</p>
+</div>
+<div data-bbox="261 799 887 904" data-label="List-Group">
+<ol type="a">
+<li>The assembled stiffness matrix and force vector.</li>
+<li>The specified global displacements and forces, and the equilibrium conditions.</li>
+<li>The condensed matrix equations for the primary unknowns (i.e., generalized forces) separately. Exploit symmetries, if any, in analyzing the problems. The positive convention used for the generalized displacements and forces is the same as that given in Fig. 5.2.2.</li>
+</ol>
+</div>

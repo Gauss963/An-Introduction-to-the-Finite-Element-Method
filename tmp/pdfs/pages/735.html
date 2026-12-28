@@ -1,0 +1,39 @@
+<div data-bbox="547 38 887 52" data-label="Page-Header">
+    CHAPTER 14: PRELUDE TO ADVANCED TOPICS <b>729</b>
+</div>
+<div data-bbox="128 72 392 90" data-label="Section-Header">
+<i>Strain-Displacement Relations</i>
+</div>
+<div data-bbox="241 96 887 183" data-label="Equation-Block">
+<math display="block">\begin{aligned} \varepsilon_{xx} &amp;= \frac{\partial u_x}{\partial x}, \quad \varepsilon_{yy} = \frac{\partial u_y}{\partial y}, \quad \varepsilon_{zz} = \frac{\partial u_z}{\partial z} \\ 2\varepsilon_{xy} &amp;= \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x}, \quad 2\varepsilon_{xz} = \frac{\partial u_x}{\partial z} + \frac{\partial u_z}{\partial x}, \quad 2\varepsilon_{yz} = \frac{\partial u_y}{\partial z} + \frac{\partial u_z}{\partial y} \end{aligned} \quad (14.3.16a)</math>
+</div>
+<div data-bbox="128 187 153 201" data-label="Text">
+    or
+</div>
+<div data-bbox="161 206 887 353" data-label="Equation-Block">
+<math display="block">\varepsilon = \mathbf{Du}, \quad \varepsilon = \begin{pmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ \varepsilon_{zz} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{yz} \\ 2\varepsilon_{xy} \end{pmatrix}, \quad \mathbf{D}^T = \begin{bmatrix} \partial/\partial x &amp; 0 &amp; 0 &amp; \partial/\partial z &amp; 0 &amp; \partial/\partial y \\ 0 &amp; \partial/\partial y &amp; 0 &amp; 0 &amp; \partial/\partial z &amp; \partial/\partial x \\ 0 &amp; 0 &amp; \partial/\partial z &amp; \partial/\partial x &amp; \partial/\partial y &amp; 0 \end{bmatrix} \quad (14.3.16b)</math>
+</div>
+<div data-bbox="128 370 306 388" data-label="Section-Header">
+<i>Equations of Motion</i>
+</div>
+<div data-bbox="349 393 887 527" data-label="Equation-Block">
+<math display="block">\begin{aligned} \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z} + f_x &amp;= \rho \frac{\partial u_x}{\partial t^2} \\ \frac{\partial \sigma_{xy}}{\partial x} + \frac{\partial \sigma_{yy}}{\partial y} + \frac{\partial \sigma_{yz}}{\partial z} + f_y &amp;= \rho \frac{\partial u_y}{\partial t^2} \\ \frac{\partial \sigma_{xz}}{\partial x} + \frac{\partial \sigma_{yz}}{\partial y} + \frac{\partial \sigma_{zz}}{\partial z} + f_z &amp;= \rho \frac{\partial u_z}{\partial t^2} \end{aligned} \quad (14.3.17a)</math>
+</div>
+<div data-bbox="128 532 153 547" data-label="Text">
+    or
+</div>
+<div data-bbox="441 556 887 576" data-label="Equation-Block">
+<math display="block">\mathbf{D}^T \sigma + \mathbf{f} = \rho \ddot{\mathbf{u}} \quad (14.3.17b)</math>
+</div>
+<div data-bbox="128 585 887 623" data-label="Text">
+<p>where <math>f_x</math>, <math>f_y</math>, and <math>f_z</math> denote the components of the body force vector (measured per unit volume) along the <math>x</math>, <math>y</math>, and <math>z</math> directions, respectively, <math>\rho</math> is the density of the material, and</p>
+</div>
+<div data-bbox="332 629 887 764" data-label="Equation-Block">
+<math display="block">\sigma = \begin{pmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \sigma_{xy} \\ \sigma_{xz} \\ \sigma_{yz} \end{pmatrix}, \quad \mathbf{f} = \begin{pmatrix} f_x \\ f_y \\ f_z \end{pmatrix}, \quad \mathbf{u} = \begin{pmatrix} u_x \\ u_y \\ u_z \end{pmatrix} \quad (14.3.17c)</math>
+</div>
+<div data-bbox="128 780 467 798" data-label="Section-Header">
+<i>Stress-Strain (or Constitutive) Relations</i>
+</div>
+<div data-bbox="225 804 887 940" data-label="Equation-Block">
+<math display="block">\begin{pmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \sigma_{xz} \\ \sigma_{yz} \\ \sigma_{xy} \end{pmatrix} = \begin{bmatrix} c_{11} &amp; c_{12} &amp; c_{13} &amp; 0 &amp; 0 &amp; 0 \\ c_{12} &amp; c_{22} &amp; c_{23} &amp; 0 &amp; 0 &amp; 0 \\ c_{13} &amp; c_{23} &amp; c_{33} &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; c_{44} &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; c_{55} &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; c_{66} \end{bmatrix} \quad \text{or } \sigma = \mathbf{C}\varepsilon \quad (14.3.18)</math>
+</div>

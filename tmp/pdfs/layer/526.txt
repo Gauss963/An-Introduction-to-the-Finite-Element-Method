@@ -1,0 +1,26 @@
+516
+AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+8.40 Consider the steady confined flow through the foundation soil of a dam (see Fig. P8.40), Assum:
+ing that the soil is isotropic (k, = k,), formulate the problem for finite element analysis (identify
+the specified primary and secondary variables and their contribution to the nodes), In particular,
+write the finite element equations at nodes 8 and 11, Write the finite element equations for the
+horizontal velocity component in Sth and 10th elements.
+24m
+Structure
+“impermeable
+P= Oy
+76
+S7
+38
+ee
+Impermeable, 2¢ = 9
+an
+Figure P8.40
+8.41 Formulate the problem of the flow about an elliptical cylinder using the (a) stream function and
+(b) velocity potential. The geometry and boundary conditions are shown in Fig. P8.41.
+Fixed wall (no flow)
+t= 1 ug=1
+b=4em
+i. a=8cem
+Fixed wall (no flow)
+Figure P8.41

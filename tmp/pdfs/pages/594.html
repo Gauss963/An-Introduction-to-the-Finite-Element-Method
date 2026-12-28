@@ -1,0 +1,46 @@
+<div data-bbox="131 51 514 68" data-label="Page-Header">
+    586 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="131 87 207 103" data-label="Text">
+<p>We have</p>
+</div>
+<div data-bbox="231 108 886 195" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_e} \left[ 2\mu \frac{\partial \delta v_x}{\partial x} \frac{\partial v_x}{\partial x} + \mu \frac{\partial \delta v_x}{\partial y} \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) - \delta v_x f_x \right] dx dy \\ - \oint_{\Gamma_e} \delta v_x t_x ds + \int_{\Omega_e} \gamma_e \frac{\partial \delta v_x}{\partial x} \left( \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} \right) dx dy \quad (10.4.16)</math>
+</div>
+<div data-bbox="231 199 886 288" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_e} \left[ 2\mu \frac{\partial \delta v_y}{\partial y} \frac{\partial v_y}{\partial y} + \mu \frac{\partial \delta v_y}{\partial x} \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) - \delta v_y f_y \right] dx dy \\ - \oint_{\Gamma_e} \delta v_y t_y ds + \int_{\Omega_e} \gamma_e \frac{\partial \delta v_y}{\partial y} \left( \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} \right) dx dy \quad (10.4.17)</math>
+</div>
+<div data-bbox="127 292 282 309" data-label="Text">
+<p>or, in vector form,</p>
+</div>
+<div data-bbox="434 321 884 341" data-label="Equation-Block">
+<math display="block">B_p(\mathbf{w}, \mathbf{v}) = l(\mathbf{w}) \quad (10.4.18)</math>
+</div>
+<div data-bbox="127 347 394 367" data-label="Text">
+<p>where <math>(w_1 = \delta v_x</math> and <math>w_2 = \delta v_y)</math></p>
+</div>
+<div data-bbox="304 374 884 459" data-label="Equation-Block">
+<math display="block">B_p(\mathbf{w}, \mathbf{v}) = B_v(\mathbf{w}, \mathbf{v}) + \int_{\Omega_e} \gamma_e (\mathbf{D}_1^T \mathbf{w})^T \mathbf{D}_1^T \mathbf{v} dx \quad (10.4.19)</math>
+<math display="block">l(\mathbf{w}) = \int_{\Omega_e} \mathbf{w}^T \mathbf{f} dx dy + \oint_{\Gamma_e} \mathbf{w}^T \mathbf{t} ds</math>
+</div>
+<div data-bbox="123 463 882 520" data-label="Text">
+<p>and <math>B_v(\cdot, \cdot)</math> and <math>\mathbf{D}_1</math> are defined in Eqs. (10.3.10a) and (10.3.10b). We note that the pressure does not appear explicitly in the weak forms (10.4.16) and (10.4.17), although it is a part of the boundary stresses [see Eq. (10.4.12), <math>\lambda = -P</math>].</p>
+</div>
+<div data-bbox="123 519 880 554" data-label="Text">
+<p>A comparison of the weak forms in (10.4.16) and (10.4.17) with those in (10.4.9) and (10.4.10) show that</p>
+</div>
+<div data-bbox="296 566 880 605" data-label="Equation-Block">
+<math display="block">\lambda = \gamma_e \left( \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} \right) = -P \quad \text{or} \quad P = -\gamma_e \mathbf{D}_1^T \mathbf{v} \quad (10.4.20)</math>
+</div>
+<div data-bbox="121 615 880 654" data-label="Text">
+<p>where <math>\mathbf{v} = \mathbf{v}(\gamma_e)</math> is the solution of Eqs. (10.4.16) and (10.4.17). Thus, an approximation for the pressure can be postcomputed using (10.4.20).</p>
+</div>
+<div data-bbox="121 652 880 705" data-label="Text">
+<p>The time derivative terms can be added to equations (10.4.9)–(10.4.11) as well as to (10.4.16) and (10.4.17) without affecting the above discussion. For the penalty model, we have</p>
+</div>
+<div data-bbox="193 710 877 829" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_e} \left[ \rho \delta v_x \frac{\partial v_x}{\partial t} + 2\mu \frac{\partial \delta v_x}{\partial x} \frac{\partial v_x}{\partial x} + \mu \frac{\partial \delta v_x}{\partial y} \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) \right. \\ \left. + \gamma_e \frac{\partial \delta v_x}{\partial x} \left( \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} \right) \right] dx dy - \int_{\Omega_e} \delta v_x f_x dx dy - \oint_{\Gamma_e} \delta v_x t_x ds \quad (10.4.21)</math>
+</div>
+<div data-bbox="193 827 877 945" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_e} \left[ \rho \delta v_y \frac{\partial v_y}{\partial t} + 2\mu \frac{\partial \delta v_y}{\partial y} \frac{\partial v_y}{\partial y} + \mu \frac{\partial \delta v_y}{\partial x} \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) \right. \\ \left. + \gamma_e \frac{\partial \delta v_y}{\partial y} \left( \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} \right) \right] dx dy - \int_{\Omega_e} f_y \delta v_y dx dy - \oint_{\Gamma_e} \delta v_y t_y ds \quad (10.4.22)</math>
+</div>

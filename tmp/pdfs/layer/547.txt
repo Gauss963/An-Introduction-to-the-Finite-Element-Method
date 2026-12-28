@@ -1,0 +1,43 @@
+538 aN INTRODIICTION TO THE FINITE ELEMENT METHOD,
+form
+WE m= — CU —MAd+é +n) (9.2.29)
+where ¢ is a constant that should be determined so as to yield yj (—1, —1) = 1. We obtain
+¢ =~}, and therefore
+1
+wig, nse —E\L—m+é+n) (9.2.29b)
+We can construct other interpolation functions in a similar manner. We have
+1 2
+70-9)
+\
+w= -7d--M+se+m. Wa
+1 i 2
+Ws = 70 +Hd—mM(-1+§—-m), Wa= 5-8-7)
+: (9.2.30)
+Ws = 5(1+8)0 - 9), Wo =~ 1 + -1—& +0)
+1 2 1
+vr = 51-8" +), We= G+ +MC1 +E +0)
+Note that all the y; for the eight-node element have the form
+Wi =e Heng teant caéy + es&? + con? + 787 + egy? (9.2.31a)
+The derivatives of yy; with respect to € and 7 are of the form,
+a
+Me = er +.e4n + 2esk + 2e7&H + egy?
+é
+nk (9.2.31b)
+4 = 3 +. ¢4§ + eon + 78? + 2csén
+Plots of y; and yp (the node numbers correspond to those in Fig. 9.2.8) for the eight-node
+serendipity element are shown in Fig. 9.2.9. It should be noted that y2 of the nine-node
+element is zero at the element center, whereas > of the eight-node element is nonzero there.
+The interpolation functions yy; for the twelye-node element are of the form
+whi = terms of the form in (9.2.31a) + coé* + cron? + egy + even? (9.2.32)
+‘The interpolation functions for the cubic serendipity element, which has 12 nodes, are
+1 24 72 9 2
+=—(I- —n)[-10 + 9(&? +n? y= (1— -F 70 -
+Wi = 35S) —mI-1049E +), We 3g 6l — md — 8°91 — 38)
+9
+a= 350 —m ~&)(1 +38),
+1 1,
+Ya = yl FEMI — a 10 + 9g?
+Big e d=) -3 a2 eA - 9) -3
+bs= 35 &) 7) —3n), Wo= 35 +8) —9°)(1 — 3)
+9 2 9 +
+Wa ag! — E19) +3n), Ue= a +80 — W)C +3n)

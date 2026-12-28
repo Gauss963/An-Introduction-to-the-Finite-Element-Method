@@ -1,0 +1,23 @@
+518 aN INTRODUCTION TO THE FINITE ELEMENT METHOD
+8.44 Repeat Problem 8.43 for an elliptical section member (see Fig. P8.44). Use a=1 and
+b=15.
+By symmetry, a quadrant can be
+used as the computational domain
+a=1,6=1.5, 2G0= 10
+Figure P8.44
+8.45 Repeat Problem 8.43 for the case in which Q is an equilateral triangle (see Fig. P8.45). The
+exact solution is given by
+Lis hy fe “
+=~o0| tod ayy ~ bot —au— ee
+Go| be +99) = 3,07 —3ry) ze
+Take a=1 and fy) =2G0 = 10. Give the finite element equation for node 5.
+Y5= 0.595 o=¥3
+tg = 0.2667
+Xq=%5 + 0.20
+X19 =%g + 0.4a
+Figure P8.45
+8.46 Consider the torsion of a hollow square cross-sectional member. The stress function W is required
+to satisfy the Poisson equation in (8.5.60) and the following boundary conditions;
+W=0 onthe outer boundary; = =2r? on the inner boundary
+where r is the ratio of the outside dimension to the inside dimension, r = 6a/2a. Formulate the
+problem for finite element analysis using the mesh shown in Fig. P8.46.

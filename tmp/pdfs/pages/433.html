@@ -1,0 +1,23 @@
+<div data-bbox="448 43 894 58" data-label="Page-Header">CHAPTER 8: SINGLE VARIABLE PROBLEMS IN TWO DIMENSIONS 423</div>
+<div data-bbox="234 80 800 572" data-label="Image"><img/></div>
+<div data-bbox="245 585 790 603" data-label="Caption">
+<p>Figure 8.2.8 Linear rectangular element and its interpolation functions.</p>
+</div>
+<div data-bbox="142 652 198 668" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="321 670 899 756" data-label="Equation-Block">
+<math display="block">\begin{aligned}\psi_1^e &amp;= \left(1 - \frac{\bar{x}}{a}\right) \left(1 - \frac{\bar{y}}{b}\right), \quad \psi_2^e = \frac{\bar{x}}{a} \left(1 - \frac{\bar{y}}{b}\right) \\ \psi_3^e &amp;= \frac{\bar{x}}{a} \frac{\bar{y}}{b}, \quad \psi_4^e = \left(1 - \frac{\bar{x}}{a}\right) \frac{\bar{y}}{b}\end{aligned}\quad (8.2.32a)</math>
+</div>
+<div data-bbox="142 763 309 780" data-label="Text">
+<p>or, in concise form,</p>
+</div>
+<div data-bbox="310 782 899 823" data-label="Equation-Block">
+<math display="block">\psi_i^e(\bar{x}, \bar{y}) = (-1)^{i+1} \left(1 - \frac{\bar{x} + \bar{x}_i}{a}\right) \left(1 - \frac{\bar{y} + \bar{y}_i}{b}\right) \quad (8.2.32b)</math>
+</div>
+<div data-bbox="142 828 899 866" data-label="Text">
+<p>where <math>(\bar{x}_i, \bar{y}_i)</math> are the <math>(\bar{x}, \bar{y})</math> coordinates of node <math>i</math>. The interpolation functions are shown in Fig. 8.2.8(b). Once again, we have</p>
+</div>
+<div data-bbox="308 871 899 917" data-label="Equation-Block">
+<math display="block">\psi_i^e(\bar{x}_j, \bar{y}_j) = \delta_{ij} \quad (i, j = 1, \dots, 4), \quad \sum_{i=1}^4 \psi_i^e = 1 \quad (8.2.33)</math>
+</div>

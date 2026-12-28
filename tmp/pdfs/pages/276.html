@@ -1,0 +1,43 @@
+<div data-bbox="641 60 906 74" data-label="Page-Header">CHAPTER 5: BEAMS AND FRAMES 265</div>
+<div data-bbox="149 88 906 124" data-label="Text">
+<p>However, a constant state of <math>\Psi(x)</math> is not admissible because the bending energy of the element,</p>
+</div>
+<div data-bbox="432 132 906 174" data-label="Equation-Block">
+<math display="block">\int_{x_a}^{x_b} \frac{EI}{2} \left( \frac{d\Psi}{dx} \right)^2 dx \quad (5.3.11)</math>
+</div>
+<div data-bbox="148 178 907 214" data-label="Text">
+<p>would be zero. This numerical problem is known in the finite element literature as <i>shear locking</i>.</p>
+</div>
+<div data-bbox="179 215 904 237" data-label="Text">
+<p>To overcome shear locking, two alternative procedures have been used in the literature:</p>
+</div>
+<div data-bbox="147 241 904 357" data-label="List-Group">
+<ol>
+<li>1. <i>Consistent interpolation</i>. Use an approximation of <math>w</math> and <math>\Psi</math> such that <math>dw/dx</math> and <math>\Psi</math> are polynomials of the same degree (i.e., <math>m = n + 1</math>).</li>
+<li>2. <i>Reduced integration</i>. Use equal interpolation (i.e., <math>m = n</math>) for <math>w</math> and <math>\Psi</math> and evaluate the bending stiffness coefficients associated with (5.3.11) using a numerical integration rule (to be discussed in Chapter 7) consistent with the actual interpolation of <math>\Psi</math>. However, the stiffness coefficients associated with the shear energy</li>
+</ol>
+</div>
+<div data-bbox="406 366 904 409" data-label="Equation-Block">
+<math display="block">\int_{x_a}^{x_b} \frac{GAK_s}{2} \left( \frac{dw}{dx} + \Psi \right)^2 dx \quad (5.3.12)</math>
+</div>
+<div data-bbox="167 417 903 549" data-label="Text">
+<p>must be evaluated using a numerical integration rule that treats <math>\Psi</math> as if it is the same order polynomial as <math>dw/dx</math>. Thus, if <math>w</math> and <math>\Psi</math> are approximated with linear polynomials, <math>dw/dx</math> is a constant and <math>\Psi</math> is linear. In evaluating the stiffness terms coming from the shear energy (5.3.12), we must use one-point integration, as dictated by <math>dw/dx</math> and not <math>\Psi</math>. Note that one-point integration in this case is sufficient to evaluate the bending energy exactly but not the shear energy because it is quadratic in <math>\Psi</math>. Thus, it amounts to underintegrating the term. This is known as the <i>reduced integration</i> technique.</p>
+</div>
+<div data-bbox="173 555 729 577" data-label="Text">
+<p>For illustrative purposes, we take a detailed look at the expression</p>
+</div>
+<div data-bbox="227 582 814 632" data-label="Equation-Block">
+<math display="block">\frac{GAK_s}{2} \int_{x_a}^{x_b} \left( \frac{dw}{dx} + \Psi \right)^2 dx = \frac{GAK_s}{2} \left[ \left( \frac{dw}{dx} + \Psi \right)^2 \right]_{x=x_a+h_e/2} \Big|_{x=x_a+h_e/2} h_e</math>
+</div>
+<div data-bbox="140 634 899 677" data-label="Text">
+<p>where <math>x = x_a + \frac{1}{2}h_e</math> is the midpoint of the element and <math>h_e</math> is its length. Substituting (5.3.8) into this expression (with <math>m = n = 2</math>) and equating to zero for thin beams, we obtain</p>
+</div>
+<div data-bbox="268 682 896 776" data-label="Equation-Block">
+<math display="block">\begin{aligned} \frac{GAK_s h_e}{2} \left( \frac{w_2^e - w_1^e}{h_e} + S_1^e \frac{x_b - x}{h_e} + S_2^e \frac{x - x_a}{h_e} \right)^2 \Big|_{x=x_a+h_e/2} \\ = \frac{GAK_s h_e}{2} \left( \frac{w_2^e - w_1^e}{h_e} + \frac{S_1^e + S_2^e}{2} \right)^2 = 0 \end{aligned} \quad (5.3.13)</math>
+</div>
+<div data-bbox="137 780 896 838" data-label="Text">
+<p>which is a weaker requirement than (5.3.9), i.e., if (5.3.9) holds, then (5.3.13) also holds, but (5.3.13) does not imply (5.3.9). We note that (5.3.9) must hold only for problems for which the transverse shear energy (5.3.12) is negligible.</p>
+</div>
+<div data-bbox="135 836 895 930" data-label="Text">
+<p>In summary, we use either consistent interpolation (<math>m = n + 1</math>) or equal interpolation with reduced integration in the evaluation of the transverse shear stiffness coefficients in the Timoshenko beam element. We consider both forms of elements here. First, we complete the finite element model development using the general interpolations given in Eq. (5.3.8) and then discuss the specific choice of interpolations functions used for <math>w</math> and <math>\Psi</math>.</p>
+</div>

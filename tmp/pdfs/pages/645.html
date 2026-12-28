@@ -1,0 +1,37 @@
+<div data-bbox="565 39 887 53" data-label="Page-Header">CHAPTER 12. BENDING OF ELASTIC PLATES 639</div>
+<div data-bbox="129 70 887 200" data-label="Text">
+<p>The first three terms in (12.2.4) represent the virtual work done by the inertial forces in the three coordinate directions, while the remaining terms in the volume integral represent the virtual strain energy stored in the plate. The last two integrals, one defined on the midplane <math>\Omega_e</math> and the other on the boundary <math>\Gamma_e</math>, denote the virtual work done by the transversely distributed load <math>q</math>, edge bending moment <math>M_{nn}</math> and shear force <math>V_n</math> [see Fig. 12.2.1(b)]. Since <math>V_e = \Omega_e \times (-\frac{h_e}{2}, \frac{h_e}{2})</math> and the integrand is separable into functions of <math>x</math> and <math>y</math> alone and functions of <math>z</math></p>
+</div>
+<div data-bbox="400 217 887 236" data-label="Equation-Block">
+<math display="block">F(x, y, z) = g(x, y) f(z) \quad (12.2.5)</math>
+</div>
+<div data-bbox="129 251 765 270" data-label="Text">
+<p>we can carry out integration with respect to <math>z</math> (through thickness) explicitly.</p>
+</div>
+<div data-bbox="129 270 887 306" data-label="Text">
+<p>Substitution of (12.2.3) for virtual displacements and strains into (12.2.4) and integrating with respect to <math>z</math>, we obtain</p>
+</div>
+<div data-bbox="250 318 887 468" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 &amp;= \int_{\Omega_e} \left( I_0 \delta w \frac{\partial^2 w}{\partial t^2} + I_2 \frac{\partial \delta w}{\partial x} \frac{\partial^3 w}{\partial x \partial t^2} + I_2 \frac{\partial \delta w}{\partial y} \frac{\partial^3 w}{\partial y \partial t^2} \right. \\ &amp;\quad \left. - M_{xx} \frac{\partial^2 \delta w}{\partial x^2} - M_{yy} \frac{\partial^2 \delta w}{\partial y^2} - 2M_{xy} \frac{\partial^2 \delta w}{\partial x \partial y} - q \delta w \right) dx dy \\ &amp;\quad - \oint_{\Gamma_e} \left( -M_{nn} \frac{\partial \delta w}{\partial n} + V_n \delta w \right) ds \end{aligned} \quad (12.2.6)</math>
+</div>
+<div data-bbox="129 479 730 500" data-label="Text">
+<p>where <math>(M_{xx}, M_{yy}, M_{xy})</math> are the bending moments [see Fig. 12.2.1(b)],</p>
+</div>
+<div data-bbox="289 509 887 663" data-label="Equation-Block">
+<math display="block">\begin{aligned} M_{xx} &amp;= \int_{-h/2}^{h/2} \sigma_{xx} z dz = - \left( D_{11} \frac{\partial^2 w}{\partial x^2} + D_{12} \frac{\partial^2 w}{\partial y^2} \right) \\ M_{yy} &amp;= \int_{-h/2}^{h/2} \sigma_{yy} z dz = - \left( D_{12} \frac{\partial^2 w}{\partial x^2} + D_{22} \frac{\partial^2 w}{\partial y^2} \right) \\ M_{xy} &amp;= \int_{-h/2}^{h/2} \sigma_{xy} z dz = -2D_{66} \frac{\partial^2 w}{\partial x \partial y} \end{aligned} \quad (12.2.7)</math>
+</div>
+<div data-bbox="129 675 827 694" data-label="Text">
+<p><math>I_0</math> and <math>I_2</math> are the mass moments of inertia (the rotatory inertia <math>I_2</math> is neglected often)</p>
+</div>
+<div data-bbox="281 705 887 749" data-label="Equation-Block">
+<math display="block">I_0 = \int_{-h/2}^{h/2} \rho dz = \rho h, \quad I_2 = \int_{-h/2}^{h/2} \rho z^2 dz = \frac{1}{12} \rho h^3 \quad (12.2.8a)</math>
+</div>
+<div data-bbox="126 760 468 778" data-label="Text">
+<p>and <math>D_{ij}</math> are the plate material stiffnesses</p>
+</div>
+<div data-bbox="295 791 884 884" data-label="Equation-Block">
+<math display="block">\begin{aligned} D_{11} &amp;= \frac{E_1 h^3}{12(1 - \nu_{12} \nu_{21})}, &amp; D_{22} &amp;= \frac{E_2 h^3}{12(1 - \nu_{12} \nu_{21})} \\ D_{12} &amp;= \frac{\nu_{12} E_2 h^3}{12(1 - \nu_{12} \nu_{21})}, &amp; D_{66} &amp;= \frac{G_{12} h^3}{12} \end{aligned} \quad (12.2.8b)</math>
+</div>
+<div data-bbox="126 888 884 945" data-label="Text">
+<p>where the plane-stress reduced constitutive equations (11.2.11) are used in arriving at the expressions (12.2.7); <math>M_{nn}</math> and <math>M_{ns}</math> denote the normal and twisting moments, respectively, on an edge with unit normal vector <math>\mathbf{\hat{n}}</math>, and <math>V_n</math> is the shear force. The moment <math>M_{nn}</math> and</p>
+</div>

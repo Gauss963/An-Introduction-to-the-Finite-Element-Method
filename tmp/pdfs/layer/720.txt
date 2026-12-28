@@ -1,0 +1,64 @@
+714 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+and zero outside it
+(14.2.8)
+for +E Qh
+xg QE
+0 for
+{0
+w(x) =
+eo
+The weight function in this case is w
+We obtain
+(14.2.9)
+fdx
+I.
+“
+i
+as,
+€
+4
+©
+i
+dy
+dx
+I,
+ui
+dx) +e
+y=aldye
+AW
+Least-Squares Model.
+we have
+Consequently,
+(14.2.10a)
+dx
++)
+ra
+i
+d
+(« dx
+[ (G+)
+¢
+oe
+(14.2. 10b)
+fdx
+)
+€
+i
++ ey;
+Wi
+dx
+( d
+a
+squares method gives a symmetric coefficient matrix. This is a strong
+ia
+My
+e
+i
+point (in addition to the fact that it actually minimizes the error R,) of the least-squares
+Note that only the least-
+method over other methods.
+ya
+Wy
+:
+a
+fe HY,

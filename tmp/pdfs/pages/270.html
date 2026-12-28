@@ -1,0 +1,22 @@
+<div data-bbox="641 59 904 72" data-label="Page-Header">CHAPTER 5: BEAMS AND FRAMES 259</div>
+<div data-bbox="175 106 564 125" data-label="Section-Header"><b>Example 5.2.4</b> (Beam Element with Nodal Hinge)</div>
+<div data-bbox="175 132 880 216" data-label="Text">
+<p>The last example of this section deals with a beam with an internal hinge (see Fig. 5.2.13). It is not uncommon to find beams with an internal hinge about which the beam is free to rotate. Thus, at the hinge there cannot be any moment and the rotation is <i>not</i> continuous across the hinge. To account for the discontinuity in the rotation at a hinge, we must eliminate the rotation associated with the hinge.</p>
+</div>
+<div data-bbox="175 216 880 266" data-label="Text">
+<p>Consider a uniform beam element with a hinge at node 2. The element equation is given by Eq. (5.2.17) with the stiffness matrix given in (5.2.18) (with zero foundation modulus, <math>c_f = 0</math>)</p>
+</div>
+<div data-bbox="265 277 877 415" data-label="Equation-Block">
+<math display="block">\frac{2EI}{h^3} \begin{bmatrix} 6 &amp; -3h &amp; -6 &amp; \vdots &amp; -3h \\ -3h &amp; 2h^2 &amp; 3h &amp; \vdots &amp; h^2 \\ -6 &amp; 3h &amp; 6 &amp; \vdots &amp; 3h \\ \vdots &amp; \vdots &amp; \vdots &amp; \vdots &amp; \vdots \\ -3h &amp; h^2 &amp; 3h &amp; \vdots &amp; 2h^2 \end{bmatrix} \begin{bmatrix} w_1 \\ \theta_1 \\ w_2 \\ \vdots \\ \theta_2 \end{bmatrix} = \begin{bmatrix} F_1 \\ F_2 \\ F_3 \\ \vdots \\ F_4 \end{bmatrix} \quad (5.2.35)</math>
+</div>
+<div data-bbox="171 425 876 479" data-label="Text">
+<p>Since the moment at a hinge is zero, we have <math>Q_4 = 0</math> and <math>F_4 = q_4 + Q_4 = q_4</math>, which is known. This allows us to eliminate <math>\theta_2</math> (rotation at node 2) using the method discussed in Eqs. (3.2.59)–(3.2.60). Comparing Eq. (5.2.35) with Eq. (3.2.59), we have the following definitions:</p>
+</div>
+<div data-bbox="239 486 801 618" data-label="Equation-Block">
+<math display="block">\mathbf{K}^{11} = \frac{2EI}{h^3} \begin{bmatrix} 6 &amp; -3h &amp; -6 \\ -3h &amp; 2h^2 &amp; 3h \\ -6 &amp; 3h &amp; 6 \end{bmatrix}, \quad \mathbf{K}^{12} = \frac{2EI}{h^3} \begin{bmatrix} -3h \\ h^2 \\ 3h \end{bmatrix}, \quad \mathbf{K}^{21} = (\mathbf{K}^{12})^T</math>
+<math display="block">\mathbf{K}^{22} = \frac{4EI}{h}, \quad \mathbf{U}^1 = \begin{bmatrix} w_1 \\ \theta_1 \\ w_2 \end{bmatrix}, \quad \mathbf{U}^2 = \theta_2</math>
+</div>
+<div data-bbox="372 645 662 854" data-label="Image"><img/></div>
+<div data-bbox="306 869 726 889" data-label="Caption">
+<p><b>Figure 5.2.13</b> Compound beam with an internal hinge.</p>
+</div>

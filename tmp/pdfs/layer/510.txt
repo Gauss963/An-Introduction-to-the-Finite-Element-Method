@@ -1,0 +1,7 @@
+5000 aN INTRODUCTION To THE FINETE ELEMENT METHOD
+For a membrane problem, @ denotes the frequency of natural vibration. The number of
+eigenvalues of the discrete system (8.6.17) of the problem is equal to the number of unknown
+nodal values of U in the mesh.
+SS |
+SSS
+weston FC

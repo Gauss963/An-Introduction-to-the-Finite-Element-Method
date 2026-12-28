@@ -1,0 +1,38 @@
+CHAPTER 4; SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MopELS 121
+The ith algebraic equation of the system of n equations can be written as
+o=> Kijus — fe —Qi GEV Qwnys tt) (3.2.31a)
+where
+. /
+ki = wrnup= f (at cus Ws) dx
+ff
+i
+in frye dx (3.2.31b)
+Note that the imerraation armpery (3.2.18a) is used to write
+> WQS = OF (3.2.32)
+Equations (3.2.31a@) can be ect in terms of the coefficients Kj, f,and Q as
+Kiya + Kyous +o + Kitt = ST + Oi
+Kou) + Kips +o + KS = FS + Os
+(3.2.33a)
+Keys + KouS +006 + Kit
+nny
+= fr + Qn
+In matrix notation, the linear algebraic equations (3.2.33a) can be written as
+[Ku = {f°} +(Q%} or Kiue =f? + Q°
+The matrix K® is called the coefficient matrix, or stiffness matrix in structural mechan-
+ics applications. The column vector f* is the source vector, or force vector in structural
+mechanics problems. Note that Eq. (3.2.33) contains 2n unknowns: (uf, u§,.... 4%) and
+(Qi:08, vens Q®), called primary and secondary element nodal degrees of freedom; hence,
+it cannot be solved without having an additional n conditions. Some of these are provided
+by the boundary conditions and the remainder by “balance” or equilibrium of the secondary
+variables Q¢ at nodes common to several elements. This balance can be implemented by
+putting the elements together (i.c., assembling the element equations). Upon assembly and
+imposition of boundary conditions, we shall obtain exactly the same number of algebraic
+equations as the number of unknown primary and secondary degrees of freedom. The ideas
+underlying the assembly procedure are discussed in the next section.
+The coefficient matrix [K“], which is symmetric, and source vector { f*} can be evaluated
+for a given element and data (a, c, and f). For elementwise-constant values of a,c, and f
+(say, ae, Ce, and f.) the coefficients Ké and ff can easily be evaluated for a typical element,
+as discussed next.
+Linear Element. For a mesh of linear elements, the element , is located between the
+global nodes x, =x, and x, = Xe 4) [see Fig. 3.2.2(b)]. Hence,
+eft dwg dys ° ._ pe .

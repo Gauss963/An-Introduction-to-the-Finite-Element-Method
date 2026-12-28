@@ -1,0 +1,39 @@
+244 aninrropuction To THE FINITE ELEMENT METHOD
+In general, the equilibrium of the generalized forces at a node between two connecting
+elements &, and Q requires that
+Q% + OF = applied external point force
+F (5.2.22)
+Q{, + Q3 = applied external bending moment
+If'no external applied forces are given, the sum should be equated to zero. In equating the
+sums to the applied generalized forces (i.¢., force or moment), the sign convention for the
+element force degrees of freedom [see Fig. 5.2.2(c)| should be followed. Forces are taken as
+positive when they act in the direction of positive z-axis, and moments are taken as positive
+when they follow the right-hand screw rule (i.e., when the thumb is along the positive y-axis,
+the four fingers show the direction of the moment). With respect to the coordinate system
+used in Figs. 5.2.1 and 5.2.2, forces acting downward are positive and counterclockwise
+moments are positive.
+To impose the equilibrium of forces in (5.2.22), it is necessary to add the third and
+fourth equations (corresponding to the second node) of element ° to the first and second
+equations (corresponding to the first node) of element Q/ . Consequently, the global stiffness
+parameters K33, K34, K43, and K4, associated with global node 2 are the superposition of
+the element stiffnesses:
+Ky=KytKi, Ku=KU+K), Ka=K+K3, Ka= Ki, + 82,
+(5.2.23)
+In general, the assembled stiffness matrix and force vector for beam elements connected in
+series have the forms given in Eqs. (5.2.24a) and (5.2.24b):
+Global node 1 Global node 2 Global node 3
+Ki, Ki Ki, Ki,
+Kh Kh Kh Ki, iD
+IKI=) Ki Kh K+ Ki, KL+KR 2 KR }2 (5.0.24a)
+Kh Ki Kip + Ki Ky +Kh KR, K},
+Ki Ky Ky KY |3
+Ki, Ko Ki Ki
+4 Q}
+a Oy
+ee he
+B+ 0,+Q;
+(Fy=t 4 idee: ‘ (5.2.24)
+Wa Q,+ O;
+2 2
+% H
+4 Qo

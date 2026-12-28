@@ -1,0 +1,61 @@
+<div data-bbox="96 72 480 88" data-label="Page-Header">296 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="96 108 852 162" data-label="Text">
+<p>for <math>\lambda</math> and <math>U(x)</math>. Here <math>a</math>, <math>c</math>, and <math>c_0</math> are known quantities that depend on the physical problem (i.e., data), <math>\lambda</math> is the eigenvalue, and <math>U</math> is the eigenfunction. Special cases of Eq. (6.1.21) are given below.</p>
+</div>
+<div data-bbox="273 172 853 189" data-label="Equation-Block">
+<math display="block">\text{Heat transfer: } a = kA, \quad c = P\beta, \quad c_0 = \rho cA \quad (6.1.22)</math>
+</div>
+<div data-bbox="344 198 853 215" data-label="Equation-Block">
+<math display="block">\text{Bars: } a = EA, \quad c = 0, \quad c_0 = \rho A \quad (6.1.23)</math>
+</div>
+<div data-bbox="127 226 830 243" data-label="Text">
+<p>Over a typical element <math>\Omega_e</math>, we seek a finite element approximation of <math>U</math> in the form</p>
+</div>
+<div data-bbox="378 246 853 290" data-label="Equation-Block">
+<math display="block">U_h^e(x) = \sum_{j=1}^n u_j^e \psi_j^e(x) \quad (6.1.24)</math>
+</div>
+<div data-bbox="96 293 341 310" data-label="Text">
+<p>The weak form of (6.1.21) is</p>
+</div>
+<div data-bbox="137 314 853 355" data-label="Equation-Block">
+<math display="block">0 = \int_{x_a}^{x_b} \left( a \frac{dw}{dx} \frac{dU}{dx} + cwU(x) - \lambda c_0 wU \right) dx - Q_1^e w(x_a) - Q_n^e w(x_b) \quad (6.1.25)</math>
+</div>
+<div data-bbox="96 360 853 398" data-label="Text">
+<p>where <math>w</math> is the weight function, and <math>Q_1^e</math> and <math>Q_n^e</math> are the secondary variables at node 1 and node <math>n</math>, respectively (assume that <math>Q_1^e = 0</math> when <math>i \neq 1</math> and <math>i \neq n</math>)</p>
+</div>
+<div data-bbox="309 403 853 446" data-label="Equation-Block">
+<math display="block">Q_1^e = - \left[ a \frac{dU}{dx} \right]_{x_a}, \quad Q_n^e = \left[ a \frac{dU}{dx} \right]_{x_b} \quad (6.1.26)</math>
+</div>
+<div data-bbox="96 451 853 487" data-label="Text">
+<p>Substitution of the finite element approximation into the weak form gives the finite element model of the eigenvalue equation (6.1.21):</p>
+</div>
+<div data-bbox="344 496 853 514" data-label="Equation-Block">
+<math display="block">[K^e]\{u^e\} - \lambda[M^e]\{u^e\} = \{Q^e\} \quad (6.1.27a)</math>
+</div>
+<div data-bbox="96 524 153 540" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="121 544 853 586" data-label="Equation-Block">
+<math display="block">K_{ij}^e = \int_{x_a}^{x_b} \left[ a(x) \frac{d\psi_i^e}{dx} \frac{d\psi_j^e}{dx} + c(x) \psi_i^e \psi_j^e \right] dx, \quad M_{ij}^e = \int_{x_a}^{x_b} c_0(x) \psi_i^e \psi_j^e dx \quad (6.1.27b)</math>
+</div>
+<div data-bbox="96 591 853 626" data-label="Text">
+<p>Equation (6.1.27a) contains the finite element models of the eigenvalue equations (6.1.6) and (6.1.16) as special cases.</p>
+</div>
+<div data-bbox="96 627 853 736" data-label="Text">
+<p>The assembly of element equations and imposition of boundary conditions on the assembled equations remain the same as in static problems of Chapter 3. However, the solution of the condensed equations for the unknown primary nodal variables is reduced to an algebraic eigenvalue problem in which the determinant of the coefficient matrix is set to zero to determine the values of <math>\lambda</math> and subsequently the nodal values of the eigenfunction <math>U(x)</math>. These ideas are illustrated through examples.</p>
+</div>
+<div data-bbox="121 772 240 787" data-label="Section-Header">
+<h3>Example 6.1.1</h3>
+</div>
+<div data-bbox="121 798 827 831" data-label="Text">
+<p>Consider a plane wall, initially at a uniform temperature <math>T_0</math>, which has both surfaces suddenly exposed to a fluid at temperature <math>T_\infty</math>. The governing differential equation is (for constant data)</p>
+</div>
+<div data-bbox="407 840 827 874" data-label="Equation-Block">
+<math display="block">k \frac{\partial^2 T}{\partial x^2} = \rho c_0 \frac{\partial T}{\partial t} \quad (6.1.28a)</math>
+</div>
+<div data-bbox="121 882 322 896" data-label="Text">
+<p>and the initial condition is</p>
+</div>
+<div data-bbox="423 909 827 926" data-label="Equation-Block">
+<math display="block">T(x, 0) = T_0 \quad (6.1.28b)</math>
+</div>

@@ -1,0 +1,29 @@
+<div data-bbox="559 43 879 57" data-label="Page-Header">CHAPTER 12: BENDING OF ELASTIC PLATES 645</div>
+<div data-bbox="240 77 761 257" data-label="Image"><img/></div>
+<div data-bbox="200 271 802 290" data-label="Caption">
+<p>Figure 12.2.3 A conforming triangular element with three degrees of freedom.</p>
+</div>
+<div data-bbox="121 326 879 401" data-label="Text">
+<p>where (<math>i = 1, 2, 3</math>) and (<math>\xi, \eta</math>) are the local coordinates, as shown in the Fig. 12.2.3. The thirty coefficients are reduced to nine, three (<math>w, \partial w/\partial x, \partial w/\partial y</math>) at each vertex of the triangle, by equating the variables from the vertices of each subtriangle at the common points and normal slope between the midside points of the subtriangles.</p>
+</div>
+<div data-bbox="121 437 326 455" data-label="Section-Header">
+<h3>Rectangular Elements</h3>
+</div>
+<div data-bbox="121 465 879 593" data-label="Text">
+<p>A nonconforming rectangular element with 12 degrees of freedom [see Eq. (12.2.24)] with <math>w, \partial w/\partial x</math>, and <math>\partial w/\partial y</math> as the nodal variables [see Fig. 12.2.4(a)] is based on the work of Melosh (1963) and Zienkiewicz and Cheung (1964). The normal slope varies cubically along an edge whereas there are only two values of <math>\partial w/\partial n</math> available on the edge. Therefore, the cubic polynomial for the normal derivative of <math>w</math> is not the same on the edge common to two elements. The interpolation functions for this element can be expressed compactly as</p>
+</div>
+<div data-bbox="277 598 879 642" data-label="Equation-Block">
+<math display="block">\begin{aligned} \varphi_i^e &amp;= g_{i1} \quad (i = 1, 4, 7, 10); \quad \varphi_i^e = g_{i2} \quad (i = 2, 5, 8, 11) \\ \varphi_i^e &amp;= g_{i3} \quad (i = 3, 6, 9, 12) \end{aligned} \quad (12.2.28a)</math>
+</div>
+<div data-bbox="121 647 178 664" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="262 672 879 811" data-label="Equation-Block">
+<math display="block">\begin{aligned} g_{i1} &amp;= \frac{1}{8}(1 + \xi_0)(1 + \eta_0)(2 + \xi_0 + \eta_0 - \xi^2 - \eta^2) \\ g_{i2} &amp;= \frac{1}{8}\xi_i(\xi_0 - 1)(1 + \eta_0)(1 + \xi_0)^2 \\ g_{i3} &amp;= \frac{1}{8}\eta_i(\eta_0 - 1)(1 + \xi_0)(1 + \eta_0)^2 \\ \xi &amp;= (x - x_c)/a, \quad \eta = (y - y_c)/b, \quad \xi_0 = \xi \xi_i, \quad \eta_0 = \eta \eta_i \end{aligned} \quad (12.2.28b)</math>
+</div>
+<div data-bbox="119 819 879 857" data-label="Text">
+<p><math>2a</math> and <math>2b</math> are the sides of the rectangle, and <math>(x_c, y_c)</math> are the global coordinates of the center of the rectangle. We denote this element as the CPT(N) element.</p>
+</div>
+<div data-bbox="119 856 879 932" data-label="Text">
+<p>A conforming rectangular element with <math>w, \partial w/\partial x, \partial w/\partial y</math>, and <math>\partial^2 w/\partial x \partial y</math> as the nodal variables (a total of 16 degrees of freedom) was developed by Bogner, Fox, and Schmidt (1965). The interpolation functions (obtained from the tensor products of the one-dimensional Hermite cubic polynomials) for this element [see Fig. 12.2.4(b) and Table 9.2.1]</p>
+</div>

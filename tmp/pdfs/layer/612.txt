@@ -1,0 +1,29 @@
+604 AN INTRODUCTION TO THE FINITE ELEMENT METHOD,
+Fixed wall
+Uniform flow
+2
+L
+fp * Line of symmetry
+= =20
+Figure P10,7
+10.8. Consider the flow of a viscous incompressible fluid in a square cavity (Fig, P10.8). The
+flow is induced by the movement of the top wall (or lid) with a velocity ¥, = sin zx. For
+a 5 x 4 mesh of linear elements, give the primary and secondary degrees of freedom,
+S
+in.
+Fixed wall
+b,=sinmx, vy=0
+2 H Line of symmetry '
+2 ~~ - 8 in. mt
+2 b------------- ' ‘
+@ ' \
+H H
+i '
+i i
+i i
+iy i
+Figure P10.8 Figure P10.9
+10.9. Consider the flow of a viscous incompressible fluid in a 90° plane tee. Using the symmetry
+and the mesh shown in Fig. P10.9. Write the specified primary and secondary variables
+for the computational domain.
+10.10. Repeat Problem 10.9 for the geometry shown in Fig. P10.10,

@@ -1,0 +1,50 @@
+<div data-bbox="440 39 875 54" data-label="Page-Header">CHAPTER 13: COMPUTER IMPLEMENTATION OF 2-D PROBLEMS <b>671</b></div>
+<div data-bbox="120 74 876 108" data-label="Text">
+<p><b>Box 13.3.1</b> Fortran statements for the calculation of the Jacobian matrix and local and global derivatives of shape functions.</p>
+</div>
+<div data-bbox="296 111 781 175" data-label="Text">
+<p>Given the interpolation functions (SF) and their derivatives with respect to the natural coordinates (array DSF), the Jacobian matrix (GJ), its determinant (DET) and inverse (matrix GJINV), and global derivative of the shape functions (array GDSF) can be computed as follows:</p>
+</div>
+<div data-bbox="298 190 700 452" data-label="Text">
+<pre>
+DO 40 I = 1, 2
+DO 40 J = 1, 2
+GJ(I, J) = 0.0
+DO 40 K = 1, NPE
+40 GJ(I, J) = GJ(I, J) + DSF(I, K)*ELXY(K, J)DET = GJ(1, 1)*GJ(2, 2) - GJ(1, 2)*GJ(2, 1)
+GJINV(1, 1) = GJ(2, 2)/DET
+GJINV(2, 2) = GJ(1, 1)/DET
+GJINV(1, 2) = -GJ(1, 2)/DET
+GJINV(2, 1) = -GJ(2, 1)/DETDO 50 I = 1, 2
+DO 50 J = 1, NPE
+GDSF(I, J) = 0.0
+DO 50 K = 1, 2
+50 GDSF(I, J) = GDSF(I, J) + GJINV(I, K)*DSF(K, J)
+</pre>
+</div>
+<div data-bbox="125 491 646 515" data-label="Text">
+<p>quadrature formula (9.3.21). For example, <math>S_{ij}^{\alpha\beta}</math> of Eq. (8.2.39)</p>
+</div>
+<div data-bbox="389 524 884 564" data-label="Equation-Block">
+<math display="block">S_{ij}^{\alpha\beta} = \int_{\Omega^*} \frac{\partial \psi_i}{\partial x_\alpha} \frac{\partial \psi_j}{\partial x_\beta} dx dy \quad (13.3.1)</math>
+</div>
+<div data-bbox="125 573 703 592" data-label="Text">
+<p>where <math>x_1 = x</math> and <math>x_2 = y</math>, can be translated into Fortran statement by</p>
+</div>
+<div data-bbox="250 600 884 698" data-label="Text">
+<pre>
+S00(I, J) = S00(I, J) + SF(I) * SF(J) * CONST
+S11(I, J) = S11(I, J) + GDSF(1, I) * GDSF(1, J) * CONST
+S12(I, J) = S12(I, J) + GDSF(1, I) * GDSF(2, J) * CONST
+S22(I, J) = S22(I, J) + GDSF(2, I) * GDSF(2, J) * CONST
+</pre>
+</div>
+<div data-bbox="127 706 887 763" data-label="Text">
+<p>The summed values of <math>S00(I, J)</math>, <math>S11(I, J)</math>, and so on, over the number of Gauss points yields the numerical values of the integral coefficients in (13.3.1). The Fortran statements listed in Box 13.3.2 summarize the discussion.</p>
+</div>
+<div data-bbox="127 762 887 859" data-label="Text">
+<p>To set up the element coefficient matrices of a given problem, we make use of the element matrices defined above. As an example, consider the problem described by the Poisson equation in Eq. (8.2.1). The element coefficient matrix and the column vectors for the problem are given by Eqs. (8.2.19b). The element matrix <math>K_{ij}</math> [denoted <math>ELK(I, J)</math>] can be expressed in terms of <math>S_{ji}^{00}</math>, <math>S_{ij}^{1l}</math>, ... by</p>
+</div>
+<div data-bbox="230 863 783 909" data-label="Equation-Block">
+<math display="block">ELK(I, J) = A00 * S00(I, J) + A11 * S11(I, J) + A12 * S12(I, J) \\ + A21 * S12(J, I) + A22 * S22(I, J)</math>
+</div>

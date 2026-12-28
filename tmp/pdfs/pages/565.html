@@ -1,0 +1,39 @@
+<div data-bbox="114 69 500 86" data-label="Page-Header">
+    556 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="170 123 761 140" data-label="Text">
+<p>Evaluating the integrals in Eq. (9.3.24) using <math>2 \times 2</math> quadrature rule, we obtain</p>
+</div>
+<div data-bbox="223 147 760 454" data-label="Equation-Block">
+<math display="block">[S^{00}] = \begin{bmatrix} 2.27778 &amp; 1.25000 &amp; 0.55556 &amp; 1.00000 \\ 1.25000 &amp; 2.72222 &amp; 1.22222 &amp; 0.55556 \\ 0.55556 &amp; 1.22222 &amp; 2.16667 &amp; 0.97222 \\ 1.00000 &amp; 0.55556 &amp; 0.97222 &amp; 1.72222 \end{bmatrix} \quad (\text{exact})</math>
+<math display="block">[S^{11}] = \begin{bmatrix} 0.40995 &amp; -0.36892 &amp; -0.20479 &amp; 0.16376 \\ -0.36892 &amp; 0.34516 &amp; 0.25014 &amp; -0.22639 \\ -0.20479 &amp; 0.25014 &amp; 0.43155 &amp; -0.47690 \\ 0.16376 &amp; -0.22639 &amp; -0.47690 &amp; 0.53953 \end{bmatrix} \quad (\text{inexact})</math>
+<math display="block">[S^{22}] = \begin{bmatrix} 0.26237 &amp; 0.16389 &amp; -0.13107 &amp; -0.29520 \\ 0.16389 &amp; 0.22090 &amp; -0.23991 &amp; -0.14489 \\ -0.13107 &amp; -0.23991 &amp; 0.27619 &amp; 0.09478 \\ -0.29520 &amp; -0.14489 &amp; 0.09478 &amp; 0.34530 \end{bmatrix} \quad (\text{inexact})</math>
+<math display="block">[S^{12}] = \begin{bmatrix} 0.24731 &amp; 0.25156 &amp; -0.25297 &amp; -0.24589 \\ -0.24844 &amp; -0.25090 &amp; 0.25172 &amp; 0.24762 \\ -0.25297 &amp; -0.24828 &amp; 0.24671 &amp; 0.25454 \\ 0.25411 &amp; 0.24762 &amp; -0.24546 &amp; -0.25627 \end{bmatrix} \quad (\text{inexact})</math>
+</div>
+<div data-bbox="140 463 847 513" data-label="Text">
+<p>These matrices would have been exact if the element had its sides parallel to the coordinate system (i.e., for a rectangular element). The values are accurate enough to yield good solutions for most problems (depends on the problem).</p>
+</div>
+<div data-bbox="140 513 847 613" data-label="Text">
+<p>To see the effect of skewed elements on the accuracy of the results, we revisit the problem in Example 8.3.1. We consider the nine-element mesh shown in the figure below and investigate the effect of skewness (measured in terms of the angle <math>\alpha</math>) on the solution accuracy. The same number of Gauss points (<math>2 \times 2</math>) as in the case of a regular mesh are used. The results are summarized below (compare with the results in Table 8.3.1). The results are not very sensitive to the mesh distortion.</p>
+</div>
+<div data-bbox="345 621 636 686" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th><math>\alpha = 0^\circ</math></th>
+<th><math>\alpha = 15^\circ</math></th>
+<th><math>\alpha = 30^\circ</math></th>
+<th><math>\alpha = 45^\circ</math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.3014</td>
+<td>0.2972</td>
+<td>0.3017</td>
+<td>0.2972</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="243 710 743 937" data-label="Figure"><img/></div>

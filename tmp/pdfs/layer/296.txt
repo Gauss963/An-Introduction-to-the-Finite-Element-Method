@@ -1,0 +1,27 @@
+CHAPTER'S: BEAMS AND FRAMES 285
+LON
+[Rigid loading frame
+h= 4m, ET~ 50x 10° N-m?, k= 10° N/m,
+Fy = SKN, do = 10° Nim, d=0.5 m
+Linear elastic
+(fs spring, k
+Figure P5.14
+1000 N/m 3500
+1250 N-m
+Linear spring,
+= 107 Er (Nim)
+—sm
+EI= 20x 10" N-m?
+Figure P5.15
+1000 Ib) | 9,
+member 500 Ib/ft.
+@® ilobal node
+Pin joint Sf. Us pin
+FA L
+T= constant
+Figure P5.16 Figure P5.17
+qo = 1000 Ib,
+g(x) =a + bx?
+Fy= 1000 Ib
+ny EI = constant
+Figure P5.18 Figure P5.19

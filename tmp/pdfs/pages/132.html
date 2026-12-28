@@ -1,0 +1,41 @@
+<div data-bbox="137 67 520 87" data-label="Page-Header">120 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="135 103 788 130" data-label="Text">
+<p>where <math>x_i^{e^-}</math> and <math>x_j^{e^+}</math> denote the left and right sides, respectively, of node <math>i</math>, and</p>
+</div>
+<div data-bbox="283 141 892 232" data-label="Equation-Block">
+<math display="block">Q_1^e = \left( -a \frac{du}{dx} \right)_{x_1^e}, \quad Q_2^e = \left[ \left( a \frac{du}{dx} \right)_{x_2^e} + \left( -a \frac{du}{dx} \right)_{x_2^{e^-}} \right]</math>
+<p style="text-align: right;">(3.2.29b)</p>
+</div>
+<div data-bbox="262 230 750 282" data-label="Equation-Block">
+<math display="block">Q_{n-1}^e = \left[ \left( a \frac{du}{dx} \right)_{x_{n-1}^{e^-}} + \left( -a \frac{du}{dx} \right)_{x_{n-1}^{e^+}} \right], \quad Q_n^e = \left( a \frac{du}{dx} \right)_{x_n^e}</math>
+</div>
+<div data-bbox="131 286 890 349" data-label="Text">
+<p>Thus, <math>Q_i^e</math>, <math>i = 2, 3, \dots, n-1</math>, denotes the jump in the value of the secondary variable in going from the left to the right of the <math>i</math>th node. This value is zero if no external source is applied at the node. Thus, for an element with <math>n</math> nodes, the weak form becomes</p>
+</div>
+<div data-bbox="207 355 888 405" data-label="Equation-Block">
+<math display="block">0 = \int_{x_a}^{x_b} \left( a \frac{dw}{dx} \frac{du}{dx} + cwu \right) dx - \int_{x_a}^{x_b} w q dx - \sum_{j=1}^n w(x_j^e) Q_j^e \quad (3.2.30)</math>
+</div>
+<div data-bbox="127 412 887 467" data-label="Text">
+<p>Note that <math>Q_1^e = Q_a^e</math> and <math>Q_n^e = Q_b^e</math> represent the unknown point sources at the end nodes, and all other <math>Q_i^e</math> (<math>i = 2, 3, \dots, n-1</math>) are the specified point sources, if any, at the interior nodes.</p>
+</div>
+<div data-bbox="125 468 887 544" data-label="Text">
+<p>Next, we develop the finite element model of Eq. (3.2.1) when the <math>(n-1)</math>st-degree Lagrange polynomials are used to approximate <math>u(x)</math>. Following the Ritz procedure developed in Section 2.5.2, we substitute (3.2.28) for <math>u</math> and <math>w = \psi_1^e</math>, <math>w = \psi_2^e</math>, <math>\dots</math>, <math>w = \psi_n^e</math> into the weak form (3.2.30) to obtain <math>n</math> algebraic equations:</p>
+</div>
+<div data-bbox="137 555 867 612" data-label="Equation-Block">
+<math display="block">0 = \int_{x_a}^{x_b} \left[ a \frac{d\psi_1^e}{dx} \left( \sum_{j=1}^n u_j^e \frac{d\psi_j^e}{dx} \right) + c\psi_1^e \left( \sum_{j=1}^n u_j^e \psi_j^e(x) \right) - \psi_1^e f \right] dx - \sum_{j=1}^n \psi_1^e(x_j^e) Q_j^e \quad (1\text{st equation})</math>
+</div>
+<div data-bbox="137 636 864 717" data-label="Equation-Block">
+<math display="block">0 = \int_{x_a}^{x_b} \left[ a \frac{d\psi_2^e}{dx} \left( \sum_{j=1}^n u_j^e \frac{d\psi_j^e}{dx} \right) + c\psi_2^e \left( \sum_{j=1}^n u_j^e \psi_j^e(x) \right) - \psi_2^e f \right] dx - \sum_{j=1}^n \psi_2^e(x_j^e) Q_j^e \quad (2\text{nd equation})</math>
+</div>
+<div data-bbox="137 723 154 744" data-label="Text">
+<p><math>\vdots</math></p>
+</div>
+<div data-bbox="133 752 862 832" data-label="Equation-Block">
+<math display="block">0 = \int_{x_a}^{x_b} \left[ a \frac{d\psi_1^e}{dx} \left( \sum_{j=1}^n u_j^e \frac{d\psi_j^e}{dx} \right) + c\psi_1^e \left( \sum_{j=1}^n u_j^e \psi_j^e(x) \right) - \psi_1^e f \right] dx - \sum_{j=1}^n \psi_1^e(x_j^e) Q_j^e \quad (i\text{th equation})</math>
+</div>
+<div data-bbox="137 839 154 860" data-label="Text">
+<p><math>\vdots</math></p>
+</div>
+<div data-bbox="131 866 860 943" data-label="Equation-Block">
+<math display="block">0 = \int_{x_a}^{x_b} \left[ a \frac{d\psi_n^e}{dx} \left( \sum_{j=1}^n u_j^e \frac{d\psi_j^e}{dx} \right) + c\psi_n^e \left( \sum_{j=1}^n u_j^e \psi_j^e(x) \right) - \psi_n^e f \right] dx - \sum_{j=1}^n \psi_n^e(x_j^e) Q_j^e \quad (n\text{th equation})</math>
+</div>

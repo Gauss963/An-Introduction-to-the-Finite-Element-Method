@@ -1,0 +1,14 @@
+622) AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+(11.6.2)
+=v"
+=u’,
+For time-dependent problems, the initial displacement and velocity must be specified
+u u
+for each component of the displacement field:
+11.7 EXAMPLES
+Next, we consider a couple of computational examples of plane elasticity problems to
+illustrate the load computation and imposition of boundary conditions. The stresses are
+evaluated at reduced Gauss points of the elements [see Section 10.5.4 and Barlow (1976,
+1989)]. These examples are actually analyzed using the program FEM2D,
+cussed in Chapter 13.
+which is dis-

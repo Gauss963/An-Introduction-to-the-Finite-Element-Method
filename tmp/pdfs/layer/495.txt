@@ -1,0 +1,28 @@
+CHAPTER &: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS — 485
+(a) (b)
+Figure 8.5.14 Torsion of cylindrical members: (a) a cylindrical member and (b) domain of
+analysis.
+mechanics later in Chapter 10 to consider two-dimensional flows of viscous, incompressible
+fluids. The governing equations of such problems consist of several dependent variables
+and as many differential equations.
+8.5.3 Solid Mechanics
+In this section we consider two-dimensional boundary value problems of solid mechanics,
+that are cast in terms of a single dependent unknown. These problems include torsion of
+cylindrical members and transverse deflection of membranes. This study is restricted to
+small deformations.
+Torsion of Cylindrical Members
+Consider a cylindrical bar (i.e., a long, uniform cross-sectional member), fixed at one end
+and twisted by a couple (i.e., torque) of magnitude M, that is directed along the axis (z)
+of the bar, as shown in Fig. 8.5.14(a). We wish to determine the amount of twist and the
+associated stress field in the bar. To this end, we first derive the governing equations and
+then analyze the equation using the finite element method.
+In general, a noncircular cross-sectional member subjected to torsional moment expe-
+riences warping at any section. We assume that all cross sections warp in the same way
+(which holds true for small twisting moments and deformation). This assumption allows us
+to assume that the displacements (u, v, w) along the coordinates (x, y, z) are of the form
+{see Fig. 8.5.14(b)]
+u=—Ozy, v=Ocx, w=6p(x.y) (8.5.51)
+where #(x, y) is a function to be determined and @ is the angle of twist per unit length of
+the bar.
+The displacement field in (8.5.51) can be used to compute the strains, and stresses are
+computed using an assumed constitutive law. The stresses thus computed must satisfy the

@@ -1,0 +1,40 @@
+<div data-bbox="122 77 506 92" data-label="Page-Header">436 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="147 129 853 162" data-label="Text">
+<p><b>Case 4.</b> Two sides have nonzero <math>q(s)</math>, as shown in Fig. 8.2.16, on a linear element. In this case, all three nodes will have nonzero contributions. We have</p>
+</div>
+<div data-bbox="167 170 836 335" data-label="Equation-Block">
+<math display="block">\begin{aligned} \mathcal{Q}_1^c &amp;= \oint_{\Gamma_{rs}} q_h(s) \psi_1(s) ds = \int_0^{h_{12}} q_0(\psi_1)_{1-2} ds + \int_0^{h_{31}} \left( q_0 \frac{s}{h_{31}} \right) (\psi_1)_{3-1} ds \\ &amp;= \mathcal{Q}_{11}^c + \mathcal{Q}_{13}^c = q_0 \left( \frac{h_{12}}{2} + \frac{h_{31}}{3} \right) \\ \mathcal{Q}_2^c &amp;= \oint_{\Gamma_{rs}} q_h(s) \psi_2(s) ds = \int_0^{h_{12}} q_0(\psi_2)_{1-2} ds + \int_0^{h_{31}} \left( q_0 \frac{s}{h_{31}} \right) (0) ds = \mathcal{Q}_{21}^c = \frac{1}{2} q_0 h_{12} \\ \mathcal{Q}_3^c &amp;= \oint_{\Gamma_{rs}} q_h(s) \psi_3(s) ds = \int_0^{h_{12}} q_0(0) ds + \int_0^{h_{31}} \left( q_0 \frac{s}{h_{31}} \right) (\psi_3)_{3-1} ds = \mathcal{Q}_{23}^c = \frac{1}{6} q_0 h_{31} \end{aligned}</math>
+</div>
+<div data-bbox="122 388 464 405" data-label="Section-Header">
+<h3>8.2.7 Assembly of Element Equations</h3>
+</div>
+<div data-bbox="122 414 880 451" data-label="Text">
+<p>The assembly of finite element equations is based on the same two principles that were used in one-dimensional problems:</p>
+</div>
+<div data-bbox="122 461 590 500" data-label="List-Group">
+<ol>
+<li>1. Continuity of primary variables</li>
+<li>2. “Equilibrium” (or “balance”) of secondary variables</li>
+</ol>
+</div>
+<div data-bbox="122 508 882 619" data-label="Text">
+<p>We illustrate the procedure by considering a finite element mesh consisting of a triangular element and a quadrilateral element [see Fig. 8.2.17(a)]. Let <math>K_{ij}^1(i, j = 1, 2, 3)</math> denote the coefficient matrix corresponding to the triangular element, and let <math>K_{ij}^2(i, j = 1, \dots, 4)</math> denote the coefficient matrix corresponding to the quadrilateral element. From the finite element mesh shown in Fig. 8.2.17(a), we note the following correspondence (i.e., connectivity relations) between the global and element nodes:</p>
+</div>
+<div data-bbox="403 631 882 671" data-label="Equation-Block">
+<math display="block">[B] = \begin{bmatrix} 1 &amp; 2 &amp; 3 &amp; \times \\ 2 &amp; 4 &amp; 5 &amp; 3 \end{bmatrix} \quad (8.2.59)</math>
+</div>
+<div data-bbox="122 684 882 721" data-label="Text">
+<p>where <math>\times</math> indicates that there is no entry. The correspondence between the local and global nodal values is [see Fig. 8.2.17(a)]</p>
+</div>
+<div data-bbox="228 732 882 755" data-label="Equation-Block">
+<math display="block">u_1^1 = U_1, \quad u_2^1 = u_1^2 = U_2, \quad u_3^1 = u_4^2 = U_3, \quad u_2^2 = U_4, \quad u_3^2 = U_5 \quad (8.2.60)</math>
+</div>
+<div data-bbox="122 769 882 805" data-label="Text">
+<p>which amounts to imposing the continuity of the primary variables at the nodes common to elements 1 and 2.</p>
+</div>
+<div data-bbox="122 805 884 897" data-label="Text">
+<p>Note that the continuity of the primary variables at the interelement nodes guarantees the continuity of the primary variable along the entire interelement boundary. For the case in Fig. 8.2.17(a), the requirement <math>u_1^1 = u_1^2</math> and <math>u_3^1 = u_4^2</math> guarantees <math>u_h^1(s) = u_h^2(s)</math> on the side connecting global nodes 2 and 3. This can be shown as follows. The solution <math>u_h^1(s)</math> along the line connecting global nodes 2 and 3 is linear, and it is given by</p>
+</div>
+<div data-bbox="384 902 625 940" data-label="Equation-Block">
+<math display="block">u_h^1(s) = u_2^1 \left( 1 - \frac{s}{h} \right) + u_3^1 \frac{s}{h}</math>
+</div>

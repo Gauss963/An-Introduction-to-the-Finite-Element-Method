@@ -1,0 +1,48 @@
+<div data-bbox="473 43 842 56" data-label="Page-Header">CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS</div>
+<div data-bbox="860 40 900 56" data-label="Page-Header">319</div>
+<div data-bbox="276 75 763 320" data-label="Figure"><img/></div>
+<div data-bbox="293 339 747 356" data-label="Caption">
+<p>Figure 6.2.2 Approximation of the derivative of a function.</p>
+</div>
+<div data-bbox="175 398 450 416" data-label="Text">
+<p>When <math>\alpha = 0</math>, Eq. (6.2.10a) gives</p>
+</div>
+<div data-bbox="450 427 587 463" data-label="Equation-Block">
+<math display="block">\dot{u}_s = \frac{u_{s+1} - u_s}{\Delta t_{s+1}}</math>
+</div>
+<div data-bbox="144 473 900 527" data-label="Text">
+<p>which is nothing but the slope of the function <math>u(t)</math> at time <math>t = t_s</math> based on the values of the function at time <math>t_s</math> and <math>t_{s+1}</math>. Since the value of the function from a step in front is used, it is termed a <i>forward difference</i> approximation. When <math>\alpha = 1</math>, we obtain</p>
+</div>
+<div data-bbox="350 537 687 573" data-label="Equation-Block">
+<math display="block">\dot{u}_{s+1} = \frac{u_{s+1} - \dot{u}_s}{\Delta t_{s+1}} \rightarrow \dot{u}_s = \frac{u_s - \dot{u}_{s-1}}{\Delta t_s}</math>
+</div>
+<div data-bbox="144 584 787 602" data-label="Text">
+<p>which is termed, for obvious reason, the <i>backward difference</i> approximation.</p>
+</div>
+<div data-bbox="144 602 900 639" data-label="Text">
+<p>Returning to Eq. (6.2.8), we note that it is valid for all times <math>t &gt; 0</math>. In particular, it is valid at times <math>t = t_s</math> and <math>t = t_{s+1}</math>. Hence, from Eq. (6.2.8) we have</p>
+</div>
+<div data-bbox="318 644 720 680" data-label="Equation-Block">
+<math display="block">\dot{u}_s = \frac{1}{a} (f_s - bu_s), \quad \dot{u}_{s+1} = \frac{1}{a} (f_{s+1} - bu_{s+1})</math>
+</div>
+<div data-bbox="144 685 698 702" data-label="Text">
+<p>Substituting the above expressions into Eq. (6.2.10a), we arrive at</p>
+</div>
+<div data-bbox="276 708 761 747" data-label="Equation-Block">
+<math display="block">(1 - \alpha) (f_s - bu_s) + \alpha (f_{s+1} - bu_{s+1}) = a \left( \frac{u_{s+1} - u_s}{\Delta t_{s+1}} \right)</math>
+</div>
+<div data-bbox="144 753 377 770" data-label="Text">
+<p>Solving for <math>u_{s+1}</math>, we obtain</p>
+</div>
+<div data-bbox="186 779 900 822" data-label="Equation-Block">
+<math display="block">[a + \alpha \Delta t_{s+1} b] u_{s+1} = [a - (1 - \alpha) \Delta t_{s+1} b] u_s + \Delta t_{s+1} [\alpha f_{s+1} + (1 - \alpha) f_s] \quad (6.2.11a)</math>
+</div>
+<div data-bbox="144 835 168 849" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="225 852 900 890" data-label="Equation-Block">
+<math display="block">u_{s+1} = \frac{a - (1 - \alpha) \Delta t_{s+1} b}{a + \alpha \Delta t_{s+1} b} u_s + \Delta t_{s+1} \frac{[\alpha f_{s+1} + (1 - \alpha) f_s]}{a + \alpha \Delta t_{s+1} b} \quad (6.2.11b)</math>
+</div>
+<div data-bbox="144 895 900 933" data-label="Text">
+<p>Thus, Eq. (6.2.11) can be used repeatedly to march in time and obtain the solution at times <math>t = t_{s+1}, t_{s+2}, \dots, t_N</math>, where Ntime is the number of time steps required to reach the final</p>
+</div>

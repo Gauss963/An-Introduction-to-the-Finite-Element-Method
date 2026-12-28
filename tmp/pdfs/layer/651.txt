@@ -1,0 +1,37 @@
+CHAPTER 12: BENDING OF ELASTIC PLATES — 645
+ae
+5 b
+x
+wx, b=5
+a
+Figure 12.2.3 A conforming triangular element with three degrees of freedom.
+where (f = 1, 2, 3) and (&, 9) are the local coordinates, as shown in the Fig. 12.2.3. The thirty
+coefficients are reduced to nine, three (w, dw /dx, dw /dy) at each vertex of the triangle,
+by equating the variables from the vertices of each subtriangle at the common points and
+normal slope between the midside points of the subtriangles.
+Rectangular Elements
+A nonconforming rectangular element with 12 degrees of freedom [see Eq. (12.2.24)] with
+w, dw/dx, and dw/dy as the nodal variables [see Fig. 12.2.4(@)] is based on the work
+of Melosh (1963) and Zienkiewicz and Cheung (1964). The normal slope varies cubically
+along an edge whereas there are only two values of dw /dn available on the edge. Therefore,
+the cubic polynomial for the normal derivative of w is not the same on the edge common
+to two elements. The interpolation functions for this element can be expressed compactly
+as
+Of = gn @=1,4,7, 10); 9? = 91 (FF =2, 5,8, 1)
+12.2.28
+vf = gis @=3,6,9, 12) 1a 2ahe)
+where
+1 2
+Bi = GCL FEO) + 0) 2 + & + 19 ~ & = 9°)
+1
+Bin = 3Ei(Go — IU + no) +£0)" (12.2.28b)
+8
+1 2
+Bi = gril — I + oC + 0)"
+§ =x )/a, N= — yo)/b. GO = EE, NO= IN:
+2a and 2b are the sides of the rectangle, and (xz, y,) are the global coordinates of the center
+of the rectangle. We denote this element as the CPT(N) element.
+A conforming rectangular element with w, aw/dx, aw/dy, and d2w/Axdy as the
+nodal variables (a total of 16 degrees of freedom) was developed by Bogner, Fox, and
+Schmidt (1965). The interpolation functions (obtained from the tensor products of the one-
+dimensional Hermite cubic polynomials) for this element [see Fig. 12.2.4(b) and Table 9.2.1]

@@ -1,0 +1,49 @@
+531
+(CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS,
+ion of
+ration of functions
+integration formulas prove to be
+ti
+integi
+jitate not only the construct
+s Li
+r-order elements but also the
+il
+faci
+ites
+inat
+s for the highe:
+ited out that the area coord:
+‘tion:
+int
+func
+line paths and areas.
+ion
+Itshould be po:
+the interpolati
+of L; over
+useful:
+‘ing exact
+follow:
+The
+18a)
+2
+(9.
+7G-a
+min!
+(m+n+1)
+LPI ds
+b
+i
+18D)
+2.
+@.
+2A
+!
+in
+(m+n+ p+2)
+Le dA =
+n
+2
+Ee
+IL

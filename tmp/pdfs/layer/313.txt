@@ -1,0 +1,27 @@
+302 aN iNTRODUCTION TO THE FINITE ELEMENT METHOD
+Gy sTniecisieui nen nano
+SSS SASS SSS SSSS&8 S SS
+We note that the eigenvalue equations (6.1.31a) and (6.1.31b) can also be interpreted
+as those arising in connection with the axial vibrations of a constant cross sectional mem-
+ber. In that case, U denotes the axial displacement [u(x, 1) =U (x)e" | and A= 0" p/E,
+being the frequency of natural vibration. For example, the boundary conditions in
+(6,1.31b) can be interpreted as those of a bar fixed at the left end and the right end
+being connected to a linear elastic spring (see Fig. 6.1.3). The constant H is equal to
+k/EA, k being the spring constant. Thus, the results presented in Table 6.1.1 can be in-
+terpreted as w*p/E of an uniform bar for the two different boundary conditions shown in
+Fig. 6.1.3.
+Natural Vibration of Beams
+Euler-Bernoulli Beam Theory
+For the Euler-Bernoulli beam theory, the equation of motion is of the form [see Reddy
+(2002), pp. 193-196]
+aw atw a? aw
+he pls a te Ee
+aae Pl aaa € ax? ( ax?
+where p denotes the mass density per unit length, A the area of cross section, E the modulus,
+and the second moment of area (see Chapter 5). The expression involving p/ is called
+)=a0.0 (6.1.36)
+L=1 +
+Set 1: =0, =0
+SoHE) OE) se2- 140-0, 42 +H] =0
+el,
+Figure 6.1.3 Uniform bar with two sets of boundary conditions.

@@ -1,0 +1,45 @@
+<div data-bbox="294 42 847 56" data-label="Page-Header">CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS</div>
+<div data-bbox="866 42 902 56" data-label="Page-Header">161</div>
+<div data-bbox="171 92 573 109" data-label="Text">
+<p>the terms involving <math>V_1</math> and <math>V_6</math> to the right. We obtain</p>
+</div>
+<div data-bbox="283 125 750 206" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} 0.4 &amp; -0.1 &amp; 0.0 &amp; -0.1 \\ -0.1 &amp; 0.3 &amp; -0.2 &amp; 0.0 \\ 0.0 &amp; -0.2 &amp; 0.2667 &amp; -0.0667 \\ -0.1 &amp; 0.0 &amp; -0.0667 &amp; 0.2167 \end{bmatrix} \begin{bmatrix} V_2 \\ V_3 \\ V_4 \\ V_5 \end{bmatrix} = \begin{bmatrix} 0.2V_1 \\ 0 \\ 0 \\ 0.05V_6 \end{bmatrix}</math>
+</div>
+<div data-bbox="171 221 781 239" data-label="Text">
+<p>The solution of these equations is given by (obtained with the aid of a computer)</p>
+</div>
+<div data-bbox="281 250 764 268" data-label="Equation-Block">
+<math display="block">V_2 = 169.23 \text{ V}, V_1 = 153.85 \text{ V}, V_4 = 146.15 \text{ V}, V_5 = 123.08 \text{ V}</math>
+</div>
+<div data-bbox="171 278 877 312" data-label="Text">
+<p>The condensed equations for the unknown currents at nodes 1 and 6 can be calculated from equations 1 and 6 of the system. We have</p>
+</div>
+<div data-bbox="340 321 704 342" data-label="Equation-Block">
+<math display="block">I_1^{(1)} = 0.2V_1 - 0.2V_2 = 40 - 33.846 = 6.154 \text{ A}</math>
+</div>
+<div data-bbox="340 351 637 371" data-label="Equation-Block">
+<math display="block">I_2^{(6)} = -0.05V_3 + 0.05V_6 = -6.154 \text{ A}</math>
+</div>
+<div data-bbox="171 380 790 401" data-label="Text">
+<p>The negative sign on <math>I_2^{(6)}</math> indicates that the current is flowing out of global node 6.</p>
+</div>
+<div data-bbox="171 398 875 433" data-label="Text">
+<p>The currents through each element can be calculated using the element equations (4.2.11). For example, the nodal currents in resistor 5 are given by</p>
+</div>
+<div data-bbox="315 445 712 493" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} I_1^{(5)} \\ I_2^{(5)} \end{bmatrix} = \begin{bmatrix} 0.1 &amp; -0.1 \\ -0.1 &amp; 0.1 \end{bmatrix} \begin{bmatrix} 123.08 \\ 169.23 \end{bmatrix} = \begin{bmatrix} -4.615 \\ 4.615 \end{bmatrix}</math>
+</div>
+<div data-bbox="168 506 875 558" data-label="Text">
+<p>which indicates that the net current flow in resistor 5 is from its node 2 to node 1 (or global node 2 to global node 5), and its value is 4.615 amps (which is the same as 6.154 – 1.539). The finite element solutions for the voltages and currents are shown in Figure 4.2.4.</p>
+</div>
+<div data-bbox="335 573 702 745" data-label="Diagram"><img/></div>
+<div data-bbox="165 760 866 778" data-label="Caption">
+<p><b>Figure 4.2.4</b> The solution for currents and voltages obtained with the finite element method.</p>
+</div>
+<div data-bbox="140 847 423 865" data-label="Section-Header">
+<h4>4.2.4 Fluid Flow through Pipes</h4>
+</div>
+<div data-bbox="140 875 897 913" data-label="Text">
+<p>Another example of a discrete element is provided by steady, fully developed, flows of viscous incompressible fluids through circular pipes. The velocity of fully developed laminar</p>
+</div>

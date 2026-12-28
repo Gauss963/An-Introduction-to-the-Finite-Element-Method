@@ -1,0 +1,55 @@
+<div data-bbox="105 61 478 78" data-label="Page-Header">38 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="105 96 774 121" data-label="Text">
+<p>where <math>u \equiv \frac{d^2 w}{dx^2}</math>. Using (2.2.23a) with <math>w = v</math>, we can write the right-hand side as</p>
+</div>
+<div data-bbox="301 125 862 167" data-label="Equation-Block">
+<math display="block">- \int_a^b \frac{du}{dx} \frac{dv}{dx} dx + v(b) \frac{du}{dx} \Big|_b - v(a) \frac{du}{dx} \Big|_a \quad (2.2.24a)</math>
+</div>
+<div data-bbox="105 171 611 192" data-label="Text">
+<p>We use (2.2.23b) with <math>w = u</math> and <math>u = v</math> to write (2.2.24a) as</p>
+</div>
+<div data-bbox="211 194 862 237" data-label="Equation-Block">
+<math display="block">\int_a^b u \frac{d^2 v}{dx^2} dx + u(a) \frac{dv}{dx} \Big|_a - u(b) \frac{dv}{dx} \Big|_b + v(b) \frac{du}{dx} \Big|_b - v(a) \frac{du}{dx} \Big|_a \quad (2.2.24b)</math>
+</div>
+<div data-bbox="105 241 693 266" data-label="Text">
+<p>and, finally, replacing <math>u</math> by its actual value <math>u = d^2 w / dx^2</math>, we arrive at</p>
+</div>
+<div data-bbox="209 266 866 360" data-label="Equation-Block">
+<math display="block">\begin{aligned} \int_a^b v \frac{d^4 w}{dx^4} dx &amp;= \int_a^b \frac{d^2 w}{dx^2} \frac{d^2 v}{dx^2} dx + \frac{d^2 w}{dx^2} \Big|_a \frac{dv}{dx} \Big|_a - \frac{d^2 w}{dx^2} \Big|_b \frac{dv}{dx} \Big|_b \\ &amp;\quad + v(b) \frac{d^3 w}{dx^3} \Big|_b - v(a) \frac{d^3 w}{dx^3} \Big|_a \end{aligned} \quad (2.2.25)</math>
+</div>
+<div data-bbox="109 373 869 434" data-label="Text">
+<p><b>Gradient and Divergence Theorems.</b> Let <math>\nabla</math> and <math>\nabla^2</math> denote, respectively, the gradient operator and the Laplace operator in the two-dimensional Cartesian rectangular coordinate system <math>(x, y)</math>:</p>
+</div>
+<div data-bbox="280 435 868 476" data-label="Equation-Block">
+<math display="block">\nabla = \hat{\mathbf{e}}_x \frac{\partial}{\partial x} + \hat{\mathbf{e}}_y \frac{\partial}{\partial y}, \quad \nabla^2 = \nabla \cdot \nabla = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} \quad (2.2.26)</math>
+</div>
+<div data-bbox="111 478 869 539" data-label="Text">
+<p>where <math>\hat{\mathbf{e}}_x</math> and <math>\hat{\mathbf{e}}_y</math> denote the unit basis vectors along the <math>x</math> and <math>y</math> coordinates, respectively. If <math>F(x, y)</math> and <math>G(x, y)</math> are scalar functions of class <math>C^0(\Omega)</math> in the two-dimensional domain <math>\Omega</math> shown in Fig. 2.2.3(b), the following gradient and divergence theorems hold.</p>
+</div>
+<div data-bbox="111 558 278 574" data-label="Section-Header">
+<h3>Gradient Theorem</h3>
+</div>
+<div data-bbox="352 574 871 623" data-label="Equation-Block">
+<math display="block">\int_{\Omega} \text{grad} F dx dy \equiv \int_{\Omega} \nabla F dx dy = \oint_{\Gamma} \hat{\mathbf{n}} \cdot F ds \quad (2.2.27a)</math>
+</div>
+<div data-bbox="247 621 718 662" data-label="Equation-Block">
+<math display="block">\int_{\Omega} \left( \hat{\mathbf{e}}_x \frac{\partial F}{\partial x} + \hat{\mathbf{e}}_y \frac{\partial F}{\partial y} \right) dx dy = \oint_{\Gamma} (n_x \hat{\mathbf{e}}_x + n_y \hat{\mathbf{e}}_y) \cdot F ds</math>
+</div>
+<div data-bbox="115 663 872 705" data-label="Text">
+<p>The second equation implies, because two vectors are equal if and only if their components are equal, that the following relations hold:</p>
+</div>
+<div data-bbox="247 705 872 747" data-label="Equation-Block">
+<math display="block">\int_{\Omega} \frac{\partial F}{\partial x} dx dy = \oint_{\Gamma} n_x F ds, \quad \int_{\Omega} \frac{\partial F}{\partial y} dx dy = \oint_{\Gamma} n_y F ds \quad (2.2.27b)</math>
+</div>
+<div data-bbox="115 763 302 780" data-label="Section-Header">
+<h3>Divergence Theorem</h3>
+</div>
+<div data-bbox="251 782 875 823" data-label="Equation-Block">
+<math display="block">\int_{\Omega} \text{div} \mathbf{G} dx dy \equiv \int_{\Omega} \nabla \cdot \mathbf{G} dx dy = \oint_{\Gamma} \hat{\mathbf{n}} \cdot \mathbf{G} ds \quad (2.2.28a)</math>
+</div>
+<div data-bbox="307 830 875 871" data-label="Equation-Block">
+<math display="block">\int_{\Omega} \left( \frac{\partial G_x}{\partial x} + \frac{\partial G_y}{\partial y} \right) dx dy = \oint_{\Gamma} (n_x G_x + n_y G_y) ds \quad (2.2.28b)</math>
+</div>
+<div data-bbox="118 872 878 933" data-label="Text">
+<p>Here the dot denotes the scalar product of vectors, <math>\hat{\mathbf{n}}</math> denotes the unit vector normal to the surface <math>\Gamma</math> of the domain <math>\Omega</math>; <math>n_x</math> and <math>n_y</math> (<math>G_x</math> and <math>G_y</math>) are the rectangular components of <math>\hat{\mathbf{n}}(\mathbf{G})</math>; and the circle on the boundary integral indicates that the integration is taken over the entire</p>
+</div>

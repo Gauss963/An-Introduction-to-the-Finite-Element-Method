@@ -1,0 +1,32 @@
+<div data-bbox="438 40 881 54" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 471</div>
+<div data-bbox="153 98 378 114" data-label="Section-Header"><b>Node 10 (for Temperatures)</b></div>
+<div data-bbox="178 123 830 168" data-label="Equation-Block">
+<math display="block">K_{31}^4 U_4 + (K_{32}^4 + H_{32}^4)U_5 + (K_{34}^4 + K_{21}^8)U_9 + (K_{33}^4 + H_{33}^8 + K_{22}^8 + H_{22}^8)U_{10} + K_{24}^8 U_{14} \\ + (K_{23}^8 + H_{23}^8)U_{15} = (Q_3^4 + P_3^4) + (Q_2^8 + P_2^8) = P_3^4 + P_2^8 \quad (\text{known})</math>
+</div>
+<div data-bbox="153 184 340 200" data-label="Section-Header"><b>Node 14 (for Heat <math>Q_{14}</math>)</b></div>
+<div data-bbox="153 212 857 233" data-label="Equation-Block">
+<math display="block">Q_{14} \equiv Q_3^2 + Q_4^8 = K_{31}^7 U_8 + (K_{32}^7 + K_{41}^8)U_9 + K_{42}^8 U_{10} + K_{34}^7 U_{13} + (K_{33}^7 + K_{44}^8)U_{14} + K_{35}^8 U_{15}</math>
+</div>
+<div data-bbox="153 243 857 294" data-label="Text">
+<p>From the boundary conditions, we know temperatures at nodes 11 through 15 (i.e., <math>U_{11}</math>, <math>U_{12}</math>, <math>\dots</math>, <math>U_{15}</math> are known values). Substituting the values of <math>K_{ij}^*</math>, <math>H_{ij}^*</math>, and <math>P_i^*</math>, we obtain explicit form of the algebraic equations. For example, the algebraic equation corresponding to node 10 is</p>
+</div>
+<div data-bbox="193 302 830 419" data-label="Equation-Block">
+<math display="block">-\frac{1}{6} \left( k_i \mu + \frac{k_i}{\mu} \right) U_4 + \left[ \frac{1}{6} \left( k_i \mu - \frac{2k_i}{\mu} \right) + \frac{1}{12} \beta b \right] U_5 \\ + \frac{1}{6} \left[ \left( -2k_i \mu + \frac{2k_i}{\mu} \right) + \left( -2k_i \mu + \frac{k_i}{\mu} \right) \right] U_9 + \frac{2}{3} \left[ \left( k_i \mu + \frac{k_i}{\mu} \right) + \frac{\beta b}{2} \right] U_{10} \\ + \frac{1}{6} \left( k_i \mu - \frac{2k_i}{\mu} \right) U_{14} + \frac{1}{6} \left[ k_i \mu - \frac{2k_i}{\mu} + \frac{\beta b}{2} \right] U_{15} = \frac{1}{2} \beta b T_\infty</math>
+</div>
+<div data-bbox="153 427 370 444" data-label="Text">
+<p>This completes the example.</p>
+</div>
+<div data-bbox="153 507 270 522" data-label="Section-Header"><b>Example 8.5.3</b></div>
+<div data-bbox="153 532 857 565" data-label="Text">
+<p>Consider heat transfer in a homogeneous, isotropic medium. The governing equation, in nondimensional form, is given by</p>
+</div>
+<div data-bbox="437 571 573 589" data-label="Equation-Block">
+<math display="block">-\nabla^2 u = f_0 \quad \text{in } \Omega</math>
+</div>
+<div data-bbox="153 598 432 614" data-label="Text">
+<p>over the domain shown in Fig. 8.5.4.</p>
+</div>
+<div data-bbox="265 620 745 846" data-label="Figure"><img/></div>
+<div data-bbox="153 859 860 892" data-label="Caption">
+<p><b>Figure 8.5.4</b> Domain with finite element mesh and boundary conditions for a heat transfer problem discussed in Example 8.5.3.</p>
+</div>

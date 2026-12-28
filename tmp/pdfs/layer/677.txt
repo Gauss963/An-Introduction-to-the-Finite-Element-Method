@@ -1,0 +1,42 @@
+CHAPTER 13: COMPUTER IMPLEMENTATION OF 2.0 PROBLEMS. 671
+Box 13.3.1 Fortran statements for the calculation of the Jacobian matrix and local and global deriva-
+tives of shape functions.
+Given the interpolation functions (SF) and their derivatives with respect
+to the natural coordinates (array DSF), the Jacobian matrix (GI), its.
+determinant (DET) and inverse (matrix GJINV), and global derivative
+of the shape functions (array GDSF) can be computed as follows
+DO 401= 1,2
+DO4OT=1,2
+GIA, J) = 0.0
+DO 40 K = 1, NPE
+40 GIA, 3) = GIA, J) + DSF. K)*ELXY(K, J)
+DET = GI(1, 1)*GI(2, 2) — GI, 2)*G1(2..1)
+GJINV(L, 1) = GI, 2/DET
+GJINV(2, 2) = GI, D/DET
+GUINV(1, 2) = —GI(, 2/DET
+GIINV(2, 1) = —GI(2, DET
+DOS01=1,2
+DO 50 J = L.NPE
+GDSFU, J) = 0.0
+DO SOK =1,2
+50 GDSF(. J) = GDSF(L, J) + GSINV(L, Ky*DSF(K, J)
+uadrature formula (9.3.21). For example, S*” of Bq. (8.2.39)
+q y
+in 3
+f=] ii WG ae dy (13.3.1)
+ly Oxq OXp
+where x, =x and x7 = y, can be translated into Fortran statement by
+SOO(, J) = SOO(I, J) + SFU) * SFG) * CONST
+S110, J) = SILC, J) + GDSF(1, D) * GDSF(1, J) * CONST
+$12(, J) = 812d, J) + GDSF(L, D * GDSF(2, J) * CONST
+$22(, J) = $221, J) + GDSF(2, I) * GDSF(2, J) * CONST
+The summed values of SOO, J), S11, J), and so on, over the number of Gauss points
+yields the numerical values of the integral coefficients in (13.3.1). The Fortran statements
+listed in Box 13.3.2 summarize the discussion.
+To set up the element coefficient matrices of a given problem, we make use of the
+element matrices defined above. As an example, consider the problem described by the
+Poisson equation in Eq. (8.2.1). The element coefficient matrix and the column vectors for
+the problem are given by Eqs. (8.2.19). The element matrix K;; [denoted ELK(I, J)] can
+be expressed in terms of 5%, Si, ... by
+ELK(I, J) = A00 * SOO(, J) + ALL * SII, J) + Al2 % S120, J)
++ A21 «S120, I + A22 * S22(1, J)

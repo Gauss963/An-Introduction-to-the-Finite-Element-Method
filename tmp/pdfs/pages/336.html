@@ -1,0 +1,64 @@
+<div data-bbox="478 43 902 57" data-label="Page-Header">CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS 325</div>
+<div data-bbox="149 75 204 91" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="391 106 902 126" data-label="Equation-Block">
+<math display="block">\{\ddot{u}\}_{s+\theta} = (1 - \theta)\{\ddot{u}\}_s + \theta\{\ddot{u}\}_{s+1} \quad (6.2.29c)</math>
+</div>
+<div data-bbox="148 139 902 194" data-label="Text">
+<p>and <math>\alpha</math> and <math>\gamma</math> (<math>= 2\beta</math>) are parameters that determine the stability and accuracy of the scheme. Equations (6.2.29a) and (6.2.29b) can be viewed as Taylor's series expansions of <math>u</math> and <math>\dot{u}</math>. The following schemes are special cases of (6.2.29a) and (6.2.29b):</p>
+</div>
+<div data-bbox="186 202 902 317" data-label="List-Group">
+<ul style="list-style-type: none;">
+<li><math>\alpha = \frac{1}{2}, \quad \gamma = 2\beta = \frac{1}{2}</math> Constant-average acceleration method (stable)</li>
+<li><math>\alpha = \frac{1}{2}, \quad \gamma = 2\beta = \frac{1}{3}</math> Linear acceleration method (conditionally stable)</li>
+<li><math>\alpha = \frac{1}{2}, \quad \gamma = 2\beta = 0</math> Central difference method (conditionally stable) (6.2.30)</li>
+<li><math>\alpha = \frac{3}{2}, \quad \gamma = 2\beta = \frac{8}{5}</math> Galerkin method (stable)</li>
+<li><math>\alpha = \frac{3}{2}, \quad \gamma = 2\beta = 2</math> Backward difference method (stable)</li>
+</ul>
+</div>
+<div data-bbox="146 329 736 352" data-label="Text">
+<p>For all schemes in which <math>\gamma &lt; \alpha</math> and <math>\alpha \geq \frac{1}{2}</math>, the stability requirement is</p>
+</div>
+<div data-bbox="373 362 902 404" data-label="Equation-Block">
+<math display="block">\Delta t \leq \Delta t_{\text{eri}} = \left[ \frac{1}{2} \omega_{\max}^2 (\alpha - \gamma) \right]^{-1/2} \quad (6.2.31)</math>
+</div>
+<div data-bbox="146 413 844 433" data-label="Text">
+<p>where <math>\omega_{\max}</math> is the maximum natural frequency of the system (6.2.28a) without <math>[C]</math>:</p>
+</div>
+<div data-bbox="411 444 902 465" data-label="Equation-Block">
+<math display="block">([M] - \omega^2[K]) \{u\} = \{F\} \quad (6.2.32)</math>
+</div>
+<div data-bbox="146 490 531 509" data-label="Section-Header">
+<h3>Fully Discretized Finite Element Equations</h3>
+</div>
+<div data-bbox="144 518 900 552" data-label="Text">
+<p>Eliminating <math>\{\ddot{u}\}_{s+1}</math> from Eqs. (6.2.29a) and (6.2.29b) and writing the result for <math>\{\ddot{u}\}_{s+1}</math>, we obtain</p>
+</div>
+<div data-bbox="327 563 902 583" data-label="Equation-Block">
+<math display="block">\{\ddot{u}\}_{s+1} = a_6 (\{u\}_{s+1} - \{u\}_s) - a_7 \{\ddot{u}\}_s - a_8 \{\ddot{u}\}_s \quad (6.2.33)</math>
+</div>
+<div data-bbox="144 591 200 607" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="330 617 902 657" data-label="Equation-Block">
+<math display="block">a_6 = \frac{\alpha}{\beta \Delta t}, \quad a_7 = \frac{\alpha}{\beta} - 1, \quad a_8 = \left( \frac{\alpha}{\gamma} - 1 \right) \Delta t \quad (6.2.34)</math>
+</div>
+<div data-bbox="144 665 900 701" data-label="Text">
+<p>Now premultiplying Eq. (6.2.29a) with <math>[M]_{s+1}</math> and substituting for <math>[M]_{s+1}\{\ddot{u}\}_{s+1}</math> from Eq. (6.2.28a), we obtain</p>
+</div>
+<div data-bbox="244 708 897 783" data-label="Equation-Block">
+<math display="block">\begin{aligned} ([M]_{s+1} + \beta(\Delta t)^2[K]_{s+1}) \{u\}_{s+1} &amp;= [M]_{s+1}(b)_s + \beta(\Delta t)^2\{F\}_{s+1} \\ &amp;\quad - \beta(\Delta t)^2[C]_{s+1}\{\ddot{u}\}_{s+1} \end{aligned} \quad (6.2.35)</math>
+</div>
+<div data-bbox="144 790 200 806" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="329 816 897 852" data-label="Equation-Block">
+<math display="block">\{b\}_s = \{u\}_s + \Delta t \{\ddot{u}\}_s + \frac{1}{2} (1 - \gamma) (\Delta t)^2 \{\ddot{u}\}_s \quad (6.2.36)</math>
+</div>
+<div data-bbox="141 860 683 882" data-label="Text">
+<p>Now, multiplying throughout with <math>a_3 = 1/[\beta(\Delta t)^2]</math>, we arrive at</p>
+</div>
+<div data-bbox="189 888 897 910" data-label="Equation-Block">
+<math display="block">(a_3[M]_{s+1} + [K]_{s+1}) \{u\}_{s+1} = a_3[M]_{s+1}\{b\}_s + \{F\}_{s+1} - [C]_{s+1}\{\ddot{u}\}_{s+1} \quad (6.2.37)</math>
+</div>

@@ -1,0 +1,41 @@
+490 AN INTRODUCTION To THE FINITE ELEMENT METHOD,
+Transverse Deflections of Membranes
+Suppose that a membrane, with fixed edges, occupies the region Q in the (x, y) plane
+Initially the membrane is stretched so that the tension a in the membrane is uniform and
+a is so large that it is not appreciably altered when the membrane is deflected by a dis-
+tributed transverse force, f (x, y). The equation governing the transverse deflection u of the
+membrane is given by
+92,
+x)= foxy) in Q (8.5.63a)
+with
+u=0 ont (8.5.63b)
+Note that (8.5,63a) and (8.5.63) have the same form as the equations used to describe
+torsion of cylindrical bars [see Eq. (8.5.60)]. The finite element model of the equation is
+obvious. In view of the close analogy between this problem and the torsion of cylindrical
+bars, we will not consider any numerical examples here (see Examples 8.3.1 and 8.5.6).
+8.6 EIGENVALUE AND TIME-DEPENDENT
+PROBLEMS
+8.6.1 Introduction
+This section deals with the finite element analysis of two-dimensional eigenvalue and time-
+dependent problems involving a single variable. We use the results of Sections 2.4 and 6.2
+to develop finite element algebraic equations from the semidiscrete finite element models
+of time-dependent problems. Since weak forms and temporal approximations were already
+discussed in detail in Sections 2.4.2 and 6.2, attention is focussed here on how to de-
+velop the semidiscrete finite element models and then on the associated eigenvalue and
+fully discretized models. The examples presented here are very simple because they are
+designed to illustrate the procedure for eigenvalue and time-dependent problems; solution
+of two-dimensional problems with complicated geometries require the use of isoparametric
+formulation and numerical integration, Chapter 9 is devoted to the discussion of
+ous two-dimensional elements and their interpolation functions and numerical integration
+methods.
+The finite element model development of eigenvalue and time-dependent problems
+involves, as described in Section 6.2, two main stages. The first stage, called semidis-
+cretization, is to develop the weak form or weighted-residual form of the equations over
+an element and to seek spitial approximation of the dependent variables of the problem.
+The end result of this step is a set of ordinary differential equations in time among the
+nodal values of the dependent variables. For transient problems, the second stage consists
+of time approximations of the ordinary differential equations (i.e., numerical integration
+of the equations) by finite difference schemes. This step leads to a set of algebraic equa-
+tions involving the nodal values at time t,,; [=(s + 1)Ar, where s is an integer and At is
+the time increment] in terms of known values from the previous time step(s). For eigen-
+yalue problems, the second stage consists of seeking a solution of the form u;(Q = uje™

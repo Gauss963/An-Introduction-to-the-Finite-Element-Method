@@ -1,0 +1,33 @@
+CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: AppLicarions 221
+Use two linear elements to determine the finite element solution for the temperature distribution,
+and compare the nodal temperatures with the exact solution
+wR} ev) 3 ( r\' GoR? 3 ) i
+ne 1- 1 oR aye
+hi Bae, Re) | * 10° Rp ae \its) Ue
+GR} 3 p Rp
+To — Hye fe ee| (M2 Ae
+ak SN Re
+‘Aluminum
+cladding
+Fissionable
+material
+Coolant
+Figure P4.16
+Fluid Mechanics
+4.17 Consider the flow of a Newtonian viscous fluid on an inclined flat surface, as shown in
+Fig. P4.17. Examples of such flow can be found in wetted-wall towers and the application
+of coatings to wallpaper rolls. The momentum equation, for a fully developed steady laminar
+flow along the z coordinate, is given by
+Pw
+—p— = pe cos
+Ha = ne cosh
+where w is the z component of the velocity, 1 is the viscosity of the fluid, p is the density, g is
+the acceleration due to gravity, and is the angle between the inclined surface and the vertical.
+‘The boundary conditions associated with the problem are that the shear stress is zero at
+0 and the velocity is zero atx = L:
+dw
+dx
+Use (a) two linear finite elements of equal length and (b) one quadratic finite element in the
+domain (0, L) to solve the problem and compare the two finite element solutions at four points
+w(L)=0
+=o

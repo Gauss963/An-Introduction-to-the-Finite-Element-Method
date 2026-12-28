@@ -1,0 +1,40 @@
+<div data-bbox="216 48 889 62" data-label="Page-Header">CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS 41</div>
+<div data-bbox="166 82 674 100" data-label="Text">
+<p>A <i>quadratic</i> functional <math>Q(u)</math> is one that satisfies the relation</p>
+</div>
+<div data-bbox="437 112 891 132" data-label="Equation-Block">
+<math display="block">Q(\alpha u) = \alpha^2 Q(u) \quad (2.2.40)</math>
+</div>
+<div data-bbox="136 146 327 163" data-label="Text">
+<p>for all real numbers <math>\alpha</math>.</p>
+</div>
+<div data-bbox="136 196 708 215" data-label="Section-Header">
+<h2>2.3 ELEMENTS OF CALCULUS OF VARIATIONS</h2>
+</div>
+<div data-bbox="136 226 306 243" data-label="Section-Header">
+<h3>2.3.1 Introduction</h3>
+</div>
+<div data-bbox="136 253 893 472" data-label="Text">
+<p>Calculus of variations is a branch of mathematics that deals with extrema and stationary behavior of functionals. As discussed in the introduction to this chapter, there are many problems that can be posed only as finding the extremum of functionals [see, for example, the <i>Brachistochrone problem</i>, <i>geodesic problem</i>, and <i>isoperimetric problem</i> discussed on pages 129 and 130 of Reddy (2002)]. The field of solid and structural mechanics heavily depends on the use of energy principles that are stated in terms of finding the extrema or stationary values of functionals to construct finite element models (e.g., the principle of minimum total potential energy, the principle of maximum total complementary energy, and the Hu–Washizu and Hellinger–Reissner mixed variational principles). The direct variational methods like the Ritz method use variational principles to obtain approximate solutions directly, bypassing the derivation of the governing equations.</p>
+</div>
+<div data-bbox="136 473 893 544" data-label="Text">
+<p>In this section we study the concept of variational operator and its properties, first variation of functionals, and Euler equations resulting from the condition of vanishing of the first variation of a functional. In the interest of keeping the scope of the study within reasonable limits, only necessary concepts are covered.</p>
+</div>
+<div data-bbox="136 545 893 617" data-label="Text">
+<p>Although the material covered in this section is not absolutely necessary for an understanding of the finite element method, it is deemed useful, at least for those readers who have solid and structural mechanics background, to understand the concepts from calculus of variations. Other readers may skip the section and go directly to Section 2.4.</p>
+</div>
+<div data-bbox="136 645 558 663" data-label="Section-Header">
+<h3>2.3.2 Variational Operator and First Variation</h3>
+</div>
+<div data-bbox="136 672 893 727" data-label="Text">
+<p>Consider the function <math>F(x, u, u')</math>. For an arbitrarily fixed value of the independent variable <math>x</math>, <math>F</math> depends on <math>u</math> and <math>u'</math>. The change <math>\epsilon v</math> in <math>u</math>, where <math>\epsilon</math> is a constant and <math>v</math> is a function, is called the <i>variation</i> of <math>u</math> and is denoted by <math>\delta u</math> (see Fig. 2.3.1):</p>
+</div>
+<div data-bbox="477 736 893 754" data-label="Equation-Block">
+<math display="block">\delta u \equiv \epsilon v \quad (2.3.1)</math>
+</div>
+<div data-bbox="136 764 893 891" data-label="Text">
+<p>The operator <math>\delta</math> is called the <i>variational operator</i>. The variation <math>\delta u</math> of a function <math>u</math> represents an admissible change in the function <math>u(x)</math> at a <i>fixed</i> value of the independent variable <math>x</math>. If <math>u</math> is specified at a point (usually on the boundary), the variation of <math>u</math> is zero there because the specified value cannot be varied. Thus, the variation of a function <math>u</math> should satisfy the homogeneous form of the boundary conditions for <math>u</math>. The variation <math>\delta u</math> represents a <i>virtual</i> but admissible change in <math>u</math>. Associated with this change in <math>u</math> (i.e., when <math>u</math> is changed to <math>u + \epsilon v</math>), there is a change in <math>F</math>,</p>
+</div>
+<div data-bbox="329 898 697 918" data-label="Equation-Block">
+<math display="block">\Delta F = F(x, u + \epsilon v, u' + \epsilon v') - F(x, u, u')</math>
+</div>

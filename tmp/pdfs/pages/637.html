@@ -1,0 +1,38 @@
+<div data-bbox="135 51 520 69" data-label="Page-Header">
+<p>630 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="155 93 866 236" data-label="Diagram"><img/></div>
+<div data-bbox="452 249 560 265" data-label="Caption">
+<p>Figure P11.3</p>
+</div>
+<div data-bbox="154 291 890 343" data-label="Text">
+<p><b>11.4-11.6</b> Give the connectivity matrices and the specified primary degrees of freedom for the plane elasticity problems given in Figs. P11.1–P11.3. Give only the first three rows of the connectivity matrix.</p>
+</div>
+<div data-bbox="196 345 889 451" data-label="Text">
+<p><b>11.7</b> Consider the cantilevered beam of length 6 cm, height 2 cm, thickness 1 cm, and material properties <math>E = 3 \times 10^7</math> N/cm<sup>2</sup> and <math>\nu = 0.3</math>, and subjected to a bending moment of 600 N-cm at the free end, (as shown in P11.7). Replace the moment by an equivalent distributed force at <math>x = 6</math> cm, and model the domain by a nonuniform <math>10 \times 4</math> mesh of linear rectangular elements. Identify the special displacements and global forces. Answer: <math>F_{11}^x = -187.5</math> N and <math>F_{22}^x = -225</math> N.</p>
+</div>
+<div data-bbox="278 479 725 635" data-label="Diagram"><img/></div>
+<div data-bbox="445 656 553 672" data-label="Caption">
+<p>Figure P11.7</p>
+</div>
+<div data-bbox="190 700 882 735" data-label="Text">
+<p><b>11.8</b> Consider the (“transition”) element shown in Fig. P11.8. Define the generalized displacement vector of the element by</p>
+</div>
+<div data-bbox="397 748 653 767" data-label="Equation-Block">
+<math display="block">\{u\} = \{u_1, v_1, \Theta_1, u_2, v_2, u_3, v_3\}^T</math>
+</div>
+<div data-bbox="230 777 649 796" data-label="Text">
+<p>and represent the displacement components <math>u</math> and <math>v</math> by</p>
+</div>
+<div data-bbox="275 804 772 837" data-label="Equation-Block">
+<math display="block">u = \psi_1 u_1 + \psi_2 u_2 + \psi_3 u_3 + \frac{b}{2} \eta \psi_1 \theta_1, \quad v = \psi_1 v_1 + \psi_2 v_2 + \psi_3 v_3</math>
+</div>
+<div data-bbox="229 844 880 877" data-label="Text">
+<p>where <math>\psi_1</math> is the interpolation function for the beam, and <math>\psi_2</math> and <math>\psi_3</math> are the interpolation functions for nodes 2 and 3:</p>
+</div>
+<div data-bbox="266 884 778 919" data-label="Equation-Block">
+<math display="block">\psi_1 = \frac{1}{2}(1 - \xi), \quad \psi_2 = \frac{1}{4}(1 + \xi)(1 - \eta), \quad \psi_3 = \frac{1}{4}(1 + \xi)(1 + \eta)</math>
+</div>
+<div data-bbox="228 925 556 943" data-label="Text">
+<p>Derive the stiffness matrix for the element.</p>
+</div>

@@ -1,0 +1,54 @@
+<div data-bbox="107 54 490 71" data-label="Page-Header">
+    326 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="107 90 863 110" data-label="Text">
+<p>Using Eq. (6.2.33) for <math>\{\hat{u}\}_{s+1}</math> in Eq. (6.2.37) and collecting terms, we obtain the final result</p>
+</div>
+<div data-bbox="379 116 863 138" data-label="Equation-Block">
+<math display="block">[\hat{K}]_{s+1}\{u\}_{s+1} = \{\hat{F}\}_{s,s+1} \quad (6.2.38)</math>
+</div>
+<div data-bbox="107 145 163 161" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="281 171 861 271" data-label="Equation-Block">
+<math display="block">\begin{aligned} [\hat{K}]_{s+1} &amp;= [K]_{s+1} + a_3[M]_{s+1} + a_6[C]_{s+1} \\ [\hat{F}]_{s,s+1} &amp;= \{F\}_{s+1} + [M]_{s+1}\{A\}_s + [C]_{s+1}\{B\}_s \\ \{A\}_s &amp;= a_3\{b\}_s = a_3\{u\}_s + a_4\{\hat{u}\}_s + a_5\{\hat{u}\}_s \\ \{B\}_s &amp;= a_6\{u\}_s + a_7\{\hat{u}\}_s + a_8\{\hat{u}\}_s \end{aligned} \quad (6.2.39)</math>
+</div>
+<div data-bbox="107 279 142 295" data-label="Text">
+<p>and</p>
+</div>
+<div data-bbox="309 300 861 339" data-label="Equation-Block">
+<math display="block">a_3 = \frac{1}{\beta(\Delta t)^2}, \quad a_4 = a_3\Delta t, \quad a_5 = \frac{1}{\gamma} - 1 \quad (6.2.40)</math>
+</div>
+<div data-bbox="104 345 860 403" data-label="Text">
+<p>Note that the calculation of <math>[\hat{K}]</math> and <math>\{\hat{F}\}</math> requires knowledge of the initial conditions <math>\{u\}_0, \{\hat{u}\}_0</math>, and <math>\{\hat{u}\}_0</math>. In practice, we do not know <math>\{\hat{u}\}_0</math>. As an approximation, it can be calculated from (6.2.28a) (we often assume that the applied force is zero at <math>t = 0</math>):</p>
+</div>
+<div data-bbox="303 410 860 431" data-label="Equation-Block">
+<math display="block">\{\hat{u}\}_0 = [M]^{-1} (\{F\}_0 - [K]\{u\}_0 - [C]\{\hat{u}\}_0) \quad (6.2.41)</math>
+</div>
+<div data-bbox="104 438 857 476" data-label="Text">
+<p>At the end of each time step, the new velocity vector <math>\{\hat{u}\}_{s+1}</math> and acceleration vector <math>\{\hat{u}\}_{s+1}</math> are computed using [from Eqs. (6.2.29a) and (6.2.29b)]</p>
+</div>
+<div data-bbox="288 484 859 556" data-label="Equation-Block">
+<math display="block">\begin{aligned} \{\hat{u}\}_{s+1} &amp;= a_3(\{u\}_{s+1} - \{u\}_s) - a_4\{\hat{u}\}_s - a_5\{\hat{u}\}_s \\ \{\hat{u}\}_{s+1} &amp;= \{\hat{u}\}_s + a_2\{\hat{u}\}_s + a_1\{\hat{u}\}_{s+1} \\ a_1 &amp;= \alpha\Delta t, \quad a_2 = (1 - \alpha)\Delta t \end{aligned} \quad (6.2.42)</math>
+</div>
+<div data-bbox="104 564 624 583" data-label="Text">
+<p>The remaining procedure stays the same as in static problems.</p>
+</div>
+<div data-bbox="104 583 857 637" data-label="Text">
+<p>The fully discretized model in (6.2.38) is based on the assumption that <math>\gamma \neq 0</math>. Obviously, for centered difference scheme (<math>\gamma = 0</math>), the formulation must be modified (see Problem 6.26).</p>
+</div>
+<div data-bbox="104 666 294 684" data-label="Section-Header">
+<h3>6.2.5 Mass Lumping</h3>
+</div>
+<div data-bbox="104 693 857 748" data-label="Text">
+<p>Recall from the time approximation of parabolic equations that use of the forward difference scheme (i.e., <math>\alpha = 0</math>) results in the following/time marching scheme [see (6.2.24a) and (6.2.24b)]:</p>
+</div>
+<div data-bbox="277 757 857 779" data-label="Equation-Block">
+<math display="block">[M^c]\{u\}_{s+1} = ([M^c] - \Delta t [K^c])\{u\}_s + \Delta t \{F^c\}_s \quad (6.2.43)</math>
+</div>
+<div data-bbox="102 785 857 878" data-label="Text">
+<p>The mass matrix <math>[M^c]</math> derived from the weighted-integral formulations of the governing equation is called the <i>consistent mass matrix</i>, and it is symmetric positive-definite and nondiagonal. Solution of the global equations associated with (6.2.43) requires inversion of the assembled mass matrix. If the mass matrix is diagonal, then the assembled equations can be solved directly (i.e., without inverting a matrix)</p>
+</div>
+<div data-bbox="188 884 856 933" data-label="Equation-Block">
+<math display="block">\langle U_I \rangle_{s+1} = M_{II}^{-1} \left[ M_{II}(U_I)_s - \Delta t \sum_{j=1}^N K_{IJ}(U_j)_s + \Delta t (F_I)_s \right] \quad (6.2.44)</math>
+</div>

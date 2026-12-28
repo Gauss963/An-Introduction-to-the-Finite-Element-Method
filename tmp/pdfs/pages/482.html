@@ -1,0 +1,51 @@
+<div data-bbox="134 74 517 90" data-label="Page-Header">472 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="189 129 278 143" data-label="Text">
+<p>We wish to</p>
+</div>
+<div data-bbox="158 155 863 270" data-label="List-Group">
+<p>(a) write the finite element equation associated with global node 1 in terms of element coefficients,<br/>
+  (b) compute the contribution of the flux <math>q_0</math> to global nodes 1 and 4, and<br/>
+  (c) compute the contribution of the boundary condition <math>q_n + 5u = 0</math> to the finite element equations.</p>
+<p>(a) The finite element equation associated with global node 1 is</p>
+</div>
+<div data-bbox="272 277 792 295" data-label="Equation-Block">
+<math display="block">K_{11}U_1 + K_{12}U_2 + K_{13}U_3 + K_{14}U_4 + K_{16}U_6 + K_{17}U_7 + K_{18}U_8 = F_1</math>
+</div>
+<div data-bbox="189 302 775 319" data-label="Text">
+<p>Writing the global coefficients in terms of the element coefficients, we obtain</p>
+</div>
+<div data-bbox="253 327 824 376" data-label="Equation-Block">
+<math display="block">\begin{aligned} &amp; (K_{13}^{(2)} + K_{22}^{(4)} + H_{33}^{(2)} + H_{32}^{(4)})U_1 + (K_{36}^{(2)} + H_{36}^{(2)})U_2 + (K_{37}^{(2)} + K_{24}^{(4)})U_3 \\ &amp; + K_{25}^{(4)}U_4 + K_{38}^{(2)}U_6 + (K_{34}^{(2)} + K_{21}^{(4)})U_7 + K_{26}^{(4)}U_8 = F_3^{(2)} + P_3^{(2)} + F_2^{(4)} \end{aligned}</math>
+</div>
+<div data-bbox="189 384 723 404" data-label="Text">
+<p>Explicit form of <math>H_{ij}^{(e)}</math> (<math>P_i^e = 0</math> because <math>u_\infty = 0</math>) will be given in Part (c).</p>
+</div>
+<div data-bbox="158 401 862 436" data-label="List-Group">
+<p>(b) The contributions of uniform flux <math>q_0</math> to global nodes 1, 4, and 9 are readily known from one-dimensional quadratic element [see Eq. (3.2.37b)]. It can be calculated as follows:</p>
+</div>
+<div data-bbox="256 446 808 530" data-label="Equation-Block">
+<math display="block">\begin{aligned} Q_3^4 &amp;= \int_0^L q_0 \psi_3^4(s) ds = q_0 \int_0^L \left(1 - \frac{s}{L}\right) \left(1 - \frac{2s}{L}\right) ds \\ &amp;= q_0 \int_0^L \left(1 - 3\frac{s}{L} + \frac{2s^2}{L^2}\right) ds = q_0 \left(L - 3\frac{L}{2} + \frac{2L}{3}\right) = \frac{q_0 L}{6} = Q_3^4 \end{aligned}</math>
+</div>
+<div data-bbox="189 539 716 560" data-label="Text">
+<p>where <math>L = 1/\sqrt{2} = 0.7071</math>. Similarly, contribution to global node 4 is</p>
+</div>
+<div data-bbox="313 570 746 655" data-label="Equation-Block">
+<math display="block">\begin{aligned} Q_3^4 &amp;= \int_0^L q_0 \psi_3^4(s) ds = q_0 \int_0^L 4\frac{s}{L} \left(1 - \frac{s}{L}\right) ds \\ &amp;= 4q_0 \int_0^L \left(\frac{s}{L} - \frac{s^2}{L^2}\right) ds = 4q_0 \left(\frac{L}{2} - \frac{L}{3}\right) = \frac{4q_0 L}{6} \end{aligned}</math>
+</div>
+<div data-bbox="158 663 859 695" data-label="List-Group">
+<p>(c) The contribution of the boundary condition <math>q_n + 5u = 0</math> to the finite element equation associated with node 1 is</p>
+</div>
+<div data-bbox="245 701 813 785" data-label="Equation-Block">
+<math display="block">\begin{aligned} Q_3^2 &amp;= \int_0^{0.5} q_n \psi_3^{(2)}(s) ds = -5 \int_0^{0.5} (u_2^{(2)} \psi_2^{(2)} + u_6^{(2)} \psi_6^{(2)} + u_1^{(2)} \psi_1^{(2)}) \psi_3^{(2)} ds \\ &amp;= -5 \left(\frac{0.5}{30}\right) (4 \times U_1 + 2 \times U_2 - 1 \times U_3) = -\frac{1}{3} U_1 - \frac{1}{6} U_2 \end{aligned}</math>
+</div>
+<hr/>
+<div data-bbox="127 843 332 859" data-label="Section-Header">
+<h3>8.5.2 Fluid Mechanics</h3>
+</div>
+<div data-bbox="127 871 883 925" data-label="Text">
+<p>Here, we consider the equations governing potential flows of an ideal fluid. An <i>ideal fluid</i> is one that has zero viscosity and is incompressible. A fluid is said to be <i>incompressible</i> if the volume change is zero, (i.e., <math>\rho</math> is constant)</p>
+</div>
+<div data-bbox="465 932 544 947" data-label="Equation-Block">
+<math display="block">\nabla \cdot \mathbf{v} = 0</math>
+</div>
+<div data-bbox="811 934 882 949" data-label="Page-Footer">(8.5.33)</div>

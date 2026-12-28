@@ -1,0 +1,32 @@
+$12 aN INTRODUCTION 10 THE FINITE ELEMENT METHOD
+ky
+k= 20 Wim-°C)
+gy = 10’ W/m? (internal heat generation)
+Ty = 100°C, Ry = 0.02 m, L = 0.04 m
+k= k, constant
+Tr, 0)=T,
+(bottom)
+—\{§|_ >}
+Ry= 0.02 m
+Figure P8.27
+8.28 A series of heating cables have been placed in a conducting medium, as shown in Fig. P8.28.
+The medium has conductivities of ky =10 Wem: °C) and k, =15 Wi(cm-°C), the upper
+surface is exposed to a temperature of —5°C, and the lower surface is bounded by an insulating
+medium, Assume that each cable is a point source of 250 W/cm. Take the convection coefficient
+between the medium and the upper surface to be B = 5 W/(cm? - K). Use a8 x 8 mesh of linear
+rectangular (or triangular) elements in the computational domain (use any symmetry available in
+the problem), and formulate the problem (i.e., give element matrices for a typical element, give
+boundary conditions on primary and secondary variables, and compute convection boundary
+contributions).
+Convection [T',,=-5°C, B= 5 Wi(em?.°C))
+a 2em
+i 4com mi 4com \« 4cm >|
+Electric cables (@y = 250 W) <
+6cm
+= 10 Wi(em-°C), k, = 15 Wilem-°C),
+PRL LL Te
+Figure P8.28
+8.29 Formulate the finite element analysis information to determine the temperature distribution in the
+molded asbestos insulation shown in Fig. P8.29. Use the symmetry to identify a computational
+domain and give the specified boundary conditions at the nodes of the mesh. What is the
+connectivity of matrix for the mesh shown?

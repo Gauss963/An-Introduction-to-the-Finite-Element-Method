@@ -1,0 +1,43 @@
+<div data-bbox="158 77 531 94" data-label="Page-Header">74 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="184 131 637 148" data-label="Text">
+<p>Substituting (2.4.50) into (2.4.48), we obtain the weak form</p>
+</div>
+<div data-bbox="264 156 892 235" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega} \left[ k \left( \frac{\partial w}{\partial x} \frac{\partial T}{\partial x} + \frac{\partial w}{\partial y} \frac{\partial T}{\partial y} \right) - w g_0 \right] dx dy + \int_0^b w(0, y) \hat{q}(y) dy \\ + \beta \int_0^b w(a, y) [T(a, y) - T_\infty] dy \quad (2.4.51)</math>
+</div>
+<div data-bbox="182 243 890 276" data-label="Text">
+<p>Collecting terms involving both <math>w</math> and <math>T</math> into <math>B(\cdot, \cdot)</math>, and those involving only <math>w</math> into <math>l(\cdot)</math>, we can write (2.4.51) as</p>
+</div>
+<div data-bbox="472 288 890 305" data-label="Equation-Block">
+<math display="block">B(w, T) = l(w) \quad (2.4.52a)</math>
+</div>
+<div data-bbox="182 317 233 333" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="234 340 890 419" data-label="Equation-Block">
+<math display="block">B(w, T) = \int_{\Omega} k \left( \frac{\partial w}{\partial x} \frac{\partial T}{\partial x} + \frac{\partial w}{\partial y} \frac{\partial T}{\partial y} \right) dx dy + \beta \int_0^b w(a, y) T(a, y) dy \\ l(w) = \int_{\Omega} w g_0 dx dy - \int_0^b w(0, y) \hat{q}(y) dy + \beta \int_0^b w(a, y) T_\infty dy \quad (2.4.52b)</math>
+</div>
+<div data-bbox="182 426 457 443" data-label="Text">
+<p>The quadratic functional is given by</p>
+</div>
+<div data-bbox="214 451 890 537" data-label="Equation-Block">
+<math display="block">l(T) = \frac{k}{2} \int_{\Omega} \left[ \left( \frac{\partial T}{\partial x} \right)^2 + \left( \frac{\partial T}{\partial y} \right)^2 \right] dx dy + \frac{\beta}{2} \int_0^b T^2(a, y) dy \\ - \int_{\Omega} T g_0 dx dy + \int_0^b T(0, y) \hat{q}(y) dy - \beta \int_0^b T(a, y) T_\infty dy \quad (2.4.53)</math>
+</div>
+<div data-bbox="182 544 890 578" data-label="Text">
+<p>Note that the boundary integrals in this example are defined along the <math>y</math> or <math>x</math> axes, because the boundaries are parallel to either the <math>x</math>- or <math>y</math>-axis.</p>
+</div>
+<div data-bbox="156 639 511 658" data-label="Section-Header">
+<h2>2.5 VARIATIONAL METHODS</h2>
+</div>
+<div data-bbox="156 669 326 686" data-label="Section-Header">
+<h3>2.5.1 Introduction</h3>
+</div>
+<div data-bbox="156 696 916 878" data-label="Text">
+<p>Our objective in this section is to study the variational methods of approximation because they provide a background for the development of finite element models. The methods to be discussed include the Ritz and weighted-residual (e.g., Galerkin, Petrov–Galerkin, least-squares, and collocation) methods. In all these methods, we seek an approximate solution in the form of a linear combination of suitable approximation functions <math>\phi_j</math> and undetermined parameters <math>c_j</math>: <math>\sum_j c_j \phi_j</math>. The Ritz method uses the weak form, whereas the weighted-residual methods use the weighted-integral form (Step 1 of the weak-form development) to determine the parameters <math>c_j</math>. Various methods differ from each other in the choice of weight function <math>w</math> and approximation functions <math>\phi_j</math>. As we shall see in the coming chapters, the finite element method is an elementwise application of the classical variational methods.</p>
+</div>
+<div data-bbox="156 905 364 922" data-label="Section-Header">
+<h3>2.5.2 The Ritz Method</h3>
+</div>
+<div data-bbox="156 933 914 969" data-label="Text">
+<p>In the Ritz method, the coefficients <math>c_j</math> of the approximation are determined using the weak form of the problem, and hence, the choice of weight functions is restricted to the</p>
+</div>

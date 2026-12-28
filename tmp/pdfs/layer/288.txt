@@ -1,0 +1,37 @@
+CHAPTER 5: BEAMS AND FRAMES 277
+(%, 2). Note that there is no displacement in the direction of the coordinate y (i.e., v =0).
+However, there is a rotation about the y-axis, and it remains the same in both coordinate
+systems because y = y. Note that rotation @ is equal to —dw /dx in Euler—Bernoulli beam
+theory and it is equal to W in Timoshenko beam theory. Hence, the relationship between
+(uw, 0) and (@, w, @) can be written as
+a)* cosa sine 07° fu )*
+wp =| —sina cosa 0 w (5.4.5)
+6 0 0 1 6
+Therefore, the three nodal degrees of freedom (awe S}) at the ith node (i = 1, 2) in the (x,
+¥, Z) system are related to the three degrees of freedom (uf, w/, Sf) in the (x, y, z) system
+by
+a. ye ‘ e e
+iy cosa sina 0 uy
+wy —sine cosa 0 9 wy
+Sy 0 0 1 Si
+= ; (5.4.6a)
+ity cosa sina 0 uy
+Wo 0 —sina cosa 0 Wo
+rs 0 0 1 So
+or
+{AV =IT AQ (5.4.6b)
+Analogously, the element force vectors in the local and global coordinate systems are related
+according to
+(FY =IT V(r (5.4.7)
+Returning to Bq. (5.4. 1a), we substitute the transformation equations (5.4.6b) and (5.4.7)
+into (5.4. 1a) and obtain
+[KV ITI (AY SITY
+Premultiplying both sides with [7]-! =[T]", we obtain
+ITT LR FITY (AY = (FY or [KI AY = (FY (5.4.8)
+where
+[KV=(TVTRYITY, (PY SUT LF (5.4.9)
+Thus, if we know the element matrices [K | and (F°}° ofan element Q, inthe local coordinate
+system (, j,Z) , the element matrices in the global coordinate system are obtained by
+(5.4.9).
+Using [K If and {/°)° from Eq, (5.4.1) in (5.4.9) and carrying out the indicated matrix
+multiplications, we arrive at the following element stiffness matrix [K*] referred to the

@@ -1,0 +1,46 @@
+CHAPTER 12: BENDING OF ELASTIC PLATES — 637.
+The resultants can be written in terms of ul with the help of the assumed constitutive equa-
+tions (stress-strain relations) and strain-displacement relations. More complete development
+of this procedure can be found in the textbooks by Reddy (1999, 2002, 2004a).
+The two most commonly used displacement-based plate theories are the classical plate
+theory (CPT) and first-order shear deformation theory (SDT). CPT is an extension of the
+Euler—Bernoulli beam theory (see Section 5.2) from one dimension to two dimensions and
+is also known as the Kirchhoff plate theory. SDT is an extension of the Timoshenko beam
+theory (see Section 5.3) and is often known as the Hencky—Mindlin plate theory. A review
+of these plate theories and other refined plate theories can be found in Reddy (1999, 2004a).
+In this study, we shall review the governing equations and develop the finite element models
+of only the CPT and SDT.
+For a linear theory based on infinitesimal strains and orthotropic material properties, the
+in-plane displacements (w,, u) are uncoupled from the transverse deflection #. =w. The
+in-plane displacements (u,, uy) are governed by the plane elasticity equations discussed in
+Chapter 11. If there are no in-plane forces, the inplane displacements will be zero. Hence,
+we discuss only the equations governing the bending deformation and the associated finite
+element models.
+12.2 CLASSICAL PLATE THEORY
+12.2.1 Displacement Field
+The CPT is based on the assumptions that a straight line perpendicular to the plane of the
+plate is (1) inextensible, (2) remains straight, and (3) rotates such that it remains perpen-
+dicular to the tangent to the deformed surface [see Fig. 12.2.1(a)]. These assumptions are
+equivalent to specifying
+0, e%=0, a, =0 (2.2.1)
+The following assumed displacement field satisfies the assumptions
+ow
+44 (4,9,.2,0) = ay, — 2
+ax
+aw
+U(X, 9S 1) = Wyle Yt) — (12.2.2)
+oy
+u3(X,¥, 2,0) = u(x, yy, = wx, y, 8)
+where (1, 2, 43) denote the total displacements of the point (x, y, z) along the x, y, and z
+directions, respectively, and (u,, Wy, “;) represent displacements of a point on the midplane
+(x, y, 0) at time ft.
+The linear bending strains (due to the displacement w only) in (12.2.2) are (virtual
+strains are also listed)
+aw ow
+ax fe ax?
+Bs aw a vw
+ey P=-e) aye fe poh Pane) aa (12.2.3)
+2¢, i 25e,
+8 y ; # bu
+axdy
+and &,, =0, €y, =0, and

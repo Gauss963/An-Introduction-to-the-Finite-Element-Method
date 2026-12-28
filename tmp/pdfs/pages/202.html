@@ -1,0 +1,50 @@
+<div data-bbox="104 61 489 78" data-label="Page-Header">190 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="129 116 381 132" data-label="Text">
+<p>and its first derivative is given by</p>
+</div>
+<div data-bbox="343 141 616 193" data-label="Equation-Block">
+<math display="block">\frac{du_h}{dx} = \begin{cases} 0.06063 &amp; 0 \leq x \leq 96 \\ 0.0001 &amp; 96 \leq x \leq 216 \end{cases}</math>
+</div>
+<div data-bbox="160 202 680 220" data-label="Text">
+<p>The exact solution of Eqs. (4.5.9) subject to the boundary conditions</p>
+</div>
+<div data-bbox="217 231 744 270" data-label="Equation-Block">
+<math display="block">u(0) = 0, \left[ \left( a \frac{du}{dx} \right)_{x=96} - \left( a \frac{du}{dx} \right)_{x=96} \right] = 2P_0, \left( a \frac{du}{dx} \right)_{x=216} = P_0</math>
+</div>
+<div data-bbox="127 281 214 298" data-label="Text">
+<p>is given by</p>
+</div>
+<div data-bbox="296 310 656 409" data-label="Equation-Block">
+<math display="block">u(x) = \begin{cases} 0.128[x/(288-x)], &amp; 0 \leq x \leq 96 \\ 0.001(x-32), &amp; 96 \leq x \leq 216 \end{cases}</math>
+<math display="block">\frac{du}{dx} = \begin{cases} 36.864/(288-x)^2, &amp; 0 \leq x \leq 96 \\ 0.001, &amp; 96 \leq x \leq 216 \end{cases}</math>
+</div>
+<div data-bbox="127 422 578 439" data-label="Text">
+<p>In particular, the exact solution at nodes 2 and 3 is given by</p>
+</div>
+<div data-bbox="321 456 637 472" data-label="Equation-Block">
+<math display="block">u(96) = 0.064 \text{ in.}, \quad u(216) = 0.1840 \text{ in.}</math>
+</div>
+<div data-bbox="127 489 801 506" data-label="Text">
+<p>Thus, the two-element solution is about 1.8 percent off from the maximum displacement.</p>
+</div>
+<div data-bbox="127 506 834 538" data-label="Text">
+<p>Next consider a two-element mesh of quadratic elements. The element matrix and force vector for element 1 are</p>
+</div>
+<div data-bbox="223 551 734 613" data-label="Equation-Block">
+<math display="block">[K^1] = 10^4 \begin{bmatrix} 142.19 &amp; -159.37 &amp; 17.18 \\ -159.37 &amp; 266.67 &amp; -107.29 \\ 17.18 &amp; -107.29 &amp; 90.10 \end{bmatrix}, \quad [F^1] = \begin{bmatrix} Q_1^1 \\ 0 \\ Q_1^1 \end{bmatrix}</math>
+</div>
+<div data-bbox="127 627 651 644" data-label="Text">
+<p>The assembled stiffness matrix is of order <math>5 \times 5</math>, and it is of the form</p>
+</div>
+<div data-bbox="296 657 659 763" data-label="Equation-Block">
+<math display="block">[K] = \begin{bmatrix} K_{11}^1 &amp; K_{12}^1 &amp; K_{13}^1 &amp; 0 &amp; 0 \\ K_{21}^1 &amp; K_{22}^1 &amp; K_{23}^1 &amp; 0 &amp; 0 \\ K_{31}^1 &amp; K_{32}^1 &amp; K_{33}^1 + K_{11}^2 &amp; K_{12}^2 &amp; K_{13}^2 \\ 0 &amp; 0 &amp; K_{21}^2 &amp; K_{22}^2 &amp; K_{23}^2 \\ 0 &amp; 0 &amp; K_{31}^2 &amp; K_{22}^2 &amp; K_{33}^2 \end{bmatrix}</math>
+</div>
+<div data-bbox="127 777 832 812" data-label="Text">
+<p>After imposing boundary conditions (<math>U_1 = 0</math>, <math>Q_1^1 + Q_1^2 = 20,000</math>, <math>Q_3^2 = 10,000</math>), and solving the resulting <math>4 \times 4</math> equations, we obtain</p>
+</div>
+<div data-bbox="206 829 750 847" data-label="Equation-Block">
+<math display="block">U_2 = 0.02572 \text{ in.}, \quad U_3 = 0.06392 \text{ in.}, \quad U_4 = 0.12392 \text{ in.}, \quad U_5 = 0.18392 \text{ in.}</math>
+</div>
+<div data-bbox="127 864 833 914" data-label="Text">
+<p>The two-element solution obtained using the quadratic element is very accurate, as can be seen from a comparison of the finite element solution with the exact solution presented in Table 4.5.1.</p>
+</div>

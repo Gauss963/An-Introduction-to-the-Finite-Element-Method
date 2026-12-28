@@ -1,0 +1,38 @@
+<div data-bbox="113 74 500 92" data-label="Page-Header">382 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="113 110 870 164" data-label="Text">
+<p>Next, we consider a couple of steady-state solid mechanics problems. The reader is asked to visit the corresponding examples from Chapter 4 to have a complete background of the problems discussed here.</p>
+</div>
+<div data-bbox="137 212 489 230" data-label="Section-Header">
+<p><b>Example 7.3.4</b> (Axial Deformation of a Pier)</p>
+</div>
+<div data-bbox="137 238 843 272" data-label="Text">
+<p>Here we consider the axial deformation of a pier (Example 4.5.1). The problem is governed by the equations (see Fig. 7.3.3)</p>
+</div>
+<div data-bbox="297 280 843 317" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left[ \frac{1}{4} E(1+x) \frac{du}{dx} \right] = 6.25(1+x), \quad 0 &lt; x &lt; 2 \quad (7.3.4a)</math>
+</div>
+<div data-bbox="332 329 843 369" data-label="Equation-Block">
+<math display="block">\left[ \frac{1}{4} E(1+x) \frac{du}{dx} \right]_{x=0} = -5, \quad u(2) = 0 \quad (7.3.4b)</math>
+</div>
+<div data-bbox="135 375 803 394" data-label="Text">
+<p>For this case, the data of the problem is MODEL = 1, NTYPE = 1, and ITEM = 0 with</p>
+</div>
+<div data-bbox="187 408 787 441" data-label="Equation-Block">
+<math display="block">a = \frac{1}{4} E(1+x) \rightarrow a_0 = 0.25E, \quad a_1 = 0.25E; \quad b = 0 \rightarrow b_0 = 0.0, \quad b_1 = 0.0</math>
+</div>
+<div data-bbox="154 451 821 472" data-label="Equation-Block">
+<math display="block">c = 0 \rightarrow c_0 = 0.0, \quad c_1 = 0.0; \quad f = 6.25(1+x) \rightarrow f_0 = 6.25, \quad f_1 = 6.25, \quad f_2 = 0.0</math>
+</div>
+<div data-bbox="134 488 500 508" data-label="Text">
+<p>For <math>E = 28 \times 10^9 \text{ N/m}^2</math>, the input data becomes</p>
+</div>
+<div data-bbox="245 527 729 546" data-label="Equation-Block">
+<math display="block">AX0 = 7 \times 10^9, \quad AX1 = 7 \times 10^9, \quad BX0 = 0.0, \quad BX1 = 0.0</math>
+</div>
+<div data-bbox="170 559 803 579" data-label="Equation-Block">
+<math display="block">CX0 = 0.0, \quad CX1 = 0.0, \quad FX0 = 6.25 \times 10^3, \quad FX1 = 6.25 \times 10^3, \quad FX2 = 0.0</math>
+</div>
+<div data-bbox="223 607 743 818" data-label="Image"><img/></div>
+<div data-bbox="261 830 706 848" data-label="Caption">
+<p><b>Figure 7.3.3</b> The concrete pier problem of Example 7.3.4.</p>
+</div>

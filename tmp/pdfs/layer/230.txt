@@ -1,0 +1,34 @@
+218) ANINTRODUCTION TO THE FINITE ELEMENT METHOD.
+d=1Sin  T=200Ib.f
+Figure P4.7 Figure P4.8
+}e— 500 mm
+48 A steel shaft and an aluminum tube are connected to a fixed support and to a rigid disk, as
+shown in Fig, P4.8. If the torque applied at the end is equal to T = 6, 325 Nem, determine the
+shear stresses in the steel shaft and aluminum tube. Use G, =77 GPa and G, =27 GPa.
+Heat Transfer
+4.9 Consider heat transfer in a plane wall of total thickness 1, The left surface is maintained at
+temperature 7) and the right surface is exposed to ambient temperature 7, with heat transfer
+coefficient 6, Determine the temperature distribution in the wall and heat input at the left
+surface of the wall for the following data: L = 0.1 m,k = 0.01 Wim °C), 6 = 25 Wm? - °C),
+T)=S0°C, and 7, °C. Solve for nodal temperatures and the heat at the left wall using (a) wo.
+linear finite elements and (b) one quadratic element. Answer: (a) Uy = 27.59°C, Uy =5.179°C,
+O| =4.482 Wim? = —@3.
+4.10 An insulating wall is constructed of three homogeneous layers with conductivities k,, ky, and
+ky in intimate contact (see Fig. P4.10), Under steady-state conditions, the temperatures of the
+media in contact at the left and right surfaces of the wall are at ambient temperatures of 7
+and 7, respectively, and film coefficients f;, and Bg, respectively. Determine the temperatures
+on the left and right surfaces as well as at the interfaces. Assume that there is no internal heat
+generation and that the heat flow is one-dimensional (7/dy =0). Answer: U, = 61.582°C,
+Uy = 61.198°C, Uy = 60.749°C, Us = 60.612°C.
+Air at temperature, 7.°= 35°C
+Film coefficient, By= 15 W/(m?-°C)
+k= 50 Wim: °C)
+k= 30 Wim: °C)
+A= 70 Whim: °C)
+y= 50mm
+y= 35 mm
+hy= 25mm
+TL= 100°C
+By, = 10 WAm?- °C)
+i ky ky
+Figure P4.10

@@ -1,0 +1,49 @@
+<div data-bbox="139 71 513 88" data-label="Page-Header">78 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="163 125 376 142" data-label="Text">
+<p>and <math>K_{ij}</math> and <math>F_j</math> are given by</p>
+</div>
+<div data-bbox="240 151 869 189" data-label="Equation-Block">
+<math display="block">K_{ij} = B(\phi_i, \phi_j) = \int_0^1 \left( \frac{d\phi_j}{dx}, \frac{d\phi_j}{dx} - \phi_i \phi_j \right) dx, \quad I(\phi_i) = - \int_0^1 \phi_i x^2 dx \quad (2.5.11)</math>
+</div>
+<div data-bbox="161 197 869 232" data-label="Text">
+<p>The same result as in (2.5.11) can be obtained by minimizing the quadratic functional [set <math>a = 1, c = -1, f = -x^2, L = 1</math>, and <math>u(1) = 0</math> in Eq. (2.4.24)]</p>
+</div>
+<div data-bbox="352 239 674 284" data-label="Equation-Block">
+<math display="block">I(u) = \frac{1}{2} \int_0^1 \left[ \left( \frac{du}{dx} \right)^2 - u^2 + 2x^2u \right] dx</math>
+</div>
+<div data-bbox="161 291 816 310" data-label="Text">
+<p>Substituting for <math>u \approx U_N</math> from (2.5.3), with <math>\phi_0 = 0</math>, into the above functional, we obtain</p>
+</div>
+<div data-bbox="195 317 830 370" data-label="Equation-Block">
+<math display="block">I(c_1, c_2, \dots, c_N) = \frac{1}{2} \int_0^1 \left[ \left( \sum_{j=1}^N c_j \frac{d\phi_j}{dx} \right)^2 - \left( \sum_{j=1}^N c_j \phi_j \right)^2 + 2x^2 \left( \sum_{j=1}^N c_j \phi_j \right) \right] dx</math>
+</div>
+<div data-bbox="161 377 565 394" data-label="Text">
+<p>The necessary condition for the minimum of <math>I</math> is that</p>
+</div>
+<div data-bbox="263 402 866 543" data-label="Equation-Block">
+<math display="block">\begin{aligned} \frac{\partial I}{\partial c_i} &amp;= 0 = \int_0^1 \left[ \frac{d\phi_i}{dx} \left( \sum_{j=1}^N c_j \frac{d\phi_j}{dx} \right) - \phi_i \left( \sum_{j=1}^N c_j \phi_j \right) + \phi_i x^2 \right] dx \\ &amp;= \sum_{j=1}^N \left[ \int_0^1 \left( \frac{d\phi_i}{dx} \frac{d\phi_j}{dx} - \phi_i \phi_j \right) dx \right] c_j + \int_0^1 \phi_i x^2 dx \\ &amp;= \sum_{j=1}^N K_{ij} c_j - F_j \quad \text{for } i = 1, 2, \dots, N \end{aligned} \quad (2.5.12)</math>
+</div>
+<div data-bbox="158 551 866 585" data-label="Text">
+<p>Clearly, <math>K_{ij}</math> and <math>F_j</math> are the same as those defined in Eq. (2.5.11). Equations (2.5.12) hold for any choice of admissible approximation functions <math>\phi_i</math>.</p>
+</div>
+<div data-bbox="158 585 866 684" data-label="Text">
+<p>Next, we discuss the choice of <math>\phi_i</math> and <math>\phi_0</math>. Since both boundary conditions <math>u(0) = u(1) = 0</math> are homogeneous and of the essential type, we take <math>\phi_0 = 0</math> and select <math>\phi_i</math> in the <math>N</math>-parameter Ritz approximation to satisfy the conditions <math>\phi_i(0) = \phi_i(1) = 0</math>. Clearly, the function <math>(0 - x)(1 - x)</math> vanishes at <math>x = 0</math> and <math>x = 1</math>, and its first derivative is nonzero. Hence, we take <math>\phi_i = x(1 - x)</math>. The next function in the sequence is obviously <math>\phi_2 = x^2(1 - x)</math> (or <math>\phi_2 = x(1 - x)^2</math>). Thus, the following set of functions are admissible:</p>
+</div>
+<div data-bbox="207 694 864 715" data-label="Equation-Block">
+<math display="block">\phi_1 = x(1 - x), \quad \phi_2 = x^2(1 - x), \dots, \quad \phi_i = x^i(1 - x), \dots, \quad \phi_N = x^N(1 - x) \quad (2.5.13)</math>
+</div>
+<div data-bbox="158 726 306 742" data-label="Text">
+<p>The approximation</p>
+</div>
+<div data-bbox="300 753 864 773" data-label="Equation-Block">
+<math display="block">U_N = c_1 x(1 - x) + c_2 x^2(1 - x) + \dots + c_N x^N(1 - x) \quad (2.5.14a)</math>
+</div>
+<div data-bbox="158 784 277 800" data-label="Text">
+<p>is equivalent to</p>
+</div>
+<div data-bbox="299 811 864 831" data-label="Equation-Block">
+<math display="block">U_N = \hat{c}_1 x(1 - x) + \hat{c}_2 x(1 - x)^2 + \dots + \hat{c}_N x(1 - x)^N \quad (2.5.14b)</math>
+</div>
+<div data-bbox="156 840 864 925" data-label="Text">
+<p>It should be noted that if we select, for example, the functions <math>\phi_1 = x^2(1 - x)</math>, <math>\phi_2 = x^3(1 - x)</math>, and so on [not including <math>x(1 - x)</math>], the completeness requirement is violated, because the set cannot be used to generate the linear term <math>x</math> of the exact solution, if the solution has such a term. As a rule, we must start with the lowest-order admissible function and include all admissible, higher-order functions up to the desired degree.</p>
+</div>

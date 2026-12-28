@@ -1,0 +1,14 @@
+CHAPTER 9; INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS — 565
+(a)
+(b)
+Figure 9.4.3 Connecting elements of the same order. The C° elements of the same order ensure the
+C° continuity along the element interfaces: (a) linear elements; and (b) quadratic and
+cubic elements.
+Combining elements of different kinds naturally arises in solid and structural mechanics
+problems. For example, plate bending elements (2-D) can be connected to a beam element
+(1-D). If the plate element is based on the classical plate theory (see Chapter 12), the beam
+element should be one based on the Euler—Bernoulli beam theory so that they have the
+same degrees of freedom at the connecting node. When a plane elasticity element (see
+Chapter 11) is connected to a beam element, which are not compatible with the former
+(b)
+Figure 9.4.4 The (a) h-version and (b) p-version mesh refinements.

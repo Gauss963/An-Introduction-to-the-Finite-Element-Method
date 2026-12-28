@@ -1,0 +1,23 @@
+<div data-bbox="221 43 842 56" data-label="Page-Header">CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MODELS</div>
+<div data-bbox="862 41 900 56" data-label="Page-Header">119</div>
+<div data-bbox="143 75 900 111" data-label="Text">
+<p>Lagrange interpolation of the variables, i.e., all problems for which the primary variables are the dependent unknowns—not their derivatives.</p>
+</div>
+<div data-bbox="143 121 413 139" data-label="Section-Header">
+<h3>Step 3. Finite Element Model</h3>
+</div>
+<div data-bbox="143 148 900 293" data-label="Text">
+<p>The weak form (3.2.7) or (3.2.9) is equivalent to the differential equation (3.2.1) over the element <math>\Omega_e</math>, and it also contains the natural boundary conditions (3.2.6). Further, the finite element approximations (3.2.16) and (3.2.24) are the interpolants of the solution. The substitution of (3.2.16) or (3.2.24) into (3.2.7) will give the necessary algebraic equations among the nodal values <math>u_i^e</math> and <math>Q_i^e</math> of the element <math>\Omega_e</math>. In order to develop the finite element model based on the weak form (3.2.7), it is <i>not</i> necessary to decide <i>a priori</i> the degree of approximation of <math>u_h^e</math>. The finite element model can be developed for an arbitrary degree of interpolation:</p>
+</div>
+<div data-bbox="421 300 900 345" data-label="Equation-Block">
+<math display="block">u \approx u_h^e = \sum_{j=1}^n u_j^e \psi_j^e(x) \quad (3.2.28)</math>
+</div>
+<div data-bbox="143 352 900 406" data-label="Text">
+<p>where <math>\psi_j^e</math> are the Lagrange interpolation functions of degree <math>n - 1</math>. For <math>n &gt; 2</math>, the weak form in (3.2.7) must be modified to include nonzero secondary variables, if any, at interior nodes. This modification is discussed next.</p>
+</div>
+<div data-bbox="143 407 900 446" data-label="Text">
+<p>The integration by parts in Step 2 [see Eq. (3.2.5)] of the weak-form development for an element with interior nodes is carried out by intervals <math>(x_1^e, x_2^e), (x_2^e, x_3^e), \dots, (x_{n-1}^e, x_n^e)</math>:</p>
+</div>
+<div data-bbox="165 451 897 910" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 &amp;= \sum_{i=1}^{n-1} \left\{ a \frac{dw}{dx} \frac{du}{dx} + cwu - wf \right\} dx - \left[ w(x) a \frac{du}{dx} \right]_{x_1^e}^{x_{n-1}^e} \\ &amp;= \int_{x_1^e}^{x_n^e} \left( a \frac{dw}{dx} \frac{du}{dx} + cwu - wf \right) dx - w(x_1^e) \left( -a \frac{du}{dx} \right)_{x_1^e} - w(x_2^e) \left( a \frac{du}{dx} \right)_{x_2^e} \\ &amp;\quad - w(x_2^e) \left( -a \frac{du}{dx} \right)_{x_2^e} - w(x_3^e) \left( a \frac{du}{dx} \right)_{x_3^e} - \dots \\ &amp;\quad - w(x_{n-1}^e) \left( -a \frac{du}{dx} \right)_{x_{n-1}^e} - w(x_n^e) \left( a \frac{du}{dx} \right)_{x_n^e} \\ &amp;= \int_{x_1^e}^{x_n^e} \left( a \frac{dw}{dx} \frac{du}{dx} + cwu - wf \right) dx - w(x_1^e) \left( -a \frac{du}{dx} \right)_{x_1^e} \\ &amp;\quad - w(x_2^e) \left[ \left( a \frac{du}{dx} \right)_{x_2^e} + \left( -a \frac{du}{dx} \right)_{x_2^e} \right] - w(x_3^e) \left[ \left( a \frac{du}{dx} \right)_{x_3^e} + \left( -a \frac{du}{dx} \right)_{x_3^e} \right] \\ &amp;\quad \dots - w(x_{n-1}^e) \left[ \left( a \frac{du}{dx} \right)_{x_{n-1}^e} + \left( -a \frac{du}{dx} \right)_{x_{n-1}^e} \right] - w(x_n^e) \left( a \frac{du}{dx} \right)_{x_n^e} \\ &amp;= \int_{x_1^e}^{x_n^e} \left( a \frac{dw}{dx} \frac{du}{dx} + cwu - wf \right) dx - w(x_1^e) Q_1^e - w(x_2^e) Q_2^e - w(x_3^e) Q_3^e \\ &amp;\quad - \dots - w(x_{n-1}^e) Q_{n-1}^e - w(x_n^e) Q_n^e \end{aligned} \quad (3.2.29a)</math>
+</div>

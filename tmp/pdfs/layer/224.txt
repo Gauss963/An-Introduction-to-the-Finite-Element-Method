@@ -1,0 +1,19 @@
+212 an inrropucHoN To THE FINITE ELEMENT METHOD
+where A! and A? denote vectors of the global displacement components ahead and behind
+(in terms of numbering) the constrained displacement degrees of freedom u, in the mesh.
+‘We also note that the transformed displacement vector A contains the global displacement
+vectors A! and A? and the local (constrained) displacement vector 0.
+The remaining steps of the procedure are the same as that described in Sections 4.6.2
+and 4.6.3. Thus, we obtain
+KA=F (4.6.54)
+where the transformed global stiffness matrix K and global force vector F are known in
+terms of the assembled global stiffness matrix K and force vector F as [see Eq. (4.6.7)]
+K=T'kKT, f=T"F (4.6.55)
+Since the constrained displacements are a part of the global system of equations, we may
+impose the boundary conditions on them directly (such as #, =0 at an inclined roller
+support, where n denotes the coordinate normal to the roller).
+In summary, we may introduce a transformation of the displacements that facilitates the
+imposition of boundary conditions or inclusion of constraints on the displacements. Once
+the transformation T is identified, we may use Eq. (4.6.7) or (4.6.55) to obatin the modified
+equations that have the desired effect. We revisit the problems of Examples 4.6.3 and 4.6.4
+to illustrate the ideas described here.

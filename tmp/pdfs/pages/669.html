@@ -1,0 +1,26 @@
+<div data-bbox="553 39 875 53" data-label="Page-Header">CHAPTER 12: BENDING OF ELASTIC PLATES 663</div>
+<div data-bbox="184 108 846 178" data-label="Equation-Block">
+<math display="block">a/b = \sqrt{2}, \quad \Delta t = 0.01</math>
+<math display="block">q(x, y, t) = q_0(x, y)H(t) \quad \text{where} \quad q_0(x, y) = \begin{cases} 1 &amp; \text{for } 0 &lt; x, y \leq 0.2 \\ 0 &amp; \text{for } x, y &gt; 0.2 \end{cases} \quad (12.5.8)</math>
+</div>
+<div data-bbox="143 185 850 235" data-label="Text">
+<p>and <math>H(t)</math> is the Heaviside unit step function. The geometry and boundary conditions are shown in Fig. 12.5.3. A nonuniform mesh of <math>4 \times 4</math> nine-node shear deformation elements is used in a quadrant of the plate.</p>
+</div>
+<div data-bbox="143 236 850 354" data-label="Text">
+<p>The center deflection and bending moments of the present linear analysis are compared with the analytical thick- and thin-plate solutions of Reismann and Lee (1969) in Fig. 12.5.4. We note significant difference between the solutions of the two theories. The present finite element solutions for the center deflection and bending moment are in excellent agreement with the thick-plate solution of Reismann and Lee (1969). Since the bending moment in the finite element method is calculated at the Gauss points, it is not expected to match exactly with the analytical solution at the center of the plate.</p>
+</div>
+<div data-bbox="118 418 310 437" data-label="Section-Header">
+<h2>12.6 SUMMARY</h2>
+</div>
+<div data-bbox="116 447 877 726" data-label="Text">
+<p>Finite element models of the CPT and SDT have been developed in this chapter. <math>C^1</math> continuity of the transverse deflection <math>w</math> (i.e., the deflection and its derivatives are continuous between elements) is required in CPT, whereas <math>C^0</math> continuity (i.e., only the variables are continuous between elements) of the generalized displacements <math>(w, \phi_x, \phi_y)</math> is required in SDT. Triangular and rectangular elements with <math>C^1</math> continuity have been discussed. Two four-node rectangular elements, one with <math>(w, \partial w/\partial x, \partial w/\partial y)</math> and another with <math>(w, \partial w/\partial x, \partial w/\partial y, \partial^2 w/\partial x \partial y)</math> as degrees of freedom, have been presented for CPT. The first one is a nonconforming element that does not satisfy continuity of the normal derivative along element sides, and the second is a conforming element. Linear and quadratic rectangular elements of SDT have been developed. They require selective evaluation of the stiffness coefficients. The bending stiffness coefficients are evaluated using full integration, and the transverse shear stiffness coefficients are evaluated using reduced integration to avoid the shear locking that occurs when these elements are used to model thin plates. Finite element equations of vibration, stability, and static and dynamic responses have been developed and numerical results are presented.</p>
+</div>
+<div data-bbox="116 752 262 771" data-label="Section-Header">
+<h2>PROBLEMS</h2>
+</div>
+<div data-bbox="168 781 875 833" data-label="Text">
+<p><b>12.1</b> Investigate the displacement and slope compatibility of the nonconforming rectangular element CPT(N). <i>Hint:</i> Use the edge connecting nodes 1 and 2 and check if the displacement <math>w</math> and slopes <math>\partial w/\partial x</math> and <math>\partial w/\partial y</math> are continuous.</p>
+</div>
+<div data-bbox="116 836 875 919" data-label="Text">
+<p><b>12.2–12.10</b> For the plate bending problems (CPT and SDT) given in Figs. P12.2–P12.10, give the specified primary and secondary degrees of freedom and their values for the meshes shown. The dashed lines in the figures indicate simply supported boundary conditions. You are required to give values of the loads for at least a couple of representative loads.</p>
+</div>

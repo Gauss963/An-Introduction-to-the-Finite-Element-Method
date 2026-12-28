@@ -1,0 +1,42 @@
+<div data-bbox="127 76 511 92" data-label="Page-Header">
+<p>440 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="127 112 884 146" data-label="Text">
+<p>global matrix contain zeros because <math>K_{IJ} = 0</math> when global nodes <math>I</math> and <math>J</math> do not correspond to nodes of the same element in the mesh.</p>
+</div>
+<div data-bbox="127 148 884 221" data-label="Text">
+<p>This completes the first five steps in the finite element modeling of the model equation (8.2.1). The next two steps of the analysis, namely, the imposition of boundary conditions and solution of equations will remain the same as for one-dimensional problems. The postprocessing of the solution for two-dimensional problems is discussed next.</p>
+</div>
+<div data-bbox="127 249 342 266" data-label="Section-Header">
+<h3>8.2.8 Postcomputations</h3>
+</div>
+<div data-bbox="127 275 756 294" data-label="Text">
+<p>The finite element solution at any point <math>(x, y)</math> in an element <math>\Omega_e</math> is given by</p>
+</div>
+<div data-bbox="388 301 884 344" data-label="Equation-Block">
+<math display="block">u_h^e(x, y) = \sum_{j=1}^n u_j^e \psi_j^e(x, y) \quad (8.2.65)</math>
+</div>
+<div data-bbox="127 352 538 369" data-label="Text">
+<p>and its derivatives are computed from (8.2.65) as</p>
+</div>
+<div data-bbox="328 376 884 421" data-label="Equation-Block">
+<math display="block">\frac{\partial u_h^e}{\partial x} = \sum_{j=1}^n u_j^e \frac{\partial \psi_j^e}{\partial x}, \quad \frac{\partial u_h^e}{\partial y} = \sum_{j=1}^n u_j^e \frac{\partial \psi_j^e}{\partial y} \quad (8.2.66)</math>
+</div>
+<div data-bbox="127 429 884 483" data-label="Text">
+<p>Equations (8.2.65) and (8.2.66) can be used to compute the solution and its derivatives at any point <math>(x, y)</math> in the element. It is useful to generate, by the interpolation of (8.2.65), information needed to plot contours of <math>u_h^e</math> and its gradient.</p>
+</div>
+<div data-bbox="127 483 884 681" data-label="Text">
+<p>The derivatives of <math>u_h^e</math> will not be continuous at interelement boundaries because continuity of the derivatives is not imposed during the assembly procedure. The weak form of the equations suggests that the primary variable is <math>u</math>, which is to be carried as the nodal variable. If additional variables, such as higher-order derivatives of the dependent unknown, are carried as nodal variables in the interest of making them continuous across interelement boundaries, the degree of interpolation (or order of the element) increases. In addition, the continuity of higher-order derivatives that are not identified as the primary variables may violate the physical principles of the problem. For example, making <math>\partial u / \partial x</math> continuous will violate the requirement that <math>q_x (= a_{11} \partial u / \partial x)</math> be continuous at the interface of two dissimilar materials because <math>a_{11}</math> is different for the two materials at the interface.</p>
+</div>
+<div data-bbox="157 684 854 701" data-label="Text">
+<p>For the linear triangular element, the derivatives are constants within each element:</p>
+</div>
+<div data-bbox="227 707 884 800" data-label="Equation-Block">
+<math display="block">\begin{aligned} \psi_j^e &amp;= \frac{1}{2A_e}(\alpha_j + \beta_j x + \gamma_j y), &amp; \frac{\partial \psi_j^e}{\partial x} &amp;= \frac{1}{2A_e} \beta_j, &amp; \frac{\partial \psi_j^e}{\partial y} &amp;= \frac{1}{2A_e} \gamma_j \\ \frac{\partial u_h^e}{\partial x} &amp;= \sum_{j=1}^n u_j^e \beta_j, &amp; \frac{\partial u_h^e}{\partial y} &amp;= \sum_{j=1}^n u_j^e \gamma_j \end{aligned} \quad (8.2.67)</math>
+</div>
+<div data-bbox="127 807 882 842" data-label="Text">
+<p>For linear rectangular elements, <math>\partial U^e / \partial \bar{x}</math> is linear in <math>\bar{y}</math> and <math>\partial u_h^e / \partial \bar{y}</math> is linear in <math>\bar{x}</math> [see (8.2.32b)]:</p>
+</div>
+<div data-bbox="127 847 884 944" data-label="Equation-Block">
+<math display="block">\begin{aligned} \frac{\partial \psi_j^e}{\partial \bar{x}} &amp;= -\frac{1}{a} \left( 1 - \frac{\bar{y} + \bar{y}_j}{b} \right), &amp; \frac{\partial \psi_j^e}{\partial \bar{y}} &amp;= -\frac{1}{b} \left( 1 - \frac{\bar{x} + \bar{x}_j}{a} \right) \\ \frac{\partial u_h^e}{\partial \bar{x}} &amp;= \frac{1}{a} \sum_{j=1}^n (-1)^{j+2} u_j^e \left( 1 - \frac{\bar{y} + \bar{y}_j}{b} \right), &amp; \frac{\partial u_h^e}{\partial \bar{y}} &amp;= \frac{1}{b} \sum_{j=1}^n (-1)^{j+2} u_j^e \left( 1 - \frac{\bar{x} + \bar{x}_j}{a} \right) \end{aligned} \quad (8.2.68)</math>
+</div>

@@ -1,0 +1,46 @@
+4.11
+4.12
+4.13
+4.14
+CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS 219)
+Rectangular fins are used to remove heat from the surface of a body by conduction along
+the fins and convection from the surface of the fins into the surroundings. The fins are 100
+mm long, 5 mm wide, and | mm thick, and made of aluminum with thermal conductivity k =
+170 Wim -*C). The natural convection heat transfer coefficient associated with the surrounding
+air is 8 =35 W/m? - °C) and the ambient temperature is Tx, = 20°C. Assuming that the heat
+transfer is one dimensional along the length of the fins and that the heat transfer in each fin is
+independent of the others, determine the temperature distribution along the fins and the heat
+removed from each fin by convection. Use (a) four linear elements, and (b) two quadratic
+elements.
+Find the heat transfer per unit area through the composite wall shown in Fig. P4.12, Assume
+one-dimensional heat flow,
+dy hy a
+k= 150 Wm: °C)
+ky = 30 Wi(m- °C)
+A= 70 Wim. °C)
+ky = 50 Wit: °C)
+fy = 25 mm
+f= 75 mm
+of: f= 50mm
+care
+Torneo ™ 320°C sen Tovitace = 66°C
+Figure P4.12
+A steel rod of diameter D =2 cm, length L = 5 cm, and thermal conductivity k = 50 W/(m-°C)
+is exposed to ambient air at T, = 20°C with a heat transfer coefficient 6 = 100 Wim2°C), If
+the left end of the rod is maintained at temperature Ty = 320°C, determine the temperatures
+at distances 25 mm and 50 mm from the left end, and the heat at the left end. The governing
+equation of the problem is
+da 2
+=O onsen for O<x<L
+dx?
+where 0 =T ~ Tz, T is the temperature, and m? = 6.P/Ak. The boundary conditions are
+(0) =7 (0) — Tx, = 300°C, (4+ fo) =0
+dx kb) |g
+Use (a) two linear elements and (b) one quadratic element to solve the problem by the finite
+element method. Compare the finite element nodal temperatures against the exact values. An-
+swer: (a) Uy = 300°C, U.=211.97°C, U; =179.24°C, Q} 521.1 Wim’. (b) U, = 300°C,
+Uy = 213.07°C, Us = 180.77°C, Of = 4,569.9 Wim?.
+Find the temperature distribution in the tapered fin shown in Fig. P4.14. Assume that the
+temperature at the root of the fin is 250°F, the conductivity & = 120 Btu/(h-ft-F), and the film
+coefficient 6 = 15 Btu/(h-ft?-°F); use three linear elements. The ambient temperature at the top
+and bottom of the fin is T.. = 75°F. Answer: 1 (tip) = 166.23°F, T; = 191.1°R, Ts =218.80°F.

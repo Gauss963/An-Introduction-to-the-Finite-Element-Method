@@ -1,0 +1,108 @@
+<div data-bbox="113 74 500 91" data-label="Page-Header">
+<p>410 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</p>
+</div>
+<div data-bbox="232 110 631 127" data-label="Caption">
+<p><b>Table 8.1.1</b> Some examples of the Poisson equation</p>
+</div>
+<div data-bbox="124 135 856 743" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th colspan="5"><math>-\nabla \cdot (k \nabla u) = f</math> in <math>\Omega</math></th>
+</tr>
+<tr>
+<th colspan="5">Natural boundary condition: <math>k \frac{\partial u}{\partial n} + \beta(u - u_\infty) = q</math> on <math>\Gamma_q</math></th>
+</tr>
+<tr>
+<th colspan="5">Essential boundary condition: <math>u = \hat{u}</math> on <math>\Gamma_u</math></th>
+</tr>
+<tr>
+<th>Field of application</th>
+<th>Primary variable <math>u</math></th>
+<th>Material constant <math>k</math></th>
+<th>Source variable <math>f</math></th>
+<th>Secondary variables <math>q</math>, <math>\frac{\partial u}{\partial x}</math>, <math>\frac{\partial u}{\partial y}</math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heat transfer</td>
+<td>Temperature <math>T</math></td>
+<td>Conductivity <math>k</math></td>
+<td>Heat source <math>g</math></td>
+<td>Heat flow due to conduction <math>k \frac{\partial T}{\partial n}</math> convection <math>h(T - T_\infty)</math></td>
+</tr>
+<tr>
+<td>Irrotational flow of an ideal fluid</td>
+<td>Stream function <math>\psi</math></td>
+<td>Density <math>\rho</math></td>
+<td>Mass production <math>\sigma</math></td>
+<td>Velocities <math>\frac{\partial \psi}{\partial x} = -v</math><br/><math>\frac{\partial \psi}{\partial y} = u</math><br/><math>\frac{\partial \psi}{\partial x} = u</math><br/><math>\frac{\partial \psi}{\partial y} = v</math></td>
+</tr>
+<tr>
+<td></td>
+<td>Velocity potential <math>\phi</math></td>
+<td>Density <math>\rho</math></td>
+<td>Mass production <math>\sigma</math></td>
+<td></td>
+</tr>
+<tr>
+<td>Groundwater flow</td>
+<td>Piezometric head <math>\phi</math></td>
+<td>Permeability <math>K</math></td>
+<td>Recharge <math>f</math> (pumping, <math>-f</math>)</td>
+<td>Seepage <math>q = k \frac{\partial \phi}{\partial n}</math><br/>Velocities <math>u = -k \frac{\partial \phi}{\partial x}</math><br/><math>v = -k \frac{\partial \phi}{\partial y}</math></td>
+</tr>
+<tr>
+<td>Torsion of cylindrical members</td>
+<td>Stress function <math>\Psi</math></td>
+<td><math>k = 1</math></td>
+<td><math>f = 2</math></td>
+<td><math>G\theta \frac{\partial \Psi}{\partial x} = -\sigma_{yz}</math></td>
+</tr>
+<tr>
+<td>Electrostatics</td>
+<td>Scalar potential <math>\phi</math></td>
+<td><math>G = \text{shear modulus}</math></td>
+<td><math>\theta = \text{angle of twist per unit length}</math></td>
+<td><math>G\theta \frac{\partial \Psi}{\partial y} = \sigma_{xz}</math></td>
+</tr>
+<tr>
+<td>Magnetostatics</td>
+<td>Magnetic potential <math>\phi</math></td>
+<td>Dielectric constant <math>\epsilon</math></td>
+<td>Charge density <math>\rho</math></td>
+<td>Displacement flux density <math>D_n</math></td>
+</tr>
+<tr>
+<td>Membranes</td>
+<td>Transverse deflection <math>u</math></td>
+<td>Permeability <math>\mu</math></td>
+<td>Charge density <math>\rho</math></td>
+<td>Magnetic flux density <math>B_n</math></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Tension in membrane <math>T</math></td>
+<td>Transversely distributed load</td>
+<td>Normal force <math>q</math></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="111 769 539 788" data-label="Section-Header">
+<h2>8.2 BOUNDARY VALUE PROBLEMS</h2>
+</div>
+<div data-bbox="111 798 354 815" data-label="Section-Header">
+<h3>8.2.1 The Model Equation</h3>
+</div>
+<div data-bbox="111 825 869 860" data-label="Text">
+<p>Consider the problem of finding the solution <math>u(x, y)</math> of the second-order partial differential equation</p>
+</div>
+<div data-bbox="209 867 869 906" data-label="Equation-Block">
+<math display="block">-\frac{\partial}{\partial x} \left( a_{11} \frac{\partial u}{\partial x} + a_{12} \frac{\partial u}{\partial y} \right) - \frac{\partial}{\partial y} \left( a_{21} \frac{\partial u}{\partial x} + a_{22} \frac{\partial u}{\partial y} \right) + a_{00}u - f = 0 \quad (8.2.1)</math>
+</div>
+<div data-bbox="111 911 869 948" data-label="Text">
+<p>for given data <math>a_{ij}</math> (<math>i, j = 1, 2</math>), <math>a_{00}</math> and <math>f</math>, and specified boundary conditions. The form of the boundary conditions will be apparent from the weak formulation. As a special case, we</p>
+</div>

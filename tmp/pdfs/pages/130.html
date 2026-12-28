@@ -1,0 +1,29 @@
+<div data-bbox="132 74 514 91" data-label="Page-Header">118 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="312 109 700 419" data-label="Figure"><img/></div>
+<div data-bbox="129 433 887 467" data-label="Caption">
+<p><b>Figure 3.2.6</b> One-dimensional Lagrange quadratic element and its interpolation functions: (a) geometry of the element; (b) interpolation functions.</p>
+</div>
+<div data-bbox="129 518 887 608" data-label="Text">
+<p>The interpolation properties (3.2.18a) and (3.2.18b) can be used to construct the Lagrange interpolation functions of any degree. For example, the quadratic interpolation functions (3.2.27) can be derived using the interpolation property (3.2.18a). Since <math>\psi_1^e(\bar{x})</math> must vanish at nodes 2 and 3, i.e., at <math>\bar{x} = \frac{1}{2}h_e</math> and <math>x = h_e</math>, respectively, <math>\psi_1^e(\bar{x})</math> is of the form</p>
+</div>
+<div data-bbox="375 610 640 646" data-label="Equation-Block">
+<math display="block">\psi_1^e(\bar{x}) = C_1 \left( \bar{x} - \frac{1}{2}h_e \right) (\bar{x} - h_e)</math>
+</div>
+<div data-bbox="129 650 683 670" data-label="Text">
+<p>The constant <math>C_1</math> is determined such that <math>\psi_1^e</math> is equal to 1 at <math>\bar{x} = 0</math>:</p>
+</div>
+<div data-bbox="323 676 693 712" data-label="Equation-Block">
+<math display="block">1 = C_1 \left( 0 - \frac{1}{2}h_e \right) (0 - h_e) \quad \text{or} \quad C_1 = 2/h_e^2</math>
+</div>
+<div data-bbox="129 717 222 734" data-label="Text">
+<p>This gives</p>
+</div>
+<div data-bbox="271 739 743 779" data-label="Equation-Block">
+<math display="block">\psi_1^e(\bar{x}) = \frac{2}{h_e^2} \left( \bar{x} - \frac{1}{2}h_e \right) (\bar{x} - h_e) = \left( 1 - \frac{\bar{x}}{h_e} \right) \left( 1 - \frac{2\bar{x}}{h_e} \right)</math>
+</div>
+<div data-bbox="129 784 887 820" data-label="Text">
+<p>which is identical to that in (3.2.27). The other two interpolations functions can be derived in a similar manner.</p>
+</div>
+<div data-bbox="129 821 889 949" data-label="Text">
+<p>Although a detailed discussion is presented here on how to construct the Lagrange interpolation functions for one-dimensional elements, they are readily available in books on numerical analysis, and their derivation is independent of the physics of the problem to be solved. Their derivation depends only on the geometry of the element and the number and location of the nodes. The number of nodes must be equal to the number of terms in the polynomial. Thus, the interpolation functions derived above are useful not only in the finite element approximation of the problem at hand but also in all problems that admit</p>
+</div>

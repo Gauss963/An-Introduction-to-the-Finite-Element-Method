@@ -1,0 +1,63 @@
+<div data-bbox="120 72 503 87" data-label="Page-Header">
+    494 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="144 126 437 142" data-label="Section-Header">
+<b>Example 8.6.1</b> (Eigenvalue Analysis)
+</div>
+<div data-bbox="144 152 406 167" data-label="Text">
+<p>Consider the differential equation,</p>
+</div>
+<div data-bbox="395 173 845 209" data-label="Equation-Block">
+<math display="block">\frac{\partial u}{\partial t} - \left( \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \right) = f \quad (8.6.12a)</math>
+</div>
+<div data-bbox="144 214 549 229" data-label="Text">
+<p>in a unit square, subjected to the boundary conditions</p>
+</div>
+<div data-bbox="236 236 845 270" data-label="Equation-Block">
+<math display="block">\frac{\partial u}{\partial x}(0, y, t) = 0, \quad \frac{\partial u}{\partial y}(x, 0, t) = 0, \quad u(x, 1, t) = 0, \quad u(1, y, t) = 0 \quad (8.6.12b)</math>
+</div>
+<div data-bbox="144 278 307 293" data-label="Text">
+<p>and initial conditions</p>
+</div>
+<div data-bbox="441 307 845 322" data-label="Equation-Block">
+<math display="block">u(x, y, 0) = 0 \quad (8.6.12c)</math>
+</div>
+<div data-bbox="144 335 850 400" data-label="Text">
+<p>As a first choice we may choose a <math>1 \times 1</math> mesh of two triangular elements. Alternatively, for the choice of triangles, we can use the diagonal symmetry and model the domain with one triangular element (see Fig. 8.3.1c). The element matrices for a right-angle triangle with <math>a = b</math> are:</p>
+</div>
+<div data-bbox="277 408 714 460" data-label="Equation-Block">
+<math display="block">[K^*] = \frac{1}{2} \begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; -1 \\ 0 &amp; -1 &amp; 1 \end{bmatrix}, \quad [M^*] = \frac{a^2}{24} \begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 1 \\ 1 &amp; 1 &amp; 2 \end{bmatrix}</math>
+</div>
+<div data-bbox="144 469 473 485" data-label="Text">
+<p>The eigenvalue problem becomes (<math>a = 1.0</math>)</p>
+</div>
+<div data-bbox="253 490 738 551" data-label="Equation-Block">
+<math display="block">\left( -\frac{\lambda}{24} \begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 1 \\ 1 &amp; 1 &amp; 2 \end{bmatrix} + \frac{1}{2} \begin{bmatrix} 1 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; -1 \\ 0 &amp; -1 &amp; 1 \end{bmatrix} \right) \begin{bmatrix} U_1 \\ U_2 \\ U_3 \end{bmatrix} = \begin{bmatrix} Q_1^* \\ Q_2^* \\ Q_3^* \end{bmatrix}</math>
+</div>
+<div data-bbox="144 558 709 574" data-label="Text">
+<p>The boundary conditions require <math>U_2 = U_3 = 0</math> and <math>Q_1^* = 0</math>. Hence, we have</p>
+</div>
+<div data-bbox="374 584 620 617" data-label="Equation-Block">
+<math display="block">\left( -\frac{\lambda}{12} + \frac{1}{2} \right) U_1 = 0 \quad \text{or} \quad \lambda = 6</math>
+</div>
+<div data-bbox="144 628 356 643" data-label="Text">
+<p>The eigenfunction becomes</p>
+</div>
+<div data-bbox="389 656 603 672" data-label="Equation-Block">
+<math display="block">U(x, y) = \psi_1(x, y) = 1 - x</math>
+</div>
+<div data-bbox="144 686 850 718" data-label="Text">
+<p>which is defined over the octant of the domain. For a quadrant of the domain, by symmetry, the eigenfunction becomes <math>U(x, y) = (1 - x)(1 - y)</math>.</p>
+</div>
+<div data-bbox="174 719 768 734" data-label="Text">
+<p>For a mesh of single rectangular element with <math>a = b</math> (see Fig. 8.3.1b), we have</p>
+</div>
+<div data-bbox="242 744 750 813" data-label="Equation-Block">
+<math display="block">[K^*] = \frac{1}{6} \begin{bmatrix} 4 &amp; -1 &amp; -2 &amp; -1 \\ -1 &amp; 4 &amp; -1 &amp; 2 \\ -2 &amp; -1 &amp; 4 &amp; -1 \\ -1 &amp; -2 &amp; -1 &amp; 4 \end{bmatrix}, \quad [M^*] = \frac{a^2}{36} \begin{bmatrix} 4 &amp; 2 &amp; 1 &amp; 2 \\ 2 &amp; 4 &amp; 2 &amp; 1 \\ 1 &amp; 2 &amp; 4 &amp; 2 \\ 2 &amp; 1 &amp; 2 &amp; 4 \end{bmatrix}</math>
+</div>
+<div data-bbox="144 823 177 837" data-label="Text">
+<p>and</p>
+</div>
+<div data-bbox="218 842 773 921" data-label="Equation-Block">
+<math display="block">\left( -\frac{\lambda}{36} \begin{bmatrix} 4 &amp; 2 &amp; 1 &amp; 2 \\ 2 &amp; 4 &amp; 2 &amp; 1 \\ 1 &amp; 2 &amp; 4 &amp; 2 \\ 2 &amp; 1 &amp; 2 &amp; 4 \end{bmatrix} + \frac{1}{6} \begin{bmatrix} 4 &amp; -1 &amp; -2 &amp; -1 \\ -1 &amp; 4 &amp; -1 &amp; 2 \\ -2 &amp; -1 &amp; 4 &amp; -1 \\ -1 &amp; -2 &amp; -1 &amp; 4 \end{bmatrix} \right) \begin{bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \end{bmatrix} = \begin{bmatrix} Q_1^* \\ Q_2^* \\ Q_3^* \\ Q_4^* \end{bmatrix}</math>
+</div>

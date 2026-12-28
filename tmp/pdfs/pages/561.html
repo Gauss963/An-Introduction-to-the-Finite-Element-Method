@@ -1,0 +1,75 @@
+<div data-bbox="128 61 511 78" data-label="Page-Header">
+    552 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="151 116 323 133" data-label="Text">
+<p>Eq. (9.3.11b) we have</p>
+</div>
+<div data-bbox="183 145 819 288" data-label="Equation-Block">
+<math display="block">[J] = \begin{bmatrix} \frac{\partial x}{\partial \xi} &amp; \frac{\partial y}{\partial \xi} \\ \frac{\partial x}{\partial \eta} &amp; \frac{\partial y}{\partial \eta} \end{bmatrix} = \frac{1}{4} \begin{bmatrix} -(1-\eta) &amp; 1-\eta &amp; 1+\eta &amp; -(1+\eta) \\ -(1-\xi) &amp; -(1+\xi) &amp; 1+\xi &amp; 1-\xi \end{bmatrix} \begin{bmatrix} 0.0 &amp; 0.0 \\ 2.0 &amp; 0.0 \\ 2.0 &amp; 3.0 \\ 0.0 &amp; 5.0 \end{bmatrix} \\ = \begin{bmatrix} 1 &amp; -\frac{1}{2}(1+\eta) \\ 0 &amp; \frac{1}{2}(4-\xi) \end{bmatrix}</math>
+</div>
+<div data-bbox="151 296 502 313" data-label="Text">
+<p>The inverse of the Jacobian matrix is given by</p>
+</div>
+<div data-bbox="223 325 780 397" data-label="Equation-Block">
+<math display="block">[J]^{-1} = \begin{bmatrix} 1 &amp; \frac{1+\eta}{4-\xi} \\ 0 &amp; \frac{2}{4-\xi} \end{bmatrix}, \quad J_{11}^* = 1, \quad J_{21}^* = 0, \quad J_{12}^* = \frac{1+\eta}{4-\xi}, \quad J_{22}^* = \frac{2}{4-\xi}</math>
+</div>
+<div data-bbox="151 410 323 427" data-label="Text">
+<p>From (9.3.9), we have</p>
+</div>
+<div data-bbox="322 437 683 475" data-label="Equation-Block">
+<math display="block">\frac{\partial \psi_i}{\partial x} = \frac{\partial \psi_i}{\partial \xi} + \frac{1+\eta}{4-\xi} \frac{\partial \psi_i}{\partial \eta}, \quad \frac{\partial \psi_i}{\partial y} = \frac{2}{4-\xi} \frac{\partial \psi_i}{\partial \eta}</math>
+</div>
+<div data-bbox="151 487 202 503" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="186 513 858 549" data-label="Equation-Block">
+<math display="block">\psi_i = \frac{1}{4}(1 + \xi \xi_i)(1 + \eta \eta_i), \quad \frac{\partial \psi_i}{\partial \xi} = \frac{1}{4} \xi_i (1 + \eta \eta_i), \quad \frac{\partial \psi_i}{\partial \eta} = \frac{1}{4} \eta_i (1 + \xi \xi_i) \quad (9.3.23)</math>
+</div>
+<div data-bbox="151 562 777 580" data-label="Text">
+<p><math>(\xi_i, \eta_i)</math> being the coordinates of the <math>i</math>th node in the master element (see Fig. 9.3.2):</p>
+</div>
+<div data-bbox="381 596 625 714" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th>Node</th>
+<th><math>\xi_i</math></th>
+<th><math>\eta_i</math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>-1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="151 733 264 750" data-label="Text">
+<p>Thus, we have</p>
+</div>
+<div data-bbox="319 761 687 837" data-label="Equation-Block">
+<math display="block">\begin{aligned} \frac{\partial \psi_i}{\partial x} &amp;= \frac{1}{4} \xi_i (1 + \eta \eta_i) + \frac{1}{4} \left( \frac{1+\eta}{4-\xi} \right) \eta_i (1 + \xi \xi_i) \\ \frac{\partial \psi_i}{\partial y} &amp;= \frac{1}{4} \frac{2}{(4-\xi)} \eta_i (1 + \xi \xi_i) \end{aligned}</math>
+</div>
+<div data-bbox="151 846 858 878" data-label="Text">
+<p>In particular, at <math>(\xi, \eta) = (0, 0)</math> the derivatives of <math>\psi_i</math> with respect to the global coordinates <math>(x, y)</math> are</p>
+</div>
+<div data-bbox="376 889 629 924" data-label="Equation-Block">
+<math display="block">\frac{\partial \psi_i}{\partial x} = \frac{1}{4} \xi_i + \frac{1}{16} \eta_i, \quad \frac{\partial \psi_i}{\partial y} = \frac{1}{8} \eta_i</math>
+</div>

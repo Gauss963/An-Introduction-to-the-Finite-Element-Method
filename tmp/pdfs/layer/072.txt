@@ -1,0 +1,48 @@
+60) ANINTRODUCTION TO THE FINITE ELEMENT METHOD
+which is known as the collocation method. Another way to make R zero is to minimize the
+integral of the square of the residual (R is squared to make it positive) with respect to cy:
+sls
+L _
+‘ )
+| R? dx =0 or wf R?dx=0 (2.4.5)
+0 Jc; Jo
+The method based on (2.4.5) is called the least-squares method. Equations (2.4.4) and
+(2.4.5), each, give N equations that can be solved for parameters ¢;.
+Weighted-Residual Method. Yet another way to determine the c; is to require R to vanish
+in a “weighted-residual” sense:
+Le
+[ wi(x) RO, ¢)) dx =0 (i= 1,2,-+-,.N) (2.4.6)
+0
+where w;(x) are a set of linearly independent functions, called weight functions, which in
+general can be different from the approximation functions @; (x). This method is known as
+the weighted-residual method. Indeed, the statement in (2.4.6) includes (2.4.4) as well as
+(2.4.5) as special cases. When w; = oi, Eq. (2.4.6) is known as the Galerkin method. Thus,
+we have the following special cases of (2.4.6):
+Petrov-Galerkin method: Wi = i
+Galerkin’s method: wi =o;
+it Ms; (24.7)
+Least squares method: wy se Crap
+dx dx
+Collocation method: wi = 8 ~ x)
+Here x; is the ‘th collocation point of the domain of the problem and 4(-) is the Dirac delta
+function defined such that its value is zero for all nonzero values of its arguments:
+20
+5(x — x9) =0 when x # x0, SF (X)8(x = xy) dx = f (x0) (Q4.8)
+Jo
+Due to the different choices of w;—even when the used in (2.4.4), (2.4.5) and
+(2.4.6) are the same—the system of algebraic equations will have different characteristics
+in different method. For linear differential equations of any order, only the least-squares
+method yields a system of matrix equations whose coefficient matrix is symmetric. One
+other method that has the symmetry property is the Ritz method, which uses the weak form
+of even-order (second, fourth, and so on; called self-adjoint) differential equations with
+wi = @;; the Ritz method is not a special case of the weighted-residual method, As we shall
+see shortly, the weak form of a self-adjoint differential equation always contains the same
+order derivatives of both the weight function w and the dependent unknown 1, and the order
+is equal to half that of the original differential equation. In the following paragraphs, we
+discuss the weak form development.
+Development of Weak Forms. There are three steps in the development of the weak form
+of any differential equation. These steps are illustrated by means of the model differential
+equation (2.4.1a) and boundary conditions (2.4.15),
+Step 1. (Weighted-integral statement.) This step is the same as in a weighted-residual
+method. Move all terms of the differential equation to one side (so that it reads ...=0),
+multiply the entire equation with a function w(x), and integrate over the domain Q = (0, L)

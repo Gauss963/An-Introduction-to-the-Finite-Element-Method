@@ -1,0 +1,48 @@
+<div data-bbox="112 66 497 84" data-label="Page-Header">316 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="112 102 212 118" data-label="Text">
+<p>derivatives:</p>
+</div>
+<div data-bbox="182 127 868 167" data-label="Equation-Block">
+<math display="block">-\frac{\partial}{\partial x} \left( a \frac{\partial u}{\partial x} \right) + \frac{\partial^2}{\partial x^2} \left( b \frac{\partial^2 u}{\partial x^2} \right) + c_0 u + c_1 \frac{\partial u}{\partial t} + c_2 \frac{\partial^2 u}{\partial t^2} = f(x, t) \quad (6.2.3a)</math>
+</div>
+<div data-bbox="112 177 867 212" data-label="Text">
+<p>The above equation is subject to appropriate boundary and initial conditions. The boundary conditions are of the form</p>
+</div>
+<div data-bbox="293 219 687 259" data-label="Equation-Block">
+<math display="block">\text{specify } u(x, t) \quad \text{or} \quad -a \frac{\partial u}{\partial x} + \frac{\partial}{\partial x} \left( b \frac{\partial^2 u}{\partial x^2} \right)</math>
+</div>
+<div data-bbox="293 263 867 301" data-label="Equation-Block">
+<math display="block">\text{specify } \frac{\partial u}{\partial x} \quad \text{or} \quad b \frac{\partial^2 u}{\partial x^2} \quad (6.2.3b)</math>
+</div>
+<div data-bbox="112 304 580 323" data-label="Text">
+<p>at <math>x = 0</math>, <math>L</math>, and the initial conditions involve specifying</p>
+</div>
+<div data-bbox="320 332 867 351" data-label="Equation-Block">
+<math display="block">c_2 u(x, 0) \quad \text{and} \quad c_2 \dot{u}(x, 0) + c_1 u(x, 0) \quad (6.2.3c)</math>
+</div>
+<div data-bbox="112 358 866 393" data-label="Text">
+<p>where <math>\dot{u} \equiv \partial u / \partial t</math>. Equation (6.2.3a) describes, for example, the following physical problems:</p>
+</div>
+<div data-bbox="136 404 863 521" data-label="List-Group">
+<ul style="list-style-type: none;">
+<li>(a) Heat transfer and fluid flow: <math>c_2 = 0</math> and <math>b = 0</math></li>
+<li>(b) Transverse motion of a cable: <math>a = T</math>, <math>c_0 = 0</math>, <math>b = 0</math>, <math>c_1 = \rho</math>, <math>c_2 = 0</math></li>
+<li>(c) The longitudinal motion of a rod: <math>a = EA</math>, <math>b = 0</math>; if damping is not considered, <math>c_1 = 0</math>, <math>c_2 = \rho A</math></li>
+<li>(d) The transverse motion of an Euler-Bernoulli beam: <math>a = 0</math>, <math>b = EI</math>, <math>c_0 = k</math>, <math>c_1 = 0</math>, <math>c_2 = \rho A</math></li>
+</ul>
+</div>
+<div data-bbox="139 531 603 550" data-label="Text">
+<p>We will consider these special cases through examples.</p>
+</div>
+<div data-bbox="106 587 484 603" data-label="Section-Header">
+<h2>6.2.2 Semidiscrete Finite Element Models</h2>
+</div>
+<div data-bbox="106 613 863 703" data-label="Text">
+<p>The semidiscrete formulation involves approximation of the spatial variation of the dependent variable. The formulation follows essentially the same steps as described in Section 3.2. The first step involves the construction of the weak form of the equation over a typical element. In the second step, we develop the finite element model by seeking approximation of the form in (6.2.1b).</p>
+</div>
+<div data-bbox="106 705 862 779" data-label="Text">
+<p>Following the three-step procedure of constructing the weak form of a differential equation, we can develop the weak form of (6.2.3a) over an element. Integration by parts is used once on the first term and twice on the second term to distribute the spatial derivatives equally between the weight function <math>w</math> and the dependent variable <math>u</math>:</p>
+</div>
+<div data-bbox="153 787 811 935" data-label="Equation-Block">
+<math display="block">\begin{aligned} 0 &amp;= \int_{x_a}^{x_b} w \left[ -\frac{\partial}{\partial x} \left( a \frac{\partial u}{\partial x} \right) + \frac{\partial^2}{\partial x^2} \left( b \frac{\partial^2 u}{\partial x^2} \right) + c_0 u + c_1 \frac{\partial u}{\partial t} + c_2 \frac{\partial^2 u}{\partial t^2} - f \right] dx \\ &amp;= \int_{x_a}^{x_b} \left[ \frac{\partial w}{\partial x} a \frac{\partial u}{\partial x} + \frac{\partial^2 w}{\partial x^2} b \frac{\partial^2 u}{\partial x^2} + c_0 w u + c_1 w \frac{\partial u}{\partial t} + c_2 w \frac{\partial^2 u}{\partial t^2} - w f \right] dx \\ &amp;\quad + \left[ w \left[ \left( -a \frac{\partial u}{\partial x} \right) + \frac{\partial}{\partial x} \left( b \frac{\partial^2 u}{\partial x^2} \right) \right] + \frac{\partial w}{\partial x} \left( -b \frac{\partial^2 u}{\partial x^2} \right) \right]_{x_a}^{x_b} \end{aligned}</math>
+</div>

@@ -1,0 +1,46 @@
+<div data-bbox="627 44 887 58" data-label="Page-Header">CHAPTER 11: PLANE ELASTICITY 611</div>
+<div data-bbox="134 78 471 95" data-label="Section-Header"><i>Stress-Strain (or Constitutive) Relations</i></div>
+<div data-bbox="352 110 889 170" data-label="Equation-Block">
+<math display="block">\begin{bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{xy} \end{bmatrix} = \begin{bmatrix} c_{11} &amp; c_{12} &amp; 0 \\ c_{12} &amp; c_{22} &amp; 0 \\ 0 &amp; 0 &amp; c_{66} \end{bmatrix} \begin{bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \end{bmatrix} \quad (11.2.15a)</math>
+</div>
+<div data-bbox="134 174 156 188" data-label="Text">or</div>
+<div data-bbox="360 194 889 253" data-label="Equation-Block">
+<math display="block">\sigma = \mathbf{C}\varepsilon, \quad \mathbf{C} = \begin{bmatrix} c_{11} &amp; c_{12} &amp; 0 \\ c_{12} &amp; c_{22} &amp; 0 \\ 0 &amp; 0 &amp; c_{66} \end{bmatrix} \quad (11.2.15b)</math>
+</div>
+<div data-bbox="132 261 889 354" data-label="Text">
+<p>where <math>c_{ij}</math> (<math>c_{ij} = c_{ij}</math>) are the elasticity (material) constants for an orthotropic medium with the material principal directions <math>(x_1, x_2, x_3)</math> coinciding with the coordinate axes <math>(x, y, z)</math> used to describe the problem. The <math>c_{ij}</math> can be expressed in terms of the engineering constants <math>(E_1, E_2, \nu_{12}, G_{12})</math> for an orthotropic material by Eqs. (11.2.3b) for plane strain problems (<math>c_{ij} = \bar{c}_{ij}</math>) and by Eqs. (11.2.11) for plane stress problems (<math>c_{ij} = \hat{c}_{ij}</math>).</p>
+</div>
+<div data-bbox="132 377 314 394" data-label="Section-Header"><i>Boundary Conditions</i></div>
+<div data-bbox="132 404 404 422" data-label="Text">
+<p>Natural boundary conditions are</p>
+</div>
+<div data-bbox="358 434 889 474" data-label="Equation-Block">
+<math display="block">\begin{cases} t_x \equiv \sigma_{xx}n_x + \sigma_{xy}n_y = \hat{t}_x \\ t_y \equiv \sigma_{xy}n_x + \sigma_{yy}n_y = \hat{t}_y \end{cases} \quad \text{on } \Gamma_\sigma \quad (11.2.16a)</math>
+</div>
+<div data-bbox="132 482 154 496" data-label="Text">or</div>
+<div data-bbox="289 506 889 546" data-label="Equation-Block">
+<math display="block">\mathbf{t} \equiv \bar{\sigma}\mathbf{n} = \hat{\mathbf{t}} \text{ on } \Gamma_\sigma, \quad \mathbf{n} = \begin{bmatrix} n_x \\ n_y \end{bmatrix}, \quad \bar{\sigma} = \begin{bmatrix} \sigma_{xx} &amp; \sigma_{xy} \\ \sigma_{xy} &amp; \sigma_{yy} \end{bmatrix} \quad (11.2.16b)</math>
+</div>
+<div data-bbox="132 556 417 573" data-label="Text">
+<p>Essential boundary conditions are</p>
+</div>
+<div data-bbox="388 584 889 602" data-label="Equation-Block">
+<math display="block">u_x = \hat{u}_x, \quad u_y = \hat{u}_y \quad \text{on } \Gamma_u \quad (11.2.17a)</math>
+</div>
+<div data-bbox="132 612 153 627" data-label="Text">or</div>
+<div data-bbox="445 640 889 657" data-label="Equation-Block">
+<math display="block">\mathbf{u} = \hat{\mathbf{u}} \quad \text{on } \Gamma_u \quad (11.2.17b)</math>
+</div>
+<div data-bbox="129 667 887 758" data-label="Text">
+<p>where <math>(n_x, n_y)</math> denote the components (or direction cosines) of the unit normal vector on the boundary <math>\Gamma</math>; <math>\Gamma_\sigma</math> and <math>\Gamma_u</math> are (disjoint) portions of the boundary; <math>\hat{t}_x</math> and <math>\hat{t}_y</math> denote the components of the specified traction vector; and <math>\hat{u}_x</math> and <math>\hat{u}_y</math> are the components of specified displacement vector. Only one element of each pair, <math>(u_x, t_x)</math> and <math>(u_y, t_y)</math>, may be specified at a boundary point.</p>
+</div>
+<div data-bbox="129 760 885 797" data-label="Text">
+<p>Equations (11.2.7) and (11.2.8) can be expressed in terms of only the displacements <math>u_x</math> and <math>u_y</math> by substituting Eqs. (11.2.14) into Eqs. (11.2.15), and the result into Eqs. (11.2.13):</p>
+</div>
+<div data-bbox="167 808 887 897" data-label="Equation-Block">
+<math display="block">\begin{aligned} -\frac{\partial}{\partial x} \left( c_{11} \frac{\partial u_x}{\partial x} + c_{12} \frac{\partial u_y}{\partial y} \right) - \frac{\partial}{\partial y} \left[ c_{66} \left( \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \right) \right] &amp;= f_x - \rho \frac{\partial^2 u_x}{\partial t^2} \\ -\frac{\partial}{\partial x} \left[ c_{66} \left( \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \right) \right] - \frac{\partial}{\partial y} \left( c_{12} \frac{\partial u_x}{\partial x} + c_{22} \frac{\partial u_y}{\partial y} \right) &amp;= f_y - \rho \frac{\partial^2 u_y}{\partial t^2} \end{aligned} \quad (11.2.18a)</math>
+</div>
+<div data-bbox="128 901 151 916" data-label="Text">or</div>
+<div data-bbox="423 927 887 946" data-label="Equation-Block">
+<math display="block">-\mathbf{D}^* \mathbf{C} \mathbf{D} \mathbf{u} = \mathbf{f} + \rho \ddot{\mathbf{u}} \quad (11.2.18b)</math>
+</div>

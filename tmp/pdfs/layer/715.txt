@@ -1,0 +1,40 @@
+CHAPTER 13 COMPUTER IMPLEMENTATION OF 2D PROBLEMS 709
+13.73-13.75 Repeat Problems 13.70-13.72 using SDT and meshes shown in Figs, P12.3, P12.4, and
+P28.
+13.76 Analyze the annular plate in Fig. P12.5 using a four element mesh of CPT(C) elements.
+Use £ = 10? psi, v = 0.25, a= 10 in., b=5 in., h=0.25 in... and Qp = 1 Ib/in
+13.77 Repeat Problem 13.76 with four-node SDT elements.
+13.78 Analyze the plate problem in Fig, P12.2 for its transient response. Use a mesh of 24
+CPT(N) elements and £ =10" psi, v = 0.25, p= 1 Ib/in2, h=0.25 in., qo = 10 Ib/in.,
+At =0.05, anda =y =05.
+13.79 Repeat Problem 13.78 using 2 x 4 mesh of four-node SDT elements.
+13.80 Determine the transient response of the annular plate in Fig. P12.5 using four SDT
+elements, At = 0.05, p = 1.0, and «= 5, Plotthe deflection at node | as.a function
+of time for at least two periods.
+=O
+REFERENCES FOR ADDITIONAL READING
+Fluid Mechanics
+1, Bird, R. B.. Stewart, W. E..and Lightfoot, E. N., Transport Phenomena, John Wiley. New York, 1960,
+2. Gresho, P.M. and Sani. R. L., dncompressible Flow and the Finite Element Method, John Wiley, West Sussex,
+UK. 2000.
+3. Schlichting. H., Bowndary-Laver Theory (translated by Kestin, J.), 7th ed., McGraw-Hill, New: York,
+1979,
+4, Verruijt, A., Theory of Groundwater Flow, Gordon and Breach, New York, 1970.
+5, White, F. M., Fluid Mechanics, 4th ed., McGraw-Hill, New York, 1999.
+Heat Transfer
+6, Carslaw, H. S. and Jaeger, J. C., Conduction of Heat in Solids, Oxford University Press, Oxford, 1959.
+7, Holloman, J. P., Heat Transfer 7th ed., MeGraw-Hill, New York, 1990.
+8. Kreith, F, and Bohn, M. S.. Principles of Heat Transfer, Sth ed., West Publishing Co., St. Paul, MN 1993,
+9. Myers, G. B., Analytical Methods in Conduction Heat Transfer, MeGraw-Hill, New York, 1972.
+10. Ozisik, M. N., Heat Conduction, 2nd ed., John Wiley, New York, 1993.
+Elasti
+11, Budynas, R. G.. Advanced Strength and Applied Stress Analysis, 2nd ed., McGraw-Hill, New York, 1999,
+12. Harris, C. M. and Crede. C. E., Shock and Vibration Handbook, vol. 1, McGraw-Hill, New York, 1961
+13. Slaughter, W. S., The Linearized Theory of Elasticity, Birkhauser, Boston, MA, 2002.
+14, Ugrual, A. C. and Fenster, S. K., Advanced Strength and Applied Elasticity, Prentice-Hall, Upper Saddle
+River, NJ, 1995
+1S. Volterra, E. and Gaines, J, H., Advanced Strength of Materials, Prentice-Hall, Englewood Cliff's, NJ, 1971
+Plates
+16, Reddy. J. N., Theory and Analysis of Elastic Plates, Taylor and Francis, Philadelphia, PA, 1999,
+17, Reddy, I. N.. Energy Principles and Variational Methods in Applied Mechanics, 2nd ed., John Wiley,
+New York, 2002.

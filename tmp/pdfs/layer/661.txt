@@ -1,0 +1,40 @@
+CHAPTER 12: BENDING OF ELASTIC PLATES — 655
+Transient Analy:
+To solve a time-dependent problem, we must approximate the time derivatives in (12.2.20)
+or (12.3.20) to obtain algebraic equations relating solution A,,, at time f+ Af to solu-
+tion A, at time t, where At is the time step. In the Newmark integration scheme (see
+Section 6.2.4), the vectors A,; and Aya at time t = (9 + 1) Ar are approximated by the
+expressions
+Ay =A, +a, + mA;
+. 1 7 " , (12.4.8)
+Asi = As + AsAr+ sla — VAs + vA }(An?
+where a; = (1 — @) At and a) = At, (w and y are parameters that control the accuracy and
+stability of the scheme), and the subscript s indicates that the vectors are evaluated at the
+sth time step (i.e., at time t= s Ar).
+Rearranging (12.3.20) and (12.4.8), we obtain
+Kot Ayn = Boi (12.4.9a)
+where
+Kyi = Kyi) + aaMye1
+Poo = By +My Ay tai, +asA,)
+2 1
+a=——;, a =a,At, as=——1
+yap Se s
+(12.4.9)
+Once the solution Ay; at time ,,; = (s + 1)At is known, the velocity and acceleration at
+t,41 are computed from
+Aya = Gy(Oyy, — Ay) — GA, — ay,
+. . ‘ s (12.4.10)
+Bo = Ay ta Ay + aA
+12.5 EXAMPLES
+Here we consider several numerical examples of rectangular plates with different boundary
+conditions. We will use the conforming CPT(C) and nonconforming CPT(N) rectangular
+elements and the linear and quadratic SDT elements to present numerical results. Various
+types of boundary conditions on an edge of a plate element are given in Eqs. (12.2.12)
+and (12.3.9) for CPT and SDT, respectively. When the edge is parallel to the x (or y)
+axis, the normal and tangential components of a variable become the y and x (or x and y)
+components, respectively, of the variable. For CPT, #, and @ of SDT must be replaced with
+—dw/dn and —dw /ds, respectively. In all cases, the stresses are computed at the reduced
+Gauss points,
+The first example deals with the bending of a simply supported plate using CPT and
+SDT. The effect of reduced integration on the deflections and stresses of a simply supported
+plate as computed using the SDT plate element is investigated.

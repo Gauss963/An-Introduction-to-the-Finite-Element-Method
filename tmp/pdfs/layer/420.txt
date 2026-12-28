@@ -1,0 +1,44 @@
+4100 ax iytRopuicTION TO THE FINITE ELEMENT METHOD,
+‘Table 8.1.1 Some examples of the Poisson equation
+—V (kV) = fin Q
+au
+Natural boundary condition: k “+ A(u ~us)=q on Py
+Essential boundary condition; w=fon Ty
+Primary Material Source Secondary
+Field of variable constant variable variables
+application u k 3 ge
+Heat transfer Temperature T° Conductivity & Heat source g Heat flow
+due to
+conduction
+Ket
+convection
+HT — Tro)
+Irrotational Stream Density p Mass Veloce
+flow of an function production ee
+ideal fluid ay
+Velocity Density p Mass
+potential production «
+Groundwater Piezometric Permeability Recharge f Seepage
+flow head @ K (pumping, —f) gah
+Velocities
+wake
+v= Kae
+Torsion of Stress k=1 f=2 Gost =—ay,
+cylindrical function We G = shear 4 =angle of twist Gost =oy,
+members modulus per unit length
+Electrostaties Scalar Dielectric Charge density Displacement
+potential @ constant € flux density Dy
+Magnetostatics Magnetic Permeability 1 Charge density p Magnetic flux
+potential @ density By,
+Membranes ‘Transverse ‘Tension in ‘Transversely Normal force q
+deflection u membrane T distributed
+load
+8.2 BOUNDARY VALUE PROBLEMS
+8.2.1 The Model Equation
+Consider the problem of finding the solution w(x, y) of the second-order partial differential
+equation
+a ou ou a ou ou
+me = » -f= Del
+74 (a 7 +ayr YY ay («x a + ax a) + anou — f =0 (8.2.1)
+for given data aj; (i, j = 1. 2), aoo and f, and specified boundary conditions. The form of
+the boundary conditions will be apparent from the weak formulation. As a special case, we

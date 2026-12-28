@@ -1,0 +1,37 @@
+CHAPTER M4: PRELUDETO ADVANCED Topics. 737
+These weak forms of (14.4.1) and (14.4.2) over an element (xq, ¥)) are
+% dv; [du 1 (dw\?
+o= [0 | cat [is + (32) lr f | dx — Of (%a) — Ovi (x») (14.4.3a)
+where v; is the weight function (v; ~ du) and
+(14.4.3b)
+Similarly,
+dvr dw dvz dw | du
+0= + EAS * —v
+[ {a de de dx dx EE (2 ' ae
+~OSur(e) as(- an) ~OSua(xp) — 0 (- ey (14.4.4a)
+dx } |,
+where v2 is the weight function (v2 ~ 6w), and
+d (dw dw [du 1 (dw\?
+— El —E, =
+G {a (#3) rm Panels
+d (,,@w du 1 (dw\?
+O=- ( )- FAS +> ( ) (14.4.4b)
+° {2 dx? dx" 2\dx ”
+(gq ee Aa
+The primary variables of the formulation (as in the frame element formulation of the
+Euler-Bernoulli beam theory) are
+Xs
+uy ow, 0=—-—
+dx
+From the discussions presented in Chapters 3 and 5, it is clear that we must use a Lagrange
+interpolation of u and a Hermite interpolation of w:
+w= uj, w= Ajo) (14.4.5)
+j=l
+where yf; are the Lagrange interpolation functions of degree n — | and @; are the Hermite
+cubic interpolation functions. For n = 2 (i.e., linear approximation of w), the elements used
+for w and w contain the same number of nodes, which is convenient in the computer
+implementation of the model (see Fig. 14.4.1).
+Substituting the approximations (14.4.5) for uw and w, and vj =; and v2 = dy, into
+(14.4.3a) and (14.4.4a), we obtain the finite element model
+K!! K2 u F!
+e nd {rl = (| (14.4.6a)

@@ -1,0 +1,31 @@
+296 AN INTRODUCTION TO-THE FINITE ELEMENT METHOD
+for A and U (x). Here a, c, and cg are known quantities that depend on the physical problem
+(i.e., data), A is the eigenvalue, and U is the eigenfunction, Special cases of Eq. (6.1.21) are
+given below.
+Heat transfer: a= kA, c=PB, co=pcA (6.1.22)
+Bars: a= EA, c=0, co=pA (6.1.23)
+Over a typical element Q,, we seek a finite element approximation of U in the form
+a
+Up) = PV uyie (6.1.24)
+jt
+The weak form of (6.1.21) is
+o-[ . (ee +e (a) — ae) dx — Qiwlxa) — Qéw(xy) (6.1.25)
+te dx dx )
+where w is the weight function, and Q{ and Q% are the secondary variables at node | and
+node n, respectively (assume that QF =0 when i # 1 andi #n)
+amyl fn { all
+Substitution of the finite element approximation into the weak form gives the finite element
+model of the eigenvalue equation (6.1.21):
+[K]{u'}) — ALM fu") = (0°) (6.1.27a)
+where
+Ki =
+” ts EE + ely yey; | d. Mi = { coy wi dx (6.1.27b)
+a dx de" iT Ni a Im is iw ia
+Equation (6.1.27«) contains the finite element models of the eigenvalue equations (6.1.6)
+and (6.1.16) as special cases.
+The assembly of element equations and imposition of boundary conditions on the as-
+sembled equations remain the same as in static problems of Chapter 3, However, the solution
+of the condensed equations for the unknown primary nodal variables is reduced to an alge-
+braic eigenvalue problem in which the determinant of the coefficient matrix is set to zero
+to determine the values of 2. and subsequently the nodal values of the eigenfunction U (x).
+These ideas are illustrated through examples.

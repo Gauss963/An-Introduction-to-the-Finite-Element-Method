@@ -1,0 +1,36 @@
+CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS 225
+direction), 10 em high, and 50 cm wide. The upper walll of the channel is maintained at 50°C
+while the lower wall is maintained at 25°C. The viscosity and density of the substance are
+temperature dependent, as given in Table P4.23, Assuming that the flow is essentially one
+dimensional (justified by the dimensions of the channel), determine the velocity field and mass
+flow rate of the fluid through the channel.
+Table P4.23: Properties of the viscous substance of Problem 4.23.
+y (m) ‘Temp. CC) Viscosity [kg/(m> s)] Density (kg/m*)
+0.00 50 0.10 1233
+0.02 45 0.12 1238
+0.04 40 0.20 1243
+0.06 35 0.28 1247
+0.08 30 0.40 1250
+0.10 25 0.65 1253
+Solid and Structural Mechanics
+4.24 The equation governing the axial deformation of an elastic bar in the presence of applied
+mechanical loads f and P and a temperature change T is
+=! [aa(™ —er\ep me vex<t
+dx dx
+where a is the thermal expansion coefficient, £ the modulus of elasticity, and A the cross-
+sectional area. Using three linear finite elements, determine the axial displacements in a
+nonuniform rod of length 30 in., fixed at the left end and subjected 0 an axial force P=
+400 Ib and a temperature change of 60°F, Take A(x) =6 — 4x in? £ =30 x 10° Ibfin.2, and
+@ = 12  10°(in. °F),
+4.25 Find the stresses and compressions in each section of the composite member shown in Fig.
+P4.25. Use B, = 30 x 10° psi, By = 10? psi, £5 = 15 x 10° psi, and the minimum number of
+linear elements.
+Steel (4,= 8 in.?)
+Brass (4, = 4 in2)
+2000 Ib
+Aluminum (4, = 6 in.2)
+monLMEBLI,
+Figure P4.25
+4.26 Find the three-element finite element solution to the stepped-bar problem. See Fig. P4.26 for
+the geometry and data. Hint: Solve the problem to see if the end displacement exceeds the gap.
+If it does, resolve the problem with modified boundary condition at x =24 in.

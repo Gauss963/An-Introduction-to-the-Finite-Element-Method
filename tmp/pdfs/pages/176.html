@@ -1,0 +1,73 @@
+<div data-bbox="136 76 520 92" data-label="Page-Header">164 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="134 111 893 202" data-label="Text">
+<p>Convection of heat from a surface to the surrounding fluid can be increased by attaching thin strips of conducting metal to the surface. The metal strips are called <i>fins</i>. For a fin with heat flow along its length, heat can convect across the lateral surface of the fin [see Fig. 4.3.1(a)]. To account for the convection of heat through the surface, we must add the rate of heat loss by convection to the right-hand side of (4.3.2):</p>
+</div>
+<div data-bbox="310 213 893 253" data-label="Equation-Block">
+<math display="block">\frac{\partial}{\partial x} \left( Ak \frac{\partial T}{\partial x} \right) + Aq = \rho c A \frac{\partial T}{\partial t} + P\beta(T - T_\infty) \quad (4.3.7a)</math>
+</div>
+<div data-bbox="134 265 893 299" data-label="Text">
+<p>where <math>P</math> is the perimeter and <math>\beta</math> is the film coefficient. Equation (4.3.7a) can be expressed in the alternative form</p>
+</div>
+<div data-bbox="303 312 893 352" data-label="Equation-Block">
+<math display="block">\rho c A \frac{\partial T}{\partial t} - \frac{\partial}{\partial x} \left( k A \frac{\partial T}{\partial x} \right) + P\beta T = Ag + P\beta T_\infty \quad (4.3.7b)</math>
+</div>
+<div data-bbox="166 364 707 382" data-label="Text">
+<p>The units of various quantities (in metric system) are as follows:</p>
+</div>
+<div data-bbox="346 392 661 458" data-label="Table">
+<table>
+<tbody>
+<tr>
+<td><math>T</math></td>
+<td>°C (celsius)</td>
+<td><math>k</math></td>
+<td>W/(m · °C)</td>
+</tr>
+<tr>
+<td><math>g</math></td>
+<td>W/m<sup>3</sup></td>
+<td><math>\rho</math></td>
+<td>kg/m<sup>3</sup></td>
+</tr>
+<tr>
+<td><math>c</math></td>
+<td>J/(kg · °C)</td>
+<td><math>\beta</math></td>
+<td>W/(m<sup>2</sup> · °C)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="134 467 893 521" data-label="Text">
+<p>For a steady state, we set the time derivatives in (4.3.2), (4.3.3), (4.3.7a), and (4.3.7b) equal to zero. The steady-state equations for various one-dimensional systems are summarized below [see Fig. 4.3.1(b) and (c); see Eqs. (1.2.14) and (1.2.17)].</p>
+</div>
+<div data-bbox="134 539 393 557" data-label="Text">
+<p><b>Plane Wall</b> [<math>Q = k(dT/dx)</math>]</p>
+</div>
+<div data-bbox="422 561 893 600" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left( k \frac{dT}{dx} \right) = Ag \quad (4.3.8)</math>
+</div>
+<div data-bbox="134 624 341 642" data-label="Text">
+<p><b>Fin</b> [<math>Q = kA(dT/dx)</math>]</p>
+</div>
+<div data-bbox="314 653 893 692" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left( k A \frac{dT}{dx} \right) + cT = Ag + cT_\infty, \quad c = P\beta \quad (4.3.9)</math>
+</div>
+<div data-bbox="134 707 464 726" data-label="Text">
+<p><b>Cylindrical System</b> [<math>Q = k(dT/dr)</math>]</p>
+</div>
+<div data-bbox="406 736 893 775" data-label="Equation-Block">
+<math display="block">-\frac{1}{r} \frac{d}{dr} \left( kr \frac{dT}{dr} \right) = g(r) \quad (4.3.10)</math>
+</div>
+<div data-bbox="134 787 893 820" data-label="Text">
+<p>The essential and natural boundary conditions associated with these equations are of the form</p>
+</div>
+<div data-bbox="344 831 681 849" data-label="Equation-Block">
+<math display="block">T = T_0, \quad Q + \beta A(T - T_\infty) + Q_0 = 0</math>
+</div>
+<div data-bbox="134 863 893 918" data-label="Text">
+<p>Equations (4.3.8)–(4.3.10) are a special case of the model equation (3.2.1) discussed in Section 3.2, with <math>a = kA</math>, <math>c = P\beta</math>, and <math>f \rightarrow Ag + P\beta T_\infty</math>. We immediately have the finite element model of Eqs. (4.3.8) and (4.3.9) from (3.2.31a) and (3.2.31b):</p>
+</div>
+<div data-bbox="406 929 893 948" data-label="Equation-Block">
+<math display="block">[K^e][T^e] = \{f^e\} + \{Q^e\} \quad (4.3.11a)</math>
+</div>

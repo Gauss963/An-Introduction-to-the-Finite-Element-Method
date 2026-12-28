@@ -1,0 +1,26 @@
+<div data-bbox="581 51 897 64" data-label="Page-Header">CHAPTER 7: COMPUTER IMPLEMENTATION 387</div>
+<div data-bbox="199 103 653 119" data-label="Text">
+<p>The exact displacement and stresses in the disc are given by</p>
+</div>
+<div data-bbox="297 127 875 269" data-label="Equation-Block">
+<math display="block">\begin{aligned} u(r) &amp;= \frac{(1-\nu)R_0^3}{8E} \left[ (3+\nu) \frac{r}{R_0} - (1+\nu) \left( \frac{r}{R_0} \right)^3 \right] \rho \omega^2 \\ \sigma_{rr}(r) &amp;= \frac{(3+\nu)R_0^2}{8} \left[ 1 - \left( \frac{r}{R_0} \right)^3 \right] \rho \omega^2 \\ \sigma_{\theta\theta}(r) &amp;= \frac{(3+\nu)R_0^2}{8} \left[ 1 - \frac{1+3\nu}{3+\nu} \left( \frac{r}{R_0} \right)^3 \right] \rho \omega^2 \end{aligned} \quad (7.3.6)</math>
+</div>
+<div data-bbox="167 277 875 360" data-label="Text">
+<p>The exact displacements at <math>x=0.25</math>, <math>x=0.5</math>, <math>x=0.75</math>, and <math>x=1.0</math> are 0.0704, 0.1302, 0.1686, and 0.1750, respectively. The maximum values of stresses occur at <math>r=0</math>, and they are <math>\sigma_{rr}(0)=\sigma_{\theta\theta}(0)=0.4125</math>. The displacements obtained with two quadratic elements are in good agreement with the analytical solution. The postcomputed stresses at <math>r=0</math> are not accurate because of the singularity there:</p>
+</div>
+<div data-bbox="303 368 875 404" data-label="Equation-Block">
+<math display="block">\sigma_{rr} = \frac{E}{1-\nu^2} \left( \frac{du}{dr} + \frac{u}{r} \right), \quad \sigma_{\theta\theta} = \frac{E}{1-\nu^2} \left( \frac{du}{dr} + \frac{u}{r} \right) \quad (7.3.7)</math>
+</div>
+<div data-bbox="144 475 900 511" data-label="Text">
+<p>The next example deals with a multipoint constraint problem of the type discussed in Example 4.6.3.</p>
+</div>
+<div data-bbox="167 564 540 581" data-label="Section-Header">
+<p><b>Example 7.3.6</b> (Multipoint Constraint Problem)</p>
+</div>
+<div data-bbox="167 590 876 624" data-label="Text">
+<p>A rigid bar AB of length <math>L=1.6</math> m is hinged to a support at A and supported by two vertical bars attached at points C and D, as shown in Figure 7.3.5. Both bars have the same cross-sectional</p>
+</div>
+<div data-bbox="170 654 869 869" data-label="Figure"><img/></div>
+<div data-bbox="265 883 779 899" data-label="Caption">
+<p><b>Figure 7.3.5</b> A rigid member supported by cables (Example 7.3.6).</p>
+</div>

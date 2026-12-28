@@ -1,0 +1,148 @@
+673 omitting title Chapter~13COMPUTER IMPLEMENTATION OF TWO-DIMENSIONAL PROBLEMS
+673 Section-Header \section{Introduction}
+674 Diagram 171 126 850 875 
+674 Caption 277 892 743 912 Figure 13.1.1 Flow chart of the computer program FEM2D.
+675 Section-Header \section{Preprocessor}
+675 Section-Header \section{Element Computations (Processor)}
+676 Table 153 478 780 758 \begin{tabular}{cc}
+$XI(I)$ & Natural coordinate $\xi_I$ of element node I \\
+
+$
+678 Section-Header \topic{Box 13.3.2 Fortran statements to compute matrix coefficients $S_{ij}^{\al
+680 Table 115 298 862 925 \begin{tabular}{c}
+Rearrangement of element equations for problems with multiple
+681 Section-Header \section{Applications of the Computer Program Fem2D}
+681 Section-Header \subsection{Introduction}
+683 Caption 237 73 787 91 \textbf{Table~13.4.1} Description of the input variables to the program \textbf{
+683 Table 135 95 869 882 \begin{tabular}{c}
+\textbf{• Data Card 1} \\
+
+TITLE Title of the problem being s
+684 Section-Header \topic{• Data Card 5}
+684 Section-Header \topic{• Data Card 6}
+684 Section-Header \topic{• Data Card 7}
+684 Section-Header \topic{• Data Card 8}
+684 Section-Header \topic{• Data Card 9}
+684 Section-Header \topic{• Data Card 10}
+684 Section-Header \topic{• Data Card 11}
+684 Section-Header \topic{• Data Card 12}
+684 Section-Header \topic{• Data Card 13}
+685 Section-Header \topic{• Data Card 14}
+685 Section-Header \topic{• Data Card 15}
+685 Section-Header \topic{• Data Card 16}
+685 Section-Header \topic{• Data Card 17}
+685 Section-Header \topic{• Data Card 18}
+685 Section-Header \topic{• Data Card 19}
+685 Section-Header \topic{• Data Card 20}
+685 Section-Header \topic{• Data Card 21}
+685 Section-Header \topic{• Data Card 22}
+685 Section-Header \topic{• Data Card 23}
+685 Section-Header \topic{• Data Card 24}
+685 Section-Header \topic{• Data Card 25}
+685 Section-Header \topic{• Data Card 26}
+686 Section-Header \topic{Data Card 27}
+686 Section-Header \topic{Data Card 28}
+686 Section-Header \topic{Data Card 29}
+686 Section-Header \topic{Data Card 30}
+686 Section-Header \topic{Data Card 31}
+686 Section-Header \topic{Data Card 32}
+686 Section-Header \topic{Data Card 33}
+687 Section-Header \topic{• Data Card 34}
+687 Table 174 103 589 199 \begin{tabular}{cc}
+NTIME & Number of time steps for the transient solution \\
+
+
+687 Section-Header \topic{• Data Card 35}
+687 Table 174 237 803 547 \begin{tabular}{cc}
+DT & Time step used for the transient solution \\
+
+ALFA & Pa
+687 Section-Header \topic{• Data Card 36}
+687 Table 174 585 707 616 \begin{tabular}{cc}
+GLU(I) & Vector of initial value of the primary variables (I
+687 Section-Header \topic{• Data Card 37}
+687 Table 174 655 739 687 \begin{tabular}{cc}
+GLV(I) & Vector of the initial values of the first derivativ
+687 Section-Header \subsection{Description of Mesh Generators}
+688 TRUNCATED:                                                 
+689 Figure 210 210 740 810 
+689 Caption 750 75 825 935 \textbf{Figure 13.4.1} Element numbering and global and element node numbering s
+690 Figure 125 180 425 490 
+690 Figure 125 580 425 895 
+690 Figure 460 170 765 490 
+690 Figure 460 570 765 895 
+690 Caption 800 90 855 945 \textbf{Figure 13.4.2} Typical examples of mesh generation in irregular domains 
+691 Caption 151 78 869 110 \textbf{Box 13.4.1} The input data to program \textbf{FEM2D} to generate the fin
+691 Table 138 114 879 646 \begin{tabular}{ccccccccccc}
+(a) Mesh of linear triangles [see Figure 13.4.2(a)]
+691 Caption 151 663 872 695 \textbf{Box 13.4.2} The input data to program \textbf{FEM2D} to generate the fin
+691 Table 138 699 879 920 \begin{tabular}{ccccccccccc}
+(c) Mesh of quadratic triangles [see Fig.~13.4.2(c)
+692 TRUNCATED: td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>
+692 Table 151 113 909 567 \begin{tabular}{cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+693 Diagram 184 105 827 330 
+693 Caption 186 343 827 360 \textbf{Figure 13.4.3} Finite element meshes of (a) linear triangles and (b) lin
+694 Caption 144 102 843 121 \textbf{Box 13.4.3} The input data to program \textbf{FEM2D} for the Poisson equ
+694 Caption 144 633 836 651 \textbf{Box 13.4.4} The output from program \textbf{FEM2D} for the Poisson equat
+694 Section-Header \backsection{Analysis of a Poisson/Laplace Equation}
+694 Section-Header \backsection{Coefficients of the Differential Equation}
+695 Section-Header \backsection{Continuous Source Coefficients:}
+695 Section-Header \backsection{Finite Element Mesh Information:}
+695 Section-Header \backsection{Numerical Integration Data:}
+696 Table 170 167 597 333 \begin{tabular}{cccc}
+Node & x-coord. & y-coord. & Primary DOF \\
+1 & 0.00000E+0
+696 Table 151 449 790 566 \begin{tabular}{cccccc}
+0.3333E+00 & 0.1667E+00 & 0.1667E+00 & 0.1042E+00 & 0.19
+697 Table 156 352 875 907 \begin{tabular}{cccccccccccccccccc}
+Example~13.4.2: Convective heat transfer in 
+698 Figure 257 117 723 465 
+698 Figure 257 489 723 841 
+698 Caption 135 853 846 907 \textbf{Figure 13.4.4} Temperature variations along the boundaries (a) $y = 0$ a
+699 Figure 268 93 750 807 
+699 Caption 147 819 856 887 \textbf{Figure 13.4.5} Variations of the heat flow along the (a) vertical ($x_0 
+701 TRUNCATED:                                                 
+701 Section-Header \topic{Box 13.4.6 The input data to program FEM2D for the flow of an inviscid fl
+702 TRUNCATED:                                                 
+703 TRUNCATED:                                                 
+703 Caption 144 93 868 126 \textbf{Box 13.4.8} The input data and partial output of program \textbf{FEM2D} 
+704 TRUNCATED:                                                 
+704 Caption 145 121 848 153 \textbf{Box 13.4.9} The input data and partial output of program \textbf{FEM2D} 
+704 Caption 175 171 774 187 Example~13.4.4: Natural vibration of a rectangular membrane
+705 TRUNCATED:                                                 
+706 Figure 186 459 800 855 
+706 Caption 142 870 850 921 \textbf{Figure 13.4.6} Bending of a cantilever plate using the elasticity equati
+707 TRUNCATED:                                                 
+708 TRUNCATED:                                                 
+708 Section-Header \topic{\emph{Shear Deformation Theory (SDT)}}
+708 Caption 105 362 863 395 \textbf{Box 13.4.12} The input data to program \textbf{FEM2D} for (static) bendi
+709 TRUNCATED:                                                 
+709 Section-Header \topic{Box 13.4.13 The input data to program FEM2D for transient analysis of a c
+710 Figure 169 137 793 400 
+710 Caption 128 412 837 447 \textbf{Figure 13.5.7} The geometry, boundary conditions, and finite element mes
+710 Figure 263 480 704 806 
+710 Caption 128 818 837 853 \textbf{Figure 13.5.8} Center deflection and stress versus time for the clamped 
+711 Section-Header \backsection{Problems}
+711 Section-Header \topic{General Field Problems (Chapter 8)}
+712 Section-Header \topic{Heat Transfer (Chapter 8)}
+712 Image 198 361 800 563 
+712 Caption 437 580 554 596 Figure P13.18
+712 Section-Header \topic{Groundwater and Inviscid Flows (Chapter 8)}
+713 Section-Header \topic{Membrane and Torsion Problems (Chapter 8)}
+713 Section-Header \topic{Viscous Incompressible Fluids (Chapter 10)}
+714 Image 135 95 859 248 
+714 Caption 436 266 553 282 Figure P13.45
+714 Section-Header \topic{Plane Elasticity (Chapter 11)}
+714 Section-Header \topic{Plate Bending (Chapter 12)}
+715 Section-Header \backsection{References for Additional Reading}
+715 Section-Header \topic{Fluid Mechanics}
+715 Section-Header \topic{Heat Transfer}
+715 Section-Header \topic{Elasticity}
+715 Section-Header \topic{Plates}
+716 Section-Header \topic{Computer Implementation}
+13 through 716

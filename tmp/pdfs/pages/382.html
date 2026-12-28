@@ -1,0 +1,74 @@
+<div data-bbox="575 38 897 52" data-label="Page-Header">CHAPTER 7: COMPUTER IMPLEMENTATION 371</div>
+<div data-bbox="139 69 674 87" data-label="Caption">Table 7.3.2 Description of the input variables to the program FEM1D</div>
+<div data-bbox="154 93 870 837" data-label="Table">
+<table border="1">
+<tbody>
+<tr>
+<td>
+<ul style="list-style-type: none;">
+<li>• Data Card 1 _____</li>
+<li>TITLE _____</li>
+</ul>
+</td>
+<td>Title of the problem being solved (80 characters)</td>
+</tr>
+<tr>
+<td>
+<ul style="list-style-type: none;">
+<li>• Data Card 2 _____</li>
+<li>MODEL _____</li>
+<li>NTYPE _____</li>
+</ul>
+</td>
+<td>
+        Model equation being solved (see below)<br/>
+        Type of problem solved (see below)<br/>
+        MODEL = 1, NTYPE = 0: A problem of MODEL EQUATION (3.2.1)<br/>
+        MODEL = 1, NTYPE = 1: A circular DISK (PLANE STRESS)<br/>
+        MODEL = 1, NTYPE &gt; 1: A circular DISK (PLANE STRAIN)<br/>
+        MODEL = 2, NTYPE = 0: A Timoshenko BEAM (RIE) problem<br/>
+        MODEL = 2, NTYPE = 1: A Timoshenko PLATE (RIE) problem<br/>
+        MODEL = 2, NTYPE = 2: A Timoshenko BEAM (CIE<sup>1</sup>) problem<br/>
+        MODEL = 2, NTYPE &gt; 2: A Timoshenko PLATE (CIE) problem<br/>
+        MODEL = 3, NTYPE = 0: A Euler-Bernoulli BEAM problem<br/>
+        MODEL = 3, NTYPE &gt; 0: A Euler-Bernoulli circular plate<br/>
+        MODEL = 4, NTYPE = 0: A plane TRUSS problem<br/>
+        MODEL = 4, NTYPE = 1: A Euler-Bernoulli FRAME problem<br/>
+        MODEL = 4, NTYPE = 2: A Timoshenko (CIE) FRAME problem<br/>
+        Indicator for transient analysis<br/>
+        ITEM = 0, Steady-state solution<br/>
+        ITEM = 1, Transient analysis of PARABOLIC equations<br/>
+        ITEM = 2, Transient analysis of HYPERBOLIC equations<br/>
+        ITEM = 3, Eigenvalue analysis
+      </td>
+</tr>
+<tr>
+<td>
+<ul style="list-style-type: none;">
+<li>• Data Card 3 _____</li>
+<li>IELEM _____</li>
+</ul>
+</td>
+<td>
+        Type of finite element<br/>
+        IELEM = 0, Hermite cubic finite element<br/>
+        IELEM = 1, Linear Lagrange finite element<br/>
+        IELEM = 2, Quadratic Lagrange finite element<br/>
+        NEM _____<br/>
+        Number of elements in the mesh
+      </td>
+</tr>
+<tr>
+<td>
+<ul style="list-style-type: none;">
+<li>• Data Card 4 _____</li>
+<li>ICONT _____</li>
+</ul>
+</td>
+<td>
+        Indicator for continuity of data for the problem<br/>
+        ICONT = 1, Data (AX,BX,CX,FX and mesh) is continuous<br/>
+        ICONT = 0, Data is element dependent<br/>
+        Indicator for printing of element/global matrices<br/>
+        NPRNT = 0, Not to print element or global matrices<br/>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  

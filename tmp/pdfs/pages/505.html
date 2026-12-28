@@ -1,0 +1,140 @@
+<div data-bbox="440 38 884 51" data-label="Page-Header">CHAPTER 8: SINGLE-VARIABLE PROBLEMS IN TWO DIMENSIONS 495</div>
+<div data-bbox="153 90 859 121" data-label="Caption"><b>Table 8.6.1</b> Comparison of finite element solutions for eigenvalues, obtained using various meshes, with the analytical solution (Example 8.6.1).</div>
+<div data-bbox="153 125 856 280" data-label="Table">
+<table border="1">
+<thead>
+<tr>
+<th rowspan="2"><math>\lambda</math></th>
+<th colspan="4">Triangles</th>
+<th colspan="4">Rectangles</th>
+<th rowspan="2">Analytical solution<sup>†</sup></th>
+</tr>
+<tr>
+<th>1 × 1</th>
+<th>2 × 2</th>
+<th>4 × 4</th>
+<th>8 × 8</th>
+<th>1 × 1</th>
+<th>2 × 2</th>
+<th>4 × 4</th>
+<th>8 × 8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math>\lambda_1(\lambda_{11})</math></td>
+<td>6.000</td>
+<td>5.415</td>
+<td>5.068</td>
+<td>4.969</td>
+<td>6.000</td>
+<td>5.193</td>
+<td>4.999</td>
+<td>4.951</td>
+<td>4.935</td>
+</tr>
+<tr>
+<td><math>\lambda_2(\lambda_{13})</math></td>
+<td>—</td>
+<td>32.000</td>
+<td>27.250</td>
+<td>25.340</td>
+<td>—</td>
+<td>34.290</td>
+<td>27.370</td>
+<td>25.330</td>
+<td>24.674</td>
+</tr>
+<tr>
+<td><math>\lambda_3(\lambda_{11})</math></td>
+<td>—</td>
+<td>38.200</td>
+<td>28.920</td>
+<td>25.730</td>
+<td>—</td>
+<td>34.290</td>
+<td>27.370</td>
+<td>25.330</td>
+<td>24.674</td>
+</tr>
+<tr>
+<td><math>\lambda_4(\lambda_{13})</math></td>
+<td>—</td>
+<td>76.390</td>
+<td>58.220</td>
+<td>48.080</td>
+<td>—</td>
+<td>63.380</td>
+<td>49.740</td>
+<td>45.710</td>
+<td>44.413</td>
+</tr>
+<tr>
+<td><math>\lambda_4(\lambda_{13})</math></td>
+<td>—</td>
+<td>—</td>
+<td>85.350</td>
+<td>69.780</td>
+<td>—</td>
+<td>—</td>
+<td>84.570</td>
+<td>69.260</td>
+<td>64.152</td>
+</tr>
+<tr>
+<td><math>\lambda_5(\lambda_{51})</math></td>
+<td>—</td>
+<td>—</td>
+<td>86.790</td>
+<td>69.830</td>
+<td>—</td>
+<td>—</td>
+<td>84.570</td>
+<td>69.260</td>
+<td>64.152</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div data-bbox="147 288 550 305" data-label="Text">
+<p>The analytical solution is <math>\lambda_{mn} = \frac{1}{4} n^2 (m^2 + n^2)</math> (<math>m, n = 1, 3, 5, \dots</math>).</p>
+</div>
+<div data-bbox="153 322 701 340" data-label="Text">
+<p>Using the boundary conditions <math>U_2 = U_3 = U_4 = 0</math> and <math>Q_1^1 = 0</math>, we obtain</p>
+</div>
+<div data-bbox="363 346 647 380" data-label="Equation-Block">
+<math display="block">\left(-\frac{\lambda}{36} \times 4 + \frac{4}{6}\right) U_1 = 0, \quad \text{or } \lambda = 6</math>
+</div>
+<div data-bbox="153 388 624 403" data-label="Text">
+<p>The eigenfunction over the quadrant of the domain is given by</p>
+</div>
+<div data-bbox="362 413 647 429" data-label="Equation-Block">
+<math display="block">U(x, y) = \psi_1(x, y) = (1-x)(1-y)</math>
+</div>
+<div data-bbox="153 439 859 471" data-label="Text">
+<p>For this problem, the one-element mesh of triangles in an octant of the domain gives the same solution as the one-element mesh of rectangular elements in a quadrant of the domain.</p>
+</div>
+<div data-bbox="153 473 859 570" data-label="Text">
+<p>Table 8.6.1 contains eigenvalues obtained with various meshes of triangular and rectangular elements, along with the analytical solution of the problem. It is clear that the convergence of the minimum eigenvalue obtained with the finite element method to the analytical value is rapid compared to the convergence of the higher eigenvalues, i.e., error in the higher eigenvalues is always larger than that in the minimum eigenvalue. Also, the minimum eigenvalue converges faster with mesh refinements.</p>
+</div>
+<div data-bbox="153 648 433 664" data-label="Section-Header">
+<h3>Example 8.6.2 (Transient Analysis)</h3>
+</div>
+<div data-bbox="153 674 575 689" data-label="Text">
+<p>We wish to solve the transient heat conduction equation</p>
+</div>
+<div data-bbox="400 698 853 734" data-label="Equation-Block">
+<math display="block">\frac{\partial T}{\partial t} - \left(\frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2}\right) = 1 \quad (8.6.13a)</math>
+</div>
+<div data-bbox="153 744 620 760" data-label="Text">
+<p>subject to the boundary conditions (see Fig. 8.6.1a), for <math>t \geq 0</math>,</p>
+</div>
+<div data-bbox="366 767 853 829" data-label="Equation-Block">
+<math display="block">\begin{aligned} \frac{\partial T}{\partial x}(0, y, t) &amp;= 0, &amp; \frac{\partial T}{\partial y}(x, 0, t) &amp;= 0 \\ T(1, y, t) &amp;= 0, &amp; T(x, 1, t) &amp;= 0 \end{aligned} \quad (8.6.13b)</math>
+</div>
+<div data-bbox="153 843 343 857" data-label="Text">
+<p>and the initial conditions</p>
+</div>
+<div data-bbox="370 871 853 887" data-label="Equation-Block">
+<math display="block">T(x, y, 0) = 0 \quad \text{for all } (x, y) \text{ in } \Omega \quad (8.6.13c)</math>
+</div>

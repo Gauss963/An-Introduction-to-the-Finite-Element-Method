@@ -1,0 +1,38 @@
+CHAPTER 7: COMPUTER IMPLEMENTATION 365,
+NHBW
+Ay Az vee Me
+497 a3 +e Aer
+433 34 wee O32
+[A] = [A]=
+NEQ=
+(symm) (half-banded |v 0 0 0 51 Q=H
+fern) Bets nl In avn
+0.6.0 ay vee an 8 ais 8
+NEQ x NEQ
+Main diagonal
+Last diagonal beyond which all
+coefficients are zero
+Figure 7.2.3 Finite element coefficient matrix storage in upper-half-banded form.
+The values of / and J can be obtained with the help of array NOD:
+f=NOD(n,i), J =NOD(n, j) (7.2.9b)
+Recall that it is possible that the same / and J may correspond to a pair of i and j of some
+other element 2". In that case, K7 will be added to existing coefficients K;, during the
+assembly. For NDF > 1, the logic still holds, with the change
+K(NR\NO) = Kiep-putgy (Ped = be2s..-. NDF) (7.2.10a)
+where
+NR=(/—1) x NDF+p, NC=(J —1) x NDF+q (7.2.10b)
+and / and J are related to i and j by (7.2.9). These ideas are implemented in subroutine
+ASSEMBLE.
+7.2.6 Imposition of Boundary Conditions (Processor)
+Imposition of boundary conditions on the primary and secondary global degrees of freedom
+can be carried out through a subroutine (BOUNDARY), which remains unchanged for two-
+dimensional or three-dimensional problems. There are three types of boundary conditions
+for any problem:
+1, Essential boundary conditions, i.e., boundary conditions on primary variables (Dirichlet
+boundary conditions).
+2. Natural boundary conditions, i.e., boundary conditions on secondary variables (Neumann
+boundary conditions).
+3. Mixed boundary conditions (Newton boundary conditions).
+The procedure for implementing the boundary conditions on the primary variables
+involves modifying the assembled coefficient matrix (GLK) and right-hand column vector
+(GLF) by three operations:

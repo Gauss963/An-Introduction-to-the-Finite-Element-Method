@@ -1,0 +1,26 @@
+<div data-bbox="130 48 514 66" data-label="Page-Header">278 AN INTRODUCTION TO THE FINITE ELEMENT METHOD</div>
+<div data-bbox="130 85 294 102" data-label="Text">
+<p>global coordinates:</p>
+</div>
+<div data-bbox="136 114 884 437" data-label="Equation-Block">
+<math display="block">[K]^e = \frac{2EI}{\mu_0 h^3} \begin{bmatrix} \mu \cos^2 \alpha + 6 \sin^2 \alpha &amp; (\mu - 6) \cos \alpha \sin \alpha &amp; 3h \sin \alpha \\ (\mu - 6) \cos \alpha \sin \alpha &amp; \mu \sin^2 \alpha + 6 \cos^2 \alpha &amp; -3h \cos \alpha \\ 3h \sin \alpha &amp; -3h \cos \alpha &amp; h^2(1.5 + 6\Lambda) \\ -(\mu \cos^2 \alpha + 6 \sin^2 \alpha) &amp; -(\mu - 6) \sin \alpha \cos \alpha &amp; -3h \sin \alpha \\ -(\mu - 6) \cos \alpha \sin \alpha &amp; -(\mu \sin^2 \alpha + 6 \cos^2 \alpha) &amp; 3h \cos \alpha \\ 3h \sin \alpha &amp; -3h \cos \alpha &amp; h^2(1.5 - 6\Lambda) \\ -(\mu \cos^2 \alpha + 6 \sin^2 \alpha) &amp; -(\mu - 6) \cos \alpha \sin \alpha &amp; 3h \sin \alpha \\ -(\mu - 6) \sin \alpha \cos \alpha &amp; -(\mu \sin^2 \alpha + 6 \cos^2 \alpha) &amp; -3h \cos \alpha \\ -3h \sin \alpha &amp; 3h \cos \alpha &amp; h^2(1.5 - 6\Lambda) \\ (\mu \cos^2 \alpha + 6 \sin^2 \alpha) &amp; (\mu - 6) \cos \alpha \sin \alpha &amp; -3h \sin \alpha \\ (\mu - 6) \cos \alpha \sin \alpha &amp; \mu \sin^2 \alpha + 6 \cos^2 \alpha &amp; 3h \cos \alpha \\ -3h \sin \alpha &amp; 3h \cos \alpha &amp; h^2(1.5 + 6\Lambda) \end{bmatrix} \quad (5.4.10a)</math>
+</div>
+<div data-bbox="311 441 884 586" data-label="Equation-Block">
+<math display="block">\{F\}^e = \begin{bmatrix} F_1 \\ F_2 \\ F_3 \\ F_4 \\ F_5 \\ F_6 \end{bmatrix} = \begin{bmatrix} \bar{F}_1 \cos \alpha - \bar{F}_2 \sin \alpha \\ \bar{F}_1 \sin \alpha + \bar{F}_2 \cos \alpha \\ \bar{F}_3 \\ \bar{F}_4 \cos \alpha - \bar{F}_5 \sin \alpha \\ \bar{F}_4 \sin \alpha + \bar{F}_5 \cos \alpha \\ \bar{F}_6 \end{bmatrix} \quad (5.4.10b)</math>
+</div>
+<div data-bbox="120 595 690 616" data-label="Text">
+<p>which is the element force vector referred to the global coordinates.</p>
+</div>
+<div data-bbox="144 667 263 684" data-label="Section-Header">
+<h3>Example 5.4.1</h3>
+</div>
+<div data-bbox="142 692 853 792" data-label="Text">
+<p>The frame structure shown in Fig. 5.4.3 is to be analyzed for displacements and forces. Both members of the structure are made of the same material (<math>E</math>) and have the same geometric properties (<math>A</math>, <math>I</math>). The element stiffness matrices and force vectors in the global coordinate system <math>(x, y, z)</math> can be computed from (5.4.10a) and (5.4.10b). The geometric and material properties of each element are as follows (<math>f</math> is the axial and <math>q</math> is the transverse distributed load).</p>
+</div>
+<div data-bbox="142 812 234 828" data-label="Section-Header">
+<h4>Element 1.</h4>
+</div>
+<div data-bbox="212 847 847 904" data-label="Equation-Block">
+<math display="block">L = 144 \text{ in.}, \quad A = 10 \text{ in.}^2, \quad I = 10 \text{ in.}^2, \quad \cos \alpha_1 = 0.0, \quad \sin \alpha_1 = -1.0</math>
+<math display="block">E = 10^6 \text{ psi}, \quad f^{(1)} = 0, \quad q^{(1)} = \frac{P}{72} \text{ lb/in.} \quad (5.4.11)</math>
+</div>

@@ -1,0 +1,51 @@
+CHAPTER 3: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: FINITE ELEMENT MopELs 151.
+PROBLEMS
+For Problems 3. 1-3.
+carry out the following tasks:
+(a) Develop the weak forms of the given differential equation(s) over a typical finite element, which
+is a geometric subdomain located between x =x, and x =x). Note that there are no “specified”
+boundary conditions at the element level. Therefore, in going from Step 2 to Step 3 of the weak-
+form development, one must identify the secondary variable(s) at the two ends of the domain
+by some symbols (ike Q% and Q§ for the first problem) and complete the weak form.
+=
+Assume an approximation(s) of the form
+way= DP ujyjoy (e)
+j=
+where w is a primary variable of the formulation, #v§(xr) are the interpolation functions, and 4
+are the values of the primary variable(s) at the jth node of the element. Substitute the expression
+in (1) for the primary variable and yf for the weight function into the weak form(s) and derive
+the finite element model, Be sure to define all coefficients of the model in terms of the problem
+data and yf.
+Develop the weak form and the finite element model of the following differential equation over
+an element:
+d ( du) | (0%) caer a
+aM +eu= fo for xy <x <x
+dx “n) ae Pan} *™ RSH
+where a, b, c, and f are known functions of position x. Ensure that the element coefficient
+matrix [K*] is symmetric. What is the nature of the interpolation functions for the problem?
+iy
+Construct the weak form and the finite element model of the differential equation
+— 2 (alt) a ar te aK
+dx dx dx
+over a typical element 2, = (xu.x»). Here a, b, and f are known functions of x, and w is the
+dependent variable. ‘The natural boundary condition should nor inyolve the function b(x), What
+type of interpolation functions may be used for u?
+Se
+Develop the weak forms of the following pair of coupled
+over a typical element (x,.25):
+ond-order differential equations
+d dv .
+— [ae (ue $2)] = 7009 (la)
+dx dx
+d du dv
+== | bey ——) +a) (« + —— ) = q(x) (1b)
+dx dx dx
+Where « and v are the dependent variables, and a,b, f, and q are known functions of x. Also
+identify the primary and secondary variables of the formulation.
+3.4 Consider the following weak forms of a pair of coupled differential equations:
+Beale aes dv
+o=| (Fast wir) ax PW Oa) — Pawan) (la)
+dx dx
+p> Ydw da
+O= i — +e wav — wag ) dx — Quwalra) — uw») (1b)
+a Nd dx

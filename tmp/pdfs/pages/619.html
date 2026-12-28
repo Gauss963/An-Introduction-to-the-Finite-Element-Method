@@ -1,0 +1,46 @@
+<div data-bbox="138 53 521 71" data-label="Page-Header">
+    612 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+</div>
+<div data-bbox="136 90 894 125" data-label="Text">
+<p>The boundary stress components (or tractions) can also be expressed in terms of the displacements:</p>
+</div>
+<div data-bbox="284 133 894 222" data-label="Equation-Block">
+<math display="block">t_x = \left( c_{11} \frac{\partial u_x}{\partial x} + c_{12} \frac{\partial u_y}{\partial y} \right) n_x + c_{66} \left( \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \right) n_y \quad (11.2.19a)</math>
+<math display="block">t_y = c_{66} \left( \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \right) n_x + \left( c_{12} \frac{\partial u_x}{\partial x} + c_{22} \frac{\partial u_y}{\partial y} \right) n_y</math>
+</div>
+<div data-bbox="136 223 159 237" data-label="Text">
+<p>or</p>
+</div>
+<div data-bbox="367 244 894 283" data-label="Equation-Block">
+<math display="block">\mathbf{t} = \mathbf{\bar{n}} \mathbf{C} \mathbf{D} \mathbf{u}, \quad \mathbf{\bar{n}} = \begin{bmatrix} n_x &amp; 0 &amp; n_y \\ 0 &amp; n_y &amp; n_x \end{bmatrix} \quad (11.2.19b)</math>
+</div>
+<div data-bbox="134 287 892 327" data-label="Text">
+<p>This completes the review of the governing equations of a plane elastic body undergoing small deformations. Next, we discuss the finite element model development of the equations.</p>
+</div>
+<div data-bbox="134 345 483 365" data-label="Section-Header">
+<h3>11.3 WEAK FORMULATIONS</h3>
+</div>
+<div data-bbox="134 375 410 394" data-label="Section-Header">
+<h4>11.3.1 Preliminary Comments</h4>
+</div>
+<div data-bbox="131 403 892 571" data-label="Text">
+<p>Here, we study two different ways of constructing the weak forms and associated finite element model of the plane elasticity equations (11.2.18a) and (11.2.19a). The first one uses the principle of virtual displacements (or the principle of minimum total potential energy), expressed in terms of matrices relating displacements to strains, strains to stresses, and the equations of motion. This approach is used in most finite element texts on solid mechanics. The second approach follows a procedure consistent with the previous sections and employs the weak formulation of Eqs. (11.2.18a) and (11.2.19a) to construct the finite element model. Of course, both methods give, mathematically, the <i>same</i> finite element model, but differ in their algebraic forms.</p>
+</div>
+<div data-bbox="131 595 645 615" data-label="Section-Header">
+<h4>11.3.2 Principle of Virtual Displacements in Vector Form</h4>
+</div>
+<div data-bbox="129 622 889 664" data-label="Text">
+<p>Here, we use the (dynamic version of) the principle of virtual displacements [see Reddy (2002)] applied to a plane elastic finite element <math>\Omega_e</math> with volume <math>V_e = h_e \Omega_e</math> (see Fig. 11.3.1)</p>
+</div>
+<div data-bbox="252 666 889 708" data-label="Equation-Block">
+<math display="block">0 = \int_{V_e} (\sigma_{ij} \delta \varepsilon_{ij} + \rho \ddot{u}_i \delta u_i) dV - \int_{V_e} f_i \delta u_i dV - \oint_{s_e} \hat{t}_i \delta u_i ds \quad (11.3.1)</math>
+</div>
+<div data-bbox="127 710 887 802" data-label="Text">
+<p>where <math>s_e</math> is the surface of the volume element <math>V_e</math>, <math>h_e</math> is the thickness of the element, <math>\delta</math> denotes the variational operator, <math>\sigma_{ij}</math> and <math>\varepsilon_{ij}</math> are the components of stress and strain tensors, respectively, and <math>\hat{f}_i</math> and <math>\hat{t}_i</math> are the components of the body force and boundary stress vectors, respectively. The correspondence between the <math>(x, y)</math> components and <math>(x_1, x_2)</math> components is given by</p>
+</div>
+<div data-bbox="219 814 887 862" data-label="Equation-Block">
+<math display="block">\begin{aligned} \sigma_{11} &amp;= \sigma_{xx}, \quad \sigma_{12} = \sigma_{xy}, \quad \sigma_{22} = \sigma_{yy}, \quad \varepsilon_{11} = \varepsilon_{xx}, \quad \varepsilon_{12} = \varepsilon_{xy}, \quad \varepsilon_{22} = \varepsilon_{yy} \\ u_1 &amp;= u_x, \quad u_2 = u_y, \quad h_e \hat{f}_1 = f_x, \quad h_e f_2 = f_y, \quad h_e t_1 = t_x, \quad h_e t_2 = t_y \end{aligned} \quad (11.3.2)</math>
+</div>
+<div data-bbox="126 867 886 946" data-label="Text">
+<p>The first term in Eq. (11.3.1) corresponds to the virtual strain energy stored in the body, the second term corresponds to the kinetic energy stored in the body, the third term represents the virtual work done by the body forces, and the fourth term represents the virtual work done by the surface tractions. We assume that all quantities are independent of the</p>
+</div>

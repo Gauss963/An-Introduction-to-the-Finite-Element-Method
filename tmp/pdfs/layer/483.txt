@@ -1,0 +1,41 @@
+CHAPTER §; SINGLE: VARIABLE PROBLEMS IN TWO DIMENSIONS — 473
+where y is the velocity vector. A fluid is termed inviscid if the viscosity is zero, 4 =0. A
+flow with negligible angular velocity is called irrotational if
+Vxv=0 (8.5.34)
+The irrotational flow of an ideal fluid (i.e.. p= constant and 2 =0) is called a potential
+flow.
+For an ideal fluid, the continuity and the momentum equations can be written as [see
+Schlichting (1969)|
+V-v=0 (8.5.35a)
+1 re
+5PV(v-v) — ply x (Vx vJ]=-VP (8.5.35b)
+where VP = VP —f. For irrotational flow the velocity field v satisfies (8.5.34). For two-
+dimensional irrotational flows, these equations have the form
+Se OP en (8.5.35¢)
+Ox ay
+1
+5P(v; +07) + P= constant (8.5.35d)
+av, dvy
+i: Se (8.5.35¢)
+ay Ox
+These three equations are used to determine v,, v,, and P,
+The problem of determining v,, vy, and P is simplified by introducing function wx, y)
+such that the continuity equation is identically satisfied:
+a a
+wih yet (8.5.36)
+Y= . v
+ay ax
+Then the irrotational flow condition in terms of y takes the form,
+92 a2
+is avy =0 (8.5.37)
+Equation (8.5.37) is used to determine y; then velocities uv, and vy are determined from
+(8.5.36) and P from (8.5.35d). The function w has the physical significance that lines of
+constant y are lines across which there is no flow, i.e., they are streamlines of the flow.
+Hence, W(x, y) is called the stream function.
+In the cylindrical coordinates, the continuity equation (8.5.35a) takes the form
+dv, | Ldvg
+eth a eel) 8.5.38
+or + r 00 ; ;
+where v, and vy are the radial and circumferential velocity components. The stream function
+w(r, 4) is defined as
+(8.5.39)

@@ -1,0 +1,14 @@
+CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS — 49.
+are called the secondary variables. Thus, specification of the primary variables constitute
+essential boundary conditions and specification of the secondary variables constitute natural
+) (but not both
+elements of the same pair) may be specified at any point of the boundary. Thus, there are
+four possible combinations of natural and essential boundary conditions for the problem
+under discussion.
+Qy
+Q,)and (v
+one element of each pair (1,
+boundary conditions. In general,
+if
+‘| %
+|

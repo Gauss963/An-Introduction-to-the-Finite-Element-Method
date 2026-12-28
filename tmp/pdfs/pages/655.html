@@ -1,0 +1,46 @@
+<div data-bbox="563 48 887 63" data-label="Page-Header">CHAPTER 12: BENDING OF ELASTIC PLATES <b>649</b></div>
+<div data-bbox="130 82 887 138" data-label="Text">
+<p>The virtual work statement (12.3.3) contains three weak forms for the three displacements (<math>w</math>, <math>\phi_x</math>, <math>\phi_y</math>). They are identified by collecting the terms involving <math>\delta w</math>, <math>\delta\phi_x</math>, and <math>\delta\phi_y</math> separately and equating them to zero:</p>
+</div>
+<div data-bbox="154 150 887 194" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_c} \left( I_0 \delta w \frac{\partial^2 w}{\partial t^2} + Q_x \frac{\partial \delta w}{\partial x} + Q_y \frac{\partial \delta w}{\partial y} - q \delta w \right) dx dy - \oint_{\Gamma_c} \delta w Q_n ds \quad (12.3.7a)</math>
+</div>
+<div data-bbox="154 201 887 292" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_c} \left( I_2 \delta\phi_x \frac{\partial^2 \phi_x}{\partial t^2} + M_{xx} \frac{\partial \delta\phi_x}{\partial x} + M_{xy} \frac{\partial \delta\phi_x}{\partial y} + Q_x \delta\phi_x \right) dx dy - \oint_{\Gamma_c} \delta\phi_x (M_{mn} n_x - M_{ns} n_y) ds \quad (12.3.7b)</math>
+</div>
+<div data-bbox="154 301 887 393" data-label="Equation-Block">
+<math display="block">0 = \int_{\Omega_c} \left( I_2 \delta\phi_y \frac{\partial^2 \phi_y}{\partial t^2} + M_{xy} \frac{\partial \delta\phi_y}{\partial x} + M_{yy} \frac{\partial \delta\phi_y}{\partial y} + Q_y \delta\phi_y \right) dx dy - \oint_{\Gamma_c} \delta\phi_y (M_{mn} n_y + M_{ns} n_x) ds \quad (12.3.7c)</math>
+</div>
+<div data-bbox="130 404 887 441" data-label="Text">
+<p>The governing differential equations of SDT are [obtained from the weak forms (12.3.7a)–(12.3.7c)]</p>
+</div>
+<div data-bbox="401 453 887 493" data-label="Equation-Block">
+<math display="block">\frac{\partial Q_x}{\partial x} + \frac{\partial Q_y}{\partial y} + q = I_0 \frac{\partial^2 w}{\partial t^2} \quad (12.3.8a)</math>
+</div>
+<div data-bbox="367 504 887 543" data-label="Equation-Block">
+<math display="block">\frac{\partial M_{xx}}{\partial x} + \frac{\partial M_{xy}}{\partial y} - Q_x = I_2 \frac{\partial^2 \phi_x}{\partial t^2} \quad (12.3.8b)</math>
+</div>
+<div data-bbox="367 554 887 593" data-label="Equation-Block">
+<math display="block">\frac{\partial M_{xy}}{\partial x} + \frac{\partial M_{yy}}{\partial y} - Q_y = I_2 \frac{\partial^2 \phi_y}{\partial t^2} \quad (12.3.8c)</math>
+</div>
+<div data-bbox="130 604 586 624" data-label="Text">
+<p>The boundary conditions for the CPT are given below.</p>
+</div>
+<div data-bbox="406 638 679 656" data-label="Equation-Block">
+<math display="block">\text{clamped: } w = 0, \quad \phi_n = 0</math>
+</div>
+<div data-bbox="333 662 887 682" data-label="Equation-Block">
+<math display="block">\text{simply supported: } w = 0, \quad M_{nn} = 0 \quad (12.3.9)</math>
+</div>
+<div data-bbox="444 687 679 706" data-label="Equation-Block">
+<math display="block">\text{free: } Q_n = 0, \quad M_{nn} = 0</math>
+</div>
+<div data-bbox="130 718 887 773" data-label="Text">
+<p>The three-step procedure can be used to develop the weak forms of (12.3.8a)–(12.3.8c), which will be equivalent to those listed in (12.3.7a)–(12.3.7c). To see the equivalence, the following identities must be used:</p>
+</div>
+<div data-bbox="318 787 887 867" data-label="Equation-Block">
+<math display="block">\begin{aligned} M_{nn} n_x - M_{ns} n_y &amp;= M_{xx} n_x + M_{xy} n_y \equiv \hat{M}_{nn} \\ M_{nn} n_y + M_{ns} n_x &amp;= M_{xy} n_x + M_{yy} n_y \equiv \hat{M}_{ns} \\ \phi_x &amp;= \phi_n n_x - \phi_s n_y, \quad \phi_y = \phi_n n_y + \phi_s n_x \end{aligned} \quad (12.3.10)</math>
+</div>
+<div data-bbox="130 882 884 921" data-label="Text">
+<p>The vector form of the virtual work statement (12.3.3) [after replacing the stress resultants <math>Q_x</math>, <math>Q_y</math>, <math>M_{xx}</math>, <math>M_{xy}</math>, and <math>M_{yy}</math> in terms of the generalized displacements (<math>w</math>, <math>\phi_x</math>, <math>\phi_y</math>)</p>
+</div>

@@ -1,0 +1,63 @@
+<div data-bbox="584 44 900 58" data-label="Page-Header">CHAPTER 7: COMPUTER IMPLEMENTATION <b>361</b></div>
+<div data-bbox="182 75 434 93" data-label="Text">
+<p>the Timoshenko beam theory:</p>
+</div>
+<div data-bbox="371 99 709 140" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left[ GAK_s \left( \Psi + \frac{dw}{dx} \right) \right] + c_f w = q</math>
+</div>
+<div data-bbox="359 147 720 188" data-label="Equation-Block">
+<math display="block">-\frac{d}{dx} \left( EI \frac{d\Psi}{dx} \right) + GAK_s \left( \Psi + \frac{dw}{dx} \right) = 0</math>
+</div>
+<div data-bbox="313 195 768 214" data-label="Equation-Block">
+<math display="block">AX = GAK_s, \quad CX = c_f(x), \quad FX = q(x), \quad BX = EI</math>
+</div>
+<div data-bbox="155 222 900 260" data-label="List-Group">
+<p>5. MODEL = 2, NTYPE = 1 (RIE) or MODEL = 2, NTYPE = 3 (CIE) Axisymmetric bending of circular plates using the shear deformation plate theory:</p>
+</div>
+<div data-bbox="283 265 797 304" data-label="Equation-Block">
+<math display="block">-\frac{1}{r} \left[ \frac{d}{dr} (rM_{rr}) - M_{\theta\theta} \right] + Q_r = 0, \quad -\frac{1}{r} \frac{d}{dr} (rQ_r) - q = 0</math>
+</div>
+<div data-bbox="207 308 869 349" data-label="Equation-Block">
+<math display="block">M_{rr} = D \left( \frac{d\Psi}{dr} + v \frac{\Psi}{r} \right), \quad M_{\theta\theta} = D \left( v \frac{d\Psi}{dr} + \frac{\Psi}{r} \right), \quad Q_r = K_s Gh \left( \Psi + \frac{dw}{dr} \right)</math>
+</div>
+<div data-bbox="155 353 900 388" data-label="List-Group">
+<p>6. MODEL = 3, NTYPE = 0 Bending of straight beams using the Euler–Bernoulli beam theory:</p>
+</div>
+<div data-bbox="246 394 831 435" data-label="Equation-Block">
+<math display="block">\frac{d^2}{dx^2} \left( EI \frac{d^2 w}{dx^2} \right) + c_f w = q(x), \quad BX = EI, \quad CX = c_f(x), \quad FX = q(x)</math>
+</div>
+<div data-bbox="155 440 900 477" data-label="List-Group">
+<p>7. MODEL = 3, NTYPE = 1 Axisymmetric bending of circular plates using the classical plate theory:</p>
+</div>
+<div data-bbox="356 483 718 522" data-label="Equation-Block">
+<math display="block">D \frac{1}{r} \frac{d}{dr} \left\{ r \frac{d}{dr} \left[ \frac{1}{r} \frac{d}{dr} \left( r \frac{dw}{dr} \right) \right] \right\} + c_f w = q</math>
+</div>
+<div data-bbox="144 526 783 588" data-label="List-Group">
+<p>8. MODEL = 4, NTYPE = 0 Two-node truss element.<br/>
+    9. MODEL = 4, NTYPE = 1 Two-node Euler–Bernoulli frame element.<br/>
+    10. MODEL = 4, NTYPE = 2 Two-node Timoshenko frame element.</p>
+</div>
+<div data-bbox="174 596 709 616" data-label="Text">
+<p>The time-dependent option is exercised through variable ITEM:</p>
+</div>
+<div data-bbox="174 624 403 642" data-label="Text">
+<p>ITEM = 0 static analysis</p>
+</div>
+<div data-bbox="174 645 714 665" data-label="Text">
+<p>ITEM = 1 first-order time derivative (i.e., parabolic) problems</p>
+</div>
+<div data-bbox="174 667 751 686" data-label="Text">
+<p>ITEM = 2 second-order time derivative (i.e., hyperbolic) problems</p>
+</div>
+<div data-bbox="140 694 898 748" data-label="Text">
+<p>The element matrices are evaluated using the Gauss–Legendre quadrature except for MODEL = 4, where the explicit forms of element coefficients are programmed in the interest of computational efficiency.</p>
+</div>
+<div data-bbox="140 749 897 840" data-label="Text">
+<p>The element shape functions SF and their derivatives GDSF are evaluated at the Gauss points in subroutine <b>SHAPE1D</b>. The gaussian weights and points associated with two-, three-, four-, and five-point integration are stored in arrays GAUSWT and GAUSPT, respectively. The <math>n</math>th column of GAUSWT, for example, contains the weights corresponding to the <math>n</math>-point Gauss–Legendre quadrature rule:</p>
+</div>
+<div data-bbox="170 849 793 868" data-label="Text">
+<p>GAUSPT (<math>i, n</math>) = <math>i</math>th Gauss point corresponding to the <math>n</math>-point Gauss rule</p>
+</div>
+<div data-bbox="138 876 895 915" data-label="Text">
+<p>The variable NGP is used to denote the number of Gauss points, which is selected to achieve good accuracy. As noted earlier, the linear, quadratic and cubic interpolation</p>
+</div>

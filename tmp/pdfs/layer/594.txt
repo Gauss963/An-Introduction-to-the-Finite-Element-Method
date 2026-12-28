@@ -1,0 +1,48 @@
+586 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+We have
+ddu, 0 0d Ov, a
+=f Bere ee 4p See (Bee Bee) _ se telaxay
+LH ae ax Tay Cay
+adv, (dv, a
+-$ Byte as f yee f Oe +) acay (10.4.16)
+: lo, ax Vax * dy
+dv, DUy Odvy (Av, avy
+= 2 “a palit *) — sv, cdy
+[ : ay by aR Ac Oy ae) wiles iy
+ddvy (9 avy
+- ¢ Suyty as+ [ Ye ! (H+ ae) aedy (10.4.17)
+pt nv ay Vas * ay
+or, in vector form,
+By(w, vy) =l(w) (10.4.18)
+where (w) = 80, and w2 =duy)
+B,(W, v) = By(w, v) +f y (Dlw)" Div dx
+“ (10.4.19)
+tow = [ witdcdy+ f w'tds
+Qe r
+and B,(-, -) and D; are defined in Eqs. (10.3.10a) and (10.3.10b). We note that the pressure
+does not appear explicitly in the weak forms (10.4.16) and (10.4.17), although it is a part
+of the boundary stresses [see Eq. (10.4.12), 2 =—P].
+A comparison of the weak forms in (10.4.16) and (10.4.17) with those in (10.4.9) and
+(10.4.10) show that
+A=” (Fe + B= or P=-y.Div (10.4.20)
+Ox ay
+where v = v(y.) is the solution of Eqs. (10.4.16) and (10.4.17). Thus, an approximation for
+the pressure can be postcomputed using (10.4.20).
+The time derivative terms can be added to equations (10.4.9)-(10.4.11) as well as to
+(10.4.16) and (10.4.17) without affecting the above discussion. For the penalty model, we
+have
+Ay, 5 Vv, Dv, Uy (Ue ze)
+0= | | por, +2,
+[lp Ma Pla os Ch ay Cage oe
+Ye
+abu, (9 a
+* i Ge + Be vy ) dx dy — bu, fc dx dy -4 dvyty ds
+Ox Ox oy 2, °
+avy dv, Ov, bv, (OY, — dv,
+o= | {a ,)
+[[e May a Oe ae Lae Fe
+adv, (d, dv, .
+re (B+ es ) dxdy— f fibuy dedy— f Su,ty ds
+dy (ax Tay ; p
+(10.4.22)
+(10.4.21)

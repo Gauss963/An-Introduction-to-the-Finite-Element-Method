@@ -1,0 +1,46 @@
+<div data-bbox="466 41 884 54" data-label="Page-Header">CHAPTER 10: FLOWS OF VISCOUS INCOMPRESSIBLE FLUIDS 591</div>
+<div data-bbox="128 75 884 111" data-label="Text">
+<p>using the linear elements, especially for coarse meshes, are seldom acceptable. Quadratic elements are known to yield more reliable results.</p>
+</div>
+<div data-bbox="128 141 444 157" data-label="Section-Header">
+<h3>10.5.4 Postcomputation of Stresses</h3>
+</div>
+<div data-bbox="128 168 884 222" data-label="Text">
+<p>The analysis of a flow problem generally includes calculation of not only the velocity field and pressure but also the computation of the stress field. A brief discussion of the stress calculation is presented next.</p>
+</div>
+<div data-bbox="128 224 884 259" data-label="Text">
+<p>For a plane two-dimensional flow, the stress components (<math>\sigma_{xx}</math>, <math>\sigma_{yy}</math>, <math>\sigma_{xy}</math>) are given by</p>
+</div>
+<div data-bbox="198 266 884 305" data-label="Equation-Block">
+<math display="block">\sigma_{xx} = 2\mu \frac{\partial v_x}{\partial x} - P, \quad \sigma_{yy} = 2\mu \frac{\partial v_y}{\partial y} - P, \quad \sigma_{xy} = \mu \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) \quad (10.5.2)</math>
+</div>
+<div data-bbox="128 313 884 351" data-label="Text">
+<p>where <math>\mu</math> is the viscosity of the fluid. Substitution of the finite element approximations (10.3.11a) and (10.3.11b) for the velocity field and pressure into Eqs. (10.5.2) yields</p>
+</div>
+<div data-bbox="267 357 884 456" data-label="Equation-Block">
+<math display="block">\begin{aligned} \sigma_{xx} &amp;= 2\mu \sum_{j=1}^n \frac{\partial \psi_j}{\partial x} v_x^j - P, \quad \sigma_{yy} = 2\mu \sum_{j=1}^n \frac{\partial \psi_j}{\partial y} v_y^j - P \\ \sigma_{xy} &amp;= \mu \sum_{j=1}^n \left( \frac{\partial \psi_j}{\partial y} v_x^j + \frac{\partial \psi_j}{\partial x} v_y^j \right) \end{aligned} \quad (10.5.3)</math>
+</div>
+<div data-bbox="128 465 360 481" data-label="Text">
+<p>where <math>P</math> is calculated from</p>
+</div>
+<div data-bbox="392 486 884 530" data-label="Equation-Block">
+<math display="block">P(x, y) = \sum_{j=1}^m \phi_j(x, y) P_j \quad (10.5.4)</math>
+</div>
+<div data-bbox="128 537 384 554" data-label="Text">
+<p>for the mixed model and from</p>
+</div>
+<div data-bbox="333 559 884 603" data-label="Equation-Block">
+<math display="block">P_\gamma(x, y) = -\gamma \sum_{j=1}^n \left( \frac{\partial \psi_j}{\partial x} v_x^j + \frac{\partial \psi_j}{\partial y} v_y^j \right) \quad (10.5.5)</math>
+</div>
+<div data-bbox="128 611 317 628" data-label="Text">
+<p>for the penalty model.</p>
+</div>
+<div data-bbox="128 630 884 741" data-label="Text">
+<p>The spatial derivatives of the interpolation functions in Eqs. (10.5.3) and (10.5.5) must be evaluated using the reduced Gauss point rule. Thus, the stresses (as well as the pressure) are computed using the one-point Gauss rule for linear elements and with the <math>2 \times 2</math> Gauss rule for the quadratic elements. The stresses computed at interior integration points can be extrapolated to the nodes by a simple linear extrapolation procedure, and they may be appropriately averaged between adjacent elements to produce a continuous stress field.</p>
+</div>
+<div data-bbox="128 767 490 785" data-label="Section-Header">
+<h2>10.6 NUMERICAL EXAMPLES</h2>
+</div>
+<div data-bbox="128 797 884 908" data-label="Text">
+<p>A number of simple examples of two-dimensional Stokes flows of viscous incompressible fluids are presented in this section [see Reddy (2004)]. The examples presented herein were solved using the mixed and <i>reduced integration penalty</i> finite element models. The objective here is to evaluate the accuracy of the penalty and mixed finite element models by comparing with the available analytical results and to illustrate the effect of the penalty parameter on the accuracy of the solutions.</p>
+</div>

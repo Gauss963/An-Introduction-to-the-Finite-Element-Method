@@ -1,0 +1,38 @@
+<div data-bbox="227 46 854 59" data-label="Page-Header">CHAPTER 2: MATHEMATICAL PRELIMINARIES, INTEGRAL FORMULATIONS, AND VARIATIONAL METHODS</div>
+<div data-bbox="875 44 900 58" data-label="Page-Header">65</div>
+<div data-bbox="147 79 444 96" data-label="Text">
+<p>so that (2.4.17) can be expressed as</p>
+</div>
+<div data-bbox="289 101 900 137" data-label="Equation-Block">
+<math display="block">0 = B(\delta u, u) - l(\delta u) = \frac{1}{2}\delta[B(u, u)] - \delta[l(u)] \equiv \delta I(u) \quad (2.4.18b)</math>
+</div>
+<div data-bbox="147 142 202 157" data-label="Text">
+<p>where</p>
+</div>
+<div data-bbox="418 161 900 196" data-label="Equation-Block">
+<math display="block">I(u) = \frac{1}{2}B(u, u) - l(u) \quad (2.4.19)</math>
+</div>
+<div data-bbox="147 200 671 218" data-label="Text">
+<p>The result in (2.4.18a) can be verified for the problem at hand:</p>
+</div>
+<div data-bbox="301 224 742 401" data-label="Equation-Block">
+<math display="block">\begin{aligned} B(\delta u, u) &amp;= \int_0^L a \frac{d\delta u}{dx} \frac{du}{dx} dx = \delta \int_0^L a \left( \frac{du}{dx} \right)^2 dx \\ &amp;= \frac{1}{2}\delta \int_0^L a \frac{du}{dx} \frac{du}{dx} dx = \frac{1}{2}\delta[B(u, u)] \\ l(\delta u) &amp;= \int_0^L \delta u f dx + \delta u(L)Q_L \\ &amp;= \delta \left[ \int_0^L u f dx + u(L)Q_L \right] = \delta[l(u)] \end{aligned}</math>
+</div>
+<div data-bbox="147 406 900 443" data-label="Text">
+<p>Now we can restate the variational problem (2.4.16) as one of minimizing the functional <math>I(u)</math>:</p>
+</div>
+<div data-bbox="264 450 900 471" data-label="Equation-Block">
+<math display="block">\delta I = 0 = B(\delta u, u) - l(\delta u), \quad \delta^2 I = B(\delta u, \delta u) &gt; 0 \text{ for } \delta u \neq 0 \quad (2.4.20)</math>
+</div>
+<div data-bbox="147 479 900 534" data-label="Text">
+<p>Thus, the function <math>u</math> that minimizes <math>I(u)</math> is the solution of (2.4.16); conversely, the solution of (2.4.16) minimizes the functional. Mathematical proof of these assertions can be found in Reddy (1986, 2002).</p>
+</div>
+<div data-bbox="147 534 900 643" data-label="Text">
+<p>Note that the key step in the derivation of the functional <math>I(u)</math> from the weak form is the bilinearity and symmetry of the bilinear form <math>B(w, u)</math>. Thus, whenever <math>B(w, u)</math> is bilinear and symmetric, and <math>l(w)</math> is linear, the functional associated with the variational problem (2.4.16) is given by (2.4.19). When <math>B(w, u)</math> is not linear in <math>w</math> and <math>u</math>, but is symmetric, the functional <math>I(u)</math> can be derived, but not from (2.4.19). The interested reader may consult the books by Oden and Reddy (1983) and Reddy (1986).</p>
+</div>
+<div data-bbox="147 644 900 789" data-label="Text">
+<p>For solid mechanics problems, <math>I(u)</math> represents the total potential energy functional, and <math>\delta I = 0</math> is the statement of the principle of the minimum total potential energy: Of all admissible functions <math>u</math>, the one that makes the total potential energy <math>I(u)</math> a minimum also satisfies the differential equation(s) and natural boundary condition(s). In other words, the weak form of a differential equation is the same as the statement of the principle of minimum total potential energy. For problems outside solid mechanics, the functional <math>I(u)</math>, if it exists, may not have any physical meaning, but it is still useful for mathematical analysis (e.g., in proving the existence and uniqueness of solutions).</p>
+</div>
+<div data-bbox="147 790 900 916" data-label="Text">
+<p>As noted earlier, every differential equation admits a weighted-integral statement, and a weak form exists provided the equation is of order two or higher. When the bilinear form is symmetric, we will also have a functional whose first variation set equal to zero is equivalent to the governing equations. Recall that we can always construct the least-squares functional associated with any set of governing equations. However, the traditional variational methods and the finite element method use only an integral statement or a weak form of the equation(s) to be solved.</p>
+</div>

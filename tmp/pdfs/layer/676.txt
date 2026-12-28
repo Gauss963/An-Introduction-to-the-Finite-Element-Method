@@ -1,0 +1,43 @@
+670 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
+to the global coordinates. Since the integrals are evaluated numerically, the integrands must
+be evaluated at the quadrature points and summed over the number of integration points.
+Thus, evaluation of the interpolation functions and their derivatives must be carried out
+inside the do-loops.
+Element calculations for linear and quadratic triangular (ELKME'TRI) and quadrilat-
+eral (ELKMFRCT) elements can be carried out according to the concepts presented in
+Chapters 8 and 9. The principal steps involved are as follows.
+1, Development of a subroutine for the evaluation of the interpolation functions and their
+derivatives with respect to the global coordinates [see Eqs. (9.3.7)-(9.3.11)].
+v
+- Numerical integration of the coefficients of the element matrices using numerical quadra-
+ture formulas [see Eqs. (9.3.21) and (9,3.34)].
+3. Setting up of the element matrices required for the class of problems being solved
+(e.g., static, transient, and eigenvalue problems).
+We begin with the notation used for shape functions and their derivatives with respect
+to the natural (local) coordinates (€,) and global coordinates (x, y) for rectangular
+elements. The variable names adopted are very transparent, and thus it is easy to see how
+the theoretical developments are translated into Fortran statements. We use the following
+notation:
+XI) Natural coordinate & of element node I
+ETA(D) Natural coordinate 7; of element node I
+ELXY(I, 1) Global coordinate x of element node 1
+ELXY(I,2) Global coordinate y of element node I
+GLXY(1, 1) Global coordinate x of the Ith node of the mesh
+GLXY(I, 2) Global coordinate y of the Ith node of the mesh
+SF). Interpolation function yy, of the Ith node of an element
+DSF, 1) Derivative of SF(I) with respect to &: DSF(1, 1) = 0y,/0E
+DSFQ, 1) Derivative of SF(I) with respect to 7: DSF(2, 1) = dyy/dn
+GDSF(1,1) Derivative of SF() with respect to x: GDSF(1, J) = dy;/3x
+GDSF(2, 1) Derivative of SF(I) with respect to y: GDSF(2, 1) = dy /dy
+DET Determinant J of the Jacobian matrix [J]
+CONST Product of Jacobian J with the weights corresponding
+to the Gauss integration point (Ey), ys) =
+DET + GAUSWT(NI, NGP) * GAUSWT(NJ, NGP)
+The subroutines SHAPETRI and SHAPERCT (called in a do-loop based on the number
+of quadrature points) contain the expressions of the interpolation functions and their deriva-
+tives for various-order triangular (TRI) and rectangular (RCT) elements, respectively. The
+derivatives of the interpolation functions with respect to global coordinates [see Eq. (9.3.9)]
+are also computed in these subroutines. The Fortran statements to carry out the operations
+in Eqs. (9.3.7)-(9.3.11) is summarized in Box 13.3.1.
+Once the arrays SF and GDSF are available in do-loops on a number of Gauss points
+in each coordinate direction, it is easy to evaluate the matrix coefficients using the Gauss

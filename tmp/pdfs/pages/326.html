@@ -1,0 +1,33 @@
+<div data-bbox="471 47 837 61" data-label="Page-Header">CHAPTER 6: EIGENVALUE AND TIME-DEPENDENT PROBLEMS</div>
+<div data-bbox="858 44 896 60" data-label="Page-Header">315</div>
+<div data-bbox="279 85 757 237" data-label="Image"><img/></div>
+<div data-bbox="315 254 724 270" data-label="Caption">
+<p><b>Figure 6.2.1</b> Deflections of a cable at different times.</p>
+</div>
+<div data-bbox="144 315 897 353" data-label="Text">
+<p>The space-time decoupled finite element formulation of time-dependent problems involves two steps:</p>
+</div>
+<div data-bbox="144 361 902 638" data-label="List-Group">
+<ol>
+<li>1. <i>Spatial approximation</i>, where the solution <math>u</math> of the equation under consideration is approximated by expressions of the form (6.2.1b), and the spatial finite element model of the equation is developed using the procedures of static or steady-state problems while carrying all time-dependent terms in the formulation. This step results in a set of ordinary differential equations (i.e., a semidiscrete system of equations) in time for the nodal variables <math>u_j^e(t)</math> of the element. Equation (6.2.1b) represents the spatial approximation of <math>u</math> for any time <math>t</math>. When the solution is separable into functions of time only and space only, <math>u(x, t) = T(t)X(x)</math>, the approximation (6.2.1b) is clearly justified. Even when the solution is not separable, (6.2.1b) can represent a good approximation of the actual solution provided a sufficiently small time step is used.</li>
+<li>2. <i>Temporal approximation</i>, where the system of ordinary differential equations are further approximated in time, often using finite difference formulae for the time derivatives. This step allows conversion of the system of ordinary differential equations into a set of algebraic equations among <math>u_j^e</math> at time <math>t_{s+1} = (s+1)\Delta t</math>, where <math>\Delta t</math> is the time increment and <math>s</math> is a nonnegative integer.</li>
+</ol>
+</div>
+<div data-bbox="144 645 902 685" data-label="Text">
+<p>All time approximation schemes seek to find <math>u_j</math> at time <math>t_{s+1}</math> using the known values of <math>u_j</math> from previous times:</p>
+</div>
+<div data-bbox="332 692 713 710" data-label="Text">
+<p>compute <math>\{u\}_{s+1}</math> using <math>\{u\}_s</math>, <math>\{u\}_{s-1}</math>, ...</p>
+</div>
+<div data-bbox="144 719 902 756" data-label="Text">
+<p>Thus, at the end of the two-stage approximation, we have a continuous spatial solution at discrete intervals of time:</p>
+</div>
+<div data-bbox="293 759 902 804" data-label="Equation-Block">
+<math display="block">u(x, t_s) \approx u_h^e(x, t_s) = \sum_{j=1}^n u_j^e(t_s) \psi_j^e(x) \quad (s = 0, 1, \dots) \quad (6.2.2)</math>
+</div>
+<div data-bbox="144 810 902 884" data-label="Text">
+<p>Note that the approximate solution (6.2.2) has the same form as that in the separation-of-variables technique used to solve boundary value and initial value problems. By taking nodal values to be functions of time, we see that the spatial points in an element take on different values for different times (see Fig. 6.2.1).</p>
+</div>
+<div data-bbox="144 884 902 920" data-label="Text">
+<p>We study the details of the two steps by considering a model differential equation that contains both second- and fourth-order spatial derivatives and first- and second-order time</p>
+</div>

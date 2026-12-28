@@ -1,0 +1,14 @@
+CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS 231
+REFERENCES FOR ADDITIONAL READING
+Bird, R. B., Stewart, W, E. and Lightfoot, E. N., Transport Phenomena, John Wiley, New York, 1960.
+Holman, J. P., Heat Transfer, 7th ed., McGraw-Hill, New York, 1990,
+Kreith, F. and Bohn, M. S., Principles of Heat Transfer, 5th ed., West Publishing Company, St. Paul, MN, 1993.
+Ozisik, M. N., Heat Conduction, 2nd Ed., John Wiley, New York, 1993.
+Reddy, J. N., Energy Principles and Variational Methods in Applied Mechanics, 2nd ed., John Wiley,
+New York, 2002
+6. Reddy, J. N. and Gartling, D. K., The Finite Element Method in Heat Transfer and Fluid Dynamics, 2nd ed,
+CRC Press, Boca Raton, FL, 2001.
+7. Slaughter, W. S., The Linearized Theory of Elasticity, Birkhauser, Boston, 2002.
+8, Schlichting, H., Boundary Layer Theory (translated by J. Kestin), 7th ed., McGraw-Hill, New York (1979).
+9. Timenshenko, S. P. and Goodier, J. N., Theory of Elasticity, McGraw-Hill, New York, 1970.
+yReye

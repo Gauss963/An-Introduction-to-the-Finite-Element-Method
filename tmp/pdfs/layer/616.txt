@@ -1,0 +1,31 @@
+CHAPTER 11: PLANE ELASTICITY — 609
+Figure 11.2.1 A hollow cylindrical member with internal and external applied loads.
+The strain field associated with the stress field in (11.2.9a) is
+fxx su S12 (OO Oxx
+ey b=[si2 32 0 | day (11.2.9b)
+ery 0 0 566 | (oxy
+Ex: Sy, =O, Ez, = 89042 + 823052 (11.2.9¢)
+where s;; are the elastic compliances:
+1 1
+= Sy,
+Ey Ey
+1
+S12 = V8 =H, S66= —— (11.2.10)
+Gy
+S13 = — 31893 = —VI3511, = — 32833 = —V33522
+The inverse of (1.2.95) is given by
+xx én én 0 xx
+my fe lea de oO Byy: (1.2.11)
+Ory 0 0 e665 2exy
+where éj; are the elastic stiffnesses
+Ey
+(= vv)?
+=
+~ (L=vi2va)
+ay = en
+(1.2.12)
+Ge = Via vat, 66 = Gir
+The equations of motion of a plane stress problem are the same as those listed in
+Eqs. (11.2.7) and (11.2.8), Note that the equations of motion of plane stress and plane strain
+differ from each other only on account of the difference in the constitutive equations for
+the two cases.

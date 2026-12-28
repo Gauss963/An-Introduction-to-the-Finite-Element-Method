@@ -1,0 +1,41 @@
+362 aN INTRODUCTION TO THE FINITE ELEMENT METHOD,
+functions require two, three, and four quadrature points, respectively, to evaluate the element
+coefficients exactly. Thus, if IELEM is the element type,
+1 linear
+IELEM = { 2 quadratic (Lagrange elements)
+3 cubic
+then NGP = IELEM +1 would evaluate Ki,, Mj, and f¥ [see (7.1.29)| exactly when c(x)
+is linear, and a(x), b(x), and f(x) are quadratic functions. The Hermite cubic element is
+identified with IELEM = 0, in which case NGP is taken to be 4.
+The coefficients a(x) = AX, b(x) = BX, and c(x) = CX, together with f(«) = FX in
+the differential equation (7.2.1) are assumed to vary with x as follows:
+AX=AX0+AX1*X (a=ay +.a1x)
+BX=BX0+BX1*X (b= by + bx) (722)
+CX=CX0+CX1*X (c=e +c1%) ~
+FX=FXO+FX1*X+FX2*X*X (f= fo + fix + fox?)
+For radially symmetric elasticity problems, (AX0, AX1) [or (BXO, BX 1) for circular plates]
+are used to input Young’s modulus E and Poisson’s ratio v.
+The Gauss—Legendre quadrature formula (7.1.20) can be implemented in the computer
+as follows: Consider Ki of the form
+r uy dyf ay;
+wif [ace Fale Pa yi] d i (7.2.3)
+We use the following program variables for the quantities in (7.2.3):
+dips
+ELK(L)=Ki, SFQ)=Ws, GDSF)=‘ aay
+AX=a(x), CX=c(x), ELX()=x/
+NPE=n (the number of nodes in the element)
+After transforming x to € [or x =x, + 0.5he(1 + &)]
+n
+x= 5" xfyre (7.2.4)
+i=l
+the coefficients Ki, in (7.2.3) can be written as
+tee ft Laws jive Tienes 98
+ao A "FT dé J dé d iG (7.2.5a)
+NGP
+= 2 Gi GnIW, (7.2.5b)
+T=
+where G/; denotes the expression in the square brackets in (7.2.5a), J is the Jacobian, and
+(&;, W,) are the /th Gauss point and weight.
+Examination of (7.2.5b) shows that there are three free indices: /, j, and /. We take the
+Gauss-point loop on / as the outermost one. Inside this loop, we evaluate G/, at the Gauss
+point &; for each i and j, multiply with the Jacobian J = 4h, and the weights W;, and sum
