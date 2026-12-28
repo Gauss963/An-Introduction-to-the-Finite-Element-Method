@@ -1,4 +1,0 @@
-387
-CHAPTER 7: COMPUTER IMPLEMENTATION,
-‘The next example deals with a multipoint constraint problem of the type discussed in
-Example 4.6.3.

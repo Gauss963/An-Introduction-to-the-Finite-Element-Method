@@ -1,8 +1,0 @@
-66 ANINTRODICTION TO THE FINITE ELEMENT METHOD.
-2.4.4 Examples
-and develop their weak forms. These examples are of primary interest in the
-Here, we consider some representative examples of differential equations in one and two
-study of the fi
-dimensions,
-nite element method in the coming chapters. All problems considered here
-correspond to one or more physical problems of science and engineering.

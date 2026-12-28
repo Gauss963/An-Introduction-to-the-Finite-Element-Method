@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small]
+\foreach \x/\c/\s/\t/\u/\v/\lab in {0/FieldTeal/S_1^e/S_2^e/w_1^e/w_2^e/a,7/ForceRed/{Q_2^e,q_2^e}/{Q_4^e,q_4^e}/{Q_1^e,q_1^e}/{Q_3^e,q_3^e}/b}{
+ \begin{scope}[xshift=\x cm]
+ \draw[profile,fill=Light] (0,-.14) rectangle (4.12,.14);
+ \foreach \j/\k in {0/1,4.12/2}{
+  \node[joint,inner sep=3pt] at (\j,0){};
+  \draw[\c,thick,-Stealth] (\j,0)++(28:1.02) arc(28:152:1.02);
+  \draw[\c,thick,-Stealth] (\j,-.24)--(\j,-1.34);}
+ \node[joint,inner sep=3pt,label=right:$c$] at (2.06,0){};
+ \draw[\c,thick,-Stealth] (2.06,-.24)--(2.06,-1.34);
+ \ifnum\x=0 \node[\c,below] at (2.06,-1.34){$w_c^e$};
+ \else \node[\c,below] at (2.06,-1.34){$\hat{Q}_c^e,q_c^e$};\fi
+ \node[left=4pt] at (0,0){1}; \node[right=4pt] at (4.12,0){2};
+ \draw[measure] (0,-.72)--(4.12,-.72) node[pos=.3,fill=white]{$h_e$};
+ \node[\c,above] at (0,1.09){$\s$};\node[\c,above] at (4.12,1.09){$\t$};
+ \node[\c,below] at (0,-1.34){$\u$};\node[\c,below] at (4.12,-1.34){$\v$};
+ \node at (2.06,-2.21){(\textit{\lab})};
+ \end{scope}}
+\end{tikzpicture}

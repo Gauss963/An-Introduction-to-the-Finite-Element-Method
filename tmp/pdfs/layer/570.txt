@@ -1,5 +1,0 @@
-(CHAPTER 9: INTERPOLATION FUNCTIONS, NUMERICAL INTEGRATION, AND MODELING CONSIDERATIONS 561.
-9.4 MODELING CONSIDERATIONS
-9.4.1 Preliminary Comments
-Numerical simulation of a physical processes requires (a) a mathematical model that de-
-scribes the process and (b) a numerical method to analyze the mathematical model. In

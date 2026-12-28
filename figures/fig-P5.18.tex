@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\scriptsize]
+\draw[profile,fill=Light] (0,-0.13) rectangle (5.6,0.13);
+\path[support] (0,-.49) rectangle (-0.300,.49);
+\draw[thick] (0,-.49)--(0,.49);
+\draw[Guide] (0,-1.13)--++(0,.4) (3.2,-1.13)--++(0,.4);
+\draw[measure] (0,-0.94)--(3.2,-0.94) node[midway,fill=white,inner sep=1.35pt]{8 ft.};
+\draw[Guide] (3.2,-1.13)--++(0,.4) (5.6,-1.13)--++(0,.4);
+\draw[measure] (3.2,-0.94)--(5.6,-0.94) node[midway,fill=white,inner sep=1.35pt]{6 ft.};
+
+\draw[ForceRed] plot[domain=0:3.2,samples=50] (\x,{.13+1.94*(1-\x/3.2)^2});
+\foreach \x in {0,.32,...,2.56}\draw[load] (\x,{.13+1.94*(1-\x/3.2)^2})--(\x,.13);
+\draw[load] (5.6,1.61) node[above]{$F_0=1000$ lb}--(5.6,.13);
+\draw[Guide] (-.83,.13)--(0,.13) (-.83,2.07)--(0,2.07) (-.58,.13)--(-.58,2.07);
+\draw[ForceRed] (-.58,1.14) to[bend left=63] (-.52,2.48) node[above right]{$q_0=1000$ lb/ft.};
+\draw[ForceRed] (.77,1.25)--(1.66,2.11) node[right]{$q(x)=a+bx^2$};
+\draw[axis] (0,0)--(2.39,0) node[right]{$x$};
+\draw[axis] (0,-.53)--(0,-1.61) node[below]{$z,w_0$};
+\node at (3,-1.63){$EI=\text{constant}$};
+\end{tikzpicture}

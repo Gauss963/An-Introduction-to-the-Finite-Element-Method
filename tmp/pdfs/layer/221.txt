@@ -1,9 +1,0 @@
-209
-‘CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS
-alty approach is used
-nts at the support.
-we consider a plane truss with an inclined support. The pen:
-Next,
-the constraint condition among the displacement compone
-lude
-to incl

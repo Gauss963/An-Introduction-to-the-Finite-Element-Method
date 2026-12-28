@@ -1,7 +1,0 @@
-161
-CHAPTER 4: SECOND-ORDER DIFFERENTIAL EQUATIONS IN ONE DIMENSION: APPLICATIONS,
-4.2.4 Fluid Flow through Pipes
-flows of
-fully developed.
-viscous incompressible fluids through circular pipes. The velocity of fully developed laminar
-Another example of a discrete element is provided by steady,

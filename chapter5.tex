@@ -127,8 +127,7 @@ where
 Note that the coefficients $K_{ij}^e$ are symmetric: $K_{ij}^e = K_{ji}^e$. In matrix notation, (5.2.15b) can be written as
 \[\begin{bmatrix} K_{11}^e & K_{12}^e & K_{13}^e & K_{14}^e \\ K_{21}^e & K_{22}^e & K_{23}^e & K_{24}^e \\ K_{31}^e & K_{32}^e & K_{33}^e & K_{34}^e \\ K_{41}^e & K_{42}^e & K_{43}^e & K_{44}^e \end{bmatrix} \begin{Bmatrix} \Delta_1^e \\ \Delta_2^e \\ \Delta_3^e \\ \Delta_4^e \end{Bmatrix} = \begin{Bmatrix} q_1^e \\ q_2^e \\ q_3^e \\ q_4^e \end{Bmatrix} + \begin{Bmatrix} Q_1^e \\ Q_2^e \\ Q_3^e \\ Q_4^e \end{Bmatrix}\tag{5.2.17}\]
 This represents the finite element model of (5.2.1). For the case in which $EI$ and $q$ are constant over an element, the element stiffness matrix $[K^e]$ and force vector $\{F^e\}$ have the following specific forms [see Fig.~5.2.2(c) for the element displacement and force degrees of freedom]
-{\small\setlength{\arraycolsep}{3.4pt}\[[K^e] = \frac{2E_e I_e}{h_e^3} \begin{bmatrix} 6 & -3h_e & -6 & -3h_e \\ -3h_e & 2h_e^2 & 3h_e & h_e^2 \\ -6 & 3h_e & 6 & 3h_e \\ -3h_e & h_e^2 & 3h_e & 2h_e^2 \end{bmatrix} + \frac{c_f^e h_e}{420} \begin{bmatrix} 156 & -22h_e & 54 & 13h_e \\ -22h_e & 4h_e^2 & -13h_e & -3h_e^2 \\ 54 & -13h_e & 156 & 22h_e \\ 13h & -3h_e^2 & 22h_e & 4h_e^2 \end{bmatrix}\]}
-\[\{F^e\} = \frac{q_e h_e}{12} \begin{Bmatrix} 6 \\ -h_e \\ 6 \\ h_e \end{Bmatrix} + \begin{Bmatrix} Q_1 \\ Q_2 \\ Q_3 \\ Q_4 \end{Bmatrix}\tag{5.2.18}\]
+{\small\setlength{\arraycolsep}{3.4pt}\[\begin{gathered}{}[K^e] = \frac{2E_e I_e}{h_e^3} \begin{bmatrix} 6 & -3h_e & -6 & -3h_e \\ -3h_e & 2h_e^2 & 3h_e & h_e^2 \\ -6 & 3h_e & 6 & 3h_e \\ -3h_e & h_e^2 & 3h_e & 2h_e^2 \end{bmatrix} + \frac{c_f^e h_e}{420} \begin{bmatrix} 156 & -22h_e & 54 & 13h_e \\ -22h_e & 4h_e^2 & -13h_e & -3h_e^2 \\ 54 & -13h_e & 156 & 22h_e \\ 13h & -3h_e^2 & 22h_e & 4h_e^2 \end{bmatrix}\\[5pt]\{F^e\} = \frac{q_e h_e}{12} \begin{Bmatrix} 6 \\ -h_e \\ 6 \\ h_e \end{Bmatrix} + \begin{Bmatrix} Q_1 \\ Q_2 \\ Q_3 \\ Q_4 \end{Bmatrix}\end{gathered}\tag{5.2.18}\]}
 It can be verified that the generalized force vector in (5.2.18) represents the “statically equivalent” forces and moments at nodes 1 and 2 due to the uniformly distributed load of intensity $q_e$ over the element (see Fig.~5.2.7). For any given function $q(x)$, (5.2.16b) provides a straightforward way of computing the components of the generalized force vector $\{q^e\}$
 \[q_i^e = \int_{x_e}^{x_{e+1}} \phi_i^e q \, \dd x\tag{5.2.19}\]
 \bookfig{5.2.7}{Generalized nodal forces due to uniformly distributed load.}
@@ -269,7 +268,7 @@ Thus, the condensed equations for the unknown generalized displacements and gene
 % Source PDF 262
 \origpage{251}%
 The solution of the condensed equations for the displacements yields
-{\renewcommand{\arraystretch}{1.3}\[\begin{aligned}
+{\renewcommand{\arraystretch}{1.46}\[\begin{aligned}
  \left\{ \begin{array}{c} U_3 \\ U_4 \\ U_5 \\ U_6 \end{array} \right\} &= \frac{L^3}{4EI} \begin{bmatrix} 48 & 0 & -24 & -6L \\ 0 & 4L^2 & 6L & L^2 \\ -24 & 6L & 24 & 6L \\ -6L & L^2 & 6L & 2L^2 \end{bmatrix}^{-1} \begin{Bmatrix} \frac{1}{4}q_0L \\ \frac{1}{120}q_0L^2 \\ F_0 + \frac{3}{80}q_0L \\ -M_0 + \frac{1}{240}q_0L^2 \end{Bmatrix} \\
  &= \frac{L}{48EI} \begin{bmatrix} 2L^2 & -6L & 5L^2 & -6L \\ -6L & 24 & -18L & 24 \\ 5L^2 & -18L & 16L^2 & -24L \\ -6L & 24 & -24L & 48 \end{bmatrix} \begin{Bmatrix} \frac{1}{4}q_0L \\ \frac{1}{120}q_0L^2 \\ F_0 + \frac{3}{80}q_0L \\ -M_0 + \frac{1}{240}q_0L^2 \end{Bmatrix} \\
  &= \frac{L}{48EI} \begin{Bmatrix} 5L^2F_0 + 6LM_0 + \frac{49}{80}q_0L^3 \\ -18LF_0 - 24M_0 - \frac{15}{8}q_0L^2 \\ 16L^2F_0 + 24LM_0 + \frac{16}{10}q_0L^3 \\ -24LF_0 - 48M_0 - 2q_0L^2 \end{Bmatrix} \end{aligned}\tag{5.2.29}\]}
@@ -574,3 +573,524 @@ where $x = x_a + \frac{1}{2}h_e$ is the midpoint of the element and $h_e$ is its
 which is a weaker requirement than (5.3.9), i.e., if (5.3.9) holds, then (5.3.13) also holds, but (5.3.13) does not imply (5.3.9). We note that (5.3.9) must hold only for problems for which the transverse shear energy (5.3.12) is negligible.
 
 In summary, we use either consistent interpolation ($m = n + 1$) or equal interpolation with reduced integration in the evaluation of the transverse shear stiffness coefficients in the Timoshenko beam element. We consider both forms of elements here. First, we complete the finite element model development using the general interpolations given in Eq. (5.3.8) and then discuss the specific choice of interpolations functions used for $w$ and $\Psi$.
+
+% Source PDF 277
+\origpage{266}%
+Substitution of (5.3.8) for $w$ and $\Psi$, and $v_1 = \psi_i^{(1)}$ and $v_2 = \psi_i^{(2)}$ into the weak forms (5.3.5), we obtain the following finite element equations of the Timoshenko beam element:
+\[\begin{aligned} 0 &= \sum_{j=1}^m K_{ij}^{11} w_j + \sum_{j=1}^n K_{ij}^{12} s_j - F_i^1 \quad (i = 1, 2, \dots, m) \\ 0 &= \sum_{j=1}^m K_{ij}^{21} w_j + \sum_{j=1}^n K_{ij}^{22} s_j - F_i^2 \quad (i = 1, 2, \dots, n) \end{aligned}\tag{5.3.14}\]
+where
+\[\begin{aligned} K_{ij}^{11} &= \int_{x_a}^{x_b} \left( GAK_s \frac{\dd \psi_i^{(1)}}{\dd x} \frac{\dd \psi_j^{(1)}}{\dd x} + c_f \psi_i^{(1)} \psi_j^{(1)} \right) \dd x \\ K_{ij}^{12} &= \int_{x_a}^{x_b} GAK_s \frac{\dd \psi_i^{(1)}}{\dd x} \psi_j^{(2)} \dd x = K_{ji}^{21} \quad (\text{i.e., } [K^{21}] = [K^{12}]^T) \\ K_{ij}^{22} &= \int_{x_a}^{x_b} \left( EI \frac{\dd \psi_i^{(2)}}{\dd x} \frac{\dd \psi_j^{(2)}}{\dd x} + GAK_s \psi_i^{(2)} \psi_j^{(2)} \right) \dd x \\ F_i^1 &= \int_{x_a}^{x_b} q \psi_i^{(1)} \dd x + Q_{2i-1}, \quad F_i^2 = Q_{2i} \end{aligned}\tag{5.3.15}\]
+In the interest of clarity, the element label $e$ on the quantities is omitted. Equations (5.3.14) can be written in matrix form as
+\[\begin{bmatrix} [K^{11}] & [K^{12}] \\ {[K^{21}]} & [K^{22}] \end{bmatrix} \begin{Bmatrix}\{w\}\\\{s\}\end{Bmatrix} = \begin{Bmatrix}\{F^1\}\\\{F^2\}\end{Bmatrix}\tag{5.3.16}\]
+The finite element model in (5.3.16) with the coefficients given in (5.3.15) is the most general displacement finite element model of the Timoshenko beam theory. It can be used to obtain a number of special finite element models, as discussed next.
+
+\subsection{Consistent Interpolation Elements}
+
+The first consistent interpolation element (CIE) that we will consider is the one in which quadratic interpolation is used for $w$ and linear interpolation for $\Psi$ so that $\dd w/\dd x$ and $\Psi$ are of the same order polynomial (and hence, no shear locking occurs). That is, we select $\psi_i^{(1)}$ to be quadratic polynomials and $\psi_i^{(2)}$ to be linear polynomials. For this choice of interpolation, $[K^{11}]$ is $3 \times 3$, $[K^{12}]$ is $3 \times 2$, and $[K^{22}]$ is $2 \times 2$. The explicit forms of the matrices, when $EI$ and $GAK_s$ are constant, are (note that some of the matrix coefficients are readily available from Chapter~3)
+\[[K^{11}] = \frac{G_e A_e K_s}{3h_e} \begin{bmatrix} 7 & -8 & 1 \\ -8 & 16 & -8 \\ 1 & -8 & 7 \end{bmatrix} + \frac{c_f^e h_e}{30} \begin{bmatrix} 4 & 2 & -1 \\ 2 & 16 & 2 \\ -1 & 2 & 4 \end{bmatrix}\]
+% Source PDF 278
+\origpage{267}%
+\[[K^{12}] = \frac{G_e A_e K_s}{6} \begin{bmatrix} -5 & -1 \\ 4 & -4 \\ 1 & 5 \end{bmatrix} = [K^{21}]^T\]
+\[[K^{22}] = \frac{EI}{h_e} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} + \frac{G_e A_e K_s h_e}{6} \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}\tag{5.3.17}\]
+When $c_f = 0$, the finite element equations for this choice of interpolation are given by (see Fig.~5.3.3)
+{\small\setlength{\arraycolsep}{3.8pt}\[\frac{G A K_s}{6h_e} \begin{bmatrix} 14 & -16 & 2 & -5h_e & -h_e \\ -16 & 32 & -16 & 4h_e & -4h_e \\ 2 & -16 & 14 & h_e & 5h_e \\ -5h_e & 4h_e & h_e & 2h_e^2 \Sigma_e & h_e^2 \Theta_e \\ -h_e & -4h_e & 5h_e & h_e^2 \Theta_e & 2h_e^2 \Sigma_e \end{bmatrix} \begin{Bmatrix} w_1^e \\ w_c^e \\ w_2^e \\ S_1^e \\ S_2^e \end{Bmatrix} = \begin{Bmatrix} q_1^e \\ q_c^e \\ q_2^e \\ 0 \\ 0 \end{Bmatrix} + \begin{Bmatrix} Q_1^e \\ \hat{Q}_c^e \\ Q_3^e \\ Q_2^e \\ Q_4^e \end{Bmatrix}\tag{5.3.18}\]}
+where
+\[\Lambda_e = \frac{E_e I_e}{G_e A_e K_s h_e^2}, \quad \mu_0 = 12\Lambda_e, \quad \Theta_e = 1 - 6\Lambda_e, \quad \Sigma_e = 1 + 3\Lambda_e\tag{5.3.19}\]
+$(Q_1^e, Q_2^e, Q_3^e, Q_4^e)$ are the generalized forces defined in Eq. (5.3.4), $w_c^e$ and $\hat{Q}_c^e$ are the deflection and applied external load, respectively, at the center node of the quadratic element, and
+\[q_i^e = \int_{x_a}^{x_b} \psi_i^{(1)} q \, \dd x, \quad (i = 1, 2, c), \quad \psi_i^{(1)} = \text{quadratic}\tag{5.3.20}\]
+This element is designated as CIE-1 (see Fig.~5.3.3).
+
+\bookfig{5.3.3}{Consistent interpolation Timoshenko beam element, CIE-1. (a) Generalized displacements. (b) Generalized forces.}
+
+Note that node $c$, which is the center node of the element, is not connected to other elements, and the only degree of freedom there is the transverse deflection. Thus, there are different number of degrees of freedom at different nodes of the element, and this therefore complicates the assembly of elements and its implementation on a computer. Hence, we eliminate the node $c$ dependence in the system of element equations by condensing out $w_c^e$. The second equation of (5.3.18) can be used to express $w_c^e$ in terms of $w_1^e, w_2^e, S_1^e, S_2^e, q_c^e$,
+% Source PDF 279
+\origpage{268}%
+and $\hat{Q}_c^e$:
+\[w_c^e = \frac{6h_e}{32G_eA_eK_s} (q_c^e + \hat{Q}_c^e) + \left( \frac{w_1^e + w_2^e}{2} \right) + h_e \left( \frac{S_2^e - S_1^e}{8} \right)\tag{5.3.21}\]
+Substituting for $w_c^e$ from Eq. (5.3.21) into the remaining equations of (5.3.18) [i.e., eliminate $w_c^e$ from Eq. (5.3.18)] and rearranging the equations, we obtain
+{\renewcommand{\arraystretch}{1.42}\[\begin{gathered} \left( \frac{2E_e I_e}{\mu_0 h_e^3} \right) \begin{bmatrix} 6 & -3h_e & -6 & -3h_e \\ -3h_e & h_e^2(1.5 + 6\Lambda_e) & 3h_e & h_e^2(1.5 - 6\Lambda_e) \\ -6 & 3h_e & 6 & 3h_e \\ -3h_e & h_e^2(1.5 - 6\Lambda_e) & 3h_e & h_e^2(1.5 + 6\Lambda_e) \end{bmatrix} \begin{Bmatrix} w_1^e \\ S_1^e \\ w_2^e \\ S_2^e \end{Bmatrix} \\ = \begin{Bmatrix} q_1^e + \frac{1}{2}\hat{q}_c^e \\ -\frac{1}{8}\hat{q}_c^e h_e \\ q_2^e + \frac{1}{2}\hat{q}_c^e \\ \frac{1}{8}\hat{q}_c^e h_e \end{Bmatrix} + \begin{Bmatrix} Q_1^e \\ Q_2^e \\ Q_3^e \\ Q_4^e \end{Bmatrix} \end{gathered}\tag{5.3.22}\]}
+where $\hat{q}_c^e = q_c^e + \hat{Q}_c^e$. For simplicity, but without loss of generality, we will assume that $\hat{Q}_c^e = 0$ (i.e., no external point force is placed at the center of the element) so that $\hat{q}_c^e = q_c^e$. Note that the load vector is equivalent to that of the Euler--Bernoulli beam element [see Eq. (5.2.18)]. In fact, for uniform load $q$, the load vector in Eq. (5.3.22) is identical to the one in (5.2.18). Thus, the CIE-1 element, for all analysis steps, is exactly the same as that shown in Fig.~5.3.2 with the element equations given by (5.3.22). However, one must keep in mind that $w$ and $q_i^e$ are determined by quadratic interpolations functions.
+
+The second consistent interpolation element, denoted CIE-2, is based on Lagrange cubic interpolation of $w(x)$ and quadratic interpolation of $\Psi(x)$. However, this element leads to $7 \times 7$ element stiffness matrix with seven degrees of freedom ($w_1^e, w_2^e, w_3^e, w_4^e, S_1^e, S_2^e, S_3^e$) per element. Elimination of the internal nodal degrees of freedom will result in a $4 \times 4$ matrix. Alternatively, the same element can be derived directly by assuming Hermite cubic interpolation of $w(x)$ and a \emph{dependent} quadratic interpolation of $\Psi(x)$. This approach leads to an element that yields, as a special case, the Euler--Bernoulli beam element [see Reddy (1997, 2000)]. The derivation is presented here for the case $c_f^e = 0$.
+
+The exact solution of Eqs. (5.3.2a) and (5.3.2b) for the homogeneous case (i.e., $q = 0$) and when $c_f = 0$ is
+\[w(x) = -\frac{1}{EI} \left( c_1 \frac{x^3}{6} + c_2 \frac{x^2}{2} + c_3 x + c_4 \right) + \frac{1}{GAK_s} (c_1 x)\tag{5.3.23a}\]
+\[EI\Psi(x) = c_1 \frac{x^2}{2} + c_2 x + c_3\tag{5.3.23b}\]
+where $c_1$ through $c_4$ are the constants of integration. Note that the constants $c_1$, $c_2$, and $c_3$ appearing in (5.3.23b) are the same as those in Eq. (5.3.23a). This suggests that one may use cubic approximation of $w(x)$ and an \emph{interdependent} quadratic approximation of $\Psi(x)$. The resulting finite element model is termed an \emph{interdependent interpolation element} (IIE).
+
+Since the solutions in (5.3.23a) and (5.3.23b) are valid also for a typical finite element (replace $c_i$ with $c_i^e$), we proceed to express $c_i^e$ in terms of the nodal values of $w$ and $\Psi$.
+
+% Source PDF 280
+\origpage{269}%
+The resulting four relations among $(w_1^e, w_2^e, S_1^e, S_2^e)$ and $(c_1^e, c_2^e, c_3^e, c_4^e)$, when inverted and substituted back into Eqs. (5.3.23a) and (5.3.24b), give
+\[w(x) \approx w_h^e(x) = \sum_{j=1}^m \bar{\phi}_j^e \Delta_j^e, \quad \Psi(x) \approx \Psi_h^e(x) = \sum_{j=1}^n \varphi_j^e \Delta_j^e\tag{5.3.24a}\]
+\[\Delta_1^e = w_1^e, \quad \Delta_2^e = S_1^e, \quad \Delta_3^e = w_2^e, \quad \Delta_4^e = S_2^e\tag{5.3.24b}\]
+where $\bar{\phi}_i^e$ and $\varphi_i^e$ are the approximation functions
+\[\begin{aligned}\bar{\phi}_1^e &= \frac{1}{\mu_e} [\mu_e - 12\Lambda_e \bar{x} - (3 - 2\bar{x})\bar{x}^2]\\
+\bar{\phi}_2^e &= -\frac{h_e}{\mu_e} [(1 - \bar{x})^2 \bar{x} + 6\Lambda_e (1 - \bar{x})\bar{x}]\\
+\bar{\phi}_3^e &= \frac{1}{\mu_e} [(3 - 2\bar{x})\bar{x}^2 + 12\Lambda_e \bar{x}]\\
+\bar{\phi}_4^e &= \frac{h_e}{\mu_e} [(1 - \bar{x})\bar{x}^2 + 6\Lambda_e (1 - \bar{x})\bar{x}]\end{aligned}\tag{5.3.25a}\]
+\[\begin{aligned}\varphi_1^e &= \frac{6}{h_e \mu_e} (1 - \bar{x})\bar{x}\\
+\varphi_2^e &= \frac{1}{\mu_e} (\mu_e - 4\bar{x} + 3\bar{x}^2 - 12\Lambda_e \bar{x})\\
+\varphi_3^e &= -\frac{6}{h_e \mu_e} (1 - \bar{x})\bar{x}\\
+\varphi_4^e &= \frac{1}{\mu_e} (3\bar{x}^2 - 2\bar{x} + 12\Lambda_e \bar{x})\end{aligned}\tag{5.3.25b}\]
+Here, $\bar{x}$ is the nondimensional local coordinate
+\[\bar{x} = \frac{x - x_a}{h_e}, \quad \mu_e = 1 + 12\Lambda_e, \quad \Lambda_e = \frac{E_e I_e}{G_e A_e K_s h_e^2}\tag{5.3.26}\]
+Note that the Hermite cubic interpolation functions $\phi_i^e(x)$ of Eq. (5.2.11) are a special case of $\bar{\phi}_i^e$, i.e., $\phi_i^e$ can be obtained from $\bar{\phi}_i^e$ by setting $\Lambda_e = 0$ (hence, $\mu_e = 1$).
+
+Substitution of Eq. (5.3.24a) into the total potential energy functional in (5.3.7) and differentiating it with respect to $\Delta_i^e$ yields the finite element model
+\[[K^e]\{\Delta^e\} = \{q^e\} + \{Q^e\}\tag{5.3.27a}\]
+where
+\[K_{ij}^e = \int_{x_a}^{x_b} \left[ E_e I_e \frac{d\varphi_i^e}{\dd x} \frac{d\varphi_j^e}{\dd x} + G_e A_e K_s \left( \varphi_i^e + \frac{\dd \bar{\phi}_i^e}{\dd x} \right) \left( \varphi_j^e + \frac{\dd \bar{\phi}_j^e}{\dd x} \right) \right] \dd x\]
+\[q_i^e = \int_{x_a}^{x_b} \bar{\phi}_i^e q(x) \dd x\tag{5.3.27b}\]
+% Source PDF 281
+\origpage{270}%
+and $Q_i^e$ have the same meaning as before [see Eq. (5.3.4)]. Equation (5.3.27a) has the explicit form
+\[\left(\frac{2E_e I_e}{\mu_e h_e^3}\right) \begin{bmatrix} 6 & -3h_e & -6 & -3h_e \\ -3h_e & 2h_e^2 \Sigma_e & 3h_e & h_e^2 \Theta_e \\ -6 & 3h_e & 6 & 3h_e \\ -3h_e & h_e^2 \Theta_e & 3h_e & 2h_e^2 \Sigma_e \end{bmatrix} \begin{Bmatrix} w_1^e \\ S_1^e \\ w_2^e \\ S_2^e \end{Bmatrix} = \begin{Bmatrix} q_1^e \\ q_2^e \\ q_3^e \\ q_4^e \end{Bmatrix} + \begin{Bmatrix} Q_1^e \\ Q_2^e \\ Q_3^e \\ Q_4^e \end{Bmatrix}\tag{5.3.28a}\]
+where
+\[\Lambda_e = \frac{E_e I_e}{G_e A_e K_s h_e^2}, \quad \mu_e = 1 + 12\Lambda_e, \quad \Theta_e = 1 - 6\Lambda_e, \quad \Sigma_e = 1 + 3\Lambda_e\tag{5.3.28b}\]
+For uniformly distributed load, $q(x) = q_0$, the load vector in (5.3.27b) yields
+\[\{q^e\} = \frac{q_0 h_e}{12} \begin{Bmatrix} 6 \\ -h_e \\ 12 \\ h_e \end{Bmatrix}\tag{5.3.28c}\]
+which is exactly the same as that in the Euler--Bernoulli beam element (EBE). Of course, for nonuniform loads the load vectors of the two elements are different.
+
+In the thin beam limit (i.e., $\Lambda_e \rightarrow 0$), Eq. (5.3.28a) reduces to the EBE equations (5.2.17) and (5.2.18) (with $c_f^e = 0$). The IIE element leads to the exact nodal values for any distribution of the transverse load $q(x)$ provided that the bending stiffness $EI$ and shear stiffness $K_s GA$ are elementwise constant (and $c_f = 0$). Such an element is said to be \emph{superconvergent}. Note that the bar element and EBE are also superconvergent elements (i.e., bar element, IIE, and EBE yield exact nodal values of the respective theories).
+
+\subsection{Reduced Integration Element}
+
+When equal interpolation of $w(x)$ and $\Psi(x)$ is used ($m=n$), all submatrices in (5.3.16) are of the same order: $n \times n$, where $n$ is the number of terms in the polynomial (or $n-1$ is the degree of interpolation). The element coefficient matrices $K_{ij}^{11}$, $K_{ij}^{12}$ as well as the first part of $K_{ij}^{22}$ must be evaluated exactly. The second part of $K_{ij}^{22}$ is to be evaluated using reduced integration. For the choice of linear interpolation functions, and for elementwise constant values of $GAK_s$ and $EI$, the matrices have the following explicit values (when $c_f^e = 0$):
+\[\begin{aligned} [K^{11}] &= \frac{G_e A_e K_s}{h_e} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}, \quad [K^{12}] = \frac{G_e A_e K_s}{2} \begin{bmatrix} -1 & -1 \\ 1 & 1 \end{bmatrix} \\ [K^{22}] &= \frac{E_e I_e}{h_e} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} + \frac{G_e A_e K_s h_e}{4} \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix} \end{aligned}\tag{5.3.29}\]
+where one-point integration is used to evaluate the second part of $[K^{22}]$. Note that $[K^{11}]$, $[K^{12}]$, and the first part of $[K^{22}]$ can be evaluated exactly with one-point quadrature (i.e., numerical integration) when $EI$ and $GAK_s$ are constant because the integrands of these coefficients are constant. Hence, one-point integration for $[K^{a\beta}]$ satisfies all the requirements. The resulting beam element is termed the reduced integration element (RIE).
+
+% Source PDF 282
+\origpage{271}%
+The element equations of the RIE are ($\alpha_e = 4E_e I_e / G_e A_e K_s$)
+{\small\setlength{\arraycolsep}{3.8pt}\[\frac{G_e A_e K_s}{4h_e} \begin{bmatrix} 4 & -2h_e & -4 & -2h_e \\ -2h_e & h_e^2 + \alpha_e & 2h_e & h_e^2 - \alpha_e \\ -4 & 2h_e & 4 & 2h_e \\ -2h_e & h_e^2 - \alpha_e & 2h_e & h_e^2 + \alpha_e \end{bmatrix} \begin{Bmatrix} w_1^e \\ S_1^e \\ w_2^e \\ S_2^e \end{Bmatrix} = \begin{Bmatrix} Q_1^e \\ Q_2^e \\ Q_3^e \\ Q_4^e \end{Bmatrix} + \begin{Bmatrix} q_1^e \\ 0 \\ q_2^e \\ 0 \end{Bmatrix}\tag{5.3.30a}\]}
+or, in alternative form (to resemble those of the EBE)
+{\small\setlength{\arraycolsep}{3.8pt}\[\frac{2E_e I_e}{\mu_0 h_e^3} \begin{bmatrix} 6 & -3h_e & -6 & -3h_e \\ -3h_e & h_e^2(1.5 + 6\Lambda_e) & 3h_e & h_e^2(1.5 - 6\Lambda_e) \\ -6 & 3h_e & 6 & 3h_e \\ -3h_e & h_e^2(1.5 - 6\Lambda_e) & 3h_e & h_e^2(1.5 + 6\Lambda_e) \end{bmatrix} \begin{Bmatrix} w_1^e \\ S_1^e \\ w_2^e \\ S_2^e \end{Bmatrix} = \begin{Bmatrix} q_1^e \\ 0 \\ q_2^e \\ 0 \end{Bmatrix} + \begin{Bmatrix} Q_1^e \\ Q_2^e \\ Q_3^e \\ Q_4^e \end{Bmatrix}\tag{5.3.30b}\]}
+where
+\[q_i^e = \int_{x_a}^{x_b} \psi_i^e q \, \dd x, \quad (i = 1, 2)\tag{5.3.31}\]
+\[\Lambda_e = \frac{E_e I_e}{G_e A_e K_s h_e^2}, \quad \mu_0 = 12\Lambda_e\tag{5.3.32}\]
+and $\psi_i$ are the linear interpolation functions.
+
+It is interesting to note that the element stiffness matrix (5.3.30b) of the linear RIE is the same as that of the CIE-1 in (5.3.22) obtained using quadratic approximation of $w$ and linear approximation of $\Psi$. The only difference is the load representation. In CIE-1, the load vector is equivalent to that of the Euler--Bernoulli beam theory, whereas in RIE it is based on (5.3.31), which contributes only to the force degrees of freedom and not to the moment degrees of freedom.
+
+The quadratic interpolation of both $w$ and $\Psi$ with full integration of the element coefficient matrices also suffers slightly from the shear-locking phenomenon. A uniform two-point quadrature rule has the desired effect on $[K^{11}]$, $[K^{12}]$, and $[K^{22}]$, i.e., $[K^{11}]$, $[K^{12}]$, and the first term of $[K^{22}]$ will be evaluated exactly and the second term of $[K^{22}]$ approximately. As the degree of approximation and/or the number of elements in the mesh is increased, shear locking will disappear and reduced integration is not necessary.
+
+\subsection{Numerical Examples}
+
+\examplehead{5.3.1}{}
+Consider a simply supported beam under distributed transverse load of intensity $q_0$. The following data is used in computing the numerical values:
+\[E = 10^6, \quad \nu = 0.25, \quad K_s = \frac{5}{6}, \quad q_0 = 1, \quad I = \frac{bH^3}{12}, \quad A = bH, \quad b = 1\]
+% Source PDF 283
+\origpage{272}%
+\begin{table}[H]
+\centering\tabcap{5.3.1}{Comparison of the finite element solutions with the exact maximum deflection and rotation of a simply supported isotropic beam of Example~5.3.1.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{5.7pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Element & $N^*=1$ & $N=2$ & $N=4$ & $N=1$ & $N=2$ & $N=4$ \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+&\multicolumn{3}{c}{$w(L/2)\times (EH^3/q_0L^4)$}&\multicolumn{3}{c}{$-\Psi(0)\times10^3$} \\
+\midrule
+\multicolumn{7}{c}{\emph{Uniform load ($L/H = 10$)}} \\
+\textbf{RIE} & 0.09750 & 0.14438 & 0.15609 & 0.37500 & 0.46875 & 0.49219 \\
+\textbf{CIE-1} & 0.12875 & 0.15219 & 0.15805 & 0.50000 & 0.50000 & 0.50000 \\
+\textbf{IIE\textsuperscript{1}} & 0.16000 & 0.16000 & 0.16000 & 0.50000 & 0.50000 & 0.50000 \\
+\textbf{EBE\textsuperscript{1}} & 0.15625 & 0.15625 & 0.15625 & 0.50000 & 0.50000 & 0.50000 \\
+\multicolumn{7}{c}{\emph{Uniform load ($L/H = 100$)}} \\
+\textbf{RIE} & 0.09379 & 0.14066 & 0.15238 & 0.37500 & 0.46875 & 0.49219 \\
+\textbf{CIE-1} & 0.12504 & 0.14847 & 0.15433 & 0.50000 & 0.50000 & 0.50000 \\
+\textbf{IIE\textsuperscript{1}} & 0.15629 & 0.15629 & 0.15629 & 0.50000 & 0.50000 & 0.50000 \\
+\textbf{EBE\textsuperscript{1}} & 0.15625 & 0.15625 & 0.15625 & 0.50000 & 0.50000 & 0.50000 \\
+\multicolumn{7}{c}{\emph{Sinusoidal load ($L/H = 100$)}} \\
+\textbf{RIE} & 0.07639 & 0.11079 & 0.12007 & 0.30543 & 0.36702 & 0.38204 \\
+\textbf{CIE-1} & 0.09679 & 0.11682 & 0.12163 & 0.38705 & 0.38702 & 0.38702 \\
+\textbf{IIE\textsuperscript{1}} & 0.12322 & 0.12322 & 0.12322 & 0.38702 & 0.38702 & 0.38702 \\
+\textbf{EBE\textsuperscript{1}} & 0.12319 & 0.12319 & 0.12319 & 0.38702 & 0.38702 & 0.38702 \\
+\bottomrule
+\end{tabular}\par\smallskip\footnotesize $^*N$ is the number of elements used in the half beam.\\ $^1$ Exact values compared to the respective beam theories.
+\end{table}
+
+Two different beam length-to-height ratios, $L/H = 10$ and $L/H = 100$, are considered. Table~5.3.1 shows a comparison of the finite element solutions obtained with one, two, and four elements in half beam with the exact beam solutions for two different types of loads, namely, uniform load and sinusoidal load. The exact solutions according to the two theories are given below [see Wang et al. (2000)].
+
+\topic{Euler--Bernoulli Beam Theory}
+\[\begin{aligned}
+ \text{Uniform Load} & \quad w^E(x) = \frac{q_0L^4}{24EI} (\bar{x} - 2\bar{x}^3 + \bar{x}^4) \\
+ \text{Sinusoidal Load} & \quad w^E(x) = \frac{16q_0L^4}{\pi EI} \sin \pi \bar{x}, \quad \bar{x} = \frac{x}{L}
+ \end{aligned} \tag{5.3.33}\]
+\topic{Timoshenko Beam Theory}
+\par\smallskip\noindent\emph{Uniform Load}
+\[\begin{aligned}
+ w^T(x) &= \left[ w^E(x) + \frac{1}{GAK_s} M^E(x) \right] \\ & = \frac{q_0L^4}{24EI} (\bar{x} - 2\bar{x}^3 + \bar{x}^4) + \frac{q_0L^2}{2GAK_s} (\bar{x} - \bar{x}^3) \\
+ \Psi(x) &= -\frac{\dd w^E}{\dd x} = -\frac{q_0L^3}{24EI} (1 - 6\bar{x}^2 + 4\bar{x}^3), \quad \bar{x} = \frac{x}{L}
+ \end{aligned} \tag{5.3.34}\]
+\par\smallskip\noindent\emph{Sinusoidal Load}
+\[\begin{aligned}
+ w^T(x) &= \left[ w^E(x) + \frac{1}{GAK_s} M^E(x) \right] = \left( \frac{16q_0L^4}{\pi EI} + \frac{16\pi q_0L^2}{GAK_s} \right) \sin \pi \bar{x} \\
+ \Psi(x) &= -\frac{\dd w^T}{\dd x} = -\frac{16q_0L^3}{EI} \cos \pi \bar{x}, \quad \bar{x} = \frac{x}{L}
+ \end{aligned} \tag{5.3.35}\]
+% Source PDF 284
+\origpage{273}%
+where the superscripts $E$ and $T$ refer to the Euler--Bernoulli and Timoshenko beam theories, respectively. Clearly, more than two elements of CIE-1 and RIE are required to obtain acceptable solutions. On the other hand, IIE yields exact nodal values with one element (because it is a superconvergent element).
+
+\examplehead{5.3.2}{}
+Consider the cantilever beam of Example~5.2.1. We wish to analyze the problem using various Timoshenko beam finite elements. The problem data is given in (5.2.33); $\nu = 0.25$, $K_s = 5/6$. The exact solution of the problem according to the Timoshenko beam theory is given by [see Wang et al. (2000)]
+\[w^T(x) = w^E(x) + GAK_s [M^E(x) - M^E(0)], \quad \Psi(x) = -\frac{\dd w^E}{\dd x}\]
+where again the superscripts $E$ and $T$ refer to the Euler--Bernoulli and Timoshenko beam theories, respectively. Table~5.3.2 contains the end deflection $w(L)$ and end rotation $\Psi(L)$ for two, four, and eight elements in full beam.
+
+To further understand the effect of shear locking, we consider Timoshenko beam elements with equal interpolation of $w$ and $\Psi$. Linear as well as quadratic elements with and without reduced integration are tested and the results are included in Table~5.3.3. It is clear that the \emph{full integration elements} (FIEs) produce erroneous results, implying that shear locking is present. Shear locking gradually vanishes as the mesh is refined with either linear elements or quadratic elements.
+
+The following general observations can be made about various finite element models based on the Timoshenko beam theory:
+\begin{enumerate}
+\item The RIE exhibits less locking compared with the FIE.
+
+\item As the number of elements in the mesh is increased or the degree of approximation is increased (i.e., higher-order elements are used), the finite element solutions obtained by both RIE and FIE improve; i.e., the effect of locking is reduced with mesh refinements and with the use of higher-order elements.
+\end{enumerate}
+
+\begin{table}[H]
+\centering\tabcap{5.3.2}{Comparison of the finite element solutions obtained with various types of finite elements for the cantilever beam of Example~5.3.2.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{5.7pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+&\multicolumn{4}{c}{$w(L)$ (m)}&\multicolumn{4}{c}{$-\Psi(L)$}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+$N$&EBE& RIE& CIE-1& IIE& EBE& RIE& CIE-1& IIE \\
+\midrule
+\multicolumn{9}{l}{Thin beam, $H = 0.0703$ ($w$ and $\Psi$)} \\
+2 & 0.1043 & 0.0995 & 0.0974 & 0.1043 & 0.0512 & 0.0524 & 0.0512 & 0.0512 \\
+4 & 0.1043 & 0.1031 & 0.1026 & 0.1043 & 0.0512 & 0.0515 & 0.0512 & 0.0512 \\
+8 & 0.1043 & 0.1040 & 0.1039 & 0.1043 & 0.0512 & 0.0513 & 0.0512 & 0.0512 \\
+\multicolumn{9}{l}{Thick beam, $H = 0.3$ ($w \times 10^2$ and $\Psi \times 10^3$)} \\
+2 & 0.1344 & 0.1293 & 0.1265 & 0.1355 & 0.6600 & 0.6750 & 0.6600 & 0.6600 \\
+4 & 0.1344 & 0.1340 & 0.1332 & 0.1355 & 0.6600 & 0.6638 & 0.6600 & 0.6600 \\
+8 & 0.1344 & 0.1351 & 0.1349 & 0.1355 & 0.6600 & 0.6609 & 0.6600 & 0.6600 \\
+\bottomrule
+\end{tabular}\par\smallskip\footnotesize $^1$ For EBE, $\Psi=\theta\equiv-\dd w/\dd x$.
+\end{table}
+% Source PDF 285
+\origpage{274}%
+\begin{table}[H]
+\centering\tabcap{5.3.3}{Effect of reduced integration of transverse shear coefficients on the deflections of the cantilever beam of Example~5.3.2.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{5.7pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{3}{c}{Linear}&\multicolumn{3}{c}{Quadratic}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Element & $N=2$ & $N=4$ & $N=8$ & $N=1$ & $N=2$ & $N=4$ \\
+\midrule
+\multicolumn{7}{l}{Thin beam, $H = 0.0703$ (exact $w = 0.1043$)} \\
+RIE ($2 \times 1$)\textsuperscript{1} & 0.0995 & 0.1031 & 0.1040 & 0.1048 & 0.1043 & 0.1043 \\
+FIE ($2 \times 2$) & 0.0007 & 0.0027 & 0.0100 & 0.0771 & 0.0976 & 0.1028 \\
+\multicolumn{7}{l}{Thick beam, $H = 0.3$ (exact $w \times 10^2 = 0.1355$)} \\
+RIE ($3 \times 2$) & 0.1293 & 0.1340 & 0.1351 & 0.1361 & 0.1355 & 0.1355 \\
+FIE ($3 \times 3$) & 0.0148 & 0.0442 & 0.0892 & 0.1048 & 0.1299 & 0.1348 \\
+\bottomrule
+\end{tabular}\par\smallskip\footnotesize $^1$ Gauss integration rule used to evaluate bending and shear terms.
+\end{table}
+\begin{enumerate}[start=3]
+\item The IIE (i.e., Hermite cubic approximation of $w$ and a dependent quadratic approximation of $\Psi$) with full integration yields exact nodal values.
+
+\item The element with quadratic approximation of both $w$ and $\Psi$ and reduced integration of the coefficients yields more accurate results than the CIE with quadratic approximation of $w$ and the linear approximation of $\Psi$ and with full integration of the coefficients.
+
+\item The IIE is the best element for the analysis of bending beams as it contains the EBE as a special case; IIE automatically takes into account the transverse shear deformation if it is significant.
+\end{enumerate}
+
+\section{Plane Frame Elements}
+
+\subsection{Introductory Comments}
+
+Recall that a bar element oriented arbitrarily in a plane is called a truss element. A plane truss element contains two degrees of freedom per node ($u$, $v$), an axial ($u$) and transverse displacement ($v$). By definition, a bar element can carry only axial loads and deform axially, whereas beams can take transverse loads and bending moments about an axis perpendicular to the plane of the member. A superposition of bar and beam degrees of freedom gives a finite element that is known as a frame element (see Fig.~5.4.1). Members of a frame structure are connected by rigid connections (e.g., welded or riveted), and therefore axial and transverse forces and bending moments are developed in the members. The objective of this section is to formulate a frame finite element, with the help of the developments from Sections 4.6, 5.2, and 5.3.
+
+\subsection{Frame Element}
+
+In many truss and frame structures, the bar and beam structural elements are found in many different orientations (see, for example, Fig.~4.6.1). Analysis of such structures for displacements and stresses requires the setting up of a global coordinate system and referencing all quantities (i.e., displacements, forces, and stiffnesses) of individual elements to the common (global) coordinate system in order to assemble the elements and impose boundary conditions on the whole structure.
+% Source PDF 286
+\origpage{275}%
+\bookfig{5.4.1}{Superposition of bar and beam element to obtain a frame element [degrees of freedom are referred to the element coordinate system $(\bar{x}, \bar{y}, \bar{z})$].}
+
+A superposition of the bar element of Section~4.6 with the EBE of Section~5.2 or the Timoshenko beam element (RIE, CIE, or IIE) of Section~5.3 gives a frame element with three primary degrees of freedom $(u, w, \delta)$ per node (note that the transverse displacement $v$ of Section~4.6 is now denoted by $w$ to be consistent with Sections 5.2 and 5.3). When the axial stiffness $EA$ and bending stiffness $EI$ are elementwise constant, the superposition of the linear bar element with the IIE gives the following element equations (see Fig.~5.4.1):
+\[[\bar{K}]^e \{\bar{\Delta}\}^e = \{\bar{F}\}^e\tag{5.4.1a}\]
+or, in explicit form,
+{\small\setlength{\arraycolsep}{3.8pt}\[\frac{2EI}{\mu_0 h^3} \begin{bmatrix} \mu & 0 & 0 & -\mu & 0 & 0 \\ 0 & 6 & -3h & 0 & -6 & -3h \\ 0 & -3h & h^2(1.5 + 6\Lambda) & 0 & 3h & h^2(1.5 - 6\Lambda) \\ -\mu & 0 & 0 & \mu & 0 & 0 \\ 0 & -6 & 3h & 0 & 6 & 3h \\ 0 & -3h & h^2(1.5 - 6\Lambda) & 0 & 3h & h^2(1.5 + 6\Lambda) \end{bmatrix}^e \begin{Bmatrix} \bar{u}_1 \\ \bar{w}_1 \\ \bar{S}_1 \\ \bar{u}_2 \\ \bar{w}_2 \\ \bar{S}_2 \end{Bmatrix}^e = \begin{Bmatrix} \bar{F}_1 \\ \bar{F}_2 \\ \bar{F}_3 \\ \bar{F}_4 \\ \bar{F}_5 \\ \bar{F}_6 \end{Bmatrix}^e\tag{5.4.1b}\]}
+where
+\[\begin{Bmatrix} \bar{F}_1 \\ \bar{F}_2 \\ \bar{F}_3 \\ \bar{F}_4 \\ \bar{F}_5 \\ \bar{F}_6 \end{Bmatrix}^e = \begin{Bmatrix} \bar{f}_1 \\ \bar{q}_1 \\ \bar{q}_2 \\ \bar{f}_2 \\ \bar{q}_3 \\ \bar{q}_4 \end{Bmatrix}^e + \begin{Bmatrix} \bar{Q}_1 \\ \bar{Q}_2 \\ \bar{Q}_3 \\ \bar{Q}_4 \\ \bar{Q}_5 \\ \bar{Q}_6 \end{Bmatrix}^e\tag{5.4.2a}\]
+{\small\[\bar{f}_i = \int_0^{h_e} f^e(\bar{x}) \psi_i^e(\bar{x}) \dd \bar{x} \; (i = 1, 2), \; \bar{q}_i = \int_0^{h_e} q^e(\bar{x}) \phi_i^e(\bar{x}) \dd \bar{x} \; (i = 1, 2, 3, 4)\tag{5.4.2b}\]}
+% Source PDF 287
+\origpage{276}%
+and
+\[\mu = \frac{A\mu_0 h^2}{2I}, \quad \Lambda = \frac{EI}{GAK_s h^2}, \quad \mu_0 = 12\Lambda\tag{5.4.3}\]
+In Eq. (5.4.2b), $f^e$ denotes the distributed axial force, $q^e$ the distributed transverse force, $\psi_i^e$ the linear interpolation functions, and $\phi_i^e$ the Hermite cubic interpolation functions. In the following paragraphs, we develop transformation relations to express the element equations (5.4.1b)---valid in the element coordinate system ($\bar{x}$, $\bar{y}$, $\bar{z}$)---to the global coordinate system ($x$, $y$, $z$).
+
+\bookfig{5.4.2}{(a) Generalized displacements. (b) Generalized forces. (c) Generalized displacements in the element coordinates. (d) Generalized displacements in the global coordinates.}
+
+The local coordinates ($\bar{x}_e$, $\bar{y}_e$, $\bar{z}_e$) of a typical element $\Omega_e$ are related to the global coordinates ($x$, $y$, $z$) by [cf.~Eq. (4.6.2)]
+\[\left\{ \begin{array}{c} \bar{x} \\ \bar{y} \\ \bar{z} \end{array} \right\}^e = \begin{bmatrix} \cos \alpha & 0 & \sin \alpha \\ 0 & 1 & 0 \\ -\sin \alpha & 0 & \cos \alpha \end{bmatrix}^e \left\{ \begin{array}{c} x \\ y \\ z \end{array} \right\}\tag{5.4.4}\]
+where the angle $\alpha_e$ is measured clockwise from the global $x$-axis to the element $\bar{x}_e$-axis. Note that the $y$ and $\bar{y}_e$ coordinates are parallel to each other, and they are \emph{out of} the plane of the paper (see Fig.~5.4.2). The same transformation relations hold for displacements ($u$, $w$) along the global coordinates ($x$, $z$) and displacements ($\bar{u}$, $\bar{w}$) in the local coordinates
+% Source PDF 288
+\origpage{277}%
+$(\bar{x}, \bar{z})$. Note that there is no displacement in the direction of the coordinate $y$ (i.e., $v = 0$). However, there is a rotation about the $y$-axis, and it remains the same in both coordinate systems because $y = \bar{y}$. Note that rotation $\theta$ is equal to $-\dd w/\dd x$ in Euler--Bernoulli beam theory and it is equal to $\Psi$ in Timoshenko beam theory. Hence, the relationship between $(u, w, \theta)$ and $(\bar{u}, \bar{w}, \bar{\theta})$ can be written as
+\[\begin{Bmatrix} \bar{u} \\ \bar{w} \\ \bar{\theta} \end{Bmatrix}^e = \begin{bmatrix} \cos \alpha & \sin \alpha & 0 \\ -\sin \alpha & \cos \alpha & 0 \\ 0 & 0 & 1 \end{bmatrix}^e \begin{Bmatrix} u \\ w \\ \theta \end{Bmatrix}^e\tag{5.4.5}\]
+Therefore, the three nodal degrees of freedom $(\bar{u}_i^e, \bar{w}_i^e, \bar{S}_i^e)$ at the $i$th node ($i = 1, 2$) in the $(\bar{x}, \bar{y}, \bar{z})$ system are related to the three degrees of freedom $(u_i^e, w_i^e, S_i^e)$ in the $(x, y, z)$ system by
+\[\begin{Bmatrix}\bar u_1\\ \bar w_1\\ \bar S_1\\ \bar u_2\\ \bar w_2\\ \bar S_2\end{Bmatrix}^{e}=
+\begin{bmatrix}
+\cos\alpha&\sin\alpha&0&&&\\
+-\sin\alpha&\cos\alpha&0&&\mathbf{0}&\\
+0&0&1&&&\\
+&&&\cos\alpha&\sin\alpha&0\\
+&\mathbf{0}&&-\sin\alpha&\cos\alpha&0\\
+&&&0&0&1
+\end{bmatrix}^e\begin{Bmatrix}u_1\\w_1\\S_1\\u_2\\w_2\\S_2\end{Bmatrix}^e\tag{5.4.6a}\]
+or
+\[\{\bar{\Delta}^e\}=[T^e]\{\Delta^e\}\tag{5.4.6b}\]
+Analogously, the element force vectors in the local and global coordinate systems are related according to
+\[\{\bar F\}^e=[T]^e\{F\}^e\tag{5.4.7}\]
+Returning to Eq.~(5.4.1a), we substitute the transformation equations (5.4.6b) and (5.4.7) into (5.4.1a) and obtain
+\[[\bar K]^e[T]^e\{\Delta\}^e=[T]^e\{F\}^e\]
+Premultiplying both sides with $[T]^{-1}=[T]^{\mathrm T}$, we obtain
+\[[T]^{\mathrm T}[\bar K]^e[T]^e\{\Delta\}^e=\{F\}^e\quad\text{or}\quad[K]^e\{\Delta\}^e=\{F\}^e\tag{5.4.8}\]
+where
+\[[K^e]=[T]^{\mathrm T}[\bar K]^e[T]^e,\quad \{F\}^e=[T]^{\mathrm T}\{\bar F\}^e\tag{5.4.9}\]
+Thus, if we know the element matrices $[\bar K]^e$ and $\{\bar F\}^e$ of an element $\Omega_e$ in the local coordinate system $(\bar x,\bar y,\bar z)$, the element matrices in the global coordinate system are obtained by (5.4.9).
+
+Using $[\bar K]^e$ and $\{\bar F\}^e$ from Eq.~(5.4.1b) in (5.4.9) and carrying out the indicated matrix multiplications, we arrive at the following element stiffness matrix $[K^e]$ referred to the
+% Source PDF 289
+\origpage{278}%
+global coordinates:
+{\small\renewcommand{\arraystretch}{1.28}
+\[\begin{aligned}
+[K]^e &=\frac{2EI}{\mu_0h^3}\left[\begin{matrix}
+\mu \cos^2 \alpha + 6 \sin^2 \alpha & (\mu - 6) \cos \alpha \sin \alpha & 3h \sin \alpha \\
+(\mu - 6) \cos \alpha \sin \alpha & \mu \sin^2 \alpha + 6 \cos^2 \alpha & -3h \cos \alpha \\
+3h \sin \alpha & -3h \cos \alpha & h^2(1.5 + 6\Lambda) \\
+-(\mu \cos^2 \alpha + 6 \sin^2 \alpha) & -(\mu - 6) \sin \alpha \cos \alpha & -3h \sin \alpha \\
+-(\mu - 6) \cos \alpha \sin \alpha & -(\mu \sin^2 \alpha + 6 \cos^2 \alpha) & 3h \cos \alpha \\
+3h \sin \alpha & -3h \cos \alpha & h^2(1.5 - 6\Lambda)
+\end{matrix}\right.\\[5pt]
+&\qquad\left.\begin{matrix}
+-(\mu \cos^2 \alpha + 6 \sin^2 \alpha) & -(\mu - 6) \cos \alpha \sin \alpha & 3h \sin \alpha \\
+-(\mu - 6) \sin \alpha \cos \alpha & -(\mu \sin^2 \alpha + 6 \cos^2 \alpha) & -3h \cos \alpha \\
+-3h \sin \alpha & 3h \cos \alpha & h^2(1.5 - 6\Lambda) \\
+(\mu \cos^2 \alpha + 6 \sin^2 \alpha) & (\mu - 6) \cos \alpha \sin \alpha & -3h \sin \alpha \\
+(\mu - 6) \cos \alpha \sin \alpha & \mu \sin^2 \alpha + 6 \cos^2 \alpha & 3h \cos \alpha \\
+-3h \sin \alpha & 3h \cos \alpha & h^2(1.5 + 6\Lambda)
+\end{matrix}\right]
+\end{aligned}\tag{5.4.10a}\]}
+\[\{F\}^e = \begin{Bmatrix} F_1 \\ F_2 \\ F_3 \\ F_4 \\ F_5 \\ F_6 \end{Bmatrix}^e = \begin{Bmatrix} \bar{F}_1 \cos \alpha - \bar{F}_2 \sin \alpha \\ \bar{F}_1 \sin \alpha + \bar{F}_2 \cos \alpha \\ \bar{F}_3 \\ \bar{F}_4 \cos \alpha - \bar{F}_5 \sin \alpha \\ \bar{F}_4 \sin \alpha + \bar{F}_5 \cos \alpha \\ \bar{F}_6 \end{Bmatrix}^e\tag{5.4.10b}\]
+which is the element force vector referred to the global coordinates.
+
+\examplehead{5.4.1}{}
+The frame structure shown in Fig.~5.4.3 is to be analyzed for displacements and forces. Both members of the structure are made of the same material ($E$) and have the same geometric properties ($A$, $I$). The element stiffness matrices and force vectors in the global coordinate system $(x, y, z)$ can be computed from (5.4.10a) and (5.4.10b). The geometric and material properties of each element are as follows ($f$ is the axial and $q$ is the transverse distributed load).
+
+\topic{Element 1.}
+\[L = 144 \text{ in.}, \quad A = 10 \text{ in.}^2, \quad I = 10 \text{ in.}^2, \quad \cos \alpha_1 = 0.0, \quad \sin \alpha_1 = -1.0\]
+\[E = 10^6 \text{ psi}, \quad f^{(1)} = 0, \quad q^{(1)} = \frac{P}{72} \text{ lb/in.}\tag{5.4.11}\]
+% Source PDF 290
+\origpage{279}%
+\bookfig{5.4.3}{(a) Geometry and loading, and (b) member forces in the plane frame structure of Example 5.4.1.}
+{\small\setlength{\arraycolsep}{3.8pt}\[[K^1] = 10^5 \begin{bmatrix} 0.0004 & 0.0000 & -0.0289 & -0.0004 & 0.0000 & -0.0289 \\ 0.0000 & 0.6944 & 0.0000 & 0.0000 & -0.6944 & 0.0000 \\ -0.0289 & 0.0000 & 2.7778 & 0.0289 & 0.0000 & 1.3889 \\ -0.0004 & 0.0000 & 0.0289 & 0.0004 & 0.0000 & 0.0289 \\ 0.0000 & -0.6944 & 0.0000 & 0.0000 & 0.6944 & 0.0000 \\ -0.0289 & 0.0000 & 1.3889 & 0.0289 & 0.0000 & 2.7778 \end{bmatrix}\]}
+\[\{f^1\} = P\{1.0 \quad 0.0 \quad -24.0 \quad 1.0 \quad 0.0 \quad 24.0\}^T\]
+\topic{Element 2.}
+\[L = 180 \text{ in.}, \quad A = 10 \text{ in.}^2, \quad I = 10 \text{ in.}^2, \quad \cos \alpha_2 = 0.8, \quad \sin \alpha_2 = -0.6\]
+\[E = 10^6 \text{ psi}, \quad f^{(2)} = 0, \quad q^{(2)} = 0\tag{5.4.12}\]
+The load $F_0 = 4P$ at the center of the element ($\cos \alpha = -0.6$ and $\sin \alpha = 0.8$) is distributed to the nodes according to Eq. (5.2.20).
+{\small\setlength{\arraycolsep}{3.8pt}\[[K^2] = 10^5 \begin{bmatrix} 0.3556 & -0.2666 & -0.0111 & -0.3556 & 0.2666 & -0.0111 \\ -0.2666 & 0.2001 & -0.0148 & 0.2666 & -0.2001 & -0.0148 \\ -0.0111 & 0.0148 & 2.2222 & 0.0111 & 0.0148 & 1.1111 \\ -0.3556 & 0.2666 & 0.0111 & 0.3556 & -0.2666 & 0.0111 \\ 0.2666 & -0.2001 & 0.0148 & -0.2666 & 0.2001 & 0.0148 \\ -0.0111 & -0.0148 & 1.1111 & 0.0111 & 0.0148 & 2.2222 \end{bmatrix}\]}
+\[\{f^2\} = P\{0.0 \quad 2.0 \quad -72.0 \quad 0.0 \quad 2.0 \quad 72.0\}^T\]
+% Source PDF 291
+\origpage{280}%
+The assembled stiffness matrix and force vectors are obtained by superposing the last three rows and columns of element 1 to the first three rows and columns of element 2, i.e., the $3 \times 3$ submatrix associated with rows and columns 4, 5, and 6 of element 1, and the $3 \times 3$ submatrix associated with rows and columns 1, 2, and 3 of element 2 overlap in the global stiffness matrix.
+
+The known geometric boundary conditions are
+\[U_1 = 0, \quad U_2 = 0, \quad U_3 = 0, \quad U_7 = 0, \quad U_8 = 0, \quad U_9 = 0\tag{5.4.13a}\]
+The force boundary conditions are
+\[Q_4^1 + Q_1^2 = 0, \quad Q_5^1 + Q_2^2 = 2P, \quad Q_6^1 + Q_3^2 = 0\tag{5.4.13b}\]
+Since all specified values of the known boundary conditions on the primary variables are zero, the condensed equations for the unknown generalized displacement degrees of freedom are
+\[10^5 \begin{bmatrix} 0.3560 & -0.2666 & 0.0178 \\ -0.2666 & 0.8946 & -0.0148 \\ 0.0178 & -0.0148 & 5.0000 \end{bmatrix} \begin{Bmatrix} U_4 \\ U_5 \\ U_6 \end{Bmatrix} = P \begin{Bmatrix} 1.0 \\ 2.0 \\ -4.8 \end{Bmatrix}\tag{5.4.14}\]
+The solution is
+{\small\[U_4 = 0.8390 \times 10^{-4} P \text{ (in.)}, \; U_5 = 0.6812 \times 10^{-4} P \text{ (in.)}, \; U_6 = -0.9610 \times 10^{-4} P \text{ (rad.)}\tag{5.4.15}\]}
+The reactions and forces in each member in the global coordinates can be computed from the element equations
+\[\{Q^e\} = [K^e]\{u^e\} - \{f^e\}\tag{5.4.16a}\]
+The forces $\{Q^e\}$ can be transformed to those in the element coordinate system by means of (5.4.7):
+\[\{\bar{Q}^e\} = [T^e]\{Q^e\}\tag{5.4.16b}\]
+We obtain
+\[\{\bar{Q}^1\} = \begin{Bmatrix} 4.731 \\ -0.725 \\ 10.900 \\ -4.731 \\ -1.275 \\ -50.450 \end{Bmatrix} P, \quad \{\bar{Q}^2\} = \begin{Bmatrix} 2.658 \\ -1.420 \\ 50.45 \\ -0.258 \\ -1.780 \\ -82.87 \end{Bmatrix} P\tag{5.4.17}\]
+Table~5.4.1 contains the displacements obtained by various types of elements at point B. As noted earlier, one EBE or IIE per member of a structure gives exact displacements, whereas at least two RIE or CIE per member are needed to obtain acceptable results. The forces in each element are included in Table~5.4.2. The forces calculated from the element equations are also exact for EBE and IIE.
+% Source PDF 292
+\origpage{281}%
+\begin{table}[H]
+\centering\tabcap{5.4.1}{Comparison of the generalized displacements $[\bar{v} = (v/P) \times 10^4$ where $v$ is a typical displacement] at point B of the frame structure shown in Fig.~5.4.3.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{crrrrrrrr}
+\toprule
+Displ. & RIE(1)* & RIE(2) & RIE(4) & CIE(1) & CIE(2) & CIE(4) & IIE$^\dagger$ & EBE$^\dagger$ \\
+\midrule
+$\bar{u}_B$ & 0.27092 & 0.84765 & 0.84107 & 0.28435 & 0.84146 & 0.83959 & 0.83898 & 0.83904 \\
+$\bar{w}_B$ & 0.46609 & 0.68056 & 0.68108 & 0.44315 & 0.68083 & 0.68114 & 0.68123 & 0.68124 \\
+$-\bar{\phi}_B$ & $-0.0016$ & 0.86647 & 0.94501 & 0.00036 & 0.77029 & 0.91640 & 0.96206 & 0.96098 \\
+\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{.96\linewidth}\footnotesize *Number in the parenthesis denotes the number of elements per member.\\$^\dagger$Values are independent of the number of elements (and coincide with the exact values predicated by the respective beam theories).\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering\tabcap{5.4.2}{Comparison of the generalized forces (divided by $P$) in each member of the frame structure.}
+\renewcommand{\arraystretch}{1.18}\small
+\begin{tabular}{crrrrrr}
+\toprule
+Element* & $\bar{Q}_1$ & $-\bar{Q}_2$ & $\bar{Q}_3$ & $-\bar{Q}_4$ & $-\bar{Q}_5$ & $-\bar{Q}_6$ \\
+\midrule
+RIE(1) & 3.237 & 1.865 & 62.24 & 3.237 & 0.136 & 62.26 \\
+& 0.850 & 0.908 & 62.26 & 1.550 & 2.292 & 62.28 \\
+RIE(2) & 4.723 & 0.671 & 0.332 & 4.723 & 1.329 & 47.70 \\
+& 2.699 & 1.384 & 47.70 & 0.299 & 1.816 & 86.67 \\
+RIE(4) & 4.730 & 0.713 & 8.362 & 4.730 & 1.288 & 49.76 \\
+& 2.668 & 1.411 & 49.76 & 0.268 & 1.789 & 83.74 \\
+CIE(1) & 3.077 & 1.575 & 65.39 & 3.077 & 0.425 & 17.38 \\
+& 0.987 & 0.607 & 17.38 & 1.413 & 2.593 & 161.4 \\
+CIE(2) & 4.728 & 0.708 & 8.327 & 4.728 & 1.292 & 50.37 \\
+& 2.670 & 1.407 & 50.37 & 0.270 & 1.793 & 85.07 \\
+CIE(4) & 4.730 & 0.721 & 10.30 & 4.730 & 1.279 & 50.43 \\
+& 2.661 & 1.417 & 50.43 & 0.261 & 1.783 & 83.39 \\
+IIE$^\dagger$ & 4.731 & 0.725 & 10.92 & 4.731 & 1.275 & 50.45 \\
+& 2.658 & 1.420 & 50.45 & 0.258 & 1.780 & 82.87 \\
+EBE$^\dagger$ & 4.731 & 0.725 & 10.90 & 4.731 & 1.275 & 50.45 \\
+& 2.658 & 1.420 & 50.45 & 0.258 & 1.780 & 82.87 \\
+\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{.96\linewidth}\footnotesize *Number in the parenthesis denotes the number of elements per member, and the two rows correspond to the two members of the structure.\\$^\dagger$Values are independent of the number of elements (and coincide with the exact values predicated by the respective beam theories).\end{minipage}
+\end{table}
+
+\section{Summary}
+
+In this chapter, finite element models of the classical (i.e., Euler--Bernoulli) and Timoshenko beam theories have been developed. The classical beam theory is governed by a fourth-order differential equation and therefore results in a weak form whose primary variables contain the transverse deflection and its first derivative. Therefore, Hermite interpolation of the transverse deflection is required in order to impose the continuity of the deflection and its derivative at the nodes between elements. In the case of the Timoshenko beam theory, there
+% Source PDF 293
+\origpage{282}%
+are two, coupled, second-order equations governing the transverse deflection and the rotation. The weak forms of these equations require Lagrange interpolation of the transverse deflection and rotation. Since the rotation function is like the (negative of) the derivative of the transverse deflection, the degree of the interpolation used for the rotation should be one less than that used for the transverse deflection. Such selective interpolation of the variables is called \emph{consistent interpolation}. When the same interpolation functions are used to approximate the transverse deflection and the rotation, the resulting stiffness matrix is often too stiff to yield good solutions---especially when the number of elements used is small. This is due to the inconsistency of interpolation of the variables, and the phenomenon is known as \emph{shear locking}. It is overcome by the use of reduced integration to evaluate the stiffness coefficients associated with transverse shear strains. The elements developed here are RIE, CIE-1, which has quadratic interpolation of the transverse deflection and linear interpolation of the rotation, and IIE.
+
+The plane frame element based on the unified beam element (i.e., IIE) that contains the classical beam theory and Timoshenko beam theory have also been discussed. The frame element is a superposition of the beam and bar elements and has three degrees of freedom (axial displacement, transverse deflection, and rotation about an axis perpendicular to the plane of axial and transverse coordinates) per node. The general plane frame element is oriented at an angle from the horizontal position, and its equations are obtained by transforming the equations of the frame element in local coordinates.
+
+\backsection{Problems}
+
+\problem{5.1} The natural vibration of a beam under applied axial compressive load $N_0$ is governed by the differential equation
+\[\frac{\dd^2}{\dd x^2} \left( EI \frac{\dd^2 w}{\dd x^2} \right) + N_0 \frac{\dd^2 w}{\dd x^2} = \rho A \omega^2 w\]
+where $\omega$ denotes nondimensional frequency of natural vibration, $EI$ is the bending stiffness, and $\rho A$ is the mass (mass density times cross-sectional area) of the beam. Develop (a) the weak form and (b) finite element model of the equation.
+
+\problem{5.2} The differential equation governing axisymmetric bending of circular plates on elastic foundation is given by
+\[-\frac{1}{r} \frac{\dd}{\dd r} \left[ \frac{\dd}{\dd r} (r M_{rr}) - M_{\theta\theta} \right] + kw = q(r)\]
+where $k$ is the modulus of the elastic foundation, $q$ is the transverse distributed load, and
+\[M_{rr} = -D \left( \frac{\dd^2 w}{\dd r^2} + \nu \frac{1}{r} \frac{\dd w}{\dd r} \right), \quad M_{\theta\theta} = -D \left( \nu \frac{\dd^2 w}{\dd r^2} + \frac{1}{r} \frac{\dd w}{\dd r} \right)\]
+Develop (a) the weak form and identify the primary and secondary variables, and (b) the finite element model. Note that the shear force is defined by
+\[Q_r = \frac{1}{r} \left[ \frac{\dd}{\dd r} (r M_{rr}) - M_{\theta\theta} \right]\]
+% Source PDF 294
+\origpage{283}%
+\problem{5.3} The differential equations governing axisymmetric bending of circular plates according to the shear deformation plate theory are
+\[-\frac{1}{r} \frac{\dd}{\dd r} (rQ_r) - q = 0 \tag{1}\]
+\[-\frac{1}{r} \left[ \frac{\dd}{\dd r} (rM_{rr}) - M_{\theta\theta} \right] + Q_r = 0 \tag{2}\]
+where
+\[M_{rr} = D \left( \frac{\dd \Psi}{\dd r} + \nu \frac{\Psi}{r} \right), \quad M_{\theta\theta} = D \left( \nu \frac{\dd \Psi}{\dd r} + \frac{\Psi}{r} \right)\]
+\[Q_r = K_s G H \left( \Psi + \frac{\dd w}{\dd r} \right)\]
+where $D = EH^3/[12(1-\nu^2)]$ and $H$ is the plate thickness. Develop (a) the weak form of the equations over an element and (b) the finite element model of the equations.
+
+\problem{5.4} Consider the fourth-order equation (5.2.1) and its weak form (5.2.4). Suppose that a two-node element is employed, with \emph{three} primary variables at each node: $w$, $\theta$, and $\kappa$, where $\theta = \dd w/\dd x$ and $\kappa = \dd^2w/\dd x^2$. Show that the associated Hermite interpolation functions are given by
+\[\phi_1 = 1 - 10 \frac{\bar{x}^3}{h^3} + 15 \frac{\bar{x}^4}{h^4} - 6 \frac{\bar{x}^5}{h^5}, \quad \phi_2 = \bar{x} \left( 1 - 6 \frac{\bar{x}^2}{h^2} + 8 \frac{\bar{x}^3}{h^3} - 3 \frac{\bar{x}^4}{h^4} \right)\]
+\[\phi_3 = \frac{\bar{x}^2}{2} \left( 1 - 3 \frac{\bar{x}}{h} + 3 \frac{\bar{x}^2}{h^2} - \frac{\bar{x}^3}{h^3} \right), \quad \phi_4 = 10 \frac{\bar{x}^3}{h^3} - 15 \frac{\bar{x}^4}{h^4} + 6 \frac{\bar{x}^5}{h^5}\]
+\[\phi_5 = -\bar{x} \left( 4 \frac{\bar{x}^2}{h^2} - 7 \frac{\bar{x}^3}{h^3} + 3 \frac{\bar{x}^4}{h^4} \right), \quad \phi_6 = \frac{\bar{x}^2}{2} \left( \frac{\bar{x}}{h} - 2 \frac{\bar{x}^2}{h^2} + \frac{\bar{x}^3}{h^3} \right)\]
+where $\bar{x}$ is the element coordinate with the origin at node 1.
+
+\problem{5.5} Consider the weak form (5.2.4) of the EBE. Use a three-node element with two degrees of freedom ($w, \theta$), where $\theta \equiv -\dd w/\dd x$. Derive the Hermite interpolation functions for the element. Compute the element stiffness matrix and force vector. \emph{Partial answer:}
+\[\phi_1 = 1 - 23 \frac{\bar{x}^2}{h^2} + 66 \frac{\bar{x}^3}{h^3} - 68 \frac{\bar{x}^4}{h^4} + 24 \frac{\bar{x}^5}{h^5}\]
+\problem{5.6--5.20} Use the minimum number of Euler--Bernoulli beam finite elements to analyze the beam problems shown in Figs.~P5.6--P5.20. In particular, give:
+\begin{enumerate}[label=(\alph*)]
+\item The assembled stiffness matrix and force vector.
+
+\item The specified global displacements and forces, and the equilibrium conditions.
+
+\item The condensed matrix equations for the primary unknowns (i.e., generalized forces) separately. Exploit symmetries, if any, in analyzing the problems. The positive convention used for the generalized displacements and forces is the same as that given in Fig.~5.2.2.
+\end{enumerate}
+% Source PDF 295
+\origpage{284}%
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.6}\figcap{P5.6}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.7}\figcap{P5.7}{}\end{minipage}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.8}\figcap{P5.8}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.9}\figcap{P5.9}{}\end{minipage}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.10}\figcap{P5.10}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.11}\figcap{P5.11}{}\end{minipage}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.12}\figcap{P5.12}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.13}\figcap{P5.13}{}\end{minipage}
+\end{figure}
+% Source PDF 296
+\origpage{285}%
+\begin{figure}[H]\centering\input{figures/fig-P5.14}\figcap{P5.14}{}\end{figure}
+
+\begin{figure}[H]\centering\input{figures/fig-P5.15}\figcap{P5.15}{}\end{figure}
+
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.16}\figcap{P5.16}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.17}\figcap{P5.17}{}\end{minipage}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.18}\figcap{P5.18}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.19}\figcap{P5.19}{}\end{minipage}
+\end{figure}
+% Source PDF 297
+\origpage{286}%
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.20}\figcap{P5.20}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P5.24}\figcap{P5.24}{}\end{minipage}
+\end{figure}
+\begin{center}\input{figures/fig-P5.signs}\end{center}
+\begin{figure}[H]\centering\input{figures/fig-P5.28}\figcap{P5.28}{}\end{figure}
+% Source PDF 298
+\origpage{287}%
+\problem{5.21} Analyze Problem 5.8 using the reduced-integration Timoshenko beam finite element (i.e., RIE). Use a value of $\frac{5}{6}$ for the shear correction factor and $\nu = 0.25$.
+
+\problem{5.22} Analyze Problem 5.8 using the consistent interpolation (quadratic $w$ and linear $\Psi$) Timoshenko beam element (i.e., CIE-1). Use a value of $\frac{5}{6}$ for the shear correction factor and $\nu = 0.25$.
+
+\problem{5.23} Analyze Problem 5.8 using the consistent interpolation (cubic $w$ and quadratic $\Psi$) Timoshenko beam element (i.e., CIE-2). Use a value of $\frac{5}{6}$ for the shear correction factor and $\nu = 0.25$.
+
+\problem{5.24} Analyze the problem in Fig.~P5.24 using the consistent interpolation (quadratic $w$ and linear $\Psi$) Timoshenko beam element (i.e., CIE-1). Use a value of $\frac{5}{6}$ for the shear correction factor and $\nu = 0.25$.
+
+\problem{5.25} Analyze the problem in Fig.~P5.24 using the consistent interpolation (cubic $w$ and quadratic $\Psi$) Timoshenko beam element (i.e., CIE-2). Use a value of $\frac{5}{6}$ for the shear correction factor and $\nu = 0.25$.
+
+\problem{5.26} Consider a thin isotropic circular plate of radius $R_0$ and suppose that the plate is clamped at $r = R_0$. If two finite elements (see Problem 5.2) are used in the domain ($0 \leq r \leq R_0$), give the boundary conditions on the primary and secondary variables of the mesh if the plate is subjected to (a) a uniformly distributed transverse load of intensity $q_0$ and (b) point load $Q_0$ at the center.
+
+\problem{5.27} Repeat the circular plate problem of Problem 5.26 when a two-element mesh of Timoshenko elements is used.
+
+\problem{5.28--5.35} For the frame problems shown in Figs.~P5.28--P5.35, give (a) the transformed element matrices; (b) the assembled element matrices; and (c) the condensed matrix equations for the unknown generalized displacements and forces. Use the sign conventions shown in the figure below for global and element displacement (and force) degrees of freedom. The angle between the $+ve$ $x$-axis and $+ve$ $\bar{x}$-axis is measured in the clockwise sense.
+
+\begin{figure}[H]\centering\input{figures/fig-P5.29}\figcap{P5.29}{}\end{figure}
+% Source PDF 299
+\origpage{288}%
+\begin{figure}[H]\centering\input{figures/fig-P5.30}\figcap{P5.30}{}\end{figure}
+
+\begin{figure}[H]\centering\input{figures/fig-P5.31}\figcap{P5.31}{}\end{figure}
+
+\begin{figure}[H]\centering\input{figures/fig-P5.32}\figcap{P5.32}{}\end{figure}
+% Source PDF 300
+\origpage{289}%
+\begin{figure}[H]\centering\input{figures/fig-P5.33}\figcap{P5.33}{}\end{figure}
+
+\begin{figure}[H]\centering\input{figures/fig-P5.34}\figcap{P5.34}{}\end{figure}
+
+\begin{figure}[H]\centering\input{figures/fig-P5.35}\figcap{P5.35}{}\end{figure}
+% Source PDF 301
+\origpage{290}%
+\clearpage\backsection{References for Additional Reading}
+\begin{enumerate}
+\item Reddy, J. N., \emph{Energy Principles and Variational Methods in Applied Mechanics}, John Wiley, New York, 2002.
+\item Reddy, J. N., “On Locking-Free Shear Deformable Beam Finite Elements,” \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{149}, 113--132, 1997.
+\item Reddy, J. N., “On the Derivation of the Superconvergent Timoshenko Beam Finite Element,” \emph{Int. J. Comput. Civil and Struct. Engng.}, \textbf{1}(2), 71--84, 2000.
+\item Timoshenko, S. P. and Goodier, J. N., \emph{Theory of Elasticity}, McGraw-Hill, New York, 1970.
+\item Ugural, A. C. and Fenster, S. K., \emph{Advanced Strength and Applied Elasticity}, Elsevier, New York, 1975.
+\item Wang, C.-K. and Salmon, C. G., \emph{Introductory Structural Analysis}, Prentice-Hall, Englewood Cliffs, NJ, 1984.
+\item Wang, C. M., Reddy, J. N., and Lee, K. H., \emph{Shear Deformable Beams and Plates. Relationships with Classical Solutions}, Elsevier, Oxford, UK, 2000.
+\item Willems, N. and Lucas, Jr., W. M., \emph{Structural Analysis for Engineers}, McGraw-Hill, New York, 1978.
+\end{enumerate}

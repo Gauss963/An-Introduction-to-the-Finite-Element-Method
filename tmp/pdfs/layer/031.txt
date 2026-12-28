@@ -1,9 +1,0 @@
-Charrer i intropuction — 19
-dimensional continuous system described by a
-as shown in Fig. 1.4.5. Such ideas form the basis of finite element approximations. The
-]
-Wy
-next example illustrates this idea for a one:
-differential equation.
-_
-yy

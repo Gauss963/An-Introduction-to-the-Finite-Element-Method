@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\footnotesize]
+\path[support] (0,-.49) rectangle (-0.300,.49);
+\draw[thick] (0,-.49)--(0,.49);
+\draw[profile,fill=Light] (0,-0.18) rectangle (8,0.18);
+\draw[ForceRed] (0,1.42)--(4,1.42);
+\foreach \j in {0,...,10}\draw[load] ({0+(4-0)*\j/10},1.42)--++(0,-1.2400);
+\draw[FieldTeal,thick] (8,-0.18)--(8,-.32) decorate[decoration={zigzag,segment length=1.4mm,amplitude=1.25mm}]{--(8,-.93)}--(8,-1.11);
+\draw[Ink,thick] (8-.39,-1.11)--++(.78,0);
+\path[support] (8-.39,-1.11) rectangle ++(.78,-.2);
+\draw (4,-0.31) circle (.13) (4-.41,-0.44)--++(.82,0);
+\path[support] (4-.41,-0.44) rectangle ++(.82,-.2);
+\begin{scope}[yshift=-.52cm]\draw[Guide] (0,-1.38)--++(0,.4) (4,-1.38)--++(0,.4);\end{scope}
+\begin{scope}[yshift=-.52cm]\draw[measure] (0,-1.19)--(4,-1.19) node[midway,fill=white,inner sep=1.35pt]{5 m};\end{scope}
+\begin{scope}[yshift=-.52cm]\draw[Guide] (4,-1.38)--++(0,.4) (8,-1.38)--++(0,.4);\end{scope}
+\begin{scope}[yshift=-.52cm]\draw[measure] (4,-1.19)--(8,-1.19) node[midway,fill=white,inner sep=1.35pt]{5 m};\end{scope}
+
+\draw[ForceRed] (2.26,1.42)--(3.42,2.01) node[right]{1000 N/m};
+\draw[load] (8,2.03) node[above]{2500 N}--(8,.18);
+\draw[load] (4,-.53)++(159:1.25) arc(159:18:1.25);
+\draw[ForceRed] (4.78,.56)--(5.46,1.21) node[above]{1250 N$\cdot$m};
+\draw[Guide] (8.1,-.73)--(8.91,-.03) node[right,align=left]{Linear spring,\\$k=10^{-4}~EI$ (N/m)};
+\node at (4,-2.42){$EI=20\times10^7~\mathrm{N\cdot m}^2$};
+\end{tikzpicture}

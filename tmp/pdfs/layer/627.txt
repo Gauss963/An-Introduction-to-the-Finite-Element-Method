@@ -1,7 +1,0 @@
-AN INTRODUCTION TO THE FINITE PLEMENT METHOD,
-620
-6 ASSEMBLY OF FINITE ELEMENT EQUATIONS
-Il
-The assembly procedure for problems with many degrees of freedom is the same as that
-used for a single degree of freedom problem (see Section 8.2), except that the procedure
-should be applied to both degrees of freedom at each node. For example, consider the plane

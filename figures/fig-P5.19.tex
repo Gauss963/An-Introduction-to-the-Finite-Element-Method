@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[profile,fill=Light] (0,-0.13) rectangle (5,0.13);
+\pic at (0,-0.13){pinned};
+\pic at (2.5,-0.13){roller};
+\draw[ForceRed] (0,1.24)--(5,1.24);
+\foreach \j in {0,...,12}\draw[load] ({0+(5-0)*\j/12},1.24)--++(0,-1.1100);
+\draw[Guide] (0,-1.31)--++(0,.4) (2.5,-1.31)--++(0,.4);
+\draw[measure] (0,-1.12)--(2.5,-1.12) node[midway,fill=white,inner sep=1.35pt]{$L$};
+\draw[Guide] (2.5,-1.31)--++(0,.4) (5,-1.31)--++(0,.4);
+\draw[measure] (2.5,-1.12)--(5,-1.12) node[midway,fill=white,inner sep=1.35pt]{$L$};
+
+\node[ForceRed,above] at (2.5,1.24){$q$};
+\draw[FieldTeal,very thick] (5,.13)--(5,3.56);
+\path[support] (4.63,3.56) rectangle (5.37,3.8);
+\draw[Ink,thick] (4.63,3.56)--(5.37,3.56);
+\draw[Guide] (5.22,.13)--(6.06,.13) (5.37,3.56)--(6.06,3.56);
+\draw[measure] (5.89,.13)--(5.89,3.56) node[midway,right]{$h$};
+\draw[FieldTeal,->] (4,2.91) node[left]{Cable}--(5,2.35);
+\node[left] at (0,0){A};\node[right] at (2.77,-.38){B};\node[below] at (5.16,-.1){C};\node[left] at (5,3.31){D};
+\end{tikzpicture}

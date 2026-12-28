@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\small]
+\draw[Guide,rounded corners=12pt] (-5.36,2.34) rectangle (7.18,-5.36);
+\draw[axis] (-2,1.62)--(1.35,1.62) node[right]{$x$};
+\draw[axis] (-2,1.62)--(-2,-.66) node[below]{$z$};
+\node[align=left,anchor=west] at (-4.93,-3.01){$(x,z)$: Global coordinates\\[5pt]$(\bar x,\bar z)$: Element coordinates};
+\begin{scope}[rotate=-40]
+ \draw[profile,fill=Light] (0,-.18) rectangle (5,.18);
+ \draw[guide] (0,0)--(5,0);
+ \coordinate (B) at (5,0);
+ \draw[FieldTeal,-Stealth] (-1.28,0) node[left]{$\bar u_1$}--(0,0);
+ \draw[FieldTeal,-Stealth] (B)--(6.27,0) node[right]{$\bar u_4$};
+ \draw[FieldTeal,-Stealth] (0,0)--(0,-1.15) node[left]{$\bar u_2$};
+ \draw[FieldTeal,-Stealth] (B)--(5,-1.15) node[left]{$\bar u_5$};
+ \draw[FieldTeal,-Stealth] (3.16,1.96)--(4.36,1.96) node[right]{$\bar x$};
+ \draw[FieldTeal,-Stealth] (3.16,1.96)--(3.16,1.05) node[below]{$\bar z$};
+ \draw[Guide] (1,.41)--(3.21,.41);
+\end{scope}
+\draw[Guide] (1,-.29)--(3.16,-.29);
+\draw[Guide,-Stealth] (2.59,-.29) arc(0:-40:1.61) node[midway,left]{$+\theta$};
+\foreach \a/\i/\j/\k in {{0,0}/1/2/3,B/4/5/6}{
+ \draw[BodyBlue,-Stealth] (\a)--++(1.45,0) node[right]{$u_\i$};
+ \draw[BodyBlue,-Stealth] (\a)--++(0,-1.32) node[below]{$u_\j$};
+ \draw[ForceRed,-Stealth] (\a)++(-67:.64) arc(-67:186:.64);
+ \draw[ForceRed] (\a)++(42:.64)--++(.55,.37) node[right]{$\bar u_\k=u_\k$};}
+\end{tikzpicture}

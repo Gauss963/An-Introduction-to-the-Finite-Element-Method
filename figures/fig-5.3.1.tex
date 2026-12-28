@@ -12,21 +12,21 @@
 \end{scope}
 \foreach \dy/\p/\t/\lab in {0/40/40/a,-7/45/28/b}{
  \begin{scope}[yshift=\dy cm]
- \draw[axis] (-1.78,0)--(-2.22,0)--(-2.29,-.24)--(-2.39,.24)--(-2.47,0)--(-3,0)--(-3,-1.88) node[right]{$z$};
+ \draw[axis] (-1.78,0)--(-2.22,0)--(-2.29,-.24)--(-2.39,.24)--(-2.47,0)--(-3.25,0)--(-3.25,-1.88) node[right]{$z$};
  \draw[profile,fill=Light] (0,.85)--(-1.8,.85) decorate[decoration={zigzag,segment length=2.8mm,amplitude=.45mm}]{--(-1.8,-.85)}--(0,-.85)--cycle;
  \draw[guide] (-1.8,0)--(0,0);
  \draw[axis] (0,0)--(1.05,0) node[below]{$x$};
  \draw[axis] (-.28,0)--(-.28,-.46) node[left,midway]{$z$};
- \node[below] at (-.99,-.98){Undeformed edge};
+ \node[below] at (-1.61,-.98){Undeformed edge};
  \coordinate (D) at (4,-1.94);
  \draw[Guide] (0,.85)--(0,2.19) (D)--(4,1.65);
  \draw[dim] (0,1.38)--(4,1.38) node[midway,fill=white]{$u$};
  \draw[guide] (.58,-1.94)--(D);
- \draw[dim] (.69,0)--(.69,-1.94) node[midway,fill=white]{$w$};
+ \draw[dim] (.65,0)--(.65,-1.94) node[midway,fill=white]{$w$};
  \begin{scope}[shift={(D)}]
  \draw[guide] (0,0)--(2.1,0) (0,0)--(90+\t:2.42);
  \draw[FieldTeal] (0,0)--(\t:1.97);
- \draw[dim] (1.17,0) arc(0:\t:1.17) node[right=6pt,pos=.53,fraclabel]{$-\dfrac{\dd w}{\dd x}$};
+ \draw[dim] (1.17,0) arc(0:\t:1.17) node[right=8pt,pos=.65,fraclabel]{$-\dfrac{\dd w}{\dd x}$};
  \begin{scope}[rotate=\p]
  \pgfmathsetmacro{\a}{\t-\p+180}
  \draw[FieldTeal,thick,fill=FieldTeal!9] (0,.85) to[out=\a,in=\a-159] (-1.75,{.85+.15+(\p-\t)*.03}) decorate[decoration={zigzag,segment length=2.8mm,amplitude=.45mm}]{--(-1.99,{-.85+.17+(\p-\t)*.03})} to[in=\a,out=\a-159] (0,-.85)--cycle;
@@ -36,27 +36,27 @@
  \end{scope}
  \node[dot] at (0,0){};
  \ifnum\dy=0
-   \draw[dim] (0,1.22) arc (90:130:1.22) node[above left=3pt,fraclabel]{$-\dfrac{\dd w}{\dd x}$};
-   \node at (-.5,-1.58){Deformed edge};
+   \draw[dim] (0,1.22) arc (90:130:1.22) node[left=6pt,fraclabel]{$-\dfrac{\dd w}{\dd x}$};
+   \node at (-.46,-2.16){Deformed edge};
  \else
    \draw[guide] (0,0)--(135:2.56);
    \draw[dim,FieldTeal] (0,1.92) arc (90:135:1.92) node[midway,above]{$\Psi$};
    \draw[measure,ForceRed] (118:2.25) arc(118:135:2.25) node[midway,above left]{$\gamma_{xz}$};
    \draw[dim] (0,1.41) arc(90:118:1.41);
    \draw[Guide] (-.42,1.35) to[out=12,in=216] (.5,1.63) node[right,fraclabel]{$-\dfrac{\dd w}{\dd x}$};
-   \node at (-3,-1.14){Deformed edge};
+   \node at (-1.16,-1.9){Deformed edge};
  \fi
  \end{scope}
  \ifnum\dy=0
    \draw[Guide] (Z)--(Z |- 0,2.25);
    \draw[dim] (0,2.07)--(Z |- 0,2.07) node[midway,fill=white]{$u-z\,\dfrac{\dd w}{\dd x}$};
  \else
-   \draw[Guide] (0,-.85)--(0,-4.12) (Z)--(Z |- 0,-4.12);
-   \draw[dim] (0,-3.9)--(Z |- 0,-3.9) node[midway,fill=white]{$u+z\Psi$};
+   \draw[Guide] (0,-.85)--(0,-4.4) (Z)--(Z |- 0,-4.4);
+   \draw[dim] (0,-4.26)--(Z |- 0,-4.26) node[midway,fill=white]{$u+z\Psi$};
    \node[dot] at (0,-.46){};
  \fi
  \node[dot] at (Z){};
  \node[dot] at (0,0){};
- \node at (.4,-4.52){(\textit{\lab})};
+ \node at (.4,-4.82){(\textit{\lab})};
  \end{scope}}
 \end{tikzpicture}

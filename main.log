@@ -1018,15 +1018,18 @@ File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 ) [7
 
 
-])
+] [8])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [8] (preface [9
+ [9] [10
 
 
-]) [10]
-(chapter1
+] (preface
+[11
+
+
+]) [12] (chapter1
 Chapter 1.
 [1
 
@@ -1105,10 +1108,38 @@ Package amsmath Warning: Bracket group [K^e] at formula start!
 (figures/fig-P4.35) (figures/fig-P4.36) (figures/fig-P4.38) (figures/fig-P4.39)
 (figures/fig-P4.40) (figures/fig-P4.41) [221] (figures/fig-P4.42)
 (figures/fig-P4.43) (figures/fig-P4.44) [222] (figures/fig-P4.45) [223])
-[224
+(chapter5 [224
+
+]
+Chapter 5.
+(figures/fig-5.2.1) [225
+
+] (figures/fig-5.2.2) [226] [227] (figures/fig-5.2.3)
+[228] [229] (figures/fig-5.2.4) [230] (figures/fig-5.2.5) [231]
+(figures/fig-5.2.6) [232] [233] (figures/fig-5.2.7) [234] (figures/fig-5.2.8)
+[235] (figures/table-5.2.1-1) (figures/table-5.2.1-2) (figures/table-5.2.1-3)
+(figures/table-5.2.1-4) (figures/table-5.2.1-5) (figures/table-5.2.1-6)
+[236] (figures/fig-5.2.9) [237] [238] [239] (figures/fig-5.2.10) [240] [241]
+[242] [243] (figures/fig-5.2.11) [244] [245] [246] (figures/fig-5.2.12)
+[247] [248] [249] (figures/fig-5.2.13) [250] (figures/fig-5.3.1) [251] [252]
+[253] [254] (figures/fig-5.3.2) [255] [256] (figures/fig-5.3.3) [257] [258]
+[259] [260] [261] [262] [263] [264] (figures/fig-5.4.1
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <14.4> on input line 30.
+) [265]
+(figures/fig-5.4.2) [266] [267] (figures/fig-5.4.3) [268] [269] [270] [271]
+[272] (figures/fig-P5.6) (figures/fig-P5.7) (figures/fig-P5.8)
+(figures/fig-P5.9) [273] (figures/fig-P5.10) (figures/fig-P5.11)
+(figures/fig-P5.12) (figures/fig-P5.13) (figures/fig-P5.14) (figures/fig-P5.15)
+[274] (figures/fig-P5.16) (figures/fig-P5.17) (figures/fig-P5.18)
+(figures/fig-P5.19) (figures/fig-P5.20) (figures/fig-P5.24) [275]
+(figures/fig-P5.signs) (figures/fig-P5.28) [276] (figures/fig-P5.29)
+(figures/fig-P5.30) [277] (figures/fig-P5.31) (figures/fig-P5.32) [278]
+(figures/fig-P5.33) (figures/fig-P5.34) [279] (figures/fig-P5.35) [280])
+[281
 
 ] (main.aux (cover.aux))
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 1492D2B87DC8AD46163622DF181DD356;16772.
+(rerunfilecheck)             Checksum: 50DC8A966C42963255E8F2C603564042;20790.
  )
-Output written on main.xdv (234 pages, 7786200 bytes).
+Output written on main.xdv (293 pages, 9655016 bytes).

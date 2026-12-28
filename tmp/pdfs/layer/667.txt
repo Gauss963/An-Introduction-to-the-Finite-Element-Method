@@ -1,6 +1,0 @@
-CHAPTER 12: BENDING OF ELASTIC PLATES — 661
-/}
-17
-Me Mi
-The final example deals with the transient response of an isotropic plate subjected to a
-sudden uniform patch loading at the center of the plate (an idealization of impact load),

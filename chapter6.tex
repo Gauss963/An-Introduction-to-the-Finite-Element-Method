@@ -1,0 +1,384 @@
+% Source PDF 302
+\chapter{Eigenvalue and Time-Dependent Problems}
+\origpage{291}%
+\section{Eigenvalue Problems}
+
+\subsection{Introduction}
+
+An \emph{eigenvalue problem} is defined to be one in which we seek the values of the parameter $\lambda$ such that the equation
+\[A(u) = \lambda B(u)\tag{6.1.1}\]
+is satisfied for nontrivial values of $u$. Here $A$ and $B$ denote either matrix operators or differential operators, and values of $\lambda$ for which Eq. (6.1.1) is satisfied are called \emph{eigenvalues}. For each value of $\lambda$ there is a vector $u$, called an \emph{eigenvector} or \emph{eigenfunction}. For example, the equation
+\[-\frac{\dd^2u}{\dd x^2} = \lambda u(x), \quad \text{with } A = -\frac{\dd^2}{\dd x^2}, \quad B = 1\]
+which arises in connection with natural axial vibrations of a bar or the transverse vibration of a cable, constitutes an eigenvalue problem. Here $\lambda$ denotes the square of the frequency of vibration, $\omega$.
+
+In general, the determination of the eigenvalues is of engineering as well as mathematical importance. In structural problems, the eigenvalues denote either natural frequencies or buckling loads. In fluid mechanics and heat transfer, eigenvalue problems arise in connection with the determination of the homogeneous parts of the transient solution, as will be shown shortly. In these cases, eigenvalues often denote amplitudes of the Fourier components making up the solution. Eigenvalues are also useful in determining the stability characteristics of temporal schemes, as discussed in Section~6.2.
+
+In this section, we develop finite element models of eigenvalue problems described by differential equations. In view of the close similarity between the differential equations governing eigenvalue and boundary value problems, the steps involved in the construction of their finite element models are entirely analogous. Differential eigenvalue problems are reduced to algebraic eigenvalue problems (i.e., $[A]\{X\} = \lambda[B]\{X\}$) by means of the finite element approximation. The methods of solution of algebraic eigenvalue problems are then used to solve for the eigenvalues and eigenvectors.
+% Source PDF 303
+\origpage{292}%
+\subsection{Formulation of Eigenvalue Problems}
+
+\topic{Parabolic Equation}
+Consider the partial differential equation
+\[\rho c A \frac{\partial u}{\partial t} - \frac{\partial}{\partial x} \left( k A \frac{\partial u}{\partial x} \right) = q(x, t)\tag{6.1.2}\]
+which arises in connection with transient heat transfer in one-dimensional systems (e.g., a plane wall or a fin). Here $u$ denotes the temperature, $k$ the thermal conductivity, $\rho$ the density, $A$ the cross-sectional area, $c$ the specific heat, and $q$ the heat generation per unit length. Equations involving the first-order time derivative are called \emph{parabolic equations}.
+
+The homogenous solution (i.e., the solution when $q = 0$) of Eq. (6.1.2) is often sought in the form of a product of a function of $x$ and a function of $t$ (i.e., through the \emph{separation-of-variables} technique):
+\[u^h(x, t) = U(x)T(t)\tag{6.1.3}\]
+Substitution of this assumed form of solution into the homogeneous form of (6.1.2) gives
+\[\rho c A U \frac{\dd T}{\dd t} - \frac{\dd}{\dd x} \left( k A \frac{\dd U}{\dd x} \right) T = 0\]
+Separating variables of $t$ and $x$ (assuming that $\rho c A$ and $k A$ are functions of $x$ only), we arrive at
+\[\frac{1}{T} \frac{\dd T}{\dd t} = \frac{1}{\rho c A} \frac{1}{U} \frac{\dd}{\dd x} \left( k A \frac{\dd U}{\dd x} \right)\tag{6.1.4}\]
+Note that the left-hand side of this equation is a function of $t$ only while the right-hand side is a function of $x$ only. For two functions of two independent variables to be equal for all values of the independent variables, both functions must be equal to the same constant, say $-\lambda$ ($\lambda > 0$):
+\[\frac{1}{T} \frac{\dd T}{\dd t} = \frac{1}{\rho c A} \frac{1}{U} \frac{\dd}{\dd x} \left( k A \frac{\dd U}{\dd x} \right) = -\lambda\]
+or
+\[\frac{\dd T}{\dd t} = -\lambda T\tag{6.1.5}\]
+\[-\frac{\dd}{\dd x} \left( k A \frac{\dd U}{\dd x} \right) - \lambda \rho c A U = 0\tag{6.1.6}\]
+The negative sign of the constant $\lambda$ is based on the physical requirement that the solution $U(x)$ be harmonic in $x$ while $T(t)$ decay exponentially with increasing $t$.
+
+The solution of (6.1.5) is
+\[T(t) = K \e^{-\lambda t}\tag{6.1.7}\]
+where $K$ is a constant of integration. The values of $\lambda$ are determined by solving (6.1.6), which also gives $U(x)$. With $T(t)$ and $U(x)$ known, we have the complete homogeneous solution (6.1.3) of Eq. (6.1.2). The problem of solving (6.1.6) for $\lambda$ and $U(x)$ is termed an \emph{eigenvalue problem}, and $\lambda$ is called the eigenvalue and $U(x)$ the eigenfunction. When $k$,
+% Source PDF 304
+\origpage{293}%
+$A$, $\rho$, and $c$ are constants, the solution of Eq. (6.1.6) is
+\[U(x) = C \sin \alpha x + D \cos \alpha x, \quad \alpha^2 = \frac{\rho c}{k}\lambda\tag{6.1.8}\]
+where $C$ and $D$ are constants of integration. Boundary conditions of the problem are used to find algebraic relations among $C$ and $D$. The algebraic relations can be expressed in matrix form as $([A]-\alpha[B])\{V\} = \{0\}$, where $[A]$ and $[B]$ depend, in general, on $k$, $c$, and $\rho$, and $\{V\}$ is the vector of integration constants $C$ and $D$. Since $C$ and $D$ both cannot be zero (otherwise, we obtain the trivial solution), we require the determinant of the coefficient matrix $[A] - \alpha[B]$ to be zero. This results in an algebraic eigenvalue problem whose solution yields $\alpha$ (hence, $\lambda$) and $\{V\} = (C, D)$.
+
+To fix the ideas, consider Eq. (6.1.6) subject to the boundary conditions (e.g., a fin with specified temperature at $x = 0$ and insulated at $x = L$)
+\[U(0) = 0, \quad \left[ kA \frac{\dd U}{\dd x} \right]_{x=L} = 0\tag{6.1.9}\]
+We note that nonhomogeneous boundary conditions can be converted to homogeneous boundary conditions by a change of variables. Using the above boundary conditions in (6.1.8), we obtain
+\[0 = C \cdot 0 + D \cdot 1, \quad 0 = \alpha (C \cos \alpha L - D \sin \alpha L)\]
+or
+\[\left( \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix} - \alpha \begin{bmatrix} 0 & 0 \\ \cos \alpha L & -\sin \alpha L \end{bmatrix} \right) \begin{Bmatrix} C \\ D\end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix}\tag{6.1.10}\]
+For nontrivial solution (i.e., not both $C$ and $D$ are equal to zero), we set the determinant of the coefficient matrix in (6.1.10) to zero and obtain (since $\alpha$ cannot be zero)
+\[\cos \alpha L = 0 \rightarrow \alpha_n L = \frac{(2n-1)\pi}{2}\]
+Hence, the homogeneous solution becomes [note that the constant $K$ of Eq. (6.1.7) is absorbed into $C_n$]
+\[u^h(x, t) = \sum_{n=1}^{\infty} C_n \e^{-\lambda_n t} \sin \alpha_n x, \quad \lambda_n = \alpha_n^2 \left( \frac{k}{\rho c} \right), \quad \alpha_n = \frac{(2n-1)\pi}{2L}\tag{6.1.11}\]
+The constants $C_n$ are determined using the initial condition of the problem, $u(x, 0) = u_0(x)$:
+\[u^h(x, 0) = \sum_{n=1}^{\infty} C_n \sin \alpha_n x = u_0(x)\]
+Multiplying both sides with $\sin \alpha_m x$, integrating over the interval $(0, L)$, and making use of the orthogonality condition
+\[\int_0^L \sin \alpha_n x \sin \alpha_m x \, \dd x = \begin{cases} 0, & \text{if } m \neq n \\ \frac{L}{2}, & \text{if } m = n \end{cases}\tag{6.1.12}\]
+we obtain
+\[C_n = \frac{2}{L} \int_0^L u_0(x) \sin \alpha_n x \, \dd x\tag{6.1.13}\]
+% Source PDF 305
+\origpage{294}%
+The complete solution of Eq. (6.1.2) is given by the sum of the homogeneous solution and the particular solution $u(x, t) = u^h(x, t) + u^p(x, t)$.
+
+The example discussed above provides the need for determining eigenvalues ($\alpha_n$) in the context of finding the transient response of a parabolic equation. Next, we consider the transient response of a second-order equation in time, known as a \emph{hyperbolic equation}.
+
+\topic{Hyperbolic Equation}
+The axial motion of a bar, for example, is described by the equation [see Reddy (2002), pp. 185--187]
+\[\rho A \frac{\partial^2 u}{\partial t^2} - \frac{\partial}{\partial x} \left( EA \frac{\partial u}{\partial x} \right) = f(x, t)\tag{6.1.14}\]
+where $u$ denotes the axial displacement, $E$ the modulus of elasticity, $A$ the cross-sectional area, $\rho$ the density, and $f$ the axial force per unit length. The solution of (6.1.14) consists of two parts: homogeneous solution $u^h$ (i.e., when $f = 0$) and particular solution $u^p$. The homogeneous part is determined by the separation-of-variables technique, as we discussed for the parabolic equation.
+
+The homogeneous solution of Eq. (6.1.14) is also assumed to be of the form in (6.1.3). Substitution of (6.1.3) into the homogeneous form of (6.1.14) gives
+\[\rho AU \frac{\dd^2 T}{\dd t^2} - \frac{\dd}{\dd x} \left( EA \frac{\dd U}{\dd x} \right) T = 0\]
+Assuming that $\rho A$ and $EA$ are functions of $x$ only, we arrive at
+\[\frac{1}{T} \frac{\dd^2 T}{\dd t^2} = \frac{1}{\rho A} \frac{1}{U} \frac{\dd}{\dd x} \left( kA \frac{\dd U}{\dd x} \right) = -\alpha^2\]
+or
+\[\frac{\dd^2 T}{\dd t^2} + \alpha^2 T = 0\tag{6.1.15}\]
+\[-\frac{\dd}{\dd x} \left( EA \frac{\dd U}{\dd x} \right) - \alpha^2 \rho AU = 0\tag{6.1.16}\]
+The negative sign of the constant $\alpha$ is based on the physical requirement that the solution $u(x, t)$ be harmonic in $x$ and $t$.
+
+The solution of (6.1.15) is
+\[T(t) = K \e^{-\ii \alpha t} = K_1 \cos \alpha t + K_2 \sin \alpha t\tag{6.1.17}\]
+where $K_1$ and $K_2$ are constants of integration. The solution of (6.1.16), when $E$, $A$, and $\rho$, are constants, is
+\[U(x) = C \sin \bar{\alpha} x + D \cos \bar{\alpha} x, \quad \bar{\alpha}^2 = \frac{\rho}{E} \alpha^2\tag{6.1.18}\]
+where again $C$ and $D$ are constants of integration. In the process of determining the constants $C$ and $D$ using the boundary conditions of the problem, once again we are required to solve an eigenvalue problem (the steps are analogous to those described for a parabolic equation). Unlike in the case of heat conduction problem, the quantities $\alpha_n$ in the case of bars have direct physical meaning, namely, they represent natural frequencies of the system. Thus, in
+% Source PDF 306
+\origpage{295}%
+structural mechanics we may be interested in determining only the natural frequencies of the system but not the transient response.
+
+When we are interested only in natural frequencies of the system, the eigenvalue problem may be formulated directly from the equation of motion (6.1.14) by assuming a solution form that is periodic in time $t$
+\[u(x, t) = U(x)\e^{-\ii \omega t}\tag{6.1.19}\]
+where $\omega$ denotes the frequency of natural vibration, $\ii$ equals $\sqrt{-1}$, and $U(x)$ denotes the configuration of the structure at that frequency, called the \emph{mode shape} (i.e., for each value of $\omega$, there is an associated mode shape). Substitution of (6.1.19) into the homogeneous form of (6.1.14) gives
+\[\left[ -\rho A \omega^2 U - \frac{\dd}{\dd x} \left( EA \frac{\dd U}{\dd x} \right) \right] \e^{-\ii \omega t} = 0\]
+or
+\[-\frac{\dd}{\dd x} \left( EA \frac{\dd U}{\dd x} \right) - \omega^2 \rho A U = 0\]
+which is identical to Eq. (6.1.16) with $\alpha = \omega$. Similar equations can be formulated for natural vibration of beams. Another eigenvalue problem that arises directly from the governing equilibrium equation is that of buckling of beam-columns. We shall return to this topic shortly.
+
+In summary, eigenvalue problems associated with parabolic equations are obtained from the corresponding equations of motion by assuming solution of the form
+\[u(x, t) = U(x)\e^{-\alpha t}, \quad \lambda = \alpha\tag{6.1.20a}\]
+whereas those associated with hyperbolic equations are obtained by assuming solution of the form
+\[u(x, t) = U(x)\e^{-\ii \omega t}, \quad \lambda = \omega^2\tag{6.1.20b}\]
+where $\lambda$ denotes the eigenvalue. Finite element formulations of both problems are presented next.
+
+\subsection{Finite Element Formulation}
+
+Comparison of Eqs. (6.1.6) and (6.1.16) with the model equation (3.2.1) reveals that the equations governing eigenvalue problems are special cases of the model equations studied in Chapters 3 and 5. Here we summarize the steps in the finite element formulation of eigenvalue problems for the sake of completeness and ready reference. We will consider eigenvalue problems described by (a) a single equation in a single unknown (e.g., heat transfer, bar, and Euler--Bernoulli beam problems), and (b) a pair of equations in two variables (e.g., Timoshenko beam theory).
+
+\topic{Heat Transfer and Bar-Like Problems}
+Consider the problem of solving the equation
+\[-\frac{\dd}{\dd x} \left[ a(x) \frac{\dd U}{\dd x} \right] + c(x)U(x) = \lambda c_0(x)U(x)\tag{6.1.21}\]
+% Source PDF 307
+\origpage{296}%
+for $\lambda$ and $U(x)$. Here $a$, $c$, and $c_0$ are known quantities that depend on the physical problem (i.e., data), $\lambda$ is the eigenvalue, and $U$ is the eigenfunction. Special cases of Eq. (6.1.21) are given below.
+\[\text{Heat transfer: } a = kA, \quad c = P\beta, \quad c_0 = \rho cA\tag{6.1.22}\]
+\[\text{Bars: } a = EA, \quad c = 0, \quad c_0 = \rho A\tag{6.1.23}\]
+Over a typical element $\Omega_e$, we seek a finite element approximation of $U$ in the form
+\[U_h^e(x) = \sum_{j=1}^n u_j^e \psi_j^e(x)\tag{6.1.24}\]
+The weak form of (6.1.21) is
+\[0 = \int_{x_a}^{x_b} \left( a \frac{\dd w}{\dd x} \frac{\dd U}{\dd x} + cwU(x) - \lambda c_0 wU \right) \dd x - Q_1^e w(x_a) - Q_n^e w(x_b)\tag{6.1.25}\]
+where $w$ is the weight function, and $Q_1^e$ and $Q_n^e$ are the secondary variables at node 1 and node $n$, respectively (assume that $Q_i^e = 0$ when $i \neq 1$ and $i \neq n$)
+\[Q_1^e = - \left[ a \frac{\dd U}{\dd x} \right]_{x_a}, \quad Q_n^e = \left[ a \frac{\dd U}{\dd x} \right]_{x_b}\tag{6.1.26}\]
+Substitution of the finite element approximation into the weak form gives the finite element model of the eigenvalue equation (6.1.21):
+\[[K^e]\{u^e\} - \lambda[M^e]\{u^e\} = \{Q^e\}\tag{6.1.27a}\]
+where
+\[K_{ij}^e = \int_{x_a}^{x_b} \left[ a(x) \frac{\dd \psi_i^e}{\dd x} \frac{\dd \psi_j^e}{\dd x} + c(x) \psi_i^e \psi_j^e \right] \dd x, \quad M_{ij}^e = \int_{x_a}^{x_b} c_0(x) \psi_i^e \psi_j^e \dd x\tag{6.1.27b}\]
+Equation (6.1.27a) contains the finite element models of the eigenvalue equations (6.1.6) and (6.1.16) as special cases.
+
+The assembly of element equations and imposition of boundary conditions on the assembled equations remain the same as in static problems of Chapter~3. However, the solution of the condensed equations for the unknown primary nodal variables is reduced to an algebraic eigenvalue problem in which the determinant of the coefficient matrix is set to zero to determine the values of $\lambda$ and subsequently the nodal values of the eigenfunction $U(x)$. These ideas are illustrated through examples.
+
+\examplehead{6.1.1}{}
+Consider a plane wall, initially at a uniform temperature $T_0$, which has both surfaces suddenly exposed to a fluid at temperature $T_\infty$. The governing differential equation is (for constant data)
+\[k \frac{\partial^2 T}{\partial x^2} = \rho c_0 \frac{\partial T}{\partial t}\tag{6.1.28a}\]
+and the initial condition is
+\[T(x, 0) = T_0\tag{6.1.28b}\]
+% Source PDF 308
+\origpage{297}%
+where $k$ is the thermal conductivity, $\rho$ the density, and $c_0$ the specific heat at constant pressure. Equation (6.1.28a) is also known as the \emph{diffusion equation} with diffusion coefficient $\alpha = k/\rho c_0$.
+
+We consider two sets of boundary conditions, each being representative of a different scenario for $x = L$. It amounts to solving Eq. (6.1.28a) and (6.1.28b) for two different sets of boundary conditions.
+
+\textbf{Set 1.} If the heat transfer coefficient at the surfaces of the wall is assumed to be infinite, the boundary conditions can be expressed as
+\[T(0, t) = T_\infty, \quad T(L, t) = T_\infty \quad \text{for } t > 0\tag{6.1.29a}\]
+\textbf{Set 2.} If we assume that the wall at $x = L$ is subjected to ambient temperature, we have
+\[T(0, t) = T_\infty, \quad \left[ k \frac{\partial T}{\partial x} + \beta(T - T_\infty) \right] \Big|_{x=L} = 0\tag{6.1.29b}\]
+Equation (6.1.28a) can be normalized to make the boundary conditions homogeneous. Let
+\[\alpha = \frac{k}{\rho c_0}, \quad \bar{x} = \frac{x}{L}, \quad \bar{t} = \frac{\alpha t}{L^2}, \quad u = \frac{T - T_\infty}{T_0 - T_\infty}\]
+The differential equation (6.1.28a), initial condition (6.1.28b), and boundary conditions (6.1.29a) and (6.1.29b) become
+\[-\frac{\partial^2 u}{\partial x^2} + \frac{\partial u}{\partial t} = 0\tag{6.1.30a}\]
+\[u(0, t) = 0, \quad u(1, t) = 0 \quad u(x, 0) = 1\tag{6.1.30b}\]
+\[u(0, t) = 0, \quad \left( \frac{\partial u}{\partial x} + H u \right) \Big|_{x=1} = 0, \quad H = \frac{\beta L}{k}\tag{6.1.30c}\]
+where the bars over $x$ and $t$ are omitted in the interest of brevity.
+
+Solution of (6.1.30a) and (6.1.30b) by separation-of-variables technique (or substitute $u = U\e^{-\lambda t}$) leads to the solution of the eigenvalue problem
+\[-\frac{\dd^2 U}{\dd x^2} - \lambda U = 0, \quad U(0) = 0, \quad U(1) = 0\tag{6.1.31a}\]
+whereas solution of (6.1.30a) and (6.1.30c) results in
+\[-\frac{\dd^2 U}{\dd x^2} - \lambda U = 0, \quad U(0) = 0, \quad \left( \frac{\dd U}{\dd x} + HU \right) \Big|_{x=1} = 0\tag{6.1.31b}\]
+This differential equation is a special case of Eq. (6.1.21) with $a = 1$, $c = 0$, and $c_0 = 1$.
+
+For a linear element, the element equations (6.1.27a) have the explicit form [see Eq. (3.2.34) for element matrices]
+\[\left( \frac{1}{h_e} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} - \lambda \frac{h_e}{6} \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix} \right) \begin{Bmatrix} u_1^e \\ u_2^e \end{Bmatrix} = \begin{Bmatrix} Q_1^e \\ Q_2^e \end{Bmatrix}\tag{6.1.32a}\]
+For a quadratic element, we have [see Eq. (3.2.37a) for element matrices]
+\[\left( \frac{1}{3h_e} \begin{bmatrix} 7 & -8 & 1 \\ -8 & 16 & -8 \\ 1 & -8 & 7 \end{bmatrix} - \lambda \frac{h_e}{30} \begin{bmatrix} 4 & 2 & -1 \\ 2 & 16 & 2 \\ -1 & 2 & 4 \end{bmatrix} \right) \begin{Bmatrix} u_1^e \\ u_2^e \\ u_3^e \end{Bmatrix} = \begin{Bmatrix} Q_1^e \\ 0 \\ Q_3^e \end{Bmatrix}\tag{6.1.32b}\]
+% Source PDF 309
+\origpage{298}%
+\textbf{Solution for Set 1.} For a mesh of two linear elements (the minimum number needed for Set 1 boundary conditions), with $h_1 = h_2 = 0.5$, the assembled equations are
+\[\left( 2 \begin{bmatrix} 1 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 1 \end{bmatrix} - \lambda \frac{1}{12} \begin{bmatrix} 2 & 1 & 0 \\ 1 & 4 & 1 \\ 0 & 1 & 2 \end{bmatrix} \right) \begin{Bmatrix}U_1\\U_2\\U_3\end{Bmatrix}=\begin{Bmatrix}Q_1^1\\Q_2^1+Q_1^2\\Q_2^2\end{Bmatrix}\]
+The boundary conditions $U(0) = 0$, $Q_2^1 + Q_1^2 = 0$, and $U(1) = 0$ require $U_1 = U_3 = 0$. Hence, the eigenvalue problem reduces to the single equation
+\[\left( 4 - \lambda \frac{4}{12} \right) U_2 = 0, \quad \text{or} \quad \lambda_1 = 12.0, \quad U_2 \neq 0\]
+The mode shape is given (within an arbitrary constant; take $U_2 = 1$) by
+\[U(x) = U_2 \Phi_2(x) = \begin{cases} U_2 \psi_2^1(x) = x/h = 2x & 0 \leq x \leq 0.5 \\ U_2 \psi_1^2(x) = (2h-x)/h = 2(1-x) & 0.5 \leq x \leq 1.0 \end{cases}\]
+For a mesh of one quadratic element, we have ($h = 1.0$)
+\[\frac{16}{3} - \lambda \frac{16}{30} = 0, \quad \text{or} \quad \lambda_1 = 10.0, \quad U_2 \neq 0\]
+The corresponding eigenfunction is
+\[U(x) = U_2 \Phi_2(x) = U_2 \psi_2^1 = 4 \frac{x}{h} \left( 1 - \frac{x}{h} \right), \quad 0 \leq x \leq 1.0\]
+The exact eigenvalues are $\lambda_n = (n\pi)^2$ and $\lambda_1 = \pi^2 = 9.8696$. The exact eigenfunctions for Set 1 boundary conditions are $U_n(x) = \sin n\pi x$ and $U_1(x) = \sin \pi x$. Clearly, one quadratic element gives more accurate solution than two linear elements.
+
+The eigenvalues and eigenfunctions can be used to construct the solution of the transient problem. For example, the solution of (6.1.30a) and (6.1.30b) is
+\[u(x, t) = \sum_{n=1}^{\infty} C_n U_n(x) \e^{-\lambda_n t} = \sum_{n=1}^{\infty} C_n \sin n\pi x \e^{-(n\pi)^2 t}\tag{6.1.33}\]
+where $C_n$ are constants to be determined using the initial condition of the problem [see Eq. (6.1.13)]. The finite element solution of the same problem, when one quadratic element is used, is given by
+\[u_h(x, t) = 4x(1-x)\e^{-10t} T_0\]
+which is very close to the one-term solution in (6.1.33),
+
+\textbf{Solution for Set 2.} For a mesh of two linear elements, the Set 2 boundary conditions translate into $U_1 = 0$ and $Q_2^2 + HU_3 = 0$. The condensed equations are
+\[\left( \frac{1}{h} \begin{bmatrix} 2 & -1 \\ -1 & 1 \end{bmatrix} - \lambda \frac{h}{6} \begin{bmatrix} 4 & 1 \\ 1 & 2 \end{bmatrix} \right) \begin{Bmatrix}U_2\\U_3\end{Bmatrix} = \left\{ \begin{matrix} 0 \\ -HU_3 \end{matrix} \right\}\]
+or
+\[\left( \begin{bmatrix} 4 & -2 \\ -2 & 2+H \end{bmatrix} - \frac{\lambda}{12} \begin{bmatrix} 4 & 1 \\ 1 & 2 \end{bmatrix} \right) \begin{Bmatrix}U_2\\U_3\end{Bmatrix} = \left\{ \begin{matrix} 0 \\ 0 \end{matrix} \right\}\tag{6.1.34}\]
+% Source PDF 310
+\origpage{299}%
+For nontrivial solution (i.e., at least one of the $U_i$ is nonzero), the determinant of the coefficient matrix should be zero:
+\[\begin{vmatrix} 4 - 4\tilde{\lambda} & -(2 + \tilde{\lambda}) \\ -(2 + \tilde{\lambda}) & 2 + H - 2\tilde{\lambda} \end{vmatrix} = 0, \quad \tilde{\lambda} = \frac{\lambda}{12}\]
+or
+\[7\tilde{\lambda}^2 - 4(5 + H)\tilde{\lambda} + 4(1 + H) = 0\]
+The above equation is known as the \emph{characteristic equation} of the eigenvalue problem. The two roots of this quadratic equation for $H = 1$ are
+\[\tilde{\lambda}_{1,2} = \frac{12 \pm \sqrt{(12)^2 - 7 \times 8}}{7} \rightarrow \tilde{\lambda}_1 = 0.374167, \quad \tilde{\lambda}_2 = 3.0544\]
+and the eigenvalues are ($\lambda = 12\tilde{\lambda}$)
+\[\lambda_1 = 4.49, \quad \lambda_2 = 36.6529\]
+The eigenvectors associated with each eigenvalue can be computed from equations (6.1.34)
+\[\begin{bmatrix} 4 - 4\tilde{\lambda}_i & -(2 + \tilde{\lambda}_i) \\ -(2 + \tilde{\lambda}_i) & 3 - 2\tilde{\lambda}_i \end{bmatrix} \begin{Bmatrix} U_2 \\ U_3 \end{Bmatrix}^{(i)} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix}, \quad i = 1, 2\]
+For example, for $\tilde{\lambda}_1 = 0.374167$ ($\lambda_1 = 4.4900$), we have
+\[2.5033U_2^{(1)} - 2.3742U_3^{(1)} = 0\]
+Taking $U_2^{(1)} = 1$, we obtain
+\[\{U^{(1)}\} = \begin{Bmatrix} U_2^{(1)} \\ U_3^{(1)} \end{Bmatrix} = \begin{Bmatrix} 1.0000 \\ 1.0544 \end{Bmatrix}\]
+On the other hand, if we normalize the components, $(U_2^{(1)})^2 + (U_3^{(1)})^2 = 1$, we obtain
+\[\{U^{(1)}\} = \begin{Bmatrix} U_2^{(1)} \\ U_3^{(1)} \end{Bmatrix} = \begin{Bmatrix} 0.6881 \\ 0.7256 \end{Bmatrix}\]
+In other words, we obtain a mode shape whose amplitude is not unique. Hence, the eigenfunction corresponding to $\lambda_1 = 4.4900$ ($h = 0.5$) is
+\[U^{(1)}(x) = \begin{cases} 0.6881 x/h & \text{for } 0 \leq x \leq 0.5 \\ 0.6881(1-x)/h + 0.7256(2x-1)/2h & \text{for } 0.5 \leq x \leq 1.0 \end{cases}\]
+Similarly, the eigenvector components corresponding to $\lambda_2 = 36.6529$ is (not normalized)
+\[\{U^{(2)}\} = \begin{Bmatrix} U_2^{(2)} \\ U_3^{(2)} \end{Bmatrix} = \begin{Bmatrix} 1.0000 \\ -1.6258 \end{Bmatrix}\]
+For a mesh of one quadratic element, the condensed equations are
+\[\left(\frac{1}{3}\begin{bmatrix}16&-8\\-8&7+3H\end{bmatrix}
+-\lambda\frac{1}{30}\begin{bmatrix}16&2\\2&4\end{bmatrix}\right)
+\begin{Bmatrix}U_2\\U_3\end{Bmatrix}=\begin{Bmatrix}0\\0\end{Bmatrix}\]
+and the characteristic equation is
+\[15\tilde{\lambda}^2 - 4(13 + 3H)\tilde{\lambda} + 12(1 + H) = 0, \quad \tilde{\lambda} = \frac{\lambda}{10}\]
+% Source PDF 311
+\origpage{300}%
+The two roots of this quadratic equation for $H = 1$ are
+\[\tilde{\lambda}_{1,2} = \frac{32 \pm \sqrt{(32)^2 - 15 \times 24}}{15} \rightarrow \tilde{\lambda}_1 = 0.41545, \quad \tilde{\lambda}_2 = 3.85121\]
+and the eigenvalues are ($\lambda = 12\tilde{\lambda}$)
+\[\lambda_1 = 4.1545, \quad \lambda_2 = 38.5121\]
+The corresponding eigenvector components are (not normalized)
+\[\{U^{(1)}\} = \left\{ \begin{matrix} U_2^{(1)} \\ U_3^{(1)} \end{matrix} \right\} = \left\{ \begin{matrix} 1.0000 \\ 1.0591 \end{matrix} \right\}\]
+\[\{U^{(2)}\} = \left\{ \begin{matrix} U_2^{(2)} \\ U_3^{(2)} \end{matrix} \right\} = \left\{ \begin{matrix} 1.0000 \\ -2.9052 \end{matrix} \right\}\]
+The exact eigenfunctions for Set 2 boundary conditions are
+\[U_n(x) = \sin \sqrt{\lambda_n} x\tag{6.1.35a}\]
+and the eigenvalues $\lambda_n$ are computed from the equation
+\[H \sin \sqrt{\lambda_n} + \sqrt{\lambda_n} \cos \sqrt{\lambda_n} = 0\tag{6.1.35b}\]
+The first two roots of the transcendental equation (6.1.35b) are (for $H = 1$)
+\[\sqrt{\lambda_1} = 2.0288 \rightarrow \lambda_1 = 4.1160; \quad \sqrt{\lambda_2} = 4.9132 \rightarrow \lambda_2 = 24.1393\]
+
+\begin{table}[htbp]
+\centering\tabcap{6.1.1}{Eigenvalues of the heat conduction equations (6.1.31a) and (6.1.31b) for two sets of boundary conditions.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Mesh & $\lambda_1$ & $\lambda_2$ & $\lambda_3$ & $\lambda_4$ & $\lambda_5$ & $\lambda_6$ & $\lambda_7$  \\
+\midrule
+2L & 12.0000 &  &  &  &  &  &  \\
+ & (4.4900)* & (36.6529) &  &  &  &  &  \\
+4L & 10.3866 & 48.0000 & 126.756 &  &  &  &  \\
+ & (4.2054) & (27.3318) & (85.7864) & (177.604) &  &  &  \\
+8L & 9.9971 & 41.5466 & 99.4855 & 192.000 & 328.291 & 507.025 & 686.512 \\
+ & (4.1380) & (24.9088) & (69.1036) & (143.530) & (257.580) & (417.701) & (607.022) \\
+1Q & 10.000 &  &  &  &  &  &  \\
+ & (4.1545) & (38.5121) &  &  &  &  &  \\
+2Q & 9.9439 & 40.000 & 128.723 &  &  &  &  \\
+ & (4.1196) & (24.8995) & (81.4446) & (207.653) &  &  &  \\
+4Q & 9.8747 & 39.7754 & 91.7847 & 160.000 & 308.253 & 514.891 & 794.794 \\
+ & (4.1161) & (24.2040) & (64.7704) & (129.261) & (240.540) & (405.254) & (658.133) \\
+Exact & 9.8696 & 39.4784 & 88.8264 & 157.9137 & 246.740 & 355.306 & 483.611 \\
+ & (4.1160) & (24.1393) & (63.6597) & (122.889) & (201.851) & (300.550) & (418.987) \\
+\bottomrule
+\end{tabular}\par\smallskip\footnotesize * The second line for each mesh corresponds to set 2 boundary conditions.
+\end{table}
+
+A comparison of the eigenvalues obtained using meshes of linear and quadratic elements with the exact values is presented in Table~6.1.1. Note that the number of eigenvalues obtained in the finite element method is always equal to the number of unknown nodal values. As the mesh is refined, not only do we increase the number of eigenvalues but we also improve the accuracy of the preceding eigenvalues. Note also that the convergence of the numerical eigenvalues to the exact ones is from the above, i.e., the finite element solution provides an upper bound to the exact eigenvalues. For structural systems, this can be interpreted as follows: According to the principle of minimum total potential energy, any approximate displacement field would overestimate the total potential energy of the system. This is equivalent to approximating the stiffness of the system with a larger value than the actual one. A stiffer system will have larger eigenvalues (or frequencies). The first three mode shapes of the system are shown in Figs.~6.1.1 and 6.1.2.
+
+% Source PDF 312
+\origpage{301}%
+\bookfig{6.1.1}{The first three mode shapes as predicted by a mesh of eight linear elements and a mesh of four quadratic elements for the heat transfer problem of Example 6.1.1 (Set 1 boundary conditions).}
+
+\bookfig{6.1.2}{The first three mode shapes of the heat transfer problem of Example 6.1.1 (Set 2 boundary conditions).}
+% Source PDF 313
+\origpage{302}%
+
+We note that the eigenvalue equations (6.1.31a) and (6.1.31b) can also be interpreted as those arising in connection with the axial vibrations of a constant cross sectional member. In that case, $U$ denotes the axial displacement $[u(x, t) = U(x)\e^{-\ii \omega t}]$ and $\lambda = \omega^2 \rho / E$, $\omega$ being the frequency of natural vibration. For example, the boundary conditions in (6.1.31b) can be interpreted as those of a bar fixed at the left end and the right end being connected to a linear elastic spring (see Fig.~6.1.3). The constant $H$ is equal to $k/EA$, $k$ being the spring constant. Thus, the results presented in Table~6.1.1 can be interpreted as $\omega^2 \rho / E$ of an uniform bar for the two different boundary conditions shown in Fig.~6.1.3.
+
+\bookfig{6.1.3}{Uniform bar with two sets of boundary conditions.}
+
+\topic{Natural Vibration of Beams}
+\topic{Euler--Bernoulli Beam Theory}
+For the Euler--Bernoulli beam theory, the equation of motion is of the form [see Reddy (2002), pp. 193--196]
+\[\rho A \frac{\partial^2 w}{\partial t^2} - \rho I \frac{\partial^4 w}{\partial t^2 \partial x^2} + \frac{\partial^2}{\partial x^2} \left( EI \frac{\partial^2 w}{\partial x^2} \right) = q(x, t)\tag{6.1.36}\]
+where $\rho$ denotes the mass density per unit length, $A$ the area of cross section, $E$ the modulus, and $I$ the second moment of area (see Chapter~5). The expression involving $\rho I$ is called
+
+% Source PDF 314
+\origpage{303}%
+\emph{rotary inertia} term. Equation (6.1.36) can be formulated as an eigenvalue problem in the interest of finding the frequency of natural vibration by assuming periodic motion
+\[w(x, t) = W(x)\e^{-\ii \omega t}\tag{6.1.37}\]
+where $\omega$ is the frequency of natural transverse motion and $W(x)$ is the mode shape of the transverse motion. Substitution of Eq. (6.1.37) into (6.1.36) yields
+\[\frac{\dd^2}{\dd x^2} \left( EI \frac{\dd^2 W}{\dd x^2} \right) - \lambda \left( \rho A W - \rho I \frac{\dd^2 W}{\dd x^2} \right) = 0\tag{6.1.38}\]
+where $\lambda = \omega^2$.
+
+The weak form of Eq. (6.1.38) is given by
+\[\begin{aligned}{}0 &= \int_{x_a}^{x_b} \left( EI \frac{\dd^2 v}{\dd x^2} \frac{\dd^2 W}{\dd x^2} - \lambda \rho A v W - \lambda \rho I \frac{\dd v}{\dd x} \frac{\dd W}{\dd x} \right) \dd x \\ &\quad{}+ \left\{ v \left[ \frac{\dd}{\dd x} \left( EI \frac{\dd^2 W}{\dd x^2} \right) + \lambda \rho I \frac{\dd W}{\dd x} \right] \right\}_{x_a}^{x_b} + \left[ \left( -\frac{\dd v}{\dd x} \right) EI \frac{\dd^2 W}{\dd x^2} \right]_{x_a}^{x_b}\end{aligned}\tag{6.1.39}\]
+where $v$ is the weight function. Note that the rotary inertia term contributes to the shear force term, giving rise to an effective shear force that must be known at a boundary point when the deflection is unknown at the point.
+
+To obtain the finite element model of Eq. (6.1.39), assume finite element approximation of the form
+\[W(x) = \sum_{j=1}^4 \Delta_j^e \phi_j^e(x)\tag{6.1.40}\]
+where $\phi_j^e$ are the Hermite cubic polynomials [see Eqs. (5.2.11) and (5.2.12)], and obtain the finite element model
+\[([K^e] - \omega^2 [M^e]) \{\Delta^e\} = \{Q^e\}\tag{6.1.41a}\]
+where
+\[\begin{aligned}{}K_{ij}^e &= \int_{x_a}^{x_b} EI \frac{\dd^2 \phi_i^e}{\dd x^2} \frac{\dd^2 \phi_j^e}{\dd x^2} \dd x, \\ &M_{ij}^e = \int_{x_a}^{x_b} \left( \rho A \phi_i^e \phi_j^e + \rho I \frac{\dd \phi_i^e}{\dd x} \frac{\dd \phi_j^e}{\dd x} \right) \dd x\end{aligned}\tag{6.1.41b}\]
+\[Q_1^e \equiv \left[ \frac{\dd}{\dd x} \left( EI \frac{\dd^2 W}{\dd x^2} \right) + \lambda \rho I \frac{\dd W}{\dd x} \right] \Big|_{x_a}, \quad Q_2^e \equiv \left[ EI \frac{\dd^2 W}{\dd x^2} \right] \Big|_{x_a}\]
+\[Q_3^e \equiv - \left[ \frac{\dd}{\dd x} \left( EI \frac{\dd^2 W}{\dd x^2} \right) + \lambda \rho I \frac{\dd W}{\dd x} \right] \Big|_{x_b}, \quad Q_4^e \equiv - \left[ EI \frac{\dd^2 W}{\dd x^2} \right] \Big|_{x_b}\tag{6.1.41c}\]
+For constant values of $EI$ and $\rho A$, the stiffness matrix $[K^e]$ and mass matrix $[M^e]$ are
+\[[K^e] = \frac{2E_e I_e}{h_e^3} \begin{bmatrix} 6 & -3h_e & -6 & -3h_e \\ -3h_e & 2h_e^2 & 3h_e & h_e^2 \\ -6 & 3h_e & 6 & 3h_e \\ -3h_e & h_e^2 & 3h_e & 2h_e^2 \end{bmatrix}\]
+% Source PDF 315
+\origpage{304}%
+\[\begin{aligned}{}[M^e] &= \frac{\rho^e A_e h_e}{420} \begin{bmatrix} 156 & -22h_e & 54 & 13h_e \\ -22h_e & 4h_e^2 & -13h_e & -3h_e^2 \\ 54 & -13h_e & 156 & 22h_e \\ 13h & -3h_e^2 & 22h_e & 4h_e^2 \end{bmatrix} \\ &\quad{}+ \frac{\rho^e I_e}{30h_e} \begin{bmatrix} 36 & -3h_e & -36 & -3h_e \\ -3h & 4h_e^2 & 3h_e & -h_e^2 \\ -36 & 3h_e & 36 & 3h_e \\ -3h_e & -h_e^2 & 3h_e & 4h_e^2 \end{bmatrix}\end{aligned}\tag{6.1.42}\]
+When rotary inertia is neglected, we omit the second part of the mass matrix in (6.1.42).
+
+\topic{\emph{Timoshenko Beam Theory}}
+The equations of motion of the Timoshenko beam theory are [see Reddy (2002), pp. 193--196]
+\[\rho A \frac{\partial^2 w}{\partial t^2} - \frac{\partial}{\partial x} \left[ GAK_s \left( \frac{\partial w}{\partial x} + \Psi \right) \right] = 0\tag{6.1.43a}\]
+\[\rho I \frac{\partial^2 \Psi}{\partial t^2} - \frac{\partial}{\partial x} \left( EI \frac{\partial \Psi}{\partial x} \right) + GAK_s \left( \frac{\partial w}{\partial x} + \Psi \right) = 0\tag{6.1.43b}\]
+where $G$ is the shear modulus ($G = E/[2(1+\nu)]$) and $K_s$ is the shear correction factor ($K_s = 5/6$). Note that Eq. (6.1.43b) contains the rotary inertia term. Once again, we assume periodic motion and write
+\[w(x, t) = W(x)\e^{-\ii \omega t}, \quad \Psi(x, t) = S(x)\e^{-\ii \omega t}\tag{6.1.44}\]
+and obtain the eigenvalue problem from Eqs. (6.1.43a) and (6.1.43b)
+\[-\frac{\dd}{\dd x} \left[ GAK_s \left( \frac{\dd W}{\dd x} + S \right) \right] - \omega^2 \rho A W = 0\tag{6.1.45a}\]
+\[-\frac{\dd}{\dd x} \left( EI \frac{\dd S}{\dd x} \right) + GAK_s \left( \frac{\dd W}{\dd x} + S \right) - \omega^2 \rho I S = 0\tag{6.1.45b}\]
+For equal interpolation of $W(x)$ and $S(x)$
+\[W(x) = \sum_{j=1}^n W_j^e \psi_j^e(x), \quad S(x) = \sum_{j=1}^n S_j^e \psi_j^e(x)\tag{6.1.46}\]
+where $\psi_j^e$ are the $(n-1)$ order Lagrange polynomials, the finite element model is given by
+\[\left(\begin{bmatrix}[K^{11}]&[K^{12}]\\{[K^{21}]} &[K^{22}]\end{bmatrix}
+-\omega^2\begin{bmatrix}[M^{11}] &[0]\\{[0]} &[M^{22}]\end{bmatrix}\right)
+\begin{Bmatrix}\{W\}\\\{S\}\end{Bmatrix}=\begin{Bmatrix}\{F^1\}\\\{F^2\}\end{Bmatrix}\tag{6.1.47}\]
+where $[K^e]$ is the stiffness matrix and $[M^e]$ is the mass matrix
+\[K_{ij}^{11} = \int_{x_a}^{x_b} GAK_s \frac{\dd \psi_i^e}{\dd x} \frac{\dd \psi_j^e}{\dd x} \dd x\]
+\[K_{ij}^{12} = \int_{x_a}^{x_b} GAK_s \frac{\dd \psi_i^e}{\dd x} \psi_j^e \dd x = K_{ji}^{21}\]
+% Source PDF 316
+\origpage{305}%
+\[K_{ij}^{22} = \int_{x_a}^{x_b} \left( EI \frac{\dd \psi_i^e}{\dd x} \frac{\dd \psi_j^e}{\dd x} + GAK_s \psi_i^e \psi_j^e \right) \dd x\]
+\[M_{ij}^{11} = \int_{x_a}^{x_b} \rho A \psi_i^e \psi_j^e \dd x, \quad M_{ij}^{22} = \int_{x_a}^{x_b} \rho I \psi_i^e \psi_j^e \dd x\]
+\[F_j^1 = Q_{2i-1}, \quad F_i^2 = Q_{2i}\tag{6.1.48a}\]
+\[Q_1^e \equiv - \left[ GAK_s \left( S + \frac{\dd W}{\dd x} \right) \right] \Big|_{x_a}, \quad Q_2^e \equiv - \left( EI \frac{\dd S}{\dd x} \right) \Big|_{x_a}\]
+\[Q_3^e \equiv \left[ GAK_s \left( S + \frac{\dd W}{\dd x} \right) \right] \Big|_{x_b}, \quad Q_4^e \equiv \left( EI \frac{\dd S}{\dd x} \right) \Big|_{x_b}\tag{6.1.48b}\]
+For the choice of linear interpolation functions, Eq. (6.1.47) has the explicit form (after rearranging the nodal variables)
+\[[K^e] = \left( \frac{2E_e I_e}{\mu_0 h_e^3} \right) \begin{bmatrix} 6 & -3h_e & -6 & -3h_e \\ -3h_e & h_e^2(1.5 + 6\Lambda_e) & 3h_e & h_e^2(1.5 - 6\Lambda_e) \\ -6 & 3h_e & 6 & 3h_e \\ -3h_e & h_e^2(1.5 - 6\Lambda_e) & 3h_e & h_e^2(1.5 + 6\Lambda_e) \end{bmatrix}\]
+\[[M^e] = \frac{\rho^e A_e}{6} \begin{bmatrix} 2 & 0 & 1 & 0 \\ 0 & 2r_e & 0 & r_e \\ 1 & 0 & 2 & 0 \\ 0 & r_e & 0 & 2r_e \end{bmatrix}, \quad r_e = \frac{I_e}{A_e}\tag{6.1.49a}\]
+\[\Lambda_e = \frac{E_e I_e}{G_e A_e K_s h_e^2}, \quad \mu_0 = 12\Lambda_e\tag{6.1.49b}\]
+For Hermite cubic interpolation of $W(x)$ and related quadratic approximation of $S(x)$ [i.e., \emph{interdependent interpolation element} (IIE)], the resulting mass matrix is cumbersome and depends on the stiffness parameters ($E$ and $G$). We will not consider it here [see Reddy (1999b, 2000)].
+
+\examplehead{6.1.2}{}
+Consider a uniform beam of rectangular cross section ($B \times H$), fixed at $x = 0$ and free at $x = L$ (i.e., a cantilever beam). We wish to determine the first four flexural frequencies of the beam.
+
+The boundary conditions of the structure are
+\[W(0) = 0, \quad \frac{\dd W}{\dd x} = 0, \quad \left[ EI \frac{\dd^2 W}{\dd x^2} \right]_{x=L} = 0, \quad \left[ EI \frac{\dd^3 W}{\dd x^3} \right]_{x=L} = 0\tag{6.1.50a}\]
+in the Euler--Bernoulli beam theory and
+\[W(0) = 0, \quad S(0) = 0, \quad \left[ EI \frac{\dd S}{\dd x} \right]_{x=L} = 0, \quad \left[ GAK_s \left( \frac{\dd W}{\dd x} + S \right) \right]_{x=L} = 0\tag{6.1.50b}\]
+in the Timoshenko beam theory. The first two terms in each case are the essential (or geometric) boundary conditions and the last two are the natural (or force) boundary conditions.
+
+% Source PDF 317
+\origpage{306}%
+The number of eigenvalues we wish to determine dictates the minimum number of elements to be used to analyze the structure. First, consider the Euler--Bernoulli beam element. Since two primary degrees of freedom are specified ($U_1 = U_2 = 0$), a one-element mesh will have only two unknown degrees of freedom ($U_3$ and $U_4$). Hence, we can determine only two natural frequencies. Thus, a minimum of two Euler--Bernoulli beam elements are needed to determine four natural frequencies. If we use the reduced integration Timoshenko beam element, a mesh of two linear elements can only represent the first two mode shapes of the cantilever beam (see Fig.~6.1.4) because there are only two independent deflection degrees of freedom that are unspecified. In order to represent the first four mode shapes using the \emph{reduced integration element} (RIE), we must use at least four linear elements or two quadratic elements. However, the four computed frequencies may not be the lowest four.
+
+For illustrative purpose, first we consider the one-element mesh of the Euler--Bernoulli beam element. We have
+{\small\setlength{\arraycolsep}{3.2pt}
+\[\begin{aligned}
+&\left(\frac{2EI}{L^3}\begin{bmatrix}6&-3L&-6&-3L\\-3L&2L^2&3L&L^2\\-6&3L&6&3L\\-3L&L^2&3L&2L^2\end{bmatrix}
+-\omega^2\frac{\rho AL}{420}\begin{bmatrix}156&-22L&54&13L\\-22L&4L^2&-13L&-3L^2\\54&-13L&156&22L\\13L&-3L^2&22L&4L^2\end{bmatrix}\right.\\
+&\qquad\left.{}-\omega^2\frac{\rho I}{30L}\begin{bmatrix}36&-3L&-36&-3L\\-3h&4L^2&3L&-L^2\\-36&3L&36&3L\\-3L&-L^2&3L&4L^2\end{bmatrix}\right)
+\begin{Bmatrix}W_1\\\Theta_1\\W_2\\\Theta_2\end{Bmatrix}=\begin{Bmatrix}Q_1\\Q_2\\Q_3\\Q_4\end{Bmatrix}
+\end{aligned}\]}
+\bookfig{6.1.4}{Two possible nonzero mode shapes of a cantilever beam that can be represented by a mesh of two linear Timoshenko beam elements (or one Euler--Bernoulli beam element).}
+% Source PDF 318
+\origpage{307}%
+The specified displacement and force degrees of freedom are $W_1 = 0$, $\Theta_1 = 0$, $Q_3 = 0$, and $Q_4 = 0$. Hence, the condensed equations are
+{\small\setlength{\arraycolsep}{3.1pt}\[\left( \frac{2EI}{L^3} \begin{bmatrix} 6 & 3L \\ 3L & 2L^2 \end{bmatrix} - \omega^2 \frac{\rho AL}{420} \begin{bmatrix} 156 & 22L \\ 22L & 4L^2 \end{bmatrix} - \omega^2 \frac{\rho I}{30L} \begin{bmatrix} 36 & 3L \\ 3L & 4L^2 \end{bmatrix} \right) \begin{Bmatrix} W_2 \\ \Theta_2 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix}\]}
+Setting the determinant of the coefficient matrix in the above equation to zero, we obtain a quadratic characteristic equation in $\omega^2$.
+
+First, consider the case in which the rotary inertia is neglected. The characteristic equation for this case is
+\[15120 - 1224\lambda + \lambda^2 = 0, \quad \lambda = \frac{\rho AL^4}{EI} \omega^2\]
+whose roots are
+\[\lambda_1 = 12.48 \quad \lambda_2 = 1211.52, \quad \text{or} \quad \omega_1 = \frac{3.5327}{L^2} \sqrt{\frac{EI}{\rho A}}, \quad \omega_2 = \frac{34.8069}{L^2} \sqrt{\frac{EI}{\rho A}}\]
+The exact frequencies are $\bar{\omega}_1 = 3.5160$ and $\bar{\omega}_2 = 22.0345$, where $\bar{\omega}_i = \omega_i(L^2\sqrt{\rho A/EI})$. The eigenvector components are computed from the first of the condensed equations
+\[W_2^{(i)} = -L \left( \frac{1260 - 11\lambda_i}{420 - 13\lambda_i} \right) \Theta_2^{(i)}, \quad i = 1, 2\]
+Hence, the eigenvectors are
+\[\begin{Bmatrix} W_2 \\ \Theta_2 \end{Bmatrix}^{(1)} = \begin{Bmatrix} 0.7259L \\ -1.0000 \end{Bmatrix}, \quad \begin{Bmatrix} W_2 \\ \Theta_2 \end{Bmatrix}^{(2)} = \begin{Bmatrix} 0.1312L \\ -1.0000 \end{Bmatrix}\]
+For the case in which rotary inertia is not neglected, we write $\rho I = \rho A(H^2/12)$ and take $H/L = 0.01$. The characteristic equation is
+\[15112 - 1223.406\lambda + \lambda^2 = 0, \quad \lambda = \frac{\rho AL^4}{EI} \omega^2\]
+whose roots are
+\[\lambda_1 = 12.4797, \quad \lambda_2 = 1210.926 \quad \text{or} \quad \omega_1 = \frac{3.5327}{L^2} \sqrt{\frac{EI}{\rho A}}, \quad \omega_2 = \frac{34.7984}{L^2} \sqrt{\frac{EI}{\rho A}}\]
+The exact frequencies are $\bar{\omega}_1 = 3.5158$ and $\bar{\omega}_2 = 22.0226$, where $\bar{\omega}_i = \omega_i(L^2\sqrt{\rho A/EI})$.
+
+Next, we consider the one-element mesh of the Timoshenko beam element (RIE). We have
+{\small\setlength{\arraycolsep}{3.1pt}\[\left( \frac{2EI}{\mu_0 L^3} \begin{bmatrix} 6 & -3L & -6 & -3L \\ -3L & L^2 \Xi_1 & 3L & L^2 \Xi_2 \\ -6 & 3L & 6 & 3L \\ -3L & L^2 \Xi_2 & 3L & L^2 \Xi_1 \end{bmatrix} - \omega^2 \frac{\rho AL}{6} \begin{bmatrix} 2 & 0 & 1 & 0 \\ 0 & 2r & 0 & r \\ 1 & 0 & 2 & 0 \\ 0 & r & 0 & 2r \end{bmatrix} \right) \begin{Bmatrix} W_1 \\ S_1 \\ W_2 \\ S_2 \end{Bmatrix} = \begin{Bmatrix} Q_1 \\ Q_2 \\ Q_3 \\ Q_4 \end{Bmatrix}\]}
+where $K_s = 5/6$, $r = I/A = H^2/12$, and
+\[\Xi_1 = 1.5 + 6\Lambda, \quad \Xi_2 = 1.5 - 6\Lambda, \quad \Lambda = \frac{EI}{GAK_s L^2} = \frac{1 + \nu}{5} \frac{H^2}{L^2}, \quad \mu_0 = 12\Lambda\]
+The specified displacement and force degrees of freedom are $W_1 = 0$, $S_1 = 0$, $Q_3 = 0$, and $Q_4 = 0$; and the condensed equations are
+\[\left( \frac{2EI}{\mu_0 L^3} \begin{bmatrix} 6 & 3L \\ 3L & L^2(1.5 + 6\Lambda) \end{bmatrix} - \omega^2 \frac{\rho AL}{6} \begin{bmatrix} 2 & 0 \\ 0 & 2r \end{bmatrix} \right) \begin{Bmatrix} W_2 \\ S_2 \end{Bmatrix} = \begin{Bmatrix} 0 \\ 0 \end{Bmatrix}\]

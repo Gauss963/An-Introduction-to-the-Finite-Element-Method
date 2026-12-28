@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\scriptsize]
+\draw[profile,fill=Light] (0,-0.13) rectangle (6,0.13);
+\pic at (0,-0.13){pinned};
+\draw (6,-0.26) circle (.13) (6-.41,-0.39)--++(.82,0);
+\path[support] (6-.41,-0.39) rectangle ++(.82,-.2);
+
+\draw[Guide] (0,-1.3)--++(0,.4) (2,-1.3)--++(0,.4);
+\draw[measure] (0,-1.11)--(2,-1.11) node[midway,fill=white,inner sep=1.35pt]{5 m};
+\draw[Guide] (2,-1.3)--++(0,.4) (4,-1.3)--++(0,.4);
+\draw[measure] (2,-1.11)--(4,-1.11) node[midway,fill=white,inner sep=1.35pt]{5 m};
+\draw[Guide] (4,-1.3)--++(0,.4) (6,-1.3)--++(0,.4);
+\draw[measure] (4,-1.11)--(6,-1.11) node[midway,fill=white,inner sep=1.35pt]{5 m};
+
+\draw[ForceRed] (0,.13)--(2,1.42);
+\foreach \j in {1,...,6}\draw[load] ({\j/3},{.13+1.29*\j/6})--({\j/3},.13);
+\draw[measure] (2.39,.13)--(2.39,1.42);
+\draw[ForceRed] (2.39,.91) to[bend right=59] (2.13,2.03) node[left]{$q_0=500$ N/m};
+\draw[load] (4,1.62) node[above]{$F_0=1000$ N}--(4,.13);
+\draw[axis] (0,0)--(2.77,0) node[right]{$x$};
+\draw[axis] (0,-.7)--(0,-1.59) node[below]{$z,w_0$};
+\node at (3,-1.87){$EI=\text{constant}$};
+\end{tikzpicture}

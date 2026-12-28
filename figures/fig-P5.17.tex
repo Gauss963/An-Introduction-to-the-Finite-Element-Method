@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=.97,font=\scriptsize]
+\draw[profile,fill=Light] (0,-0.13) rectangle (6,0.13);
+\draw[FieldTeal,thick] (6,-0.13)--(6,-.32) decorate[decoration={zigzag,segment length=1.4mm,amplitude=1.25mm}]{--(6,-.93)}--(6,-1.11);
+\draw[Ink,thick] (6-.39,-1.11)--++(.78,0);
+\path[support] (6-.39,-1.11) rectangle ++(.78,-.2);
+
+\path[support] (-.27,-2.04) rectangle (0,.58);
+\draw[Ink,thick] (0,.58)--(0,-2.04) node[midway,left=7pt]{0};
+\begin{scope}[yshift=-1.69cm]
+\draw[profile,fill=Light] (0,-0.13) rectangle (3,0.13);
+\draw[ForceRed] (0,0.94)--(2.78,0.94);
+\foreach \j in {0,...,9}\draw[load] ({0+(2.78-0)*\j/9},0.94)--++(0,-0.8100);
+\draw[ForceRed] (.79,.94)--(1.54,-.64) node[right,fill=white,inner sep=1pt]{$q_0$};
+\end{scope}
+\draw[FieldTeal,thick] (3,-.13)--(3,-.36) decorate[decoration={zigzag,segment length=2mm,amplitude=1.2mm}]{--(3,-1.03)}--(3,-1.56);
+\node[right] at (3.13,-.68){$k_1$};\node[right] at (6.13,-.61){$k_2$};
+\foreach \a/\b/\c/\m in {3/1/2/1,6/3/4/2}{
+ \draw[FieldTeal,thick,-Stealth] (\a,1.33) node[above]{$U_\b$}--(\a,0);
+ \draw[FieldTeal,-Stealth] (\a,0)++(43:.87) node[right]{$U_\c$} arc(43:143:.87);
+ \node at (\a-.26,.3){\m};\node[member] at (\a-1.37,.63){\m};}
+\node[member] at (.71,-2.23){3};
+\node at (3.29,-1.97){3};
+\draw[FieldTeal,-Stealth] (3,-1.7)++(42:.65) node[right]{$U_6$} arc(42:207:.65);
+\draw[FieldTeal,thick,-Stealth] (3,-1.69)--(3,-2.94) node[right]{$U_5$};
+\node[align=center,Guide] (N) at (5.47,-2.29){Global node\\numbers};
+\draw[Guide] (N.west)--(4.08,-2.29)--(3.48,-2.04) (N.north)--(5.28,-.34)--(5.69,.15);
+\draw[Guide] (0,-3.68)--++(0,.4) (3,-3.68)--++(0,.4);
+\draw[measure] (0,-3.49)--(3,-3.49) node[midway,fill=white,inner sep=1.35pt]{$L$};
+\draw[Guide] (3,-3.68)--++(0,.4) (6,-3.68)--++(0,.4);
+\draw[measure] (3,-3.49)--(6,-3.49) node[midway,fill=white,inner sep=1.35pt]{$L$};
+\end{tikzpicture}

@@ -39,7 +39,7 @@
   \else \node[FieldTeal] at (\x-.81,.56){$U_\j$};\fi}
  \node at (4.12,-.93){(b)};
 \end{scope}
-\foreach \x/\w/\j/\m in {-1.56/2.52/1/2,3.08/3.04/2/3,8.92/2.06/3/4}{
+\foreach \x/\w/\j/\m in {-1.56/2.52/1/2,3.08/3.04/2/3,8.55/2.59/3/4}{
  \begin{scope}[shift={(\x,-9.05)}]
  \pgfmathsetmacro{\htb}{\j==1?.22:.15}
  \draw[profile,fill=Light] (0,-\htb) rectangle (\w,\htb);
@@ -48,8 +48,8 @@
   \node[fill=white,inner sep=.6pt,font=\scriptsize] at ({\a+.29*(3-2*\b)},0){\b};
   \draw[load] (\a,1.58) node[above]{$Q_\i^\j,q_\i^\j$}--(\a,.23);
   \draw[load] (\a+.43,.22) arc(-25:164:.475);
-  \ifnum\j=2
-   \node[ForceRed] at (\a+.78,1.13){$Q_\k^\j,q_\k^\j$};
+  \ifnum\j>1
+   \node[ForceRed] at (\a+.79,1.21){$Q_\k^\j,q_\k^\j$};
   \else
    \node[ForceRed] at (\a-1.19,.52){$Q_\k^\j,q_\k^\j$};
   \fi}

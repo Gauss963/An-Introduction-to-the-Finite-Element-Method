@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\footnotesize]
+\path[support] (5.5-.45,0) rectangle ++(.9,-.29);
+\draw[Ink,thick] (5.5-.45,0)--++(.9,0);
+
+\draw[truss] (0,0)--(0,4.4)--(5.5,4.4)--(5.5,0);
+\node[above right] at (0,0){A};\node[below right] at (0,4.4){B};
+\node[below left] at (5.5,4.4){C};\node[above left] at (5.5,0){D};
+\node[member] at (.46,1.18){1};\node[member] at (3.08,3.95){2};\node[member] at (5.07,1.92){3};
+\node at (.39,2.87){$3I$};\node at (1.79,3.96){$5I$};\node at (5.04,3.03){$2I$};
+\draw[load] (2.2,6.06) node[above]{10 kips}--(2.2,4.4);
+\draw[ForceRed] (-1.08,0)--(-1.08,4.4) node[midway,above,rotate=90]{500 lb/ft.};
+\foreach \j in {0,...,10}\draw[load] (-1.08,.44*\j)--++(1.08,0);
+\draw[Guide] (0,4.61)--(0,5.76) (0,0)--(1.72,0);
+\draw[measure] (1.08,0)--(1.08,4.4) node[midway,fill=white]{16 ft.};
+\node[align=left] at (8.01,1.84){$E=30\times10^6~\mathrm{lb/in.}^2$,\\[5pt]$A=100~\mathrm{in.}^2$, $I=200~\mathrm{in.}^4$};
+\draw[Guide] (0,5.17)--++(0,.4) (2.2,5.17)--++(0,.4);
+\draw[measure] (0,5.36)--(2.2,5.36) node[midway,fill=white,inner sep=1.35pt]{8 ft.};
+\draw[Guide] (0,-0.97)--++(0,.4) (5.5,-0.97)--++(0,.4);
+\draw[measure] (0,-0.78)--(5.5,-0.78) node[midway,fill=white,inner sep=1.35pt]{20 ft.};
+\end{tikzpicture}

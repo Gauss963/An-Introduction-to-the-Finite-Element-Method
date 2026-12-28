@@ -1,4 +1,0 @@
-3820 AN INTRODUCTION TO THE FINITE ELEMENT METHOD
-Next, we consider a couple of steady-state solid mechanics problems. The reader is
-asked to visit the corresponding examples from Chapter 4 to have a complete background
-of the problems discussed here.
