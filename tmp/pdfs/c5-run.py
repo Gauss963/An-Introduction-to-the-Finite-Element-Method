@@ -38,7 +38,31 @@ line(156,r'''{\small\setlength{\arraycolsep}{4pt}
 \begin{array}{l}\Big\}\,1\\[.45em]\Big\}\,2\\[.45em]\Big\}\,3\end{array}
 \tag{5.2.24a}\]}''')
 line(157,vectors)
+line(166,r'''\begin{table}[htbp]\centering
+\tabcap{5.2.1}{Types of commonly used support conditions for beams and frames.}
+\small\renewcommand{\arraystretch}{1.15}
+\newcommand{\supportcell}[2]{\begin{tabular}[t]{@{}l@{}}#1\\[4pt]\input{figures/table-5.2.1-#2}\end{tabular}}
+\begin{tabular}{@{}lp{3.5cm}p{6.62cm}@{}}
+\toprule
+Type of support & Displacement boundary conditions & Force boundary conditions\\
+\midrule
+\supportcell{Free}{1}& None & All, as specified \\[6pt]
+\supportcell{Pinned}{2}& $u=0$\newline $w=0$ & Moment is specified \\[6pt]
+\supportcell{Roller (vertical)}{3} & $u=0$ & Transverse force and moment are specified \\[6pt]
+\supportcell{Roller (horizontal)}{4} & $w=0$ & Horizontal force and bending moment are specified \\[6pt]
+\supportcell{Fixed (or clamped)}{5} & $u=0$\newline $w=0$\newline $\dd w/\dd x=0$ & None specified \\[6pt]
+\supportcell{Elastically restrained}{6} & \multicolumn{2}{l}{\begin{tabular}[t]{@{}l@{}}
+$EI(\dd^2w/\dd x^2)+\mu\theta=M_0$, $M_0$ specified\\[2em]
+$EI(\dd^3w/\dd x^3)+kw=Q_0$, $Q_0$ specified\end{tabular}}\\
+\bottomrule
+\end{tabular}
+\end{table}''')
+edit(257,('$Q^v$ and','$Q^v$, and'))
+for n in [175,180,217]:line(n,vectors)
+line(188,lambda s:r'{\setlength{\arraycolsep}{3.8pt}\renewcommand{\arraystretch}{1.6}'+vectors(s).replace('Q_3^1 + Q_4^1','Q_3^1 + Q_1^2')+'}')
+edit(258,('Q_3^1 + Q_4^2','Q_3^1 + Q_1^2'))
+page(258,vectors)
 for i in list(pages):
- if i>255:del pages[i]
+ if i>259:del pages[i]
 from finalize import finish
 finish()

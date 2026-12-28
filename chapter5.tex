@@ -167,3 +167,80 @@ In general, the assembled stiffness matrix and force vector for beam elements co
 \begin{array}{l}\Big\}\,1\\[.45em]\Big\}\,2\\[.45em]\Big\}\,3\end{array}
 \tag{5.2.24a}\]}
 \[\{F\} = \begin{Bmatrix} q_1^1 \\ q_2^1 \\ q_3^1 + q_1^2 \\ q_4^1 + q_2^2 \\ q_3^2 \\ q_4^2 \end{Bmatrix} + \begin{Bmatrix} Q_1^1 \\ Q_2^2 \\ Q_3^1 + Q_1^2 \\ Q_4^1 + Q_2^2 \\ Q_3^2 \\ Q_4^2 \end{Bmatrix}\tag{5.2.24b}\]
+% Source PDF 256
+\origpage{245}%
+\subsection{Imposition of Boundary Conditions}
+
+At this step of the analysis, we must impose the particular boundary conditions of the problem being analyzed. The type of essential (also known as \emph{geometric}) boundary conditions for a specific beam problem depend on the nature of the geometric support. Table~5.2.1 contains a list of commonly used geometric supports for beams. The natural (also called \emph{force}) boundary conditions involve the specification of generalized forces when the corresponding primary variables are not constrained. One must bear in mind that one and only one element of each of the following pairs must be specified at every node of the finite element mesh:
+\[\left( w, \frac{\dd}{\dd x} \left[ EI \frac{\dd^2 w}{\dd x^2} \right] \right), \quad \left( \frac{\dd w}{\dd x}, EI \frac{\dd^2 w}{\dd x^2} \right)\tag{5.2.25}\]
+At an interior node, we impose the continuity of generalized displacements and balance of generalized forces as discussed in Eqs. (5.2.21) and (5.2.22).
+
+\begin{table}[htbp]\centering
+\tabcap{5.2.1}{Types of commonly used support conditions for beams and frames.}
+\small\renewcommand{\arraystretch}{1.15}
+\newcommand{\supportcell}[2]{\begin{tabular}[t]{@{}l@{}}#1\\[4pt]\input{figures/table-5.2.1-#2}\end{tabular}}
+\begin{tabular}{@{}lp{3.5cm}p{6.62cm}@{}}
+\toprule
+Type of support & Displacement boundary conditions & Force boundary conditions\\
+\midrule
+\supportcell{Free}{1}& None & All, as specified \\[6pt]
+\supportcell{Pinned}{2}& $u=0$\newline $w=0$ & Moment is specified \\[6pt]
+\supportcell{Roller (vertical)}{3} & $u=0$ & Transverse force and moment are specified \\[6pt]
+\supportcell{Roller (horizontal)}{4} & $w=0$ & Horizontal force and bending moment are specified \\[6pt]
+\supportcell{Fixed (or clamped)}{5} & $u=0$\newline $w=0$\newline $\dd w/\dd x=0$ & None specified \\[6pt]
+\supportcell{Elastically restrained}{6} & \multicolumn{2}{l}{\begin{tabular}[t]{@{}l@{}}
+$EI(\dd^2w/\dd x^2)+\mu\theta=M_0$, $M_0$ specified\\[2em]
+$EI(\dd^3w/\dd x^3)+kw=Q_0$, $Q_0$ specified\end{tabular}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+% Source PDF 257
+\origpage{246}%
+There are two alternative ways to include the effect of a linear elastic spring (extensional as well as torsional). (1) Include the spring through the boundary condition for the appropriate degree of freedom (see Table~5.2.1). (2) Include the spring as another finite element, whose element equations are given by Eq. (4.2.2). In the former case, after assembly of the element equations, the secondary variable in the direction of the spring action is replaced by the negative of the spring constant times the associated primary variable. Let $Q^v$, and $Q^\theta$ denote the secondary variables associated with the transverse and rotational degrees of freedom at a node. Then, we have, respectively
+\[Q^v + kw = 0 \text{ or } Q^v = -kw \text{ for vertical spring with spring constant } k\]
+\[Q^\theta + \mu\theta = 0 \text{ or } Q^\theta = -\mu\theta \text{ for torsional spring with spring constant } \mu\]
+Note that $Q^v$ is the shear force and $Q^\theta$ the bending moment. In the second case, the spring element may be assembled along with beam elements by noting that the axial displacement of the spring is the same as the transverse displacement of the beam.
+
+For example, consider the case of a beam clamped at the left end and supported by a spring at the right end, as shown in Fig.~5.2.9(a). Using one-element model of the beam, we obtain [set $c_f = 0$ in Eq. (5.2.18)]
+\[\frac{2EI}{L^3} \begin{bmatrix} 6 & -3L & -6 & -3L \\ -3L & 2L^2 & 3L & L^2 \\ -6 & 3L & 6 & 3L \\ -3L & L^2 & 3L & 2L^2 \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \end{Bmatrix} = \frac{q_0 L}{12} \begin{Bmatrix} 6 \\ -L \\ 6 \\ L \end{Bmatrix} + \begin{Bmatrix} Q_1 \\ Q_2 \\ Q_3 \\ Q_4 \end{Bmatrix}\]
+\bookfig{5.2.9}{(a) A spring supported cantilever beam. (b) Spring action. (c) Finite element mesh of beam and spring elements.}
+% Source PDF 258
+\origpage{247}%
+The obvious boundary conditions are $U_1 = U_2 = Q_4 = 0$. The effect of the spring is that [see Fig.~5.2.9(b)] it exerts a force of $kU_3$ upward on the beam. Hence, $Q_3 = -kU_3$. Thus, we have
+\[\frac{2EI}{L^3} \begin{bmatrix} 6 & -3L & -6 & -3L \\ -3L & 2L^2 & 3L & L^2 \\ -6 & 3L & 6 & 3L \\ -3L & L^2 & 3L & 2L^2 \end{bmatrix} \begin{Bmatrix} 0 \\ 0 \\ U_3 \\ U_4 \end{Bmatrix} = \frac{q_0 L}{12} \begin{Bmatrix} 6 \\ -L \\ 6 \\ L \end{Bmatrix} + \begin{Bmatrix} Q_1 \\ Q_2 \\ -kU_3 \\ 0 \end{Bmatrix}\]
+and the condensed equations for the unknown displacements $U_3$ (deflection) and $U_4$ (rotation) become
+\[\begin{bmatrix} \frac{12EI}{L^3} + k & \frac{6EI}{L^2} \\ \frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix} \begin{Bmatrix} U_3 \\ U_4 \end{Bmatrix} = \frac{q_0 L}{12} \begin{Bmatrix} 6 \\ L \end{Bmatrix}\]
+whose solution is
+\[U_3 = w(L) = \frac{q_0 L^4}{8EI} \frac{1}{\left(1 + \frac{kL^3}{3EI}\right)}, \quad U_4 = \theta(L) = -\frac{q_0 L^3}{6EI} \left(\frac{EI - \frac{kL^3}{24}}{EI + \frac{kL^3}{3}}\right)\]
+Note that when $k = 0$, we obtain the deflection $U_3 = q_0 L^4 / 8EI$ and rotation $U_4 = -q_0 L^3 / 6EI$ at the free end of a cantilever beam under uniformly distributed load of intensity $q_0$. When $k \rightarrow \infty$, we obtain the deflection $U_3 = 0$ and rotation $U_4 = -q_0 L^3 / 48EI$ at $x = L$ (where it is simply supported).
+
+Alternatively, the assembly of the beam and spring elements [see Fig.~5.2.9(c)] yields the result
+{\setlength{\arraycolsep}{3.8pt}\renewcommand{\arraystretch}{1.6}\[\begin{bmatrix} \frac{12EI}{L^3} & -\frac{6EI}{L^2} & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 \\ -\frac{6EI}{L^2} & \frac{4EI}{L} & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 \\ -\frac{12EI}{L^3} & \frac{6EI}{L^2} & \frac{12EI}{L^3} + k & \frac{6EI}{L^2} & -k \\ -\frac{6EI}{L^2} & \frac{2EI}{L} & \frac{6EI}{L} & \frac{4EI}{L} & 0 \\ 0 & 0 & -k & 0 & k \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \end{Bmatrix} = \frac{q_0 L}{12} \begin{Bmatrix} 6 \\ -L \\ 6 \\ L \\ 0 \end{Bmatrix} + \begin{Bmatrix} Q_1^1 \\ Q_2^1 \\ Q_3^1 + Q_1^2 \\ Q_4^1 \\ Q_2^2 \end{Bmatrix}\]}
+Using the boundary conditions, $U_1 = U_2 = U_5 = 0$ and $Q_4^1 = 0$, and the equilibrium condition $Q_3^1 + Q_1^2 = 0$, we obtain the condensed equations
+\[\begin{bmatrix} \frac{12EI}{L^3} + k & \frac{6EI}{L^2} \\ \frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix} \begin{Bmatrix} U_3 \\ U_4 \end{Bmatrix} = \frac{q_0 L}{12} \begin{Bmatrix} 6 \\ L \end{Bmatrix}\]
+which are identical to those obtained earlier.
+
+\subsection{Postprocessing of the Solution}
+
+Once the boundary conditions are imposed, the resulting equations are solved for the unknown nodal displacements and forces. The solution is then given by Eq. (5.2.10) in each
+% Source PDF 259
+\origpage{248}%
+element. The slope of the deflection at an interior point is
+\[-\frac{\dd w_h^e}{\dd x} = -\sum_{j=1}^4 \Delta_j^e \frac{\dd \phi_j^e}{\dd x}\tag{5.2.26}\]
+Similarly, the bending moment at any point in the element $\Omega^e$ of the beam can be computed from the formula
+\[\begin{aligned} M(x) &= \int_A \sigma_x z \, \dd A = B \int_{-H/2}^{H/2} \sigma_x z \, \dd z = -B E \int_{-H/2}^{H/2} z^2 \frac{\dd^2 w}{\dd x^2} \, \dd z = -E I \frac{\dd^2 w}{\dd x^2} \\ &= -E I \sum_{j=1}^4 \Delta_j^e \frac{\dd^2 \phi_j^e}{\dd x^2} \end{aligned}\tag{5.2.27}\]
+where $B$ is the width and $H$ is the height of the beam (for a rectangular cross-section beam). The bending stress is given by
+\[\sigma_x(x, z) = -\frac{M(x)z}{I} = Ez \frac{\dd^2 w}{\dd x^2} = Ez \sum_{j=1}^4 \Delta_j^e \frac{\dd^2 \phi_j^e}{\dd x^2}\tag{5.2.28}\]
+The maximum tensile stress occurs at the bottom ($z = H/2$) and the maximum compressive stress at the top ($z = -H/2$) of the beam.
+
+We close this section with a note that whenever the flexural rigidity $EI$ is a constant in each element, the finite element solution for the generalized displacements at the nodes is exact for any applied transverse load $q$. Further, the solution is exact at all points if the distributed load is such that the exact solution is a cubic.
+
+\subsection{Numerical Examples}
+
+\examplehead{5.2.1}{}
+Consider a cantilever beam of length $L$ and subjected to linearly varying distributed load $q(x)$, point load $F_0$, and moment $M_0$, as shown in Fig.~5.2.10. We wish to determine the displacement field and bending moment in the beam using two elements ($h = L/2$).
+
+First we note that $q(x) = q_0(1 - x/L)$. There, we must evaluate its contribution to the element load vector by computing [see Eq. (5.2.19)]
+\[q_i^e = \int_{x_e}^{x_{e+1}} q_0 \left(1 - \frac{x}{L}\right) \phi_i^e(x) \, \dd x = \int_0^{h_e} q_0 \left(1 - \frac{\bar{x} + x_e}{L}\right) \phi_i^e(\bar{x}) \, \dd \bar{x}\]
+where $\phi_i^e(\bar{x})$ are given in Eq. (5.2.12). Evaluating the integrals,
+\[\{q^e\} = \frac{q_0 h_e}{12} \begin{Bmatrix} 6 \\ -h_e \\ 6 \\ h_e \end{Bmatrix} + \frac{q_0 h_e}{60L} \begin{Bmatrix} -(9h_e + 30x_e) \\ h_e(2h_e + 5x_e) \\ -(21h_e + 30x_e) \\ -h_e(3h_e + 5x_e) \end{Bmatrix}\]
