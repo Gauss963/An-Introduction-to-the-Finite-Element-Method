@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small]
+\path[support] (-.45,-.8) rectangle (0,.31);
+\draw[profile,fill=Light] (0,-.2) rectangle (8,.2);
+\draw[Ink,very thick] (0,-.8)--(0,.31);
+\draw[axis] (0,0)--(10.68,0) node[right]{$x$};
+\draw[axis] (0,-.78)--(0,-1.93) node[right]{$z,w$};
+\draw[Guide] (8,-.29)--(8,-1.19);
+\draw[measure] (0,-.85)--(8,-.85) node[below,midway]{$L$};
+\draw[ForceRed] (0,2.04)--(8,.2) (0,1.67)--(-.39,1.18) node[left]{$q_0$};
+\draw[ForceRed] (3.25,1.2925) to[bend right] (2.59,2.21) node[above]{$q(x)$};
+\foreach \i in {0,...,15}\draw[ForceRed,-{Stealth[length=1.55mm]}] ({8*\i/17},{2.04-1.84*\i/17})--({8*\i/17},.2);
+\draw[load,thick] (8,1.76) node[above]{$F_0$}--(8,.2);
+\draw[load,thick] (7.94,.98) arc(98:-98:.78) node[pos=.82,right]{$M_0$};
+\draw[truss] (0,-3.39)--(8,-3.39);
+\foreach \x/\j in {0/1,4/2,8/3}\node[dot,label=below:\j] at (\x,-3.39){};
+\foreach \x/\j in {2/1,6/2}\node[member] at (\x,-2.91){\j};
+\node[left,align=right] at (-.21,-3.39){$w=0$\\$\theta=0$};
+\node[right,align=left] at (8.21,-3.39){$V=F_0$\\$M=-M_0$};
+\end{tikzpicture}

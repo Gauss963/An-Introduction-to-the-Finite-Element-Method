@@ -181,7 +181,7 @@ At an interior node, we impose the continuity of generalized displacements and b
 \newcommand{\supportcell}[2]{\begin{tabular}[t]{@{}l@{}}#1\\[4pt]\input{figures/table-5.2.1-#2}\end{tabular}}
 \begin{tabular}{@{}lp{3.5cm}p{6.62cm}@{}}
 \toprule
-Type of support & Displacement boundary conditions & Force boundary conditions\\
+Type of support & Displacement\newline boundary conditions & Force\newline boundary conditions\\
 \midrule
 \supportcell{Free}{1}& None & All, as specified \\[6pt]
 \supportcell{Pinned}{2}& $u=0$\newline $w=0$ & Moment is specified \\[6pt]
@@ -209,7 +209,7 @@ For example, consider the case of a beam clamped at the left end and supported b
 The obvious boundary conditions are $U_1 = U_2 = Q_4 = 0$. The effect of the spring is that [see Fig.~5.2.9(b)] it exerts a force of $kU_3$ upward on the beam. Hence, $Q_3 = -kU_3$. Thus, we have
 \[\frac{2EI}{L^3} \begin{bmatrix} 6 & -3L & -6 & -3L \\ -3L & 2L^2 & 3L & L^2 \\ -6 & 3L & 6 & 3L \\ -3L & L^2 & 3L & 2L^2 \end{bmatrix} \begin{Bmatrix} 0 \\ 0 \\ U_3 \\ U_4 \end{Bmatrix} = \frac{q_0 L}{12} \begin{Bmatrix} 6 \\ -L \\ 6 \\ L \end{Bmatrix} + \begin{Bmatrix} Q_1 \\ Q_2 \\ -kU_3 \\ 0 \end{Bmatrix}\]
 and the condensed equations for the unknown displacements $U_3$ (deflection) and $U_4$ (rotation) become
-\[\begin{bmatrix} \frac{12EI}{L^3} + k & \frac{6EI}{L^2} \\ \frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix} \begin{Bmatrix} U_3 \\ U_4 \end{Bmatrix} = \frac{q_0 L}{12} \begin{Bmatrix} 6 \\ L \end{Bmatrix}\]
+{\renewcommand{\arraystretch}{1.6}\[\begin{bmatrix} \frac{12EI}{L^3} + k & \frac{6EI}{L^2} \\ \frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix} \begin{Bmatrix} U_3 \\ U_4 \end{Bmatrix} = \frac{q_0 L}{12} \begin{Bmatrix} 6 \\ L \end{Bmatrix}\]}
 whose solution is
 \[U_3 = w(L) = \frac{q_0 L^4}{8EI} \frac{1}{\left(1 + \frac{kL^3}{3EI}\right)}, \quad U_4 = \theta(L) = -\frac{q_0 L^3}{6EI} \left(\frac{EI - \frac{kL^3}{24}}{EI + \frac{kL^3}{3}}\right)\]
 Note that when $k = 0$, we obtain the deflection $U_3 = q_0 L^4 / 8EI$ and rotation $U_4 = -q_0 L^3 / 6EI$ at the free end of a cantilever beam under uniformly distributed load of intensity $q_0$. When $k \rightarrow \infty$, we obtain the deflection $U_3 = 0$ and rotation $U_4 = -q_0 L^3 / 48EI$ at $x = L$ (where it is simply supported).
@@ -217,7 +217,7 @@ Note that when $k = 0$, we obtain the deflection $U_3 = q_0 L^4 / 8EI$ and rotat
 Alternatively, the assembly of the beam and spring elements [see Fig.~5.2.9(c)] yields the result
 {\setlength{\arraycolsep}{3.8pt}\renewcommand{\arraystretch}{1.6}\[\begin{bmatrix} \frac{12EI}{L^3} & -\frac{6EI}{L^2} & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 \\ -\frac{6EI}{L^2} & \frac{4EI}{L} & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 \\ -\frac{12EI}{L^3} & \frac{6EI}{L^2} & \frac{12EI}{L^3} + k & \frac{6EI}{L^2} & -k \\ -\frac{6EI}{L^2} & \frac{2EI}{L} & \frac{6EI}{L} & \frac{4EI}{L} & 0 \\ 0 & 0 & -k & 0 & k \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \end{Bmatrix} = \frac{q_0 L}{12} \begin{Bmatrix} 6 \\ -L \\ 6 \\ L \\ 0 \end{Bmatrix} + \begin{Bmatrix} Q_1^1 \\ Q_2^1 \\ Q_3^1 + Q_1^2 \\ Q_4^1 \\ Q_2^2 \end{Bmatrix}\]}
 Using the boundary conditions, $U_1 = U_2 = U_5 = 0$ and $Q_4^1 = 0$, and the equilibrium condition $Q_3^1 + Q_1^2 = 0$, we obtain the condensed equations
-\[\begin{bmatrix} \frac{12EI}{L^3} + k & \frac{6EI}{L^2} \\ \frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix} \begin{Bmatrix} U_3 \\ U_4 \end{Bmatrix} = \frac{q_0 L}{12} \begin{Bmatrix} 6 \\ L \end{Bmatrix}\]
+{\renewcommand{\arraystretch}{1.6}\[\begin{bmatrix} \frac{12EI}{L^3} + k & \frac{6EI}{L^2} \\ \frac{6EI}{L^2} & \frac{4EI}{L} \end{bmatrix} \begin{Bmatrix} U_3 \\ U_4 \end{Bmatrix} = \frac{q_0 L}{12} \begin{Bmatrix} 6 \\ L \end{Bmatrix}\]}
 which are identical to those obtained earlier.
 
 \subsection{Postprocessing of the Solution}
@@ -230,7 +230,7 @@ element. The slope of the deflection at an interior point is
 Similarly, the bending moment at any point in the element $\Omega^e$ of the beam can be computed from the formula
 \[\begin{aligned} M(x) &= \int_A \sigma_x z \, \dd A = B \int_{-H/2}^{H/2} \sigma_x z \, \dd z = -B E \int_{-H/2}^{H/2} z^2 \frac{\dd^2 w}{\dd x^2} \, \dd z = -E I \frac{\dd^2 w}{\dd x^2} \\ &= -E I \sum_{j=1}^4 \Delta_j^e \frac{\dd^2 \phi_j^e}{\dd x^2} \end{aligned}\tag{5.2.27}\]
 where $B$ is the width and $H$ is the height of the beam (for a rectangular cross-section beam). The bending stress is given by
-\[\sigma_x(x, z) = -\frac{M(x)z}{I} = Ez \frac{\dd^2 w}{\dd x^2} = Ez \sum_{j=1}^4 \Delta_j^e \frac{\dd^2 \phi_j^e}{\dd x^2}\tag{5.2.28}\]
+\[\sigma_x(x, z) = -\frac{M(x)z}{I} = Ez \frac{\dd^2 w}{\dd x^2} = Ez \sum_{j=1}^4 \Delta_j^e \frac{\dd^2 \phi_j^e(x)}{\dd x^2}\tag{5.2.28}\]
 The maximum tensile stress occurs at the bottom ($z = H/2$) and the maximum compressive stress at the top ($z = -H/2$) of the beam.
 
 We close this section with a note that whenever the flexural rigidity $EI$ is a constant in each element, the finite element solution for the generalized displacements at the nodes is exact for any applied transverse load $q$. Further, the solution is exact at all points if the distributed load is such that the exact solution is a cubic.
@@ -244,3 +244,246 @@ First we note that $q(x) = q_0(1 - x/L)$. There, we must evaluate its contributi
 \[q_i^e = \int_{x_e}^{x_{e+1}} q_0 \left(1 - \frac{x}{L}\right) \phi_i^e(x) \, \dd x = \int_0^{h_e} q_0 \left(1 - \frac{\bar{x} + x_e}{L}\right) \phi_i^e(\bar{x}) \, \dd \bar{x}\]
 where $\phi_i^e(\bar{x})$ are given in Eq. (5.2.12). Evaluating the integrals,
 \[\{q^e\} = \frac{q_0 h_e}{12} \begin{Bmatrix} 6 \\ -h_e \\ 6 \\ h_e \end{Bmatrix} + \frac{q_0 h_e}{60L} \begin{Bmatrix} -(9h_e + 30x_e) \\ h_e(2h_e + 5x_e) \\ -(21h_e + 30x_e) \\ -h_e(3h_e + 5x_e) \end{Bmatrix}\]
+% Source PDF 260
+\origpage{249}%
+\bookfig{5.2.10}{The cantilever beam problem considered in Example 5.2.1.}
+
+and specializing the above vectors to element 1 ($x_e = 0$) and element 2 ($x_e = h_e$), we obtain
+\[\{q^1\} = \frac{q_0 L}{48} \begin{Bmatrix} 12 \\ -L \\ 12 \\ L \end{Bmatrix} + \frac{q_0 L^2}{480} \begin{Bmatrix} -18 \\ 2L \\ -42 \\ -3L \end{Bmatrix}; \{q^2\} = \frac{q_0 L}{48} \begin{Bmatrix} 12 \\ -L \\ 12 \\ L \end{Bmatrix} + \frac{q_0 L^2}{480} \begin{Bmatrix} -78 \\ 7L \\ -102 \\ -8L \end{Bmatrix}\]
+The assembled system of equations for a mesh of two elements with constant $EI$ (and foundation modulus $c_f = 0$) is
+\[\frac{2EI}{h^3} \begin{bmatrix} 6 & -3h & -6 & -3h & 0 & 0 \\ -3h & 2h^2 & 3h & h^2 & 0 & 0 \\ -6 & 3h & 6+6 & 3h-3h & -6 & -3h \\ -3h & h^2 & 3h-3h & 2h^2+2h^2 & 3h & h^2 \\ 0 & 0 & -6 & 3h & 6 & 3h \\ 0 & 0 & -3h & h^2 & 3h & 2h^2 \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \\ U_4 \\ U_5 \\ U_6 \end{Bmatrix}\]
+\[= \frac{q_0 L}{48} \begin{Bmatrix} 12 \\ -L \\ 24 \\ 0 \\ 12 \\ L \end{Bmatrix} + \frac{q_0 L}{480} \begin{Bmatrix} -18 \\ 2L \\ -120 \\ 4L \\ -102 \\ -8L \end{Bmatrix} + \begin{Bmatrix} Q_1^1 \\ Q_2^1 \\ Q_3^1 + Q_1^2 \\ Q_4^1 + Q_2^2 \\ Q_3^2 \\ Q_4^2 \end{Bmatrix}\]
+At global node 1, $Q_1^1$ and $Q_2^1$ (the shear force and the bending moment, respectively), i.e., the reactions at the fixed end are not known. Hence, the corresponding generalized displacements,
+% Source PDF 261
+\origpage{250}%
+$U_1$ and $U_2$ must be known. Since the end $x = 0$ is fixed, we have $U_1 = U_2 = 0$. At global node 2, there are no externally applied shear forces and bending moment, i.e.,
+\[Q_3^1 + Q_1^2 = 0, \quad Q_4^1 + Q_2^2 = 0\]
+At global node 3, the shear force is given as $F_0$, and the bending moment as $M_0$ [note the sign convention for $F_0$ and $M_0$ from Fig.~5.2.2(c)]:
+\[Q_3^2 = F_0, \quad Q_4^2 = -M_0\]
+Hence, the assembled equations take the form
+\[\frac{4EI}{L^3} \begin{bmatrix} 24 & -6L & -24 & -6L & 0 & 0 \\ -6L & 2L^2 & 6L & L^2 & 0 & 0 \\ -24 & 6L & 48 & 0 & -24 & -6L \\ -6L & L^2 & 0 & 4L^2 & 6L & L^2 \\ 0 & 0 & -24 & 6L & 24 & 6L \\ 0 & 0 & -6L & L^2 & 6L & 2L^2 \end{bmatrix} \begin{Bmatrix} 0 \\ 0 \\ U_3 \\ U_4 \\ U_5 \\ U_6 \end{Bmatrix}\]
+\[= \frac{q_0 L}{48} \begin{Bmatrix} 12 \\ -L \\ 24 \\ 0 \\ 12 \\ L \end{Bmatrix} + \frac{q_0 L}{480} \begin{Bmatrix} -18 \\ 2L \\ -120 \\ 4L \\ -102 \\ -8L \end{Bmatrix} + \begin{Bmatrix} Q_1^1 \\ Q_2^1 \\ 0 \\ 0 \\ F_0 \\ -M_0 \end{Bmatrix}\]
+Thus, the condensed equations for the unknown generalized displacements and generalized forces are
+\[\frac{4EI}{L^3} \begin{bmatrix} 48 & 0 & -24 & -6L \\ 0 & 4L^2 & 6L & L^2 \\ -24 & 6L & 24 & 6L \\ -6L & L^2 & 6L & 2L^2 \end{bmatrix} \begin{Bmatrix} U_3 \\ U_4 \\ U_5 \\ U_6 \end{Bmatrix} = \frac{q_0 L}{48} \begin{Bmatrix} 24 \\ 0 \\ 12 \\ L \end{Bmatrix} + \frac{q_0 L}{480} \begin{Bmatrix} -120 \\ 4L \\ -102 \\ -8L \end{Bmatrix} + \begin{Bmatrix} 0 \\ 0 \\ F_0 \\ -M_0 \end{Bmatrix}\]
+\[\begin{Bmatrix} Q_1^1 \\ Q_2^1 \end{Bmatrix} = \frac{4EI}{L^3} \begin{bmatrix} -24 & -6L & 0 & 0 \\ 6L & L^2 & 0 & 0 \end{bmatrix} \begin{Bmatrix} U_3 \\ U_4 \\ U_5 \\ U_6 \end{Bmatrix} - \frac{q_0 L}{48} \begin{Bmatrix} 12 \\ -L \end{Bmatrix} - \frac{q_0 L}{480} \begin{Bmatrix} -18 \\ 2L \end{Bmatrix}\]
+% Source PDF 262
+\origpage{251}%
+The solution of the condensed equations for the displacements yields
+{\renewcommand{\arraystretch}{1.3}\[\begin{aligned}
+ \left\{ \begin{array}{c} U_3 \\ U_4 \\ U_5 \\ U_6 \end{array} \right\} &= \frac{L^3}{4EI} \begin{bmatrix} 48 & 0 & -24 & -6L \\ 0 & 4L^2 & 6L & L^2 \\ -24 & 6L & 24 & 6L \\ -6L & L^2 & 6L & 2L^2 \end{bmatrix}^{-1} \begin{Bmatrix} \frac{1}{4}q_0L \\ \frac{1}{120}q_0L^2 \\ F_0 + \frac{3}{80}q_0L \\ -M_0 + \frac{1}{240}q_0L^2 \end{Bmatrix} \\
+ &= \frac{L}{48EI} \begin{bmatrix} 2L^2 & -6L & 5L^2 & -6L \\ -6L & 24 & -18L & 24 \\ 5L^2 & -18L & 16L^2 & -24L \\ -6L & 24 & -24L & 48 \end{bmatrix} \begin{Bmatrix} \frac{1}{4}q_0L \\ \frac{1}{120}q_0L^2 \\ F_0 + \frac{3}{80}q_0L \\ -M_0 + \frac{1}{240}q_0L^2 \end{Bmatrix} \\
+ &= \frac{L}{48EI} \begin{Bmatrix} 5L^2F_0 + 6LM_0 + \frac{49}{80}q_0L^3 \\ -18LF_0 - 24M_0 - \frac{15}{8}q_0L^2 \\ 16L^2F_0 + 24LM_0 + \frac{16}{10}q_0L^3 \\ -24LF_0 - 48M_0 - 2q_0L^2 \end{Bmatrix} \end{aligned}\tag{5.2.29}\]}
+The reactions $Q_1^1$ and $Q_2^1$ are
+\[\left\{ \begin{array}{c} Q_1^1 \\ Q_2^1 \end{array} \right\} = \frac{4EI}{L^3} \begin{bmatrix} -24 & -6L \\ 6L & L^2 \end{bmatrix} \left\{ \begin{array}{c} U_3 \\ U_4 \end{array} \right\} - \frac{q_0L}{480} \begin{Bmatrix} 102 \\ -8L \end{Bmatrix} = \left\{ \begin{array}{c} -(F_0 + \frac{1}{2}q_0L) \\ L(F_0 + \frac{1}{6}q_0L) + M_0 \end{array} \right\}\tag{5.2.30}\]
+It is clear that the reactions $Q_1^1$ and $Q_2^1$ computed above satisfy the static equilibrium equations of the beam:
+\[Q_1^1 + F_0 + \frac{1}{2}q_0L = 0, \quad Q_2^1 - \left( F_0L + \frac{1}{6}q_0L^2 + M_0 \right) = 0\]
+The reactions $Q_1^1$ and $Q_2^1$ can also be computed using the definitions (5.2.3):
+\[(Q_1^1)_{\text{def}} \equiv \left. \frac{\dd}{\dd x} \left( EI \frac{\dd^2w}{\dd x^2} \right) \right|_{x=0}, \quad (Q_2^1)_{\text{def}} \equiv \left( EI \frac{\dd^2w}{\dd x^2} \right) \Big|_{x=0}\]
+From (5.2.13b) and (5.2.13c), we note that the second derivative of the Hermite cubic interpolation functions is linear over the element and the third derivative is constant over the element. Therefore, the bending moment and shear force computed using the definition (5.2.3) are elementwise linear and constant, respectively. Further, at nodes connecting two elements, they yield discontinuous values because the second and third derivatives of $w$ are not made continuous across the interelement nodes. Thus, we have
+\[\begin{aligned}
+ (Q_1^1)_{\text{def}} &= EI \left( U_3 \frac{\dd^3\phi_3^1}{\dd x^3} + U_4 \frac{\dd^3\phi_4^1}{\dd x^3} \right) \Big|_{x=0} = EI \left[ U_3 \left( -\frac{96}{L^3} \right) + U_4 \left( -\frac{24}{L^2} \right) \right] \\
+ &= - \left( F_0 + \frac{23}{80}q_0L \right) \\
+ (Q_2^1)_{\text{def}} &= EI \left( U_3 \frac{24}{L^2} + U_4 \frac{4}{L} \right) = \left( M_0 + F_0L + \frac{3}{20}q_0L^2 \right)
+ \end{aligned}\]
+% Source PDF 263
+\origpage{252}%
+which are in error by $q_1^e = -\frac{17}{80}q_0L$ and $q_2^e = \frac{1}{60}q_0L^2$ compared with those computed using the condensed (i.e., equilibrium) equations [see Eq. (5.2.30)].
+
+The finite element solution as a function of position $x$ is given by
+\[w_h^e(x) = \begin{cases} U_3\phi_3^1 + U_4\phi_4^1 & \text{for } 0 \leq x \leq h \\ U_3\phi_1^2 + U_4\phi_2^2 + U_5\phi_3^2 + U_6\phi_4^2 & \text{for } h \leq x \leq 2h \end{cases}\tag{5.2.31a}\]
+where
+\[\begin{aligned} \phi_3^1 &= 3\left(\frac{x}{h}\right)^2 - 2\left(\frac{x}{h}\right)^3, & \phi_4^1 &= h\left[\left(\frac{x}{h}\right)^2 - \left(\frac{x}{h}\right)^3\right] \\ \phi_1^2 &= 1 - 3\left(1 - \frac{x}{h}\right)^2 - 2\left(1 - \frac{x}{h}\right)^3, & \phi_2^2 &= h\left(1 - \frac{x}{h}\right)\left(2 - \frac{x}{h}\right)^2 \\ \phi_3^2 &= 3\left(1 - \frac{x}{h}\right)^2 + 2\left(1 - \frac{x}{h}\right)^3, & \phi_4^2 &= h\left[\left(1 - \frac{x}{h}\right)^3 + \left(1 - \frac{x}{h}\right)^2\right] \end{aligned}\tag{5.2.31b}\]
+The exact solution of the problem in Fig.~5.2.9 can be obtained by direct integration and is given by
+\[\begin{aligned} w(x) &= \frac{q_0L^4}{120EI} \left[ 10\left(\frac{x}{L}\right)^2 - 10\left(\frac{x}{L}\right)^3 + 5\left(\frac{x}{L}\right)^4 - \left(\frac{x}{L}\right)^5 \right] \\ &\quad + \frac{F_0L^3}{6EI} \left[ -\left(\frac{x}{L}\right)^3 + 3\left(\frac{x}{L}\right)^2 \right] + \frac{M_0L^2}{2EI} \left(\frac{x}{L}\right)^2 \\ \theta(x) &= -\frac{q_0L^3}{24EI} \left[ 4\left(\frac{x}{L}\right) - 6\left(\frac{x}{L}\right)^2 + 4\left(\frac{x}{L}\right)^3 - \left(\frac{x}{L}\right)^4 \right] \\ &\quad + \frac{F_0L^2}{2EI} \left[ \left(\frac{x}{L}\right)^2 - 2\left(\frac{x}{L}\right) \right] - \frac{M_0}{EI} \left(\frac{x}{L}\right) \\ M(x) &= -\frac{q_0L^2}{6} \left[ 1 - 3\left(\frac{x}{L}\right) + 3\left(\frac{x}{L}\right)^2 - \left(\frac{x}{L}\right)^3 \right] + F_0L \left[ \left(\frac{x}{L}\right) - 1 \right] - M_0 \end{aligned}\tag{5.2.32}\]
+The finite element solution (5.2.31) and the exact solution (5.2.32) are compared in Table~5.2.2 for the data
+\[\begin{gathered}
+q_0=24\ \text{kN/m},\quad F_0=60\ \text{kN},\quad L=3\ \text{m},\quad M_0=0\ \text{kN-m}\\
+E=200\times 10^6\ \text{kN/m}^2,\quad I=29\times 10^6\ \text{mm}^4,\quad(EI=5800\ \text{kN-m}^2)
+\end{gathered}\tag{5.2.33}\]
+As expected, the finite element solution for $w$ and $\theta$ coincides with the exact solution at the nodes. At points other than the nodes, the difference between the finite element and exact solutions is virtually negligible.
+% Source PDF 264
+\origpage{253}%
+\begin{table}[H]
+\centering\tabcap{5.2.2}{Comparison of the finite element method (FEM) solution with the exact solution of the cantilever beam of Example~5.2.1 (2 elements).}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{9pt}
+\begin{tabular}{ccccccc}
+\toprule
+&\multicolumn{2}{c}{$w$ (m)}&\multicolumn{2}{c}{$-\theta=\dd w/\dd x$}&\multicolumn{2}{c}{$-M\times 10^{-6}$ (kN m)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$x$ (m) & FEM & Exact & FEM & Exact & FEM & Exact \\
+\midrule
+$0.0000$ & $0.0000^{\dagger}$ & $0.0000$ & $0.0000^{\dagger}$ & $0.0000$ & $0.2124^{\dagger}$ & $0.2160$ \\
+$0.1875$ & $0.0006$ & $0.0006$ & $0.0066$ & $0.0067$ & $0.1973$ & $0.1984$ \\
+$0.3750$ & $0.0025$ & $0.0025$ & $0.0128$ & $0.0128$ & $0.1821$ & $0.1816$ \\
+$0.5625$ & $0.0054$ & $0.0054$ & $0.0184$ & $0.0185$ & $0.1670$ & $0.1656$ \\
+$0.7500$ & $0.0093$ & $0.0094$ & $0.0235$ & $0.0235$ & $0.1519$ & $0.1502$ \\
+$0.9375$ & $0.0142$ & $0.0142$ & $0.0282$ & $0.0282$ & $0.1367$ & $0.1354$ \\
+$1.1250$ & $0.0199$ & $0.0199$ & $0.0324$ & $0.0323$ & $0.1216$ & $0.1213$ \\
+$1.3125$ & $0.0263$ & $0.0263$ & $0.0361$ & $0.0360$ & $0.1065$ & $0.1077$ \\
+$1.5000$ & $0.0333^{\dagger}$ & $0.0334$ & $0.0393^{\dagger}$ & $0.0393$ & $0.0913^*$ & $0.0945$ \\
+$1.6875$ & $0.0410$ & $0.0410$ & $0.0421$ & $0.0421$ & $0.0814$ & $0.0818$ \\
+$1.8750$ & $0.0491$ & $0.0491$ & $0.0445$ & $0.0446$ & $0.0696$ & $0.0694$ \\
+$2.0625$ & $0.0577$ & $0.0577$ & $0.0466$ & $0.0466$ & $0.0579$ & $0.0574$ \\
+$2.2500$ & $0.0666$ & $0.0666$ & $0.0483$ & $0.0483$ & $0.0461$ & $0.0456$ \\
+$2.4375$ & $0.0758$ & $0.0758$ & $0.0496$ & $0.0496$ & $0.0344$ & $0.0340$ \\
+$2.6250$ & $0.0852$ & $0.0852$ & $0.0505$ & $0.0505$ & $0.0226$ & $0.0226$ \\
+$2.8025$ & $0.0947$ & $0.0947$ & $0.0510$ & $0.0510$ & $0.0109$ & $0.0113$ \\
+$3.0000$ & $0.1043^{\dagger}$ & $0.1042$ & $0.0512^{\dagger}$ & $0.0512$ & $-0.0009$ & $0.0000$ \\
+\bottomrule
+\end{tabular}\par\smallskip
+\begin{minipage}{.79\linewidth}\footnotesize
+$^*$ 0.0932 from the second element.\\
+$^\dagger$ Nodal values; all others are computed by interpolation;
+\end{minipage}
+\end{table}
+
+\examplehead{5.2.2}{}
+Consider the indeterminate beam shown in Fig.~5.2.11(a). We assume the following discontinuous data ($c_f = 0$):
+\[EI = \begin{cases} 2 \times 10^8 \text{ lb-ft.}^2 & \text{for } 0 \leq x \leq 10 \text{ ft.} \\ 10^8 \text{ lb-ft.}^2 & \text{for } 10 \leq x \leq 28 \text{ ft.} \end{cases}\tag{5.2.34a}\]
+\[q(x) = \begin{cases} 2400 \text{ lb/ft.} & \text{for } 0 \leq x \leq 10 \text{ ft.} \\ 0 & \text{for } 10 \leq x \leq 28 \text{ ft.} \end{cases}\tag{5.2.34b}\]
+The boundary conditions are
+\[[EI(\dd^3w/\dd x^3) + kw]_{x=0} = 0, \quad [EI(\dd^2w/\dd x^2)]_{x=0} = 0, \quad w(28) = 0, \quad [\dd w/\dd x]_{x=28} = 0\]
+We shall use three elements to analyze the problem. There are four nodes and eight global degrees of freedom in the nonuniform mesh of three elements.
+% Source PDF 265
+\origpage{254}%
+\bookfig{5.2.11}{(a) Physical problem. (b) Finite element mesh of three elements. (c) Equilibrium of generalized forces.}
+
+Since $EI$ and $q$ are elementwise-constant, the element stiffness matrix and the force vector are given by (5.2.18), with $q_e = 2400 \text{ lb/ft}$. in element 1 and $q_e = 0$ in elements 2 and 3. The assembled equations are
+{\small\setlength{\arraycolsep}{3.5pt}
+\[10^7\begin{bmatrix}
+0.2400 & -1.2000 & -0.2400 & -1.2000 &&&& \\
+       &  8.0000 & 1.2000 & 4.0000 &&&\mathbf 0&\\
+       &         & 0.3094 & 0.7833 & -0.0694 & -0.4167 &&\\
+       &         &        & 11.3333 & 0.4167 & 1.6667 && \\
+       &         &        &         & 0.6250 & -1.2500 & -0.5556 & -1.6667\\
+       &         &        &         &        & 10.0000 & 1.6667 & 3.3333\\
+       & \rlap{\text{symmetric}} &&&&&0.5556 & 1.6667\\
+       &&&&&&&6.6667
+\end{bmatrix}\]\nopagebreak}
+% Source PDF 266
+\origpage{255}%
+\[\times\begin{Bmatrix}U_1\\U_2\\U_3\\U_4\\U_5\\U_6\\U_7\\U_8\end{Bmatrix}
+=10^3\begin{Bmatrix}12\\-20\\12\\20\\0\\0\\0\\0\end{Bmatrix}
++\begin{Bmatrix}Q_1^1\\Q_2^1\\Q_3^1+Q_1^2\\Q_4^1+Q_2^2\\Q_3^2+Q_1^3\\Q_4^2+Q_2^3\\Q_3^3\\Q_4^3\end{Bmatrix}\]
+The boundary conditions and equilibrium of internal forces and moments are given by
+\[Q_2^1=0,\quad Q_3^1+Q_1^2=0,\quad Q_4^1+Q_2^2=0,\quad Q_3^2+Q_1^3=F_0,\quad Q_4^2+Q_2^3=-aF_0\]
+Note that the forces $Q_1^1$ and $Q_3^3$ and the moment $Q_4^3$ (the reactions at the supports) are not known. The boundary conditions on the generalized displacements are
+\[\left[ EI \frac{\dd^3 w}{\dd x^3} + kw \right]_{x=0} = 0 \Rightarrow Q_1^1 + kU_1 = 0;\; w(28) = 0 \Rightarrow U_7 = 0;\; \left( \frac{\dd w}{\dd x} \right)_{x=28} = 0 \Rightarrow U_8 = 0\]
+Using the boundary and equilibrium conditions listed above, we can write the condensed equations for the unknown generalized displacements and forces. The condensed equations for the unknown generalized displacements can be obtained by deleting the last two rows and two columns, which correspond to the known $U_7$ ($F_0 = 10^3$ lb):
+{\small\setlength{\arraycolsep}{3.4pt}\[10^7\begin{bmatrix}
+0.24+\alpha &-1.200&-0.240&-1.200&0.000&0.000\\
+&8.000&1.200&4.000&0.000&0.000\\
+&&0.309&0.783&-0.069&-0.417\\
+&&&11.333&0.417&1.667\\
+&&\rlap{\text{symmetric}}&&0.625&-1.250\\
+&&&&&10.000
+\end{bmatrix}
+\begin{Bmatrix}U_1\\U_2\\U_3\\U_4\\U_5\\U_6\end{Bmatrix}
+=10^3\begin{Bmatrix}12\\-20\\12\\20\\10\\-10\end{Bmatrix}\]}
+where $\alpha = 10^{-7}k$. The unknown reactions can be computed from $(Q_1^1 = -kU_1)$
+\[\begin{Bmatrix}Q_3^3\\Q_4^3\end{Bmatrix}
+ =10^7\begin{bmatrix}-0.5556&1.6667\\-1.6667&3.3333\end{bmatrix}
+ \begin{Bmatrix}U_5\\U_6\end{Bmatrix}\]
+This completes the finite element analysis of the problem.
+
+The solution (with the help of a computer) of the condensed equations for the generalized displacements, when $k = 10^{11}$ lb/in. (a hard spring), gives $U_1 = 0.18356 \times 10^{-6} \approx 0$, and (rounded to six decimal points)
+\[U_2 = -0.003686,\; U_3 = 0.026560 \text{ ft.},\; U_4 = -0.001097,\; U_5 = 0.010125 \text{ ft.},\; U_6 = 0.002466\]
+The reaction forces, from the element equilibrium equations, are
+\[(Q_1^1)_{\text{equil}} = -kU_1 = -18,356 \text{ lb}, \quad (Q_3^3)_{\text{equil}} = -15,644 \text{ lb}, \quad (Q_4^3)_{\text{equil}} = -88,040 \text{ ft-lb}\]
+% Source PDF 267
+\origpage{256}%
+Based on the definitions, we have
+\[(Q_3^3)_{\text{def}} = -15,644 \text{ lb}, \quad (Q_4^3)_{\text{def}} = -88,038 \text{ ft-lb}\]
+For $k = 10^5 \text{ lb/in.}$ (a soft spring or no spring), we obtain
+\[U_1 = 0.16104 \text{ ft.}, \quad U_2 = 0.004579, \quad U_3 = 0.10682 \text{ ft.}, \quad U_4 = 0.006605\]
+\[U_5 = 0.020755 \text{ ft.}, \quad U_6 = 0.005844\]
+Because of the discontinuity in the loading and the flexural rigidity, the exact solution $w(x)$ is also defined by three separate expressions for the three regions.
+
+\examplehead{5.2.3}{}
+This example deals with the indeterminate beam shown in Fig.~5.2.12. The beam is made of steel ($E = 30 \times 10^6 \text{ psi}$) and the cross-sectional dimensions are $2 \times 3 \text{ in.}$ ($I = 4.5 \text{ in.}^4$). We are interested in finding the transverse deflection $w$ using the Euler--Bernoulli beam finite element.
+
+Because of the discontinuity in loading, the beam should be divided into three elements: $\Omega_1 = (0, 16)$, $\Omega_2 = (16, 36)$, and $\Omega_3 = (36, 48)$; the element lengths are: $h_1 = 16 \text{ in.}$, $h_2 = 20 \text{ in.}$, and $h_3 = 12 \text{ in.}$ The load variation in each element is given by
+\[q^{(1)}(x) = \left( 30 - \frac{10}{16}x \right), \quad q^{(2)}(x) = 20, \quad q^{(3)}(x) = 0\]
+Using Eq. (5.2.19), we obtain the following load vectors due to the distributed loads:
+\[\{q^1\} = \begin{Bmatrix} 216.00 \\ -554.67 \\ 184.00 \\ 512.00 \end{Bmatrix}, \quad \{q^2\} = \begin{Bmatrix} 200.00 \\ -666.77 \\ 200.00 \\ 666.67 \end{Bmatrix}, \quad \{q^3\} = \{0\}\]
+The element stiffness matrices can be computed from Eq. (5.2.18) by substituting appropriate values of $h$, $E$, $I$, and $c_f = 0$. For Element 1, for example, we have ($h_1 = 16 \text{ in.}$, $EI = 135 \times 10^6 \text{ lb-in.}^2$),
+\[[K^1] = 10^6 \begin{bmatrix} 0.3955 & -3.1641 & -0.3955 & -3.1641 \\ -3.1641 & 33.7500 & 3.1641 & 16.8750 \\ -0.3955 & 3.1641 & 0.3955 & 3.1641 \\ -3.1641 & 16.8750 & 3.1641 & 33.750 \end{bmatrix}\]
+% Source PDF 268
+\origpage{257}%
+\bookfig{5.2.12}{Finite element modeling of an indeterminate beam.}
+
+The assembled stiffness matrix and load vector for this mesh is of the same form as given in Eqs. (5.2.24a) and (5.2.24b). The boundary conditions for the problem are
+\[w(0) = 0 \rightarrow U_1 = 0, \quad \frac{\dd w}{\dd x}(0) = 0 \rightarrow U_2 = 0, \quad w(36) = 0 \rightarrow U_5 = 0\]
+\[Q_3^1+Q_1^2=0,\quad Q_4^1+Q_2^2=0,\quad Q_4^2+Q_2^3=0,\quad Q_3^3=500,\quad Q_4^3=0\]
+Note that $Q_1^1$, $Q_2^1$, and $Q_3^2 + Q_1^3$ are the reactions that are not known and are to be calculated in the postcomputation. Since the specified boundary conditions on the primary variables are homogeneous, we can delete the rows and columns corresponding to the specified displacements (i.e., delete rows and columns 1, 2, and 5) and solve the remaining five equations for $U_3$, $U_4$, $U_6$, $U_7$, and $U_8$:
+\[U_3 = -0.000322 \text{ in.}, \quad U_4 = 0.0000593 \text{ rad.}, \quad U_6 = -0.0002513 \text{ rad.}\]
+\[U_7 = 0.00515 \text{ in.}, \quad U_8 = -0.000518 \text{ rad.}\]
+% Source PDF 269
+\origpage{258}%
+The exact deflection in the three intervals of the beam is given by (large numbers were rounded to whole numbers)
+\[w(x) = \begin{dcases} \frac{1}{EI} \left( 268.543x^2 - \frac{691}{15}x^3 + \frac{5}{4}x^4 - \frac{1}{192}x^5 \right) & 0 \leq x \leq 16 \\ \frac{1}{EI} \left( -\frac{16{,}384}{3} + \frac{5120}{3}x + 55.2097x^2 - \frac{491}{15}x^3 + \frac{5}{6}x^4 \right) & 16 \leq x \leq 36 \\ \frac{1}{EI} \left( 6{,}554{,}368 - 506{,}066x + 12{,}000x^2 - \frac{250}{3}x^3 \right) & 36 \leq x \leq 48 \end{dcases}\]
+A comparison of the finite element solutions for deflections ($w$), slopes ($\theta$), and bending moments ($M$) (calculated in the postcomputation) at points other than the nodes are compared with the exact values in Table~5.2.3 for three different meshes. The values of deflections, slopes, and bending moments were computed using the finite element solution and its derivatives.
+
+\begin{table}[H]
+\centering\tabcap{5.2.3}{Comparison of the finite element solution with the exact solution (units of the quantities should be obvious) of the beam problem considered in Example~5.2.3.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{5.3pt}
+\begin{tabular}{ccrrrrrr}
+\toprule
+&&\multicolumn{2}{c}{$w_0\times10^6$}&\multicolumn{2}{c}{$(-\dd w_0/\dd x)\times10^6$}&\multicolumn{2}{c}{$-(\dd^2w_0/\dd x^2)\times10^6$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+$x$&$N^\dagger$&FEM&Exact&FEM&Exact&FEM&Exact \\
+\midrule
+ & $3$ & $-0.8570$ &  & $1.1553$ &  & $-1.0250$ &  \\
+$2.0$ & $5$ & $4.1405$ & $5.3739$ & $-3.3386$ & $-4.1552$ & $0.4663$ & $0.3219$ \\
+ & $6$ & $5.2319$ &  & $-4.1558$ &  & $0.4638$ &  \\
+\addlinespace[5pt]
+ & $3$ & $-18.4510$ &  & $8.8348$ &  & $-2.8147$ &  \\
+$6.0$ & $5$ & $8.3936$ & $9.6048$ & $4.4199$ & $5.2328$ & $-4.3456$ & $-4.4727$ \\
+ & $6$ & $9.4751$ &  & $5.2323$ &  & $-4.3431$ &  \\
+\addlinespace[5pt]
+ & $3$ & $-138.2300$ &  & $33.7760$ &  & $-5.4992$ &  \\
+$12.0$ & $5$ & $-122.5900$ & $-120.8100$ & $39.6630$ & $39.6720$ & $-5.4794$ & $-5.9238$ \\
+ & $6$ & $-122.5900$ &  & $39.6630$ &  & $-5.4794$ &  \\
+\addlinespace[5pt]
+ & $3$ & $-674.3600$ &  & $71.5620$ &  & $3.5507$ &  \\
+$21.0$ & $5$ & $-643.4900$ & $-639.6300$ & $62.3030$ & $62.3020$ & $3.5507$ & $2.9335$ \\
+ & $6$ & $-643.4900$ &  & $62.3030$ &  & $3.5507$ &  \\
+\addlinespace[5pt]
+ & $3$ & $-812.9300$ &  & $-83.7970$ &  & $27.5210$ &  \\
+$31.0$ & $5$ & $-782.0700$ & $-778.1900$ & $-74.5370$ & $-74.5390$ & $27.5210$ & $26.9040$ \\
+ & $6$ & $-782.0700$ &  & $-74.5370$ &  & $27.5210$ &  \\
+\addlinespace[5pt]
+ & $3$ & $2174.9000$ &  & $-451.3600$ &  & $22.2220$ &  \\
+$42.0$ & $5$ & $2174.9000$ & $2174.8000$ & $-451.3600$ & $-451.3600$ & $22.2220$ & $22.2220$ \\
+ & $6$ & $2174.9000$ &  & $-451.3600$ &  & $22.2220$ &  \\
+\bottomrule
+\end{tabular}\par\smallskip
+\begin{minipage}{.95\linewidth}\footnotesize
+$^\dagger$ 3-elements: $h_1 = 16$, $h_2 = 20$, $h_3 = 12$, 5-Elements: $h_1 = 8$, $h_2 = 8$, $h_3 = 10$, $h_4 = 10$, $h_5 = 12$, 6-Elements: $h_1 = 4$, $h_2 = 4$, $h_3 = 8$, $h_4 = 10$, $h_5 = 10$, $h_6 = 12$.
+\end{minipage}
+\end{table}
+% Source PDF 270
+\origpage{259}%
+\examplehead{5.2.4}{(Beam Element with Nodal Hinge)}
+The last example of this section deals with a beam with an internal hinge (see Fig.~5.2.13). It is not uncommon to find beams with an internal hinge about which the beam is free to rotate. Thus, at the hinge there cannot be any moment and the rotation is \emph{not} continuous across the hinge. To account for the discontinuity in the rotation at a hinge, we must eliminate the rotation associated with the hinge.
+
+Consider a uniform beam element with a hinge at node 2. The element equation is given by Eq. (5.2.17) with the stiffness matrix given in (5.2.18) (with zero foundation modulus, $c_f = 0$)
+\[\frac{2EI}{h^3} \begin{bmatrix} 6 & -3h & -6 & \vdots & -3h \\ -3h & 2h^2 & 3h & \vdots & h^2 \\ -6 & 3h & 6 & \vdots & 3h \\ \cdots & \cdots & \cdots & \vdots & \cdots \\ -3h & h^2 & 3h & \vdots & 2h^2 \end{bmatrix} \begin{Bmatrix} w_1 \\ \theta_1 \\ w_2 \\ \cdots \\ \theta_2 \end{Bmatrix} = \begin{Bmatrix} F_1 \\ F_2 \\ F_3 \\ \cdots \\ F_4 \end{Bmatrix}\tag{5.2.35}\]
+Since the moment at a hinge is zero, we have $Q_4 = 0$ and $F_4 = q_4 + Q_4 = q_4$, which is known. This allows us to eliminate $\theta_2$ (rotation at node 2) using the method discussed in Eqs. (3.2.59)--(3.2.60). Comparing Eq. (5.2.35) with Eq. (3.2.59), we have the following definitions:
+\[\mathbf{K}^{11} = \frac{2EI}{h^3} \begin{bmatrix} 6 & -3h & -6 \\ -3h & 2h^2 & 3h \\ -6 & 3h & 6 \end{bmatrix}, \quad \mathbf{K}^{12} = \frac{2EI}{h^3} \begin{Bmatrix} -3h \\ h^2 \\ 3h \end{Bmatrix}, \quad \mathbf{K}^{21} = (\mathbf{K}^{12})^T\]
+\[\mathbf{K}^{22} = \frac{4EI}{h}, \quad \mathbf{U}^1 = \begin{Bmatrix} w_1 \\ \theta_1 \\ w_2 \end{Bmatrix}, \quad \mathbf{U}^2 = \theta_2\]
+\bookfig{5.2.13}{Compound beam with an internal hinge.}
+% Source PDF 271
+\origpage{260}%
+Substituting (3.2.60c) for $\mathbf{U}^2 = \theta_2$ into (3.2.60a), we obtain
+\[\begin{aligned}\hat{\mathbf{K}} &= \mathbf{K}^{11} - \mathbf{K}^{12} (\mathbf{K}^{22})^{-1} \mathbf{K}^{21} \\&= \frac{EI}{h^3} \begin{bmatrix} 12 & -6h & -12 \\ -6h & 4h^2 & 6h \\ -12 & 6h & 12 \end{bmatrix} - \frac{2EI}{h^3} \begin{Bmatrix} -3h \\ h^2 \\ 3h \end{Bmatrix} \frac{h}{4EI}\,\frac{2EI}{h^3} \begin{bmatrix} -3h & h^2 & 3h \end{bmatrix} \\&= \frac{3EI}{h^3} \begin{bmatrix} 1 & -h & -1 \\ -h & h^2 & h \\ -1 & h & 1 \end{bmatrix}\end{aligned}\]
+Thus, the equations for a beam element with a hinge at node 2 can be written as
+\[\frac{3EI}{h^3} \begin{bmatrix} 1 & -h & -1 & 0 \\ -h & h^2 & h & 0 \\ -1 & h & 1 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix} \begin{Bmatrix} w_1 \\ \theta_1 \\ w_2 \\ \theta_2 \end{Bmatrix} = \begin{Bmatrix} F_1 \\ F_2 \\ F_3 \\ 0 \end{Bmatrix}\tag{5.2.36}\]
+Similarly, we can derive the element equations for a beam element with hinge at node 1
+\[\frac{3EI}{h^3} \begin{bmatrix} 1 & 0 & -1 & -h \\ 0 & 0 & 0 & 0 \\ -1 & 0 & 1 & h \\ -h & 0 & h & h^2 \end{bmatrix} \begin{Bmatrix} w_1 \\ \theta_1 \\ w_2 \\ \theta_2 \end{Bmatrix} = \begin{Bmatrix} F_1 \\ 0 \\ F_3 \\ F_4 \end{Bmatrix}\tag{5.2.37}\]
+As a specific example of application of the equations derived, consider the beam in Fig.~5.2.13. We use a two-element mesh, with element 1 having the hinge at its node 2, while element 2 is the usual beam element. The assembled system of equations is
+{\small\setlength{\arraycolsep}{3pt}\renewcommand{\arraystretch}{1.72}\[EI \begin{bmatrix} \frac{3}{a^3} & -\frac{3}{a^2} & -\frac{3}{a^3} & 0 & 0 & 0 \\ -\frac{3}{a^2} & \frac{3}{a} & \frac{3}{a^2} & 0 & 0 & 0 \\ -\frac{3}{a^3} & \frac{3}{a^2} & \frac{3}{a^3} + \frac{12}{b^3} & -\frac{6}{b^2} & -\frac{12}{b^3} & -\frac{6}{b^2} \\ 0 & 0 & -\frac{6}{b^2} & \frac{4}{b} & \frac{6}{b^2} & \frac{2}{b} \\ 0 & 0 & -\frac{12}{b^3} & \frac{6}{b^2} & \frac{12}{b^3} & \frac{6}{b^2} \\ 0 & 0 & -\frac{6}{b^2} & \frac{2}{b} & \frac{6}{b^2} & \frac{4}{b} \end{bmatrix} \begin{Bmatrix} w_1^1 \\ \theta_1^1 \\ w_2^1 = w_1^2 \\ \theta_1^2 \\ w_2^2 \\ \theta_2^2 \end{Bmatrix} = \begin{Bmatrix} Q_1^1 \\ Q_2^1 \\ Q_3^1 + Q_1^2 \\ Q_4^1 + Q_2^2 \\ Q_3^2 \\ Q_4^2 \end{Bmatrix} + \frac{q_0 b}{12} \begin{Bmatrix} 0 \\ 0 \\ 6 \\ -b \\ 6 \\ b \end{Bmatrix}\tag{5.2.38}\]}
+Using the boundary conditions
+\[w_1^1 = 0, \quad w_2^2 = 0, \quad \theta_2^2 = 0, \quad Q_2^1 = 0, \quad Q_3^1 + Q_1^2 = 0, \quad Q_4^1 + Q_2^2 = 0\]
+we obtain the condensed equations
+{\renewcommand{\arraystretch}{1.72}\[EI \begin{bmatrix} \frac{3}{a} & \frac{3}{a^2} & 0 \\ \frac{3}{a^2} & \frac{3}{a^3} + \frac{12}{b^3} & -\frac{6}{b^2} \\ 0 & -\frac{6}{b^2} & \frac{4}{b} \end{bmatrix} \begin{Bmatrix} \theta_1^1 \\ w_2^1 = w_1^2 \\ \theta_1^2 \end{Bmatrix} = \frac{q_0 b}{12} \begin{Bmatrix} 0 \\ 6 \\ -b \end{Bmatrix}\tag{5.2.39}\]}

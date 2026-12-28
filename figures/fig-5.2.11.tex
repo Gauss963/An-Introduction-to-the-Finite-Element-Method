@@ -1,0 +1,61 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[profile,fill=Light] (0,-.23) rectangle (2.95,.23) (2.95,-.13) rectangle (8.26,.13);
+\path[support] (8.26,-.76) rectangle (8.94,.91);
+\draw[Ink,very thick] (8.26,-.76)--(8.26,.91);
+\draw[axis] (0,0)--(9.72,0) node[right]{$x$};
+\draw[FieldTeal,thick] (0,-.23)--(0,-.32)--(-.19,-.4)--(.19,-.55)--(-.19,-.7)--(.19,-.85)--(-.19,-1)--(.19,-1.15)--(0,-1.22)--(0,-1.38);
+\node[left] at (-.24,-.84){$k$};
+\draw[Ink,thick] (-.53,-1.38)--(.53,-1.38);
+\path[support] (-.53,-1.38) rectangle (.53,-1.63);
+\draw[axis] (0,-1.41)--(0,-2.78) node[right]{$z,w$};
+\foreach \x in {2.95,6.49,8.26}\draw[Guide] (\x,-.33)--(\x,-1.19);
+\foreach \x/\y/\l in {.24/2.95/10,2.95/6.49/12,6.49/8.26/6}
+ \draw[measure] (\x,-.91)--(\y,-.91) node[midway,fill=white,inner sep=1pt]{\l\ ft.};
+\draw[Guide] (8.26,-1.1)--(8.26,-2.42);
+\draw[measure] (0,-2.14)--(8.26,-2.14) node[midway,fill=white]{$L$};
+\draw[ForceRed] (0,1.68)--(2.95,1.68);
+\foreach \i in {0,...,5}\draw[load] (.59*\i,1.68)--(.59*\i,.23);
+\draw[load] (.75,2.51) node[left]{$q_0$} to[bend left] (1.53,1.68);
+\foreach \x in {6.49,11.16}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[profile,fill=Light] (-.19,.13)--(-.19,.92)--(.91,.92)--(.91,.69)--(.19,.69)--(.19,.13)--cycle;
+ \draw[load,thick] (.79,2.16) node[above]{$F_0$}--(.79,.92);
+ \draw[Guide] (0,1.11)--(0,2.04);
+ \draw[axis] (-.76,1.66)--(0,1.66);
+ \draw[axis] (1.56,1.66)--(.79,1.66);
+ \node at (.395,1.66){$a$};
+ \end{scope}}
+\node at (8.98,1.69){$a=1$ ft.};
+\draw[load] (11.16,-1.31) node[below]{$F_0$}--(11.16,.12);
+\draw[load] (10.75,.71) arc (146:365:.65) node[pos=.75,below right]{$F_0a$};
+\node at (4.12,-2.85){(a)};
+\begin{scope}[shift={(0,-5.49)}]
+ \draw[profile,fill=Light] (0,-.23) rectangle (2.95,.23) (2.95,-.13) rectangle (8.26,.13);
+ \foreach \x/\i/\j/\n in {0/1/2/1,2.95/3/4/2,6.49/5/6/3,8.26/7/8/4}{
+  \node[dot,label=below: \n,yshift=0pt,label distance=4pt] at (\x,0){};
+  \draw[FieldTeal,thick,-Stealth] (\x,1.48) node[left]{$U_\i$}--(\x,.24);
+  \draw[FieldTeal,thick,-Stealth] (\x+.46,.21) arc(-22:165:.496);
+  \ifnum\n=4 \node[FieldTeal] at (\x+.92,.56){$U_\j$};
+  \else \node[FieldTeal] at (\x-.81,.56){$U_\j$};\fi}
+ \node at (4.12,-.93){(b)};
+\end{scope}
+\foreach \x/\w/\j/\m in {-1.56/2.52/1/2,3.08/3.04/2/3,8.92/2.06/3/4}{
+ \begin{scope}[shift={(\x,-9.05)}]
+ \pgfmathsetmacro{\htb}{\j==1?.22:.15}
+ \draw[profile,fill=Light] (0,-\htb) rectangle (\w,\htb);
+ \foreach \a/\b/\n/\i/\k/\p in {0/1/\j/1/2/left,\w/2/\m/3/4/right}{
+  \node[dot,label=\p:\n] at (\a,0){};
+  \node[fill=white,inner sep=.6pt,font=\scriptsize] at ({\a+.29*(3-2*\b)},0){\b};
+  \draw[load] (\a,1.58) node[above]{$Q_\i^\j,q_\i^\j$}--(\a,.23);
+  \draw[load] (\a+.43,.22) arc(-25:164:.475);
+  \ifnum\j=2
+   \node[ForceRed] at (\a+.78,1.13){$Q_\k^\j,q_\k^\j$};
+  \else
+   \node[ForceRed] at (\a-1.19,.52){$Q_\k^\j,q_\k^\j$};
+  \fi}
+ \end{scope}}
+\node at (-1.68,-9.97){$Q_1^1+kU_1=0$};
+\node[align=center] at (2.21,-10.38){$Q_3^1+Q_1^2=0$\\[4pt]$Q_4^1+Q_2^2=0$};
+\node[align=center] at (8.01,-10.38){$Q_3^2+Q_1^3=F_0$\\[4pt]$Q_4^2+Q_2^3=-M_0=-F_0a$};
+\node at (4.12,-11.61){(c)};
+\end{tikzpicture}
