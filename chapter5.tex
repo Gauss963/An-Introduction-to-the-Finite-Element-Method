@@ -487,3 +487,90 @@ Using the boundary conditions
 \[w_1^1 = 0, \quad w_2^2 = 0, \quad \theta_2^2 = 0, \quad Q_2^1 = 0, \quad Q_3^1 + Q_1^2 = 0, \quad Q_4^1 + Q_2^2 = 0\]
 we obtain the condensed equations
 {\renewcommand{\arraystretch}{1.72}\[EI \begin{bmatrix} \frac{3}{a} & \frac{3}{a^2} & 0 \\ \frac{3}{a^2} & \frac{3}{a^3} + \frac{12}{b^3} & -\frac{6}{b^2} \\ 0 & -\frac{6}{b^2} & \frac{4}{b} \end{bmatrix} \begin{Bmatrix} \theta_1^1 \\ w_2^1 = w_1^2 \\ \theta_1^2 \end{Bmatrix} = \frac{q_0 b}{12} \begin{Bmatrix} 0 \\ 6 \\ -b \end{Bmatrix}\tag{5.2.39}\]}
+% Source PDF 272
+\origpage{261}%
+and the solution is given by
+\[\theta_1^1 = -\frac{q_0 b^4}{8a E I}, \quad w_2^1 = w_1^2 = \frac{q_0 b^4}{8 E I}, \quad \theta_2^2 = \frac{q_0 b^3}{2 E I}\]
+\section{Timoshenko Beam Elements}
+
+\subsection{Governing Equations}
+
+Recall that the Euler--Bernoulli beam theory is based on the assumption that plane cross sections remain plane and \emph{normal} to the longitudinal axis after bending [see Fig.~5.3.1(a)]. This assumption results in zero transverse shear strain. When the normality assumption is not used, i.e., plane sections remain plane but not necessarily normal to the longitudinal axis after deformation, the transverse shear strain $\gamma_{xz} = 2\epsilon_{xz}$ is not zero. Therefore, the rotation
+% Source PDF 273
+\origpage{262}%
+of a transverse normal plane about the $y$-axis is not equal to $-\dd w/\dd x$ [see Fig.~5.3.1(b)]. Beam theory based on these relaxed assumptions is known as a \emph{shear deformation beam theory}, most commonly known as the \emph{Timoshenko beam theory}. We denote the rotation about the $y$-axis by an independent function $\Psi(x)$.
+
+\bookfig{5.3.1}{(a) Kinematics of the Euler--Bernoulli beam theory. (b) Kinematics of the Timoshenko beam theory where normals before deformation no longer remain normal after deformation.}
+
+The equilibrium equations of the Timoshenko beam theory [see Example~2.4.3; also see Reddy (2002)] are the same as those of the Euler--Bernoulli beam theory (see Fig.~5.2.1), but the kinematic relations are different:
+\[-\frac{\dd V}{\dd x} + c_f w = q, \quad -\frac{\dd M}{\dd x} + V = 0, \quad M = EI \frac{\dd \Psi}{\dd x}, \quad V = GAK_s \left( \frac{\dd w}{\dd x} + \Psi \right)\tag{5.3.1}\]
+Thus, the governing equations in terms of the deflection $w$ and rotation $\Psi$ become
+\[-\frac{\dd}{\dd x} \left[ GAK_s \left( \Psi + \frac{\dd w}{\dd x} \right) \right] + c_f w = q\tag{5.3.2a}\]
+\[-\frac{\dd}{\dd x} \left( EI \frac{\dd \Psi}{\dd x} \right) + GAK_s \left( \Psi + \frac{\dd w}{\dd x} \right) = 0\tag{5.3.2b}\]
+where $G$ is the shear modulus and $K_s$ is the \emph{shear correction coefficient}, which is introduced to account for the difference in the constant state of shear stress in this theory and the parabolic variation of the shear stress predicted by the elasticity theory through the beam thickness. All other quantities have the same meaning as before. For short and chubby beams (i.e., length-to-height ratio less than 20), $\Psi \neq -(\dd w/\dd x)$ and the difference, $\Psi + (\dd w/\dd x)$, is the transverse shear strain. When the shear strain is zero (i.e., for long slender beams), substituting the second equation into the first for $GAK_s(\Psi + \dd w/\dd x)$ and replacing $\Psi$ with $-\dd w/\dd x$, we obtain governing equation (5.2.1) of the Euler--Bernoulli beam theory.
+
+\subsection{Weak Form}
+
+The weak form of Eqs. (5.3.2a) and (5.3.2b) over an element $\Omega^e = (x_a, x_b)$ can be developed using the usual three-step procedure, as already discussed in Example~2.4.3. At the end of the second step (i.e., after integration by parts), we obtain
+\[0 = \int_{x_a}^{x_b} \left[ \frac{\dd v_1}{\dd x} GAK_s \left( \Psi + \frac{\dd w}{\dd x} \right) + c_f v_1 w - v_1 q \right] \dd x - \left[ v_1 GAK_s \left( \Psi + \frac{\dd w}{\dd x} \right) \right]_{x_a}^{x_b}\]
+\[0 = \int_{x_a}^{x_b} \left[ \frac{\dd v_2}{\dd x} EI \frac{\dd \Psi}{\dd x} + v_2 GAK_s \left( \Psi + \frac{\dd w}{\dd x} \right) \right] \dd x - \left[ v_2 EI \frac{\dd \Psi}{\dd x} \right]_{x_a}^{x_b}\]
+The coefficients of the weight functions $v_1$ and $v_2$ in the boundary integrals are, respectively,
+\[GAK_s \left( \Psi + \frac{\dd w}{\dd x} \right) \equiv V \quad \text{and} \quad EI \frac{\dd \Psi}{\dd x} \equiv M\tag{5.3.3}\]
+where $V$ is the shear force and $M$ is the bending moment; these coefficients constitute the secondary variables of the weak form. The weight functions $v_1$ and $v_2$ must have the physical interpretations such that the products $v_1 V$ and $v_2 M$ have the units of work. Clearly, $v_1$ must be equivalent to (the variation of) the transverse deflection $w$, and $v_2$ must be equivalent to
+% Source PDF 274
+\origpage{263}%
+(the variation of) the rotation function $\Psi$:
+\[v_1 \sim w, \quad v_2 \sim \Psi\]
+Hence, the primary variable of the formulation are $w$ and $\Psi$. Denoting the shear forces and bending moments at the endpoints of the element by the expressions [cf.~Eq. (5.2.3)]
+\[\begin{aligned} Q_1^e &\equiv - \left[ GAK_s \left( \Psi + \frac{\dd w}{\dd x} \right) \right] \Big|_{x_a} = -V(x_a) \\ Q_2^e &\equiv - \left( EI \frac{\dd \Psi}{\dd x} \right) \Big|_{x_a} = -M(x_a) \\ Q_3^e &\equiv \left[ GAK_s \left( \Psi + \frac{\dd w}{\dd x} \right) \right] \Big|_{x_b} = V(x_b) \\ Q_4^e &\equiv \left( EI \frac{\dd \Psi}{\dd x} \right) \Big|_{x_b} = M(x_b) \end{aligned}\tag{5.3.4}\]
+we arrive at the final weak statements of Eqs. (5.3.2a) and (5.3.2b):
+\[\begin{aligned} 0 &= \int_{x_a}^{x_b} \left[ GAK_s \frac{\dd v_1}{\dd x} \left( \Psi + \frac{\dd w}{\dd x} \right) + c_f v_1 w - v_1 q \right] \dd x - v_1(x_a) Q_1^e - v_1(x_b) Q_3^e \\ 0 &= \int_{x_a}^{x_b} \left[ EI \frac{\dd v_2}{\dd x} \frac{\dd \Psi}{\dd x} + GAK_s v_2 \left( \Psi + \frac{\dd w}{\dd x} \right) \right] \dd x - v_2(x_a) Q_2^e - v_2(x_b) Q_4^e \end{aligned}\tag{5.3.5}\]
+We note that $Q_i^e$ have the same meaning as well as sense as in the Euler--Bernoulli beam theory.
+
+We can identify the bilinear and linear forms from the weak forms as
+\[\begin{aligned} B((v_1, v_2), (w, \Psi)) &= \int_{x_a}^{x_b} \left[ GAK_s \left( \frac{\dd v_1}{\dd x} + v_2 \right) \left( \Psi + \frac{\dd w}{\dd x} \right) + EI \frac{\dd v_2}{\dd x} \frac{\dd \Psi}{\dd x} \right] \dd x \\ I((v_1, v_2)) &= \int_{x_a}^{x_b} v_1 q \dd x + v_1(x_a) Q_1^e + v_2(x_a) Q_2^e + v_1(x_b) Q_3^e + v_2(x_b) Q_4^e \end{aligned}\tag{5.3.6}\]
+Equations (5.3.5) are equivalent to the statement of the principle of virtual displacements for the Timoshenko beam theory. The total potential energy functional of the isolated beam finite element is given by [see Eq. (2.4.40)]
+\[\begin{aligned} \Pi_e(w, \Psi) &= \int_{x_e}^{x_{e-1}} \left[ \frac{EI}{2} \left( \frac{\dd \Psi}{\dd x} \right)^2 + \frac{GAK_s}{2} \left( \frac{\dd w}{\dd x} + \Psi \right)^2 + \frac{1}{2} c_f w^2 - w q \right] \dd x \\ &\quad - w(x_a) Q_1^e - \Psi(x_a) Q_2^e - w(x_b) Q_3^e - \Psi(x_b) Q_4^e \end{aligned}\tag{5.3.7}\]
+The first term in the square brackets represents the elastic strain energy due to bending, the second term represents the elastic energy due to the transverse shear deformation, the third is the strain energy stored in the elastic foundation, and the fourth is the work done by the distributed load; the remaining terms account for the work done by the generalized forces $Q_i^e$ in moving through the respective generalized displacements $(w, \Psi)$ at the ends of the element. Once again, the principle of minimum total potential energy, $\delta \Pi_e = 0$, gives the weak forms in Eq. (5.3.5).
+% Source PDF 275
+\origpage{264}%
+\subsection{General Finite Element Model}
+
+A close examination of the terms in (5.3.5) shows that both $w$ and $\Psi$ are differentiated only once with respect to $x$. Since the primary variables are the dependent unknowns themselves (and do not include their derivatives), the Lagrange interpolation of both $w$ and $\Psi$ is admissible here. The minimum admissible degree of interpolation is linear, so that $\dd w/\dd x \neq 0$ and $\dd \Psi/\dd x \neq 0$. The variables $w$ and $\Psi$ do not have the same physical units; they can be interpolated, in general, with different degrees of interpolation.
+
+Let us consider Lagrange interpolation of $w$ and $\Psi$ in the form
+\[w = \sum_{j=1}^m w_j \psi_j^{(1)}, \quad \Psi = \sum_{j=1}^n S_j \psi_j^{(2)}\tag{5.3.8}\]
+where $\psi_j^{(1)}$ and $\psi_j^{(2)}$ are the Lagrange interpolation functions of degree $m-1$ and $n-1$, respectively. In general, $m$ and $n$ are independent of each other, although $m=n$ is most common. However, when $m=n=2$ (i.e., linear interpolation of both $w$ and $\Psi$ is used; see Fig.~5.3.2), the derivative of $w$ is
+\[\left( \frac{\dd w}{\dd x} \right)^e = \frac{w_2^e - w_1^e}{h_e}\]
+which is elementwise-constant. The rotation $\Psi$, being linear, is not consistent with that predicted by $w(x)$. For thin beams, the transverse shear deformation is negligible, and we must have $\Psi = -\dd w/\dd x$, which requires
+\[S_1^e \frac{x_b - x}{h_e} + S_2^e \frac{x - x_a}{h_e} = - \frac{w_2^e - w_1^e}{h_e}\]
+or, equivalently (by equating like coefficients on both sides),
+\[S_1^e x_b - S_2^e x_a = -(w_2^e - w_1^e), \quad S_2^e - S_1^e = 0\]
+which in turn requires
+\[S_1^e = S_2^e = - \frac{w_2^e - w_1^e}{h_e}\tag{5.3.9}\]
+This implies that $\Psi(x)$ is a constant, i.e., $S_1^e = S_2^e = S^e$:
+\[\Psi(x) = S_1^e \frac{x_b - x}{h_e} + S_2^e \frac{x - x_a}{h_e} = S^e\tag{5.3.10}\]
+\bookfig{5.3.2}{Linear Timoshenko beam finite element. (a) Generalized displacements. (b) Generalized forces.}
+% Source PDF 276
+\origpage{265}%
+However, a constant state of $\Psi(x)$ is not admissible because the bending energy of the element,
+\[\int_{x_a}^{x_b} \frac{EI}{2} \left( \frac{\dd \Psi}{\dd x} \right)^2 \dd x\tag{5.3.11}\]
+would be zero. This numerical problem is known in the finite element literature as \emph{shear locking}.
+
+To overcome shear locking, two alternative procedures have been used in the literature:
+\begin{enumerate}
+\item \emph{Consistent interpolation}. Use an approximation of $w$ and $\Psi$ such that $\dd w/\dd x$ and $\Psi$ are polynomials of the same degree (i.e., $m = n + 1$).
+
+\item \emph{Reduced integration}. Use equal interpolation (i.e., $m = n$) for $w$ and $\Psi$ and evaluate the bending stiffness coefficients associated with (5.3.11) using a numerical integration rule (to be discussed in Chapter~7) consistent with the actual interpolation of $\Psi$. However, the stiffness coefficients associated with the shear energy
+
+\[\int_{x_a}^{x_b} \frac{GAK_s}{2} \left( \frac{\dd w}{\dd x} + \Psi \right)^2 \dd x\tag{5.3.12}\]
+must be evaluated using a numerical integration rule that treats $\Psi$ as if it is the same order polynomial as $\dd w/\dd x$. Thus, if $w$ and $\Psi$ are approximated with linear polynomials, $\dd w/\dd x$ is a constant and $\Psi$ is linear. In evaluating the stiffness terms coming from the shear energy (5.3.12), we must use one-point integration, as dictated by $\dd w/\dd x$ and not $\Psi$. Note that one-point integration in this case is sufficient to evaluate the bending energy exactly but not the shear energy because it is quadratic in $\Psi$. Thus, it amounts to underintegrating the term. This is known as the \emph{reduced integration} technique.
+\end{enumerate}
+
+For illustrative purposes, we take a detailed look at the expression
+\[\frac{GAK_s}{2} \int_{x_a}^{x_b} \left( \frac{\dd w}{\dd x} + \Psi \right)^2 \dd x = \frac{GAK_s}{2} \left[ \left( \frac{\dd w}{\dd x} + \Psi \right)^2 \Big|_{x=x_a+h_e/2}\right] h_e\]
+where $x = x_a + \frac{1}{2}h_e$ is the midpoint of the element and $h_e$ is its length. Substituting (5.3.8) into this expression (with $m = n = 2$) and equating to zero for thin beams, we obtain
+\[\begin{aligned} \frac{GAK_s h_e}{2} \left( \frac{w_2^e - w_1^e}{h_e} + S_1^e \frac{x_b - x}{h_e} + S_2^e \frac{x - x_a}{h_e} \right)^2 \Big|_{x=x_a+h_e/2} \\ = \frac{GAK_s h_e}{2} \left( \frac{w_2^e - w_1^e}{h_e} + \frac{S_1^e + S_2^e}{2} \right)^2 = 0 \end{aligned}\tag{5.3.13}\]
+which is a weaker requirement than (5.3.9), i.e., if (5.3.9) holds, then (5.3.13) also holds, but (5.3.13) does not imply (5.3.9). We note that (5.3.9) must hold only for problems for which the transverse shear energy (5.3.12) is negligible.
+
+In summary, we use either consistent interpolation ($m = n + 1$) or equal interpolation with reduced integration in the evaluation of the transverse shear stiffness coefficients in the Timoshenko beam element. We consider both forms of elements here. First, we complete the finite element model development using the general interpolations given in Eq. (5.3.8) and then discuss the specific choice of interpolations functions used for $w$ and $\Psi$.

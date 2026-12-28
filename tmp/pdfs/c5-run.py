@@ -148,7 +148,13 @@ line(450,lambda s:r'{\small\setlength{\arraycolsep}{3pt}\renewcommand{\arraystre
 line(454,lambda s:r'{\renewcommand{\arraystretch}{1.72}'+s.replace('w_1^1 = w_1^2','w_2^1 = w_1^2')+'}')
 page(271,vectors)
 edit(272,('b^4}{2 E I','b^3}{2 E I'))
+move(272,r'\bookfig{5.3.1}',r'normal after deformation.}',273,'The equilibrium equations')
+page(272,lambda s:s.rstrip()+'\n')
+edit(274,('Euler-Bernoulli','Euler--Bernoulli'),('x_{e+1}','x_{e-1}'))
+line(530,'')
+line(532,lambda s:s+'\n'+r'\end{enumerate}')
+line(535,lambda s:s.replace(r'\right]_{x=x_a+h_e/2} \Big|_{x=x_a+h_e/2}',r'\Big|_{x=x_a+h_e/2}\right]'))
 for i in list(pages):
- if i>271:del pages[i]
+ if i>276:del pages[i]
 from finalize import finish
 finish()
