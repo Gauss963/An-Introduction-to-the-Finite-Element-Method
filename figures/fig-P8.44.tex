@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small]
+\draw[guide] (0,0) ellipse (3 and 4.5);
+\draw[profile,fill=Light] (0,0)--(3,0)--(2.82843,1.5)--(1.5,3.89711)--(0,4.5)--cycle;
+\draw[axis] (0,0)--(4.51,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,5.12) node[left]{$y$};
+\draw[mesh] (0,0)--(1.5,1.5) (1.5,0)--(2.82843,1.5)--(0,1.5)--(1.5,3.89711)--(1.5,0);
+\foreach \x/\y/\p/\i in {0/0/below right/1,1.5/0/below/2,3/0/below right/3,0/1.5/left/4,1.5/1.5/above left/5,2.82843/1.5/right/6,0/4.5/below right/7,1.5/3.89711/above right/8}
+\node[dot,label=\p:\i] at (\x,\y){};
+\foreach \x/\y/\i in {1.04/.46/1,.46/1.04/2,2.52/.47/3,1.94/1.08/4,1.02/2.36/5,.54/3.33/6,1.96/2.12/7}
+\node[member,inner sep=1pt] at (\x,\y){\i};
+\foreach \x/\y in {.56/.16,.15/.5,2.06/.17,1.66/.54,.39/1.68,.16/2.09,1.67/1.73}
+\node[font=\scriptsize] at (\x,\y){1};
+\draw[Guide] (-.14,4.5)--(-1,4.5) (-.14,0)--(-1,0) (0,-.56)--(0,-1.06)
+ (3,-.56)--(3,-1.06) (3.39,1.5)--(4.08,1.5);
+\draw[measure] (-.81,0)--(-.81,4.5) node[midway,fill=white]{$b$};
+\draw[measure] (0,-.85)--(3,-.85) node[midway,fill=white]{$a$};
+\draw[measure] (3.87,0)--(3.87,1.5) node[midway,right]{$0.5a$};
+\node[align=left,anchor=north west] at (3.45,4.57){By symmetry, a quadrant can be\\used as the computational domain\\[3pt]$a=1,\ b=1.5,\ 2G\theta=10$};
+\end{tikzpicture}

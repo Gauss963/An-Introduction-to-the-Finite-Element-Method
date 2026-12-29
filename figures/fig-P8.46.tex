@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light,even odd rule] (-2.4,-2.4) rectangle (2.4,2.4) (-.8,-.8) rectangle (.8,.8);
+\path[fill=FieldTeal!18] (.8,0)--(.8,.8)--(2.4,2.4)--(2.4,0)--cycle;
+\draw[profile] (.8,.8)--(2.4,2.4);
+\draw[axis] (0,0)--(3.29,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,3.28) node[left]{$y$};
+\foreach \p in {-.8,.8}\draw[Guide] (\p,-.93)--(\p,-1.41) (-.93,\p)--(-1.41,\p);
+\foreach \p in {-2.4,2.4}\draw[Guide] (\p,-2.55)--(\p,-3.05) (-2.55,\p)--(-3.05,\p);
+\foreach \r/\d/\t in {.8/1.22/2,2.4/2.92/6}{
+\draw[measure] (-\d,-\r)--(-\d,\r) node[midway,left]{$\t a$};
+\draw[measure] (-\r,-\d)--(\r,-\d) node[midway,below]{$\t a$};}
+\node at (0,-3.95){(a)};
+\begin{scope}[shift={(5.02,-2.4)},scale=1.6]
+\draw[profile,fill=Light] (1,0)--(3,0)--(3,3)--(1,1)--cycle;
+\draw[mesh] (2,0)--(2,2)--(3,2) (1,1)--(3,1);
+\draw[axis] (0,0)--(3.8,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,3.42) node[left]{$y$};
+\foreach \x/\y/\t/\p in {1/0/1/above left,2/0/2/above left,3/0/3/above left,1/1/4/left,2/1/5/above left,3/1/6/above left,2/2/7/above left,3/2/8/above left,3/3/9/above}
+\node[dot,label={[font=\scriptsize,inner sep=1pt]\p:\t}] at (\x,\y){};
+\foreach \x/\y/\t in {1.5/.52/R,2.5/.52/R,2.5/1.5/R,1.60/1.32/T,2.60/2.32/T}\node[member] at (\x,\y){\t};
+\foreach \x/\y in {1.13/.16,1.37/1.11}\node[font=\scriptsize] at (\x,\y){1};
+\foreach \x in {1,2,3}\draw[Guide] (\x,-.08)--(\x,-.32) (3.09,\x)--(3.39,\x);
+\foreach \x in {1,2}\draw[measure] (\x,-.21)--++(1,0) node[midway,below]{$a$};
+\foreach \y in {0,1,2}\draw[measure] (3.25,\y)--++(0,1) node[midway,right]{$a$};
+\node at (1.66,-.97){(b)};
+\end{scope}
+\end{tikzpicture}

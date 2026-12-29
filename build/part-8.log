@@ -1020,9 +1020,15 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (figures/fig-P8.23) [102] [103] (figures/fig-P8.24) (figures/fig-P8.25)
 (figures/fig-P8.26) (figures/fig-P8.27) (figures/fig-P8.28) (figures/fig-P8.29)
 [104] [105] [106] (figures/fig-P8.30) (figures/fig-P8.31) (figures/fig-P8.32)
-[107] (figures/fig-P8.34) (figures/fig-P8.35) (figures/fig-P8.37)
-(figures/fig-P8.38) (figures/fig-P8.39) [108]) [109] [110] (part-8.aux)
+[107] (figures/fig-P8.34) (figures/fig-P8.35) (figures/fig-P8.37) [108]
+(figures/fig-P8.38) [109] (figures/fig-P8.39) (figures/fig-P8.40) [110]
+(figures/fig-P8.41) (figures/fig-P8.42) [111] (figures/fig-P8.43) [112]
+(figures/fig-P8.44) (figures/fig-P8.45) [113] (figures/fig-P8.46)
+(figures/fig-P8.48) [114] (figures/fig-P8.49) [115] (figures/fig-P8.50)
+[116] [117] [118]) [119
+
+] (part-8.aux)
 Package rerunfilecheck Info: File `part-8.out' has not changed.
-(rerunfilecheck)             Checksum: 9C303581D2FBD669526743E186F0A765;5082.
+(rerunfilecheck)             Checksum: CDF3A7C403F140842BCA5CB2399EACF6;5307.
  )
-Output written on part-8.xdv (110 pages, 4218184 bytes).
+Output written on part-8.xdv (119 pages, 4556264 bytes).

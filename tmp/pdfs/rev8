@@ -1,0 +1,129 @@
+gap 8.3 [3]
+dup [('8.3.2', 2), ('8.3.1', 1), ('8.3.4', 1), ('8.3.5', 1)]
+419 haye onedimensional | have
+420 anou electrostaties element finite gost iytropuiction method veloce wake | electrostatics tabularx
+math 420 4pt]
+$\begin{aligned}
+\text{Natural boundary condition:}\quad &k\frac{\partial u}{\p
+421 awereywnhs spin | irregular normal quadrilateral typical with
+422 axiytronticnion boundary clement discretization fion irregular method modcling normal unit | modeling
+423 ange anit aoowu aqgowu arnt bates parris pvdedy wfinyds wfony | 
+424 alax aque dxdy exes fintte foon intropuction method | 
+425 avay bdxdy bonn dxdy wdnds weajy wews witdray wtep yous | 
+426 dvdy jaxay keuv pang tanbivs vign waqds | 
+427 anexamination beetey higuy moya surly | examination
+428 inyersion watb | inversion
+429 bair bixtyfy brien cramer ubwe unary yotta | 
+430 domain finite inrropucrion mesh method | 
+431 ehry tehy | alternatively centroid definitions earlier equations evaluating expression fourth from functions geometric have interpolation in
+432 along amemlint aninrropuction buss caab cannot cleey defined duta egkf finite fout method nodal paes | four
+433 doves gish ieee tats wate | element linear rectangular
+434 boxy cary cgxy egyx erey finite haye introduction method | have
+435 aval cary cgyx eight epxy ninenode node quadratic | 
+436 chea dedy dxdy gore lato pdxdy pression saray ydxdy | expression
+437 abrtys acde aedy bite ferites gabibi gabivn lees mane navdy qleae toon walt zfelai | angle calculations choose consider coordinate depend determine example global local note poisson shown system that therefore tri
+438  | accordingly addition after change changed coefficients column columns contents corresponds depend element even example figs firs
+439 wilr witt | about addition angle associated automatic axis body coefficient convention coordinate counterclockwise different elements geomet
+440 aans axas coordinate deay finite global introduction local method systems | 
+441 aivils | added aspect associated becomes both coefficient conditioned determine dominate have large linear matrix note numbers over poiss
+442 introduction method | 
+443 ants duls vals vils wels wils | computation
+444 along computation coordinate local onside over widn | associated assume case clearly constant contribute evaluate finite flux functions interpolation meshes must nodal quadratic show
+445 dimensions problems single variable | above analysis boundary case constant element equations evaluation example except finite flux functions have integrals interpola
+446 introduction method pqqc woormut | assumed contributions degree freedom have matrices node nonzero several sides single three unknown using will
+447 assembly assumed clement coefficient correspondence degree freedom matrices numbers primary several  | 
+448 avias finite gevids introduction kaus kaye khanh khia kiang kiet kiguh kina kind kinng kins kiua kiu | 
+449 kzus pusp | 
+450 aati erase user | 
+451 area aust fjparac rdrd wands | 
+452 angtn anstn dgpx drdz kins method usury vifrarac wards wiquds wwifrdrdz yicr yropuction | 
+453 iscussed sical | actual analysis based biaxial boundary computational conditions consider dependent described determine diagonal discussed distri
+454 aenean alae comput dade | about account along also automatically available avoid axes because become behavior between book boundary cannot case choice coe
+455  | angle angled assembled associated because below between coefficient coefficients connectivity connects correspondence diagonal d
+456 ethod intropuction tothe | above assembled associated assume assumed balance because been between both coefficients columns condensed consider data degrees
+457 dimensions problems single variable | calculated coefficients computed condensed element equations example finite from have interpolation numerical obtain secondary s
+458  | again amount assembled associated available case coefficient comparison compute computed condensed differs direction directly di
+459 dimensions problems single variable | balance boundary coefficients computed condensed conditions element equations from global node nodes numerical obtain primary re
+460 fini introduction method | accuracy accurate also analytical ccccccc compared comparison components computed different domain elem elements finite flux hav
+461 dimensions problems single variable | according analytical apply between clearly comparison components computation consider constant constants coordinate definition d
+462  | another applied case components considered cross cylindrical defines denotes different element finding found function generation
+463 diseretization funetion inthis isthe rrtrs wthere | fluid function interest primary quadrant streamlines stresses third this typical
+464 around fluid quadrant streamlines typical | 
+466 clement triangularelement | ccccc
+467 annnam clement ions oasli | ccccccc
+468 inrropuction method ozisik representation twodimensional yarious | repre tion various zisik
+469 boots yector | 
+470 dedy dewy dxdy jauiy nels peed thay vids wdnds wildy wits wows | 
+471 discretized domain problem vewjas vipds wewjas wids yector | vector
+472 agrctas anivrropuction apts batis bethe bisthis finite method partie pian pistols prey veto | 
+473 awar awat firz gnlds puthiy rdrdz rede srith wands | 
+474 anunrropuction anvids bowiys conyective hand hupy rdrdz vids year | analyze boundaries conduction consider coordinates corner determine dimensions distribution first generation given governed henc
+475  | adopted affects algebraic along although analysis arbitrary assembled axis bandwidth both calculations carried coefficient compu
+476  | angle assembly balance base boundary cccccc coefficient come computer conditions conductivity corresponding denotes discussed ea
+math 476 F_1 = F_2 = F_3 = F_5 = 0 \quad (\text{zero heat flow due to insulated boundary})
+477 dimensions problems single variable | boundary computed conditions element equations evaluating exact example finite form fourth from have heat matrix node nodes noti
+478  | again analytical boundary case ccccccc coefficient comparison condensed conditions considered element elements equations equival
+479 problems single variable | accurate algebraic also analytical assume assumed boundary case chosen compared comparison conditions conductivities consider co
+480  | algebraic aspect boundaries calculated computed convective denotes determined element elements equations except finite given han
+481 dimensions problems single variable | algebraic boundary completes conditions consider corresponding discussed domain element equations example explicit finite form f
+482 anics ible incompres mech method sible wrropuctioy | associated because boundary calculated coefficients compute condition consider contribution contributions dimensional equations 
+483 ldvg twodimensional | dimensional
+484 uvrropuction | acquifer aquifer associated bottom coefficients depth differential directions discussions essential follows from given governing
+math 484 \text{m}^3/\text{day/m}^2
+math 484 \text{m}^3/\text{day/m}^3
+485  | aquifer between boundary bounded calculate calculation components compute computed conditions consider constant contribution dis
+math 485 q_0 = 0.24 \text{ m}^3/\text{day/m}
+math 485 Q_1 = 1200 \text{ m}^3/\text{day}
+math 485 Q_2 = 2400 \text{ m}^3/\text{day}
+math 485 q_0 = 0.24 \text{ m}^3/\text{day/m}
+486  | computation constant contribution element elements example finite flow forces functions global groundwater have hence infiltrati
+487 dimensions problems single variable | after assembled boundary completes components computations conditions consider considered constant contribution coordinates data
+488 buildi ings irfoils irrotat tional | airfoils along angle axis bodies buildings completes constant counterclockwise direction discharge discussion drawdown form from
+489 dimensions problems single variable | abcde about affect affected allows analysis analyze analyzed appropriate arbitrarily around axis between biaxial both boundary c
+490  | able above along around assume axis because both boundary capture case change close coarse coincides computational condition con
+491  | along also although arbitrary around assume because body boundary choose clear come computational conditions constant contribute
+492 inite introduction method | analysis around between boundary cccccccc chapter close closest come computed conditions constant contains contour correspond cy
+493 dimensions problems single varlable | component contours formulation function mesh obtained potential stream using velocity with
+494  | agree agreement along also analytical angle angular because boundary closely comparison computed conditions contains cylinder di
+496 bere beye bore dorr element finite gast method nrroduction odes | 
+497 ading beac chess cigindion ooecmned racy tyas | about actual addition analysis antisymmetric axes being biaxial concerned condition conditions consider cross diagonal distribut
+498 method tothe untroduction | analytical cccccc cccccccc coincides comparison computed convergence decimal elements example five four given gives linear mesh 
+499 dimensions problems single variable | analytical contour convergence cross element elements example finite from function here linear lines mesh obtained plot presente
+500 eigenyalue foxy method spitial timedependent ujetm | spatial various
+501 dxdy involying quvds ustor xeys | involving
+502 acay ewes introdlction method susie | 
+503 amax atlat fang lette ouil reiter threedimensional | three
+math 503 \alpha = \begin{cases} 0, & \text{the forward difference scheme (conditionally stabl
+504 anin chon elemen finite method produc | alternatively analysis angle becomes boundary choice choose conditions consider defined diagonal differential domain eigenfuncti
+505 dimensions problems single variable | along also always analysis analytical boundary cccccccccc clear compared comparison conditions conduction contains convergence c
+506  | accuracy accurate analytical approximation assembled associated beginning boundary choose comparison conditionally conditions co
+507  | analyzed conduction crank difference elements example forward function heat integration linear mesh nicolson position problem sc
+508 lement troduction | along cccccc ccccccc comparison conduction crank difference element elements error exact example heat line mesh meshes nicolson 
+509 arte auvds clement dedy hein kins | 
+510 finete introduction method weston | about accuracy accurate actual allowed although analysis analytical applicable associated boundary clear compared computational 
+511 artis attra fielssn heey tier | analytical cccccccc comparison computed elements fixed frequencies membrane meshes natural rectangular sides solution table tria
+math 511 \begin{aligned}
+ \alpha=\tfrac12,\ \gamma=\tfrac12:\quad &\text{constant-average acc
+512 aalit artii ascudser asst atay faslm inrropuction pisst rvers thse tuely | analytical assume consider deflection density determine edges fixed four function homogeneous membrane rectangular sides slugs s
+513  | acceleration agreement analysis analytical average biaxial calculate calculated characteristics computational compute computed c
+514 introduction method | analytical comparison deflection initial membrane meshes obtained using various
+515 buty | 
+516 clement | 
+517 numbers | 
+518 inrroduction method oars | 
+519 asinh heme nonconyentional nscb sinh sinsex uplx wird | case nonconventional
+520 finite imex introduction method peet shane sinhqn sinqn ully | 
+521 bottom essenlially generation heat ieee insulated internal keene | essentially minipage
+522 bottom constant electric generation heat internal introduction method wilem | 
+523 btwhi insulated prescribed supply witm | 
+524 clement conyeetion gure insulated site tycos wins | 
+525 able imperm impermeable impermedable impormedble nyaaseatneasnaainasnnasnass pile sheet stream whole | 
+526 assum fixed impermeable structure wall | assuming
+527 computational flow rigid sector symmetry usea used wall | 
+528 computational domain onthe quadrant symmetry used | 
+529 boundary computational domain sector symmetry used | 
+530 amay introduction ones uber vaal | 
+531 besa clement exit fale focal ford inet liye miyni tiidy wava | 
+532 ally cach introduction method semidiserete uncondition | semidiscrete unconditionally
+533 jnternational ozisik | international start zisik
+8 246 tags 7 sections 60 problems 82 figures

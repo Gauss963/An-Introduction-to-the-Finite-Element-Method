@@ -2027,12 +2027,175 @@ Assuming $k = 1$ and $f_0 = 2$, determine the unknown nodal value of $u$ using t
 \origpage{515}%
 \problem{8.37} Consider the problem of the flow of groundwater beneath a coffer dam. Solve the problem using the velocity potential formulation. The geometry and boundary conditions are shown in Fig.~P8.37.
 
-\bookfig{P8.37}{}
+\begin{figure}[H]\centering\input{figures/fig-P8.37}\figcap{P8.37}{}\end{figure}
 
 \problem{8.38} Formulate the groundwater flow problem of the domain shown in Fig.~P8.38 for finite element analysis. The pump is located at $(x, y) = (787.5, 300)$ m.
 
-\bookfig{P8.38}{}
+\begin{figure}[H]\centering\input{figures/fig-P8.38}\figcap{P8.38}{}\end{figure}
 
 \problem{8.39} Repeat Problem 8.38 for the domain shown in Fig.~P8.39.
 
-\bookfig{P8.39}{}
+\begin{figure}[H]\centering\input{figures/fig-P8.39}\figcap{P8.39}{}\end{figure}
+% Source PDF 526
+\origpage{516}%
+\problem{8.40} Consider the steady confined flow through the foundation soil of a dam (see Fig.~P8.40). Assuming that the soil is isotropic ($k_x = k_y$), formulate the problem for finite element analysis (identify the specified primary and secondary variables and their contribution to the nodes). In particular, write the finite element equations at nodes 8 and 11. Write the finite element equations for the horizontal velocity component in 5th and 10th elements.
+
+\begin{figure}[H]\centering\input{figures/fig-P8.40}\figcap{P8.40}{}\end{figure}
+
+\problem{8.41} Formulate the problem of the flow about an elliptical cylinder using the (a) stream function and (b) velocity potential. The geometry and boundary conditions are shown in Fig.~P8.41.
+
+\begin{figure}[H]\centering\input{figures/fig-P8.41}\figcap{P8.41}{}\end{figure}
+% Source PDF 527
+\origpage{517}%
+\problem{8.42} Repeat Problem 8.41 for the domain shown in Fig.~P8.42.
+
+\begin{figure}[H]\centering\input{figures/fig-P8.42}\figcap{P8.42}{}\end{figure}
+
+\problem{8.43} The Prandtl theory of torsion of a cylindrical member leads to
+\[-\nabla^2 u = 2G\theta \quad \text{in } \Omega; \quad u = 0 \quad \text{on } \Gamma\]
+where $\Omega$ is the cross section of the cylindrical member being twisted, $\Gamma$ is the boundary of $\Omega$, $G$ is the shear modulus of the material of the member, $\theta$ is the angle of twist, and $u$ is the stress function. Solve the equation for the case in which $\Omega$ is a circular section (see Fig.~P8.43) using the mesh of linear triangular elements. Compare the finite element solution with the exact solution (valid for elliptical sections with axes $a$ and $b$):
+\[u = \frac{G\theta a^2 b^2}{a^2 + b^2} \left( 1 - \frac{x^2}{a^2} - \frac{y^2}{b^2} \right)\]
+Use $a = 1$, $b = 1$, and $f_0 = 2G\theta = 10$.
+
+\begin{figure}[H]\centering\input{figures/fig-P8.43}\figcap{P8.43}{}\end{figure}
+% Source PDF 528
+\origpage{518}%
+\problem{8.44} Repeat Problem 8.43 for an elliptical section member (see Fig.~P8.44). Use $a = 1$ and $b = 1.5$.
+
+\begin{figure}[H]\centering\input{figures/fig-P8.44}\figcap{P8.44}{}\end{figure}
+
+\problem{8.45} Repeat Problem 8.43 for the case in which $\Omega$ is an equilateral triangle (see Fig.~P8.45). The exact solution is given by
+\[u = -G\theta \left[ \frac{1}{2}(x^2 + y^2) - \frac{1}{2a}(x^3 - 3xy^2) - \frac{2}{27}a^2 \right]\]
+Take $a = 1$ and $f_0 = 2G\theta = 10$. Give the finite element equation for node 5.
+
+\begin{figure}[H]\centering\input{figures/fig-P8.45}\figcap{P8.45}{}\end{figure}
+
+\problem{8.46} Consider the torsion of a hollow square cross-sectional member. The stress function $\Psi$ is required to satisfy the Poisson equation in (8.5.60) and the following boundary conditions:
+\[\Psi = 0 \quad \text{on the outer boundary;} \quad \Psi = 2r^2 \quad \text{on the inner boundary}\]
+where $r$ is the ratio of the outside dimension to the inside dimension, $r = 6a/2a$. Formulate the problem for finite element analysis using the mesh shown in Fig.~P8.46.
+% Source PDF 529
+\origpage{519}%
+\begin{figure}[H]\centering\input{figures/fig-P8.46}\figcap{P8.46}{}\end{figure}
+
+\problem{8.47} Repeat Problem 8.46 with the mesh of linear triangles [join nodes 1 and 5, 2 and 6, and 5 and 8 in Fig.~P8.46(b)].
+
+\problem{8.48} The membrane shown in Fig.~P8.48 is subjected to uniformly distributed transverse load of intensity $f_0$ (in N/m\textsuperscript{2}). Write the condensed equations for the unknown displacements.
+
+\begin{figure}[H]\centering\input{figures/fig-P8.48}\figcap{P8.48}{}\end{figure}
+
+\problem{8.49} The circular membrane shown in Fig.~P8.49 is subjected to uniformly distributed transverse load of intensity $f_0$ (in N/m\textsuperscript{2}). Write the condensed equations for the unknown displacements.
+
+\begin{figure}[H]\centering\input{figures/fig-P8.49}\figcap{P8.49}{}\end{figure}
+% Source PDF 530
+\origpage{520}%
+\problem{8.50} Determine the critical time step for the transient analysis (with $\alpha \leq \frac{1}{2}$) of the problem
+\[\frac{\partial u}{\partial t} - \nabla^2 u = 1 \quad \text{in } \Omega; \quad u = 0 \quad \text{in } \Omega \quad \text{at } t = 0\]
+by determining the maximum eigenvalue of the problem
+\[-\nabla^2 u = \lambda u \quad \text{in } \Omega; \quad u = 0 \quad \text{on } \Gamma\]
+The domain is a square of unit length. Use (a) one triangular element in the octant, (b) four linear elements in the octanta, and (c) a $2 \times 2$ mesh of linear rectangular elements in a quadrant (see Fig.~P8.50). Determine the critical time step for the forward difference scheme. \emph{Answer:} (a) $\lambda = 24$, (b) $\lambda_{\max} = 305.549$.
+
+\begin{figure}[H]\centering\input{figures/fig-P8.50}\figcap{P8.50}{}\end{figure}
+
+\problem{8.51} Set up the condensed equations for the transient problem in Problem 8.50 for the $\alpha$-family of approximation. Use the mesh shown in Fig.~P8.50(b).
+
+\problem{8.52} Set up the condensed equations for the time-dependent analysis of the circular membrane in Problem 8.49.
+
+\problem{8.53} Determine the fundamental natural frequency of the rectangular membrane in Problem 8.48.
+
+\problem{8.54} Determine the critical time step based on the forward difference scheme for the time-dependent analysis of the circular membrane in Problem 8.49.
+
+\problem{8.55} (\emph{Central difference method}) Consider the following matrix differential equation in time:
+\[[M]\{\ddot{U}\} + [C]\{\dot{U}\} + [K]\{U\} = \{F\}\]
+where the superposed dot indicates differentiation with respect to time. Assume
+\[\{\ddot{U}\}_n = \frac{1}{(\Delta t)^2} (\{U\}_{n-1} - 2\{U\}_n + \{U\}_{n+1}), \quad \{\dot{U}\}_n = \frac{1}{2(\Delta t)} (\{U\}_{n+1} - \{U\}_{n-1})\]
+% Source PDF 531
+\origpage{521}%
+and derive the algebraic equations for the solution of $\{U\}_{n+1}$ in the form
+\[[A]\{U\}_{n+1} = \{F\}_n - [B]\{U\}_n - [D]\{U\}_{n-1}\]
+Define $[A]$, $[B]$, and $[D]$ in terms of $[M]$, $[C]$, and $[K]$.
+
+\problem{8.56} Consider the first-order differential equation in time
+\[a \frac{\dd u}{\dd t} + bu = f\]
+Using linear approximation, $u(t) = u_1\psi_1(t) + u_2\psi_2(t)$, $\psi_1 = 1 - t/\Delta t$, and $\psi_2 = t/\Delta t$, derive the associated algebraic equation and compare with that obtained using the $\alpha$-family of approximation.
+
+\problem{8.57} \emph{(Space-time element)} Consider the differential equation
+\[c \frac{\partial u}{\partial t} - \frac{\partial}{\partial x} \left( a \frac{\partial u}{\partial x} \right) = f \quad \text{for } 0 < x < L, \quad 0 \leq t \leq T\]
+with
+\[u(0, t) = u(L, t) = 0 \quad \text{for } 0 \leq t \leq T, \quad u(x, 0) = u_0(x) \quad \text{for } 0 < x < L\]
+where $c = c(x)$, $a = a(x)$, $f = f(x, t)$, and $u_0$ are given functions. Consider the rectangular domain defined by
+\[\Omega = \{(x, t) : 0 < x < L, \quad 0 \leq t \leq T\}\]
+A finite element discretization of $\Omega$ by rectangles is a time-space rectangular element (with $y$ replaced by $t$). Give a finite element formulation of the equation over a time-space element, and discuss the \emph{mathematical/practical} limitations of such a formulation. Compute the element matrices for a linear element.
+
+\problem{8.58} \emph{(Space-time finite element)} Consider the time-dependent problem
+\[\frac{\partial^2 u}{\partial x^2} = c \frac{\partial u}{\partial t}, \quad \text{for } 0 < x < 1, \quad t > 0\]
+\[u(0, t) = 0, \quad \frac{\partial u}{\partial x}(1, t) = 1, \quad u(x, 0) = x\]
+Use linear rectangular elements in the $(x, t)$-plane to model the problem. Note that the finite element model is given by $[K^e]\{u^e\} = \{Q^e\}$, where
+\[K_{ij}^e = \int_0^{\Delta t} \int_{x_a}^{x_b} \left( \frac{\partial \psi_i^e}{\partial x} \frac{\partial \psi_j^e}{\partial x} + c \psi_i^e \frac{\partial \psi_j^e}{\partial t} \right) \dd x \dd t\]
+\[Q_1^e = \left( - \int_0^{\Delta t} \frac{\partial u}{\partial x} \dd t \right) \Big|_{x=x_a}, \quad Q_2^e = \left( \int_0^{\Delta t} \frac{\partial u}{\partial x} \dd t \right) \Big|_{x=x_b}\]
+\problem{8.59} The collocation time approximation methods are defined by the following relations:
+\[\{\ddot u\}_{n+\alpha} = (1 - \alpha)\{\ddot u\}_n + \alpha\{\ddot u\}_{n+1}\]
+\[\{\dot u\}_{n+\alpha} = \{\dot u\}_n + \alpha \Delta t [(1 - \gamma)\{\ddot u\}_n + \gamma\{\ddot u\}_{n+\alpha}]\]
+\[\{u\}_{n+\alpha} = \{u\}_n + \alpha \Delta t \{\dot u\}_n + \frac{\alpha(\Delta t)^2}{2} [(1 - 2\beta)\{\ddot u\}_n + 2\beta\{\ddot u\}_{n+\alpha}]\]
+% Source PDF 532
+\origpage{522}%
+The collocation scheme contains two of the well-known schemes: $\alpha = 1$ gives the Newmark's scheme; and $\beta = \frac{1}{6}$ and $\gamma = \frac{1}{2}$ gives the Wilson scheme. The collocation scheme is unconditionally stable, second-order accurate for the following values of the parameters:
+\[\alpha \geq 1, \quad \gamma = \frac{1}{2}, \quad \frac{\alpha}{2(1+\alpha)} \geq \beta \geq \frac{2\alpha^2 - 1}{4(2\alpha^3 - 1)}\]
+Formulate the algebraic equations associated with the matrix differential equation
+\[[M]\{\ddot{u}\} + [C]\{\dot{u}\} + [K]\{u\} = \{F\}\]
+using the collocation scheme.
+
+\problem{8.60} Consider the following pair of coupled partial differential equations:
+\[-\frac{\partial}{\partial x} \left( a \frac{\partial u}{\partial x} \right) - \frac{\partial}{\partial y} \left[ b \left( \frac{\partial u}{\partial y} + \frac{\partial v}{\partial x} \right) \right] + \frac{\partial u}{\partial t} - f_x = 0 \tag{i}\]
+\[-\frac{\partial}{\partial x} \left[ b \left( \frac{\partial u}{\partial y} + \frac{\partial v}{\partial x} \right) \right] - \frac{\partial}{\partial y} \left( c \frac{\partial v}{\partial y} \right) + \frac{\partial v}{\partial t} - f_y = 0 \tag{ii}\]
+where $u$ and $v$ are the dependent variables (unknown functions), $a$, $b$, and $c$ are known functions of $x$ and $y$, and $f_x$ and $f_y$ are known functions of position $(x, y)$ and time $t$.
+
+(a) Use the three-step procedure on each equation with a different weight function for each equation (say, $w_1$ and $w_2$) to develop the (semidiscrete) weak form.
+
+(b) Assume finite element approximation of $(u, v)$ in the following form
+\[u(x, y) = \sum_{j=1}^n \psi_j(x, y) U_j(t), \quad v(x, y) = \sum_{j=1}^n \psi_j(x, y) V_j(t) \tag{iii}\]
+and develop the (semidiscrete) finite element model in the form
+\[\begin{aligned}
+0 &= \sum_{j=1}^n M_{ij}^{11} \dot{U}_j + \sum_{j=1}^n K_{ij}^{11} U_j + \sum_{j=1}^n K_{ij}^{12} V_j - F_i^1 \\
+0 &= \sum_{j=1}^n M_{ij}^{22} \dot{V}_j + \sum_{j=1}^n K_{ij}^{21} U_j + \sum_{j=1}^n K_{ij}^{22} V_j - F_i^2
+\end{aligned}\tag{iv}\]
+You must define the algebraic form of the element coefficients $K_{ij}^{11}$, $K_{ij}^{12}$, $F_i^1$ etc.
+
+(c) Give the fully discretized finite element model of the model (in the standard form; you are not required to derive it).
+
+\clearpage\backsection{References for Additional Reading}
+\begin{enumerate}
+\item Eskinazi, S., \emph{Principles of Fluid Mechanics}. Allyn and Bacon, Boston, MA, 1962.
+
+\item Holman, J. P., \emph{Heat Transfer}, 6th ed., McGraw-Hill, New York, 1986.
+
+\item Kohler, W. and Pittr, J., “Calculation of Transient Temperature Fields with Finite Elements in Space and Time Dimensions,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{8}, 625--631, 1974.
+
+\item Kreyszig, E., \emph{Advanced Engineering Mathematics}, 6th ed., John Wiley, New York, 1988.
+
+\item Mikhlin, S. G., \emph{Variational Methods in Mathematical Physics}, (translated from the Russian by T. Boddington), Pergamon Press, Oxford, UK, 1964.
+\end{enumerate}
+% Source PDF 533
+\origpage{523}%
+\begin{enumerate}[start=6]
+\item Mikhlin, S. G., \emph{The Numerical Performance of Variational Methods}, (translated from the Russian by R. S. Anderssen), Wolters-Noordhoff, The Netherlands, 1971.
+
+\item Oden, J. T. and Reddy, J. N., \emph{Variational Methods in Theoretical Mechanics}, 2nd ed., Springer-Verlag, Berlin, 1983.
+
+\item Özisik, M. N., \emph{Heat Transfer A Basic Approach}, McGraw-Hill, New York, 1985.
+
+\item Reddy, J. N., \emph{Applied Functional Analysis and Variational Methods in Engineering}, McGraw-Hill, New York, 1986; reprinted by Krieger, Melbourne, FL, 1991.
+
+\item Reddy, J. N., \emph{Energy Principles and Variational Methods in Applied Mechanics}, 2nd ed., John Wiley, New York, 2002.
+
+\item Reddy, J. N. and Rasmussen, M. L., \emph{Advanced Engineering Analysis}, John Wiley, New York, 1982; reprinted by Krieger, Melbourne, FL, 1990.
+
+\item Rektorys, K., \emph{Variational Methods in Mathematics, Science and Engineering}, D. Reidel Publishing Co., Boston, MA, 1980.
+
+\item Schlichting, H., \emph{Boundary-Layer Theory} (translated by J. Kestin), 7th ed., McGraw-Hill, New York, 1979.
+
+\item Sobey, R. J., “Hermitian Space-Time Finite Elements for Estuarine Mass Transport,” \emph{International Journal for Numerical Methods in Fluids}, \textbf{2}, 277--297, 1982.
+
+\item Timoshenko, S. P. and Goodier, J. N., \emph{Theory of Elasticity}, 3rd ed., McGraw-Hill, New York, 1970.
+
+\item Ugural, A. C. and Fenster, S. K., \emph{Advanced Strength and Applied Elasticity}, 4th ed., Prentice Hall, Upper Saddle River, NJ, 2003.
+\end{enumerate}

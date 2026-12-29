@@ -322,3 +322,20 @@ problems(521,522)
 duo(521,24,25)
 problems(523,524)
 problems(525,525)
+problems(526,528)
+edit(530,(r'\lambda_{max}',r'\lambda_{\max}'))
+edit(531,(r'\textbf{8.57 (Space-time element)}',r'\problem{8.57} \emph{(Space-time element)}'),(r'\textbf{8.58 (Space-time finite element)}',r'\problem{8.58} \emph{(Space-time finite element)}'),(r'^\epsilon','^e'),(r'x_\alpha','x_a'),('x=x_0','x=x_a'))
+line(2195,lambda s:s.replace(r'\{i\}',r'\{\ddot u\}'))
+line(2196,lambda s:s.replace(r'\{i\}',r'\{\dot u\}',2).replace(r'\{i\}',r'\{\ddot u\}'))
+line(2197,lambda s:s.replace(r'\{i\}',r'\{\dot u\}',1).replace(r'\{i\}',r'\{\ddot u\}'))
+edit(532,(r'\gamma = \frac{1}{3}',r'\gamma = \frac{1}{2}'),(r'[\ddot{u}]',r'\{\ddot{u}\}'),(r'[\dot{u}]',r'\{\dot{u}\}'),('[u]',r'\{u\}'),('625-631','625--631'))
+block(2216,2217,r'''\[\begin{aligned}
+0 &= \sum_{j=1}^n M_{ij}^{11} \dot{U}_j + \sum_{j=1}^n K_{ij}^{11} U_j + \sum_{j=1}^n K_{ij}^{12} V_j - F_i^1 \\
+0 &= \sum_{j=1}^n M_{ij}^{22} \dot{V}_j + \sum_{j=1}^n K_{ij}^{21} U_j + \sum_{j=1}^n K_{ij}^{22} V_j - F_i^2
+\end{aligned}\tag{iv}\]''')
+page(532,lambda s:re.sub(r'\\quad \((i{1,3})\)\\\]',r'\\tag{\1}\\]',s))
+edit(533,(r'\begin{enumerate}',r'\begin{enumerate}[start=6]'))
+problems(529,532)
+edit(532,(r'\backsection{References',r'\clearpage\backsection{References'))
+for i in range(525,531):
+ page(i,lambda s:re.sub(r'\\bookfig\{(P8\.\d+)\}\{\}',r'\\begin{figure}[H]\\centering\\input{figures/fig-\1}\\figcap{\1}{}\\end{figure}',s))

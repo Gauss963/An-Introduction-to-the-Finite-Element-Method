@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small]
+\draw[guide] (0,0) circle (3.62) (-3.62,0)--(0,0)--(0,-3.62);
+\draw[profile,fill=Light] (0,0)--(3.62,0) arc (0:45:3.62)--cycle;
+\draw[axis] (0,0)--(4.62,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,4.41) node[left]{$y$};
+\draw[axis] (0,0)--(195:3.62) node[midway,below]{$a$};
+\draw[mesh] (45:1.81)--(1.81,0)--(22.5:3.62)--(45:1.81)
+ (3.62,0)--(22.5:3.62)--(45:3.62);
+\foreach \p/\q/\i in {(0,0)/below right/1,(1.81,0)/below/2,(3.62,0)/below right/3,(45:1.81)/above left/4,(22.5:3.62)/right/5,(45:3.62)/above right/6}
+\node[dot,label=\q:\i] at \p{};
+\foreach \x/\y/\i in {1.12/.48/1,2.96/.46/2,2.08/.89/3,2.46/1.79/4}
+\node[member] at (\x,\y){\i};
+\foreach \x/\y in {.51/.17,2.38/.17,1.91/.28,1.88/1.53}\node[font=\scriptsize] at (\x,\y){1};
+\node[align=left,anchor=north west] at (3.57,4.17){By symmetry, any sector can be\\used as the computational domain\\[3pt]$a=1,\ 2G\theta=10$};
+\end{tikzpicture}
