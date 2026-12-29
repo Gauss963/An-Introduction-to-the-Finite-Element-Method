@@ -94,3 +94,47 @@ $\alpha=0^\circ$ & $\alpha=15^\circ$ & $\alpha=30^\circ$ & $\alpha=45^\circ$\\\m
 \end{tabular}\par\medskip
 \input{figures/fig-9.3.3-skew}
 \end{center}''')
+block(498,501,'')
+edit(567,('Eqs.(','Eqs. ('))
+block(505,509,r'''\[\begin{aligned}
+\frac{\partial\psi_1}{\partial x}&=-\frac{\beta_2+\beta_3}{2A}=\frac{\beta_1}{2A},&
+\frac{\partial\psi_1}{\partial y}&=-\frac{\gamma_2+\gamma_3}{2A}=\frac{\gamma_1}{2A}\\
+\frac{\partial\psi_2}{\partial x}&=\frac{\beta_2}{2A},&
+\frac{\partial\psi_2}{\partial y}&=\frac{\gamma_2}{2A}\\
+\frac{\partial\psi_3}{\partial x}&=\frac{\beta_3}{2A},&
+\frac{\partial\psi_3}{\partial y}&=\frac{\gamma_3}{2A}
+\end{aligned}\tag{9.3.31}\]''')
+line(517,fracmat(r'''\[\begin{Bmatrix} \frac{\partial\psi_i}{\partial x} \\ \frac{\partial\psi_i}{\partial y} \end{Bmatrix}
+=[J]^{-1}\begin{Bmatrix} \frac{\partial\psi_i}{\partial L_1} \\ \frac{\partial\psi_i}{\partial L_2} \end{Bmatrix},\quad
+[J]=\begin{bmatrix} \frac{\partial x}{\partial L_1}&\frac{\partial y}{\partial L_1} \\ \frac{\partial x}{\partial L_2}&\frac{\partial y}{\partial L_2} \end{bmatrix}'''))
+def tri(n):return r'\input{figures/fig-9.3.2-tri%d}'%n
+block(529,531,r'''\begin{table}[htbp]
+\centering\tabcap{9.3.2}{Quadrature points and weights for triangular elements.}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.42}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcccccc@{}}
+\toprule
+& &\multicolumn{4}{c}{\shortstack{Integration points\\and weights}}&&\\
+\cmidrule(lr){3-6}
+\shortstack[l]{Number of\\integration\\points}&\shortstack[l]{Degree of\\polynomial and\\order of the\\residual}&$L_1$&$L_2$&$L_3$&$W$&Nodes&\shortstack{Geometric\\locations}\\
+\midrule
+1 & $1;\ O(h^2)$ & $\frac13$ & $\frac13$ & $\frac13$ & $1$ & $a$ & \input{figures/fig-9.3.2-tri1}\\
+\addlinespace
+3 & $2;\ O(h^3)$ & $\begin{matrix}\frac12\\\frac12\\0\end{matrix}$ & $\begin{matrix}0\\\frac12\\\frac12\end{matrix}$ & $\begin{matrix}\frac12\\0\\\frac12\end{matrix}$ & $\begin{matrix}\frac13\\\frac13\\\frac13\end{matrix}$ & $\begin{matrix}a\\b\\c\end{matrix}$ & \input{figures/fig-9.3.2-tri3}\\
+\addlinespace
+4 & $3;\ O(h^4)$ & $\begin{matrix}\frac13\\0.6\\0.2\\0.2\end{matrix}$ & $\begin{matrix}\frac13\\0.2\\0.6\\0.2\end{matrix}$ & $\begin{matrix}\frac13\\0.2\\0.2\\0.6\end{matrix}$ & $\begin{matrix}-\frac{27}{48}\\\frac{25}{48}\\\frac{25}{48}\\\frac{25}{48}\end{matrix}$ & $\begin{matrix}a\\b\\c\\d\end{matrix}$ & \input{figures/fig-9.3.2-tri4}\\
+\addlinespace
+7 & $5;\ O(h^6)$ &
+$\begin{matrix}\frac13\\\alpha_1^\dagger\\\beta_1\\\beta_1\\\alpha_2\\\beta_2\\\beta_2\end{matrix}$ &
+$\begin{matrix}\frac13\\\beta_1\\\alpha_1\\\beta_1\\\beta_2\\\alpha_2\\\beta_2\end{matrix}$ &
+$\begin{matrix}\frac13\\\beta_1\\\beta_1\\\alpha_1\\\beta_2\\\beta_2\\\alpha_2\end{matrix}$ &
+$\begin{matrix}0.225\\{}\\W_2\\{}\\{}\\W_3\\{}\end{matrix}$ &
+$\begin{matrix}a\\b\\c\\d\\e\\f\\g\end{matrix}$ & \input{figures/fig-9.3.2-tri7}\\
+\bottomrule
+\end{tabular*}\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+$^\dagger$ $\alpha_1=0.797\,426\,985\,353,\ \beta_1=0.101\,286\,507\,323,\ \alpha_2=0.059\,715\,871\,789,\ \beta_2=0.470\,142\,064\,105$,\\
+$W_2=0.125\,939\,180\,544,\qquad W_3=0.132\,394\,152\,788$.
+\end{minipage}
+\end{table}''')
+for n in (541,542):line(n,fracmat)
+edit(570,(r'\begin{aligned}&-',r'\begin{aligned} &-'),(r'\frac{1 \cdot 4 \times 38 \cdot 1}{2 \cdot 361 \cdot 3}',r'\frac12\frac{4\times38}{361}\frac13'))

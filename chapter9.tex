@@ -477,3 +477,139 @@ $\alpha=0^\circ$ & $\alpha=15^\circ$ & $\alpha=30^\circ$ & $\alpha=45^\circ$\\\m
 \end{tabular}\par\medskip
 \input{figures/fig-9.3.3-skew}
 \end{center}
+% Source PDF 566
+\origpage{557}%
+\subsection{Integration over a Master Triangular Element}
+
+In the preceding section we discussed numerical integration on quadrilateral elements that can be used to represent very general geometries as well as field variables in a variety of problems. Here we discuss numerical integration on triangular elements. Since quadrilateral elements can be geometrically distorted, it is possible to distort a quadrilateral element to obtain a required triangular element by moving the position of the corner nodes to one of the neighboring nodes. In actual computation, this is achieved by assigning the same global node number to two corner nodes of the quadrilateral element. Thus, master triangular elements can be obtained in a natural way from associated master rectangular elements. Here we discuss the transformations from an arbitrary triangular element to an arbitrary triangular element.
+
+We choose the unit right isosceles triangle [see Fig.~9.3.6(a)] as the master element. An arbitrary triangular element $\Omega_e$ can be generated from the master triangular element $\hat{\Omega}_T$ by transformation of the form (9.3.1). The coordinate lines $\xi = 0$ and $\eta = 0$ in $\hat{\Omega}_T$ correspond to the skew curvilinear coordinate lines 1--3 and 1--2 in $\Omega_e$. For the three-node triangular element, the transformation (9.3.1) is taken to be
+\[x = \sum_{i=1}^3 x_i \hat{\psi}_i(\xi, \eta), \quad y = \sum_{i=1}^3 y_i \hat{\psi}_i(\xi, \eta)\tag{9.3.26}\]
+where $\hat{\psi}_i(\xi, \eta)$ are the interpolation functions of the master three-node triangular element [see Fig.~9.3.6(b)],
+\[\hat{\psi}_1 = 1 - \xi - \eta, \quad \hat{\psi}_2 = \xi, \quad \hat{\psi}_3 = \eta\tag{9.3.27}\]
+The inverse transformation from element $\Omega_e$ to $\hat{\Omega}_T$ is given by inverting Eqs. (9.3.26):
+\[\begin{aligned} \xi &= \frac{1}{2A} [(x - x_1)(y_3 - y_1) - (y - y_1)(x_3 - x_1)] \\ \eta &= \frac{1}{2A} [(x - x_1)(y_1 - y_2) + (y - y_1)(x_2 - x_1)] \end{aligned}\tag{9.3.28}\]
+where $A$ is the area of $\Omega_e$.
+
+With the help of (9.3.28), we can show that the interpolation functions in (8.2.25b) are equivalent to the $\hat{\psi}_i$ in Eqs. (9.3.27). Moreover, the area coordinates $L_i$ in (9.2.9) are also equivalent to $\hat{\psi}_i$. The interpolation functions for the linear and higher-order triangular elements can be obtained from the area coordinates, as described in Section~9.2.
+
+The Jacobian matrix for the linear triangular element is given by
+\[[J]^{-1} = \begin{bmatrix} x_2 - x_1 & y_2 - y_1 \\ x_3 - x_1 & y_3 - y_1 \end{bmatrix} = \begin{bmatrix} \gamma_3 & -\beta_3 \\ -\gamma_2 & \beta_2 \end{bmatrix}\tag{9.3.29}\]
+where $\beta_i$ and $\gamma_i$ are the constants defined in (8.2.24b). The inverse of the Jacobian matrix is given by
+\[[J]^{-1} = \frac{1}{J} \begin{bmatrix} \beta_2 & \beta_3 \\ \gamma_2 & \gamma_3 \end{bmatrix}, \quad J = \beta_2 \gamma_3 - \gamma_2 \beta_3 = 2A\tag{9.3.30}\]
+% Source PDF 567
+\origpage{558}%
+
+\bookfig{9.3.6}{Triangular master finite element and its transformations: (a) general transformation; and (b) linear transformation of a master element to a triangular element.}
+
+The relations in (9.3.9) for isoparametric formulation with linear triangular elements have the explicit form,
+\[\begin{aligned}
+\frac{\partial\psi_1}{\partial x}&=-\frac{\beta_2+\beta_3}{2A}=\frac{\beta_1}{2A},&
+\frac{\partial\psi_1}{\partial y}&=-\frac{\gamma_2+\gamma_3}{2A}=\frac{\gamma_1}{2A}\\
+\frac{\partial\psi_2}{\partial x}&=\frac{\beta_2}{2A},&
+\frac{\partial\psi_2}{\partial y}&=\frac{\gamma_2}{2A}\\
+\frac{\partial\psi_3}{\partial x}&=\frac{\beta_3}{2A},&
+\frac{\partial\psi_3}{\partial y}&=\frac{\gamma_3}{2A}
+\end{aligned}\tag{9.3.31}\]
+In a general case, the derivatives of $\psi_i$ with respect to the global coordinates can be computed from Eqs. (9.3.9), which take the form
+\[\begin{aligned}
+ \frac{\partial \psi_i}{\partial x} &= \frac{\partial \psi_i}{\partial L_1} \frac{\partial L_1}{\partial x} + \frac{\partial \psi_i}{\partial L_2} \frac{\partial L_2}{\partial x} \\
+ \frac{\partial \psi_i}{\partial y} &= \frac{\partial \psi_i}{\partial L_1} \frac{\partial L_1}{\partial y} + \frac{\partial \psi_i}{\partial L_2} \frac{\partial L_2}{\partial y}
+ \end{aligned}
+ \tag{9.3.32a}\]
+or
+\[\begin{Bmatrix} \dfrac{\partial\psi_i}{\partial x} \\[7pt] \dfrac{\partial\psi_i}{\partial y} \end{Bmatrix}
+=[J]^{-1}\begin{Bmatrix} \dfrac{\partial\psi_i}{\partial L_1} \\[7pt] \dfrac{\partial\psi_i}{\partial L_2} \end{Bmatrix},\quad
+[J]=\begin{bmatrix} \dfrac{\partial x}{\partial L_1}&\dfrac{\partial y}{\partial L_1} \\[7pt] \dfrac{\partial x}{\partial L_2}&\dfrac{\partial y}{\partial L_2} \end{bmatrix}
+ \tag{9.3.32b}\]
+% Source PDF 568
+\origpage{559}%
+Note that only $L_1$ and $L_2$ are treated as linearly independent coordinates, because $L_3 = 1 - L_1 - L_2$.
+
+After transformation, integrals on $\hat{\Omega}_T$ have the form
+\[\int_{\hat{\Omega}_T} G(\xi, \eta) \dd \xi \dd \eta = \int_{\hat{\Omega}_T} \hat{G}(L_1, L_2, L_3) \dd L_1 \dd L_2\tag{9.3.33}\]
+which can be approximated by the quadrature formula
+\[\int_{\hat{\Omega}_T} \hat{G}(L_1, L_2, L_3) \dd L_1 \dd L_2 \approx \frac{1}{2} \sum_{i=1}^N W_i \hat{G}(S_i)\tag{9.3.34}\]
+where $W_i$ and $S_i$ denote the weights and integration points of the quadrature rule. Table~9.3.2 contains the location of integration points and weights for one-, three-, and seven-point quadrature rules over triangular elements. For evaluation of integrals whose integrands are polynomials of degree higher than five (in any of the area coordinates), the reader should consult books on numerical integration [e.g., see Froberg (1969) and Carnahan, et al. (1969)].
+
+\begin{table}[htbp]
+\centering\tabcap{9.3.2}{Quadrature points and weights for triangular elements.}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.42}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcccccc@{}}
+\toprule
+& &\multicolumn{4}{c}{\shortstack{Integration points\\and weights}}&&\\
+\cmidrule(lr){3-6}
+\shortstack[l]{Number of\\integration\\points}&\shortstack[l]{Degree of\\polynomial and\\order of the\\residual}&$L_1$&$L_2$&$L_3$&$W$&Nodes&\shortstack{Geometric\\locations}\\
+\midrule
+1 & $1;\ O(h^2)$ & $\frac13$ & $\frac13$ & $\frac13$ & $1$ & $a$ & \input{figures/fig-9.3.2-tri1}\\
+\addlinespace
+3 & $2;\ O(h^3)$ & $\begin{matrix}\frac12\\\frac12\\0\end{matrix}$ & $\begin{matrix}0\\\frac12\\\frac12\end{matrix}$ & $\begin{matrix}\frac12\\0\\\frac12\end{matrix}$ & $\begin{matrix}\frac13\\\frac13\\\frac13\end{matrix}$ & $\begin{matrix}a\\b\\c\end{matrix}$ & \input{figures/fig-9.3.2-tri3}\\
+\addlinespace
+4 & $3;\ O(h^4)$ & $\begin{matrix}\frac13\\0.6\\0.2\\0.2\end{matrix}$ & $\begin{matrix}\frac13\\0.2\\0.6\\0.2\end{matrix}$ & $\begin{matrix}\frac13\\0.2\\0.2\\0.6\end{matrix}$ & $\begin{matrix}-\frac{27}{48}\\\frac{25}{48}\\\frac{25}{48}\\\frac{25}{48}\end{matrix}$ & $\begin{matrix}a\\b\\c\\d\end{matrix}$ & \input{figures/fig-9.3.2-tri4}\\
+\addlinespace
+7 & $5;\ O(h^6)$ &
+$\begin{matrix}\frac13\\\alpha_1^\dagger\\\beta_1\\\beta_1\\\alpha_2\\\beta_2\\\beta_2\end{matrix}$ &
+$\begin{matrix}\frac13\\\beta_1\\\alpha_1\\\beta_1\\\beta_2\\\alpha_2\\\beta_2\end{matrix}$ &
+$\begin{matrix}\frac13\\\beta_1\\\beta_1\\\alpha_1\\\beta_2\\\beta_2\\\alpha_2\end{matrix}$ &
+$\begin{matrix}0.225\\{}\\W_2\\{}\\{}\\W_3\\{}\end{matrix}$ &
+$\begin{matrix}a\\b\\c\\d\\e\\f\\g\end{matrix}$ & \input{figures/fig-9.3.2-tri7}\\
+\bottomrule
+\end{tabular*}\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+$^\dagger$ $\alpha_1=0.797\,426\,985\,353,\ \beta_1=0.101\,286\,507\,323,\ \alpha_2=0.059\,715\,871\,789,\ \beta_2=0.470\,142\,064\,105$,\\
+$W_2=0.125\,939\,180\,544,\qquad W_3=0.132\,394\,152\,788$.
+\end{minipage}
+\end{table}
+% Source PDF 569
+\origpage{560}%
+\examplehead{9.3.4}{}
+Consider the quadratic triangular element shown in Fig.~9.3.7. We wish to calculate $\partial \psi_1 / \partial x$, $\partial \psi_1 / \partial y$, $\partial \psi_4 / \partial x$, and $\partial \psi_4 / \partial y$ at the point $(x, y) = (2, 4)$ and evaluate the integral of the product $(\partial \psi_1 / \partial x)(\partial \psi_4 / \partial x)$.
+
+Since the element has straight edges, its geometry is defined by the interpolation functions of the corner nodes (i.e., subparametric formulation can be used). Note that if the element is curvilinear, we cannot use three corner nodes only to describe the geometry exactly (hence, the isoparametric formulation must be used). For the element at hand, we have
+\[\begin{aligned} x &= \sum_{i=1}^3 x_i L_i = 7L_2 + 2L_3 = 2 - 2L_1 + 5L_2 \\ y &= \sum_{i=1}^3 y_i L_i = 2L_2 + 6L_3 = 6 - 6L_1 - 4L_2 \end{aligned}\tag{9.3.35a}\]
+\[[J] = \begin{bmatrix} -2 & -6 \\ 5 & -4 \end{bmatrix}, \quad [J]^{-1} = \frac{1}{38} \begin{bmatrix} -4 & 6 \\ -5 & -2 \end{bmatrix}\]
+\[\begin{Bmatrix} \dfrac{\partial \psi_1}{\partial x} \\[7pt] \dfrac{\partial \psi_1}{\partial y} \end{Bmatrix} = \dfrac{1}{38} \begin{bmatrix} -4 & 6 \\[7pt] -5 & -2 \end{bmatrix} \begin{Bmatrix} \dfrac{\partial \psi_1}{\partial L_1} \\[7pt] \dfrac{\partial \psi_1}{\partial L_2} \end{Bmatrix} = \begin{Bmatrix} -\dfrac{4(4L_1 - 1)}{38} \\[7pt] -\dfrac{5(4L_1 - 1)}{38} \end{Bmatrix}\tag{9.3.35b}\]
+\[\begin{Bmatrix} \dfrac{\partial \psi_4}{\partial x} \\[7pt] \dfrac{\partial \psi_4}{\partial y} \end{Bmatrix} = \dfrac{1}{38} \begin{bmatrix} -4 & 6 \\[7pt] -5 & -2 \end{bmatrix} \begin{Bmatrix} \dfrac{\partial \psi_4}{\partial L_1} \\[7pt] \dfrac{\partial \psi_4}{\partial L_2} \end{Bmatrix} = \dfrac{1}{38} \begin{Bmatrix} -16L_2 + 24L_1 \\[7pt] -20L_2 - 8L_1 \end{Bmatrix}\]
+where $\psi_1 = L_1(2L_1 - 1)$ and $\psi_4 = 4L_1L_2$ [see Eq. (9.2.16) and Fig.~9.2.4(b)], so that
+\[\frac{\partial \psi_1}{\partial L_1} = L_1 - 1, \quad \frac{\partial \psi_1}{\partial L_2} = 0, \quad \frac{\partial \psi_4}{\partial L_1} = 4L_2, \quad \frac{\partial \psi_4}{\partial L_2} = 4L_1\]
+\bookfig{9.3.7}{A quadratic triangular element in the global $(x, y)$ and local coordinate systems (Example 9.3.4).}
+% Source PDF 570
+\origpage{561}%
+For the point $(2, 4)$, the area coordinates can be calculated from Eqs. (9.3.35a):
+\[2 = 7L_2 + 2L_3, \quad 4 = 2L_2 + 6L_3\]
+Once $L_2$ and $L_3$ are computed from the above relations, $L_1$ is found from the relation $L_1 = 1 - L_2 - L_3$. We have
+\[L_1 = \frac{5}{19}, \quad L_2 = \frac{2}{19}, \quad L_3 = \frac{12}{19}\]
+Evaluating $\partial\psi_4/\partial x$ and $\partial\psi_4/\partial y$ at the point $(2, 4)$, we obtain
+\[\begin{aligned}\frac{\partial\psi_1}{\partial x} &= -\frac{2}{19}\left(\frac{20}{19} - 1\right) = -\frac{2}{361} \\ \frac{\partial\psi_1}{\partial y} &= -\frac{5}{38}\left(4 \times \frac{5}{19} - 1\right) = -\frac{5}{722} \\ \frac{\partial\psi_4}{\partial x} &= -\frac{16}{(19)^2} + \frac{60}{(19)^2} = \frac{44}{361} \\ \frac{\partial\psi_4}{\partial y} &= -\frac{20}{(19)^2} - \frac{20}{(19)^2} = -\frac{40}{361}\end{aligned}\tag{9.3.36}\]
+The integral of $(\partial\psi_1/\partial x)(\partial\psi_4/\partial x)$ over the quadratic element is ($J = 38$)
+\[\int_{\Omega_T} \frac{\partial\psi_1}{\partial x} \frac{\partial\psi_4}{\partial x} \dd x \dd y = -\frac{4J}{361} \int_0^1 \int_0^{1-L_2} (4L_1 - 1)(6L_1 - 4L_2)\dd L_1 \dd L_2\]
+Since the integrand is quadratic in $L_1$ and bilinear in $L_1$ and $L_2$, we use the three-point quadrature (see Table~9.3.2) to evaluate the integral exactly [see Eq. (9.3.34)]:
+\[\begin{aligned} &-\frac{4J}{361} \int_0^1 \int_0^{1-L_2} (4L_1 - 1)(6L_1 - 4L_2)\dd L_1 \dd L_2 \\ &= -\frac12\frac{4\times38}{361}\frac13 \left[ \left(\frac{4}{2} - 1\right) \left(\frac{6}{2} - 0\right) + \left(\frac{4}{2} - 1\right) \left(\frac{6}{2} - \frac{4}{2}\right) + (0 - 1) \left(0 - \frac{4}{2}\right) \right] \\ &= -\frac{8}{19}\end{aligned}\tag{9.3.37}\]
+The result can be verified using the exact integration formula in (9.2.18b):
+\[\int_{\Omega_T} \frac{\partial\psi_1}{\partial x} \frac{\partial\psi_4}{\partial x} \dd x \dd y = \frac{4}{361} \left[ 6 \times \frac{1}{3!} - 4 \times \frac{1}{3!} - 24 \times \frac{2!}{4!} + 16 \times \frac{1}{4!} \right] 2A = -\frac{8}{19}\]
+The area $A$ of the triangle is equal to 19, and therefore we obtain the same result as above.
+
+\section{Modeling Considerations}
+
+\subsection{Preliminary Comments}
+
+Numerical simulation of a physical processes requires (a) a mathematical model that describes the process and (b) a numerical method to analyze the mathematical model. In
+% Source PDF 571
+\origpage{562}%
+the development of a mathematical model we often make a set of assumptions about the process (e.g., constitutive behavior, loads, and boundary conditions) to derive the mathematical relationships governing the system. The mathematical model, which is often in the form of differential equations, is used to gain an understanding of how the corresponding process works. If the relationships are simple, it is possible to obtain \emph{exact} information on the quantities of interest. This is known as the \emph{analytic} solution. However, most practical problems are too complicated to allow analytical solutions of the models. Hence, these mathematical models must be studied by numerical methods, such as the finite element method.
+
+Finite element analysis is a numerical simulation of a physical process. Therefore, finite element modeling involves assumptions concerning the representation of the system and/or its behavior. Valid assumptions can be made only if we have a qualitative understanding of how the process or system works. A good knowledge of the basic principles governing the process and the finite element theory enable the development of a good numerical model of the actual process.
+
+Here we discuss several aspects of development of finite element models. Guidelines concerning element geometries, mesh refinements, and load representations are given.
+
+\subsection{Element Geometries}
+
+Recall from Section~9.3 that the numerical evaluation of integrals over actual elements involves a coordinate transformation from the actual element to a master element. The transformation is acceptable if and only if every point in the actual element is mapped uniquely into a point in the master element, and vice versa. Such mappings are termed \emph{one-to-one}. This requirement can be expressed as [see Eq. (9.3.12)]
+\[J^e \equiv \det[J^e] > 0 \quad \text{everywhere in the element } \Omega_e.\tag{9.4.1}\]
+where $[J^e]$ is the Jacobian matrix in Eq. (9.3.11b). Geometrically, the Jacobian $J^e$ represents the ratio of an area element in the real element to the corresponding area element in the master element,
+\[\dd A \equiv \dd x \dd y = J^e \dd \xi \dd \eta\]
+If $J^e$ is zero, then a nonzero area element in the real element is mapped into zero area in the master element, which is unacceptable. Also, if $J^e < 0$, a right-handed coordinate system is mapped into a left-handed coordinate system.
+
+In general, the Jacobian is a function of $\xi$ and $\eta$, implying that the real element is nonuniformly mapped into the master element, i.e., the element is distorted. Excessive distortion of elements is not good because a nonzero area element can be mapped into a zero or nearly zero area.
+
+To ensure $J^e > 0$ and keep within the extreme limits of acceptable distortion, certain geometric shapes of real elements must be avoided. For example, the interior angle at each vertex of a triangular element should not be equal to either $0^\circ$ or $180^\circ$. Indeed, in practice the angle should reasonably be larger than $0^\circ$ and smaller than $180^\circ$ to avoid numerical ill-conditioning of element matrices. Although the acceptable range depends on the problem, the range $15^\circ - 165^\circ$ can be used as a guide. Figure 9.4.1 shows elements with unacceptable vertex angles for straight-sided and curved-sided elements.

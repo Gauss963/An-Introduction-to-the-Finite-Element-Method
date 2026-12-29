@@ -16,23 +16,23 @@
  \draw[profile] (-1.72,-.32) .. controls (-.54,-1.14) and (.24,-1.22) .. (1.2,-1.54)--(1.47,.84)
  .. controls (.48,.81) and (-.21,1) .. (-.68,1.03) .. controls (-1.22,.49) and (-1.39,.35) .. (-1.72,-.32);
  \foreach \x/\y/\a/\m in {-0.17750/-1.11750/above/5,1.33500/-0.35000/above left/6,0.20000/0.91250/below right/7,-1.27875/0.40375/right/8,0/0/below left/9}
- \node[joint,label=\a:\m] at (\x,\y){};
+ \node[joint,label={[label distance=1pt]\a:\m}] at (\x,\y){};
  \else
  \draw[profile] (-1.72,-.32)--(1.2,-1.54)--(1.47,.84)--(-.68,1.03)--cycle;
  \fi
- \foreach \x/\y/\a/\m in {-1.72/-.32/18/1,1.2/-1.54/above left/2,1.47/.84/below left/3,-.68/1.03/below right/4}
- \node[joint,label={[label distance=2pt]\a:\m}] at (\x,\y){};
+ \foreach \x/\y/\a/\m in {-1.72/-.32/11/1,1.2/-1.54/above left/2,1.47/.84/below left/3,-.68/1.03/below right/4}
+ \node[joint,label={[label distance=4pt]\a:\m}] at (\x,\y){};
  \end{scope}
  \ifnum\n=9
  \foreach \x/\y/\a/\m in {0/-1/above/5,1/0/above left/6,0/1/below right/7,-1/0/right/8,0/0/above right/9}
- \node[joint,label=\a:\m] at (\x,\y){};
+ \node[joint,label={[label distance=1pt]\a:\m}] at (\x,\y){};
  \fi
 \else
  \draw[profile,fill=Light] (-1,-1)--(1,-1)--(-1,1)--cycle;
  \draw[axis] (-1,-1)--(1.92,-1) node[right]{$\xi$};
  \draw[axis] (-1,-1)--(-1,1.66) node[above]{$\eta$};
- \foreach \x/\y/\a/\m in {-1/-1/above right/1,1/-1/159/2,-1/1/-69/3}
- \node[joint,label={[label distance=4pt]\a:\m}] at (\x,\y){};
+ \foreach \x/\y/\a/\m in {-1/-1/above right/1,1/-1/162/2,-1/1/-72/3}
+ \node[joint,label={[label distance=7pt]\a:\m}] at (\x,\y){};
  \begin{scope}[shift={(10.35,0)}]
  \ifnum\n=6
  \draw[profile] (-1.23,-.38) .. controls (-.32,-.87) and (.06,-.91) .. (1.04,-1.19)
@@ -41,14 +41,14 @@
  \draw[axis] (1.04,-1.19)--(1.88,-1.43) node[right]{$\xi$};
  \draw[axis] (.16,1.38)--(.81,1.92) node[right]{$\eta$};
  \foreach \x/\y/\a/\m in {-0.12125/-0.86375/above/4,0.51000/0.45875/left/5,-0.69625/0.49250/right/6}
- \node[joint,label=\a:\m] at (\x,\y){};
+ \node[joint,label={[label distance=1pt]\a:\m}] at (\x,\y){};
  \else
  \draw[profile] (-1.23,-.38)--(1.04,-1.19)--(.16,1.38)--cycle;
  \draw[axis] (1.04,-1.19)--(1.88,-1.49) node[right]{$\xi$};
  \draw[axis] (.16,1.38)--(.72,2.09) node[right]{$\eta$};
  \fi
- \foreach \x/\y/\a/\k in {-1.23/-.38/12/1,1.04/-1.19/135/2,.16/1.38/-100/3}
- \node[joint,label={[label distance=4pt]\a:\k}] at (\x,\y){};
+ \foreach \x/\y/\a/\k in {-1.23/-.38/12/1,1.04/-1.19/135/2,.16/1.38/-96/3}
+ \node[joint,label={[label distance=7pt]\a:\k}] at (\x,\y){};
  \end{scope}
  \ifnum\n=6
  \foreach \x/\y/\a/\k in {0/-1/above/4,0/0/below left/5,-1/0/right/6}
