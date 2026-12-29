@@ -986,9 +986,16 @@ File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 
 
 
-] [2] [3] [4] [5] [6] [7] [8] [9] [10])
-[11] (part-10.aux)
+] [2] [3] [4] [5] [6] [7] [8] [9] [10]
+[11] (figures/fig-10.5.1
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 14.
+) [12] [13] [14] (figures/fig-10.6.1
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 7.
+)) [15]
+(part-10.aux)
 Package rerunfilecheck Info: File `part-10.out' has not changed.
-(rerunfilecheck)             Checksum: 8373447D358ED6D90F7E5DDBAA92434A;2708.
+(rerunfilecheck)             Checksum: E132A8DA3E53C5C2959AD980281B3F97;3563.
  )
-Output written on part-10.xdv (11 pages, 217980 bytes).
+Output written on part-10.xdv (15 pages, 380368 bytes).

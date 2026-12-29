@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small,uv/.style={circle,inner sep=0pt,minimum size=6pt,draw=BodyBlue,fill=white,thick},pr/.style={uv,fill=ForceRed,draw=ForceRed},allnode/.style={uv,draw=FieldTeal,path picture={\draw[FieldTeal] (path picture bounding box.south west)--(path picture bounding box.north east) (path picture bounding box.north west)--(path picture bounding box.south east);}}]
+\foreach \x in {0,7.8}{
+\begin{scope}[shift={(\x,0)}]
+\draw[profile,fill=Light] (0,0) rectangle (3.5,2.45) (0.2,5.7)--(3.1,7.1)--(2.45,4.05)--cycle;
+\ifdim\x pt=0pt
+\foreach \p in {(0,0),(3.5,0),(0,2.45),(3.5,2.45),(.2,5.7),(3.1,7.1),(2.45,4.05)}\node[uv] at \p {};
+\node[pr] at (1.75,1.225) {};\node[pr] at (1.917,5.617){};
+\else
+\foreach \p in {(0,0),(3.5,0),(0,2.45),(3.5,2.45),(.2,5.7),(3.1,7.1),(2.45,4.05)}\node[allnode] at \p {};
+\foreach \p in {(0,1.225),(1.75,1.225),(3.5,1.225),(1.75,0),(1.75,2.45),(1.65,6.4),(2.775,5.575),(1.325,4.875)}\node[uv] at \p {};
+\fi
+\end{scope}}
+\foreach \y/\sty/\lab in {4.6/uv/{Nodes with $u$ and $v$},4.06/allnode/{Nodes with $u$, $v$, and $P$},3.52/pr/{Nodes with $P$ only}}
+\node[\sty,label=right:{\lab}] at (3.65,\y){};
+\end{tikzpicture}

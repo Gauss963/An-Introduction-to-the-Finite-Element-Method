@@ -111,7 +111,7 @@ The vector form of the finite element model (10.3.12) can be obtained as follows
 % Source PDF 591
 \origpage{583}%
 where $\delta$ denotes the variational symbol, $\mathbf{w} = \delta \mathbf{v}$ denotes the virtual variation of $\mathbf{v}$, and $\delta P_i$ is the virtual variation of $P_i$. Various symbols used in Eq. (10.3.14a) are defined as
-\[\begin{aligned}\Psi &= \begin{bmatrix} \psi_1 & 0 & \psi_2 & 0 & \cdots & \psi_n & 0 \\ 0 & \psi_1 & 0 & \psi_2 & \cdots & 0 & \psi_n \end{bmatrix} \\ \Delta &= \{v_x^1 \quad v_y^1 \quad v_x^2 \quad v_y^2 \quad \cdots \quad v_x^n \quad v_y^n\}^T \\ \Phi &= \{\phi_1 \quad \phi_2 \quad \cdots \quad \phi_m\}^T, \quad \mathbf{P} = \{P_1 \quad P_2 \quad \cdots \quad P_m\}\end{aligned}\tag{10.3.14b}\]
+\[\begin{aligned}\Psi &= \begin{bmatrix} \psi_1 & 0 & \psi_2 & 0 & \cdots & \psi_n & 0 \\ 0 & \psi_1 & 0 & \psi_2 & \cdots & 0 & \psi_n \end{bmatrix} \\ \Delta &= \{v_x^1 \quad v_y^1 \quad v_x^2 \quad v_y^2 \quad \cdots \quad v_x^n \quad v_y^n\}^T \\ \Phi &= \{\phi_1 \quad \phi_2 \quad \cdots \quad \phi_m\}^T, \quad \mathbf{P} = \{P_1 \quad P_2 \quad \cdots \quad P_m\}^T\end{aligned}\tag{10.3.14b}\]
 Substituting (10.3.14a) into Eq. (10.3.8) and noting that $\delta v_x^i$ and $\delta v_y^i$ are arbitrary and linearly independent, we obtain
 \[\mathbf{M}\dot{\Delta} + \mathbf{K}^{11}\Delta + \mathbf{K}^{12}\mathbf{P} = \mathbf{F}^1, \quad \mathbf{K}^{21}\Delta = \mathbf{0}\tag{10.3.15}\]
 where
@@ -212,10 +212,10 @@ where $(\mathbf{M}, \mathbf{K}_v, \text{and } \mathbf{K}_p)$ are of the order $2
 
 For the unsteady case, Eqs. (10.3.15) and (10.4.27) are further approximated using a time approximation scheme. Equations (10.3.15) and (10.4.27) are of the form [see (6.2.21a)]
 \[\mathbf{M}\dot{\Delta} + \mathbf{K}\Delta = \mathbf{F}\tag{10.4.29}\]
-where $\{\Delta\}$ denotes the vector of nodal velocities and pressure in the velocity-pressure formulation and only velocities in the penalty formulation. Using the $\alpha$-family of approximation we reduce Eq. (10.4.27) (with $\mathbf{K} = \mathbf{K}_e + \mathbf{K}_p$) to [see Eqs. (6.2.21a)--(6.2.24b)],
-\[\hat{\mathbf{K}}\Delta_{s+1} = \hat{\mathbf{K}}\Delta_s + \hat{\mathbf{F}}_{s,s+1}\tag{10.4.30}\]
+where $\{\Delta\}$ denotes the vector of nodal velocities and pressure in the velocity-pressure formulation and only velocities in the penalty formulation. Using the $\alpha$-family of approximation we reduce Eq. (10.4.27) (with $\mathbf{K} = \mathbf{K}_v + \mathbf{K}_p$) to [see Eqs. (6.2.21a)--(6.2.24b)],
+\[\hat{\mathbf{K}}\Delta_{s+1} = \tilde{\mathbf{K}}\Delta_s + \hat{\mathbf{F}}_{s,s+1}\tag{10.4.30}\]
 where
-\[\hat{\mathbf{K}} = \mathbf{M} + a_1\mathbf{K}_{s+1}, \quad \hat{\mathbf{K}}_s = \mathbf{M} - a_2\mathbf{K}_s\tag{10.4.31}\]
+\[\hat{\mathbf{K}} = \mathbf{M} + a_1\mathbf{K}_{s+1}, \quad \tilde{\mathbf{K}}_s = \mathbf{M} - a_2\mathbf{K}_s\tag{10.4.31}\]
 \[\hat{\mathbf{F}}_{s,s+1} = a_1\mathbf{F}_{s+1} + a_2\mathbf{F}_s, \quad a_1 = \alpha\Delta t, \quad a_2 = (1 - \alpha)\Delta t\tag{10.4.32}\]
 where $\mathbf{M}$ and $\mathbf{K}$ for the penalty model are defined in Eqs. (10.4.28).
 
@@ -235,3 +235,62 @@ Some of the properties of the matrix equations in (10.3.15) and (10.4.27) are li
 
 \item The choice of the penalty parameter is largely dictated by the ratio of the magnitude of penalty terms to the viscous terms, the mesh, and the precision of the computer. Generally, a value of $\gamma = 10^4\mu$ to $10^{12}\mu$, where $\mu$ denotes the viscosity, gives good results. It is found that the pressure is more sensitive to the value of $\gamma$ than the velocity field.
 \end{enumerate}
+% Source PDF 597
+\origpage{589}%
+\subsection{Choice of Elements}
+
+As is clear from the weak forms, both finite element models require only the $C^0$-continuous functions to approximate the field variables (i.e., velocities and pressure). Thus, any of the Lagrange and serendipity family of interpolation functions are admissible for the interpolation of the velocity field in mixed and penalty finite element models.
+
+The choice of interpolation functions used for the pressure variable in the mixed finite element model is further constrained by the special role that pressure plays in incompressible flows. Recall that the pressure can be interpreted as a Lagrange multiplier that serves to enforce the incompressibility constraint on the velocity field. From Eq. (10.3.11b) it is seen that the approximation functions $\phi_J$ used for pressure is the weighting function for the continuity equation. In order to prevent an overconstrained system of discrete equations, the interpolation used for pressure must be at least one order lower than that used for the velocity field (i.e., unequal order interpolation). Furthermore, the pressure need not be made continuous across elements because the pressure variable does not constitute a primary variable of the weak form presented in Eqs. (10.3.5)--(10.3.7).
+
+Commonly used elements for two-dimensional flows of viscous incompressible fluids are shown in Fig.~10.5.1. In the case of linear elements, pressure is treated as discontinuous between elements; otherwise, the whole domain will have the same pressure. Two different pressure approximations have been used when the velocities are approximated by quadratic Lagrange functions. The first is a continuous bilinear approximation in which the pressure is defined at the corner nodes of the element and is made continuous across element boundaries. The second pressure approximation involves a discontinuous (between elements) linear variation defined on the element by $\Phi = \{1 \ x \ y\}^T$. Here the unknowns are not nodal point values of the pressure but correspond to the coefficients in $P = a \cdot 1 + b \cdot x + c \cdot y$.
+
+\bookfig{10.5.1}{The triangular and quadrilateral elements used for the mixed and penalty finite element models.}
+% Source PDF 598
+\origpage{590}%
+When the eight-node quadratic element is used to represent the velocity field, a continuous, bilinear pressure approximation may be selected. When a discontinuous pressure variation is utilized with this element, the constant pressure representation over each element must be used. The quadratic quadrilateral elements shown in Fig.~10.5.1 are known to give reliable solutions for velocity and pressure fields. Other elements may yield acceptable solutions for the velocity field, but the pressure field is often in error.
+
+\subsection{Evaluation of Element Matrices in the Penalty Model}
+
+The numerical evaluation of the coefficient matrices appearing in equation (10.4.27) requires special consideration. This aspect is discussed here for the steady-state case. For the steady-state flows with constant material properties, Eq. (10.4.27) is of the form
+\[(\mathbf{K}_v + \mathbf{K}_p)\Delta = \mathbf{F}\tag{10.5.1}\]
+where $\mathbf{K}_v$ is the contribution from the viscous terms and $\mathbf{K}_p$ is the contribution from the penalty terms (and depends on $\gamma$), which comes from the incompressibility constraint. In theory, as we increase the value of $\gamma$, the conservation of mass is satisfied more exactly. However, in practice, for some large value of $\gamma$, the contribution from the viscous terms would be negligibly small compared to the penalty terms. Thus, if $\mathbf{K}_p$ is a nonsingular (i.e., invertible) matrix, the solution of Eq. (10.5.1) for a large value of $\gamma$ is trivial, $\Delta = \mathbf{0}$. While the solution satisfies the continuity equation, it does not satisfy the momentum equations. In this case the discrete problem (10.5.1) is said to be overconstrained or “locked.” If $\mathbf{K}_p$ is singular, then the sum $(\mathbf{K}_v + \mathbf{K}_p)$ is nonsingular (because $\mathbf{K}_v$ is nonsingular), and a nontrivial solution to the problem is obtained.
+
+The numerical problem described above is eliminated by proper evaluation of the integrals in $\mathbf{K}_v$ and $\mathbf{K}_p$. It is found that if the coefficients of $\mathbf{K}_p$ (i.e., penalty matrix coefficients) are evaluated using a numerical integration rule where the order is one less than that required to integrate them exactly, the finite element equations (10.5.1) give acceptable solutions for the velocity field. This technique of underintegrating the penalty terms is known in the literature as \emph{reduced integration}. For example, if a linear quadrilateral element is used to approximate the velocity field, the matrix coefficients $\mathbf{K}_v$ (as well as $\mathbf{M}$ for unsteady problems) are evaluated using the $2 \times 2$ Gauss--Legendre quadrature, and $\mathbf{K}_p$ is evaluated using the one-point ($1 \times 1$) Gauss--Legendre quadrature. The one-point quadrature yields a singular $\mathbf{K}_p$. Therefore, Eq. (10.5.1) can be solved because $(\mathbf{K}_v + \mathbf{K}_p)$ is nonsingular and can be inverted (after assembly and imposition of boundary conditions) to obtain a good finite element solution of the original problem. When a quadratic quadrilateral element is used, the $3 \times 3$ Gauss--Legendre quadrature is used to evaluate $\mathbf{K}_v$ and $\mathbf{M}$, and the $2 \times 2$ Gauss--Legendre quadrature is used to evaluate $\mathbf{K}_p$. Of course, as the degree of interpolation goes up, or as very refined meshes are used, the resulting equations become less sensitive to locking.
+
+Concerning the postcomputation of pressure in the penalty model, the pressure should be computed by evaluating Eq. (10.4.20) at integration points corresponding to the reduced Gauss rule. This is equivalent to using an interpolation for pressure that is one order less than the one used for the velocity field. The pressure computed using equation (10.4.20) at the reduced integration points is not always reliable and accurate. The pressures predicted
+% Source PDF 599
+\origpage{591}%
+using the linear elements, especially for coarse meshes, are seldom acceptable. Quadratic elements are known to yield more reliable results.
+
+\subsection{Postcomputation of Stresses}
+
+The analysis of a flow problem generally includes calculation of not only the velocity field and pressure but also the computation of the stress field. A brief discussion of the stress calculation is presented next.
+
+For a plane two-dimensional flow, the stress components ($\sigma_{xx}$, $\sigma_{yy}$, $\sigma_{xy}$) are given by
+\[\sigma_{xx} = 2\mu \frac{\partial v_x}{\partial x} - P, \quad \sigma_{yy} = 2\mu \frac{\partial v_y}{\partial y} - P, \quad \sigma_{xy} = \mu \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right)\tag{10.5.2}\]
+where $\mu$ is the viscosity of the fluid. Substitution of the finite element approximations (10.3.11a) and (10.3.11b) for the velocity field and pressure into Eqs. (10.5.2) yields
+\[\begin{aligned} \sigma_{xx} &= 2\mu \sum_{j=1}^n \frac{\partial \psi_j}{\partial x} v_x^j - P, \quad \sigma_{yy} = 2\mu \sum_{j=1}^n \frac{\partial \psi_j}{\partial y} v_y^j - P \\ \sigma_{xy} &= \mu \sum_{j=1}^n \left( \frac{\partial \psi_j}{\partial y} v_x^j + \frac{\partial \psi_j}{\partial x} v_y^j \right) \end{aligned}\tag{10.5.3}\]
+where $P$ is calculated from
+\[P(x, y) = \sum_{j=1}^m \phi_j(x, y) P_j\tag{10.5.4}\]
+for the mixed model and from
+\[P_\gamma(x, y) = -\gamma \sum_{j=1}^n \left( \frac{\partial \psi_j}{\partial x} v_x^j + \frac{\partial \psi_j}{\partial y} v_y^j \right)\tag{10.5.5}\]
+for the penalty model.
+
+The spatial derivatives of the interpolation functions in Eqs. (10.5.3) and (10.5.5) must be evaluated using the reduced Gauss point rule. Thus, the stresses (as well as the pressure) are computed using the one-point Gauss rule for linear elements and with the $2 \times 2$ Gauss rule for the quadratic elements. The stresses computed at interior integration points can be extrapolated to the nodes by a simple linear extrapolation procedure, and they may be appropriately averaged between adjacent elements to produce a continuous stress field.
+
+\section{Numerical Examples}
+
+A number of simple examples of two-dimensional Stokes flows of viscous incompressible fluids are presented in this section [see Reddy (2004)]. The examples presented herein were solved using the mixed and \emph{reduced integration penalty} finite element models. The objective here is to evaluate the accuracy of the penalty and mixed finite element models by comparing with the available analytical results and to illustrate the effect of the penalty parameter on the accuracy of the solutions.
+% Source PDF 600
+\origpage{592}%
+\examplehead{10.6.1}{(Viscous Fluid Squeezed between Parallel Plates)}
+Consider the slow flow of a viscous incompressible material squeezed between two long parallel plates [see Fig.~10.6.1(a)]. When the length of the plates is very large compared to both the width and the distance between the plates, we have a case of plane flow. Although this is a moving boundary problem, we wish to determine the velocity and pressure fields for a fixed distance between the plates, assuming that a state of plane flow exists.
+
+Let $v_0$ be the velocity with which the two plates are moving toward each other (i.e., squeezing out the fluid), and let $2b$ and $2a$ denote, respectively, the distance between and the length of the plates [see Fig.~10.6.1(a)]. Due to the biaxial symmetry present in the problem, it suffices to model only a quadrant of the domain. As a first mesh, we use a $5 \times 3$ nonuniform mesh of nine-node quadratic elements in the mixed model, and a $10 \times 6$ mesh of the four-node linear elements and $5 \times 3$ mesh of nine-node quadratic elements in the penalty model [see Fig.~10.6.1(b)]. The nonuniform mesh, with smaller elements near the free surface (i.e., at $x = a$), is used to approximate accurately the singularity in the shear stress at the point $(a, b) = (6, 2)$. The mesh used for the penalty model has exactly the same number of nodes as the mesh used for the nine-node mesh of the mixed model.
+
+The velocity boundary conditions are shown in Fig.~10.6.1(b). The velocity field at $x = 6$ (outflow boundary) is not known; if we do not impose any boundary conditions there, it amounts to requiring $t_x = t_y = 0$ in the integral sense. In the mixed finite element model, it is necessary to specify the pressure at least at one node. In the present case, the node at $(x, y) = (a, 0)$ is specified to have zero pressure. An approximate analytical solution to this two-dimensional problem is provided by Nadai (1963), and it is given by
+\[\begin{gathered} v_x(x, y) = \frac{3V_0 x}{2b} \left( 1 - \frac{y^2}{b^2} \right),  v_y(x, y) = -\frac{3V_0 y}{2b} \left( 3 - \frac{y^2}{b^2} \right) \\ P(x, y) = \frac{3\mu V_0}{2b^3} (a^2 + y^2 - x^2) \end{gathered}\tag{10.6.1}\]
+The velocities $v_x(x, 0)$ obtained with the two finite element models compare well with the analytical solution, as shown in Table~10.6.1. The nine-node element gives very good results for both the penalty and mixed models. The influence of the penalty parameter on the accuracy of
+
+\bookfig{10.6.1}{(a) Geometry, computational domain, and (b) the finite element mesh used for the analysis of the slow flow of viscous incompressible fluid between parallel plates.}
