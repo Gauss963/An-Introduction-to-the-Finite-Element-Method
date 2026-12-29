@@ -1,0 +1,94 @@
+% Source PDF 614
+\chapter{Plane Elasticity}
+\origpage{607}%
+\section{Introduction}
+
+Elasticity is the part of solid mechanics that deals with stress and deformation of solid continua. Linearized elasticity is concerned with small deformations (i.e., strains and displacements that are very small compared to unity) in linear elastic solids (i.e., obey Hooke's law). There is a class of problems in elasticity whose solutions (i.e., displacements and stresses) are not dependent on one of the coordinates because of their geometry, boundary conditions, and external applied loads. Such problems are called plane elasticity problems. The plane elasticity problems considered here are grouped into \emph{plane strain} and \emph{plane stress} problems. Both classes of problems are described by a set of two \emph{coupled} partial differential equations expressed in terms of two dependent variables that represent the two components of the displacement vector. The governing equations of plane strain problems differ from those of the plane stress problems only in the coefficients of the differential equations.
+
+The primary objective of this chapter is three-fold: (1) review the governing equations in the Cartesian rectangular coordinate system ($x, y, z$), (2) develop the weak forms, and (3) construct finite element model of the plane elasticity equations. The treatment of topics (2) and (3) proceeds along the same lines as the discussion in Chapter~10 on viscous incompressible fluids. In fact, the governing equations of the two fields are quite similar, as we shall see shortly. We utilize suitable approximation functions from the library of two-dimensional finite element interopolation functions already developed in Chapters 8 and 9 to derive finite element equations.
+
+\section{Governing Equations}
+
+\subsection{Plane Strain}
+
+Plane strain problems are characterized by the displacement field
+\[u_x = u_x(x, y), \quad u_y = u_y(x, y), \quad u_z = 0\tag{11.2.1}\]
+where $(u_x, u_y, u_z)$ denote the components of the displacement vector $\mathbf{u}$ in the $(x, y, z)$ coordinate system. The displacement field (11.2.1) results in the following strain field:
+\[\begin{aligned} \varepsilon_{xz} &= \varepsilon_{yz} = \varepsilon_{zz} = 0 \\ \varepsilon_{xx} &= \frac{\partial u_x}{\partial x}, \quad 2\varepsilon_{xy} = \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x}, \quad \varepsilon_{yy} = \frac{\partial u_y}{\partial y} \end{aligned}\tag{11.2.2}\]
+% Source PDF 615
+\origpage{608}%
+Clearly, the body is in a state of plane strain. For an orthotropic material, with principal material axes $(x_1, x_2, x_3)$ coinciding with the $(x, y, z)$ coordinates, the stress components are given by
+\[\sigma_{xz} = \sigma_{yz} = 0, \quad \sigma_{zz} = E_3 \left( \frac{\nu_{13}}{E_1} \sigma_{xx} + \frac{\nu_{23}}{E_2} \sigma_{yy} \right)\tag{11.2.3a}\]
+\[\begin{Bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{xy} \end{Bmatrix} = \begin{bmatrix} \bar{c}_{11} & \bar{c}_{12} & 0 \\ \bar{c}_{12} & \bar{c}_{22} & 0 \\ 0 & 0 & \bar{c}_{66} \end{bmatrix} \begin{Bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \end{Bmatrix}\tag{11.2.3b}\]
+where $\bar{c}_{ij}$ are the elastic stiffnesses
+\[\begin{aligned} \bar{c}_{11} &= \frac{E_1(1 - \nu_{12})}{(1 + \nu_{12})(1 - \nu_{12} - \nu_{21})} \\ \bar{c}_{22} &= \frac{E_2(1 - \nu_{21})}{(1 + \nu_{21})(1 - \nu_{12} - \nu_{21})} \\ \bar{c}_{12} &= \nu_{12}\bar{c}_{22}, \quad \bar{c}_{66} = G_{12} \end{aligned}\tag{11.2.4}\]
+and $E_1$ and $E_2$ are principal (Young's) moduli in the $x$ and $y$ directions, respectively, $G_{12}$ the shear modulus in the $xy$ plane, and $\nu_{12}$ and $\nu_{21}$ the Poisson ratio (i.e., the negative of the ratio of the transverse strain in the $y$ direction to the strain in the $x$ direction when stress is applied in the $x$ direction). The Poisson ratio $\nu_{21}$ can be computed from the reciprocal relation
+\[\nu_{21} = \nu_{12} \frac{E_2}{E_1}\tag{11.2.5}\]
+Additional engineering constants $E_3$, $\nu_{23}$, and $\nu_{13}$ are required to compute $\sigma_{zz}$. For an isotropic material, we have
+\[E_1 = E_2 = E_3 = E, \quad \nu_{12} = \nu_{21} = \nu_{13} = \nu_{23} = \nu, \quad G_{12} = G = \frac{E}{2(1 + \nu)}\tag{11.2.6}\]
+The equations of motion of three-dimensional linear elasticity, $\sigma_{ij,j} + f_i = \rho \ddot{u}_i$ with the body force components $f_3 = f_z = 0$, $f_1 = f_x = f_y(x, y)$, and $f_2 = f_y = f_y(x, y)$, and $\rho$ the density of the material, reduce to the following two plane strain equations of motion
+\[\rho \frac{\partial^2 u_x}{\partial t^2} - \frac{\partial \sigma_{xx}}{\partial x} - \frac{\partial \sigma_{xy}}{\partial y} - f_x = 0\tag{11.2.7}\]
+\[\rho \frac{\partial^2 u_y}{\partial t^2} - \frac{\partial \sigma_{xy}}{\partial x} - \frac{\partial \sigma_{yy}}{\partial y} - f_y = 0\tag{11.2.8}\]
+An example of a plane strain problem is provided by the long cylindrical member under external loads that are independent of $z$, as shown in Fig.~11.2.1. For cross sections sufficiently far from the ends, it is clear that the displacement $u_z$ is zero and that $u_x$ and $u_y$ are independent of $z$, i.e., a state of plane strain exists.
+
+\subsection{Plane Stress}
+
+A state of plane stress is defined as one in which the following stress field exists:
+\[\begin{aligned} \sigma_{xz} &= \sigma_{yz} = \sigma_{zz} = 0 \\ \sigma_{xx} &= \sigma_{xx}(x, y), \quad \sigma_{xy} = \sigma_{xy}(x, y), \quad \sigma_{yy} = \sigma_{yy}(x, y) \end{aligned}\tag{11.2.9a}\]
+% Source PDF 616
+\origpage{609}%
+\bookfig{11.2.1}{A hollow cylindrical member with internal and external applied loads.}
+
+The strain field associated with the stress field in (11.2.9a) is
+\[\begin{Bmatrix}\varepsilon_{xx}\\\varepsilon_{yy}\\2\varepsilon_{xy}\end{Bmatrix}=\begin{bmatrix} s_{11} & s_{12} & 0 \\ s_{12} & s_{22} & 0 \\ 0 & 0 & s_{66} \end{bmatrix}\begin{Bmatrix}\sigma_{xx}\\\sigma_{yy}\\\sigma_{xy}\end{Bmatrix}\tag{11.2.9b}\]
+\[\varepsilon_{xz} = \varepsilon_{yz} = 0, \quad \varepsilon_{zz} = s_{13}\sigma_{xz} + s_{23}\sigma_{yz}\tag{11.2.9c}\]
+where $s_{ij}$ are the elastic compliances
+\[\begin{aligned} s_{11} &= \frac{1}{E_1}, \quad s_{22} = \frac{1}{E_2}, \quad s_{33} = \frac{1}{E_3} \\ s_{12} &= -\nu_{21}s_{22} = -\nu_{12}s_{11}, \quad s_{66} = \frac{1}{G_{12}} \\ s_{13} &= -\nu_{31}s_{33} = -\nu_{13}s_{11}, \quad s_{23} = -\nu_{32}s_{33} = -\nu_{23}s_{22} \end{aligned}\tag{11.2.10}\]
+The inverse of (11.2.9b) is given by
+\[\begin{Bmatrix}\sigma_{xx}\\\sigma_{yy}\\\sigma_{xy}\end{Bmatrix}=\begin{bmatrix} \hat c_{11} & \hat c_{12} & 0 \\ \hat c_{12} & \hat c_{22} & 0 \\ 0 & 0 & \hat c_{66} \end{bmatrix}\begin{Bmatrix}\varepsilon_{xx}\\\varepsilon_{yy}\\2\varepsilon_{xy}\end{Bmatrix}\tag{11.2.11}\]
+where $\hat{c}_{ij}$ are the elastic stiffnesses
+\[\begin{aligned} \hat{c}_{11} &= \frac{E_1}{(1 - \nu_{12}\nu_{21})}, \quad \hat{c}_{22} = \frac{E_2}{(1 - \nu_{12}\nu_{21})} \\ \hat{c}_{12} &= \nu_{12}\hat{c}_{22} = \nu_{21}\hat{c}_{11}, \quad \hat{c}_{66} = G_{12} \end{aligned}\tag{11.2.12}\]
+The equations of motion of a plane stress problem are the same as those listed in Eqs. (11.2.7) and (11.2.8). Note that the equations of motion of plane stress and plane strain differ from each other only on account of the difference in the constitutive equations for the two cases.
+% Source PDF 617
+\origpage{610}%
+\bookfig{11.2.2}{A thin plate in a state of plane stress.}
+
+An example of a plane stress problem is provided by a thin plate under external loads applied in the $xy$ plane (or parallel to it) that are independent of $z$, as shown in Fig.~11.2.2. The top and bottom surfaces of the plate are assumed to be traction free, and the specified boundary forces are in the $xy$ plane so that $f_z = 0$ and $u_z = 0$.
+
+\subsection{Summary of Equations}
+
+The governing equations for the two types of plane elasticity problems discussed above are summarized below, both in expanded form and vector form.
+
+\topic{\emph{Equations of Motion}}
+\[\begin{aligned}\frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + f_x &= \rho \frac{\partial^2 u_x}{\partial t^2} \\ \frac{\partial \sigma_{xy}}{\partial x} + \frac{\partial \sigma_{yy}}{\partial y} + f_y &= \rho \frac{\partial^2 u_y}{\partial t^2}\end{aligned}\tag{11.2.13a}\]
+or
+\[\mathbf{D}^* \bm{\sigma} + \mathbf{f} = \rho \ddot{\mathbf{u}}\tag{11.2.13b}\]
+where $f_x$ and $f_y$ denote the components of the body force vector (measured per unit volume) along the $x$ and $y$ directions, respectively, $\rho$ is the density of the material, and
+\[\mathbf{D}^* = \begin{bmatrix} \partial/\partial x & 0 & \partial/\partial y \\ 0 & \partial/\partial y & \partial/\partial x \end{bmatrix}, \quad \bm{\sigma} = \begin{Bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{xy} \end{Bmatrix}, \quad \mathbf{f} = \begin{Bmatrix} f_x \\ f_y \end{Bmatrix}, \quad \mathbf{u} = \begin{Bmatrix} u_x \\ u_y \end{Bmatrix}\tag{11.2.13c}\]
+\topic{\emph{Strain-Displacement Relations}}
+\[\varepsilon_{xx} = \frac{\partial u_x}{\partial x}, \quad \varepsilon_{yy} = \frac{\partial u_y}{\partial y}, \quad 2\varepsilon_{xy} = \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x}\tag{11.2.14a}\]
+or
+\[\bm{\varepsilon} = \mathbf{D}\mathbf{u}, \quad \bm{\varepsilon} = \begin{Bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \end{Bmatrix}, \quad \mathbf{D} = (\mathbf{D}^*)^T\tag{11.2.14b}\]
+% Source PDF 618
+\origpage{611}%
+\topic{\emph{Stress-Strain (or Constitutive) Relations}}
+\[\begin{Bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{xy} \end{Bmatrix} = \begin{bmatrix} c_{11} & c_{12} & 0 \\ c_{12} & c_{22} & 0 \\ 0 & 0 & c_{66} \end{bmatrix} \begin{Bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \end{Bmatrix}\tag{11.2.15a}\]
+or
+\[\bm\sigma = \mathbf{C}\bm\varepsilon, \quad \mathbf{C} = \begin{bmatrix} c_{11} & c_{12} & 0 \\ c_{12} & c_{22} & 0 \\ 0 & 0 & c_{66} \end{bmatrix}\tag{11.2.15b}\]
+where $c_{ij}$ ($c_{ji} = c_{ij}$) are the elasticity (material) constants for an orthotropic medium with the material principal directions $(x_1, x_2, x_3)$ coinciding with the coordinate axes $(x, y, z)$ used to describe the problem. The $c_{ij}$ can be expressed in terms of the engineering constants $(E_1, E_2, \nu_{12}, G_{12})$ for an orthotropic material by Eqs. (11.2.3b) for plane strain problems ($c_{ij} = \bar{c}_{ij}$) and by Eqs. (11.2.11) for plane stress problems ($c_{ij} = \hat{c}_{ij}$).
+
+\topic{\emph{Boundary Conditions}}
+Natural boundary conditions are
+\[\begin{cases} t_x \equiv \sigma_{xx}n_x + \sigma_{xy}n_y = \hat{t}_x \\ t_y \equiv \sigma_{xy}n_x + \sigma_{yy}n_y = \hat{t}_y \end{cases} \quad \text{on } \Gamma_\sigma\tag{11.2.16a}\]
+or
+\[\mathbf{t} \equiv \bar{\bm\sigma}\mathbf{n} = \hat{\mathbf{t}} \text{ on } \Gamma_\sigma, \quad \mathbf{n} = \begin{Bmatrix} n_x \\ n_y \end{Bmatrix}, \quad \bar{\bm\sigma} = \begin{bmatrix} \sigma_{xx} & \sigma_{xy} \\ \sigma_{xy} & \sigma_{yy} \end{bmatrix}\tag{11.2.16b}\]
+Essential boundary conditions are
+\[u_x = \hat{u}_x, \quad u_y = \hat{u}_y \quad \text{on } \Gamma_u\tag{11.2.17a}\]
+or
+\[\mathbf{u} = \hat{\mathbf{u}} \quad \text{on } \Gamma_u\tag{11.2.17b}\]
+where $(n_x, n_y)$ denote the components (or direction cosines) of the unit normal vector on the boundary $\Gamma$; $\Gamma_\sigma$ and $\Gamma_u$ are (disjoint) portions of the boundary; $\hat{t}_x$ and $\hat{t}_y$ denote the components of the specified traction vector; and $\hat{u}_x$ and $\hat{u}_y$ are the components of specified displacement vector. Only one element of each pair, $(u_x, t_x)$ and $(u_y, t_y)$, may be specified at a boundary point.
+
+Equations (11.2.7) and (11.2.8) can be expressed in terms of only the displacements $u_x$ and $u_y$ by substituting Eqs. (11.2.14) into Eqs. (11.2.15), and the result into Eqs. (11.2.13):
+\[\begin{aligned} -\frac{\partial}{\partial x} \left( c_{11} \frac{\partial u_x}{\partial x} + c_{12} \frac{\partial u_y}{\partial y} \right) - \frac{\partial}{\partial y} \left[ c_{66} \left( \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \right) \right] &= f_x - \rho \frac{\partial^2 u_x}{\partial t^2} \\ -\frac{\partial}{\partial x} \left[ c_{66} \left( \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \right) \right] - \frac{\partial}{\partial y} \left( c_{12} \frac{\partial u_x}{\partial x} + c_{22} \frac{\partial u_y}{\partial y} \right) &= f_y - \rho \frac{\partial^2 u_y}{\partial t^2} \end{aligned}\tag{11.2.18a}\]
+or
+\[-\mathbf{D}^* \mathbf{C} \mathbf{D} \mathbf{u} = \mathbf{f} + \rho \ddot{\mathbf{u}}\tag{11.2.18b}\]

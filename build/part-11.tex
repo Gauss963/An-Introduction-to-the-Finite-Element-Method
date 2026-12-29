@@ -1,0 +1,86 @@
+% J. N. Reddy, An Introduction to the Finite Element Method, 3rd edition.
+\documentclass[12pt,twoside,a4paper,openany]{book}
+\usepackage{lmodern}
+\usepackage[no-math]{fontspec}
+\usepackage[inner=25mm,outer=23mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,mathrsfs}
+\usepackage{microtype,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{plotmarks,arrows.meta,calc,patterns,positioning,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,angles,quotes,intersections,shapes.geometric,3d}
+\usepackage{caption,float,array,booktabs,longtable,tabularx,multirow}
+\usepackage{enumitem,needspace,multicol,titlesec,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An Introduction to the Finite Element Method},pdfauthor={J. N. Reddy},pdfsubject={Third Edition}}
+\definecolor{Ink}{HTML}{252437}
+\definecolor{BodyBlue}{HTML}{1C5273}
+\definecolor{Guide}{HTML}{54657A}
+\definecolor{ForceRed}{HTML}{AF321B}
+\definecolor{FieldTeal}{HTML}{006D68}
+\definecolor{Light}{HTML}{E7F1F7}
+\tikzset{profile/.style={draw=BodyBlue,thick},axis/.style={draw=Ink,-{Stealth[length=2mm]}},
+  load/.style={ForceRed,semithick,-{Stealth[length=2mm]}},guide/.style={Guide,densely dashed,thin},
+  measure/.style={Guide,thin,{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}},
+  dot/.style={circle,fill=Ink,inner sep=1.45pt},mesh/.style={draw=FieldTeal,thin},
+  support/.style={pattern=north east lines,pattern color=Guide},every picture/.style={line join=round}}
+\tikzset{truss/.style={BodyBlue,line width=1.8pt},joint/.style={circle,draw=BodyBlue,fill=white,inner sep=1.5pt},
+ member/.style={circle,draw=FieldTeal,text=FieldTeal,inner sep=1.45pt,font=\scriptsize},
+ pics/pinned/.style={code={
+  \draw[Ink,fill=white] (0,0)--(-.18,-.34)--(.18,-.34)--cycle;
+  \path[support] (-.29,-.34) rectangle (.29,-.54);
+  \draw[Ink,thick] (-.29,-.34)--(.29,-.34);}},
+ pics/roller/.style={code={
+  \draw[Ink,fill=white] (0,0)--(-.17,-.3)--(.17,-.3)--cycle;
+  \foreach \xx in {-.11,.11}\draw[Ink,fill=white] (\xx,-.385) circle (.085);
+  \path[support] (-.29,-.47) rectangle (.29,-.67);
+  \draw[Ink,thick] (-.29,-.47)--(.29,-.47);}}}
+\pgfmathsetseed{2006}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
+\setlength{\jot}{5pt}
+\setlist{itemsep=2pt,parsep=0pt,topsep=5pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.67}
+\raggedbottom
+\let\cleardoublepage\clearpage
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\normalfont\bfseries\thepage}
+\fancyhead[RE]{\small\itshape An Introduction to the Finite Element Method}
+\fancyhead[LO]{\small\itshape\nouppercase{\rightmark}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{Chapter \thechapter}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\titleformat{\chapter}[display]{\raggedleft\bfseries\color{Ink}}
+  {\titlerule\vspace{.7em}\Large Chapter~\thechapter}{.6em}{\LARGE}[\vspace{.6em}\titlerule]
+\titleformat{name=\chapter,numberless}[display]{\raggedleft\bfseries\color{Ink}}{}{0pt}{\titlerule\vspace{.7em}\LARGE}[\vspace{.6em}\titlerule]
+\titlespacing*{\chapter}{0pt}{4pt}{36pt}
+\titleformat{\section}{\large\bfseries\color{BodyBlue}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\thesubsection}{.65em}{}
+\captionsetup{font=small,labelfont={bf,color=BodyBlue},labelsep=quad}
+\renewcommand{\figurename}{Figure}
+\newcommand{\dd}{\text{\normalfont d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
+\newcommand{\blankleaf}{\clearpage\thispagestyle{empty}\null\clearpage}
+\newcommand{\topic}[1]{\par\Needspace{4\baselineskip}\medskip\noindent\textbf{#1}\par\nopagebreak\noindent\ignorespaces}
+\newcommand{\examplehead}[2]{\par\Needspace{5\baselineskip}\bigskip\noindent
+  \hypertarget{example.#1}{}\textcolor{ForceRed}{\bfseries Example~#1}\enspace\textbf{#2}\par\nopagebreak\smallskip\noindent\ignorespaces}
+\newcommand{\problem}[1]{\par\medskip\noindent\hypertarget{problem.#1}{}\textbf{#1}\enspace\ignorespaces}
+\newcommand{\backsection}[1]{\section*{#1}\markright{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\frontchapter}[1]{\chapter*{#1}\markboth{#1}{#1}\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\figcap}[2]{\renewcommand{\thefigure}{#1}\caption{#2}\label{fig:#1}}
+\newcommand{\tabcap}[2]{\renewcommand{\thetable}{#1}\caption{#2}\label{tab:#1}}
+\newcommand{\bookfig}[2]{\begin{figure}[htbp]\centering\input{figures/fig-#1}\figcap{#1}{#2}\end{figure}}
+\begin{document}\mainmatter
+\setcounter{chapter}{10}
+\input{chapter11}
+\end{document}
