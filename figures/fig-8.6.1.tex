@@ -1,6 +1,6 @@
 \begin{tikzpicture}[font=\small]
 \path[support] (-.3,-.3)--(-.3,4.6)--(0,4.6)--(0,0)--(4.6,0)--(4.6,-.3)--cycle;
-\foreach \x/\id in {0/a,7.36/b}{
+\foreach \x/\id in {0/a,7.19/b}{
  \begin{scope}[xshift=\x cm]
  \draw[profile,fill=Light] (0,0) rectangle (4.6,4.6);
  \draw[axis] (0,0)--(5.26,0) node[right]{$x$};
@@ -12,7 +12,7 @@
  (3.54,4.6)--(2.94,5.03) node[left]{$T=0$} (4.6,2.85)--(5.08,2.47) node[right]{$T=0$}
  (-.24,1.87)--(-1.02,2.54) node[above left,align=center]{$-\dfrac{\partial T}{\partial x}=0$\\[3pt](insulated)}
  (.46,-.23)--(.77,-.91) node[right]{$-\dfrac{\partial T}{\partial y}=0$ (insulated)};
-\begin{scope}[xshift=7.36cm]
+\begin{scope}[xshift=7.19cm]
 \draw[mesh,step=1.15] (0,0) grid (4.6,4.6);
 \foreach \i in {0,...,3}\foreach \j in {0,...,3}{
  \draw[mesh] (1.15*\i,1.15*\j)--++(1.15,1.15);

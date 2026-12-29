@@ -1718,3 +1718,134 @@ $t$ & Element$^\dagger$ & $x=0.0$ & $x=0.25$ & $x=0.5$ & $x=0.75$ \\
 \bottomrule
 \end{tabular}\par\smallskip\footnotesize $\dagger$T1, triangular element mesh with $\Delta t = 0.1$; T2, triangular element mesh with $\Delta t = 0.05$; R1, rectangular element mesh with $\Delta t = 0.1$; R2, rectangular element mesh with $\Delta t = 0.05$. In all cases, $\alpha = 0.5$.
 \end{table}
+% Source PDF 509
+\origpage{499}%
+\subsection{Hyperbolic Equations}
+
+The transverse motion of a membrane, for example, is governed by the partial differential equation of the form,
+\[c \frac{\partial^2 u}{\partial t^2} - \frac{\partial}{\partial x} \left( a_{11} \frac{\partial u}{\partial x} \right) - \frac{\partial}{\partial y} \left( a_{22} \frac{\partial u}{\partial y} \right) + a_0 u = f(x, y, t)\tag{8.6.14a}\]
+where $u(x, y, t)$ denotes the transverse deflection, $c$ the material density of the membrane, $a_{11}$ and $a_{22}$ are the tensions in the $x$ and $y$ directions of the membrane, $a_0$ is the modulus of elastic foundation on which the membrane is stretched (often $a_0 = 0$, i.e., there is no foundation), and $f(x, y, t)$ is the transversely distributed force. Equation (8.6.14a) is known as the \emph{wave equation} and is classified mathematically as a hyperbolic equation. The function $u$ must be determined such that it satisfies (8.6.14a) in a region $\Omega$ and the following boundary and initial conditions:
+\[u = \hat{u} \quad \text{on } \Gamma \quad \text{or} \quad q_n = \hat{q}_n \quad \text{on } \Gamma \quad (t \geq 0)\tag{8.6.14b}\]
+\[u(x, y, 0) = u_0(x, y), \quad \frac{\partial u}{\partial t}(x, y, 0) = v_0(x, y)\tag{8.6.14c}\]
+where $\hat{u}$ and $\hat{q}_n$ are specified boundary values of $u$ and $q_n$ [see (8.6.2b)], and $u_0$ and $v_0$ are specified initial values of $u$ and its time derivative, respectively.
+
+The weak form of (8.6.14a) and (8.6.14b) over a typical element $\Omega_e$ is similar to that of (8.6.1) [see Eq. (8.6.4)], except that here we have the second time derivative of $u$:
+\[0 = \int_{\Omega_e} \left[ v \left( c \frac{\partial^2 u}{\partial t^2} + a_0 u - f \right) + a_{11} \frac{\partial v}{\partial x} \frac{\partial u}{\partial x} + a_{22} \frac{\partial v}{\partial y} \frac{\partial u}{\partial y} \right] \dd x \dd y - \oint_{\Gamma_e} q_n v \dd s\tag{8.6.15}\]
+where $v = v(x, y)$ is the weight function.
+
+The semidiscrete finite element model is obtained by substituting the finite element approximation (8.6.5) for $u$ and $v = \psi_i$ into (8.6.15):
+\[0 = \sum_{j=1}^n \left( M_{ij}^e \frac{\dd^2 u_j^e}{\dd t^2} + K_{ij}^e u_j^e \right) - f_i^e - Q_i^e\tag{8.6.16a}\]
+or, in matrix form, we have
+\[[M^e]\{\ddot{u}^e\} + [K^e]\{u^e\} = \{f^e\} + \{Q^e\}\tag{8.6.16b}\]
+The coefficients $M_{ij}^e$, $K_{ij}^e$, and $f_i^e$ are the same as those in (8.6.6c).
+
+\topic{Eigenvalue Analysis}
+The problem of finding $u_j(t) = U_j \e^{-\ii \omega t}$ ($\ii = \sqrt{-1}$) such that (8.6.16a) and (8.6.16b) hold for homogeneous boundary and initial conditions and $f = 0$ is called an eigenvalue problem associated with (8.6.14a). We obtain,
+\[(-\omega^2 [M^e] + [K^e])\{u^e\} = \{Q^e\}\tag{8.6.17}\]
+The eigenvalues $\omega^2$ and eigenfunctions $\sum_j^n U_j \psi_j(x, y)$ are determined from the assembled equations associated with (8.6.17), after imposing the homogeneous boundary conditions.
+
+% Source PDF 510
+\origpage{500}%
+For a membrane problem, $\omega$ denotes the frequency of natural vibration. The number of eigenvalues of the discrete system (8.6.17) of the problem is equal to the number of unknown nodal values of $U$ in the mesh.
+
+\examplehead{8.6.3}{(Natural Vibration Analysis)}
+Consider the free vibrations of a homogeneous-material rectangular membrane of dimension $a$ by $b$ (in ft.), material density $\rho$ (in slugs/ft.\textsuperscript{2}), and fixed on all its edges, i.e., $u = 0$ on $\Gamma$. Although the problem has symmetry about the center horizontal line and center vertical lines of the domain (see Fig.~8.6.4), use of any symmetry in the finite element analysis will eliminate the unsymmetric modes of vibration of the membrane. For example, if we consider a quadrant of the domain in the finite element analysis, the frequencies $\omega_{mn}$ ($m, n \neq 1, 3, 5, \dots$) and associated eigenfunctions will be missed in the results [i.e., we can only obtain $\omega_{mn}$ ($m, n = 1, 3, 5, \dots$)]. By considering the full domain, the first $N$ frequencies allowed by the mesh can be computed, where $N$ is the number of unknown nodal values in the mesh.
+
+If only the first eigenvalue $\omega_{11}$ is of interest or only symmetric frequencies are required, we can use a quadrant of the domain in the analysis. Indeed, results of Example~8.6.1 are applicable here, with $\lambda_{mn} = \omega_{mn}^2$. The results presented in Table~8.6.1 can be interpreted as the squares of the symmetric natural frequencies of a square $a = b = 2$ membrane with $\rho = 1$ and $a_{11} = a_{22} \equiv T = 1$. The exact natural frequencies of a rectangular membrane of dimension $a$ by $b$, with tensions $a_{11} = a_{22} = T$ and density $\rho$ are:
+\[\omega_{mn} = \pi \sqrt{\frac{T}{\rho}} \sqrt{\frac{m^2}{a^2} + \frac{n^2}{b^2}} \quad (m, n = 1, 2, \dots)\]
+To obtain all the frequencies, the full domain must be modeled.
+
+Table~8.6.4 contains the first nine frequencies of a rectangular membrane of 4 ft. by 2 ft., tension $T = 12.5$ lb/ft., and density $\rho = 2.5$ slugs/ft.\textsuperscript{2}, as computed using various meshes of linear triangular and rectangular elements in the total domain. The convergence of the finite element results to the analytical solution is clear. The accuracy of frequencies associated with the symmetric modes is the same when $(n/2) \times (n/2)$ mesh used in a quadrant as when $n \times n$ mesh is used the total domain. The mesh of linear rectangular element yields more accurate results compared with the mesh of linear triangular elements.
+
+\bookfig{8.6.4}{Analysis of a rectangular membrane: (a) actual geometry and (b) computational domain with finite element mesh of rectangular elements and boundary conditions (4 \(\times\) 4 mesh of linear elements or 2 \(\times\) 2 mesh of nine-node quadratic elements).}
+% Source PDF 511
+\origpage{501}%
+\begin{table}[htbp]
+\centering\tabcap{8.6.4}{Comparison of natural frequencies computed using various meshes of linear triangular and rectangular elements with the analytical solution of a rectangular membrane fixed on all its sides ($a_{11} = a_{22} = 12.5$, $\rho = T = 2.5$).}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{cccccccc}
+\toprule
+&\multicolumn{3}{c}{Triangular (linear)}&\multicolumn{3}{c}{Rectangular (linear)}&\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$\omega_{mn}$ & $2\times 2$ & $4\times 4$ & $8\times 8$ & $2\times 2$ & $4\times 4$ & $8\times 8$ & Analytical \\
+\midrule
+$\omega_{11}$ & 5.0000 & 4.2266 & 4.0025 & 4.3303 & 4.0285 & 3.9522 & 3.9270 \\
+$\omega_{21}$ & --- & 5.9083 & 5.2068 & --- & 5.2899 & 5.0478 & 4.9673 \\
+$\omega_{31}$ & --- & 8.2392 & 6.8788 & --- & 7.2522 & 6.6020 & 6.3321 \\
+$\omega_{12}$ & --- & 8.3578 & 7.5271 & --- & 7.9527 & 7.4200 & 7.2410 \\
+$\omega_{22}$ & --- & 10.0618 & 8.4565 & --- & 8.6603 & 8.0571 & 7.8540 \\
+$\omega_{41}$ & --- & 12.1021 & 8.8856 & --- & 9.9805 & 8.5145 & 7.8540 \\
+$\omega_{32}$ & --- & 13.2011 & 9.9280 & --- & 12.7157 & 9.1117 & 8.7810 \\
+$\omega_{51}$ & --- & 14.6942 & 11.1193 & --- & 13.1700 & 10.5797 & 9.4574 \\
+$\omega_{42}$ & --- & 15.8117 & 11.4425 & --- & 14.0734 & 10.7280 & 9.9346 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\topic{Transient Analysis}
+The hyperbolic equation (8.6.16b) can be reduced to a system of algebraic equations by approximating the second-order time derivative. As discussed in Section~6.2, the Newmark time integration schemes are the most commonly used ones in structural dynamics. Since Eq. (8.6.16b) is a special case (with $[C] = [0]$) of Eq. (6.2.28a), the results in Eqs. (6.2.38)--(6.2.40) hold with $[C] = [0]$. For ready reference, the main results are summarized here.
+
+\topic{Newmark's Scheme}
+\[\begin{aligned}
+ \{u\}_{s+1} &= \{u\}_s + \Delta t \{\dot{u}\}_s + \frac{(\Delta t)^2}{2} \{\ddot{u}\}_{s+\gamma} \\
+ \{\dot{u}\}_{s+1} &= \{\dot{u}\}_s + \Delta t \{\ddot{u}\}_{s+\alpha} \\
+ \{\ddot{u}\}_{s+\theta} &= (1 - \theta) \{\ddot{u}\}_s + \theta \{\ddot{u}\}_{s+1} \end{aligned}\tag{8.6.18a}\]
+where
+
+\[\begin{aligned}
+ \alpha=\tfrac12,\ \gamma=\tfrac12:\quad &\text{constant-average acceleration method (stable scheme)}\\
+ \alpha=\tfrac12,\ \gamma=\tfrac13:\quad &\text{linear acceleration method (conditionally stable)}\\
+ \alpha=\tfrac12,\ \gamma=0:\quad &\text{central difference method (conditionally stable)}
+\end{aligned}\tag{8.6.18b}\]
+
+\topic{Stability Criterion}
+\[\Delta t < \Delta t_{\text{cri}} = \left[ \frac{1}{2} \omega_{\max}^2 (\alpha - \gamma) \right]^{-\frac{1}{2}}, \quad \alpha \geq \frac{1}{2}, \quad \gamma < \alpha\tag{8.6.19}\]
+% Source PDF 512
+\origpage{502}%
+where $\omega_{\max}^2$ is the maximum eigenvalue of the corresponding discrete eigenvalue problem (8.6.17) (i.e., the same mesh and element type used in the transient analysis must be used in the eigenvalue analysis). Note that a more refined mesh will yield a higher maximum eigenvalue and a lower $\Delta t_{\text{cri}}$.
+
+\topic{Time Marching Scheme}
+\[[\hat{K}^e]_{s+1}\{u^e\}_{s+1} = \{\hat{F}^e\}_{s,s+1}\tag{8.6.20a}\]
+where (the superscript $e$ is omitted for brevity in the following),
+\[[\hat{K}]_{s+1} = [K]_{s+1} + a_3[M]_{s+1}\]
+\[\{\hat{F}\}_{s,s+1} = \{F\}_{s+1} + [M]_{s+1}(a_3\{u\}_s + a_4\{\dot{u}\}_s + a_5\{\ddot{u}\}_s)\tag{8.6.20b}\]
+\[a_3 = \frac{2}{\gamma(\Delta t)^2}, \quad a_4 = \Delta t a_3, \quad a_5 = \frac{1}{\gamma} - 1\]
+Once $\{u\}_{s+1}$ is calculated from (8.6.20a), the velocities and accelerations at time $t_{s+1} = \Delta t(s+1)$ are calculated from
+\[\{\ddot{u}\}_{s+1} = a_3(\{u\}_{s+1} - \{u\}_s) - a_4\{\dot{u}\}_s - a_5\{\ddot{u}\}_s\]
+\[\{\dot{u}\}_{s+1} = \{\dot{u}\}_s + a_2\{\ddot{u}\}_s + a_1\{\ddot{u}\}_{s+1}\tag{8.6.21}\]
+\[a_1 = \alpha \Delta t, \quad a_2 = (1 - \alpha) \Delta t\]
+For the centered difference scheme ($\gamma = 0$), the alternative formulation of Problem 6.23 must be used.
+
+Note that (8.6.20a) is valid for an element. Therefore, operations indicated in (8.6.20b) are carried out for an element, and $[\hat{K}^e]$ and $\{\hat{F}^e\}$ are assembled as in a static analysis. For the first time step, the initial conditions on $u$ and $\partial u/\partial t$ are used to compute $\{u\}_0$ and $\{\dot{u}\}_0$ for each element of the entire mesh. The acceleration vector $\{\ddot{u}\}_0$ is computed from (8.6.16b) at $t = 0$:
+\[\{\ddot{u}\}_0 = [M]^{-1}(\{F\}_0 - [K]\{u\}_0)\tag{8.6.22}\]
+Often, it is assumed that $\{F\}_0 = \{0\}$. If the initial conditions are zero, $\{u\}_0 = \{0\}$, and the applied force is assumed to be zero at $t = 0$, we then take $\{\ddot{u}\}_0 = \{0\}$.
+
+\examplehead{8.6.4}{(Transient Analysis)}
+Consider a homogeneous rectangular membrane of sides $a = 4$ ft. and $b = 2$ ft. fixed on all its four edges. Assume that the tension in the membrane is 12.5 lb/ft. (i.e., $a_{11} = a_{22} = 12.5$) and the density is $\rho = c = 2.5$ slugs/ft.\textsuperscript{2}. The initial deflection of the membrane is assumed to be
+\[u_0(x, y) = 0.1(4x - x^2)(2y - y^2)\tag{8.6.23}\]
+and the initial velocity is $v_0 = 0$. We wish to determine the deflection $u(x, y, t)$ of the membrane as a function of time using the finite element method. The analytical solution of this problem
+% Source PDF 513
+\origpage{503}%
+is [see Kreyszig (1988), p. 684],
+\[u(x, y, t) = \frac{409.6}{\pi^6} \sum_{m,n=1,3,\dots} \frac{1}{m^3 n^3} \cos \omega_{mn} t \sin \frac{m\pi x}{4} \sin \frac{n\pi y}{2}\tag{8.6.24a}\]
+\[\omega_{mn} = \frac{\pi}{4} \sqrt{5(m^2 + 4n^2)}\tag{8.6.24b}\]
+where the origin of the $(x, y)$ coordinate system is located at the lower corner of the domain [see Fig.~8.6.4(a)].
+
+In the finite element analysis, we can utilize the biaxial symmetry of the problem and model one quadrant of the domain [see Fig.~8.6.4(b)]. We set up a new coordinate system $(\bar{x}, \bar{y})$ for the computational domain. The initial displacement in the new coordinates is given by (8.6.23) with $x$ and $y$ replaced in terms of $\bar{x}$ and $\bar{y}$: $x = \bar{x} + 2$, $y = \bar{y} + 1$. The initial values of $\ddot{u}$ are calculated using (8.6.22) with $\{F\}_0 = \{0\}$ and $\{u\}_0$ as given in (8.6.23) by $u_0(x, y)$. At $\bar{x} = 2$ and $\bar{y} = 1$, all nodal values for the function $u$ and its time derivatives are zero.
+
+As for the critical time step, we calculate $\lambda_{\max}$ from the solution of (8.6.17) using the same mesh as that used for the transient analysis and then use (8.6.19) to compute $\Delta t_{\text{cri}}$. Of course, for $\alpha = \frac{1}{2}$ and $\gamma = \frac{1}{2}$, there is no restriction on the time step for a stable solution. For a $4 \times 4$ mesh of linear rectangular elements in a quadrant, the maximum eigenvalue is found to be $\lambda_{\max} = 1072.68$, which yields $\Delta t_{\text{cri}} = 0.1058$ for the linear acceleration scheme ($\alpha = 0.5$, $\gamma = \frac{1}{3}$).
+
+Stability characteristics of the solutions computed using the constant-average acceleration ($\alpha = 0.5$, $\gamma = 0.5$) and linear acceleration ($\alpha = 0.5$, $\gamma = \frac{1}{3}$) schemes for $\Delta t = 0.25 > \Delta t_{\text{cri}}$ are shown in Fig.~8.6.5. Plots of the center deflection $u(0, 0, t)$ versus time $t$ are shown in Fig.~8.6.6. The finite element solutions are in good agreement with the analytical solution (8.6.24a) and (8.6.24b).
+
+\bookfig{8.6.5}{Stability characteristics of the constant-average acceleration and linear acceleration schemes (a $4 \times 4$ mesh of linear rectangular elements is used in a quadrant of the domain).}
+% Source PDF 514
+\origpage{504}%
+\bookfig{8.6.6}{Comparison of the center deflection obtained using various meshes with the analytical solution of a rectangular membrane with initial deflection.}
+
+\section{Summary}
+
+A step by step procedure for finite element formulation of second-order equations in two dimensions with a single dependent variable is presented. The Poisson equation in two dimensions is used to illustrate the steps involved. The steps include: weak formulation of the equation, finite element model development, derivation of the interpolation functions for linear triangular and rectangular elements, evaluation of element matrices and vectors, assembly of element equations, solution of equations, and postcomputation of the gradient of the solution. A number of illustrative problems of heat transfer (conduction and convection), fluid mechanics, and solid mechanics are discussed. Finally, the eigenvalue and time-dependent problems associated with the model equation are also discussed. This chapter constitutes the heart of the finite element analysis of two-dimensional problems in Chapters 10--12.
+
+\backsection{Problems}
+
+\textbf{Note:} Most problems require some formulative effort (sketching a mesh when it is not given, calculations of element matrices and source vectors in some cases, assembling equations, identifying the boundary conditions in terms of the nodal variables, writing condensed equations, and so on). In some cases, a complete solution is required. When the problem size is large, essential steps of setting up the problem are required. Many of these problems will be solved by \textbf{FEM2D} in Chapter~13.

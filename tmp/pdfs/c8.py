@@ -278,3 +278,19 @@ numtable(1731,1769,'8.6.3',r'''Time &&\multicolumn{4}{c}{Temperature along the l
 \cmidrule(lr){3-6}
 $t$ & Element$^\dagger$ & $x=0.0$ & $x=0.25$ & $x=0.5$ & $x=0.75$''',1736,'cccccc',opts=r'\small\setlength{\tabcolsep}{10pt}')
 page(508,lambda s:re.sub(r'\n([RT]\d &)',r'\n & \1',s))
+edit(509,(r'[\ddot{u}^e]',r'\{\ddot{u}^e\}'),('[u^e]',r'\{u^e\}'),('($i =',r'($\ii ='))
+numtable(1813,1835,'8.6.4',r'''&\multicolumn{3}{c}{Triangular (linear)}&\multicolumn{3}{c}{Rectangular (linear)}&\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$\omega_{mn}$ & $2\times 2$ & $4\times 4$ & $8\times 8$ & $2\times 2$ & $4\times 4$ & $8\times 8$ & Analytical''',1818,'c'*8,r'\small\setlength{\tabcolsep}{5pt}')
+edit(511,(' &  &  & ',' & '),(r'\omega_{22}$ & --- & 13',r'\omega_{32}$ & --- & 13'))
+line(1842,r'''\[\begin{aligned}
+ \{u\}_{s+1} &= \{u\}_s + \Delta t \{\dot{u}\}_s + \frac{(\Delta t)^2}{2} \{\ddot{u}\}_{s+\gamma} \\
+ \{\dot{u}\}_{s+1} &= \{\dot{u}\}_s + \Delta t \{\ddot{u}\}_{s+\alpha} \\
+ \{\ddot{u}\}_{s+\theta} &= (1 - \theta) \{\ddot{u}\}_s + \theta \{\ddot{u}\}_{s+1} \end{aligned}\tag{8.6.18a}\]''')
+block(1845,1851,r'''\[\begin{aligned}
+ \alpha=\tfrac12,\ \gamma=\tfrac12:\quad &\text{constant-average acceleration method (stable scheme)}\\
+ \alpha=\tfrac12,\ \gamma=\tfrac13:\quad &\text{linear acceleration method (conditionally stable)}\\
+ \alpha=\tfrac12,\ \gamma=0:\quad &\text{central difference method (conditionally stable)}
+\end{aligned}\tag{8.6.18b}\]''')
+edit(512,(r'a_4\{\ddot',r'a_4\{\dot'),(r'a_3\{u\}_{s+1} - \{u\}_s',r'a_3(\{u\}_{s+1} - \{u\}_s)'),(r'\{\ddot{u}\}_{s+1} = \{\ddot',r'\{\dot{u}\}_{s+1} = \{\dot'),(r'\{\ddot{u}\}_0$ for each',r'\{\dot{u}\}_0$ for each'),('velocity is $u_0','velocity is $v_0'))
+edit(513,(r'values of $\bar{u}',r'values of $\ddot{u}'),(r'\gamma = \frac{1}{3}$, there',r'\gamma = \frac{1}{2}$, there'))

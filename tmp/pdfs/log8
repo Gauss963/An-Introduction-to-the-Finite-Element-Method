@@ -1,11 +1,6 @@
 note: Running TeX ...
-warning: chapter8:1646: Overfull \hbox (1.59984pt too wide) in paragraph at lines 27--1646
-warning: chapter8:1663: Overfull \hbox (4.61823pt too wide) in paragraph at lines 38--1663
 note: Rerunning TeX because "part-8.aux" changed ...
-warning: chapter8:1646: Overfull \hbox (1.59984pt too wide) in paragraph at lines 27--1646
-warning: chapter8:1663: Overfull \hbox (4.61823pt too wide) in paragraph at lines 38--1663
-warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
 note: Running xdvipdfmx ...
-note: Writing `/Users/gauss/Documents/University/TextBook/An Introduction to the Finite Element Method/build/part-8.log` (33.7421875 KiB)
-note: Writing `/Users/gauss/Documents/University/TextBook/An Introduction to the Finite Element Method/build/part-8.pdf` (568.7197265625 KiB)
+note: Writing `/Users/gauss/Documents/University/TextBook/An Introduction to the Finite Element Method/build/part-8.log` (33.6748046875 KiB)
+note: Writing `/Users/gauss/Documents/University/TextBook/An Introduction to the Finite Element Method/build/part-8.pdf` (620.6416015625 KiB)
 note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)

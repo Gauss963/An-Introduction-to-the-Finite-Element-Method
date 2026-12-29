@@ -70,7 +70,7 @@ def profiles():
     s=[r'\begin{tikzpicture}[font=\footnotesize]']
     temp=evolution(.005)
     for k in range(2):
-        s.append(fr'\begin{{scope}}[xshift={8.17*k}cm,x=5.8cm,y=20cm]')
+        s.append(fr'\begin{{scope}}[xshift={8.06*k}cm,x=5.65cm,y=20cm]')
         s.append(r'''\draw[profile] (0,0) rectangle (1,.35);
 \foreach \i in {0,...,25}\draw[Guide,thin] (.04*\i,0)--++(0,-.005) (.04*\i,.35)--++(0,.005);
 \foreach \i in {0,...,35}\draw[Guide,thin] (0,.01*\i)--++(-.016,0) (1,.01*\i)--++(.016,0);

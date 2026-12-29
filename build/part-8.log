@@ -1007,18 +1007,10 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (figures/fig-8.5.9) [70] (figures/fig-8.5.10) [71] [72] (figures/fig-8.5.11)
 [73] (figures/fig-8.5.12) (figures/fig-8.5.13) [74] [75] [76]
 (figures/fig-8.5.14) [77] [78] [79] (figures/fig-8.5.15) [80] [81] [82]
-[83] [84] [85] [86] (figures/fig-8.6.1)
-Overfull \hbox (1.59984pt too wide) in paragraph at lines 27--1646
- [][] 
- []
-
-[87] (figures/fig-8.6.2) (figures/fig-8.6.3)
-Overfull \hbox (4.61823pt too wide) in paragraph at lines 38--1663
- [][] 
- []
-
-) [88] [89] [90] (part-8.aux)
+[83] [84] [85] [86] (figures/fig-8.6.1) [87] (figures/fig-8.6.2)
+(figures/fig-8.6.3) [88] [89] [90] (figures/fig-8.6.4) [91] [92] [93]
+(figures/fig-8.6.5) (figures/fig-8.6.6) [94] [95]) [96] (part-8.aux)
 Package rerunfilecheck Info: File `part-8.out' has not changed.
-(rerunfilecheck)             Checksum: 9912A5510F760EE63EE2EBB3F7119CEA;4732.
+(rerunfilecheck)             Checksum: 9C303581D2FBD669526743E186F0A765;5082.
  )
-Output written on part-8.xdv (90 pages, 3210404 bytes).
+Output written on part-8.xdv (96 pages, 3475716 bytes).
