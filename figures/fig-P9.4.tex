@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small,inner sep=1.5pt]
+\coordinate (A) at (0,.98);\coordinate (B) at (5.21,0);\coordinate (C) at (3.34,4.4);
+\draw[profile,fill=Light] (A)--(B)--(C)--cycle;
+\foreach \i in {0,...,3}{
+ \pgfmathtruncatemacro{\n}{\i+1}
+ \pgfmathtruncatemacro{\m}{\i+5}
+ \pgfmathtruncatemacro{\k}{\i+9}
+ \node[joint,label=below:\n] at ($(A)!{\i/4}!(B)$){};
+ \node[joint,label=right:\m] at ($(B)!{\i/4}!(C)$){};
+ \node[joint,label=above left:\k] at ($(C)!{\i/4}!(A)$){};}
+\foreach \x/\y/\n in {2.1375/1.59/13,3.44/1.345/14,2.9725/2.445/15}
+ \node[joint,label=left:\n] at (\x,\y){};
+\end{tikzpicture}

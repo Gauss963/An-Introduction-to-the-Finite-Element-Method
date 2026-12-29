@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light] (-2.38,0)--(2.38,0)--(0,4.1223)--cycle;
+\draw[axis] (0,0)--(3.34,0) node[right]{$\xi$};
+\draw[axis] (0,0)--(0,5.06) node[above]{$\eta$};
+\draw[measure] (-2.38,-.47)--(0,-.47) node[midway,fill=white]{$1$};
+\draw[measure] (0,-.47)--(2.38,-.47) node[midway,fill=white]{$1$};
+\draw[Guide] (-3.22,4.1223)--(-.4,4.1223) (-3.22,0)--(-2.49,0);
+\draw[measure] (-2.98,0)--(-2.98,4.1223) node[midway,fill=white]{$\sqrt3$};
+\foreach \x in {-2.38,0,2.38}\draw[Guide] (\x,-.1)--(\x,-.66);
+\draw[Guide] (-1.19,2.061)--(-3.52,3.11) node[left]{$\eta=\sqrt3(1+\xi)$}
+ (1.19,2.061)--(3.52,3.11) node[right]{$\eta=\sqrt3(1-\xi)$};
+\node[joint,label=above left:1] at (-2.38,0){};
+\node[joint,label=above right:2] at (2.38,0){};
+\node[joint,label=right:3] at (0,4.1223){};
+\end{tikzpicture}

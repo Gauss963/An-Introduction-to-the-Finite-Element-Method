@@ -1,0 +1,8 @@
+\begin{tikzpicture}[font=\footnotesize,inner sep=1.5pt]
+\draw[profile,fill=Light] (0,0) rectangle (4,4);
+\foreach \x/\y/\p/\n in {0/0/above right/1,4/0/above left/2,4/4/below left/3,0/4/below right/4}
+ \node[joint,label=\p:\n] at (\x,\y){};\draw[axis] (2,2)--(5.11,2) node[right]{$\xi$};
+\draw[axis] (2,2)--(2,5.19) node[left]{$\eta$};
+\draw[measure] (-.48,0)--(-.48,4) node[midway,left]{$2$};
+\draw[measure] (0,-.48)--(4,-.48) node[midway,below]{$2$};\node[joint,label=below left:5] at (2,2){};
+\end{tikzpicture}

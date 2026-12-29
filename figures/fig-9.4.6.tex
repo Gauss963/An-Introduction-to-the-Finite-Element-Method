@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small,align=center]
+\foreach \y/\p in {0/a,-4.17/b}{
+ \begin{scope}[shift={(0,\y)}]
+ \draw[profile,fill=Light] (0,0) rectangle (12.45,3.19);
+ \draw[profile,fill=FieldTeal!13] (3.69,0) rectangle (7.71,3.19);
+ \foreach \x in {0,3.69,7.71,10.08,12.45}\foreach \v in {0,3.19}\node[joint] at (\x,\v){};
+ \foreach \x in {7.71,12.45}\node[joint] at (\x,1.595){};
+ \node at (1.845,1.6){Linear element};
+ \node at (10.08,1.6){Quadratic element};
+ \node at (-.72,1.6){(\p)};
+ \ifdim\y pt<0pt
+ \draw[load] (6.56,1.91) node[left,align=center]{Use constraint\\condition}--(7.61,1.6);
+ \else\node at (5.7,1.6){Transition\\element};\fi
+ \end{scope}}
+\end{tikzpicture}

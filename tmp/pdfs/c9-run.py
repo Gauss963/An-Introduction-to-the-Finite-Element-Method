@@ -138,7 +138,40 @@ $W_2=0.125\,939\,180\,544,\qquad W_3=0.132\,394\,152\,788$.
 \end{table}''')
 for n in (541,542):line(n,fracmat)
 edit(570,(r'\begin{aligned}&-',r'\begin{aligned} &-'),(r'\frac{1 \cdot 4 \times 38 \cdot 1}{2 \cdot 361 \cdot 3}',r'\frac12\frac{4\times38}{361}\frac13'))
+edit(573,(r'\begin{enumerate}',r'\begin{enumerate}[resume]'))
+for i,v in [(575,'in terms'),(576,'to have'),(577,'is the heat'),(578,'between deformable')]:edit(i,('}\n\n'+v,'}\n'+v))
+edit(574,('former\n\n','former\n'))
+edit(575,('midside node\n\n','midside node\n'))
+def problems(a,b):
+ for i in range(a,b+1):
+  page(i,lambda s:re.sub(r'(?m)^(?:\\textbf\{)?(9\.\d+(?:--9\.\d+)?)\}? ',r'\\problem{\1} ',s))
+  page(i,lambda s:re.sub(r'(?m)^(?:\\textbf\{)?Figure (P9\.\d+)\}?$',r'\\bookfig{\1}{}',s))
+def duo(i,k,l):
+ a=r'\bookfig{P9.'+str(k)+'}{}'
+ b=r'\bookfig{P9.'+str(l)+'}{}'
+ assert a+'\n\n'+b in pages[i]
+ edit(i,(a+'\n\n'+b,r'''\begin{figure}[htbp]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P9.%s}\figcap{P9.%s}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P9.%s}\figcap{P9.%s}{}\end{minipage}
+\end{figure}'''%(k,k,l,l)))
+edit(578,(r'\section{Summary}',r'\clearpage\section{Summary}'))
+edit(580,('    Answer:',r'\emph{Answer:}'))
+edit(581,('Gauss-Legendre','Gauss--Legendre'))
+line(732,lambda s:fracmat(s.replace(r'\left\{ dx_e \right\}',r'\begin{Bmatrix}\dd x_e \\ \dd y_e\end{Bmatrix}').replace('[J]','[T]')))
+line(734,fracmat)
+edit(582,('transpose of $[J]','transpose of $[T]'))
+block(738,739,lambda s:fracmat(s.replace(r'\[',r'{\small\[\begin{aligned}').replace(' = ',' &= ').replace(r'\times',r'&\quad\times\left(').replace(r'\]',r'\right)\end{aligned}\]}')))
+line(741,lambda s:fracmat(s).replace('bmatrix','Bmatrix',2))
+edit(583,('(Continuation of Problem 9.16)',r'\emph{(Continuation of Problem 9.16)}'))
+edit(584,(r'^\epsilon','^e'),('Newton-Cotes','Newton--Cotes'))
+problems(579,584)
+duo(580,4,6)
+duo(581,8,9)
+duo(581,10,12)
+for i in range(579,585):
+ page(i,lambda s:re.sub(r'\\bookfig\{(P9\.\d+)\}\{\}',r'\\begin{figure}[H]\\centering\\input{figures/fig-\1}\\figcap{\1}{}\\end{figure}',s))
+edit(584,(r'\backsection{References',r'\clearpage\backsection{References'))
 for i in list(pages):
- if i>571:del pages[i]
+ if i>584:del pages[i]
 from finalize import finish
 finish()

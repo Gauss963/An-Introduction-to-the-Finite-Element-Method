@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\footnotesize,inner sep=1.5pt]
+\begin{scope}[scale=0.454]
+\draw[profile,fill=Light] (0,0)--(6,0) .. controls (6,0.375) and (6.3,0.99) .. (6.5,1.5)
+ .. controls (6.9,2.52) and (8.68,5.4) .. (10,6)--(0,6)--cycle;
+\draw[axis] (0,0)--(9,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,7.85) node[left]{$y$};\node[joint,label=above right:1] at (0,0){};
+\node[joint,label=above:2] at (3,0){};
+\node[joint,label=above left:3] at (6,0){};
+\node[joint,label=right:4] at (0,3){};
+\node[joint,label=left:5] at (6.5,1.5){};
+\node[joint,label=below right:6] at (0,6){};
+\node[joint,label=below:7] at (5,6){};
+\node[joint,label=below:8] at (10,6){};
+\draw[measure] (0,-1.01322)--(3,-1.01322) node[midway,below]{3~cm};
+\draw[measure] (0,7.01322)--(5,7.01322) node[midway,above]{5~cm};
+\draw[measure] (-1.01322,0)--(-1.01322,3) node[midway,left]{3~cm};
+\draw[measure] (3,-1.01322)--(6,-1.01322) node[midway,below]{3~cm};
+\draw[measure] (5,7.01322)--(10,7.01322) node[midway,above]{5~cm};
+\draw[measure] (-1.01322,3)--(-1.01322,6) node[midway,left]{3~cm};
+\draw[measure] (7.55727,0)--(7.55727,1.5) node[midway,right]{1.5~cm};
+\draw[Guide] (6.5,1.5)--(7.86564,1.5) (6,0)--(6,-1.54185) (6.5,0)--(6.5,-1.54185);
+\draw[load] (8.12996,-2.18062) node[right]{0.5~cm}--(6.5,-1.01322);
+\draw[axis] (4.72247,-1.01322)--(6,-1.01322);
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small]
+\foreach \y/\p in {0/a,-4.83/b,-9.66/c}{
+\begin{scope}[shift={(0,\y)}]
+\def\outline{(-5.41,0)--(5.41,0)--(5.13,-1.25)--(4.57,-1.93)--(3.47,-2.41)--(1.52,-2.96)--(.4,-3.08)--(-.34,-3.08)--(-1.27,-2.97)--(-2.48,-2.72)--(-3.61,-2.35)--(-4.76,-1.83)--(-5.41,-.45)--cycle}
+\begin{scope}
+\clip \outline;
+\fill[Light] (-5.5,-3.2) rectangle (5.5,0);
+\foreach \x in {-2.48,-1.27,-.69,-.4,-.22,-.09,0,.11,.26,.44,.69,1.27,2.84}\draw[BodyBlue,thin] (\x,0)--(\x,-3.18);
+\foreach \v in {-.18,-.45,-.83,-1.29,-1.89,-2.68}\draw[BodyBlue,thin] (-5.5,\v)--(5.5,\v);
+\end{scope}
+\draw[profile] \outline;
+\node at (-6.29,-.21){(\p)};
+\end{scope}}
+\draw[profile,fill=FieldTeal!20] (0,.94) circle (.94);
+\draw[load,thick] (0,1.02)--(0,.3);
+\draw[load,very thick] (0,-3.64)--(0,-4.83);
+\begin{scope}[shift={(0,-9.66)}]
+\draw[ForceRed,thick] plot[domain=-.68:.68,samples=41] (\x,{1.28*cos(90*\x/.68)});
+\foreach \i in {-4,...,4}\draw[load] (.136*\i,{1.28*cos(18*\i)})--(.136*\i,0);
+\end{scope}
+\end{tikzpicture}

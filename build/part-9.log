@@ -1010,9 +1010,20 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 ) (figures/fig-9.3.1-gauss4) [25] [26] [27] (figures/fig-9.3.5) [28] [29]
 [30] (figures/fig-9.3.3-skew) [31] (figures/fig-9.3.6) [32]
 (figures/fig-9.3.2-tri1) (figures/fig-9.3.2-tri3) (figures/fig-9.3.2-tri4)
-(figures/fig-9.3.2-tri7) [33] [34] (figures/fig-9.3.7) [35] [36]) [37]
-(part-9.aux)
+(figures/fig-9.3.2-tri7) [33] [34] (figures/fig-9.3.7) [35] [36]
+(figures/fig-9.4.1) [37] (figures/fig-9.4.2) [38] (figures/fig-9.4.3)
+(figures/fig-9.4.4) (figures/fig-9.4.5) [39] [40] (figures/fig-9.4.6)
+(figures/fig-9.4.7) (figures/fig-9.4.8) (figures/fig-9.4.9) (figures/fig-9.4.10
+) [41] [42] [43] [44] [45] (figures/fig-P9.1) (figures/fig-P9.2) [46
+
+]
+(figures/fig-P9.3) (figures/fig-P9.4) (figures/fig-P9.6) [47] (figures/fig-P9.8
+) (figures/fig-P9.9) (figures/fig-P9.10) (figures/fig-P9.12) [48]
+(figures/fig-P9.13) (figures/fig-P9.14) [49] [50] (figures/fig-P9.18)
+(figures/fig-P9.19) [51] [52]) [53
+
+] (part-9.aux)
 Package rerunfilecheck Info: File `part-9.out' has not changed.
-(rerunfilecheck)             Checksum: FB5D0EF310FE3BCD81E6FEE3F1C933FD;3060.
+(rerunfilecheck)             Checksum: 67757F6207A55CFC1E708461E457703D;3781.
  )
-Output written on part-9.xdv (37 pages, 2048532 bytes).
+Output written on part-9.xdv (53 pages, 2830904 bytes).

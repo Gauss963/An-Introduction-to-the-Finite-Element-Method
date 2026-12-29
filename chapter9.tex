@@ -613,3 +613,198 @@ If $J^e$ is zero, then a nonzero area element in the real element is mapped into
 In general, the Jacobian is a function of $\xi$ and $\eta$, implying that the real element is nonuniformly mapped into the master element, i.e., the element is distorted. Excessive distortion of elements is not good because a nonzero area element can be mapped into a zero or nearly zero area.
 
 To ensure $J^e > 0$ and keep within the extreme limits of acceptable distortion, certain geometric shapes of real elements must be avoided. For example, the interior angle at each vertex of a triangular element should not be equal to either $0^\circ$ or $180^\circ$. Indeed, in practice the angle should reasonably be larger than $0^\circ$ and smaller than $180^\circ$ to avoid numerical ill-conditioning of element matrices. Although the acceptable range depends on the problem, the range $15^\circ - 165^\circ$ can be used as a guide. Figure 9.4.1 shows elements with unacceptable vertex angles for straight-sided and curved-sided elements.
+% Source PDF 572
+\origpage{563}%
+\bookfig{9.4.1}{Finite elements with unacceptable vertex angles: (a) linear quadrilateral elements; (b) linear triangular elements; and (c) quadratic triangular elements. The angles marked are either too small compared with $0^\circ$ or too large compared with $180^\circ$.}
+
+For higher-order Lagrange elements (also called the $C^0$ elements), the locations of the interior nodes contribute to the element distortion, and therefore they are constrained to lie within certain distance from the vertex nodes. For example, in the case of a quadratic element the midside node should be at a distance not less than one-fourth of the length of the side from the vertex nodes (see Fig.~9.4.2). When the midside node is located exactly at a distance of one-fourth of the side length from a vertex, the element exhibits special properties (see Problem 9.19). Such elements, called \emph{quarter-point elements}, are used in fracture mechanics problems to represent an inverse square-root singularity in the gradient of the solution at the nearest vertex node.
+
+\subsection{Mesh Generation}
+
+Generation of a finite element mesh for a given problem should follow the guidelines listed below:
+\begin{enumerate}
+\item The mesh should represent the geometry of the computational domain and load representation accurately.
+\end{enumerate}
+% Source PDF 573
+\origpage{564}%
+\bookfig{9.4.2}{Range of acceptable locations of the midside nodes for quadratic elements: (a) eight-node quadratic element and six-node quadratic triangular element; and (b) the quarter-point quadrilateral element.}
+\begin{enumerate}[resume]
+\item The mesh should be such that large gradients in the solution are adequately represented.
+
+\item The mesh should not contain elements with unacceptable geometries, especially in regions of large gradients.
+\end{enumerate}
+
+Within the above guidelines, the mesh used can be \emph{coarse} (i.e., have few elements) or \emph{refined} (i.e., have many elements), and may consist of one or more orders and types of elements (e.g., linear and quadratic, triangular and quadrilateral). A judicious choice of element order and type could save computational cost while giving accurate results. It should be noted that the choice of elements and mesh is problem-dependent. What works well for one problem may not work well for another problem. An analyst with physical insight into the process being simulated can make a better choice of elements and mesh for the problem at hand. We should start with a coarse mesh that meets the three requirements listed above, exploit symmetries available in the problem, and evaluate the results thus obtained in light of physical understanding and approximate analytical and/or experimental information. These results can be used to guide subsequent mesh refinements and analyses.
+
+Generation of meshes of single element type is easy because elements of the same degree are compatible with each other (see Fig.~9.4.3). Mesh refinements involve several options. Refine the mesh by subdividing existing elements into two or more elements of the same type [see Fig.~9.4.4(a)]. This is called the \emph{h-version mesh refinement}. Alternatively, existing elements can be replaced by elements of higher order [see Fig.~9.4.4(b)]. This type of refinement is called the \emph{p-version mesh refinement}. The \emph{h}, \emph{p-version mesh refinement}, in which elements are subdivided into two or more elements in some places and replaced with higher-order elements in other places. Generally, local mesh refinements should be such that very small elements are not placed adjacent to very large ones (see Fig.~9.4.5).
+% Source PDF 574
+\origpage{565}%
+\bookfig{9.4.3}{Connecting elements of the same order. The $C^0$ elements of the same order ensure the $C^0$ continuity along the element interfaces: (a) linear elements; and (b) quadratic and cubic elements.}
+
+Combining elements of different \emph{kinds} naturally arises in solid and structural mechanics problems. For example, plate bending elements (2-D) can be connected to a beam element (1-D). If the plate element is based on the classical plate theory (see Chapter~12), the beam element should be one based on the Euler--Bernoulli beam theory so that they have the same degrees of freedom at the connecting node. When a plane elasticity element (see Chapter~11) is connected to a beam element, which are not compatible with the former
+\bookfig{9.4.4}{The (a) $h$-version and (b) $p$-version mesh refinements.}
+% Source PDF 575
+\origpage{566}%
+\bookfig{9.4.5}{Finite element mesh refinements. Meshes shown in (a) and (c) are acceptable, and those shown in (b) and (d) are unacceptable.}
+in terms of the degrees of freedom at the nodes, we must construct a special element that makes the transition from the 2-D plane elasticity element to the 1-D beam element (see Problem 11.8). Such elements are called \emph{transition elements}.
+
+Combining elements of different order, say linear to quadratic elements, may be necessary to accomplish local mesh refinements. There are two ways to do this. One way is to use a transition element, which has different number of nodes on different sides [see Fig.~9.4.6(a)]. The other way is to impose a condition that constrains the midside node
+\bookfig{9.4.6}{Combining different order elements: (a) use of a transition element that has three sides linear and one side quadratic; and (b) use of a linear constraint equation to connect a linear side to a quadratic side.}
+% Source PDF 576
+\origpage{567}%
+\bookfig{9.4.7}{Various types of incompatible connections of finite elements. In all cases the interelement continuity of the function is violated along the connecting side.}
+to have the same value as that experienced at the node by the lower-order element [see Fig.~9.4.6(b)]. However, such combinations do not enforce interelement continuity of the solution along the entire interface. Figure 9.4.7 contains element connections that do not satisfy the $C^0$ continuity along the connecting sides. Use of transition elements and constraint conditions in local mesh refinements is a common practice. Figure 9.4.8 shows a few examples of such refinements.
+
+\subsection{Load Representation}
+
+Computation of the nodal contributions of a distributed boundary source was discussed in Chapter~8 [see Eq. (8.2.56)]. The accuracy of the result depends on the element and mesh used to represent the domain. For example, in heat transfer problems the boundary source
+% Source PDF 577
+\origpage{568}%
+\bookfig{9.4.8}{Some examples of local mesh refinements; (a) with compatible ($C^0$-continuous) elements; (b) with transition elements (or when constraint conditions are imposed) between linear elements; and (c) with transition elements between quadratic elements. In (b) and (c), the transition elements can be between linear and quadratic, and quadratic and cubic elements, respectively.}
+is the heat flux across (i.e., normal to) the boundary. Use of linear elements, for example, to represent the boundary will change the actual distribution (see Fig.~9.4.9). Of course, $h$-version or $p$-version mesh refinements will improve the representation of the boundary flux.
+
+Another situation where representation of boundary forces is subject to different interpretations is found when the force is due to contact between two bodies. For example, a solid plate in contact with a circular disc generates a reactive force that can be represented either as a point load or as a locally distributed force. Representation of the contact force
+
+\bookfig{9.4.9}{Approximation of the boundary fluxes in the finite element method; (a) actual geometry of the domain and distribution of flux; (b) approximation of the domain by linear finite elements and associated representation of the boundary flux; and (c) approximation of the domain by quadratic finite elements and associated representation of the boundary flux.}
+% Source PDF 578
+\origpage{569}%
+\bookfig{9.4.10}{Representation of contact pressure developed between two bodies; (a) geometry of the bodies in contact; (b) representation of the contact pressure as a point load; and (c) representation of the contact pressure as a distributed surface load. In the latter case, often the surface area of the distributed force is unknown.}
+between deformable bodies as a point load is an approximation of the true distribution. A sine distribution might be more realistic representation of the actual force (see Fig.~9.4.10).
+
+\clearpage\section{Summary}
+
+In this chapter three major topics have been discussed: (1) Lagrange interpolation functions for triangular and rectangular elements; (2) numerical integration to evaluate integral expressions over triangular and rectangular elements; and (3) some modeling guidelines. Interpolation functions for linear, quadratic, and cubic triangular elements are developed using the area coordinates. Linear, quadratic, and cubic interpolation functions for Lagrange and serendipity family of rectangular elements are also developed. A systematic description of numerical evaluation of integral expressions involving interpolation functions and their derivatives with respect to global coordinates has been presented. This development is
+% Source PDF 579
+\origpage{570}%
+suitable for computer implementation, as will be seen in Chapter~13. Modeling is an art that can be improved by experience and understanding of physical interactions involved in the process. It is necessary to critically evaluate the computed results before using them. The guidelines are given to encourage good modeling practice, and they should be followed to determine the actual “working” model.
+
+\backsection{Problems}
+
+\problem{9.1} Show that the interpolation functions for the three-node equilateral triangular element given in Fig.~P9.1 are
+\[\psi_1 = \frac{1}{2} \left( 1 - \xi - \frac{1}{\sqrt{34}} \eta \right), \quad \psi_2 = \frac{1}{2} \left( 1 + \xi - \frac{1}{\sqrt{34}} \eta \right), \quad \psi_3 = \frac{1}{\sqrt{34}} \eta\]
+\begin{figure}[H]\centering\input{figures/fig-P9.1}\figcap{P9.1}{}\end{figure}
+
+\problem{9.2} Show that the interpolation functions that involve the term $\xi^2 + \eta^2$ for the five-node rectangular element shown in Fig.~P9.2 are given by
+\[\psi_1 = 0.25(-\xi - \eta + \xi \eta) + 0.125(\xi^2 + \eta^2)\]
+\[\psi_2 = 0.25(\xi - \eta - \xi \eta) + 0.125(\xi^2 + \eta^2)\]
+\[\psi_3 = 0.25(\xi + \eta + \xi \eta) + 0.125(\xi^2 + \eta^2)\]
+\[\psi_4 = 0.25(-\xi + \eta - \xi \eta) + 0.125(\xi^2 + \eta^2)\]
+\[\psi_5 = 1 - 0.5(\xi^2 + \eta^2)\]
+\begin{figure}[H]\centering\input{figures/fig-P9.2}\figcap{P9.2}{}\end{figure}
+% Source PDF 580
+\origpage{571}%
+\problem{9.3} Calculate the interpolation functions $\psi_i(x, y)$ for the quadratic triangular element shown in Fig.~P9.3. \emph{Hint:} Use Eq. (9.2.16), where $L_i$ are given by Eq. (9.2.9).
+
+\begin{figure}[H]\centering\input{figures/fig-P9.3}\figcap{P9.3}{}\end{figure}
+
+\problem{9.4} Determine the interpolation function $\psi_{14}$ in terms of the area coordinates, $L_i$ for the triangular element shown in Fig.~P9.4. 
+\emph{Answer:} $32L_1L_2L_3(4L_2 - 1)$.
+
+\begin{figure}[htbp]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P9.4}\figcap{P9.4}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P9.6}\figcap{P9.6}{}\end{minipage}
+\end{figure}
+
+\problem{9.5} Derive the interpolation function of a corner node in a cubic serendipity element.
+
+\problem{9.6} Consider the five-node element shown in Fig.~P9.6. Using the basic linear and quadratic interpolations along the coordinate directions $\xi$ and $\eta$, derive the interpolation functions for the element. Note that the element can be used as a transition element connecting four-node elements to eight- or nine-node elements.
+
+\problem{9.7} (\emph{Nodeless variables}) Consider the four-node rectangular element with interpolation of the form
+\[u = \sum_{i=1}^4 u_i \psi_i + \sum_{i=1}^4 c_i \phi_i\]
+where $u_i$ are the nodal values and $c_i$ are arbitrary constants. Determine the form of $\psi_i$ and $\phi_i$ for the element.
+
+\problem{9.8--9.10} Determine the Jacobian matrix and the transformation equations for the elements given in Fig.~P9.8--P9.10.
+% Source PDF 581
+\origpage{572}%
+\begin{figure}[htbp]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P9.8}\figcap{P9.8}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P9.9}\figcap{P9.9}{}\end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P9.10}\figcap{P9.10}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P9.12}\figcap{P9.12}{}\end{minipage}
+\end{figure}
+
+\problem{9.11} Using the Gauss--Legendre quadrature, determine the contribution of a constant distributed source to nodal points of the four-node finite element in Fig.~P9.9.
+
+\problem{9.12} For a 12-node serendipity (cubic) element, as illustrated in Fig.~P9.12, show that the Jacobian $J = J_{11}$ is
+\[\begin{aligned}
+ J &= 0.4375 + 0.84375(b-a) + 0.5625\eta - 0.84375(b-a)\eta \\
+ &\quad + 1.125\xi - 0.5625(a+b)\xi - 1.125\eta\xi + 0.5625(a+b)\eta\xi \\
+ &\quad + 1.6875\xi^2 - 2.53125(b-a)\xi^2 - 1.6875\eta\xi^2 + 2.53125(b-a)\eta\xi^2
+ \end{aligned}\]
+What can you conclude from the requirement $J > 0$?
+
+\problem{9.13} Determine the Jacobian of the eight-node rectangular element of Fig.~P9.13 in terms of the parameter $a$.
+
+\begin{figure}[H]\centering\input{figures/fig-P9.13}\figcap{P9.13}{}\end{figure}
+% Source PDF 582
+\origpage{573}%
+\problem{9.14} Determine the conditions on the location of node 3 of the quadrilateral element shown in Fig.~P9.14. Show that the transformation equations are given by
+\[x = \frac{1}{4}(1 + \xi) [2(1 - \eta) + a(1 + \eta)]\]
+\[y = \frac{1}{4}(1 + \eta) [2(1 - \xi) + b(1 + \xi)]\]
+\begin{figure}[H]\centering\input{figures/fig-P9.14}\figcap{P9.14}{}\end{figure}
+
+\problem{9.15} Determine the global derivatives of the interpolation functions for node 3 of the element shown in Fig.~P9.9.
+
+\problem{9.16} Let the transformation between the global coordinates $(x, y)$ and local normalized coordinates $(\xi, \eta)$ in a Lagrange element $\Omega_e$ be
+\[x = \sum_{i=1}^m x_i \hat{\psi}_i(\xi, \eta), \quad y = \sum_{i=1}^m y_i \hat{\psi}_i(\xi, \eta)\]
+where $(x_i, y_i)$ denote the global coordinates of the element nodes. The differential lengths in the two coordinates are related by
+\[\dd x_e = \frac{\partial x_e}{\partial \xi} \dd \xi + \frac{\partial x_e}{\partial \eta} \dd \eta, \quad \dd y_e = \frac{\partial y_e}{\partial \xi} \xi + \frac{\partial y_e}{\partial \eta} \dd \eta\]
+or
+\[\begin{Bmatrix}\dd x_e \\[7pt] \dd y_e\end{Bmatrix} = \begin{bmatrix} \dfrac{\partial x_e}{\partial \xi} & \dfrac{\partial x_e}{\partial \eta} \\[7pt] \dfrac{\partial y_e}{\partial \xi} & \dfrac{\partial y_e}{\partial \eta} \end{bmatrix} \begin{Bmatrix} \dd \xi \\[7pt] \dd \eta \end{Bmatrix} = [T] \begin{Bmatrix} \dd \xi \\[7pt] \dd \eta \end{Bmatrix}\]
+In the finite element literature, the transpose of $[T]$ is called the Jacobian matrix, $[J]$. Show that the derivatives of the interpolation function $\psi_i^e(\xi, \eta)$ with respect to the global coordinates $(x, y)$ are related to their derivatives with respect to the local coordinates $(\xi, \eta)$ by
+\[\begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial x} \\[7pt] \dfrac{\partial \psi_i^e}{\partial y} \end{Bmatrix} = [J]^{-1} \begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial \xi} \\[7pt] \dfrac{\partial \psi_i^e}{\partial \eta} \end{Bmatrix}\]
+% Source PDF 583
+\origpage{574}%
+and
+{\small\[\begin{aligned}\begin{Bmatrix} \dfrac{\partial^2 \psi_i^e}{\partial x^2} \\[7pt] \dfrac{\partial^2 \psi_i^e}{\partial y^2} \\[7pt] \dfrac{\partial^2 \psi_i^e}{\partial x \partial y} \end{Bmatrix} &= \begin{bmatrix} \left( \dfrac{\partial x_e}{\partial \xi} \right)^2 & \left( \dfrac{\partial y_e}{\partial \xi} \right)^2 & 2 \dfrac{\partial x_e}{\partial \xi} \dfrac{\partial y_e}{\partial \xi} \\[7pt] \left( \dfrac{\partial x_e}{\partial \eta} \right)^2 & \left( \dfrac{\partial y_e}{\partial \eta} \right)^2 & 2 \dfrac{\partial x_e}{\partial \eta} \dfrac{\partial y_e}{\partial \eta} \\[7pt] \dfrac{\partial x_e}{\partial \xi} \dfrac{\partial x_e}{\partial \eta} & \dfrac{\partial y_e}{\partial \xi} \dfrac{\partial y_e}{\partial \eta} & \dfrac{\partial x_e}{\partial \eta} \dfrac{\partial y_e}{\partial \xi} + \dfrac{\partial x_e}{\partial \xi} \dfrac{\partial y_e}{\partial \eta} \end{bmatrix}^{-1} \\
+ &\quad\times\left( \begin{Bmatrix} \dfrac{\partial^2 \psi_i^e}{\partial \xi^2} \\[7pt] \dfrac{\partial^2 \psi_i^e}{\partial \eta^2} \\[7pt] \dfrac{\partial^2 \psi_i^e}{\partial \xi \partial \eta} \end{Bmatrix} - \begin{bmatrix} \dfrac{\partial^2 x_e}{\partial \xi^2} & \dfrac{\partial^2 y_e}{\partial \xi^2} \\[7pt] \dfrac{\partial^2 x_e}{\partial \eta^2} & \dfrac{\partial^2 y_e}{\partial \eta^2} \\[7pt] \dfrac{\partial^2 x_e}{\partial \xi \partial \eta} & \dfrac{\partial^2 y_e}{\partial \xi \partial \eta} \end{bmatrix} \begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial x} \\[7pt] \dfrac{\partial \psi_i^e}{\partial y} \end{Bmatrix}\right)\end{aligned}\]}
+\problem{9.17} \emph{(Continuation of Problem 9.16)} Show that the Jacobian can be computed from the equation
+\[[J] = \begin{Bmatrix} \dfrac{\partial \psi_1^e}{\partial \xi} & \dfrac{\partial \psi_2^e}{\partial \xi} & \dots & \dfrac{\partial \psi_n^e}{\partial \xi} \\[7pt] \dfrac{\partial \psi_1^e}{\partial \eta} & \dfrac{\partial \psi_2^e}{\partial \eta} & \dots & \dfrac{\partial \psi_n^e}{\partial \eta} \end{Bmatrix} \begin{bmatrix} x_1^e & y_1^e \\[7pt] x_2^e & y_2^e \\[7pt] \vdots & \vdots \\[7pt] x_n^e & y_n^e \end{bmatrix}\]
+\problem{9.18} Find the Jacobian matrix for the nine-node quadrilateral element shown in Fig.~P9.18. What is the determinant of the Jacobian matrix?
+
+\begin{figure}[H]\centering\input{figures/fig-P9.18}\figcap{P9.18}{}\end{figure}
+
+\problem{9.19} For the eight-node element shown in Fig.~P9.19, show that the $x$ coordinate along the side 1--2 is related to the $\xi$ coordinate by the relation
+\[x = -\frac{1}{2}\xi(1-\xi)x_1^e + \frac{1}{2}\xi(1+\xi)x_2^e + (1-\xi^2)x_3^e\]
+and that the following relations hold:
+\[\xi = 2\left(\frac{x}{a}\right)^{1/2} - 1, \quad \frac{\partial x}{\partial \xi} = (xa)^{1/2}\]
+% Source PDF 584
+\origpage{575}%
+\begin{figure}[H]\centering\input{figures/fig-P9.19}\figcap{P9.19}{}\end{figure}
+
+Also, show that
+\[\begin{aligned}
+ u_h(x, 0) &= - \left[ 2 \left( \frac{x}{a} \right)^{1/2} - 1 \right] \left[ 1 - \left( \frac{x}{a} \right)^{1/2} \right] u_1^e \\
+ &\quad + \left[ -1 + 2 \left( \frac{x}{a} \right)^{1/2} \right] \left( \frac{x}{a} \right)^{1/2} u_2^e + 4 \left[ \left( \frac{x}{a} \right)^{1/2} - \frac{x}{a} \right] u_5^e \\
+ \frac{\partial u_h}{\partial x} \Big|_{(x,0)} &= - \frac{1}{(xa)^{1/2}} \left\{ \frac{1}{2} \left[ 3 - 4 \left( \frac{x}{a} \right)^{1/2} \right] u_1^e + \frac{1}{2} \left[ -1 + 4 \left( \frac{x}{a} \right)^{1/2} \right] u_2^e \right. \\
+ &\quad \left. + 2 \left[ 1 - 2 \left( \frac{x}{a} \right)^{1/2} \right] u_5^e \right\}
+ \end{aligned}\]
+Thus, $\partial u_h / \partial x$ grows at a rate of $(xa)^{-1/2}$ as $x$ approaches zero along the side 1--2. In other words, we have a $x^{-1/2}$ singularity at node 1. Such elements are used in fracture mechanics problems.
+
+\problem{9.20} Using the tensor product of the one-dimensional Hermite cubic interpolation functions, obtain the Hermite cubic interpolation functions (16 of them) for the four-node rectangular element.
+
+\clearpage\backsection{References for Additional Reading}
+\begin{enumerate}
+\item Burnett, D. S., \emph{Finite Element Analysis from Concepts to Applications}, Addison-Wesley Publishing Company, Reading, MA, 1987.
+
+\item Carnahan, B., Luther, H. A., and Wilkes, J. O., \emph{Applied Numerical Methods}, John Wiley, New York, 1969.
+
+\item Cowper, G. R., “Gaussian Quadrature Formulas for Triangles,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{7}, 405--408, 1973.
+
+\item Froberg, C. E., \emph{Introduction to Numerical Analysis}, Addison-Wesley, Reading, MA, 1969.
+
+\item Hammer, P. C., Marlowe, O. P., and Stroud, A. H., “Numerical Integration over Simplexes and Cones,” \emph{Mathematics Tables Aids Comp.}, National Research Council (Washington), \textbf{10}, 130--137, 1956.
+
+\item Irons, B. M., “Quadrature Rules for Brick-Based Finite Elements,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{3}, 293--294, 1971.
+
+\item Loxan, A. N., Davids, N., and Levenson, A., “Table of the Zeros of the Legendre Polynomials of Order 1--16 and the Weight Coefficients for Gauss' Mechanical Quadrature Formula,” \emph{Bulletin of the American Mathematical Society}, \textbf{48}, 739--743, 1942.
+
+\item Reddy, C. T. and Shippy, D. J., “Alternative Integration Formulae for Triangular Finite Elements,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{17}, 133--139, 1981.
+
+\item Silvester, P., “Newton--Cotes Quadrature Formulae for $N$-Dimensional Simplexes,” \emph{Proceedings of 2nd Canadian Congress of Applied Mechanics} (Waterloo, Ontario, Canada), 1969.
+
+\item Stroud, A. H. and Secrest, D., \emph{Gaussian Quadrature Formulas}, Prentice-Hall, Engelwood Cliffs, NJ, 1966.
+\end{enumerate}

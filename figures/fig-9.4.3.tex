@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light] (0,0)--(2.21,2.96)--(4,2.15)--(4.34,-.14)--(2.35,-.37)--cycle;
+\draw[mesh] (1.105,1.48)--(2.91,.89)--(4,2.15) (2.35,-.37)--(2.91,.89)--(4.34,-.14);
+\foreach \p in {(0,0),(1.105,1.48),(2.21,2.96),(4,2.15),(4.34,-.14),(2.35,-.37),(2.91,.89)}
+ \node[joint] at \p{};
+\draw[profile,fill=Light] (9.03,.85)--(10.08,2.12)--(11.51,2.46)--(11.88,1.17)--(10.46,-.12)--cycle;
+\draw[mesh] (10.08,2.12)--(10.46,-.12)--(11.28,1.63)--(11.51,2.46) (10.08,2.12)--(11.28,1.63)--(11.88,1.17);
+\foreach \p in {(9.03,.85),(10.08,2.12),(11.51,2.46),(11.88,1.17),(10.46,-.12),(11.28,1.63)}
+ \node[joint] at \p{};
+\node at (6.11,1){(a)};
+\begin{scope}[shift={(1,-5.12)}]
+\path[fill=Light] (0,0) to[bend left=18] (1.1,1.45) to[bend right=12] (1.46,2.98)--(2.88,2.93)
+ to[bend left=14] (2.55,1.05) to[bend left=10] (1.48,0) to[bend left=9] (0,0);
+\foreach \a/\b/\k in {0/1/18,1/2/-12,2/3/0,3/4/14,4/5/10,5/0/9,1/4/-8,1/5/-8}{
+ \foreach \i/\x/\y in {0/0/0,1/1.1/1.45,2/1.46/2.98,3/2.88/2.93,4/2.55/1.05,5/1.48/0}
+ \coordinate (A\i) at (\x,\y);
+ \draw[profile] (A\a) to[bend left=\k] node[pos=.5,joint]{} (A\b);}
+\foreach \i in {0,...,5}\node[joint] at (A\i){};
+\end{scope}
+\begin{scope}[shift={(8.45,-4.93)}]
+\foreach \i/\x/\y in {0/0/0,1/.1/1.51,2/1.22/3,3/2.56/2.56,4/4.01/.68,5/3.08/.05,6/1.57/-.02,7/1.52/1.5}
+ \coordinate (A\i) at (\x,\y);
+\path[fill=Light] (A0) to[bend right=10] (A1) to[bend left=19] (A2)--(A3)--(A4) to[bend right=8] (A5) to[bend left=8] (A6) to[bend left=8] (A0);
+\foreach \a/\b/\k in {0/1/-10,1/2/19,2/3/0,3/4/0,4/5/-8,5/6/8,6/0/8,1/7/-10,2/7/-5,3/7/6,5/7/-25,6/7/-7}
+ \draw[profile] (A\a) to[bend left=\k] node[pos=.33333,joint]{} node[pos=.66667,joint]{} (A\b);
+\foreach \i in {0,...,7}\node[joint] at (A\i){};
+\end{scope}
+\node at (6.11,-3.52){(b)};
+\end{tikzpicture}

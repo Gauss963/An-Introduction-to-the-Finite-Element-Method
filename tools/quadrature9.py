@@ -46,9 +46,9 @@ outer=orbit(.797426985353)
 inner=orbit(.059715871789)
 for n,pairs,pos in [
  (1,[(centroid,1)],['above right']),
- (3,[(q,1/3) for q in [(0.5,0,.5),(.5,.5,0),(0,.5,.5)]],['below right','left','above']),
+ (3,[(q,1/3) for q in [(0.5,0,.5),(.5,.5,0),(0,.5,.5)]],['right','left','above']),
  (4,[(centroid,-27/48)]+[(q,25/48) for q in orbit(.6)],['above right','left','above','above']),
- (7,[(centroid,.225)]+[(q,.125939180544) for q in outer]+[(q,.132394152788) for q in inner],['above right','above','right','below','above','right','above'])]:
+ (7,[(centroid,.225)]+[(q,.125939180544) for q in outer]+[(q,.132394152788) for q in inner],['above right','left','right','below','above','left','above right'])]:
     order={1:1,3:2,4:3,7:5}[n]
     for i in range(order+1):
         for j in range(order+1-i):
@@ -57,7 +57,7 @@ for n,pairs,pos in [
     f=[r'\begin{tikzpicture}[font=\scriptsize,inner sep=.6pt,baseline=1.05cm]',
        r'\draw[profile,fill=Light] (1.46,2.81)--(0,.99)--(2.9,0)--cycle;']
     if n!=3:f.append(r'\draw[Guide,thin] (1.46,2.81)--(1.45,.495) (0,.99)--(2.18,1.405) (2.9,0)--(.73,1.9);')
-    orderpts={7:[0,6,4,5,3,1,2]}.get(n,range(n))
+    orderpts={3:[1,0,2],7:[0,6,4,5,3,1,2]}.get(n,range(n))
     for letter,k,anchor in zip('abcdefg',orderpts,pos):
         (a,b,c),w=pairs[k]
         f.append(r'\node[dot,fill=ForceRed,label=%s:$%s$] at (%.6f,%.6f){};'%(anchor,letter,1.46*a+2.9*c,2.81*a+.99*b))
