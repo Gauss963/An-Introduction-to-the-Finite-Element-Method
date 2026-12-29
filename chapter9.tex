@@ -124,3 +124,188 @@ The $p$th-order Lagrange rectangular element has the $p$th-degree polynomial
 and $\psi_i$ are called the $p$th-order Lagrange interpolation functions.
 
 The Lagrange interpolation functions associated with rectangular elements can be obtained from corresponding one-dimensional Lagrange interpolation functions by taking the tensor product of the $x$ direction (one-dimensional) interpolation functions with the $y$ direction (one-dimensional) interpolation functions. Let the $x$ and $y$ coordinates be taken along element sides with the origin of the coordinate system at the lower left corner of the rectangle. Then for an element with dimensions $a$ and $b$ along the $x$ and $y$ directions, respectively, the interpolation functions are given as follows:
+% Source PDF 544
+\origpage{535}%
+\bookfig{9.2.7}{Geometric variation of the Lagrange interpolation functions at nodes 1, 2, and 5 (see Fig. 9.2.6) of the nine-node quadratic element.}
+
+\topic{Linear ($p=1$)}
+\[\begin{aligned}
+\begin{bmatrix}\psi_1&\psi_3\\\psi_2&\psi_4\end{bmatrix}
+&=\begin{Bmatrix}1-\dfrac{x}{a}\\[5pt]\dfrac{x}{a}\end{Bmatrix}
+ \begin{Bmatrix}1-\dfrac{y}{b}&\dfrac{y}{b}\end{Bmatrix}\\
+&=\begin{bmatrix}
+\left(1-\dfrac{x}{a}\right)\left(1-\dfrac{y}{b}\right)&
+\left(1-\dfrac{x}{a}\right)\dfrac{y}{b}\\[6pt]
+\dfrac{x}{a}\left(1-\dfrac{y}{b}\right)&\dfrac{x}{a}\dfrac{y}{b}
+\end{bmatrix}
+\end{aligned}\tag{9.2.22}\]
+\topic{Quadratic ($p=2$)}
+\[\begin{bmatrix} \psi_1 & \psi_4 & \psi_7 \\ \psi_2 & \psi_5 & \psi_8 \\ \psi_3 & \psi_6 & \psi_9 \end{bmatrix} = \left\{ \begin{array}{c} \dfrac{\left( x - \frac{1}{2}a \right) (x - a)}{\left( -\frac{1}{2}a \right) (-a)} \\[7pt] \dfrac{x(x - a)}{\frac{1}{2}a\left(\frac{1}{2}a - a\right)} \\[7pt] \dfrac{x\left(x - \frac{1}{2}a\right)}{a\left(\frac{1}{2}a\right)} \end{array} \right\} \left\{ \begin{array}{c} \dfrac{\left( y - \frac{1}{2}b \right) (y - b)}{\frac{1}{2}b^2} \\[7pt] \dfrac{y(y - b)}{-\frac{1}{4}b^2} \\[7pt] \dfrac{y(y - b/2)}{\frac{1}{2}b^2} \end{array} \right\}^T\tag{9.2.23}\]
+% Source PDF 545
+\origpage{536}%
+where the two vectors are the one-dimensional interpolation functions along the $x$ and $y$ directions, respectively. We obtain
+{\small \[\begin{aligned}\psi_1 &= \left(1 - \frac{2x}{a}\right) \left(1 - \frac{x}{a}\right) \left(1 - \frac{2y}{b}\right) \left(1 - \frac{y}{b}\right), & \psi_2 &= \frac{4x}{a} \left(1 - \frac{x}{a}\right) \left(1 - \frac{2y}{b}\right) \left(1 - \frac{y}{b}\right) \\ \psi_3 &= \frac{x}{a} \left(\frac{2x}{a} - 1\right) \left(1 - \frac{2y}{b}\right) \left(1 - \frac{y}{b}\right), & \psi_4 &= \left(1 - \frac{2x}{a}\right) \left(1 - \frac{x}{a}\right) \frac{4y}{b} \left(1 - \frac{y}{b}\right) \\ \psi_5 &= \frac{4x}{a} \left(1 - \frac{x}{a}\right) \frac{4y}{b} \left(1 - \frac{y}{b}\right), & \psi_6 &= \frac{x}{a} \left(\frac{2x}{a} - 1\right) \frac{4y}{b} \left(1 - \frac{y}{b}\right) \\ \psi_7 &= \left(1 - \frac{2x}{a}\right) \left(1 - \frac{x}{a}\right) \frac{y}{b} \left(\frac{2y}{b} - 1\right), & \psi_8 &= \frac{4x}{a} \left(1 - \frac{x}{a}\right) \frac{y}{b} \left(\frac{2y}{b} - 1\right) \\ \psi_9 &= \frac{x}{a} \left(\frac{2x}{a} - 1\right) \frac{y}{b} \left(\frac{2y}{b} - 1\right)\end{aligned}\tag{9.2.24}\]}
+\topic{$p$th Order}
+\[\begin{bmatrix} \psi_1 & \psi_{p+2} & \dots & \psi_k \\ \psi_2 & & & \\ \vdots & \ddots & & \vdots \\ \psi_p & & & \ddots \\ \psi_{p+1} & \psi_{2p+2} & \dots & \psi_n \end{bmatrix} = \begin{Bmatrix} f_1 \\ f_2 \\ \vdots \\ f_{p+1} \end{Bmatrix} \begin{Bmatrix} g_1 \\ g_2 \\ \vdots \\ g_{p+1} \end{Bmatrix}^T \tag{9.2.25}\]
+\[k = (p+1)p + 1, \quad n = (p+1)^2\]
+where $f_i(x)$ and $g_i(y)$ are the $p$th-order interpolants in $x$ and $y$, respectively. For example, the polynomial
+\[f_i(\xi) = \frac{(\xi - \xi_1)(\xi - \xi_2) \cdots (\xi - \xi_{i-1})(\xi - \xi_{i+1}) \cdots (\xi - \xi_{p+1})}{(\xi_i - \xi_1)(\xi_i - \xi_2) \cdots (\xi_i - \xi_{i-1})(\xi_i - \xi_{i+1}) \cdots (\xi_i - \xi_{p+1})} \tag{9.2.26}\]
+(where $\xi_i$ is the $\xi$ coordinate of node $i$) is the $p$th-degree interpolation polynomial in $\xi$ that vanishes at points $\xi_1, \xi_2, \dots, \xi_{i-1}, \xi_{i+1}, \dots, \xi_{p+1}$. We recall that $(x, y)$ are the element coordinates.
+
+It is convenient (for numerical integration purposes) to express the interpolation functions in (9.2.22)--(9.2.25) in terms of the natural coordinates $\xi$ and $\eta$:
+\[\xi = \frac{2(x - x_1) - a}{a}, \quad \eta = \frac{2(y - y_1) - b}{b} \tag{9.2.27}\]
+where $x_1$ and $y_1$ are the global coordinates of node 1 in the local $x$ and $y$ coordinates. For a coordinate system with origin fixed at node 1 and coordinates parallel to the sides of the element, we have $x_1 = y_1 = 0$. In this case, the quadratic interpolation functions in (9.2.24) can be written in terms of the natural coordinates $\xi$ and $\eta$ as
+\[\begin{aligned}\psi_1 &= \frac{1}{4}(\xi - \xi^2)(\eta - \eta^2), & \psi_5 &= (1 - \xi^2)(1 - \eta^2) \\ \psi_2 &= -\frac{1}{2}(1 - \xi^2)(\eta - \eta^2), & \psi_6 &= \frac{1}{2}(\xi + \xi^2)(1 - \eta^2)\end{aligned}\]
+% Source PDF 546
+\origpage{537}%
+\[\begin{aligned}\psi_3 &= -\frac{1}{4}(\xi + \xi^2)(\eta - \eta^2), & \psi_7 &= -\frac{1}{4}(\xi - \xi^2)(\eta + \eta^2) \\ \psi_4 &= -\frac{1}{2}(\xi - \xi^2)(1 - \eta^2), & \psi_8 &= \frac{1}{2}(1 - \xi^2)(\eta + \eta^2) \\ \psi_9 &= \frac{1}{4}(\xi + \xi^2)(\eta + \eta^2)\end{aligned}\tag{9.2.28}\]
+The reader should be cautioned that the subscripts of $\psi_i$ refer to the node numbering used in Fig.~9.2.6. For any renumbering of the nodes, the subscripts of the interpolation functions should be changed accordingly.
+
+\subsection{The Serendipity Elements}
+
+Since the internal nodes of the higher-order elements of the Lagrange family do not contribute to the interelement connectivity, they can be condensed out at the element level so that the size of the element matrices is reduced. Alternatively, we can use the so-called serendipity elements to avoid the internal nodes present in the Lagrange elements. The serendipity elements are those rectangular elements which have no interior nodes. In other words, all the node points are on the boundary of the element. The interpolation functions for serendipity elements cannot be obtained using tensor products of one-dimensional interpolation functions. Instead, an alternative procedure that employs the interpolation properties in (8.2.33) is used. Here we illustrate how to construct the interpolation functions for the eight-node (quadratic) element using the natural coordinates $(\xi, \eta)$.
+
+The interpolation function for node 1 should take on a value of zero at nodes $2,3,\ldots,8$, and a value of unity at node 1. Equivalently, $\psi_1$ should vanish on the sides defined by the equations $1 - \xi = 0$, $1 - \eta = 0$, and $1 + \xi + \eta = 0$ (see Fig.~9.2.8). Therefore, $\psi_1$ is of the
+\bookfig{9.2.8}{Node numbers and interpolation functions associated with the serendipity family of elements.}
+% Source PDF 547
+\origpage{538}%
+form
+\[\psi_1(\xi, \eta) = c(1 - \xi)(1 - \eta)(1 + \xi + \eta)\tag{9.2.29a}\]
+where $c$ is a constant that should be determined so as to yield $\psi_1(-1, -1) = 1$. We obtain $c = -\frac{1}{4}$, and therefore
+\[\psi_1(\xi, \eta) = -\frac{1}{4}(1 - \xi)(1 - \eta)(1 + \xi + \eta)\tag{9.2.29b}\]
+We can construct other interpolation functions in a similar manner. We have
+\[\begin{aligned} \psi_1 &= -\frac{1}{4}(1 - \xi)(1 - \eta)(1 + \xi + \eta), & \psi_2 &= \frac{1}{2}(1 - \xi^2)(1 - \eta) \\ \psi_3 &= \frac{1}{4}(1 + \xi)(1 - \eta)(-1 + \xi - \eta), & \psi_4 &= \frac{1}{2}(1 - \xi)(1 - \eta^2) \\ \psi_5 &= \frac{1}{2}(1 + \xi)(1 - \eta^2), & \psi_6 &= \frac{1}{4}(1 - \xi)(1 + \eta)(-1 - \xi + \eta) \\ \psi_7 &= \frac{1}{2}(1 - \xi^2)(1 + \eta), & \psi_8 &= \frac{1}{4}(1 + \xi)(1 + \eta)(-1 + \xi + \eta) \end{aligned}\tag{9.2.30}\]
+Note that all the $\psi_i$ for the eight-node element have the form
+\[\psi_i = c_1 + c_2\xi + c_3\eta + c_4\xi\eta + c_5\xi^2 + c_6\eta^2 + c_7\xi^2\eta + c_8\xi\eta^2\tag{9.2.31a}\]
+The derivatives of $\psi_i$ with respect to $\xi$ and $\eta$ are of the form,
+\[\begin{aligned} \frac{\partial \psi_i}{\partial \xi} &= c_2 + c_4\eta + 2c_5\xi + 2c_7\xi\eta + c_8\eta^2 \\ \frac{\partial \xi_i}{\partial \eta} &= c_3 + c_4\xi + 2c_6\eta + c_7\xi^2 + 2c_8\xi\eta \end{aligned}\tag{9.2.31b}\]
+Plots of $\psi_1$ and $\psi_2$ (the node numbers correspond to those in Fig.~9.2.8) for the eight-node serendipity element are shown in Fig.~9.2.9. It should be noted that $\psi_2$ of the nine-node element is zero at the element center, whereas $\psi_2$ of the eight-node element is nonzero there. The interpolation functions $\psi_i$ for the twelve-node element are of the form
+\[\psi_i = \text{terms of the form in (9.2.31a)} + c_9\xi^3 + c_{10}\eta^3 + c_{11}\xi^3\eta + c_{12}\xi\eta^3\tag{9.2.32}\]
+The interpolation functions for the cubic serendipity element, which has 12 nodes, are
+{\small \[\begin{aligned} \psi_1 &= \frac{1}{32}(1 - \xi)(1 - \eta)[-10 + 9(\xi^2 + \eta^2)], & \psi_2 &= \frac{9}{32}(1 - \eta)(1 - \xi^2)(1 - 3\xi) \\ \psi_3 &= \frac{9}{32}(1 - \eta)(1 - \xi^2)(1 + 3\xi), \\ \psi_4 &= \frac{1}{32}(1 + \xi)(1 - \eta)[-10 + 9(\xi^2 + \eta^2)] \\ \psi_5 &= \frac{9}{32}(1 - \xi)(1 - \eta^2)(1 - 3\eta), & \psi_6 &= \frac{9}{32}(1 + \xi)(1 - \eta^2)(1 - 3\eta) \\ \psi_7 &= \frac{9}{32}(1 - \xi)(1 - \eta^2)(1 + 3\eta), & \psi_8 &= \frac{9}{32}(1 + \xi)(1 - \eta^2)(1 + 3\eta) \end{aligned}\]}
+% Source PDF 548
+\origpage{539}%
+\bookfig{9.2.9}{Graphical representation of the interpolation functions associated with nodes 1 and 2 of the eight-node serendipity element (see Fig. 9.2.8).}
+{\small \[\begin{aligned}
+ \psi_9 &= \frac{1}{32}(1 - \xi)(1 + \eta)[-10 + 9(\xi^2 + \eta^2)], & \psi_{10} &= \frac{9}{32}(1 + \eta)(1 - \xi^2)(1 - 3\xi) \\
+ \psi_{11} &= \frac{9}{32}(1 + \eta)(1 - \xi^2)(1 + 3\xi), \\
+ \psi_{12} &= \frac{1}{32}(1 + \xi)(1 + \eta)[-10 + 9(\xi^2 + \eta^2)]
+ \end{aligned}\tag{9.2.33}\]}
+\subsection{Hermite Cubic Interpolation Functions}
+
+In the above discussion, we developed only the Lagrange interpolation functions for triangular and rectangular elements. The Hermite family of interpolation functions (which interpolate the function and its derivatives) were not discussed. We recall that such functions are required in the finite element formulation of fourth-order (or higher-order) differential equations (e.g., the Euler--Bernoulli beam theory of Chapter~4 and the classical or Kirchhoff plate theory of Chapter~12). For the sake of completeness, while not presenting the details of the derivation, the Hermite cubic interpolation functions for two rectangular elements are summarized in Table~9.2.1. The first one is based on the interpolation of $(u, \partial u / \partial x, \partial u / \partial y, \partial^2 u / \partial x \partial y)$ at each node, and the second one is based on the interpolation
+% Source PDF 549
+\origpage{540}%
+\begin{table}[htbp]
+\centering\tabcap{9.2.1}{Interpolation functions for the linear and quadratic Lagrange rectangular elements, quadratic serendipity element, and Hermite cubic rectangular elements.$^\dagger$}
+\renewcommand{\arraystretch}{1.18}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.34}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Element type & Interpolation functions & Remarks \\
+\midrule
+\multicolumn{3}{l}{\bfseries Lagrange element} \\
+\emph{Linear} & $\frac{1}{4}(1 + \xi_0)(1 + \eta_0)$ & Node $i = 1, \dots, 4$ \\
+\addlinespace\emph{Quadratic} & $\psi_i = \frac{1}{4}\xi_0(1 + \xi_0)\eta_0(1 + \eta_0)$ & Corner node $i$ \\
+&$\psi_i = \frac{1}{2}\eta_0(1 + \eta_0)(1 - \xi^2)$ & Side node $i$, $\xi_i=0$ \\
+&$\psi_i = \frac{1}{2}\xi_0(1 + \xi_0)(1 - \eta^2)$ & Side node $i$, $\eta_i=0$ \\
+&$\psi_i = (1 - \xi^2)(1 - \eta^2)$ & Interior node $i$ \\
+\addlinespace\multicolumn{3}{l}{\bfseries Serendipity element} \\
+\emph{Quadratic}&$\psi_i = \frac{1}{4}(1 + \xi_0)(1 + \eta_0)(\xi_0 + \eta_0 - 1)$ & Corner node $i$ \\
+&$\psi_i = \frac{1}{2}(1 - \xi^2)(1 + \eta_0)$ & Side node $i$, $\xi_i=0$ \\
+&$\psi_i = \frac{1}{2}(1 + \xi_0)(1 - \eta^2)$ & Side node $i$, $\eta_i=0$ \\
+\addlinespace\multicolumn{3}{l}{\bfseries Hermite cubic element} \\
+\addlinespace \emph{Nonconforming element} &\multicolumn{2}{l}{$[I = 4(i - 1) + 1, i = 1, \dots, 4]$} \\
+\enspace Variable $u$&\multicolumn{2}{l}{$\varphi_I = \frac{1}{16}(\xi + \xi_i)^2(\xi_0 - 2)(\eta + \eta_i)^2(\eta_0 - 2)$} \\
+\enspace Derivative $(\partial u / \partial x)$&\multicolumn{2}{l}{$\varphi_{I+1} = -\frac{1}{16}\xi_i(\xi + \xi_i)^2(\xi_0 - 1)(\eta + \eta_i)^2(\eta_0 - 2)$} \\
+\enspace Derivative $(\partial u / \partial y)$&\multicolumn{2}{l}{$\varphi_{I+2} = -\frac{1}{16}(\xi + \xi_i)^2(\xi_0 - 2)\eta_i(\eta + \eta_i)^2(\eta_0 - 1)$} \\
+\enspace Derivative $(\partial^2 u / \partial x \partial y)$&\multicolumn{2}{l}{$\varphi_{I+3} = \frac{1}{16}\xi_i(\xi + \xi_i)^2(\xi_0 - 1)\eta_i(\eta + \eta_i)^2(\eta_0 - 1)$} \\
+\addlinespace \emph{Conforming element} &\multicolumn{2}{l}{$[I = 3(i - 1) + 1, i = 1, \dots, 4]$} \\
+\enspace Variable $u$&\multicolumn{2}{l}{$\varphi_I = \frac{1}{8}(\xi_0 + 1)(\eta_0 + 1)(2 + \xi_0 + \eta_0 - \xi^2 - \eta^2)$} \\
+\enspace Derivative $(\partial u / \partial x)$&\multicolumn{2}{l}{$\varphi_{I+1} = \frac{1}{8}\xi_i(\xi_0 + 1)^2(\xi_0 - 1)(\eta_0 + 1)$} \\
+\enspace Derivative $(\partial u / \partial y)$&\multicolumn{2}{l}{$\varphi_{I+2} = \frac{1}{8}\eta_i(\xi_0 + 1)(\eta_0 + 1)^2(\eta_0 - 1)$} \\
+\addlinespace &\multicolumn{2}{l}{$\xi = (x - x_c)/a, \eta = (y - y_c)/b, \xi_0 = \xi\xi_i, \eta_0 = \eta\eta_i$} \\
+\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{\linewidth}\footnotesize $^\dagger$ See Fig.~9.2.10 for the coordinate system; $(\xi_i, \eta_i)$ denote the natural coordinates of the $i$th node of the element; $(x_c, y_c)$ are the global coordinates of the center of the element; and $2a$ and $2b$ are the sides of the rectangular element.\end{minipage}
+\end{table}
+of $(u, \partial u / \partial x, \partial u / \partial y)$ at each node. The node numbering system in Table~9.2.1 refers to that used in Fig.~9.2.10.
+
+\section{Numerical Integration}
+
+\subsection{Preliminary Comments}
+
+An accurate representation of irregular domains (i.e., domains with curved boundaries) can be accomplished by the use of refined meshes and/or irregularly shaped curvilinear elements. For example, a nonrectangular region cannot be represented accurately using rectangular elements; however, it can be represented by quadrilateral elements. Since the interpolation functions are easily derivable for a rectangular element and it is easier to evaluate integrals over rectangular geometries, we transform the finite element integral statements defined over quadrilaterals to a rectangle. The transformation results in complicated expressions in terms of the coordinates used for the rectangular element. Therefore, numerical integration is used to evaluate such complicated expressions. Numerical integration schemes, such as the Gauss--Legendre numerical integration scheme, require the integral to be evaluated on a specific domain or with respect to a specific coordinate system. The Gauss--Legendre quadrature, for example, requires the integral to be expressed over a square region $\hat{\Omega}$ of
+% Source PDF 550
+\origpage{541}%
+\bookfig{9.2.10}{Triangular and rectangular elements with the standard node numbering system. (a) linear and quadratic triangular elements; (b) linear and quadratic Lagrange elements; and (c) Hermite cubic element.}
+dimension 2 by 2 and the coordinate system $(\xi, \eta)$ to be such that $-1 \leq (\xi, \eta) \leq 1$. The transformation of the geometry and the variable coefficients of the differential equation from the problem coordinates $(x, y)$ to the coordinates $(\xi, \eta)$ results in algebraically complex expressions, and they preclude analytical (i.e., exact) evaluation of the integrals. Thus, the transformation of a given integral expression, defined over element $\Omega_e$, to one of the domain $\hat{\Omega}$ facilitates the numerical integration. Each element of the finite element mesh is transformed to $\hat{\Omega}$ only for the purpose of numerically evaluating the integrals. The element $\hat{\Omega}$ is called a \emph{master element}. For example, every quadrilateral element can be transformed to a square element with side 2 that facilitates the use of Gauss--Legendre quadrature to evaluate integrals defined over the quadrilateral element.
+
+The transformation between $\Omega_e$ and $\hat{\Omega}$ [or equivalently, between $(x, y)$ and $(\xi, \eta)$] is accomplished by a coordinate transformation of the form
+\[x = \sum_{j=1}^m x_j^e \hat{\psi}_j^e(\xi, \eta) \quad y = \sum_{j=1}^m y_j^e \hat{\psi}_j^e(\xi, \eta)\tag{9.3.1}\]
+% Source PDF 551
+\origpage{542}%
+\bookfig{9.3.1}{Mapping of a master rectangular element to an arbitrary quadrilateral element of a finite element mesh.}
+where $\hat{\psi}_j^e$ denote the finite element interpolation functions of the master element $\hat{\Omega}$. Although the Lagrange interpolation of the geometry is implied by Eq. (9.3.1), we can also use Hermite interpolation. Consider, as an example, the master element shown in Fig.~9.3.1. The coordinates in the master element are chosen to be the natural coordinates $(\xi, \eta)$ such that $-1 \leq (\xi, \eta) \leq 1$. This choice is dictated by the limits of integration in the Gauss--Legendre quadrature rule, which is used to evaluate the integrals. For this case, the $\hat{\psi}_j^e$ denote the interpolation functions of the four-node rectangular element shown in Fig.~9.3.1 (i.e., $m = 4$). The transformation (9.3.1) maps a point $(\xi, \eta)$ in the master element $\hat{\Omega}$ onto a point $(x, y)$ in element $\Omega_e$ and vice versa if the Jacobian of the transformation is positive-definite. The transformation maps the line $\xi = 1$ in $\hat{\Omega}$ to the line defined parametrically by $x = x(1, \eta)$ and $y = y(1, \eta)$ in the $(x, y)$ plane. For instance, consider the line $\xi = 1$ in the master element $\hat{\Omega}$. We have
+\[\begin{aligned}
+ x(1, \eta) &= \sum_{i=1}^4 x_i \hat{\psi}_i(1, \eta) = x_1 \cdot 0 + \frac{1}{2} x_2(1 - \eta) + \frac{1}{2} x_3(1 + \eta) + x_4 \cdot 0 \\
+ &= \frac{1}{2}(x_2 + x_3) + \frac{1}{2}(x_3 - x_2)\eta \\
+ y(1, \eta) &= \sum_{i=1}^4 y_i \hat{\psi}_i(1, \eta) = \frac{1}{2}(y_2 + y_3) + \frac{1}{2}(y_3 - y_2)\eta
+ \end{aligned}\tag{9.3.2}\]
+Clearly, $x$ and $y$ are linear functions of $\eta$. Therefore, they define a straight line. Similarly, the lines $\xi = -1$ and $\eta = \pm 1$ are mapped into straight lines in the element $\Omega_e$. In other words, the master element $\hat{\Omega}$ is transformed, under the linear transformation, into a quadrilateral element (i.e., a four-sided element whose sides are not parallel) in the $(x, y)$ plane.
+
+% Source PDF 552
+\origpage{543}%
+Conversely, every quadrilateral element of a mesh can be transformed to the same four-node square (master) element $\hat{\Omega}$ in the $(\xi, \eta)$ plane (see Fig.~9.3.1).
+
+In general, the dependent variable(s) of the problem are approximated by expressions of the form,
+\[u(x, y) = \sum_{j=1}^n u_j^e \psi_j^e(x, y)\tag{9.3.3}\]
+The interpolation functions $\psi_j^e$ used for the approximation of the dependent variable are, in general, different from $\hat{\psi}_j^e$ used in the approximation of the geometry. Depending on the relative degree of approximations used for the geometry [see Eq. (9.3.1)] and the dependent variable(s) [see Eq. (9.3.3)], the finite element formulations are classified into three categories.
+\begin{enumerate}
+\item \emph{Superparametric} ($m > n$): The approximation used for the geometry is higher order than that used for the dependent variable.
+
+\item \emph{Isoparametric} ($m = n$): Equal degree of approximation is used for both geometry and dependent variables.
+
+\item \emph{Subparametric} ($m < n$): Higher-order approximation of the dependent variable is used. \hfill(9.3.4)
+\end{enumerate}
+
+For example, in the finite element analysis of the Euler--Bernoulli beams, we used linear Lagrange interpolation of the geometry,
+\[x = \sum_{j=1}^2 x_j^e \hat{\psi}_j^e(\xi) = x_A + \frac{1}{2} h_e(1 + \xi)\tag{9.3.5}\]
+whereas the Hermite cubic interpolation was used to approximate the transverse deflection. Such formulation falls into the subparametric category. Since the axial displacement is approximated by the linear Lagrange interpolation functions, it can be said that isoparametric formulation is used for the axial displacement. Superparametric formulations are rarely used. Also, the approximation of the geometry by Hermite family of interpolation functions is not common.
+
+\subsection{Coordinate Transformations}
+
+It should be noted that the transformation of a quadrilateral element of a mesh to the master element $\hat{\Omega}$ is solely for the purpose of numerically evaluating the integrals. \emph{No transformation of the physical domain or elements is involved in the finite element analysis.} The resulting algebraic equations of the finite element formulation are always among the nodal values of the physical domain. Different elements of the finite element mesh can be generated from the same master element by assigning the global coordinates of the elements (see Fig.~9.3.1). Master elements of different order define different transformations and hence different collections of finite element meshes. For example, a cubic-order master rectangular element can be used to generate a mesh of cubic curvilinear quadrilateral elements. Thus, with the help of an appropriate master element, any arbitrary element of a mesh can be generated. However, the transformations of a master element should be such that there exist no spurious gaps between elements and no element overlaps occur. The elements in Figs.~9.2.6 and 9.2.8 can be used as master elements.
+
+% Source PDF 553
+\origpage{544}%
+When a typical element of the finite element mesh is transformed to its master element for the purpose of numerically evaluating integrals, the integrand also must be expressed in terms of the coordinates $(\xi, \eta)$ of the master element. For example, consider the element coefficients
+\[K_{ij}^e = \int_{\Omega^e} \left[ a(x, y) \frac{\partial \psi_i^e}{\partial x} \frac{\partial \psi_j^e}{\partial x} + b(x, y) \frac{\partial \psi_i^e}{\partial y} \frac{\partial \psi_j^e}{\partial y} + c(x, y) \psi_i^e \psi_j^e \right] \dd x \dd y\tag{9.3.6}\]
+The integrand (i.e., the expression in the square brackets under the integral) is a function of the global coordinates $x$ and $y$. We must rewrite it in terms of $\xi$ and $\eta$ using the transformation (9.3.1). Note that the integrand contains not only functions but also derivatives with respect to the global coordinates $(x, y)$. Therefore, we must relate $\partial \psi_i^e / \partial x$ and $\partial \psi_i^e / \partial y$ to $\partial \psi_i^e / \partial \xi$ and $\partial \psi_i^e / \partial \eta$ using the transformation (9.3.1).
+
+The functions $\psi_i^e(x, y)$ can be expressed in terms of the local coordinates $\xi$ and $\eta$ by means of Eq. (9.3.1). Hence, by the chain rule of partial differentiation, we have
+\[\begin{aligned} \frac{\partial \psi_i^e}{\partial \xi} &= \frac{\partial \psi_i^e}{\partial x} \frac{\partial x}{\partial \xi} + \frac{\partial \psi_i^e}{\partial y} \frac{\partial y}{\partial \xi} \\ \frac{\partial \psi_i^e}{\partial \eta} &= \frac{\partial \psi_i^e}{\partial x} \frac{\partial x}{\partial \eta} + \frac{\partial \psi_i^e}{\partial y} \frac{\partial y}{\partial \eta} \end{aligned}\tag{9.3.7a}\]
+or, in matrix notation
+\[\begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial \xi} \\[7pt] \dfrac{\partial \psi_i^e}{\partial \eta} \end{Bmatrix} = \begin{bmatrix} \dfrac{\partial x}{\partial \xi} & \dfrac{\partial y}{\partial \xi} \\[7pt] \dfrac{\partial x}{\partial \eta} & \dfrac{\partial y}{\partial \eta} \end{bmatrix} \begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial x} \\[7pt] \dfrac{\partial \psi_i^e}{\partial y} \end{Bmatrix} \equiv [J] \begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial x} \\[7pt] \dfrac{\partial \psi_i^e}{\partial y} \end{Bmatrix}\tag{9.3.7b}\]
+which gives the relation between the derivatives of $\psi_i^e$ with respect to the global and local coordinates. The matrix $[J]$ is called the \emph{Jacobian matrix} of the transformation (9.3.1):
+\[[J] = \begin{bmatrix} \dfrac{\partial x}{\partial \xi} & \dfrac{\partial y}{\partial \xi} \\[7pt] \dfrac{\partial x}{\partial \eta} & \dfrac{\partial y}{\partial \eta} \end{bmatrix}\tag{9.3.8}\]
+Note from the expression given for $K_{ij}^e$ in Eq. (9.3.6) that we must relate $\partial \psi_i^e / \partial x$ and $\partial \psi_i^e / \partial y$ to $\partial \psi_i^e / \partial \xi$ and $\partial \psi_i^e / \partial \eta$, whereas Eq. (9.3.7) provides the inverse relations. Therefore, Eq. (9.3.7b) must be inverted
+\[\begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial x} \\[7pt] \dfrac{\partial \psi_i^e}{\partial y} \end{Bmatrix} = [J]^{-1} \begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial \xi} \\[7pt] \dfrac{\partial \psi_i^e}{\partial \eta} \end{Bmatrix}\tag{9.3.9}\]
+This requires that the Jacobian matrix $[J]$ be nonsingular.
+
+Although it is possible to write the relationship (9.3.9) directly by means of the chain rule,
+\[\begin{aligned} \frac{\partial \psi_i^e}{\partial x} &= \frac{\partial \psi_i^e}{\partial \xi} \frac{\partial \xi}{\partial x} + \frac{\partial \psi_i^e}{\partial \eta} \frac{\partial \eta}{\partial x} \\ \frac{\partial \psi_i^e}{\partial y} &= \frac{\partial \psi_i^e}{\partial \xi} \frac{\partial \xi}{\partial y} + \frac{\partial \psi_i^e}{\partial \eta} \frac{\partial \eta}{\partial y} \end{aligned}\tag{9.3.10}\]
+% Source PDF 554
+\origpage{545}%
+it is not possible to evaluate $\partial\xi/\partial x$, $\partial\xi/\partial y$, $\partial\eta/\partial x$, and $\partial\eta/\partial y$ directly from the transformation equation (9.3.1). The transformation equation (9.3.1) allows direct evaluation of $\partial x/\partial\xi$, $\partial x/\partial\eta$, $\partial y/\partial\xi$, and $\partial y/\partial\eta$, and therefore $[J]$, as discussed next.
+
+Using the transformation (9.3.1), we can write
+\[\begin{aligned}\frac{\partial x}{\partial\xi} &= \sum_{j=1}^m x_j \frac{\partial \hat{\psi}_j^e}{\partial\xi}, & \frac{\partial y}{\partial\xi} &= \sum_{j=1}^m y_j \frac{\partial \hat{\psi}_j^e}{\partial\xi} \\ \frac{\partial x}{\partial\eta} &= \sum_{j=1}^m x_j \frac{\partial \hat{\psi}_j^e}{\partial\eta}, & \frac{\partial y}{\partial\eta} &= \sum_{j=1}^m y_j \frac{\partial \hat{\psi}_j^e}{\partial\eta}\end{aligned}\tag{9.3.11a}\]
+and
+\[\begin{aligned}{}[J] &= \begin{bmatrix} \dfrac{\partial x}{\partial\xi} & \dfrac{\partial y}{\partial\xi} \\[7pt] \dfrac{\partial x}{\partial\eta} & \dfrac{\partial y}{\partial\eta} \end{bmatrix} = \begin{bmatrix} \sum_{i=1}^m x_i \dfrac{\partial \hat{\psi}_i}{\partial\xi} & \sum_{i=1}^m y_i \dfrac{\partial \hat{\psi}_i}{\partial\xi} \\[7pt] \sum_{i=1}^m x_i \dfrac{\partial \hat{\psi}_i}{\partial\eta} & \sum_{i=1}^m y_i \dfrac{\partial \hat{\psi}_i}{\partial\eta} \end{bmatrix} \\[7pt] &= \begin{bmatrix} \dfrac{\partial \hat{\psi}_1}{\partial\xi} & \dfrac{\partial \hat{\psi}_2}{\partial\xi} & \dots & \dfrac{\partial \hat{\psi}_m}{\partial\xi} \\[7pt] \dfrac{\partial \hat{\psi}_1}{\partial\eta} & \dfrac{\partial \hat{\psi}_2}{\partial\eta} & \dots & \dfrac{\partial \hat{\psi}_m}{\partial\eta} \end{bmatrix} \begin{bmatrix} x_1 & y_1 \\[7pt] x_2 & y_2 \\[7pt] \vdots & \vdots \\[7pt] x_m & y_m \end{bmatrix}\end{aligned}\tag{9.3.11b}\]
+Thus, given the global coordinates $(x_j, y_j)$ of element nodes and the interpolation functions $\hat{\psi}_j^e$ used for geometry, the Jacobian matrix can be evaluated using Eq. (9.3.8). Note that $\hat{\psi}_j^e$ are different, in general, from $\psi_j^e$ used in the approximation of the dependent variables.
+
+In order to compute the global derivatives of $\psi_i^e$ (i.e., derivatives of $\psi_i^e$ with respect to $x$ and $y$), Eq. (9.3.9) requires inversion of the Jacobian matrix. A necessary and sufficient condition for $[J]^{-1}$ to exist is that the determinant $|J|$, called the Jacobian $J$, be nonzero at every point $(\xi, \eta)$ in $\hat{\Omega}$:
+\[J \equiv \det[J] = \frac{\partial x}{\partial\xi} \frac{\partial y}{\partial\eta} - \frac{\partial x}{\partial\eta} \frac{\partial y}{\partial\xi} > 0\tag{9.3.12}\]
+From Eq. (9.3.12) it is clear that the functions $\xi = \xi(x, y)$ and $\eta = \eta(x, y)$ must be continuous, differentiable, and invertible. Moreover, the transformation should be algebraically simple so that the Jacobian matrix can be easily evaluated. Transformations of the form in Eq. (9.3.1) satisfy these requirements and the requirement that no spurious gaps between elements or overlapping of elements should occur. We consider an example to illustrate the invertibility requirements.
+
+\examplehead{9.3.1}{}
+Consider the three-element mesh of quadrilaterals shown in Fig.~9.3.2. The master element is the four-node square. Elements 1 and 2 have counterclockwise element node numbering consistent with the node numbering in the master element, and element 3 has node numbering

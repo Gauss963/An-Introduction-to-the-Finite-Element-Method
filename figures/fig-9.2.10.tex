@@ -1,0 +1,40 @@
+\begin{tikzpicture}[font=\small,inner sep=2pt]
+\foreach \x in {-3.05,3.05}{
+ \begin{scope}[shift={(\x,1)}]
+ \draw[profile,fill=Light] (-1.69,0)--(1.69,.9)--(-.1,3.75)--cycle;
+ \node[joint,label=31:1] at (-1.69,0){};
+ \node[joint,label=162:2] at (1.69,.9){};
+ \node[joint,label={[label distance=4pt]below:3}] at (-.1,3.75){};
+ \ifdim\x pt>0pt
+ \node[joint,label=above:4] at (0,.45){};
+ \node[joint,label=below left:5] at (.795,2.325){};
+ \node[joint,label=right:6] at (-.895,1.875){};
+ \fi\end{scope}}
+\node at (0,.9){(a)};
+\foreach \x/\y/\n in {-4.6/-2.44/4,0/-2.44/9,4.6/-2.44/8,4.6/-7.21/12}{
+ \begin{scope}[shift={(\x,\y)}]
+ \draw[profile,fill=Light] (-1.36,-1.36) rectangle (1.36,1.36);
+ \draw[axis] (0,0)--(2.08,0) node[right]{$\xi$};
+ \draw[axis] (0,0)--(0,2.08) node[left]{$\eta$};
+ \foreach \i/\j/\a/\k in {-1/-1/above right/1,1/-1/above left/2,1/1/below left/3,-1/1/below right/4}{
+ \ifnum\n=12 \node[dot,fill=ForceRed,label=\a:\k] at (1.36*\i,1.36*\j){};
+ \else \node[joint,label=\a:\k] at (1.36*\i,1.36*\j){};
+ \fi}
+ \ifnum\n>4 \ifnum\n<10
+ \foreach \i/\j/\a/\k in {0/-1/above/5,1/0/above left/6,0/1/below right/7,-1/0/right/8}
+ \node[joint,label=\a:\k] at (1.36*\i,1.36*\j){};
+ \fi\fi
+ \ifnum\n=9 \node[joint,label=left:9] at (0,0){};\fi
+ \ifnum\n=12
+ \foreach \u in {-1.36,1.36}
+ \draw[Guide,thin] (-1.4,\u)--(-1.83,\u) (\u,-1.4)--(\u,-1.83);
+ \draw[measure] (-1.7,-1.36)--(-1.7,1.36) node[midway,left]{$2b$};
+ \draw[measure] (-1.36,-1.7)--(1.36,-1.7) node[midway,below]{$2a$};
+ \fi
+ \end{scope}}
+\node at (0,-4.38){(b)};
+\node at (0,-9.17){(c)};
+\node[joint,label=right:{Nodes with function values only $(u)$}] at (-6,-6.41){};
+\node[dot,fill=ForceRed,label=right:{Nodes with values of the function $(u)$ and}] at (-6,-7.21){};
+\node[right] at (-5.91,-8.05){its derivatives $\displaystyle\left(\frac{\partial u}{\partial x},\,\frac{\partial u}{\partial y},\,\frac{\partial^2u}{\partial x\partial y}\right)$};
+\end{tikzpicture}
