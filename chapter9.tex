@@ -92,3 +92,35 @@ Similarly, we can derive other functions. Thus, we have
 It should be pointed out that the area coordinates $L_i$ facilitate not only the construction of the interpolation functions for the higher-order elements but also the integration of functions of $L_i$ over line paths and areas. The following exact integration formulas prove to be useful:
 \[\int_a^b L_1^m L_2^n \dd s = \frac{m!n!}{(m+n+1)!} (b-a)\tag{9.2.18a}\]
 \[\int \int_{\text{area}} L_1^m L_2^n L_3^p \dd A = \frac{m!n!p!}{(m+n+p+2)!} 2A\tag{9.2.18b}\]
+% Source PDF 541
+\origpage{532}%
+where $m, n$, and $p$ are arbitrary (positive) integers, $A$ is the area of the domain of integration, and $m!$ denotes the factorial of $m$ ($0! = 1$). Of course, we should transform the integrals from the $x$ and $y$ coordinates to $L_i$ coordinates using the transformation,
+\[x = \sum_{i=1}^n x_i L_i \quad y = \sum_{i=1}^n y_i L_i\tag{9.2.19}\]
+where $(x_i, y_i)$ are the global coordinates of the $i$th node of the element.
+
+\subsection{Rectangular Elements}
+
+Analogous to the Lagrange family of triangular elements (see Fig.~9.2.1), the Lagrange family of rectangular elements can be developed from a rectangular array as shown in Fig.~9.2.5. Since a linear rectangular element has four corners (hence, four nodes), the polynomial should have the first four terms $1, x, y$, and $xy$ (which form a parallelogram in Pascal's triangle and a rectangle in the array given in Fig.~9.2.5). The coordinates $(x, y)$ are usually taken to be the element (i.e., local) coordinates. In general, a $p$th-order Lagrange rectangular element has $n$ nodes, with
+\[n = (p+1)^2 \quad (p=0, 1, \dots)\]
+and the associated polynomial contains the terms from the $p$th parallelogram or the $p$th rectangle in Fig.~9.2.5. When $p=0$, it is understood (as in triangular elements) that the node is at the center of the element (i.e., the variable is a constant on the entire element). The Lagrange quadratic rectangular element has nine nodes, and the associated polynomial is given by
+\[u(x, y) = a_1 + a_2x + a_3y + a_4xy + a_5x^2 + a_6y^2 + a_7x^2y + a_8xy^2 + a_9x^2y^2\tag{9.2.20a}\]
+\[\frac{\partial u}{\partial x} = a_2 + a_4y + 2a_5x + 2a_7xy + a_8y^2 + 2a_9xy^2\]
+\[\frac{\partial u}{\partial y} = a_3 + a_4x + 2a_6y + a_7x^2 + 2a_8xy + 2a_9x^2y\tag{9.2.20b}\]
+The polynomial contains the complete polynomial of the second degree plus the third-degree terms $x^2y$ and $xy^2$ and also the $x^2y^2$ term. Four of the nine nodes are placed at the four corners, four at the midpoints of the sides, and one at the center of the element. The polynomial is uniquely determined by specifying its values at each of the nine nodes. Moreover, along the sides of the element, the polynomial is quadratic (with three terms---as can be seen by setting $y=0$) and is determined by its values at the three nodes on that side. If two rectangular elements share a side and the polynomial is required to have the same values from both elements at the three nodes of the elements, then $u$ is uniquely defined along the entire side (shared by the two elements). Note that the normal derivatives of $u$ approximated by the quadratic Lagrange polynomials is quadratic in the tangential direction and linear in the normal direction (i.e., $\partial u/\partial x$ is quadratic in $y$ and linear in $x$, and $\partial u/\partial y$ is quadratic in $x$ and linear in $y$). Plots of $\psi_1$, $\psi_2$, and $\psi_5$
+% Source PDF 542
+\origpage{533}%
+\bookfig{9.2.5}{Lagrange and serendipity families of rectangular finite elements.}
+% Source PDF 543
+\origpage{534}%
+\bookfig{9.2.6}{Node numbers and interpolation functions for the rectangular elements of the Lagrange family.}
+
+(the node numbers correspond to those in Fig.~9.2.6) of the nine-node rectangular element are shown in Fig.~9.2.7.
+
+The $p$th-order Lagrange rectangular element has the $p$th-degree polynomial
+\[\begin{aligned}
+ u(x, y) &= \sum_{i=1}^n a_i x^j y^k & (j + k \leq p + 1; j, k \leq p) \\
+ &= \sum_{i=1}^n u_i \psi_i
+ \end{aligned}\tag{9.2.21}\]
+and $\psi_i$ are called the $p$th-order Lagrange interpolation functions.
+
+The Lagrange interpolation functions associated with rectangular elements can be obtained from corresponding one-dimensional Lagrange interpolation functions by taking the tensor product of the $x$ direction (one-dimensional) interpolation functions with the $y$ direction (one-dimensional) interpolation functions. Let the $x$ and $y$ coordinates be taken along element sides with the origin of the coordinate system at the lower left corner of the rectangle. Then for an element with dimensions $a$ and $b$ along the $x$ and $y$ directions, respectively, the interpolation functions are given as follows:
