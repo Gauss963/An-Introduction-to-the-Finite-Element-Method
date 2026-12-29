@@ -1,0 +1,51 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light] (0,0)--(2.5,0)--(2.5,2)--(0,2)--cycle;
+\draw[profile,fill=Light] (0,2)--(2.5,2)--(2.5,3.75)--(0,3.75)--cycle;
+\draw[profile,fill=Light] (2.5,2)--(5.45,2)--(2.5,3.75)--cycle;
+\draw[profile,fill=Light] (5.45,0)--(5.45,2)--(2.5,2)--cycle;
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]left:1}] at (0,0){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]left:2}] at (0,2){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]left:3}] at (0,3.75){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:4}] at (2.5,0){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]below left:5}] at (2.5,2){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]above right:6}] at (2.5,3.75){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:7}] at (5.45,0){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:8}] at (5.45,2){};
+\node[member,fill=white,inner sep=1.1pt] at (1.2,1){1};
+\node[member,fill=white,inner sep=1.1pt] at (1.2,2.9){2};
+\node[member,fill=white,inner sep=1.1pt] at (3.46,2.58){3};
+\node[member,fill=white,inner sep=1.1pt] at (4.55,1.4){4};
+\node[FieldTeal,font=\scriptsize] at (0.2,0.21){1};
+\node[FieldTeal,font=\scriptsize] at (0.2,2.22){1};
+\node[FieldTeal,font=\scriptsize] at (2.72,2.22){1};
+\node[FieldTeal,font=\scriptsize] at (5.22,0.52){1};
+\node at (2.7,-.78){(a)};
+\begin{scope}[xshift=8.1cm]
+\draw[profile,fill=Light] (5.6,1.85)--(5.6,3.86)--(4.25,3.86)--(4.25,1.85)--cycle;
+\draw[profile,fill=Light] (5.6,0)--(5.6,1.85)--(4.25,1.85)--(4.25,0)--cycle;
+\draw[profile,fill=Light] (4.25,0)--(4.25,1.85)--(2.25,1.85)--cycle;
+\draw[profile,fill=Light] (4.25,1.85)--(4.25,3.86)--(2.25,3.86)--(2.25,1.85)--cycle;
+\draw[profile,fill=Light] (2.25,1.85)--(2.25,3.86)--(0,3.86)--(0,1.85)--cycle;
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:1}] at (5.6,0){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:2}] at (5.6,1.85){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:3}] at (5.6,3.86){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]below left:4}] at (4.25,0){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]above left:5}] at (4.25,1.85){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]above:6}] at (4.25,3.86){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]below left:7}] at (2.25,1.85){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]above:8}] at (2.25,3.86){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]left:9}] at (0,1.85){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]above:10}] at (0,3.86){};
+\node[member,fill=white,inner sep=1.1pt] at (4.95,2.9){1};
+\node[member,fill=white,inner sep=1.1pt] at (4.95,0.96){2};
+\node[member,fill=white,inner sep=1.1pt] at (3.62,1.29){3};
+\node[member,fill=white,inner sep=1.1pt] at (3.25,2.92){4};
+\node[member,fill=white,inner sep=1.1pt] at (1.1,2.9){5};
+\node[FieldTeal,font=\scriptsize] at (4.49,2.06){1};
+\node[FieldTeal,font=\scriptsize] at (4.49,0.21){1};
+\node[FieldTeal,font=\scriptsize] at (4.04,0.5){1};
+\node[FieldTeal,font=\scriptsize] at (2.48,2.06){1};
+\node[FieldTeal,font=\scriptsize] at (0.22,2.06){1};
+\node at (2.8,-.78){(b)};
+\end{scope}
+\end{tikzpicture}

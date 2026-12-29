@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small,scale=1.13]
+\draw[axis] (.3,.4)--(3.6,.4) node[right]{$x$};
+\draw[axis] (.3,.4)--(.3,3.42) node[left]{$y$};
+\draw[profile,fill=Light] (2,1)--(7,2)--(4,5)--cycle;
+\node[joint,label=left:{(2,1)}] at (2,1){};
+\node[joint,label=right:{(7,2)}] at (7,2){};
+\node[joint,label=above:{(4,5)}] at (4,5){};
+\node at (2.37,1.26){1};\node at (6.45,2.07){2};\node at (4.06,4.6){3};
+\draw[ForceRed,thick,dashed] (1.72,2.36)--(6.23,4.615);
+\draw[Guide] (3,3)--(2.18,3.41) node[left]{(3,3)} (5,4)--(5.9,3.62) node[right]{(5,4)}
+ (3,3)--(2.6,3.8);
+\draw[axis] (2.68,3.64)--++(.89,.445) node[right]{$s$};
+\node[below right] at (3,3){$A$};\node[below] at (4.83,3.9){$B$};
+\end{tikzpicture}

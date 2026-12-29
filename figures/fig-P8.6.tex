@@ -1,0 +1,9 @@
+\begin{tikzpicture}[font=\small]
+\draw[axis] (0,0)--(5.7,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,3.7) node[left]{$y$};
+\draw[profile,fill=Light] (1,.8)--(3.8,.8)--(1,3.6)--cycle;
+\node[joint,label=left:10,label=below:{(3.5,1)},label=above right:1] at (1,.8){};
+\node[joint,label=right:12,label=below:{(4,1)}] at (3.8,.8){};
+\node[joint,label=left:11,label=above:{(3.5,1.5)}] at (1,3.6){};
+\node at (3.12,1.02){2};\node at (1.2,3){3};
+\end{tikzpicture}

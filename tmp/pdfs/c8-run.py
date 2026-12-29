@@ -294,7 +294,33 @@ block(1845,1851,r'''\[\begin{aligned}
 \end{aligned}\tag{8.6.18b}\]''')
 edit(512,(r'a_4\{\ddot',r'a_4\{\dot'),(r'a_3\{u\}_{s+1} - \{u\}_s',r'a_3(\{u\}_{s+1} - \{u\}_s)'),(r'\{\ddot{u}\}_{s+1} = \{\ddot',r'\{\dot{u}\}_{s+1} = \{\dot'),(r'\{\ddot{u}\}_0$ for each',r'\{\dot{u}\}_0$ for each'),('velocity is $u_0','velocity is $v_0'))
 edit(513,(r'values of $\bar{u}',r'values of $\ddot{u}'),(r'\gamma = \frac{1}{3}$, there',r'\gamma = \frac{1}{2}$, there'))
+edit(509,(r'\subsection{Hyperbolic',r'\clearpage'+'\n'+r'\subsection{Hyperbolic'))
+edit(514,(r'\section{Summary}',r'\clearpage'+'\n'+r'\section{Summary}'))
+edit(515,('Answer:',r'\emph{Answer:}'))
+edit(516,(r'vector $\hat',r'vector $4\hat'))
+edit(517,(r'd\psi_j',r'\dd \psi_j'))
+def problems(a,b):
+ for i in range(a,b+1):
+  page(i,lambda s:re.sub(r'(?m)^(?:\\textbf\{)?(8\.\d+(?:--8\.\d+)?)\}? ',r'\\problem{\1} ',s))
+  page(i,lambda s:re.sub(r'(?m)^(?:\\textbf\{)?Figure (P8\.\d+)\}?$',r'\\bookfig{\1}{}',s))
+problems(515,518)
+edit(519,('    (b)','\n(b)'),(r'\textbf{Answer:',r'\emph{Answer:'))
+edit(520,(r'\pi x}{(2n',r'\pi x\,\sinh(2n+1)\pi y}{(2n'),('U_3 = 0.625','U_5 = 0.625'),('Answer:',r'\emph{Answer:}'))
+problems(519,520)
+def duo(i,k,l):
+ a=r'\bookfig{P8.'+str(k)+'}{}'
+ b=r'\bookfig{P8.'+str(l)+'}{}'
+ assert a+'\n\n'+b in pages[i]
+ edit(i,(a+'\n\n'+b,r'''\begin{figure}[htbp]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P8.%s}\figcap{P8.%s}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P8.%s}\figcap{P8.%s}{}\end{minipage}
+\end{figure}'''%(k,k,l,l)))
+block(2039,2044,'')
+edit(521,('Answer:',r'\emph{Answer:}'),(r'\text{constant line}',r'\text{constant}$ line'.removesuffix('$ line')))
+edit(521,('constant}$. Hence','constant}$ line. Hence'))
+problems(521,522)
+duo(521,24,25)
 for i in list(pages):
- if i>514:del pages[i]
+ if i>522:del pages[i]
 from finalize import finish
 finish()

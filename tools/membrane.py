@@ -45,7 +45,7 @@ def graph(number):
         d=(.18 if j%5==0 else .09)/X
         label=' node[left]{$'+(f'{y:.0f}' if unstable else f'{y:.2f}')+'$}' if j%5==0 else ''
         s.append(fr'\draw[Guide] ({xt},{y:.4f})--++({d:.5f},0) (0,{y:.4f})--++(-{d:.5f},0){label};')
-    s.extend([fr'\node[below=6mm] at ({xt/2},-{yt}){{Time, $t$}};',r'\node[rotate=90,above=13mm] at (0,0){Deflection, $u(2,1,t)$};'])
+    s.extend([fr'\node[below=6mm] at ({xt/2},-{yt}){{Time, $t$}};',r'\node[xshift=-17mm,rotate=90] at (0,0){Deflection, $u(2,1,t)$};'])
     if unstable:
         # Preserve the printed key. The diamond series is digitized; its x spacing
         # and the legend's time step disagree. It is not a new simulation.
@@ -61,9 +61,9 @@ def graph(number):
     else:
         x=np.linspace(0,2.5,301)
         s.append(r'\draw[BodyBlue,thick] plot coordinates {'+pts(x,exact(x))+'};')
-        s.append(r'\draw[ForceRed,densely dotted,mark=o,mark size=1.3pt] plot coordinates {'+pts(*newmark(.025,.5,2.5))+'};')
+        s.append(r'\draw[ForceRed,densely dotted,mark options={solid},mark=o,mark size=1.3pt] plot coordinates {'+pts(*newmark(.025,.5,2.5))+'};')
         s.append(r'''\draw[BodyBlue,thick] (.46,.37)--(.78,.37) node[right]{Exact};
-\draw[ForceRed,dotted,mark=o] plot coordinates {(.46,.28)(.62,.28)(.78,.28)} node[right]{FEM};
+\draw[ForceRed,dotted,mark options={solid},mark=o] plot coordinates {(.46,.28)(.62,.28)(.78,.28)} node[right]{FEM};
 \node[align=center] at (1.55,-.36){$\Delta t=0.025$\\$\alpha=0.5,\ \gamma=0.5$};''')
     s.append(r'\end{tikzpicture}')
     (root/f'figures/fig-8.6.{number}.tex').write_text('\n'.join(s)+'\n')

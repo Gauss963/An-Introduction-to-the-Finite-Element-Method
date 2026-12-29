@@ -1720,6 +1720,7 @@ $t$ & Element$^\dagger$ & $x=0.0$ & $x=0.25$ & $x=0.5$ & $x=0.75$ \\
 \end{table}
 % Source PDF 509
 \origpage{499}%
+\clearpage
 \subsection{Hyperbolic Equations}
 
 The transverse motion of a membrane, for example, is governed by the partial differential equation of the form,
@@ -1842,6 +1843,7 @@ Stability characteristics of the solutions computed using the constant-average a
 \origpage{504}%
 \bookfig{8.6.6}{Comparison of the center deflection obtained using various meshes with the analytical solution of a rectangular membrane with initial deflection.}
 
+\clearpage
 \section{Summary}
 
 A step by step procedure for finite element formulation of second-order equations in two dimensions with a single dependent variable is presented. The Poisson equation in two dimensions is used to illustrate the steps involved. The steps include: weak formulation of the equation, finite element model development, derivation of the interpolation functions for linear triangular and rectangular elements, evaluation of element matrices and vectors, assembly of element equations, solution of equations, and postcomputation of the gradient of the solution. A number of illustrative problems of heat transfer (conduction and convection), fluid mechanics, and solid mechanics are discussed. Finally, the eigenvalue and time-dependent problems associated with the model equation are also discussed. This chapter constitutes the heart of the finite element analysis of two-dimensional problems in Chapters 10--12.
@@ -1849,3 +1851,147 @@ A step by step procedure for finite element formulation of second-order equation
 \backsection{Problems}
 
 \textbf{Note:} Most problems require some formulative effort (sketching a mesh when it is not given, calculations of element matrices and source vectors in some cases, assembling equations, identifying the boundary conditions in terms of the nodal variables, writing condensed equations, and so on). In some cases, a complete solution is required. When the problem size is large, essential steps of setting up the problem are required. Many of these problems will be solved by \textbf{FEM2D} in Chapter~13.
+% Source PDF 515
+\origpage{505}%
+\problem{8.1} For a linear triangular element, show that
+\[\sum_{i=1}^3 \alpha_i^e = 2A_e, \quad \sum_{i=1}^3 \beta_i^e = 0, \quad \sum_{i=1}^3 \gamma_i^e = 0\]
+\[\alpha_i^e + \beta_i^e \hat{x}^e + \gamma_i^e \hat{y}^e = \frac{2}{3}A_e \text{ for any } i\]
+where
+\[\hat{x}^e = \sum_{i=1}^3 x_i^e, \quad \hat{y}^e = \sum_{i=1}^3 y_i^e\]
+and $(x_i^e, y_i^e)$ are the coordinates of the $i$th node of the element ($i = 1, 2, 3$).
+
+\problem{8.2} Consider the partial differential equation over a typical element $\Omega_e$ with boundary $\Gamma_e$
+\[-\nabla^2 u + cu = 0 \text{ in } \Omega_e, \quad \text{with} \quad \frac{\partial u}{\partial n} + \beta u = q_n \text{ on } \Gamma_e\]
+Develop the weak form and finite element model of the equation over an element $\Omega_e$.
+
+\problem{8.3} Assuming that $c$ and $\beta$ are constant in Problem 8.2, write the element coefficient matrix and source vector for a linear (a) rectangular element and (b) triangular element.
+
+\problem{8.4} Calculate the linear interpolation functions for the linear triangular and rectangular elements shown in Fig.~P8.4. \emph{Answer:} (a) $\psi_1 = (12.25 - 2.5x - 1.5y)/8.25$.
+
+\bookfig{P8.4}{}
+
+\problem{8.5} The nodal values of a triangular element in the finite element analysis of a field problem, $-\nabla^2 u = f_0$, are:
+\[u_1 = 389.79, \quad u_2 = 337.19, \quad u_3 = 395.08\]
+The interpolation functions of the element are given by
+\[\psi_1 = \frac{1}{8.25}(12.25 - 2.5x - 1.5y), \quad \psi_2 = \frac{1}{8.25}(-1.5 + 3x - 1.5y)\]
+\[\psi_3 = \frac{1}{8.25}(-2.5 - 0.5x + 3y)\]
+% Source PDF 516
+\origpage{506}%
+(a) Find the component of the flux in the direction of the vector $4\hat{\mathbf{i}} + 3\hat{\mathbf{j}}$ at $x = 3$ and $y = 2$.
+
+(b) A point source of magnitude $Q_0$ is located at point $(x_0, y_0) = (3, 2)$ inside the triangular element. Determine the contribution of the point source to the element source vector. Express your answer in terms of $Q_0$.
+
+\problem{8.6} The nodal values of an element in the finite element analysis of a field problem $-\nabla^2 u = f_0$ are $u_1 = 389.79$, $u_2 = 337.19$, and $u_3 = 395.08$ (see Fig.~P8.6). (a) Find the gradient of the solution, and (b) Determine where the 392 isoline intersects the boundary of the element in Fig.~P8.6.
+
+\emph{Answer:} $\nabla u_h = 10.58\hat{\mathbf{e}}_1 - 105.2\hat{\mathbf{e}}_2$.
+
+\bookfig{P8.6}{}
+
+\problem{8.7} If the nodal values of the elements shown in Fig.~P8.7 are $u_1 = 0.2645$, $u_2 = 0.2172$, and $u_3 = 0.1800$ for the triangular element and $u_1 = 0.2173$, $u_3 = 0.1870$, and $u_2 = u_4 = 0.2232$ for the rectangular element, compute $u$, $\partial u / \partial x$, and $\partial u / \partial y$ at the point $(x, y) = (0.375, 0.375)$.
+
+\bookfig{P8.7}{}
+
+\problem{8.8} Compute the contribution of the pump 2 discharge to the nodes of element 43 in the groundwater flow problem of Example~8.5.4.
+
+\problem{8.9} Find the coefficient matrix associated with the Laplace operator when the rectangular element in Fig.~P8.9(a) is divided into two triangles by joining node 1 to node 3 [see Fig.~P8.9(b)]. Compare the resulting matrix with that of the rectangular element in Eq. (8.2.54).
+% Source PDF 517
+\origpage{507}%
+\bookfig{P8.9}{}
+
+\problem{8.10} Compute the element matrices
+\[S_{ij}^{01} = \int_0^a \int_0^b \psi_i \frac{\dd \psi_j}{\dd x} \dd x \dd y, \quad S_{ij}^{02} = \int_0^a \int_0^b \psi_i \frac{\dd \psi_j}{\dd y} \dd x \dd y\]
+where $\psi_i(x, y)$ are the linear interpolation functions of a rectangular element with sides $a$ and $b$.
+
+\problem{8.11} Give the assembled coefficient matrix for the finite element meshes shown in Figs.~P8.11(a) and P8.11(b). Assume one degree of freedom per node, and let $[K^e]$ denote the element coefficient matrix for the $e$th element. The answer should be in terms of element matrices $K_{ij}^e$.
+
+\bookfig{P8.11}{}
+
+\problem{8.12} Repeat Problem 8.11 for the mesh shown in Fig.~P8.12.
+
+\bookfig{P8.12}{}
+% Source PDF 518
+\origpage{508}%
+\problem{8.13} Compute the global source vector corresponding to the nonzero specified boundary flux for the finite element meshes of linear elements shown in Fig.~P8.13.
+
+\bookfig{P8.13}{}
+
+\problem{8.14} Repeat Problem 8.13 for the finite element mesh of quadratic elements shown in Fig.~P8.14.
+
+\bookfig{P8.14}{}
+
+\problem{8.15} A line source of intensity $q_0$ is located across the triangular element shown in Fig.~P8.15. Compute the element source vector.
+
+\bookfig{P8.15}{}
+% Source PDF 519
+\origpage{509}%
+\problem{8.16} Repeat Problem 8.15 when the line source has varying source, $q(s) = q_0 s/L$, where $s$ is the coordinate along the line source.
+
+\problem{8.17} Consider the following partial differential equation governing the variable $u$:
+\[c \frac{\partial u}{\partial t} - \frac{\partial}{\partial x} \left( a \frac{\partial u}{\partial x} \right) - \frac{\partial}{\partial y} \left( b \frac{\partial u}{\partial y} \right) - f_0 = 0\]
+where $c$, $a$, $b$, and $f_0$ are constants. Assume an approximation of the form
+\[u_h(x, y, t) = (1-x)yu_1(t) + x(1-y)u_2(t)\]
+where $u_1$ and $u_2$ are nodal values of $u$ at time $t$.
+
+(a) Develop the fully discretized finite element model of the equation. 
+
+(b) Evaluate the element coefficient matrices and source vector for a square element of dimension 1 unit by 1 unit (so that the evaluation of the integrals is made easy).
+
+\textbf{Note:} You should not be concerned with this nonconventional approximation of the dependent unknown but just use it as given to answer the question.
+
+\problem{8.18} Solve the Laplace equation
+\[-\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right) = 0 \quad \text{in } \Omega\]
+on a rectangle, when $u(0, y) = u(a, y) = u(x, 0) = 0$ and $u(x, b) = u_0(x)$. Use the symmetry and (a) a mesh of $2 \times 2$ triangular elements and (b) a mesh of $2 \times 2$ rectangular elements (see Fig.~P8.18). Compare the finite element solution with the exact solution
+\[u(x, y) = \sum_{n=1}^{\infty} A_n \sin \frac{n\pi x}{a} \sinh \frac{n\pi y}{b}\]
+where
+\[A_n = \frac{2}{a \sinh(n\pi b/a)} \int_0^a u_0(x) \sin \frac{n\pi x}{a} \dd x\]
+Take $a = b = 1$, and $u_0(x) = \sin \pi x$ in the computations. For this case, the exact solution becomes
+\[u(x, y) = \frac{\sin \pi x \sinh \pi y}{\sinh \pi}\]
+\emph{Answer:} For a $2 \times 2$ mesh of triangles, $U_4 = 0.23025$ and $U_5 = 0.16281$; for a $2 \times 2$ mesh of rectangles, $U_4 = 0.1520$ and $U_5 = 0.1075$.
+
+\bookfig{P8.18}{}
+% Source PDF 520
+\origpage{510}%
+\problem{8.19} Solve Problem 8.18 when $u_0(x) = 1$. The analytical solution is given by
+\[u(x, y) = \frac{4}{\pi} \sum_{n=0}^{\infty} \frac{\sin(2n+1)\pi x\,\sinh(2n+1)\pi y}{(2n+1) \sinh(2n+1)\pi}\]
+\emph{Answer:} (a) $U_4 = 0.2647$ and $U_5 = 0.2059$.
+
+\problem{8.20} Solve Problem 8.18 when $u_0(x) = 4(x - x^2)$. \emph{Answer:} (a) $U_4 = 0.2353$ and $U_5 = 0.1691$; (b) $U_4 = 0.1623$ and $U_5 = 0.1068$
+
+\problem{8.21} Solve the Laplace equation for the unit square domain and boundary conditions given in Fig.~P8.21. Use one rectangular element.
+
+\bookfig{P8.21}{}
+
+\problem{8.22} Use two triangular elements to solve the problem in Fig.~P8.21. Use the mesh obtained by joining points (1,0) and (0,1).
+
+\problem{8.23} Consider the steady-state heat transfer (or other phenomenon) in a square region shown in Fig.~P8.23. The governing equation is given by
+\[-\frac{\partial}{\partial x} \left( k \frac{\partial u}{\partial x} \right) - \frac{\partial}{\partial y} \left( k \frac{\partial u}{\partial y} \right) = f_0\]
+The boundary conditions for the problem are:
+\[u(0, y) = y^2, \quad u(x, 0) = x^2, \quad u(1, y) = 1 - y, \quad u(x, 1) = 1 - x\]
+Assuming $k = 1$ and $f_0 = 2$, determine the unknown nodal value of $u$ using the uniform $2 \times 2$ mesh of rectangular elements. \emph{Answer:} $U_5 = 0.625$.
+
+\bookfig{P8.23}{}
+% Source PDF 521
+\origpage{511}%
+\problem{8.24} Solve Problem 8.23 using the mesh of a rectangle and two triangles, as shown in Fig.~P8.24. \emph{Answer:} $U_5 = 0.675$.
+
+\begin{figure}[htbp]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P8.24}\figcap{P8.24}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P8.25}\figcap{P8.25}{}\end{minipage}
+\end{figure}
+
+\problem{8.25} Solve the Poisson equation $-\nabla^2 u = 2$ in $\Omega$, $u = 0$ on $\Gamma_1$, $\partial u / \partial n = 0$ on $\Gamma_2$, where $\Omega$ is the first quadrant bounded by the parabola $y = 1 - x^2$ and the coordinate axes (see Fig.~P8.25), and $\Gamma_1$ and $\Gamma_2$ are the boundaries shown in Fig.~P8.25.
+
+\problem{8.26} Solve the axisymmetric field problem shown in Fig.~P8.26 for the mesh shown there. Note that the problem has symmetry about any $z = \text{constant}$ line. Hence, the problem is essentially one dimensional. You are only required to determine the element matrix and source vector for element 1 and give the known boundary conditions on the primary and secondary variables.
+
+\bookfig{P8.26}{}
+
+\problem{8.27} Formulate the axisymmetric field problem shown in Fig.~P8.27 for the mesh shown. You are only required to give the known boundary conditions on the primary and secondary variables and compute the secondary variable at $r = R_0/2$ using equilibrium and the definition. Use the element at the left of the node.
+% Source PDF 522
+\origpage{512}%
+\bookfig{P8.27}{}
+
+\problem{8.28} A series of heating cables have been placed in a conducting medium, as shown in Fig.~P8.28. The medium has conductivities of $k_x = 10 \text{ W/(cm} \cdot ^\circ\text{C)}$ and $k_y = 15 \text{ W/(cm} \cdot ^\circ\text{C)}$, the upper surface is exposed to a temperature of $-5^\circ\text{C}$, and the lower surface is bounded by an insulating medium. Assume that each cable is a point source of $250 \text{ W/cm}$. Take the convection coefficient between the medium and the upper surface to be $\beta = 5 \text{ W/(cm}^2 \cdot \text{K)}$. Use a $8 \times 8$ mesh of linear rectangular (or triangular) elements in the computational domain (use any symmetry available in the problem), and formulate the problem (i.e., give element matrices for a typical element, give boundary conditions on primary and secondary variables, and compute convection boundary contributions).
+
+\bookfig{P8.28}{}
+
+\problem{8.29} Formulate the finite element analysis information to determine the temperature distribution in the molded asbestos insulation shown in Fig.~P8.29. Use the symmetry to identify a computational domain and give the specified boundary conditions at the nodes of the mesh. What is the connectivity of matrix for the mesh shown?
