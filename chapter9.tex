@@ -319,17 +319,17 @@ First, we compute the elements of the Jacobian matrix (the interpolation functio
 Next, we evaluate the Jacobian for each of the elements.
 % Source PDF 556
 \origpage{547}%
-\textbf{Element 1.} We have $x_1 = x_4 = 0$, $x_2 = x_3 = 2$; $y_1 = y_2 = 0$, $y_3 = 3$, $y_4 = 5$. The transformation and Jacobian are given by
+\par\medskip\noindent\textbf{Element 1.} We have $x_1 = x_4 = 0$, $x_2 = x_3 = 2$; $y_1 = y_2 = 0$, $y_3 = 3$, $y_4 = 5$. The transformation and Jacobian are given by
 \[x = 2\psi_2 + 2\psi_3 = 1 + \xi, \quad y = 3\psi_3 + 5\psi_4 = (1 + \eta) \left(2 - \frac{1}{2}\xi\right)\tag{9.3.14a}\]
 \[J = \det[J] = \begin{vmatrix} \dfrac{\partial x}{\partial \xi} & \dfrac{\partial y}{\partial \xi} \\[7pt] \dfrac{\partial x}{\partial \eta} & \dfrac{\partial y}{\partial \eta} \end{vmatrix} = \begin{vmatrix} 1 & -\dfrac{1}{2}(1 + \eta) \\[7pt] 0 & 2 - \dfrac{1}{2}\xi \end{vmatrix} = \dfrac{1}{2}(4 - \xi) > 0\tag{9.3.14b}\]
 Clearly, the Jacobian is linear in $\xi$, and for all values of $\xi$ in $-1 \leq \xi \leq 1$, it is positive. Therefore, the transformation (9.3.14a) is invertible:
 \[1 + \xi = x, \quad 1 + \eta = \frac{2y}{5 - x}\]
-\textbf{Element 2.} Here we have $x_1 = x_4 = 2$, $x_2 = 3$, $x_3 = 5$, $y_1 = 0$, $y_2 = 2$, and $y_3 = y_4 = 3$. The transformation and the Jacobian are given by
+\par\medskip\noindent\textbf{Element 2.} Here we have $x_1 = x_4 = 2$, $x_2 = 3$, $x_3 = 5$, $y_1 = 0$, $y_2 = 2$, and $y_3 = y_4 = 3$. The transformation and the Jacobian are given by
 \[x = 3 + \xi + \frac{1}{2}\eta + \frac{1}{2}\xi\eta, \quad y = 2 + \frac{1}{2}\xi + \eta - \frac{1}{2}\xi\eta\tag{9.3.15a}\]
 \[J = \begin{vmatrix} \dfrac{\partial x}{\partial \xi} & \dfrac{\partial y}{\partial \xi} \\[7pt] \dfrac{\partial x}{\partial \eta} & \dfrac{\partial y}{\partial \eta} \end{vmatrix} = \begin{vmatrix} 1 + \dfrac{1}{2}\eta & \dfrac{1}{2}(1 - \eta) \\[7pt] \dfrac{1}{2}(1 + \xi) & 1 - \dfrac{1}{2}\xi \end{vmatrix} = \dfrac{3}{4}(1 + \eta - \xi)\tag{9.3.15b}\]
 The Jacobian is \emph{not} nonzero everywhere in the master element. It is zero along the line $\xi = 1 + \eta$, and it is negative in the shaded area of the master element (see Fig.~9.3.2). Moreover, this area is mapped into the shaded area outside element 2. Thus, elements with any interior angle greater than $\pi$ should not be used in any finite element mesh.
 
-\textbf{Element 3.} We have $x_1 = 2$, $x_2 = 0$, $x_3 = x_4 = 5$, $y_1 = y_4 = 3$, and $y_2 = y_3 = 5$. The transformation and the Jacobian become (note that the nodes are numbered clockwise)
+\par\medskip\noindent\textbf{Element 3.} We have $x_1 = 2$, $x_2 = 0$, $x_3 = x_4 = 5$, $y_1 = y_4 = 3$, and $y_2 = y_3 = 5$. The transformation and the Jacobian become (note that the nodes are numbered clockwise)
 \[x = 3 - \frac{1}{2}\xi + 2\eta + \frac{1}{2}\xi\eta, \quad y = 4 + \xi\tag{9.3.16a}\]
 \[J = \begin{vmatrix} \dfrac{\partial x}{\partial \xi} & \dfrac{\partial y}{\partial \xi} \\[7pt] \dfrac{\partial x}{\partial \eta} & \dfrac{\partial y}{\partial \eta} \end{vmatrix} = \begin{vmatrix} -\dfrac{1}{2}(1 - \eta) & 1 \\[7pt] 2 + \dfrac{1}{2}\xi & 0 \end{vmatrix} = -\left(2 + \dfrac{1}{2}\xi\right) < 0\tag{9.3.16b}\]
 The negative Jacobian indicates that a right-hand coordinate system is mapped into a left-hand coordinate system. Such coordinate transformations should be avoided.
@@ -365,3 +365,115 @@ Quadrature formulas for integrals defined over a rectangular master element $\ha
 where $M$ and $N$ denote the number of quadrature points in the $\xi$ and $\eta$ directions, $(\xi_I, \eta_J)$ denote the Gauss points, and $W_I$ and $W_J$ denote the corresponding Gauss weights (see Table~7.1.2). The selection of the number of Gauss points is based on the same formula as that given in Section~7.1.5: A polynomial of degree $p$ is integrated exactly employing $N = \text{int}[\frac{1}{2}(p+1)]$, i.e., the smallest integer greater than $\frac{1}{2}(p+1)$. In most cases, the interpolation functions are of the same degree in both $\xi$ and $\eta$, and therefore $M = N$. When the integrand is of different degree in $\xi$ and $\eta$, the number of Gauss points is selected on the basis of the largest-degree polynomial. The minimum allowable quadrature rule is one that computes the mass of the element exactly when the density is constant.
 
 Table~9.3.1 contains information on the selection of the integration order and the location of the Gauss points for linear, quadratic, and cubic elements. The maximum degree of the polynomial refers to the degree of the highest polynomial in $\xi$ or $\eta$ that is present in the integrands of the element matrices of the type in Eq. (9.3.20). Note that the polynomial degree of coefficients as well as $J_{ij}^*$ and $J$ should be accounted for in determining the total polynomial degree of the integrand. Of course, the coefficients $a$, $b$, and $c$, and $J_{ij}^*$ in general may not be polynomials. In those cases, their functional variations must be approximated
+% Source PDF 559
+\origpage{550}%
+\bookfig{9.3.4}{Linear and quadratic master finite elements and their typical counterparts in the problem coordinate system.}
+by a suitable polynomial (for example, by a binomial series) in order to determine the polynomial degree of the integrand.
+
+The $N \times N$ Gauss point locations are given by the \emph{tensor product} of one-dimensional Gauss points $\xi_I$:
+\[\left\{ \begin{array}{l} \xi_1 \\ \xi_2 \\ \vdots \\ \xi_N \end{array} \right\} \{\xi_1, \xi_2, \dots, \xi_N\} \equiv \begin{bmatrix} (\xi_1, \xi_1) & (\xi_1, \xi_2) & \dots & (\xi_1, \xi_N) \\ (\xi_2, \xi_1) & \ddots & & \vdots \\ \vdots & & & \\ (\xi_N, \xi_1) & \dots & & (\xi_N, \xi_N) \end{bmatrix}\tag{9.3.22}\]
+The values of $\xi_I$ ($I = 1, 2, \dots, N$) are presented in Table~9.3.1 (also, see Table~7.1.2).
+
+The next two examples illustrate the evaluation of the Jacobian and element matrices on rectangular elements.
+% Source PDF 560
+\origpage{551}%
+\begin{table}[htbp]
+\centering\tabcap{9.3.1}{Selection of the integration order and location of the Gauss points for linear, quadratic, and cubic quadrilateral elements (nodes not shown).}
+\renewcommand{\arraystretch}{1.18}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\shortstack[l]{Element\\type}&\shortstack{Maximum\\polynomial\\degree}&\shortstack{Order of\\integration\\$(r\times r)$}&\shortstack{Order of\\the\\residual}&\shortstack{Location of\\integration points$^*$\\in master element} \\
+\midrule
+Constant $(r=1)$ & $0$ & $1\times1$ & $O(h^{2})$ & \input{figures/fig-9.3.1-gauss1} \\
+Linear $(r=2)$ & $2$ & $2\times2$ & $O(h^{4})$ & \input{figures/fig-9.3.1-gauss2} \\
+Quadratic $(r=3)$ & $4$ & $3\times3$ & $O(h^{6})$ & \input{figures/fig-9.3.1-gauss3} \\
+Cubic $(r=4)$ & $6$ & $4\times4$ & $O(h^{8})$ & \input{figures/fig-9.3.1-gauss4} \\
+\bottomrule
+\end{tabular}\par\smallskip\footnotesize $^*$See Table~6.1.2 for the integration points and weights for each coordinate direction.
+\end{table}
+
+\examplehead{9.3.2}{}
+Consider the quadrilateral element $\Omega_1$ shown in Fig.~9.3.2. We wish to evaluate $\partial \psi_i / \partial x$ and $\partial \psi_i / \partial y$ at $(\xi, \eta) = (0, 0)$ and $(\frac{1}{2}, \frac{1}{2})$ using the isoparametric formulation (i.e., $\hat{\psi}_i = \psi_i$). From
+% Source PDF 561
+\origpage{552}%
+Eq. (9.3.11b) we have
+{\small\setlength{\arraycolsep}{3.4pt}\[\begin{aligned}{}[J]&= \begin{bmatrix} \dfrac{\partial x}{\partial \xi} & \dfrac{\partial y}{\partial \xi} \\[6pt] \dfrac{\partial x}{\partial \eta} & \dfrac{\partial y}{\partial \eta} \end{bmatrix} = \frac{1}{4} \begin{bmatrix} -(1-\eta) & 1-\eta & 1+\eta & -(1+\eta) \\ -(1-\xi) & -(1+\xi) & 1+\xi & 1-\xi \end{bmatrix} \begin{bmatrix} 0.0 & 0.0 \\ 2.0 & 0.0 \\ 2.0 & 3.0 \\ 0.0 & 5.0 \end{bmatrix} \\ &= \begin{bmatrix} 1 & -\frac{1}{2}(1+\eta) \\ 0 & \frac{1}{2}(4-\xi) \end{bmatrix}\end{aligned}\]}
+The inverse of the Jacobian matrix is given by
+\[[J]^{-1} = \begin{bmatrix} 1 & \dfrac{1+\eta}{4-\xi} \\[7pt] 0 & \dfrac{2}{4-\xi} \end{bmatrix}, \quad J_{11}^* = 1, \quad J_{21}^* = 0, \quad J_{12}^* = \dfrac{1+\eta}{4-\xi}, \quad J_{22}^* = \dfrac{2}{4-\xi}\]
+From (9.3.9), we have
+\[\frac{\partial \psi_i}{\partial x} = \frac{\partial \psi_i}{\partial \xi} + \frac{1+\eta}{4-\xi} \frac{\partial \psi_i}{\partial \eta}, \quad \frac{\partial \psi_i}{\partial y} = \frac{2}{4-\xi} \frac{\partial \psi_i}{\partial \eta}\]
+where
+\[\psi_i = \frac{1}{4}(1 + \xi \xi_i)(1 + \eta \eta_i), \quad \frac{\partial \psi_i}{\partial \xi} = \frac{1}{4} \xi_i (1 + \eta \eta_i), \quad \frac{\partial \psi_i}{\partial \eta} = \frac{1}{4} \eta_i (1 + \xi \xi_i)\tag{9.3.23}\]
+$(\xi_i, \eta_i)$ being the coordinates of the $i$th node in the master element (see Fig.~9.3.2):
+\begin{center}
+\begin{tabular}{crr}\toprule
+Node & $\xi_i$ & $\eta_i$\\\midrule
+1 & $-1$ & $-1$\\
+2 & $1$ & $-1$\\
+3 & $1$ & $1$\\
+4 & $-1$ & $1$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Thus, we have
+\[\begin{aligned} \frac{\partial \psi_i}{\partial x} &= \frac{1}{4} \xi_i (1 + \eta \eta_i) + \frac{1}{4} \left( \frac{1+\eta}{4-\xi} \right) \eta_i (1 + \xi \xi_i) \\ \frac{\partial \psi_i}{\partial y} &= \frac{1}{4} \frac{2}{(4-\xi)} \eta_i (1 + \xi \xi_i) \end{aligned}\]
+In particular, at $(\xi, \eta) = (0, 0)$ the derivatives of $\psi_i$ with respect to the global coordinates $(x, y)$ are
+\[\frac{\partial \psi_i}{\partial x} = \frac{1}{4} \xi_i + \frac{1}{16} \eta_i, \quad \frac{\partial \psi_i}{\partial y} = \frac{1}{8} \eta_i\]
+% Source PDF 562
+\origpage{553}%
+and at $(\xi, \eta) = (0.5, 0.5)$ they are
+\[\frac{\partial \psi_i}{\partial x} = \frac{1}{8} \xi_i (2 + \eta_i) + \frac{3}{56} \eta_i (2 + \xi_i), \quad \frac{\partial \psi_i}{\partial y} = \frac{1}{14} \eta_i (2 + \xi_i)\]
+\examplehead{9.3.3}{}
+Consider the quadrilateral element in Fig.~9.3.5. We wish to compute the following element matrices using the Gauss--Legendre quadrature:
+\[\begin{aligned} S_{ij}^{00} &= \int_{\Omega} \psi_i \psi_j \, \dd x \, \dd y, & S_{ij}^{11} &= \int_{\Omega} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} \, \dd x \, \dd y \\ S_{ij}^{22} &= \int_{\Omega} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} \, \dd x \, \dd y, & S_{ij}^{12} &= \int_{\Omega} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial y} \, \dd x \, \dd y \end{aligned}\tag{9.3.24}\]
+The transformation equations are
+\[\begin{aligned} x &= 0 \cdot \hat{\psi}_1 + 5\hat{\psi}_2 + 4\hat{\psi}_3 + 1 \cdot \hat{\psi}_4 = \frac{1}{4} (10 + 8\xi - 2\xi\eta) \\ y &= 0 \cdot \hat{\psi}_1 - 1 \cdot \hat{\psi}_2 + 5\hat{\psi}_3 + 4\hat{\psi}_4 = \frac{1}{4} (8 + 10\eta + 2\xi\eta) \end{aligned}\]
+the Jacobian matrix and its inverse are
+\[\begin{aligned}{}[J]&=\begin{bmatrix}\dfrac{\partial x}{\partial\xi}&\dfrac{\partial y}{\partial\xi}\\[6pt]\dfrac{\partial x}{\partial\eta}&\dfrac{\partial y}{\partial\eta}\end{bmatrix}
+=\frac14\begin{bmatrix}8-2\eta&2\eta\\-2\xi&10+2\xi\end{bmatrix},\\
+J&=\frac14[(4-\eta)(5+\xi)+\xi\eta]=\frac14(20+4\xi-5\eta)
+\end{aligned}\]
+\[[J]^{-1} = \frac{1}{4J} \begin{bmatrix} 10 + 2\xi & -2\eta \\ 2\xi & 8 - 2\eta \end{bmatrix}, \quad J_{11}^* = \frac{10 + 2\xi}{20 + 4\xi - 5\eta}, \quad J_{12}^* = -\frac{2\eta}{20 + 4\xi - 5\eta}\]
+\[J_{21}^* = \frac{2\xi}{20 + 4\xi - 5\eta}, \quad J_{22}^* = \frac{8 - 2\eta}{20 + 4\xi - 5\eta}\]
+\bookfig{9.3.5}{Geometry of the bilinear element used in Example 9.3.3.}
+% Source PDF 563
+\origpage{554}%
+The matrix $[J]$ transforms base vectors $\hat{\mathbf e}_x=(1,0)$ and $\hat{\mathbf e}_y=(0,1)$ in the $xy$ system to the base vectors $\hat{\mathbf e}_\xi$ and $\hat{\mathbf e}_\eta$ in the $\xi\eta$ system
+{\small\setlength{\arraycolsep}{3pt}\[\frac{1}{4} \begin{bmatrix} 8-2\eta & 2\eta \\ -2\xi & 10+2\xi \end{bmatrix} \begin{Bmatrix} 1 \\ 0 \end{Bmatrix} = \frac{1}{4} \begin{Bmatrix} 8-2\eta \\ 2\eta \end{Bmatrix}, \quad \frac{1}{4} \begin{bmatrix} 8-2\eta & 2\eta \\ -2\xi & 10+2\xi \end{bmatrix} \begin{Bmatrix} 0 \\ 1 \end{Bmatrix} = \frac{1}{4} \begin{Bmatrix} -2\xi \\ 10+2\xi \end{Bmatrix}\]}
+or
+\[\hat{\mathbf e}_\xi=\frac14[(8-2\eta)\hat{\mathbf e}_x+2\eta\hat{\mathbf e}_y],\qquad\hat{\mathbf e}_\eta=\frac14[-2\xi\hat{\mathbf e}_x+(10+2\xi)\hat{\mathbf e}_y]\]
+Hence, the area element $\dd x\,\dd y$ in the $xy$ system is related to the area element $\dd \xi \dd \eta$ in the $\xi\eta$ system by
+\[\dd x \dd y = \frac{1}{16} \begin{vmatrix} 8-2\eta & -2\xi \\ 2\eta & 10+2\xi \end{vmatrix} \dd \xi \dd \eta = J \dd \xi \dd \eta\tag{9.3.25}\]
+The coefficients $S_{ij}^{00}$ and $S_{ij}^{11}$, for example, can be expressed in natural coordinates (for numerical evaluation) as
+\[\begin{aligned} S_{ij}^{00} &= \int_{\Omega_e} \psi_i \psi_j \dd x \dd y = \int_{-1}^1 \int_{-1}^1 \psi_i \psi_j J \dd \xi \dd \eta \\ S_{ij}^{11} &= \int_{\Omega_e} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} \dd x \dd y \\ &= \int_{-1}^1 \int_{-1}^1 \left( J_{11}^* \frac{\partial \psi_i}{\partial \xi} + J_{12}^* \frac{\partial \psi_i}{\partial \eta} \right) \left( J_{11}^* \frac{\partial \psi_j}{\partial \xi} + J_{12}^* \frac{\partial \psi_j}{\partial \eta} \right) J \dd \xi \dd \eta \end{aligned}\]
+where $\partial \psi_i / \partial \xi$ and $\partial \psi_i / \partial \eta$ are given by Eqs. (9.3.23). Note that the integrand of $S_{ij}^{00}$ is a polynomial of the order $p=3$ in each coordinate $\xi$ and $\eta$. Hence, $N = M = [(p+1)/2] = 2$ will evaluate $S_{ij}$ exactly. For example, consider the coefficient $S_{11}^{00}$
+\[\begin{aligned} S_{11}^{00} &= \int_{\Omega_e} \psi_1 \psi_1 \dd x \dd y = \int_{-1}^1 \int_{-1}^1 \psi_1 \psi_1 J \dd \xi \dd \eta \\ &= \frac{1}{64} \int_{-1}^1 \int_{-1}^1 (1-\xi)^2 (1-\eta)^2 (20+4\xi-5\eta) \dd \xi \dd \eta \\ &= \frac{1}{64} \sum_{i,j=1}^2 (1-\xi_i)^2 (1-\eta_j)^2 (20+4\xi_i-5\eta_j) \end{aligned}\]
+where $(\xi_i, \eta_i)$ are the Gauss points
+\[\begin{aligned} (\xi_1, \eta_2) &= \left( -\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}} \right), \quad (\xi_2, \eta_2) = \left( \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}} \right) \\ (\xi_1, \eta_1) &= \left( -\frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}} \right), \quad (\xi_2, \eta_1) = \left( \frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}} \right) \end{aligned}\]
+% Source PDF 564
+\origpage{555}%
+We have
+{\small \[\begin{aligned} S_{11}^{00} &= \frac{1}{64} \left[ \left(1 + \frac{1}{\sqrt{3}}\right)^4 \left(20 - \frac{4}{\sqrt{3}} + \frac{5}{\sqrt{3}}\right) + \left(1 + \frac{1}{\sqrt{3}}\right)^2 \left(1 - \frac{1}{\sqrt{3}}\right)^2 \left(20 - \frac{4}{\sqrt{3}} - \frac{5}{\sqrt{3}}\right) \right. \\ &\quad \left. + \left(1 - \frac{1}{\sqrt{3}}\right)^2 \left(1 + \frac{1}{\sqrt{3}}\right)^2 \left(20 + \frac{4}{\sqrt{3}} + \frac{5}{\sqrt{3}}\right) + \left(1 - \frac{1}{\sqrt{3}}\right)^4 \left(20 + \frac{4}{\sqrt{3}} - \frac{5}{\sqrt{3}}\right) \right] \\ &= \frac{1}{64} \left[ \frac{1120}{9} + \frac{160}{9} + \frac{32}{3\sqrt{3}} \left(-\frac{4}{\sqrt{3}} + \frac{5}{\sqrt{3}}\right) \right] = \frac{1312}{576} = 2.27778 \end{aligned}\]}
+Similarly, consider the coefficient $S_{12}^{11}$:
+{\small \[\begin{aligned} S_{12}^{11} &= \int_{\Omega_e} \frac{\partial \psi_1}{\partial x} \frac{\partial \psi_2}{\partial x} \dd x \dd y \\ &= \int_{-1}^1 \int_{-1}^1 \left( J_{11}^* \frac{\partial \psi_1}{\partial \xi} + J_{12}^* \frac{\partial \psi_1}{\partial \eta} \right) \left( J_{11}^* \frac{\partial \psi_2}{\partial \xi} + J_{12}^* \frac{\partial \psi_2}{\partial \eta} \right) J \dd \xi \dd \eta \\ &= \frac{1}{64} \int_{-1}^1 \int_{-1}^1 [-(10 + 2\xi)(1 - \eta) + 2\eta(1 - \xi)] [(10 + 2\xi)(1 - \eta) + 2\eta(1 - \xi)] \\ &\quad \times \frac{1}{(20 + 4\xi - 5\eta)} \dd \xi \dd \eta \\ &= \frac{1}{64} \int_{-1}^1 \int_{-1}^1 [-(10 + 2\xi)^2(1 - \eta)^2 + 4\eta^2(1 - \xi)^2] \frac{1}{(20 + 4\xi - 5\eta)} \dd \xi \dd \eta \end{aligned}\]}
+which is a ratio of polynomials. Hence, we do not expect to evaluate the integral exactly. The integrand varies, approximately, as a quadratic polynomial in each $\xi$ and $\eta$. Hence, we may use the two-point Gauss integration to evaluate the integral
+{\small \[\begin{aligned} S_{12}^{11} &= \frac{1}{64} \int_{-1}^1 \int_{-1}^1 [-(10 + 2\xi)^2(1 - \eta)^2 + 4\eta^2(1 - \xi)^2] \frac{1}{(20 + 4\xi - 5\eta)} \dd \xi \dd \eta \\ &\approx \sum_{i,j=1}^2 [-(10 + 2\xi_i)^2(1 - \eta_j)^2 + 4\eta_j^2(1 - \xi_i)^2] \frac{1}{64(20 + 4\xi_i - 5\eta_j)} \\ &= \left[ -\left(10 - \frac{2}{\sqrt{3}}\right)^2 \left(1 + \frac{1}{\sqrt{3}}\right)^2 + \frac{4}{3} \left(1 + \frac{1}{\sqrt{3}}\right)^2 \right] \frac{1}{64 \left(20 + \frac{1}{\sqrt{3}}\right)} \\ &\quad + \left[ -\left(10 + \frac{2}{\sqrt{3}}\right)^2 \left(1 + \frac{1}{\sqrt{3}}\right)^2 + \frac{4}{3} \left(1 - \frac{1}{\sqrt{3}}\right)^2 \right] \frac{1}{64 \left(20 + \frac{9}{\sqrt{3}}\right)} \\ &\quad + \left[ -\left(10 - \frac{2}{\sqrt{3}}\right)^2 \left(1 - \frac{1}{\sqrt{3}}\right)^2 + \frac{4}{3} \left(1 + \frac{1}{\sqrt{3}}\right)^2 \right] \frac{1}{64 \left(20 - \frac{9}{\sqrt{3}}\right)} \\ &\quad + \left[ -\left(10 + \frac{2}{\sqrt{3}}\right)^2 \left(1 - \frac{1}{\sqrt{3}}\right)^2 + \frac{4}{3} \left(1 - \frac{1}{\sqrt{3}}\right)^2 \right] \frac{1}{64 \left(20 - \frac{1}{\sqrt{3}}\right)} = -0.36892 \end{aligned}\]}
+A three-point integration gives $S_{11}^{00} = -0.36998$.
+
+% Source PDF 565
+\origpage{556}%
+Evaluating the integrals in Eq. (9.3.24) using $2 \times 2$ quadrature rule, we obtain
+\[[S^{00}] = \begin{bmatrix} 2.27778 & 1.25000 & 0.55556 & 1.00000 \\ 1.25000 & 2.72222 & 1.22222 & 0.55556 \\ 0.55556 & 1.22222 & 2.16667 & 0.97222 \\ 1.00000 & 0.55556 & 0.97222 & 1.72222 \end{bmatrix} \quad (\text{exact})\]
+\[[S^{11}] = \begin{bmatrix} 0.40995 & -0.36892 & -0.20479 & 0.16376 \\ -0.36892 & 0.34516 & 0.25014 & -0.22639 \\ -0.20479 & 0.25014 & 0.43155 & -0.47690 \\ 0.16376 & -0.22639 & -0.47690 & 0.53953 \end{bmatrix} \quad (\text{inexact})\]
+\[[S^{22}] = \begin{bmatrix} 0.26237 & 0.16389 & -0.13107 & -0.29520 \\ 0.16389 & 0.22090 & -0.23991 & -0.14489 \\ -0.13107 & -0.23991 & 0.27619 & 0.09478 \\ -0.29520 & -0.14489 & 0.09478 & 0.34530 \end{bmatrix} \quad (\text{inexact})\]
+\[[S^{12}] = \begin{bmatrix} 0.24731 & 0.25156 & -0.25297 & -0.24589 \\ -0.24844 & -0.25090 & 0.25172 & 0.24762 \\ -0.25297 & -0.24828 & 0.24671 & 0.25454 \\ 0.25411 & 0.24762 & -0.24546 & -0.25627 \end{bmatrix} \quad (\text{inexact})\]
+These matrices would have been exact if the element had its sides parallel to the coordinate system (i.e., for a rectangular element). The values are accurate enough to yield good solutions for most problems (depends on the problem).
+
+To see the effect of skewed elements on the accuracy of the results, we revisit the problem in Example~8.3.1. We consider the nine-element mesh shown in the figure below and investigate the effect of skewness (measured in terms of the angle $\alpha$) on the solution accuracy. The same number of Gauss points ($2 \times 2$) as in the case of a regular mesh are used. The results are summarized below (compare with the results in Table~8.3.1). The results are not very sensitive to the mesh distortion.
+\begin{center}
+\begin{tabular}{cccc}\toprule
+$\alpha=0^\circ$ & $\alpha=15^\circ$ & $\alpha=30^\circ$ & $\alpha=45^\circ$\\\midrule
+0.3014 & 0.2972 & 0.3017 & 0.2972\\\bottomrule
+\end{tabular}\par\medskip
+\input{figures/fig-9.3.3-skew}
+\end{center}

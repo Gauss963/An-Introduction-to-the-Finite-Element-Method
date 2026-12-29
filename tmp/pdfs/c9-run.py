@@ -55,7 +55,46 @@ line(357,fracmat(r'''\[\begin{Bmatrix} \frac{\partial\psi_i^e}{\partial x} \\ \f
 =[J]^{-1}\begin{Bmatrix} \frac{\partial\psi_i^e}{\partial \xi} \\ \frac{\partial\psi_i^e}{\partial \eta} \end{Bmatrix}
 \equiv[J^*]\begin{Bmatrix} \frac{\partial\psi_i^e}{\partial \xi} \\ \frac{\partial\psi_i^e}{\partial \eta} \end{Bmatrix}\tag{9.3.17}\]'''))
 edit(558,(r'\sum_{J=1}^M',r'\sum_{I=1}^M'),(r'\xi_J',r'\xi_I'),('W_J W_J','W_I W_J'),('$W_J$ and','$W_I$ and'))
+edit(556,(r'\textbf{Element',r'\par\medskip\noindent\textbf{Element'))
+edit(559,('system.}\n\nby','system.}\nby'),(r'\vdots & & \ddots &',r'\vdots & & &'))
+hd=r'\shortstack[l]{Element\\type}&\shortstack{Maximum\\polynomial\\degree}&\shortstack{Order of\\integration\\$(r\times r)$}&\shortstack{Order of\\the\\residual}&\shortstack{Location of\\integration points$^*$\\in master element}'
+rows=[name+r' $(r=%d)$ & $%d$ & $%d\times%d$ & $O(h^{%d})$ & \input{figures/fig-9.3.1-gauss%d}'%(r,2*r-2,r,r,2*r,r) for r,name in enumerate(['Constant','Linear','Quadratic','Cubic'],1)]
+block(391,393,table('9.3.1',ls[390].split(' ',1)[1],'@{}lcccc@{}',hd,'\n'.join(rows),r'\footnotesize\setlength{\tabcolsep}{3pt}',r'\par\smallskip\footnotesize $^*$'+ls[392][1:]))
+line(401,lambda s:r'{\small\setlength{\arraycolsep}{3.4pt}\[\begin{aligned}{}[J]&='+s[7:-2].replace(r'\frac{\partial',r'\dfrac{\partial').replace(r' \\ = ',r' \\ &= ').replace(r'\xi} \\ \dfrac',r'\xi} \\[6pt] \dfrac')+r'\end{aligned}\]}')
+line(403,fracmat)
+block(409,418,r'''\begin{center}
+\begin{tabular}{crr}\toprule
+Node & $\xi_i$ & $\eta_i$\\\midrule
+1 & $-1$ & $-1$\\
+2 & $1$ & $-1$\\
+3 & $1$ & $1$\\
+4 & $-1$ & $1$\\\bottomrule
+\end{tabular}
+\end{center}''')
+line(435,r'''\[\begin{aligned}{}[J]&=\begin{bmatrix}\dfrac{\partial x}{\partial\xi}&\dfrac{\partial y}{\partial\xi}\\[6pt]\dfrac{\partial x}{\partial\eta}&\dfrac{\partial y}{\partial\eta}\end{bmatrix}
+=\frac14\begin{bmatrix}8-2\eta&2\eta\\-2\xi&10+2\xi\end{bmatrix},\\
+J&=\frac14[(4-\eta)(5+\xi)+\xi\eta]=\frac14(20+4\xi-5\eta)
+\end{aligned}\]''')
+edit(562,('Gauss-Legendre','Gauss--Legendre'))
+line(441,r'The matrix $[J]$ transforms base vectors $\hat{\mathbf e}_x=(1,0)$ and $\hat{\mathbf e}_y=(0,1)$ in the $xy$ system to the base vectors $\hat{\mathbf e}_\xi$ and $\hat{\mathbf e}_\eta$ in the $\xi\eta$ system')
+line(442,lambda s:r'{\small\setlength{\arraycolsep}{3pt}'+vectors(s)+'}')
+line(444,r'\[\hat{\mathbf e}_\xi=\frac14[(8-2\eta)\hat{\mathbf e}_x+2\eta\hat{\mathbf e}_y],\qquad\hat{\mathbf e}_\eta=\frac14[-2\xi\hat{\mathbf e}_x+(10+2\xi)\hat{\mathbf e}_y]\]')
+line(446,lambda s:s.replace('bmatrix','vmatrix'))
+line(448,lambda s:s.replace(r'\psi_j}{\partial \eta}',r'\psi_i}{\partial \eta}',1).replace(r'\right) \left( J_{11}^* \frac{\partial \psi_i}',r'\right) \left( J_{11}^* \frac{\partial \psi_j}'))
+line(452,lambda s:s.replace(r'(\xi_2, \eta_1)',r'(\xi_2, \eta_2)',1))
+for i in (563,564):edit(i,('^{(0)}','^{00}'),('^{(1)}','^{11}'),('Omega_x','Omega_e'))
+edit(563,('dxdy',r'\dd x\,\dd y'))
+for n in (456,458,460):
+ l=ls[n-1].replace('^{(0)}','^{00}').replace('^{(1)}','^{11}').replace('Omega_x','Omega_e')
+ edit(564,(l,r'{\small '+l+'}'))
+block(472,475,r'''\begin{center}
+\begin{tabular}{cccc}\toprule
+$\alpha=0^\circ$ & $\alpha=15^\circ$ & $\alpha=30^\circ$ & $\alpha=45^\circ$\\\midrule
+0.3014 & 0.2972 & 0.3017 & 0.2972\\\bottomrule
+\end{tabular}\par\medskip
+\input{figures/fig-9.3.3-skew}
+\end{center}''')
 for i in list(pages):
- if i>558:del pages[i]
+ if i>565:del pages[i]
 from finalize import finish
 finish()

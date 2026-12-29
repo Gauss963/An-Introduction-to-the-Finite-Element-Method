@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small,inner sep=1.5pt,scale=.92]
+\draw[axis] (0,0)--(8.42,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,7.31) node[left]{$y$};
+\foreach \u in {1,...,6}\draw[Guide] (0,\u)--(-.16,\u) (\u,0)--(\u,-.16);
+\draw[Guide] (7,0)--(7,-.16);
+\draw[profile,fill=Light] (0,0)--(7,2)--(2,6)--cycle;
+\draw[load] (7,2)--(8.61,2.46) node[right]{$\xi$};
+\draw[load] (2,6)--(2.48,7.44) node[right]{$\eta$};
+\node[joint,label=below left:{$(0,0)$}] at (0,0){};
+\node[joint,label=below:{$(7,2)$}] at (7,2){};
+\node[joint,label=right:{$(2,6)$}] at (2,6){};
+\node at (.48,.47){1};\node at (6.48,2.1){2};\node at (2.16,5.52){3};
+\node[joint,label=above:4] at (3.5,1){};
+\node[joint,label=below left:5] at (4.5,4){};
+\node[joint,label=right:6] at (1,3){};
+\end{tikzpicture}

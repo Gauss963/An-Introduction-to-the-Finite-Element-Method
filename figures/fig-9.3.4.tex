@@ -14,8 +14,8 @@
  \draw[axis] (0,0)--(.6,1.5) node[right]{$\eta$};
  \ifnum\n=9
  \draw[profile] (-1.72,-.32) .. controls (-.54,-1.14) and (.24,-1.22) .. (1.2,-1.54)--(1.47,.84)
- .. controls (.48,.81) and (-.21,1) .. (-.68,1.03) .. controls (-1.22,.49) and (-1.39,.35) .. cycle;
- \foreach \x/\y/\a/\m in {-.3575/-1.095/above/5,1.335/-.35/above left/6,.20125/.915/below right/7,-1.27875/.39125/right/8,0/0/below left/9}
+ .. controls (.48,.81) and (-.21,1) .. (-.68,1.03) .. controls (-1.22,.49) and (-1.39,.35) .. (-1.72,-.32);
+ \foreach \x/\y/\a/\m in {-0.17750/-1.11750/above/5,1.33500/-0.35000/above left/6,0.20000/0.91250/below right/7,-1.27875/0.40375/right/8,0/0/below left/9}
  \node[joint,label=\a:\m] at (\x,\y){};
  \else
  \draw[profile] (-1.72,-.32)--(1.2,-1.54)--(1.47,.84)--(-.68,1.03)--cycle;
@@ -37,10 +37,10 @@
  \ifnum\n=6
  \draw[profile] (-1.23,-.38) .. controls (-.32,-.87) and (.06,-.91) .. (1.04,-1.19)
  .. controls (.51,.27) and (.45,.89) .. (.16,1.38)
- .. controls (-.59,.76) and (-.91,.22) .. cycle;
+ .. controls (-.59,.76) and (-.91,.22) .. (-1.23,-.38);
  \draw[axis] (1.04,-1.19)--(1.88,-1.43) node[right]{$\xi$};
  \draw[axis] (.16,1.38)--(.81,1.92) node[right]{$\eta$};
- \foreach \x/\y/\a/\m in {-.12125/-.86375/above/4,.51/.45875/left/5,-.69625/.4925/right/6}
+ \foreach \x/\y/\a/\m in {-0.12125/-0.86375/above/4,0.51000/0.45875/left/5,-0.69625/0.49250/right/6}
  \node[joint,label=\a:\m] at (\x,\y){};
  \else
  \draw[profile] (-1.23,-.38)--(1.04,-1.19)--(.16,1.38)--cycle;

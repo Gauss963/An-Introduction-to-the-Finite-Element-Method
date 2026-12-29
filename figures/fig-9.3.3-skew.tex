@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\footnotesize,inner sep=2pt]
+\draw[profile,fill=Light] (0,0) rectangle (6,6);
+\draw[axis] (0,0)--(6.91,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,6.83) node[left]{$y$};
+\foreach \u in {2,4}\draw[guide] (0,\u)--(6,\u) (\u,0)--(\u,6);
+\begin{scope}[rotate around={-17:(3,3)}]
+\draw[profile,fill=FieldTeal!16] (2,2) coordinate (p6)--(4,2) coordinate (p7)--(4,4) coordinate (p11)--(2,4) coordinate (p10)--cycle;
+\end{scope}
+\draw[profile] (0,2)--(p6)--(2,0) (4,0)--(p7)--(6,2) (6,4)--(p11)--(4,6)
+ (2,6)--(p10)--(0,4);
+\foreach \x/\y/\n/\a in {0/0/1/below,2/0/2/below,4/0/3/below,6/0/4/below,0/2/5/left,6/2/8/right,0/4/9/left,6/4/12/right,0/6/13/left,2/6/14/above,4/6/15/above,6/6/16/above}
+ \node[dot,label=\a:\n] at (\x,\y){};
+\foreach \n/\a in {6/above left,7/below left,10/above right,11/below right}
+ \node[joint,label=\a:\n] at (p\n){};
+\draw[ForceRed] (3,3)--(3,4.04) (3,3)--++(73:1.08)
+ (3,3.76) arc (90:73:.76) coordinate (alpha);
+\draw[Guide] (alpha)--(5.36,4.69)--(6.52,4.69) node[right]{$\alpha$ ($\alpha=0^\circ$ is the regular mesh)};
+\node[right] at (6.52,5.7){$-\nabla^2u=1$};
+\draw[Guide] (3,6)--(3.22,6.58) node[above]{$u=0$}
+ (6,2.75)--(6.66,3.09) node[right]{$u=0$}
+ (0,3.45)--(-.67,3.1) node[left]{$\dfrac{\partial u}{\partial x}=0$}
+ (3.51,0)--(3.23,-.54) node[below]{$\dfrac{\partial u}{\partial y}=0$};
+\end{tikzpicture}

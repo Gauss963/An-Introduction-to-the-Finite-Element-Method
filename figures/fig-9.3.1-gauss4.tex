@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\scriptsize,inner sep=1pt,baseline=-2pt]
+\path[use as bounding box] (-3.15,-1.37) rectangle (2.35,2.08);
+\draw[profile,fill=Light] (-1,-1) rectangle (1,1);
+\draw[axis] (0,0)--(1.69,0) node[right]{$\xi$};
+\draw[axis] (0,0)--(0,1.77) node[above]{$\eta$};
+\draw[guide] (-1.4,-0.861136) node[left]{$\eta=-0.861\ldots$}--(1.19,-0.861136) (-0.861136,-1.2)--(-0.861136,1.23);
+\node[left] at (-0.620018,1.49){$\xi=-0.861\ldots$};
+\draw[guide] (-1.4,-0.339981) node[left]{$\eta=-0.339\ldots$}--(1.19,-0.339981) (-0.339981,-1.2)--(-0.339981,1.23);
+\draw[guide] (-1.4,0.339981) node[left]{$\eta=0.339\ldots$}--(1.19,0.339981) (0.339981,-1.2)--(0.339981,1.23);
+\draw[guide] (-1.4,0.861136) node[left]{$\eta=0.861\ldots$}--(1.19,0.861136) (0.861136,-1.2)--(0.861136,1.23);
+\node[right] at (0.620018,1.49){$\xi=0.861\ldots$};
+\foreach \x in {-0.8611363,-0.3399810,0.3399810,0.8611363}\foreach \y in {-0.8611363,-0.3399810,0.3399810,0.8611363}\node[dot,fill=ForceRed,inner sep=1.8pt] at (\x,\y){};
+\end{tikzpicture}
