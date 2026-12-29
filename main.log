@@ -1239,12 +1239,56 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 ] (figures/fig-P7.16)
 (figures/fig-P7.17) [390] [391] (figures/fig-P7.31) [392] (figures/fig-P7.53)
-(figures/fig-P7.54) [393] [394]) [395] (main.aux (cover.aux))
+(figures/fig-P7.54) [393] [394]) (chapter8 [395]
+Chapter 8.
+[396
+
+] [397] (figures/fig-8.2.1) [398] [399] [400] [401] [402] [403]
+(figures/fig-8.2.2) (figures/fig-8.2.3) [404] [405] (figures/fig-8.2.4)
+(figures/fig-8.2.5) [406] (figures/fig-8.2.6) [407] (figures/fig-8.2.7)
+[408] (figures/fig-8.2.8) [409] [410] (figures/fig-8.2.9) [411] [412] [413]
+(figures/fig-8.2.10) [414] (figures/fig-8.2.10-order) (figures/fig-8.2.11)
+(figures/fig-8.2.12) [415] [416] [417] (figures/fig-8.2.13) [418]
+(figures/fig-8.2.14) [419] (figures/fig-8.2.15) [420] (figures/fig-8.2.16)
+[421] (figures/fig-8.2.17) [422] [423] [424] [425] [426] [427] [428]
+(figures/fig-8.3.1) [429] (figures/fig-8.3.2) [430] [431] [432] [433]
+(figures/fig-8.3.3) [434] [435] (figures/fig-8.3.4) [436] (figures/fig-8.3.5)
+(figures/fig-8.3.6) [437] [438] (figures/fig-8.4.1) [439] [440]
+(figures/fig-8.4.2) [441] [442] (figures/fig-8.4.3) [443] (figures/fig-8.4.4)
+[444] [445] [446] (figures/fig-8.5.1) [447] [448] [449] (figures/fig-8.5.2)
+[450] [451] [452] [453] [454] (figures/fig-8.5.3) [455] [456]
+(figures/fig-8.5.4) [457] [458] [459] (figures/fig-8.5.5) [460]
+(figures/fig-8.5.6) [461] [462] (figures/fig-8.5.7) [463] [464]
+(figures/fig-8.5.8) (figures/fig-8.5.9) [465] (figures/fig-8.5.10) [466]
+[467] (figures/fig-8.5.11) [468] (figures/fig-8.5.12) (figures/fig-8.5.13)
+[469] [470] [471] (figures/fig-8.5.14) [472] [473] [474] (figures/fig-8.5.15)
+[475] [476] [477] [478] [479] [480] [481] (figures/fig-8.6.1) [482]
+(figures/fig-8.6.2) (figures/fig-8.6.3) [483] [484] [485] [486
+
+]
+(figures/fig-8.6.4) [487] [488] [489] (figures/fig-8.6.5) (figures/fig-8.6.6)
+[490] [491] (figures/fig-P8.4) [492
+
+] (figures/fig-P8.6) (figures/fig-P8.7)
+(figures/fig-P8.9) [493] (figures/fig-P8.11) (figures/fig-P8.12)
+(figures/fig-P8.13) (figures/fig-P8.14) [494] [495] (figures/fig-P8.15)
+[496] (figures/fig-P8.18) (figures/fig-P8.21) (figures/fig-P8.23) [497]
+[498] (figures/fig-P8.24) (figures/fig-P8.25) (figures/fig-P8.26)
+(figures/fig-P8.27) (figures/fig-P8.28) (figures/fig-P8.29) [499] [500]
+[501] (figures/fig-P8.30) (figures/fig-P8.31) (figures/fig-P8.32) [502]
+(figures/fig-P8.34) (figures/fig-P8.35) (figures/fig-P8.37) [503]
+(figures/fig-P8.38) [504] (figures/fig-P8.39) (figures/fig-P8.40) [505]
+(figures/fig-P8.41) (figures/fig-P8.42) [506] (figures/fig-P8.43) [507]
+(figures/fig-P8.44) (figures/fig-P8.45) [508] (figures/fig-P8.46)
+(figures/fig-P8.48) [509] (figures/fig-P8.49) [510] (figures/fig-P8.50)
+[511] [512] [513]) [514
+
+] (main.aux (cover.aux))
 
 LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 2.02502pt have occurred.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 506F791DBEED983241A6D77469407E70;27155.
+(rerunfilecheck)             Checksum: D30374E802C9DA6DA868881B8A9199AC;32500.
  )
-Output written on main.xdv (407 pages, 12704912 bytes).
+Output written on main.xdv (526 pages, 17307672 bytes).

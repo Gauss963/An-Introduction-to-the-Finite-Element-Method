@@ -31,3 +31,64 @@ The derivatives of $u^e$ are
 The element shown in Fig.~9.2.2(a) is an arbitrary quadratic triangular element. By rotating and translating the $(x, y)$ coordinate system, we obtain the $(s, t)$ coordinate system [see Fig.~9.2.2(b)]. Since the transformation from the $(x, y)$ system to the $(s, t)$ system involves only rotation (which is linear) and translation, a $k$th-degree polynomial in the $(x, y)$
 
 \bookfig{9.2.2}{Variation of a function along the interelement boundaries of higher-order Lagrange elements: (a) a quadratic triangular element and (b) interelement continuity of a quadratic interpolation function.}
+% Source PDF 537
+\origpage{528}%
+coordinate system is still a $k$th-degree polynomial in the $(s, t)$ system:
+\[u^e(s, t) = \hat{a}_1 + \hat{a}_2s + \hat{a}_3t + \hat{a}_4st + \hat{a}_5s^2 + \hat{a}_6t^2\tag{9.2.6}\]
+where $\hat{a}_i$ ($i = 1, 2, \dots, 6$) are constants that depend on $a_i$ and the angle of rotation $\alpha$. Now by setting $t = 0$, we get the restriction of $u$ to side 1--2--3 of element $\Omega_e$:
+\[u^e(s, 0) = \hat{a}_1 + \hat{a}_2s + \hat{a}_5s^2\tag{9.2.7}\]
+which is a quadratic polynomial in $s$. If a neighboring element $\Omega_f$ has its side 5--4--3 in common with side 1--2--3 of element $\Omega_e$, then the function $u$ on side 5--4--3 of element $\Omega_f$ is also a quadratic polynomial
+\[u^f(s, 0) = \hat{b}_1 + \hat{b}_2s + \hat{b}_5s^2\tag{9.2.8}\]
+Since the polynomials are uniquely defined by the same nodal values $U_1 = u_1^e = u_5^f$, $U_2 = u_2^e = u_4^f$, and $U_3 = u_3^e = u_3^f$, we have $u^e(s, 0) = u^f(s, 0)$ and hence the function $u$ is uniquely defined on the interelement boundary of elements $e$ and $f$.
+
+The ideas discussed above can be easily extended to three dimensions, in which case Pascal's triangle takes the form of a Christmas tree and the elements are of a pyramid shape, called tetrahedral elements. We shall not elaborate on this any further because the scope of the present study is limited to two-dimensional elements only. A brief introduction to three-dimensional elements is presented in Chapter~14.
+
+Recall from (8.2.21)--(8.2.25) that the procedure for deriving the interpolation functions involves the inversion of a $n \times n$ matrix, where $n$ is the number of terms in the polynomial used to represent a function. When $n > 3$, this procedure is algebraically very tedious, and therefore we should devise an alternative way of developing the interpolation functions, as was discussed for one-dimensional elements in Chapter~3.
+
+The alternative derivation of the interpolation functions for the higher-order Lagrange family of triangular elements is simplified by use of the \emph{area} coordinates $L_i$. For triangular elements it is possible to construct three nondimensionalized coordinates $L_i$ ($i = 1, 2, 3$) that relate respectively to the sides directly opposite nodes 1, 2, and 3 such that (see Fig.~9.2.3)
+\[L_i = \frac{A_i}{A} \quad A = \sum_{i=1}^3 A_i\tag{9.2.9}\]
+\bookfig{9.2.3}{Definition of the natural coordinates of a triangular element.}
+% Source PDF 538
+\origpage{529}%
+where $A_i$ is the area of the triangle formed by nodes $j$ and $k$ and an arbitrary point $P$ in the element, and $A$ is the total area of the element. For example, $A_1$ is the area of the shaded triangle, which is formed by nodes 2 and 3 and point $P$. The point $P$ is at a perpendicular distance of $s$ from the side connecting nodes 2 and 3. We have $A_1 = \frac{1}{2}bs$ and $A = \frac{1}{2}bh$. Hence,
+\[L_1 = \frac{A_1}{A} = \frac{s}{h}\]
+Clearly, $L_1$ is zero on side 2--3 (hence, zero at nodes 2 and 3) and has a value of unity at node 1. Thus, $L_1$ is the interpolation function associated with node 1. Similarly, $L_2$ and $L_3$ are the interpolation functions associated with nodes 2 and 3, respectively. In summary, we have
+\[\psi_i = L_i\tag{9.2.10}\]
+for a linear triangular element. We shall use $L_i$ to construct interpolation functions for higher-order triangular elements.
+
+Consider a higher-order element with $k$ nodes (equally spaced) per side [see Fig. 9.2.4(a)]. Then the total number of nodes in the element is given by
+\[n = \sum_{i=0}^{k-1} (k-i) = k + (k-1) + \dots + 1 = \frac{1}{2}k(k+1)\tag{9.2.11}\]
+\bookfig{9.2.4}{Construction of the element interpolation functions of the Lagrange triangular elements: (a) an arbitrary $(k-1)$th-order element; and (b) linear, quadratic, and cubic elements.}
+% Source PDF 539
+\origpage{530}%
+and the degree of the interpolation functions is equal to $k - 1$. For example, for the quadratic element we have $k - 1 = 2$ and $n = 6$. Let the corner (i.e., vertex) nodes be denoted by $I$, $J$, and $K$, and let $h_I$ be the perpendicular distance of the node $I$ from the side connecting $J$ and $K$. Then the distance $s_p$ to the $p$th row parallel to side $J - K$ (under the assumption that the nodes are equally spaced along the sides and the rows) is given in nondimensional form by
+\[s_p = \frac{p}{k-1}, \quad s_0 = 0, \quad s_{k-1} = 1\tag{9.2.12}\]
+The interpolation function $\psi_I$ should be zero at the nodes on the lines $L_I = 0, 1/(k-1), \dots, p/(k-1)$ ($p = 0, 1, \dots, k-2$), and $\psi_I$ should be equal to 1 at $L_I = s_{k-1}$. Thus, we have the necessary information for constructing the interpolation function $\psi_I$ for vertex node $I$ ($I = 1, 2, 3$):
+\[\psi_I = \frac{(L_I - s_0)(L_I - s_1)(L_I - s_2) \cdots (L_I - s_{k-2})}{(s_{k-1} - s_0)(s_{k-1} - s_1) \cdots (s_{k-1} - s_{k-2})} = \prod_{p=0}^{k-2} \frac{L_I - s_p}{s_{k-1} - s_p}\tag{9.2.13}\]
+Similar expressions can be derived for nodes located at other than the vertices. In general, $\psi_i$ for node $i$ is given by
+\[\psi_i = \prod_{j=1}^{k-1} \frac{f_j}{f_j^i}\tag{9.2.14}\]
+where $f_j$ are functions of $L_1$, $L_2$, and $L_3$, and $f_j^i$ is the value of $f_j$ at node $i$. The functions $f_j$ are derived from the equations of $k - 1$ lines that pass through all the nodes except node $i$. The procedure is illustrated below via an example.
+
+\examplehead{9.2.1}{}
+First, consider the triangular element that has two nodes per side (i.e., $k = 2$). This is the linear triangular element with the total number of nodes equal to three ($n = 3$). For node 1 [see Fig.~9.2.4(b)], we have $k - 2 = 0$ and
+\[s_0 = 0, \quad s_1 = 1, \quad \psi_1 = \frac{L_1 - s_0}{s_1 - s_0} = L_1\tag{9.2.15a}\]
+Similarly, for $\psi_2$ and $\psi_3$, we obtain
+\[\psi_2 = L_2, \quad \psi_3 = L_3\tag{9.2.15b}\]
+Next, consider the triangular element with three nodes per side ($k = 3$). The total number of nodes is equal to six. For node 1, we have
+\[s_0 = 0, \quad s_1 = \frac{1}{2}, \quad s_2 = 1\]
+\[\psi_1 = \frac{L_1 - s_0}{s_2 - s_0} \frac{L_1 - s_1}{s_2 - s_1} = L_1(2L_1 - 1)\tag{9.2.16a}\]
+% Source PDF 540
+\origpage{531}%
+The function $\psi_2$ [see Fig.~9.2.4(b)] should vanish at nodes 1, 3, 4, 5, and 6, and should be equal to 1 at node 2. Equivalently, $\psi_2$ should vanish along the lines connecting nodes 1 and 5, and 3 and 5. These two lines are given in terms of $L_1$ and $L_2$ (note that the subscripts of $L$ refer to the nodes in the three-node triangular element) as $L_2 = 0$ and $L_1 = 0$. Hence, we have
+\[\psi_2 = \frac{L_2 - s_0}{s_1 - s_0} \frac{L_1 - s_0}{s_1 - s_0} = \frac{L_2 - 0}{\frac{1}{2}} \frac{L_1 - 0}{\frac{1}{2}} = 4L_1L_2\tag{9.2.16b}\]
+Similarly,
+\[\psi_3 = L_2(2L_2 - 1), \quad \psi_4 = 4L_2L_3, \quad \psi_5 = L_3(2L_3 - 1), \quad \psi_6 = 4L_1L_3\tag{9.2.16c}\]
+As a last example, consider the cubic element (i.e., $k - 1 = 3$). For $\psi_1$ we note that it must vanish along lines $L_1 = 0$, $L_1 = \frac{1}{3}$, and $L_1 = \frac{2}{3}$. Therefore, we have
+\[\psi_1 = \frac{L_1 - 0}{1 - 0} \frac{L_1 - \frac{1}{3}}{1 - \frac{1}{3}} \frac{L_1 - \frac{2}{3}}{1 - \frac{2}{3}} = \frac{1}{2} L_1(3L_1 - 1)(3L_1 - 2)\]
+The function $\psi_2$ must vanish along lines $L_1 = 0$, $L_2 = 0$, and $L_1 = 1/3$ (and node 2 is at a distance of $2/3$ along $L_1$ and a distance of $1/3$ along $L_2$)
+\[\psi_2 = \frac{L_1 - 0}{\frac{2}{3} - 0} \frac{L_2 - 0}{\frac{1}{3} - 0} \frac{L_1 - \frac{1}{3}}{\frac{2}{3} - \frac{1}{3}} = \frac{9}{2} L_2L_1(3L_1 - 1)\]
+Similarly, we can derive other functions. Thus, we have
+\[\begin{aligned} \psi_1 &= \frac{1}{2} L_1(3L_1 - 1)(3L_1 - 2), & \psi_2 &= \frac{9}{2} L_2L_1(3L_1 - 1) \\ \psi_3 &= \frac{9}{2} L_1L_2(3L_2 - 1), & \psi_4 &= \frac{1}{2} L_2(3L_2 - 1)(3L_2 - 2) \\ \psi_5 &= \frac{9}{2} L_2L_3(3L_2 - 1), & \psi_6 &= \frac{9}{2} L_2L_3(3L_3 - 1) \\ \psi_7 &= \frac{1}{2} L_3(3L_3 - 1)(3L_3 - 2), & \psi_8 &= \frac{9}{2} L_3L_1(3L_3 - 1) \\ \psi_9 &= \frac{9}{2} L_1L_3(3L_1 - 1), & \psi_{10} &= 27L_1L_2L_3 \end{aligned}\tag{9.2.17}\]
+It should be pointed out that the area coordinates $L_i$ facilitate not only the construction of the interpolation functions for the higher-order elements but also the integration of functions of $L_i$ over line paths and areas. The following exact integration formulas prove to be useful:
+\[\int_a^b L_1^m L_2^n \dd s = \frac{m!n!}{(m+n+1)!} (b-a)\tag{9.2.18a}\]
+\[\int \int_{\text{area}} L_1^m L_2^n L_3^p \dd A = \frac{m!n!p!}{(m+n+p+2)!} 2A\tag{9.2.18b}\]

@@ -1,0 +1,59 @@
+\begin{tikzpicture}[font=\small,scale=.94]
+\node at (-.51,7.46){(a)};
+\node at (-.51,1.72){(b)};
+\begin{scope}[shift={(4.3,7.1)}]
+\coordinate (I) at (0,0);\coordinate (J) at (6.3,-1.24);\coordinate (K) at (3.2,3.22);
+\coordinate (H) at ($(J)!(I)!(K)$);
+\draw[profile,fill=Light] (I)--(J)--(K)--cycle;
+\foreach \i in {0,...,6}{
+ \coordinate (L\i) at ($(I)!\i/6!(J)$);
+ \coordinate (R\i) at ($(I)!\i/6!(K)$);
+ \draw[mesh] ($(L\i)+(.35,-.504)$)--($(R\i)+(-.62,.892)$);
+ \ifnum\i=0\node[joint] at (I){};\else
+ \foreach \j in {0,...,\i}\node[joint,inner sep=1.22pt] at ($(L\i)!\j/\i!(R\i)$){};
+ \fi}
+\draw[Guide] ($(K)+(-.08,.12)$)--($(K)+(-.91,1.31)$) ($(I)+(-.75,1.08)$)--($(I)+(-1.63,2.35)$);
+\draw[measure] ($(I)+(K)-(H)+(-.73,1.05)$)--($(K)+(-.73,1.05)$) node[midway,above]{$h_I$};
+\node[left] at (I){$I=1$};\node[right] at (J){$J$};\node[above right] at (K){$K$};
+\node at (.02,-1.18){$s_{k-1}=1$};
+\foreach \i/\t in {1/2,2/3,4/p}\node[below left] at (L\i){$\t$};
+\node [fill=white,inner sep=.6pt] at ($(L5)+(-.03,-.66)$){$p+1$};
+\draw[Guide] (R1)--(-.75,.97) node[left]{$L_2=0$ line}
+ ($(L2)!.72!(L3)$)--(2.04,-1.96) node[below]{$L_3=0$ line}
+ ($(K)!.47!(J)$)--(5.4,2.12) node[above right]{$L_1=0$ line}
+ ($(L4)+(.35,-.504)$)--(4.48,-2.12) node[below]{$s_p=\dfrac{p}{k-1}$}
+ ($(L6)+(.35,-.5)$)--(6.87,-2.01) node[below]{$s_0=0$};
+\draw[load] ($(K)!.64!(J)$)--++(-.85,-.59) node[left]{$s$};
+\end{scope}
+\foreach \m/\x in {1/.65,2/5.95,3/11.25}{
+\begin{scope}[xshift=\x cm]
+\coordinate (I) at (0,1.26);\coordinate (J) at (3.7,.53);\coordinate (K) at (1.89,3.15);
+\draw[profile,fill=Light] (I)--(J)--(K)--cycle;
+\foreach \i in {0,...,\m}{
+ \coordinate (L) at ($(I)!\i/\m!(J)$);
+ \coordinate (R) at ($(I)!\i/\m!(K)$);
+ \draw[mesh] ($(L)+(.32,-.463)$)--($(R)+(-.42,.608)$);
+ \ifnum\i=0
+ \node[joint,label=left:1] at (I){};
+ \node[below] at (.25,-.21){$s=1$};
+ \else
+ \pgfmathtruncatemacro{\a}{1+\i}
+ \pgfmathtruncatemacro{\b}{3*\m+1-\i}
+ \pgfmathtruncatemacro{\c}{1+\m+\i}
+ \pgfmathtruncatemacro{\d}{\m-\i}
+ \node[joint,label={[font=\scriptsize]below left:\a}] at (L){};
+ \ifnum\i=\m
+ \node[joint,label={[font=\scriptsize]above right:\b}] at (R){};
+ \else
+ \node[joint] at (R){};
+ \node[font=\scriptsize] at ($(R)+(.018,.39)$){\b};
+ \fi
+ \ifnum\i<\m
+ \node[joint,label={[font=\scriptsize]right:\c}] at ($(J)!\i/\m!(K)$){};
+ \node[below] at (3.7*\i/\m+.31,-.21){$s=\frac{\d}{\m}$};
+ \else\node[below] at (3.99,-.21){$s=0$};\fi
+ \fi}
+\ifnum\m=3\node[joint,label={[font=\scriptsize]left:10}] at (1.86333,1.64667){};\fi
+\draw[load] ($(J)!.56!(K)$)--++(-.37,-.26) node[left,inner sep=1pt]{$s$};
+\end{scope}}
+\end{tikzpicture}
