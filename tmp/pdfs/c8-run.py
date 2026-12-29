@@ -321,7 +321,8 @@ edit(521,('constant}$. Hence','constant}$ line. Hence'))
 problems(521,522)
 duo(521,24,25)
 problems(523,524)
+problems(525,525)
 for i in list(pages):
- if i>524:del pages[i]
+ if i>525:del pages[i]
 from finalize import finish
 finish()

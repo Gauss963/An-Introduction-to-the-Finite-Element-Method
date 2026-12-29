@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\footnotesize,scale=.95]
+\path[support] (-.28,5)--(0,5)--(0,0)--(10,0)--(10,5)--(10.28,5)--(10.28,-.28)--(-.28,-.28)--cycle;
+\draw[profile,fill=Light] (0,0) rectangle (10,5);
+\draw[FieldTeal,thick] (0,2.5)--(10,2.5);
+\draw[Guide] (2.52,5)--(3.26,5.67) node[right]{$\phi=100$ m}
+ (.42,1.66) node[left]{?}--(1.23,2.06) node[right]{$\phi=200$ m}
+ (4.45,2.5)--(3.83,1.77)--(4.16,1.77) node[right]{Stream, $q=0.5\,\mathrm{m^3/day/m}$}
+ (0,-.34)--(0,-1) (10,-.34)--(10,-1) (10.3,0)--(11.25,0)
+ (10.3,2.5)--(10.86,2.5) (10.3,5)--(11.25,5);
+\node at (5,3.75){Whole domain $\left\{\begin{aligned} a_{11}&=1.75\,\mathrm{m^3/day/m^2}\\a_{22}&=1\,\mathrm{m^3/day/m^2}\end{aligned}\right.$};
+\draw[measure] (0,-.75)--(10,-.75) node[pos=.72,above]{$a=1500$ m}
+ (10.59,0)--(10.59,2.5) (11.06,0)--(11.06,5);
+\draw[Guide] (10.59,1.32)--(11.59,2) node[right]{375 m}
+ (11.06,.75)--(11.68,1.16) node[right]{$b=750$ m}
+ (-.12,3.19)--(-.67,2.83) node[left,align=center]{Impermeable\\$\dfrac{\partial\phi}{\partial n}=0$}
+ (10.2,3.67)--(11.35,4.14) node[right,align=center]{Impermeable\\$\dfrac{\partial\phi}{\partial n}=0$}
+ (3.28,-.2)--(2.67,-1.24) node[below]{Impermeable, $\dfrac{\partial\phi}{\partial n}=0$};
+\end{tikzpicture}
