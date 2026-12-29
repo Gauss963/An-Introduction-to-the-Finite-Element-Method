@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light] (0,0) rectangle (3.5,3.5);
+\draw[mesh,step=1.75] (0,0) grid (3.5,3.5);
+\draw[axis] (0,0)--(4.75,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,4.46) node[left]{$y$};
+\foreach \x/\y/\i in {0/0/1,1/0/2,2/0/3,0/1/4,1/1/5,2/1/6,0/2/7,1/2/8,2/2/9}{
+\node[joint] at (1.75*\x,1.75*\y){};
+\node[above left,inner sep=2pt] at (1.75*\x,1.75*\y){\i};}
+\foreach \n in {0,1,2}\node[dot,inner sep=1.9pt] at (3.5,1.75*\n){};
+\node[font=\scriptsize] at (.19,.21){1};
+\foreach \x/\y/\i in {.875/.875/1,2.625/.875/2,.875/2.625/3,2.625/2.625/4}
+\node[member] at (\x,\y){\i};
+\draw[Guide] (0,-.13)--(0,-.61) (3.5,-.13)--(3.5,-.61) (3.63,3.5)--(4.08,3.5);
+\draw[measure] (0,-.42)--(3.5,-.42) node[midway,below]{$2a$}
+ (3.9,0)--(3.9,3.5) node[pos=.32,right]{$2a$};
+\draw[Guide] (0,2.75)--(-.68,2.38) node[left,align=center]{Convection\\$\beta,T_\infty$}
+ (.95,3.5)--(1.24,4.16) node[above,xshift=6mm]{Insulated}
+ (3.5,2.34)--(4.45,2.94) node[right,align=left]{Prescribed\\temperature}
+ (2.82,0)--(2.42,-1.02) node[below]{Prescribed temperature};
+\node[anchor=west,align=left,font=\footnotesize] at (4.72,1.4){$k=5\,\mathrm{W/(m\cdot{}^\circ C)},\ \beta=28\,\mathrm{W/(m^2\cdot{}^\circ C)}$\\[3pt]
+$T_\infty=0^\circ\mathrm C,\ T_3=T_6=T_9=40^\circ\mathrm C,$\\[3pt]
+$T_1=T_2=10^\circ\mathrm C,\ a=0.15$ m};
+\foreach \x in {0,1.75}\node[dot,inner sep=1.9pt] at (\x,0){};
+\end{tikzpicture}

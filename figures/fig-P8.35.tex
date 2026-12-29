@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\footnotesize]
+\path[support] (-.29,0) rectangle (0,2.16);
+\draw[profile,fill=Light] (0,0) rectangle (8.64,2.16);
+\draw[mesh,xstep=2.16,ystep=1.08] (0,0) grid (8.64,2.16);
+\draw[axis] (0,0)--(0,3.15) node[left]{$y$};
+\draw[axis] (0,0)--(10.05,0) node[below]{$x$};
+\foreach \i in {0,...,4}\foreach \j in {0,1,2}{
+\pgfmathtruncatemacro{\k}{5*\j+\i+1}
+\ifnum\i=0\def\sty{dot}\else\def\sty{joint}\fi
+\ifnum\j=0\def\p{below}\else\ifnum\j=2\def\p{above}\else\def\p{above right}\ifnum\i=4\def\p{below left}\fi\fi\fi
+\node[\sty,label=\p:\k] at (2.16*\i,1.08*\j){};}
+\foreach \i in {0,...,3}\foreach \j in {0,1}{
+\pgfmathtruncatemacro{\k}{4*\j+\i+1}
+\node[member,fill=white] at (1.08+2.16*\i,.54+1.08*\j){\k};}
+\node[rotate=90] at (-.57,1.08){$T=T_0$};
+\draw[Guide] (0,-.51)--(0,-1.23) (8.64,-.51)--(8.64,-1.23) (6.48,-.51)--(6.48,-.77)
+ (8.8,2.16)--(9.61,2.16) (8.8,1.08)--(9.18,1.08);
+\draw[measure] (0,-1.11)--(8.64,-1.11) node[midway,below]{$a=8$ cm}
+ (6.48,-.64)--(8.64,-.64) node[midway,below,inner sep=1pt]{$a=2$ cm}
+ (9.05,1.08)--(9.05,2.16) (9.05,0)--(9.05,1.08)
+ (9.46,0)--(9.46,2.16) node[pos=.57,right]{$b=2$ cm};
+\draw[Guide] (8.64,1.52)--(9.6,1.94) node[right]{1 cm}
+ (5,2.16)--(5.47,2.94) node[above]{Convection $\beta,T_\infty$}
+ (2.9,0)--(2,-1.53) node[below]{Convection $\beta,T_\infty$}
+ (8.64,.35)--(9.63,.68) node[right,align=center]{Convection\\$\beta,T_\infty$};
+\node[align=left,anchor=west] at (11.54,1.35){$k=5\,\mathrm{W/(m\cdot{}^\circ C)}$\\[4pt]$\beta=40\,\mathrm{W/(m^2\cdot{}^\circ C)}$\\[4pt]$T_\infty=20^\circ\mathrm C$\\[4pt]$T_0=300^\circ\mathrm C,\ a=8$ cm};
+\end{tikzpicture}
