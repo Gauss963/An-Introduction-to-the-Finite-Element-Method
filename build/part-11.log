@@ -995,9 +995,15 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10.95> on input line 2.
 ) [3
 
-] [4] [5] (figures/fig-11.3.1) [6] [7] [8]
-(figures/fig-11.4.1) [9] [10]) [11] (part-11.aux)
+] [4] [5] [6] (figures/fig-11.3.1) [7] [8]
+(figures/fig-11.4.1) [9] [10] [11] [12] (figures/fig-11.5.1) [13]
+(figures/fig-11.6.1) [14] [15] (figures/fig-11.7.1)
+Overfull \hbox (14.12074pt too wide) in paragraph at lines 32--296
+ [][] 
+ []
+
+) [16] (part-11.aux)
 Package rerunfilecheck Info: File `part-11.out' has not changed.
-(rerunfilecheck)             Checksum: F3D60466F2088712D4AB07D269CC0782;2492.
+(rerunfilecheck)             Checksum: 8623B1BAEF019EFE33497527AAAEDDA6;2838.
  )
-Output written on part-11.xdv (11 pages, 302300 bytes).
+Output written on part-11.xdv (16 pages, 558480 bytes).
