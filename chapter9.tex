@@ -1,0 +1,33 @@
+% Source PDF 534
+\chapter{Interpolation Functions, Numerical Integration, and Modeling Considerations}
+\origpage{525}%
+\section{Introduction}
+
+In the previous chapter we studied the finite element analysis of a model second-order equation and its analogues in the fields of heat transfer, fluid mechanics, and solid mechanics. As part of this study we developed the interpolation functions for the basic elements, namely, the linear triangular and rectangular elements. These elements, which were developed in connection with the finite element analysis of a second-order partial differential equation in a single variable, are useful in all finite element models that admit Lagrange interpolation of the primary variables of the weak formulation. Thus, if a library of interpolation functions is available, then we can select admissible functions for the model from the library.
+
+The objective of this chapter is to develop a library of two-dimensional triangular and rectangular elements of the Lagrange family, i.e., elements over which only the function---not its derivatives---are interpolated. The Hermite cubic interpolation functions are also presented, without a derivation, for the sake of completeness and reference. Once we have elements of different shapes and order at our disposal, we can choose appropriate elements and associated interpolation functions for a given problem. The regularly shaped elements, called \emph{master elements}, for which interpolation functions are developed here, can be used for numerical evaluation of integrals defined on irregular elements. Of course, this requires a transformation of the geometry from the actual element shape to an associated master element. Section~9.3 deals with the transformation and numerical integration.
+
+\section{Element Library}
+
+\subsection{Triangular Elements}
+
+The linear (three-node) triangular element was developed in Section~8.2.5. Higher-order triangular elements (i.e., triangular elements with interpolation functions of higher degree) can be systematically developed with the help of the so-called \emph{Pascal's triangle}, which
+% Source PDF 535
+\origpage{526}%
+\bookfig{9.2.1}{Topmost six rows of Pascal's triangle for the generation of the Lagrange family of triangular elements.}
+
+contains the terms of polynomials of various degrees in the two coordinates $x$ and $y$, as shown in Fig.~9.2.1. Here $x$ and $y$ denote some local coordinates; they do not, in general, represent the global coordinates of the problem. We can view the position of the terms as the nodes of the triangle, with the constant term and the first and last terms of a given row being the vertices of the triangle. Of course, the shape of the triangle is arbitrary---not necessarily an equilateral triangle, as might appear from the position of the terms in Pascal's triangle. For example, a triangular element of order 2 (i.e., the degree of the polynomial is 2) contains six nodes, as can be seen from the third row of Pascal's triangle. The position of the six nodes in the triangle is at the three vertices and at the midpoints of the three sides. The polynomial involves six constants, which can be expressed in terms of the nodal values of the variable being interpolated:
+\[u = \sum_{i=1}^6 u_i \psi_i(x, y)\tag{9.2.1}\]
+where $\psi_i$ are the quadratic interpolation functions obtained following the same procedure as that used for the linear element in Section~8.2. In general, a $p$th-order triangular element has a number of $n$ nodes
+\[n = \frac{1}{2}(p+1)(p+2)\tag{9.2.2}\]
+and a complete polynomial of $p$th degree is given by
+\[u(x, y) = \sum_{i=1}^n a_i x^r y^s = \sum_{j=1}^n u_j \psi_j, \quad r + s \leq p\tag{9.2.3}\]
+% Source PDF 536
+\origpage{527}%
+The location of the entries in Pascal's triangle gives a symmetric location of nodal points in elements that will produce exactly the right number of nodes to define a Lagrange interpolation of any degree. It should be noted that the Lagrange family of triangular elements (of order greater than zero) should be used for second-order problems that require only the dependent variables (not their derivatives) of the problem to be continuous at interelement boundaries. It can be easily seen that the $p$th-degree polynomial associated with the $p$th-order Lagrange element, when evaluated on the boundary of the element, yields a $p$th-degree polynomial in the boundary coordinate. For example, the quadratic polynomial associated with the quadratic (six-node) triangular element shown in Fig.~9.2.2(a) is given by
+\[u^e(x, y) = a_1 + a_2x + a_3y + a_4xy + a_5x^2 + a_6y^2\tag{9.2.4}\]
+The derivatives of $u^e$ are
+\[\frac{\partial u^e}{\partial x} = a_2 + a_4y + 2a_5x, \quad \frac{\partial u^e}{\partial y} = a_3 + a_4x + 2a_6y\tag{9.2.5}\]
+The element shown in Fig.~9.2.2(a) is an arbitrary quadratic triangular element. By rotating and translating the $(x, y)$ coordinate system, we obtain the $(s, t)$ coordinate system [see Fig.~9.2.2(b)]. Since the transformation from the $(x, y)$ system to the $(s, t)$ system involves only rotation (which is linear) and translation, a $k$th-degree polynomial in the $(x, y)$
+
+\bookfig{9.2.2}{Variation of a function along the interelement boundaries of higher-order Lagrange elements: (a) a quadratic triangular element and (b) interelement continuity of a quadratic interpolation function.}

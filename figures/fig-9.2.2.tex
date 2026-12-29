@@ -1,0 +1,57 @@
+\begin{tikzpicture}[font=\small]
+\def\uppertriangle{
+ \draw[profile,fill=Light] (0,0)--(3.9,-1.62)--(2.9,2.8)--cycle;
+ \foreach \p in {(0,0),(1.95,-.81),(3.9,-1.62),(3.4,.59),(2.9,2.8),(1.45,1.4)}
+ \node[dot] at \p{};}
+\def\upperlabels{
+ \foreach \x/\y/\i in {.37/.08/1,1.96/-.54/2,3.62/-1.26/3,3.15/.59/4,2.77/2.26/5,1.66/1.23/6}
+ \node[FieldTeal,font=\scriptsize] at (\x,\y){\i};
+ \node[member] at (2.3,.6){$e$};}
+\def\lowertriangle{
+ \draw[profile,fill=FieldTeal!9] (0,0)--(.35,-2.72)--(3.9,-1.62)--cycle;
+ \foreach \p in {(0,0),(.175,-1.36),(.35,-2.72),(2.125,-2.17),(3.9,-1.62),(1.95,-.81)}
+ \node[dot] at \p{};
+ \foreach \x/\y/\i in {.54/-2.46/1,2.02/-1.94/2,3.21/-1.58/3,1.98/-1.05/4,.26/-.39/5,.43/-1.36/6}
+ \node[FieldTeal,font=\scriptsize] at (\x,\y){\i};
+ \node[member] at (1.31,-1.48){$f$};}
+\begin{scope}[shift={(.27,6.57)}]\uppertriangle\end{scope}
+\begin{scope}[shift={(5.48,6.2)}]
+\draw[guide,fill=Light] (0,.53)--(3.38,-1.04)--(4.56,1.56)--cycle;
+\draw[guide] (0,.53)--(0,2.5);
+\foreach \i in {0,...,8}{
+ \pgfmathsetmacro{\c}{\i/8}
+ \draw[mesh] plot[domain=0:1,samples=25,variable=\s] ({(3.38+1.18*\c)*\s},{2.5+(-6.25+1.9*\c)*\s+(2.71+.7*\c)*\s*\s});
+ \draw[mesh] ({3.38*\c},{2.5-6.25*\c+2.71*\c*\c})--({4.56*\c},{2.5-4.35*\c+3.41*\c*\c});}
+\foreach \c in {0,1}\draw[profile] plot[domain=0:1,samples=35,variable=\s] ({(3.38+1.18*\c)*\s},{2.5+(-6.25+1.9*\c)*\s+(2.71+.7*\c)*\s*\s});
+\draw[profile] (3.38,-1.04)--(4.56,1.56);
+\foreach \p in {(0,2.5),(1.69,.0525),(2.28,1.1775),(3.38,-1.04),(3.97,.26),(4.56,1.56)}
+ \node[dot] at \p{};
+\end{scope}
+\begin{scope}[shift={(11.88,5.36)}]
+\draw[guide,fill=Light] (0,0)--(3.36,0)--(1.68,3.6)--cycle;
+\foreach \i in {1,...,7}{
+\pgfmathsetmacro{\c}{\i/7}
+\draw[mesh] plot[domain=-1:1,variable=\s,samples=23] ({1.68+1.68*\c*\s},{3.6*(1-\c)+.65*\c*(1-\s*\s)});}
+\foreach \i in {-3,...,3}\draw[mesh] (1.68,3.6)--({1.68+.56*\i},{.65*(1-\i*\i/9)});
+\draw[profile] (0,0)--(1.68,3.6)--(3.36,0) (0,0) parabola bend (1.68,.65) (3.36,0);
+\foreach \p in {(0,0),(3.36,0),(1.68,3.6),(.84,1.8),(2.52,1.8),(1.68,.65)}\node[dot] at \p{};
+\end{scope}
+\node at (7.65,4.57){(a)};
+\begin{scope}[xshift=1.04cm]
+\draw[guide] (0,0)--(-.54,2.46)--(2.9,2.8)--(5.34,2.24)--(3.9,-1.62);
+\foreach \x/\y/\p/\i in {4.62/.31/right/10,5.34/2.24/right/11,4.12/2.52/above/12,-.27/1.23/left/13,1.18/2.63/above/14,-.54/2.46/above/15}
+ \node[joint,label=\p:\i] at (\x,\y){};
+\lowertriangle\uppertriangle\upperlabels
+\foreach \x/\y/\p/\i in {0/0/left/1,1.68/-1.04/left/2,3.9/-1.62/right/3,.175/-1.36/left/4,2.125/-2.17/below/5,.35/-2.72/below/6,1.45/1.4/above left/7,3.4/.59/right/8,2.9/2.8/above/9}
+ \node[\p,font=\scriptsize] at (\x,\y){\i};
+\end{scope}
+\begin{scope}[shift={(9.1,.43)}]\uppertriangle\upperlabels\end{scope}
+\begin{scope}[shift={(8.94,0)}]
+\draw[ForceRed,thick] (0,0)--(3.9,-1.62);
+\foreach \x/\y/\p/\i in {0/0/left/1,1.95/-.81/left/2,3.9/-1.62/right/3}
+\node[joint,label={[font=\scriptsize]\p:\i}] at (\x,\y){};
+\draw[Guide] (3.98,-1.54)--(4.63,-1.2) node[right,align=center,font=\footnotesize]{1-D quadratic\\element};
+\end{scope}
+\begin{scope}[shift={(8.78,-.43)}]\lowertriangle\end{scope}
+\node at (7.65,-3.53){(b)};
+\end{tikzpicture}
