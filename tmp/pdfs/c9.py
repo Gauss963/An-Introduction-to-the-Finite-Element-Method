@@ -47,3 +47,11 @@ edit(551,(r' \tag{9.3.2}',''),(r'\end{aligned}\]',r'\end{aligned}\tag{9.3.2}\]')
 edit(552,('^c','^e'),('used. (9.3.4)',r'used. \hfill(9.3.4)'))
 def fracmat(s):return vectors(s).replace(r'\begin{aligned}[J]',r'\begin{aligned}{}[J]').replace(r'\frac',r'\dfrac').replace(r' \\ ',r' \\[7pt] ')
 for n in (297,299,301,313):line(n,fracmat)
+edit(553,(r'\end{bmatrix}',r'\end{bmatrix}^e'))
+edit(555,(r'$\Omega_R$',r'$\hat\Omega_R$'),('$.}\n\nopposite','$.}\nopposite'))
+for n in (336,341,346):line(n,fracmat)
+edit(556,(r'\frac{1}{3}\xi',r'\frac{1}{2}\xi'),(r'= \sim \left',r'= -\left'),('dr_1',r'\dd r_1'),('dr_2',r'\dd r_2'))
+line(357,fracmat(r'''\[\begin{Bmatrix} \frac{\partial\psi_i^e}{\partial x} \\ \frac{\partial\psi_i^e}{\partial y} \end{Bmatrix}
+=[J]^{-1}\begin{Bmatrix} \frac{\partial\psi_i^e}{\partial \xi} \\ \frac{\partial\psi_i^e}{\partial \eta} \end{Bmatrix}
+\equiv[J^*]\begin{Bmatrix} \frac{\partial\psi_i^e}{\partial \xi} \\ \frac{\partial\psi_i^e}{\partial \eta} \end{Bmatrix}\tag{9.3.17}\]'''))
+edit(558,(r'\sum_{J=1}^M',r'\sum_{I=1}^M'),(r'\xi_J',r'\xi_I'),('W_J W_J','W_I W_J'),('$W_J$ and','$W_I$ and'))

@@ -284,9 +284,9 @@ The integrand (i.e., the expression in the square brackets under the integral) i
 The functions $\psi_i^e(x, y)$ can be expressed in terms of the local coordinates $\xi$ and $\eta$ by means of Eq. (9.3.1). Hence, by the chain rule of partial differentiation, we have
 \[\begin{aligned} \frac{\partial \psi_i^e}{\partial \xi} &= \frac{\partial \psi_i^e}{\partial x} \frac{\partial x}{\partial \xi} + \frac{\partial \psi_i^e}{\partial y} \frac{\partial y}{\partial \xi} \\ \frac{\partial \psi_i^e}{\partial \eta} &= \frac{\partial \psi_i^e}{\partial x} \frac{\partial x}{\partial \eta} + \frac{\partial \psi_i^e}{\partial y} \frac{\partial y}{\partial \eta} \end{aligned}\tag{9.3.7a}\]
 or, in matrix notation
-\[\begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial \xi} \\[7pt] \dfrac{\partial \psi_i^e}{\partial \eta} \end{Bmatrix} = \begin{bmatrix} \dfrac{\partial x}{\partial \xi} & \dfrac{\partial y}{\partial \xi} \\[7pt] \dfrac{\partial x}{\partial \eta} & \dfrac{\partial y}{\partial \eta} \end{bmatrix} \begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial x} \\[7pt] \dfrac{\partial \psi_i^e}{\partial y} \end{Bmatrix} \equiv [J] \begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial x} \\[7pt] \dfrac{\partial \psi_i^e}{\partial y} \end{Bmatrix}\tag{9.3.7b}\]
+\[\begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial \xi} \\[7pt] \dfrac{\partial \psi_i^e}{\partial \eta} \end{Bmatrix} = \begin{bmatrix} \dfrac{\partial x}{\partial \xi} & \dfrac{\partial y}{\partial \xi} \\[7pt] \dfrac{\partial x}{\partial \eta} & \dfrac{\partial y}{\partial \eta} \end{bmatrix}^e \begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial x} \\[7pt] \dfrac{\partial \psi_i^e}{\partial y} \end{Bmatrix} \equiv [J] \begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial x} \\[7pt] \dfrac{\partial \psi_i^e}{\partial y} \end{Bmatrix}\tag{9.3.7b}\]
 which gives the relation between the derivatives of $\psi_i^e$ with respect to the global and local coordinates. The matrix $[J]$ is called the \emph{Jacobian matrix} of the transformation (9.3.1):
-\[[J] = \begin{bmatrix} \dfrac{\partial x}{\partial \xi} & \dfrac{\partial y}{\partial \xi} \\[7pt] \dfrac{\partial x}{\partial \eta} & \dfrac{\partial y}{\partial \eta} \end{bmatrix}\tag{9.3.8}\]
+\[[J] = \begin{bmatrix} \dfrac{\partial x}{\partial \xi} & \dfrac{\partial y}{\partial \xi} \\[7pt] \dfrac{\partial x}{\partial \eta} & \dfrac{\partial y}{\partial \eta} \end{bmatrix}^e\tag{9.3.8}\]
 Note from the expression given for $K_{ij}^e$ in Eq. (9.3.6) that we must relate $\partial \psi_i^e / \partial x$ and $\partial \psi_i^e / \partial y$ to $\partial \psi_i^e / \partial \xi$ and $\partial \psi_i^e / \partial \eta$, whereas Eq. (9.3.7) provides the inverse relations. Therefore, Eq. (9.3.7b) must be inverted
 \[\begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial x} \\[7pt] \dfrac{\partial \psi_i^e}{\partial y} \end{Bmatrix} = [J]^{-1} \begin{Bmatrix} \dfrac{\partial \psi_i^e}{\partial \xi} \\[7pt] \dfrac{\partial \psi_i^e}{\partial \eta} \end{Bmatrix}\tag{9.3.9}\]
 This requires that the Jacobian matrix $[J]$ be nonsingular.
@@ -309,3 +309,59 @@ From Eq. (9.3.12) it is clear that the functions $\xi = \xi(x, y)$ and $\eta = \
 
 \examplehead{9.3.1}{}
 Consider the three-element mesh of quadrilaterals shown in Fig.~9.3.2. The master element is the four-node square. Elements 1 and 2 have counterclockwise element node numbering consistent with the node numbering in the master element, and element 3 has node numbering
+% Source PDF 555
+\origpage{546}%
+\bookfig{9.3.2}{Examples of transformations of the master rectangular element $\hat\Omega_R$.}
+opposite to that of the master element. Elements 1 and 3 are \emph{convex} domains in the sense that the line segment connecting any two arbitrary points of a convex domain lies entirely in the element. Clearly, element 2 is not convex because, for example, the line segment joining nodes 1 and 3 is not entirely inside the element. In the following paragraphs, we investigate the effect of node numbering and element convexity on the transformations from the master element to each of the three elements.
+
+First, we compute the elements of the Jacobian matrix (the interpolation functions are given in Fig.~9.3.2)
+\[\begin{aligned}\frac{\partial x}{\partial \xi} &= \sum_{i=1}^4 x_i \frac{\partial \psi_i}{\partial \xi} = \frac{1}{4} [-x_1(1-\eta) + x_2(1-\eta) + x_3(1+\eta) - x_4(1+\eta)] \\ \frac{\partial x}{\partial \eta} &= \sum_{i=1}^4 x_i \frac{\partial \psi_i}{\partial \eta} = \frac{1}{4} [-x_1(1-\xi) - x_2(1+\xi) + x_3(1+\xi) + x_4(1+\xi)] \\ \frac{\partial y}{\partial \xi} &= \sum_{i=1}^4 y_i \frac{\partial \psi_i}{\partial \xi} = \frac{1}{4} [-y_1(1-\eta) + y_2(1-\eta) + y_3(1+\eta) - y_4(1+\eta)] \\ \frac{\partial y}{\partial \eta} &= \sum_{i=1}^4 y_i \frac{\partial \psi_i}{\partial \eta} = \frac{1}{4} [-y_1(1-\xi) - y_2(1+\xi) + y_3(1+\xi) + y_4(1+\xi)]\end{aligned}\tag{9.3.13}\]
+Next, we evaluate the Jacobian for each of the elements.
+% Source PDF 556
+\origpage{547}%
+\textbf{Element 1.} We have $x_1 = x_4 = 0$, $x_2 = x_3 = 2$; $y_1 = y_2 = 0$, $y_3 = 3$, $y_4 = 5$. The transformation and Jacobian are given by
+\[x = 2\psi_2 + 2\psi_3 = 1 + \xi, \quad y = 3\psi_3 + 5\psi_4 = (1 + \eta) \left(2 - \frac{1}{2}\xi\right)\tag{9.3.14a}\]
+\[J = \det[J] = \begin{vmatrix} \dfrac{\partial x}{\partial \xi} & \dfrac{\partial y}{\partial \xi} \\[7pt] \dfrac{\partial x}{\partial \eta} & \dfrac{\partial y}{\partial \eta} \end{vmatrix} = \begin{vmatrix} 1 & -\dfrac{1}{2}(1 + \eta) \\[7pt] 0 & 2 - \dfrac{1}{2}\xi \end{vmatrix} = \dfrac{1}{2}(4 - \xi) > 0\tag{9.3.14b}\]
+Clearly, the Jacobian is linear in $\xi$, and for all values of $\xi$ in $-1 \leq \xi \leq 1$, it is positive. Therefore, the transformation (9.3.14a) is invertible:
+\[1 + \xi = x, \quad 1 + \eta = \frac{2y}{5 - x}\]
+\textbf{Element 2.} Here we have $x_1 = x_4 = 2$, $x_2 = 3$, $x_3 = 5$, $y_1 = 0$, $y_2 = 2$, and $y_3 = y_4 = 3$. The transformation and the Jacobian are given by
+\[x = 3 + \xi + \frac{1}{2}\eta + \frac{1}{2}\xi\eta, \quad y = 2 + \frac{1}{2}\xi + \eta - \frac{1}{2}\xi\eta\tag{9.3.15a}\]
+\[J = \begin{vmatrix} \dfrac{\partial x}{\partial \xi} & \dfrac{\partial y}{\partial \xi} \\[7pt] \dfrac{\partial x}{\partial \eta} & \dfrac{\partial y}{\partial \eta} \end{vmatrix} = \begin{vmatrix} 1 + \dfrac{1}{2}\eta & \dfrac{1}{2}(1 - \eta) \\[7pt] \dfrac{1}{2}(1 + \xi) & 1 - \dfrac{1}{2}\xi \end{vmatrix} = \dfrac{3}{4}(1 + \eta - \xi)\tag{9.3.15b}\]
+The Jacobian is \emph{not} nonzero everywhere in the master element. It is zero along the line $\xi = 1 + \eta$, and it is negative in the shaded area of the master element (see Fig.~9.3.2). Moreover, this area is mapped into the shaded area outside element 2. Thus, elements with any interior angle greater than $\pi$ should not be used in any finite element mesh.
+
+\textbf{Element 3.} We have $x_1 = 2$, $x_2 = 0$, $x_3 = x_4 = 5$, $y_1 = y_4 = 3$, and $y_2 = y_3 = 5$. The transformation and the Jacobian become (note that the nodes are numbered clockwise)
+\[x = 3 - \frac{1}{2}\xi + 2\eta + \frac{1}{2}\xi\eta, \quad y = 4 + \xi\tag{9.3.16a}\]
+\[J = \begin{vmatrix} \dfrac{\partial x}{\partial \xi} & \dfrac{\partial y}{\partial \xi} \\[7pt] \dfrac{\partial x}{\partial \eta} & \dfrac{\partial y}{\partial \eta} \end{vmatrix} = \begin{vmatrix} -\dfrac{1}{2}(1 - \eta) & 1 \\[7pt] 2 + \dfrac{1}{2}\xi & 0 \end{vmatrix} = -\left(2 + \dfrac{1}{2}\xi\right) < 0\tag{9.3.16b}\]
+The negative Jacobian indicates that a right-hand coordinate system is mapped into a left-hand coordinate system. Such coordinate transformations should be avoided.
+
+The above example illustrates, for the four-node master element, that nonconvex elements are not admissible in finite element meshes. In general, any interior angle $\theta$ (see Fig.~9.3.3) should not be too small or too large because the Jacobian $J = (|\dd r_1||\dd r_2| \sin \theta)/\dd \xi \dd \eta$ will be very small. Similar restrictions hold for higher-order master elements. Additional restrictions also exist for higher-order elements. For example, for higher-order triangular and rectangular elements, the placing of the side and interior nodes is restricted.
+% Source PDF 557
+\origpage{548}%
+\bookfig{9.3.3}{Some restrictions on element transformations.}
+
+For the eight-node rectangular element, it can be shown that the side nodes should be placed at a distance greater than or equal to a quarter of the length of the side from either corner node (see Fig.~9.3.3).
+
+Returning to numerical evaluation of integrals, we have from Eq. (9.3.9),
+\[\begin{Bmatrix} \dfrac{\partial\psi_i^e}{\partial x} \\[7pt] \dfrac{\partial\psi_i^e}{\partial y} \end{Bmatrix}
+=[J]^{-1}\begin{Bmatrix} \dfrac{\partial\psi_i^e}{\partial \xi} \\[7pt] \dfrac{\partial\psi_i^e}{\partial \eta} \end{Bmatrix}
+\equiv[J^*]\begin{Bmatrix} \dfrac{\partial\psi_i^e}{\partial \xi} \\[7pt] \dfrac{\partial\psi_i^e}{\partial \eta} \end{Bmatrix}\tag{9.3.17}\]
+where $J_{ij}^*$ is the element in position $(i, j)$ of the inverse of the Jacobian matrix,
+\[[J]^{-1} \equiv [J^*] = \begin{bmatrix} J_{11}^* & J_{12}^* \\ J_{21}^* & J_{22}^* \end{bmatrix}\tag{9.3.18}\]
+The element area $\dd A = \dd x \dd y$ in element $\Omega_e$ is transformed to
+\[\dd A \equiv \dd x \dd y = J \dd \xi \dd \eta\tag{9.3.19}\]
+in the master element $\hat{\Omega}$.
+
+Equations (9.3.9), (9.3.11), (9.3.18), and (9.3.19) provide the necessary relations to transform integral expressions on any element $\Omega_e$ to an associated master element $\hat{\Omega}$. For instance, consider the integral expression in Eq. (9.3.6) where $a = a(x, y)$, $b = b(x, y)$, and $c = c(x, y)$ are functions of $x$ and $y$. Suppose that the mesh of finite elements is generated
+% Source PDF 558
+\origpage{549}%
+by a master element $\hat{\Omega}$. Under the transformation (9.3.1), we can write
+\[\begin{aligned} K_{ij}^e &= \int_{\Omega_e} \left( a \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} + b \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} + c \psi_i \psi_j \right) \dd x \dd y \\ &= \int_{\hat{\Omega}} \left[ \hat{a} \left( J_{11}^* \frac{\partial \psi_i}{\partial \xi} + J_{12}^* \frac{\partial \psi_i}{\partial \eta} \right) \left( J_{11}^* \frac{\partial \psi_j}{\partial \xi} + J_{12}^* \frac{\partial \psi_j}{\partial \eta} \right) \right. \\ &\quad \left. + \hat{b} \left( J_{21}^* \frac{\partial \psi_i}{\partial \xi} + J_{22}^* \frac{\partial \psi_i}{\partial \eta} \right) \left( J_{21}^* \frac{\partial \psi_j}{\partial \xi} + J_{22}^* \frac{\partial \psi_j}{\partial \eta} \right) + \hat{c} \psi_i \psi_j \right] J \dd \xi \dd \eta \\ &\equiv \int_{\hat{\Omega}} F(\xi, \eta) \dd \xi \dd \eta \end{aligned}\tag{9.3.20}\]
+where $J_{ij}^*$ are the elements of the inverse of the Jacobian matrix in (9.3.18), and $\hat{a} = a(\xi, \eta)$, and so on. Equations (9.3.9), (9.3.11), and (9.3.18)--(9.3.20) are valid for master elements of both rectangular and triangular geometry. The master triangular and rectangular elements for linear and quadratic triangular and quadrilateral elements are shown in Fig.~9.3.4.
+
+\subsection{Integration over a Master Rectangular Element}
+
+Quadrature formulas for integrals defined over a rectangular master element $\hat{\Omega}_R$ (such as that shown in Fig.~9.3.4) can be derived from the one-dimensional quadrature formulae presented in Section~7.6.4. We have
+\[\begin{aligned} \int_{\hat{\Omega}_R} F(\xi, \eta) \dd \xi \dd \eta &= \int_{-1}^1 \left[ \int_{-1}^1 F(\xi, \eta) \dd \eta \right] \dd \xi \approx \int_{-1}^1 \left[ \sum_{J=1}^N F(\xi, \eta_J) W_J \right] \dd \xi \\ &\approx \sum_{I=1}^M \sum_{J=1}^N F(\xi_I, \eta_J) W_I W_J \end{aligned}\tag{9.3.21}\]
+where $M$ and $N$ denote the number of quadrature points in the $\xi$ and $\eta$ directions, $(\xi_I, \eta_J)$ denote the Gauss points, and $W_I$ and $W_J$ denote the corresponding Gauss weights (see Table~7.1.2). The selection of the number of Gauss points is based on the same formula as that given in Section~7.1.5: A polynomial of degree $p$ is integrated exactly employing $N = \text{int}[\frac{1}{2}(p+1)]$, i.e., the smallest integer greater than $\frac{1}{2}(p+1)$. In most cases, the interpolation functions are of the same degree in both $\xi$ and $\eta$, and therefore $M = N$. When the integrand is of different degree in $\xi$ and $\eta$, the number of Gauss points is selected on the basis of the largest-degree polynomial. The minimum allowable quadrature rule is one that computes the mass of the element exactly when the density is constant.
+
+Table~9.3.1 contains information on the selection of the integration order and the location of the Gauss points for linear, quadratic, and cubic elements. The maximum degree of the polynomial refers to the degree of the highest polynomial in $\xi$ or $\eta$ that is present in the integrands of the element matrices of the type in Eq. (9.3.20). Note that the polynomial degree of coefficients as well as $J_{ij}^*$ and $J$ should be accounted for in determining the total polynomial degree of the integrand. Of course, the coefficients $a$, $b$, and $c$, and $J_{ij}^*$ in general may not be polynomials. In those cases, their functional variations must be approximated

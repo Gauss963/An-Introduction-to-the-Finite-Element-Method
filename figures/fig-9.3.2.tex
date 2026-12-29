@@ -8,7 +8,7 @@
 \draw[Guide] (1.46,.28) to[out=90,in=180] (2.01,1.02) node[right]{$\xi-\eta-1=0$};
 \node at (-.46,-.42){$\hat\Omega_R$};
 \foreach \x/\y/\n/\p in {-1/-1/1/left,1/-1/2/right,1/1/3/right,-1/1/4/left}
- \node[joint,label=\p:\n] at (1.18*\x,1.18*\y){};
+ \node[joint,label={[font=\scriptsize,label distance=3.8pt]\p:\n}] at (1.18*\x,1.18*\y){};
 \node[right] at (5.69,0){$\begin{aligned}
 \psi_1&=\tfrac14(1-\xi)(1-\eta)\\
 \psi_2&=\tfrac14(1+\xi)(1-\eta)\\
@@ -23,32 +23,32 @@
  \pgfmathsetmacro{\L}{\nx==2?3.2:6.16}
  \draw[axis] (0,0)--(\L,0) node[right]{$x$};
  \foreach \u in {1,...,\ny} \draw (0,\u)--(-.14,\u) node[left]{$\u$};
- \foreach \u in {1,...,\nx} \draw (\u,0)--(\u,-.14) node[below]{$\u$};
+ \foreach \u in {1,...,\nx} \draw (\u,0)--(\u,-.14) node[below right]{$\u$};
 \end{scope}}
 \foreach \s in {0,7.62}{
 \begin{scope}[shift={(\s,0)}]
 \draw[profile,fill=Light] (0,0)--(2,0)--(2,3)--(0,5)--cycle;
 \node at (.86,1.37){$\Omega_1$};
-\foreach \x/\y/\p/\n in {0/0/above right/1,2/0/above left/2,2/3/left/3,0/5/-69/4}
- \node[joint,label=\p:\n] at (\x,\y){};
+\foreach \x/\y/\p/\n in {0/0/above right/1,2/0/above left/2,2/3/left/3,0/5/-70/4}
+ \node[joint,label={[font=\scriptsize,label distance=3.8pt]\p:\n}] at (\x,\y){};
 \end{scope}}
 \foreach \s in {0,12.15}{
 \begin{scope}[shift={(\s,0)}]
 \draw[profile,fill=FieldTeal!11] (2,0)--(3,2)--(5,3)--(2,3)--cycle;
 \node at (2.87,2.59){$\Omega_2$};
-\foreach \x/\y/\p/\n in {2/0/above right/1,3/2/left/2,5/3/202/3,2/3/below right/4}
- \node[joint,label=\p:\n] at (\x,\y){};
+\foreach \x/\y/\p/\n in {2/0/29/1,3/2/left/2,5/3/194/3,2/3/below right/4}
+ \node[joint,label={[font=\scriptsize,label distance=3.8pt]\p:\n}] at (\x,\y){};
 \end{scope}}
 \draw[profile] (0,5)--(5,5)--(5,3);
 \node at (3.06,4.18){$\Omega_3$};
-\foreach \x/\y/\p/\n in {2/3/above/1,0/5/-14/2,5/5/below left/3,5/3/above left/4}
- \node[joint,label=\p:\n] at (\x,\y){};
+\foreach \x/\y/\p/\n in {2/3/above/1,0/5/-17/2,5/5/below left/3,5/3/above left/4}
+ \node[joint,label={[font=\scriptsize,label distance=3.8pt]\p:\n}] at (\x,\y){};
 \draw[load] (8.62,2)--(10.59,2) node[right]{$\xi$};
 \draw[load] (8.62,2)--(10.38,3.76) node[right]{$\eta$};
 \begin{scope}[shift={(12.15,0)}]
  \fill[ForceRed!30] (2.5,1)--(3,2)--(4,2.5)--cycle;
  \draw[ForceRed,dashed] (2.34,.84)--(4.19,2.69);
- \draw[load] (3,2)--(1.59,-.82) node[below]{$\xi$};
+ \draw[load] (3,2)--(1.44,-1.12) node[below]{$\xi$};
  \draw[load] (3,2)--(5.95,3.475) node[above]{$\eta$};
  \node[joint] at (2,0){};\node[joint] at (3,2){};\node[joint] at (5,3){};
 \end{scope}\end{scope}

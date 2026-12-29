@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small,scale=.97]
+\draw[profile,fill=Light] (0,0)--(5,-1)--(4,5)--(1,4)--cycle;
+\draw[axis] (0,0)--(6.39,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,5.64) node[above]{$y$};
+\draw[load] (2.5,2)--(5.52,2.755);
+\draw[load] (2.5,2)--(2.5,5.34);
+\node[joint,label=below:{$(2.5,2)$}] at (2.5,2){};
+\node[joint,label=above right:1] at (0,0){};
+\node[joint,label=above left:2,label=below:{$(5,-1)$}] at (5,-1){};
+\node[joint,label=below left:3,label=above right:{$(4,5)$}] at (4,5){};
+\node[joint,label=below right:4,label=above:{$(1,4)$}] at (1,4){};
+\end{tikzpicture}

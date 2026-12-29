@@ -1,0 +1,64 @@
+\begin{tikzpicture}[font=\footnotesize,inner sep=1.6pt]
+\foreach \x in {0,6.45}{
+ \draw[axis] (\x,0)--++(0,3.08) node[above]{\ifdim\x pt=0pt$\eta$\fi};
+ \draw[axis] (\x,0)--++(3.14,0) node[right]{\ifdim\x pt=0pt$\xi$\fi};}
+\draw[profile,fill=Light] (1.05,.74) rectangle (2.78,2.47);
+\node[left] at (1.05,1.6){$\dd\eta$};
+\node[below] at (1.92,.74){$\dd\xi$};
+\begin{scope}[shift={(7.12,1.05)}]
+ \draw[guide] (1,1.33)--(2.69,1.47)--(1.69,.14);
+ \draw[axis] (0,0) to[out=4,in=168] (2.51,-.26) node[right]{$\xi=\text{constant}$};
+ \draw[axis] (0,0) to[out=52,in=244] (1.44,2.42) node[above]{$\eta=\text{constant}$};
+ \draw[load] (0,0)--(1.69,.14) node[pos=.84,below=4pt]{$\dd r_1$};
+ \draw[load] (0,0)--(1,1.33) node[pos=.88,left=5pt]{$\dd r_2$};
+ \draw[measure] (1.05,.087) arc (4.74:53.06:1.054) node[midway,right]{$\theta$};
+\end{scope}
+\node[right] at (10.43,2.07){$\begin{aligned}
+\dd A&=J\dd\xi\,\dd\eta\\
+J&=\dfrac{|\dd r_1||\dd r_2|\sin\theta}{\dd\xi\,\dd\eta}
+\end{aligned}$};
+\foreach \x in {0,6.45}{
+ \begin{scope}[shift={(\x,-4.1)}]
+ \draw[axis] (0,0)--(3.1,0) node[right]{$\xi$};
+ \draw[axis] (0,0)--(0,2.92) node[above]{$\eta$};
+ \ifdim\x pt=0pt
+  \draw[profile,fill=Light] (0,0)--(2.18,0)--(0,2.18)--cycle;
+  \node[joint] at (1.09,1.09){};
+  \node[left] at (-.06,2.18){$\eta=1$};
+  \node[below] at (2.18,-.06){$\xi=1$};
+  \node[right] at (1.24,1.94){$\begin{aligned}x&=\xi+4\xi\eta(a-\tfrac12)\\ y&=\eta+4\xi\eta(b-\tfrac12)\end{aligned}$};
+ \else
+  \draw[profile] (0,0)--(2.18,0) .. controls (1.94,.83) and (.83,1.94) .. (0,2.18)--cycle;
+  \node[joint,label=right:{$(a,b)$}] at (1.31125,1.31125){};
+  \draw[guide] (.545,2.82)--(.545,.545)--(2.83,.545);
+  \draw[measure] (0,2.56)--(.545,2.56) node[right]{$0.25$};
+  \draw[measure] (2.45,0)--(2.45,.545);
+  \draw[Guide] (2.45,.545)--(2.45,.9)--(2.92,1.08) node[right]{$0.25$};
+  \node[right,align=left] at (2.09,2.42){$J=1+2(2b-1)\xi+2(2a-1)\eta>0$\\[4pt]$a>0.25,\qquad b>0.25$};
+ \fi
+ \foreach \t in {0,1.09,2.18}\node[joint] at (0,\t){};
+ \foreach \t in {1.09,2.18}\node[joint] at (\t,0){};
+ \end{scope}
+ \begin{scope}[shift={(\x,-8.37)}]
+ \draw[axis] (0,0)--(3.1,0) node[right]{\ifdim\x pt=0pt$\xi$\else$x$\fi};
+ \draw[axis] (0,0)--(0,3.16) node[above]{\ifdim\x pt=0pt$\eta$\else$y$\fi};
+ \draw[profile,fill=Light] (0,0) rectangle (2,2);
+ \ifdim\x pt=0pt
+  \node[left] at (-.09,2){$\eta=1$};
+  \node[below] at (2,-.09){$\xi=1$};
+  \node[joint] at (1,0){};
+ \else
+  \draw[guide] (.5,-.3)--(.5,2.48) (1.5,-.3)--(1.5,2.48);
+  \draw[measure] (0,2.28)--(.5,2.28);
+  \draw[measure] (1.5,2.28)--(2,2.28);
+  \node (quarter) at (1,2.82){$0.25$};
+  \draw[Guide] (.25,2.39)--(quarter)--(1.75,2.39);
+  \draw[measure] (0,.56)--(1.29,.56) node[midway,above]{$a$};
+  \draw[Guide] (1.29,0)--(1.29,.64);
+  \node[joint] at (1.29,0){};
+ \fi
+ \foreach \t in {0,2}{
+  \foreach \u in {0,1,2}\node[joint] at (\t,\u){};}
+ \node[joint] at (1,2){};
+ \end{scope}}
+\end{tikzpicture}
