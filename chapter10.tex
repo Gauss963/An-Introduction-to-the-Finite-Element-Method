@@ -290,7 +290,276 @@ Consider the slow flow of a viscous incompressible material squeezed between two
 Let $v_0$ be the velocity with which the two plates are moving toward each other (i.e., squeezing out the fluid), and let $2b$ and $2a$ denote, respectively, the distance between and the length of the plates [see Fig.~10.6.1(a)]. Due to the biaxial symmetry present in the problem, it suffices to model only a quadrant of the domain. As a first mesh, we use a $5 \times 3$ nonuniform mesh of nine-node quadratic elements in the mixed model, and a $10 \times 6$ mesh of the four-node linear elements and $5 \times 3$ mesh of nine-node quadratic elements in the penalty model [see Fig.~10.6.1(b)]. The nonuniform mesh, with smaller elements near the free surface (i.e., at $x = a$), is used to approximate accurately the singularity in the shear stress at the point $(a, b) = (6, 2)$. The mesh used for the penalty model has exactly the same number of nodes as the mesh used for the nine-node mesh of the mixed model.
 
 The velocity boundary conditions are shown in Fig.~10.6.1(b). The velocity field at $x = 6$ (outflow boundary) is not known; if we do not impose any boundary conditions there, it amounts to requiring $t_x = t_y = 0$ in the integral sense. In the mixed finite element model, it is necessary to specify the pressure at least at one node. In the present case, the node at $(x, y) = (a, 0)$ is specified to have zero pressure. An approximate analytical solution to this two-dimensional problem is provided by Nadai (1963), and it is given by
-\[\begin{gathered} v_x(x, y) = \frac{3V_0 x}{2b} \left( 1 - \frac{y^2}{b^2} \right),  v_y(x, y) = -\frac{3V_0 y}{2b} \left( 3 - \frac{y^2}{b^2} \right) \\ P(x, y) = \frac{3\mu V_0}{2b^3} (a^2 + y^2 - x^2) \end{gathered}\tag{10.6.1}\]
+\[\begin{gathered} v_x(x, y) = \frac{3V_0 x}{2b} \left( 1 - \frac{y^2}{b^2} \right),\qquad v_y(x, y) = -\frac{3V_0 y}{2b} \left( 3 - \frac{y^2}{b^2} \right) \\ P(x, y) = \frac{3\mu V_0}{2b^3} (a^2 + y^2 - x^2) \end{gathered}\tag{10.6.1}\]
 The velocities $v_x(x, 0)$ obtained with the two finite element models compare well with the analytical solution, as shown in Table~10.6.1. The nine-node element gives very good results for both the penalty and mixed models. The influence of the penalty parameter on the accuracy of
+% Source PDF 601
+\origpage{593}%
+the solution is clear from the results. Whether the element is linear or quadratic, it is necessary to use a large value of the penalty parameter.
 
 \bookfig{10.6.1}{(a) Geometry, computational domain, and (b) the finite element mesh used for the analysis of the slow flow of viscous incompressible fluid between parallel plates.}
+
+\begin{table}[htbp]
+\centering\tabcap{10.6.1}{Comparison of finite element solution $v_x(x, 0)$ with the analytical solution for fluid squeezed between plates.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{ccccccccc}
+\toprule
+&\multicolumn{2}{c}{$\gamma=1.0$}&\multicolumn{2}{c}{$\gamma=100$}&\multicolumn{2}{c}{$\gamma=10^8$}&\shortstack{Mixed\\model}&\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$x$ & \shortstack{Four\\-node}&\shortstack{Nine$^*$\\-node}&\shortstack{Four\\-node}&\shortstack{Nine\\-node}&\shortstack{Four\\-node}&\shortstack{Nine\\-node}&\shortstack{Nine\\-node}&\shortstack{Series\\solution} \\
+\midrule
+$1.00$ & $0.0303$ & $0.0310$ & $0.6563$ & $0.6513$ & $0.7576$ & $0.7505$ & $0.7497$ & $0.7500$ \\
+$2.00$ & $0.0677$ & $0.0691$ & $1.3165$ & $1.3062$ & $1.5135$ & $1.4992$ & $1.5031$ & $1.5000$ \\
+$3.00$ & $0.1213$ & $0.1233$ & $1.9911$ & $1.9769$ & $2.2756$ & $2.2557$ & $2.2561$ & $2.2500$ \\
+$4.00$ & $0.2040$ & $0.2061$ & $2.6960$ & $2.6730$ & $3.0541$ & $3.0238$ & $3.0203$ & $3.0000$ \\
+$4.50$ & $0.2611$ & $0.2631$ & $3.0718$ & $3.0463$ & $3.4648$ & $3.4307$ & $3.4292$ & $3.3750$ \\
+$5.00$ & $0.3297$ & $0.3310$ & $3.4347$ & $3.3956$ & $3.8517$ & $3.8029$ & $3.8165$ & $3.7500$ \\
+$5.25$ & $0.3674$ & $0.3684$ & $3.6120$ & $3.5732$ & $4.0441$ & $3.9944$ & $3.9893$ & $3.9375$ \\
+$5.50$ & $0.4060$ & $0.4064$ & $3.7388$ & $3.6874$ & $4.1712$ & $4.1085$ & $4.1204$ & $4.1250$ \\
+$5.75$ & $0.4438$ & $0.4443$ & $3.8316$ & $3.7924$ & $4.2654$ & $4.2160$ & $4.2058$ & $4.3125$ \\
+$6.00$ & $0.4793$ & $0.4797$ & $3.8362$ & $3.7862$ & $4.2549$ & $4.1937$ & $4.2364$ & $4.5000$ \\
+\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{.97\linewidth}\footnotesize $^*$The $3 \times 3$ Gauss rule is used for nonpenalty terms, and the $2 \times 2$ Gauss rule for penalty terms is used for quadratic elements.\end{minipage}
+\end{table}
+
+Figure 10.6.2 contains plots of the velocity $v_x(x, y)$ for $x = 4$ and $x = 6$, and Fig.~10.6.3 contains plots of pressure $P(x, y)$, for $y = y_0$, where $y_0$ is the $y$ coordinate of the Gauss point nearest to the centerline or top plate. These results were obtained with two different meshes: $5 \times 3$ and $10 \times 8$. The pressure in the penalty model was computed using Eq. (10.5.5) with the $2 \times 2$ Gauss rule for the quadratic rectangular element and the one-point formula for the linear element, whereas in the mixed model (as well as the analytical solution) it is computed at the nodes. If the pressure in the penalty model were computed using the full quadrature
+% Source PDF 602
+\origpage{594}%
+rule for rectangular elements, we would have obtained erroneous values. In general, the same integration rule as that used for the evaluation of the penalty terms in the coefficient matrix must be used to compute the pressure. The oscillations in pressure computed nearest to the top plate are due to the singularity in the boundary conditions at $(x, y) = (6, 2)$.
+
+\bookfig{10.6.2}{Velocity fields for fluid squeezed between parallel plates.}
+
+\bookfig{10.6.3}{Pressures for fluid squeezed between parallel plates.}
+
+\examplehead{10.6.2}{(Flow of a Viscous Lubricant in a Slider Bearing)}
+The slider (or slipper) bearing consists of a short sliding pad moving at a velocity $u = V_0$ relative to a stationary pad inclined at a small angle with respect to the stationary pad, and the small gap between the two pads is filled with a lubricant [see Fig.~10.6.4(a)]. Since the ends of the bearing are generally open, the pressure there is atmospheric, $P_0$. If the upper pad is parallel to the base plate, the pressure everywhere in the gap must be atmospheric (because $\dd P/\dd x$ is a constant for flow between parallel plates), and the bearing cannot support any transverse load. If the upper pad is inclined to the base pad, a pressure distribution, in general, a function of $x$ and $y$, is set up in the gap. For large values of $V_0$, the pressure generated can be of sufficient magnitude to support heavy loads normal to the base pad.
+
+When the width of the gap and the angle of inclination are small, we may assume that $v_y = 0$ and the pressure is not a function of $y$. Assuming a two-dimensional state of flow and a small angle of inclination, and neglecting the normal stress gradient (in comparison with the shear stress gradient), the equations governing the flow of the lubricant between the pads
+% Source PDF 603
+\origpage{595}%
+can be reduced to (see Schlichting, 1979)
+
+\bookfig{10.6.4}{Schematic and the finite element mesh for slider bearing.}
+\[\mu \frac{\partial^2 v_x}{\partial y^2} = \frac{\dd P}{\dd x}, \quad 0 < x < L\tag{10.6.2a}\]
+where the pressure gradient is given by
+\[\frac{\dd P}{\dd x} = \frac{6\mu V_0}{h^2} \left(1 - \frac{H}{h}\right), \quad H = \frac{2h_1 h_2}{h_1 + h_2}\tag{10.6.2b}\]
+The solution of Eqs. (10.6.2a) and (10.6.2b), subject to the boundary conditions
+\[v_x(0, 0) = V_0, \quad v_x(x, h) = 0\tag{10.6.2c}\]
+is
+\[v_x(x, y) = \left( V_0 - \frac{h^2}{2\mu} \frac{\dd P}{\dd x} \frac{y}{h} \right) \left(1 - \frac{y}{h}\right)\tag{10.6.3a}\]
+\[P(x) = \frac{6\mu V_0 L(h_1 - h)(h - h_2)}{h^2(h_1^2 - h_2^2)}\tag{10.6.3b}\]
+\[\sigma_{xy}(x, y) = \mu \frac{\partial v_x}{\partial y} = \frac{\dd P}{\dd x} \left(y - \frac{h}{2}\right) - \mu \frac{V_0}{h}\tag{10.6.3c}\]
+% Source PDF 604
+\origpage{596}%
+where
+\[h(x) = h_1 + \frac{h_2 - h_1}{L} x\tag{10.6.4}\]
+In the finite element analysis we do not make any assumptions concerning $v_x$ and the pressure gradient, and solve the Stokes equations with the following choice of parameters:
+\[h_1 = 2h_2 = 8 \times 10^{-4} \text{ ft.}, \quad L = 0.36 \text{ ft.}, \quad \mu = 8 \times 10^{-4} \text{ lb/ft.}^2, \quad V_0 = 30 \text{ ft.}\tag{10.6.5}\]
+We use a mesh (mesh 1) of $18 \times 8$ linear quadrilateral elements to analyze the problem. The mesh and boundary conditions are shown in Fig.~10.6.4(b). The penalty parameter is chosen to be $\gamma = \mu \times 10^8$. Table~10.6.2 contains a comparison of the finite element solutions and analytical solutions for the velocity, pressure, and shear stress. Figure 10.6.5 contains plots of the horizontal velocity $v_x$ at $x = 0, 0.18$, and $0.36$ ft. Figure 10.6.6 contains plots of pressure and shear stress as a function of $x$ at $y = 0$. The finite element solutions for the pressure and shear stress were computed at the center of the first row of elements along the moving block. The results are in good agreement with the analytical solutions (10.6.3a)--(10.6.3c), validating the assumptions made in the development of the analytical solution.
+
+\begin{table}[htbp]
+\centering\tabcap{10.6.2}{Comparison of finite element solutions velocities with the analytical solutions for viscous fluid in a slider bearing.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{ccccccccc}
+\toprule
+\multicolumn{3}{c}{$v_x(0,y)$}&\multicolumn{3}{c}{$v_x(0.18,y)$}&\multicolumn{3}{c}{$v_x(0.36,y)$}\\
+\cmidrule(lr){1-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+$\bar y$& FEM & Analy. & $\bar y$& FEM & Analy. & $\bar y$& FEM & Analy. \\
+\midrule
+$0.0$ & $30.000$ & $30.000$ & $0.00$ & $30.000$ & $30.000$ & $0.00$ & $30.000$ & $30.000$ \\
+$1.0$ & $22.923$ & $22.969$ & $0.75$ & $25.139$ & $25.156$ & $0.50$ & $29.564$ & $29.531$ \\
+$2.0$ & $16.799$ & $16.875$ & $1.50$ & $20.596$ & $20.625$ & $1.00$ & $28.182$ & $28.125$ \\
+$3.0$ & $11.626$ & $11.719$ & $2.25$ & $16.372$ & $16.406$ & $1.50$ & $25.853$ & $25.781$ \\
+$4.0$ & $7.403$ & $7.500$ & $3.00$ & $12.465$ & $12.500$ & $2.00$ & $22.577$ & $22.500$ \\
+$5.0$ & $4.130$ & $4.219$ & $3.75$ & $8.874$ & $8.906$ & $2.50$ & $18.354$ & $18.281$ \\
+$6.0$ & $1.805$ & $1.875$ & $4.50$ & $5.600$ & $5.625$ & $3.00$ & $13.184$ & $13.125$ \\
+$7.0$ & $0.429$ & $0.469$ & $5.25$ & $2.642$ & $2.656$ & $3.50$ & $7.066$ & $7.031$ \\
+$8.0$ & $0.000$ & $0.000$ & $6.00$ & $0.000$ & $0.000$ & $4.00$ & $0.000$ & $0.000$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{tabular}{rrr@{\hspace{2.1em}}rrrr}\toprule
+\multicolumn{3}{c}{Analytical solution}&\multicolumn{4}{c}{FEM Solution}\\
+\cmidrule(lr){1-3}\cmidrule(lr){4-7}
+$\bar x$&$\bar P(x,0)$&$-\sigma_{xy}(x,0)$&$\bar x$&$\bar y$&$\bar P$&$-\sigma_{xy}$\\\midrule
+$0.01$ & $7.50$ & $59.99$ & $0.1125$ & $0.4922$ & $8.46$ & $56.61$ \\
+$0.03$ & $22.46$ & $59.89$ & $0.3375$ & $0.4766$ & $25.46$ & $56.60$ \\
+$0.05$ & $37.29$ & $59.67$ & $0.5625$ & $0.4609$ & $42.31$ & $56.47$ \\
+$0.07$ & $51.89$ & $59.30$ & $0.7875$ & $0.4453$ & $58.76$ & $56.17$ \\
+$0.09$ & $66.12$ & $58.77$ & $1.0125$ & $0.4297$ & $74.69$ & $55.69$ \\
+$0.27$ & $129.60$ & $38.40$ & $2.5875$ & $0.3203$ & $134.40$ & $41.77$ \\
+$0.29$ & $118.57$ & $32.71$ & $2.8125$ & $0.3047$ & $125.60$ & $36.93$ \\
+$0.31$ & $99.58$ & $25.70$ & $3.0375$ & $0.2891$ & $107.60$ & $30.76$ \\
+$0.33$ & $70.30$ & $17.04$ & $3.2625$ & $0.2734$ & $77.39$ & $22.89$ \\
+$0.35$ & $27.61$ & $6.31$ & $3.4875$ & $0.2578$ & $30.80$ & $12.82$\\\bottomrule
+\end{tabular}\par\smallskip
+$\bar x=10x,\qquad\bar y=y\times 10^4,\qquad\bar P=P\times10^{-2}.$
+\end{table}
+% Source PDF 605
+\origpage{597}%
+\bookfig{10.6.5}{Velocity distributions for the slider bearing problem.}
+
+\bookfig{10.6.6}{Pressure and shear stress distributions for the slider bearing problem.}
+
+\clearpage
+% Source PDF 606
+\origpage{598}%
+\examplehead{10.6.3}{(Lid-Driven Cavity Flow)}
+Consider the laminar flow of a viscous, incompressible fluid in a square cavity bounded by three motionless walls and a lid moving at a constant velocity in its own plane (see Fig.~10.6.7). Singularities exist at each corner where the moving lid meets a fixed wall. This example is one that has been extensively studied by analytical, numerical, and experimental methods, and it is often used as a benchmark problem to test a new numerical method or formulation.
+
+Assuming a unit square and a unit velocity of the top wall, we can discretize the flow region using a uniform $8 \times 8$ mesh of linear elements or $4 \times 4$ of nine-node quadratic elements. At the singular points, namely at the top corners of the lid, we assume that $v_x(x, 1) = v_0 = 1.0$. The linear solution for the horizontal velocity along the vertical centerline obtained with the two meshes is shown in Fig.~10.6.8, and the variation of pressure along the top wall (computed
+% Source PDF 607
+\origpage{599}%
+at the reduced Gauss points) is shown in Fig.~10.6.9. The numerical values of the velocity field are tabulated in Table~10.6.3. It is clear that the value of the penalty parameter between $\gamma = 10^2$ and $10^8$ has a small effect on the accuracy of the solution. Figure 10.6.10 contains plots of center velocity $v_x(0.5, y)$ as a function of $y$ for $8 \times 8$ and $16 \times 20$ meshes of bilinear elements.
+
+\bookfig{10.6.7}{Boundary conditions for lid-driven cavity problem.}
+
+\bookfig{10.6.8}{Plots of horizontal velocity $v_x(0.5, y)$ along the vertical centerline of the cavity.}
+
+\bookfig{10.6.9}{Plots of pressure $P(x, y_0)$ along the top wall of the cavity.}
+
+\bookfig{10.6.10}{Velocity $v_x(0.5, y)$ versus $y$ for $8 \times 8$ and $16 \times 20$ meshes of bilinear elements.}
+
+% Source PDF 608
+\origpage{600}%
+\begin{table}[htbp]
+\centering\tabcap{10.6.3}{Velocity $v_x(0.5, y)$ obtained with various values of the penalty parameter $\gamma$.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{12pt}
+\begin{tabular}{crrrr}
+\toprule
+&\multicolumn{2}{c}{Mesh: $8\times8$L4}&\multicolumn{2}{c}{Mesh: $4\times4$Q9}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$y$ & $\gamma=10^2$ & $\gamma=10^8$ & $\gamma=10^2$ & $\gamma=10^8$ \\
+\midrule
+$0.125$ & $-0.0557$ & $-0.0579$ & $-0.0589$ & $-0.0615$ \\
+$0.250$ & $-0.0938$ & $-0.0988$ & $-0.0984$ & $-0.1039$ \\
+$0.375$ & $-0.1250$ & $-0.1317$ & $-0.1320$ & $-0.1394$ \\
+$0.500$ & $-0.1354$ & $-0.1471$ & $-0.1442$ & $-0.1563$ \\
+$0.625$ & $-0.0818$ & $-0.0950$ & $-0.0983$ & $-0.1118$ \\
+$0.750$ & $0.0958$ & $0.0805$ & $0.0641$ & $0.0481$ \\
+$0.875$ & $0.4601$ & $0.4501$ & $0.4295$ & $0.4186$ \\
+\bottomrule
+\end{tabular}
+\end{table}\clearpage
+
+\examplehead{10.6.4}{(Transient Analysis of Fluid Squeezed between Plates)}
+Consider the unsteady flow of a viscous fluid squeezed between two parallel plates [see Fig.~10.6.1(a)]. The flow is induced by the uniform motion of the plates toward each other. The boundary conditions of the model are the same as shown in Fig.~10.6.1(b). The initial boundary conditions are assumed to be zero.
+
+We use the $6 \times 4$ mesh of nine-node quadratic elements, employed in Example~10.6.1, to model the problem. Figure 10.6.11 contains plots of the horizontal velocity $v_x(6, y)$ as a
+% Source PDF 609
+\origpage{601}%
+function of $y$ for various times and for two different time steps. The transient solution reaches a steady state around $t = 1.4$ (for a difference of $10^{-3}$ between the solutions at two consecutive time steps with $\Delta t = 0.1$).
+
+\bookfig{10.6.11}{Velocity $v_x(6, y)$ versus $y$ for various times ($6 \times 4$ mesh of nine-node quadratic elements using penalty FEM).}
+
+\examplehead{10.6.5}{(Transient Analysis of the Lid-Driven Cavity)}
+Lastly, we study the motion of a viscous fluid inside a lid-driven cavity. We use $16 \times 20Q4$ nonuniform mesh (of four-node rectangular elements) in the domain. The element sizes in each coordinate direction are given by
+\[[DX] = [0.0625, 0.0625, \dots, 0.0625]\]
+\[[DY] = [0.0625, \dots, 0.0625, 0.03125, \dots, 0.03125]\]
+The Crank--Nicolson method ($\alpha = 0.5$) with two different time steps $\Delta t = 0.01$ and $\Delta t = 0.001$ are used. Table~10.6.4 contains the velocity field $v_x(0.5, y, t) \times 10$ for times $t = 0.01, 0.05$, and $0.1$. The solution reaches the steady state ($\epsilon = 10^{-2}$) at time $t = 0.1$ when $\Delta t = 0.01$ is used. The evolution of the horizontal velocity component $v_x(0.5, y, t)$ is shown in Fig.~10.6.12 ($\Delta t = 0.01$).
+
+\clearpage\begin{table}[htbp]
+\centering\tabcap{10.6.4}{The horizontal velocity field $v_x(0.5, y, t) \times 10$ versus time $t$ for the wall-driven cavity problem ($16 \times 20$ Q4 mesh).}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{crrrrrr}
+\toprule
+&$t=0.01$&$t=0.01$&$t=0.05$&$t=0.05$&$t=0.10$& Steady\\
+$y$&$\Delta t=0.01$&$\Delta t=0.001$&$\Delta t=0.01$&$\Delta t=0.001$&$\Delta t=0.01$&state \\
+\midrule
+$0.0625$ & $-0.1342$ & $-0.1953$ & $-0.3103$ & $-0.3247$ & $-0.3655$ & $-0.3688$ \\
+$0.1250$ & $-0.1936$ & $-0.3140$ & $-0.5624$ & $-0.5841$ & $-0.6558$ & $-0.6631$ \\
+$0.1875$ & $-0.2314$ & $-0.3940$ & $-0.7888$ & $-0.8163$ & $-0.9108$ & $-0.9198$ \\
+$0.2500$ & $-0.2691$ & $-0.4651$ & $-1.0122$ & $-1.0435$ & $-1.1499$ & $-1.1593$ \\
+$0.3125$ & $-0.3157$ & $-0.5475$ & $-1.2346$ & $-1.2746$ & $-1.3802$ & $-1.3886$ \\
+$0.3750$ & $-0.3759$ & $-0.6536$ & $-1.4790$ & $-1.5053$ & $-1.5967$ & $-1.6028$ \\
+$0.4375$ & $-0.4516$ & $-0.7902$ & $-1.6964$ & $-1.7151$ & $-1.7793$ & $-1.7820$ \\
+$0.5000$ & $-0.5435$ & $-0.9605$ & $-1.8536$ & $-1.8643$ & $-1.8906$ & $-1.8895$ \\
+$0.5625$ & $-0.6465$ & $-1.1577$ & $-1.8846$ & $-1.8878$ & $-1.8700$ & $-1.8652$ \\
+$0.6250$ & $-0.7474$ & $-1.3479$ & $-1.7011$ & $-1.6946$ & $-1.6336$ & $-1.6250$ \\
+$0.6875$ & $-0.8097$ & $-1.4428$ & $-1.1889$ & $-1.1653$ & $-1.0700$ & $-1.0572$ \\
+$0.7500$ & $-0.7536$ & $-1.1523$ & $-0.2093$ & $-0.1693$ & $-0.0520$ & $-0.0382$ \\
+$0.7813$ & $-0.6325$ & $-0.7744$ & $0.5100$ & $0.5471$ & $0.6713$ & $0.6820$ \\
+$0.8125$ & $-0.4077$ & $-0.1695$ & $1.4014$ & $1.4197$ & $1.5467$ & $1.5526$ \\
+$0.8438$ & $-0.0054$ & $0.7336$ & $2.4885$ & $2.4716$ & $2.5918$ & $2.5965$ \\
+$0.8750$ & $0.6329$ & $1.9318$ & $3.7259$ & $3.6716$ & $3.7646$ & $3.7824$ \\
+$0.9063$ & $1.7000$ & $3.5232$ & $5.1185$ & $5.0707$ & $5.1198$ & $5.1616$ \\
+$0.9375$ & $3.3334$ & $5.3837$ & $6.5139$ & $6.5756$ & $6.6082$ & $6.6410$ \\
+$0.9688$ & $5.9470$ & $7.5970$ & $7.9975$ & $8.2488$ & $8.3805$ & $8.2838$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+% Source PDF 610
+\origpage{602}%
+\clearpage\bookfig{10.6.12}{Evolution of the horizontal velocity $v_x(0.5,y,t)$ inside a wall-driven cavity.}
+\section{Summary}
+
+Finite element models of the equations governing two-dimensional flows of viscous, incompressible fluids are developed. Two different types of finite element models are presented: (1) the velocity-pressure finite element model, with $(v_x, v_y, P)$ as the primary nodal degrees of freedom and (2) the penalty finite element model with $(v_x, v_y)$ as the primary nodal degrees of freedom. In the penalty function method, the pressure is calculated from the velocity field in the postcomputation. The coefficient matrix in the penalty finite element model is evaluated using mixed integration: full integration for the viscous terms and reduced integration for the penalty terms (i.e., terms associated with the incompressibility or divergence-free condition on the velocity field). Both triangular and rectangular elements are discussed. In general, triangular elements do not yield accurate pressure fields. The linear and quadratic quadrilateral elements are more reliable for pressure as well as for velocity fields in the penalty finite element model.
+
+A more complete treatment of finite element models of fluid flow can be found in the books by Gresho and Sani (1998), Reddy and Gartling (2001), and Reddy (2004). These books also contain extensive references to the literature on finite element analysis of fluid flow problems.
+% Source PDF 611
+\origpage{603}%
+\clearpage\backsection{Problems}
+
+\problem{10.1} Consider Eqs. (10.2.1) and (10.2.2) in cylindrical coordinates $(r, \theta, z)$. For axisymmetric flows of viscous incompressible fluids (i.e., flow field is independent of $\theta$ coordinate), we have
+\[\rho \frac{\partial u}{\partial t} = \frac{1}{r} \frac{\partial}{\partial r} (r \sigma_{rr}) - \frac{\sigma_{\theta\theta}}{r} + \frac{\partial \sigma_{rz}}{\partial z} + f_r \tag{1}\]
+\[\rho \frac{\partial w}{\partial t} = \frac{1}{r} \frac{\partial}{\partial r} (r \sigma_{rz}) + \frac{\partial \sigma_{zz}}{\partial z} + f_z \tag{2}\]
+\[\frac{1}{r} \frac{\partial}{\partial r} (r u) + \frac{\partial w}{\partial z} = 0 \tag{3}\]
+where
+\[\begin{aligned}\sigma_{rr} &= -P + 2\mu \frac{\partial u}{\partial r}, \qquad &\sigma_{\theta\theta} &= -P + 2\mu \frac{u}{r}\\\sigma_{zz} &= -P + 2\mu \frac{\partial w}{\partial z}, \qquad &\sigma_{rz} &= \mu \left( \frac{\partial u}{\partial z} + \frac{\partial w}{\partial r} \right) \end{aligned}\tag{4}\]
+Develop the semidiscrete finite element model of the equation by the pressure-velocity formulation.
+
+\problem{10.2} Develop the semidiscrete finite element model of the equations in Problem 10.1 using the penalty function formulation.
+
+\problem{10.3} Write the fully discretized finite element equations of the finite element models in Problems 10.1 and 10.2. Use the $\alpha$-family of approximation.
+
+\problem{10.4} The equations governing unsteady slow flow of viscous, incompressible fluids in the $(x, y)$ plane can be expressed in terms of vorticity $\zeta$ and stream function $\psi$:
+\[\rho \frac{\partial \zeta}{\partial t} - \mu \nabla^2 \zeta = 0, \quad -2\zeta - \nabla^2 \psi = 0\]
+Develop the semidiscrete finite element model of the equations. Discuss the meaning of the secondary variables. Use $\alpha$-family of approximation to reduce the ordinary differential equations to algebraic equations.
+
+\problem{10.5--10.7} For the viscous flow problems given in Figs.~P10.5--P10.7, give the specified primary and secondary degrees of freedom and their values.
+
+\begin{figure}[htbp]\centering
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P10.5}\figcap{P10.5}{}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\input{figures/fig-P10.6}\figcap{P10.6}{}\end{minipage}
+\end{figure}
+% Source PDF 612
+\origpage{604}%
+\begin{figure}[H]\centering\input{figures/fig-P10.7}\figcap{P10.7}{}\end{figure}
+
+\problem{10.8} Consider the flow of a viscous incompressible fluid in a square cavity (Fig.~P10.8). The flow is induced by the movement of the top wall (or lid) with a velocity $v_x = \sin \pi x$. For a $5 \times 4$ mesh of linear elements, give the primary and secondary degrees of freedom.
+
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.337\linewidth}\centering\input{figures/fig-P10.8}\figcap{P10.8}{}\end{minipage}\hfill
+\begin{minipage}[b]{.65\linewidth}\centering\input{figures/fig-P10.9}\figcap{P10.9}{}\end{minipage}
+\end{figure}
+
+\problem{10.9} Consider the flow of a viscous incompressible fluid in a $90^\circ$ plane tee. Using the symmetry and the mesh shown in Fig.~P10.9, write the specified primary and secondary variables for the computational domain.
+
+\problem{10.10} Repeat Problem 10.9 for the geometry shown in Fig.~P10.10.
+% Source PDF 613
+\origpage{605}%
+\clearpage\bookfig{P10.10}{}
+
+\backsection{References for Additional Reading}
+{\small\begin{enumerate}
+\item Bird, R. B., Stewart, W. E., and Lightfoot, E. N., \emph{Transport Phenomena}, John Wiley, New York, 1960.
+
+\item Gresho, P. M. and Sani, R. L., \emph{Incompressible Flow and the Finite Element Method}, John Wiley, West Sussex, UK, 2000.
+
+\item Nadai, A, \emph{Theory of Flow and Fracture of Solids}, Vol. II, McGraw-Hill, New York, 1963.
+
+\item Oden, J. T., “RIP Methods for Stokesian Flows,” in Gallagher, R. H., Zienkiewicz, O. C., Oden, J. T., and Norrie, D. (eds.), \emph{Finite Element Method in Flow Problems}, Vol. IV, John Wiley, London, UK, 1982.
+
+\item Reddy, J. N., “On the Accuracy and Existence of Solutions to Primitive Variable Models of Viscous Incompressible Fluids,” \emph{International Journal Engineering Science}, \textbf{16}, 921--929, 1978.
+
+\item Reddy, J. N., “On the Finite Element Method with Penalty for Incompressible Fluid Flow Problems,” in Whiteman, J. R. (ed.), \emph{The Mathematics of Finite Elements and Applications III}, Academic Press, New York, 1979.
+
+\item Reddy, J. N., \emph{Applied Functional Analysis and Variational Methods in Engineering}, McGraw-Hill, New York, 1986; reprinted by Krieger, Melbourne, FL, 1991.
+
+\item Reddy, J. N., \emph{An Introduction to Nonlinear Finite Element Analysis}, Oxford University Press, Oxford, UK, 2004.
+
+\item Reddy, J. N. and Gartling, D. K., \emph{The Finite Element Method in Heat Transfer and Fluid Dynamics}, 2nd ed., CRC Press, Boca Raton, FL, 2001.
+
+\item Roache, P. J., \emph{Fundamentals of Computational Fluid Dynamics}, 2nd ed., Hermosa, Albuquerque, NM, 1998.
+
+\item Schlichting, H., \emph{Boundary Layer Theory} (translated by J. Kestin), 7th ed., McGraw-Hill, New York, 1979.
+\end{enumerate}}

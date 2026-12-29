@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small]
+\path[support] (0,2.65) rectangle (10.3,2.95) (0,0)--(3.25,0)--(3.25,-2.62)--(7.05,-2.62)--(7.05,0)--(10.3,0)--(10.3,-.3)--(7.35,-.3)--(7.35,-2.92)--(2.95,-2.92)--(2.95,-.3)--(0,-.3)--cycle;
+\fill[Light] (0,0) rectangle (10.3,2.65) (3.25,0) rectangle (7.05,-2.62);
+\foreach \x in {.57,1.58,2.62,3.25,7.05,7.68,8.72,9.73}\draw[mesh] (\x,0)--(\x,2.65);
+\foreach \x in {3.88,5.15,6.42}\draw[mesh] (\x,-2.62)--(\x,2.65);
+\foreach \i in {0,...,4}\draw[mesh] (0,.53*\i)--(10.3,.53*\i);
+\foreach \y in {-.44,-1,-1.67}\draw[mesh] (3.25,\y)--(7.05,\y);
+\draw[profile] (0,0)--(3.25,0)--(3.25,-2.62)--(7.05,-2.62)--(7.05,0)--(10.3,0)--(10.3,2.65)--(0,2.65)--cycle;
+\draw[ForceRed] (-.81,0)--(-.81,2.65);
+\foreach \i in {0,...,5}\draw[load] (-.81,.53*\i)--(0,.53*\i);
+\node[align=left,left] at (-.83,1.325){$v_x=1$\\$v_y=0$};
+\node[align=left,right] at (10.36,1.325){$v_y=0$\\$t_x=0$};
+\node[above] at (5.15,2.95){Fixed walls};
+\end{tikzpicture}

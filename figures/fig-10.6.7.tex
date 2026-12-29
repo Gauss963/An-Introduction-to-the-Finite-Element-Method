@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small]
+\fill[Light] (0,0) rectangle (4.9,4.9);
+\path[support] (-.29,4.9)--(-.29,-.29)--(5.19,-.29)--(5.19,4.9)--(4.9,4.9)--(4.9,0)--(0,0)--(0,4.9)--cycle;
+\draw[profile] (0,4.9)--(0,0)--(4.9,0)--(4.9,4.9);
+\draw[ForceRed,very thick] (0,4.9)--(4.9,4.9);
+\draw[load,line width=1.2pt] (1.51,5.18)--(3.39,5.18);
+\draw[axis] (2.45,0)--(5.98,0) node[right]{$x$};
+\draw[axis] (2.45,0)--(2.45,4.32) node[left]{$y$};
+\draw[Guide] (-1,4.9)--(0,4.9) (-1,0)--(0,0);
+\draw[measure] (-.76,0)--node[left,pos=.35]{$a$}(-.76,4.9);
+\draw[measure] (0,.68)--node[above,pos=.27]{$a$}(4.9,.68);
+\draw[measure] (2.45,1.31)--node[above]{$0.5a$}(4.9,1.31);
+\draw[Guide] (3.82,4.9)--(3.3,5.54) node[left,Ink]{$v_x=1,\,v_y=0$}
+(0,2.3)--(-1.36,2.91) node[left,Ink]{$v_x=0,\,v_y=0$}
+(4.9,2.3)--(5.8,2.91) node[right,Ink]{$v_x=0,\,v_y=0$}
+(2.45,0)--(2.22,-.66) node[below,Ink]{$v_x=0,\,v_y=0$};
+\end{tikzpicture}

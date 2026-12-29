@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\small]
+\foreach \z/\name in {0/a,-6/b}{
+\begin{scope}[shift={(0,\z)}]
+\fill[Light] (0,0)--(8,0)--(8,1.45)--(0,2.9)--cycle;
+\ifnum\z=0
+\fill[support] (0,2.9)--(0,3.21)--(8,1.76)--(8,1.45)--cycle;
+\draw[measure] (3,0)--node[left]{$h(x)$}(3,2.35625);
+\else
+\foreach \i in {1,...,15}\draw[mesh] (.5*\i,0)--(.5*\i,{2.9*(1-\i/32)});
+\foreach \j in {1,...,7}\draw[mesh] (0,{2.9*\j/8})--(8,{1.45*\j/8});
+\fi
+\draw[profile] (0,2.9)--(8,1.45)--(8,0);
+\draw[axis] (0,0)--(9.14,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,3.62) node[left]{$y$};
+\draw[Guide] (-.65,0)--(0,0) (-.65,2.9)--(0,2.9) (8.63,1.45)--(8,1.45)
+(0,0)--(0,-.61) (3,0)--(3,-.61);
+\draw[measure] (-.36,0)--node[left]{$h_1$}(-.36,2.9);
+\draw[measure] (8.37,0)--node[right]{$h_2$}(8.37,1.45);
+\draw[measure] (0,-.38)--node[below]{$x$}(3,-.38);
+\draw[load,thick] (3.54,-.38)--(4.56,-.38) node[right]{$V_0=1$};
+\draw[Guide] (-1.12,2.1) node[left,Ink]{$P=P_0=0$}--(0,1.85)
+(9.18,2.03) node[above,Ink]{$P=P_0=0$} to[out=-100,in=15] (8,.77)
+(4.85,3.02) node[above,Ink]{$v_x=v_y=0$} to[out=-85,in=20] (4.12,2.153)
+(5.79,-1.06) node[left,Ink]{$v_x=V_0,\,v_y=0$} to[out=5,in=-95] (6.67,0);
+\node at (4,-1.55){(\name)};
+\end{scope}}
+\end{tikzpicture}

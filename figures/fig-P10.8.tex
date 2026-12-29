@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\scriptsize]
+\path[support] (-.28,4)--(-.28,-.28)--(4.28,-.28)--(4.28,4)--(4,4)--(4,0)--(0,0)--(0,4)--cycle;
+\fill[Light] (0,0) rectangle (4,4);
+\draw[profile] (0,0) rectangle (4,4);
+\foreach \x in {.46,1.4,2.6,3.54}\draw[mesh] (\x,0)--(\x,4);
+\foreach \y in {1.4,2.83,3.65}\draw[mesh] (0,\y)--(4,\y);
+\foreach \x in {1.4,2.6}\foreach \y in {1.4,2.83}\node[dot] at (\x,\y){};
+\foreach \i/\x in {1/.22,2/.68,3/1.63,4/2.83,5/3.32,6/3.77}\node[above] at (\x,0){\i};
+\node[above] at (.22,1.4){7};
+\node[above] at (2,4.07){$v_x=\sin\pi x,\,v_y=0$};
+\node[rotate=90] at (4.6,2){Fixed walls};
+\end{tikzpicture}

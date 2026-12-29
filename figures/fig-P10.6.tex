@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\scriptsize]
+\path[support] (0,0) rectangle (4.08,-.26);
+\fill[Light] (0,0) rectangle (4.08,2.7);
+\draw[mesh] (0,0) grid[xstep=.68,ystep=.45] (4.08,2.7);
+\draw[profile] (0,0) rectangle (4.08,2.7);
+\foreach \x in {2.04,2.72}\foreach \y in {1.35,1.8}\node[dot] at (\x,\y){};
+\foreach \i in {1,...,6}\node[above right,inner sep=1pt] at ({(\i-1)*.68},0){\i};
+\node[above left,inner sep=1pt] at (4.08,0){7};
+\node[above right,inner sep=1pt] at (0,.45){8};
+\node[above] at (2.04,2.74){$v_x=0,\,v_y=-1$};
+\node[below] at (2.04,-.33){$v_x=0,\,v_y=0$};
+\node[left,align=left] at (-.08,1.35){$v_x=0$\\$t_y=0$};
+\node[right,align=left] at (4.17,1.35){$t_x=0$\\$t_y=0$};
+\end{tikzpicture}
