@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\small]
+\path[support] (-.3,-.3)--(-.3,4.6)--(0,4.6)--(0,0)--(4.6,0)--(4.6,-.3)--cycle;
+\foreach \x/\id in {0/a,7.36/b}{
+ \begin{scope}[xshift=\x cm]
+ \draw[profile,fill=Light] (0,0) rectangle (4.6,4.6);
+ \draw[axis] (0,0)--(5.26,0) node[right]{$x$};
+ \draw[axis] (0,0)--(0,5.37) node[left]{$y$};
+ \node at (2.3,-1.79){(\id)};
+ \end{scope}}
+\draw[measure] (-.62,0)--(-.62,4.6) node[pos=.26,left]{1.0} (0,.4)--(4.6,.4) node[midway,fill=Light]{1.0};
+\draw[Guide] (-.78,0)--(-.34,0) (-.78,4.6)--(-.34,4.6)
+ (3.54,4.6)--(2.94,5.03) node[left]{$T=0$} (4.6,2.85)--(5.08,2.47) node[right]{$T=0$}
+ (-.24,1.87)--(-1.02,2.54) node[above left,align=center]{$-\dfrac{\partial T}{\partial x}=0$\\[3pt](insulated)}
+ (.46,-.23)--(.77,-.91) node[right]{$-\dfrac{\partial T}{\partial y}=0$ (insulated)};
+\begin{scope}[xshift=7.36cm]
+\draw[mesh,step=1.15] (0,0) grid (4.6,4.6);
+\foreach \i in {0,...,3}\foreach \j in {0,...,3}{
+ \draw[mesh] (1.15*\i,1.15*\j)--++(1.15,1.15);
+ \pgfmathtruncatemacro{\a}{8*\j+2*\i+1}
+ \pgfmathtruncatemacro{\b}{\a+1}
+ \node[FieldTeal,font=\scriptsize] at (1.15*\i+.79,1.15*\j+.36){\a};
+ \node[FieldTeal,font=\scriptsize] at (1.15*\i+.36,1.15*\j+.79){\b};}
+\foreach \i in {1,...,5}{\node[below] at (1.15*\i-1.15,0){\i};}
+\foreach \j/\l/\r in {1/6/10,2/11/15,3/16/20,4/21/25}{
+\node[left] at (0,1.15*\j){\l};\node[right] at (4.6,1.15*\j){\r};}
+\end{scope}
+\end{tikzpicture}

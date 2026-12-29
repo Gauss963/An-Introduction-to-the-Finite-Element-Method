@@ -1,0 +1,37 @@
+\begin{tikzpicture}[font=\small]
+\foreach \k/\tx/\ty in {1/0/5.75,2/7.31/5.75,3/0/0,4/7.31/0}{
+\begin{scope}[shift={(\tx,\ty)}]
+\coordinate (A) at (4.65,1.35);\coordinate (B) at (0,3.25);\coordinate (C) at (.72,0);
+\draw[profile,fill=Light] (A)--(B)--(C)--cycle;
+\draw[axis] (B)--($ (B)!9mm!180:(A) $) node[left]{$s$};
+\ifnum\k=2
+\foreach \j in {1,...,8}\draw[load] ($(A)!{\j/8}!(B)$)--++({.475*\j/8},{1.1625*\j/8});
+\draw[ForceRed] (A)--(.475,4.4125);
+\draw[Guide] (2,3.29)--(2.87,3.91) node[right]{$q_n(s)=q_0\dfrac{s}{h_{12}}$};
+\else
+\foreach \j in {0,...,8}\draw[load] ($(A)!{\j/8}!(B)$)--++(.475,1.1625);
+\draw[ForceRed] (5.125,2.5125)--(.475,4.4125) node[pos=.4,above right]{$q_n(s)=q_0$};
+\fi
+\node[joint,label={below right:1}] at (A){};
+\ifnum\k=3
+\node[joint,label={below left:3}] at (B){};
+\node[joint,label={below left:5}] at (C){};
+\node[joint,label={below:2}] at ($(A)!.5!(B)$){};
+\node[joint,label={left:4}] at ($(B)!.5!(C)$){};
+\node[joint,label={below:6}] at ($(C)!.5!(A)$){};
+\node at (1.39,2.18){$h_{13}$};
+\else
+\node[joint,label={below left:2}] at (B){};
+\node[joint,label={below left:3}] at (C){};
+\node at (1.96,2.02){$h_{12}$};
+\fi
+\ifnum\k=4
+\draw[axis] (A)--($(A)!1cm!180:(C)$) node[right]{$s$};
+\foreach \j in {1,...,7}\draw[load] ($(C)!{\j/7}!(A)$)--++({.389*\j/7},{-1.132*\j/7});
+\draw[ForceRed] (C)--(5.039,.218);
+\node at (2.18,.96){$h_{31}$};
+\draw[Guide] (4.52,.19) to[bend right] (5.02,-.5) node[below]{$q_n(s)=q_0\dfrac{s}{h_{31}}$};
+\node at (2.57,-.53){Case 4};
+\else\node at (3.75,.07){Case \k};\fi
+\end{scope}}
+\end{tikzpicture}

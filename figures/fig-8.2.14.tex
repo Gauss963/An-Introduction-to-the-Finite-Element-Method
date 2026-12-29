@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small]
+\draw[axis] (0,0)--(11,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,6.91) node[left]{$y$};
+\begin{scope}[shift={(2.57,1.42)},rotate=30]
+\coordinate (A) at (0,0);\coordinate (B) at (5.13,0);\coordinate (C) at (3.11,2.84);
+\draw[axis] (A)--(6.4,0) node[right]{$s$};
+\draw[axis] (A)--(0,3.71) node[left]{$t$};
+\draw[profile,fill=Light] (A)--(B)--(C)--cycle;
+\draw[Guide] (0,0)--(0,-.91) (5.13,0)--(5.13,-.91)
+ (C)--(3.91,2.84);
+\draw[measure] (0,-.57)--(5.13,-.57) node[pos=.69,below right]{$a$};
+\draw[measure] (3.57,0)--(3.57,2.84) node[midway,left]{$b$};
+\draw[measure] (0,2.35)--(3.11,2.35) node[pos=.37,above]{$c$};
+\draw[Guide] (1.05,0) to[bend right=26] (1,-1.16) node[right]{Side 1}
+ ($(B)!.55!(C)$) to[bend left=18] ++(.37,.63) node[right]{Side 2}
+ ($(A)!.84!(C)$) to[bend right=18] ++(-.74,1.24) node[above left]{Side 3};
+\end{scope}
+\foreach \p/\k/\pos in {A/1/left,B/2/above,C/3/above}{
+\node[joint,label={\pos:\k}] at (\p){};
+\draw (\p|-0,0)--++(0,-.16) (0,0|-\p)--++(-.16,0);}
+\end{tikzpicture}

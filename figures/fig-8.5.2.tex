@@ -1,0 +1,39 @@
+\begin{tikzpicture}[font=\small]
+\begin{scope}[shift={(4.14,5.45)}]
+\path[support] (-.29,-.29)--(-.29,4)--(0,4)--(0,0)--(6,0)--(6,-.29)--cycle;
+\draw[profile,fill=Light] (0,0) rectangle (6,4);
+\draw[axis] (0,0)--(6.8,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,4.57) node[left]{$y$};
+\node at (3,-.62){Insulated};\node[rotate=90] at (-.62,2){Insulated};
+\draw[measure] (0,.5)--(6,.5) node[midway,fill=Light]{$3a$};
+\draw[measure] (.58,0)--(.58,4) node[midway,fill=Light]{$2a$};
+\node[ForceRed,above] at (3,4){$T=T_0\cos\dfrac{\pi x}{6a}$};
+\node[ForceRed,right] at (6,2){$T=0$};
+\node at (-1.61,2){(a)};
+\end{scope}
+\foreach \k/\l in {0/b,1/c}{
+\begin{scope}[shift={({8.16*\k},0)}]
+\draw[profile,fill=Light] (0,0) rectangle (6,4);
+\draw[mesh,step=2] (0,0) grid (6,4);
+\foreach \x in {0,1,2}\foreach \y in {0,1}{
+\begin{scope}[shift={({2*\x},{2*\y})}]
+\ifnum\k=0
+ \draw[mesh] (0,0)--(2,2);
+ \foreach \d/\i/\j in {1/1.41/.59,2/.59/1.41}{
+ \pgfmathtruncatemacro{\n}{2*\x+6*\y+\d}
+ \node[member,minimum size=5.3mm] at (\i,\j){\n};}
+\else
+ \pgfmathtruncatemacro{\n}{\x+3*\y+1}
+ \node[member,minimum size=6.1mm] at (1,1){\n};
+\fi
+\end{scope}}
+\foreach \x in {0,...,3}\foreach \y/\p in {0/below,1/above left,2/above}{
+ \pgfmathtruncatemacro{\n}{\x+4*\y+1}
+ \fill (2*\x,2*\y) circle(1.5pt) node[\p]{\n};}
+\ifnum\k=0
+\foreach \n/\x/\y in {1/.48/.16,2/1.8/.18,3/1.84/1.52,1/1.52/1.84,2/.18/1.82,3/.16/.48}
+ \node[ForceRed,font=\scriptsize] at (\x,\y){\n};
+\else\node[ForceRed,above right,font=\scriptsize] at (0,0){1};\fi
+\node at (-.94,2){(\l)};
+\end{scope}}
+\end{tikzpicture}

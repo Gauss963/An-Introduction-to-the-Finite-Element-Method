@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small]
+\coordinate (a) at (0,0);\coordinate (b) at (4.61,2.66);\coordinate (c) at (1.41,4.33);
+\coordinate (d) at (8.96,.31);\coordinate (e) at (11.27,.98);\coordinate (f) at (11.93,4.28);\coordinate (g) at (7.45,4.03);
+\draw[profile,fill=Light] (a)--(b)--(c)--cycle (d)--(e)--(f)--(g)--cycle;
+\foreach \u/\v/\i/\j in {a/c/b/c,d/g/g/f}{
+ \coordinate (P) at ($(\u)!.55!(\v)$);
+ \coordinate (Q) at ($(\i)!.64!(\j)$);
+ \draw[ForceRed,dashed,thick] (P)--(Q) coordinate[pos=.60] (L\u);
+ \draw[Guide] (P)--($(P)!8mm!90:(\v)$) (\u)--($(\u)!8mm!90:(\v)$);
+ \draw[measure] ($(\u)!5mm!90:(\v)$)--($(P)!5mm!90:(\v)$) node[midway,left]{$s_0$};
+}
+\draw[Guide] (La) to[bend left=35] (3.61,4.27) node[right,align=left]{Isoline\\$u=u_0$}
+ (Ld)--(9.98,5.06) node[right,align=left]{Isoline\\$u=u_0$};
+\foreach \pt/\n/\p in {a/1/below,b/2/right,c/3/above,d/1/below,e/2/below,f/3/right,g/4/left}
+ \fill (\pt) circle (1.6pt) node[\p]{\n};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small]
+\foreach \p/\x/\y/\step in {a/0/5.13/4,b/7/5.13/2,c/0/0/0,d/7/0/1}{
+ \begin{scope}[shift={(\x,\y)}]
+ \draw[profile,fill=Light] (0,0) rectangle (4,4);
+ \foreach \i in {1,...,7}{
+ \ifnum\step=0
+  \pgfmathtruncatemacro{\showline}{\i<5 || \i==6}
+ \else
+  \pgfmathtruncatemacro{\showline}{mod(\i,\step)==0}
+ \fi
+ \ifnum\showline=1 \draw[mesh] (.5*\i,0)--(.5*\i,4) (0,.5*\i)--(4,.5*\i);\fi}
+ \node at (2,-.49){(\p)};
+ \end{scope}}
+\end{tikzpicture}

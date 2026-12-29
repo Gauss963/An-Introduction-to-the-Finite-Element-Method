@@ -1,0 +1,50 @@
+\begin{tikzpicture}[scale=.886,font=\footnotesize]
+\foreach \y/\p in {0/0,7.2/1}{
+\begin{scope}[shift={(0,\y)}]
+\draw[profile] (-1.97,-1.97) rectangle (1.97,1.97);
+\ifnum\p=1
+ \draw[FieldTeal,fill=FieldTeal!18] (0,0) rectangle (1.97,1.97);
+ \node at (-3.1,1.91){(a)};
+\else
+ \draw[FieldTeal,fill=FieldTeal!18] (0,0)--(1.97,0)--(1.97,1.97)--cycle;
+ \draw[mesh] (-1.97,-1.97)--(1.97,1.97) (-1.97,1.97)--(1.97,-1.97);
+\fi
+\draw[axis] (0,0)--(2.85,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,2.85) node[above]{$y$};
+\draw[measure] (-2.42,-1.97)--(-2.42,1.97) node[midway,left]{$2A$};
+\draw[measure] (-1.97,-2.38)--(1.97,-2.38) node[midway,below]{$2A$};
+\node (z) at (2.57,2.93){$u=0$};
+\node (zz) at (-3.06,-2.78){$u=0$};
+\draw[Guide] (z.west) to[bend right] (.76,1.97) (z.south) to[bend left] (1.97,.47)
+ (zz.north) to[bend left] (-1.97,-.38) (zz.east) to[bend right] (-.65,-1.97);
+\begin{scope}[shift={(7.69,-1.85)}]
+\ifnum\p=1
+ \draw[profile,fill=FieldTeal!18] (0,0) rectangle (3.87,3.87);
+ \draw[measure] (-.45,0)--(-.45,3.87) node[pos=.72,left]{$A$};
+ \draw[Guide] (0,2.1)--(-1.61,1.06) node[left]{$\dfrac{\partial u}{\partial n}=-\dfrac{\partial u}{\partial x}=0$};
+ \node at (-1.63,3.97){(b)};
+ \draw[Guide] (2.7,3.87) to[bend left] (3.4,4.68) node[right]{$u=0$}
+ (4.19,4.58) to[bend left=29] (3.87,2.56);
+ \draw[Guide] (-1,-1.04) to[bend left=40] (0,.78);
+\else
+ \draw[guide] (0,3.87)--(3.87,3.87);
+ \draw[profile,fill=FieldTeal!18] (0,0)--(3.87,0)--(3.87,3.87)--cycle;
+ \draw[measure] (4.34,0)--(4.34,3.87) node[pos=.37,right]{$A$};
+ \draw[Guide] (3.87,2.17)--(4.63,2.56) node[right]{$u=0$}
+ (2.08,2.08)--(-.38,1.03) node[left]{$\dfrac{\partial u}{\partial n}=\dfrac{1}{\sqrt{2}}\left(\dfrac{\partial u}{\partial y}-\dfrac{\partial u}{\partial x}\right)=0$};
+ \draw[Guide] (-.92,-1.2) to[bend left=37] (.97,.97);
+ \node at (-2.38,4.62){(c)};
+\fi
+\draw[axis] (0,0)--(5,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,4.66) node[left]{$y$};
+\draw[measure] (0,-.42)--(3.87,-.42) node[midway,fill=white,inner sep=1pt]{$A$};
+\draw[Guide] (1,0) to[bend right=31] (-.74,-1.35) node[left,align=left]{Lines of\\symmetry}
+ (2.74,0)--(2,-.94) node[below]{$\dfrac{\partial u}{\partial n}=-\dfrac{\partial u}{\partial y}=0$};
+\end{scope}
+\ifnum\p=1
+\draw[load,thick] (.95,.91) .. controls (1.94,1.74) and (6.78,1.9) .. (8.37,1.08);
+\else
+\draw[load,thick] (1.48,.79) .. controls (2.97,2.21) and (8.79,2.83) .. (10.46,.69);
+\fi
+\end{scope}}
+\end{tikzpicture}
