@@ -94,3 +94,118 @@ The exact values of $u$ at $x = \frac{1}{2}$ and $1$ are 0.6389 and 0.5677, resp
 
 For the collocation model, we choose $x_1 = \frac{1}{3}h_e$ and $x_2 = \frac{2}{3}h_e$, and obtain
 \[[K^e] = \frac{1}{h_e} \begin{bmatrix} -1 & 1 \\ -1 & 1 \end{bmatrix} + \frac{2}{3} \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}, \quad \{f^e\} = \begin{Bmatrix} 1 \\ 1 \end{Bmatrix}\tag{14.2.15}\]
+% Source PDF 721
+\origpage{715}%
+\begin{table}[htbp]
+\centering\tabcap{14.2.1}{Comparison of the numerical solution of (14.2.1) with the exact solution (Example~14.2.1).}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{cccccc}
+\toprule
+Nodal values & Bubnov--Galerkin & Collocation & Subdomain & Least-squares & Exact \\
+\midrule
+$u(0.5)$ & 0.6786 & 0.6786 & 0.6053 & 0.6793 & 0.6839 \\
+$u(1.0)$ & 0.5714 & 0.5714 & 0.4737 & 0.5094 & 0.5677 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Clearly, the element equations obtained using the collocation points $x_1 = \frac{1}{3}h_e$ and $x_2 = \frac{2}{3}h_e$ are the same as those obtained in the Bubnov--Galerkin method (actually a multiple of $\frac{1}{3}h_e$). Hence, we obtain the same solution as in the Bubnov--Galerkin method.
+
+In the case of the subdomain model, we use $\Omega_1^e = (0, \frac{1}{2}h_e)$ and $\Omega_2^e = (\frac{1}{2}h_e, h_e)$. For this choice, we obtain
+\[[K^e] = \frac{1}{2} \begin{bmatrix} -1 & 1 \\ -1 & 1 \end{bmatrix} + \frac{h_e}{4} \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}, \quad \{f^e\} = \frac{3h_e}{8} \begin{Bmatrix} 1 \\ 1 \end{Bmatrix}\tag{14.2.16}\]
+The assembled equations become
+\[\frac{1}{8} \begin{bmatrix} -1 & 5 & 0 \\ -3 & 6 & 5 \\ 0 & -3 & 7 \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \end{Bmatrix} = \frac{3}{16} \begin{Bmatrix} 1 \\ 2 \\ 1 \end{Bmatrix}\tag{14.2.17}\]
+The solution, from the last two equations, is $U_2 = 0.6053$ and $U_3 = 0.4737$.
+
+Last, we consider the least-squares model. We have
+\[[K^e] = \frac{1}{h_e} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} + \frac{4h_e}{6} \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix} + \begin{bmatrix} -2 & 0 \\ 0 & 2 \end{bmatrix}\tag{14.2.18a}\]
+\[\{f^e\} = \begin{Bmatrix} -1 \\ 1 \end{Bmatrix} + h_e \begin{Bmatrix} 1 \\ 1 \end{Bmatrix}\tag{14.2.18b}\]
+The assembled equations are
+\[\frac{1}{3} \begin{bmatrix} -2.5 & -0.5 & 0.0 \\ -0.5 & 7.0 & -0.5 \\ 0.0 & -0.5 & 9.5 \end{bmatrix} \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \end{Bmatrix} = \begin{Bmatrix} -0.5 \\ 1.0 \\ 1.5 \end{Bmatrix}\tag{14.2.19}\]
+The solution of these equations is
+\[U_2 = 0.6793, \quad U_3 = 0.5094\]
+Table~14.2.1 gives a summary of the solutions obtained using various models. Since the exact solution is exponential or hyperbolic, it is obvious that the meshes and degree of interpolation used are very crude. The accuracy of the finite element solutions can be improved by higher degree polynomials.
+
+\topic{Second-Order Equations in One Dimension}
+Use of weighted residual finite element models in the solution of second- and higher-order equations is more involved. There are two possible ways to construct the weighted residual forms of higher-order equations: (1) Use the higher-order equations but use $C^k$-continuous functions, where $k \geq m$, $m$ being the order of the highest derivative in the differential
+% Source PDF 722
+\origpage{716}%
+equation; and (2) rewrite the higher-order equations as a set of first-order equations and use $C^0$-continuous functions. The latter requires a consistent set of approximations for the new variables introduced in rewriting the higher-order equations as a first-order set. Here we consider the first method and leave the second as an exercise to the reader (see Problem 14.1).
+
+Consider the model second-order equation
+\[-\frac{\dd}{\dd x} \left( a \frac{\dd u}{\dd x} \right) = f\tag{14.2.20}\]
+For the weak formulation of this equation, the approximation functions $\psi_i^e$ must be such that $u$ is continuous across interelement boundaries. The weak form includes the natural boundary conditions associated with the equation, and therefore interpolation of only $u$ (but not its derivatives) is required.
+
+In the weighted residual formulation of Eq. (14.2.20), we use the weighted integral form of the differential equation without weakening the differentiability on $u$. Therefore, the continuity conditions on the interpolation functions used in the weighted residual methods are dictated by the order of the differential equation. For example, the second-order differential equation (14.2.20) requires the approximation functions to be twice-differentiable with respect to $x$. In addition, the approximate solution must satisfy the end conditions on the primary and secondary variables (identified with the help of the weak formulation) of the problem. This amounts to, for second-order equations, using approximation functions that make the primary and secondary variables continuous between elements (i.e., interelement nodes). For the second-order equations under consideration, the natural boundary condition involves specifying the secondary variable $a(\dd u/\dd x)$ at the element boundaries. Therefore, the interpolation functions must be selected such that $u$ and $a(\dd u/\dd x)$ are continuous across an interface between elements. This in turn, implies that, if $a$ is continuous, $\dd u/\dd x$ is continuous throughout the domain $\Omega = (0, L)$. Hence, a $C^1$ approximation (i.e., Hermite interpolation) of $u$ is required.
+
+Because $u$ and $\dd u/\dd x$ are required to be continuous across an interface between elements, and a typical element (in one dimension) has two such interfaces, the polynomial approximation of $u$ must involve four parameters, i.e., it must be a cubic polynomial. Thus, the finite element is a line element with two nodes and two degrees of freedom, $u$ and $\dd u/\dd x$, at each node. The element is different from the Lagrange cubic element, which has four nodes with one degree of freedom per node. The Lagrange interpolation functions (of any order) do not satisfy the continuity of $\dd u/\dd x$ across element interfaces and therefore do not belong to $C^1(0, L)$. The two-node element with continuous $u$ and $\dd u/\dd x$ at element interfaces is the Hermite cubic element developed in Section~5.2 for the Euler--Bernoulli beam element. We have
+\[u_h^e(x) = \sum_{j=1}^4 u_j^e \phi_j^e(x)\tag{14.2.21}\]
+where $u_1^e$ and $u_3^e$ are the nodal values of $u_h^e$, $u_2^e$ and $u_4^e$ are the nodal values of $\dd u_h^e/\dd x$ at the two nodes, and $\phi_j^e$ are the Hermite cubic interpolation functions in (5.2.12). We consider various weighted residual finite element models of (14.2.20).
+
+The weighted residual form of (14.2.20) over an element $\Omega_e = (x_a, x_b)$ is
+\[0 = \int_{x_a}^{x_b} w R_e \dd x, \quad R_e = \left[ -\frac{\dd}{\dd x} \left( a \frac{\dd u_h^e}{\dd x} \right) - f \right]\tag{14.2.22}\]
+% Source PDF 723
+\origpage{717}%
+Substituting $\psi_i^e$ for the weight function $w$ and (14.2.21) for $u$, we obtain
+\[0 = \sum_{j=1}^4 K_{ij}^e u_j^e - f_i^e, \quad \text{or} \quad [K^e]\{u^e\} = \{f^e\}\tag{14.2.23a}\]
+where
+\[K_{ij}^e = \int_{x_a}^{x_b} \left[ -\psi_i^e \frac{\dd}{\dd x} \left( a \frac{\dd \phi_j^e}{\dd x} \right) \right] \dd x, \quad f_i^e = \int_{x_a}^{x_b} \psi_i^e f \dd x\tag{14.2.23b}\]
+Equation (14.2.23a) is the Petrov--Galerkin model of (14.2.20) when $\phi_i^e \neq \psi_i^e$.
+
+For different choices of $\psi_i^e$ in (14.2.23b), we obtain different finite element models. These are presented below.
+
+\emph{The Bubnov--Galerkin Model.} For $\psi_i^e = \phi_i^e$, (14.2.23b) becomes
+\[K_{ij}^e = \int_{x_a}^{x_b} \left[ -\phi_i^e \frac{\dd}{\dd x} \left( a \frac{\dd \phi_j^e}{\dd x} \right) \right] \dd x, \quad f_i^e = \int_{x_a}^{x_b} \phi_i^e f \dd x\tag{14.2.24}\]
+\emph{Least-Squares Model.} For $\psi_i^e = A(\phi_i^e) \equiv -(\dd /\dd x)(a\dd\phi_i^e/\dd x)$, we have
+\[K_{ij}^e = \int_{x_a}^{x_b} \frac{\dd}{\dd x} \left( a \frac{\dd \phi_i^e}{\dd x} \right) \frac{\dd}{\dd x} \left( a \frac{\dd \phi_j^e}{\dd x} \right) \dd x, \quad f_i^e = - \int_{x_a}^{x_b} \frac{\dd}{\dd x} \left( a \frac{\dd \phi_i^e}{\dd x} \right) f \dd x\tag{14.2.25}\]
+\emph{Collocation Model.} For $\psi_i^e = \delta(x - x_i)$, (14.2.23b) takes the form
+\[K_{ij}^e = - \left\{ \frac{\dd}{\dd x} \left[ a(x) \frac{\dd \phi_j^e}{\dd x}(x) \right] \right\}_{x=x_i}, \quad f_i^e = f(x_i)\tag{14.2.26}\]
+where $x_i$ are the collocation points.
+
+While the Bubnov--Galerkin and least-squares models have the same form as the Ritz model, i.e., they are defined by integral expressions, the collocation model does not. In the latter, we simply evaluate the coefficient matrices and column vector at the collocation points, instead of evaluating the integral expressions. The number of collocation points should be equal to the number of unknowns after imposition of the boundary conditions of the problem. For second-order equations, we have two boundary conditions and $2(N+1)$ nodal degrees of freedom for an $N$-element model. Hence, a total of $2N$ collocation points, two per element, are needed. Also, note that the coefficient matrix in (14.2.26) is of order $2 \times 4$ ($i = 1, 2$), and there is no overlap of element matrices because there is no summation of equations over the number of elements. However, the continuity conditions on nodal variables are imposed in all the other models.
+
+\examplehead{14.2.2}{}
+Consider the boundary value problem
+\[-\frac{\dd}{\dd x} \left[ (1+x) \frac{\dd u}{\dd x} \right] = 0 \quad \text{for } 0 < x < 1\tag{14.2.27a}\]
+\[u(0) = 0, \quad \left[ (1+x) \frac{\dd u}{\dd x} \right]_{x=1} = 1\tag{14.2.27b}\]
+% Source PDF 724
+\origpage{718}%
+The exact solution of this problem is
+\[u = \ln(1 + x)\tag{14.2.28}\]
+We wish to solve the problem using various weighted residual finite element models.
+
+Consider a two-element discretization of the problem. There are three nodes and six degrees of freedom. The known degrees of freedom for the weighted residual models are
+\[U_1 = 0, \quad U_6 = 0.5\tag{14.2.29}\]
+whereas, in the four-element Ritz model (i.e., the weak-form finite element model) with linear elements, they are
+\[U_1 = 0, \quad Q_3 = 1.0\tag{14.2.30}\]
+For the collocation model, the two-point Gauss--Legendre quadrature points are used as the collocation points. The two- and four-element finite element solutions obtained from three weighted residual finite element models, all using the Hermite cubic polynomials, are compared with the exact solution and the solution of the weak-form finite element model in Table~14.2.2. All the models give accurate results.
+
+\begin{table}[htbp]
+\centering\tabcap{14.2.2}{Comparison of weighted residual finite element solutions\textsuperscript{1} with the exact solution of the problem in (14.2.27a) and (14.2.27b).}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{clccccc}
+\toprule
+$x$ & & Exact & Collocation & Bubnov--Galerkin & Least-squares & Ritz \\
+\midrule
+0.00 & $u$ & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 \\
+& $u'$ & 1.00000 & 0.99390 & 0.99604 & 0.99902 & 0.99612 \\
+& $u'$ & 1.00000 & 0.99967 & 0.99930 & 0.99993 & 0.99930 \\
+\addlinespace[3pt] 0.25 & $u$ & 0.22314 & --- & --- & --- & --- \\
+& $u$ & 0.22314 & 0.22326 & 0.22313 & 0.22315 & 0.22313 \\
+& $u'$ & 0.80000 & --- & --- & --- & --- \\
+& $u'$ & 0.80000 & 0.80028 & 0.80004 & 0.79997 & 0.80004 \\
+\addlinespace[3pt] 0.50 & $u$ & 0.40547 & 0.40487 & 0.40537 & 0.40554 & 0.40538 \\
+& $u$ & 0.40547 & 0.40562 & 0.40546 & 0.40547 & 0.40546 \\
+& $u'$ & 0.66667 & 0.66299 & 0.66707 & 0.66645 & 0.66728 \\
+& $u'$ & 0.66667 & 0.66646 & 0.66673 & 0.66665 & 0.66674 \\
+\addlinespace[3pt] 0.75 & $u$ & 0.55962 & --- & --- & --- & --- \\
+& $u$ & 0.55962 & 0.55975 & 0.55961 & 0.55962 & 0.55961 \\
+& $u'$ & 0.57143 & --- & --- & --- & --- \\
+& $u'$ & 0.57143 & 0.57123 & 0.57146 & 0.57142 & 0.57148 \\
+\addlinespace[3pt] 1.00 & $u$ & 0.69315 & 0.69202 & 0.69309 & 0.69324 & 0.69315 \\
+& $u$ & 0.69315 & 0.69325 & 0.69314 & 0.69315 & 0.69315 \\
+& $u'$ & 0.50000 & 0.50000 & 0.50000 & 0.50000 & 0.50102 \\
+& $u'$ & 0.50000 & 0.50000 & 0.50000 & 0.50000 & 0.50010 \\
+\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{.95\linewidth}\footnotesize \textsuperscript{1}The first and third rows for each value of $x$ corresponds to two elements and the second and fourth rows to four elements.\end{minipage}
+\end{table}
