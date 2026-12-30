@@ -105,7 +105,135 @@ def cards(a,b):
 for i,(a,b) in enumerate([(342,425),(428,496),(499,580),(583,652),(655,697)],683):
  block(a,b,cards(a,b))
  pages[i]='\\par\\clearpage\n'+pages[i]
+from bs4 import BeautifulSoup
+def redo(n):return BeautifulSoup((root/'ocr2'/f'{n}.html').read_text(),'html.parser')
+def par(n,j):return redo(n).find_all('p')[j].decode_contents().replace('<b>',r'\textbf{').replace('</b>','}').replace('–','--')
+def fields(code):
+ return r'''\par\smallskip\noindent{\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+'''+code.replace('\n',' \\\\\n')+r'''
+\end{tabularx}}\par\smallskip\noindent '''
+line(706,fields(r'''NX & Number of elements in the $x$ direction
+NY & Number of elements in the $y$ direction
+$(X_0,Y_0)$ & Global coordinates of global node 1, which is located at the lower left corner of the domain (see Fig.~13.4.1)
+DX(I) & The array of element lengths along the $x$ direction
+DY(I) & The array of element lengths along the $y$ direction''')+par(6880,1)+'\n\n'+par(6881,0)+'\n'+fields('''NEM & Number of total elements in the mesh
+NNM & Number of total nodes in the mesh
+NRECL & Number of line-segment records''')+r'''For each line segment, read the following variables:
+'''+fields('''NOD1 & First node number on the line segment
+NODL & Last node number on the line segment
+NODINC & Increment between two consecutive nodes on the line
+(X1, Y1) & Global coordinates of the first node, NOD1 on the line
+(XN, YN) & Global coordinates of the last node, NODL on the line
+RATIO & Ratio of the first element length to the last element length''')+'Similar information on the elements is read as follows:\n'+fields('NRECEL & Number of rows of elements')+par(6882,0)+'\n'+fields('''NEL1 & First element number in the row
+NELL & Last element number in the row
+NODINC & Increment between respective nodes of consecutive elements in the row
+NPE & Number of nodes per element
+NODE(I) (I = 1, NPE) & Nodal connectivity for element NEL1''')+par(6882,1))
+for i in [688,689,690,691]:pages[i]='\\clearpage\n'+pages[i].replace('subcoutine','subroutine')
+def title(n):return row(n).split('} ',1)[1]
+def listing(a,b,sp=44):
+ rows=[]
+ for n in range(a,b+1):
+  if not row(n):continue
+  if not '&' in row(n):
+   rows.append('\n'+row(n).replace('~',' ')+'\n');continue
+  fields=[t.strip() for t in row(n).split('&')]
+  comment=fields.pop()
+  fields=[x for x in fields if x]
+  if len(fields)==8 and '.' in fields[3]:
+   text=' %2s  %2s  %s  %s  %s  %-7s  %-7s  %s'%tuple(fields)
+  else:text=' '.join(x.rjust(3) for x in fields)
+  rows.append((text.ljust(sp)+comment).rstrip())
+ return '\n'.join(rows)
+block(715,776,box('4.1',title(715),listing(717,775),step=11.4))
+block(778,803,box('4.2',title(778),listing(780,802),step=11.4))
+code='''  8                                             NRECEL
+  1   7  2  2  6     1  3 21  2 12 11
+  2   8  2  2  6     1 21 19 11 20 10
+  9  15  2  2  6    19 21 39 20 30 29
+ 10  16  2  2  6    19 39 37 29 38 28           NEL1,NELL,IELINC,NODINC,
+ 17  23  2  2  6    37 39 55 38 47 46           NPE,NOD(I,J)
+ 18  24  2  2  6    39 57 55 48 56 47
+ 25  31  2  2  6    55 57 73 56 65 64
+ 26  32  2  2  6    57 75 73 66 74 65
+
+(d) Mesh of quadratic (nine-node) quadrilaterals [see Fig. 13.4.2(d)]:
+
+'''+listing(782,802,48).replace(' 32  81',' 16  81')+'''
+
+  4                                             NRECEL
+  1   4  1  2  9     1  3 21 19  2 12 20 10 11
+  5   8  1  2  9    19 21 39 37 20 30 38 28 29  NEL1,NELL,IELINC,NODINC,
+  9  12  1  2  9    37 39 57 55 38 48 56 46 47  NPE,NOD(I,J)
+ 13  16  1  2  9    55 57 75 73 56 66 74 64 65'''
+block(806,809,box('4.2',r'\emph{Continued}',code,cont=True)+r'''
+\subsection{Applications (Illustrative Examples)}
+In this section, the input data to \textbf{FEM2D} for several example problems are discussed. The example problems are selected from those discussed in Chapters~8--12. For a description of the variables used in the input data, see Table~13.4.1.
+
+\examplehead{13.4.1}{(Poisson's Equation)}
+We consider the Poisson equation
+\[-\nabla^2 u=1\ \text{ in }\Omega,\qquad u=0\ \text{ on }\Gamma\]
+where $\Omega$ is a square of two units and $\Gamma$ denotes the boundary of $\Omega$. Due to the biaxial symmetry, we can use a quadrant of the domain to solve the problem using the finite element method. We represent the computational domain by two different meshes: (1) mesh of linear triangles [Fig.~13.4.3(a)], and (2) mesh of linear rectangles [Fig.~13.4.3(b)].''')
+edit(693,('ISPV}(1, 1)','ISPV}(I, J)'),('VSPV}(1)','VSPV}(I)'),('$a_i$ and $a_j$','$a_x$ and $a_y$'))
+line(821,lambda t:re.sub(r'\bA[012][0XY]',lambda m:r'\text{'+m[0]+'}',t).replace('FO','F0').replace(' &',' ').replace(' &=',' =').replace(' =',' =').replace(r'\begin{aligned}',r'\begin{gathered}').replace(r'\end{aligned}',r'\end{gathered}'))
+code=''
+for start,mesh in [(831,'triangles'),(863,'rectangles')]:
+ code+=f'Example 13.4.1: Solution of the Poisson equation (mesh of {mesh})\n'
+ for n in range(start,start+14):
+  t=row(n)
+  if n in (838,870):t='0.0   0.0   0.0   0.0   0.0'
+  code+='  '+t.ljust(42)+row(n+15)+'\n'
+ code+='\n'
+block(827,891,box('4.3',title(827),code))
+def coeff(a,b):
+ return '\n'.join('      '+row(n).replace('.....','.'*24) for n in range(a,b+1))
+block(893,909,box('4.4',title(893),'''Example 13.4.1: Solution of the Poisson equation on a square domain
+
+           OUTPUT  from  program  FEM2DV2.5  by J. N. REDDY
+
+               ANALYSIS  OF  A  POISSON/LAPLACE  EQUATION
+
+  COEFFICIENTS OF THE DIFFERENTIAL EQUATION
+
+'''+coeff(903,909)))
+def outdata(a,b,fmt):
+ return '\n'.join(fmt%tuple(x.strip() for x in row(n).split('&')) for n in range(a,b+1,2))
+def variables(a,b):
+ return '\n'.join('    '+row(n).rsplit('=',1)[0].rstrip('. ').ljust(44,'.')+'= '+row(n).rsplit('=',1)[1].strip() for n in range(a,b+1))
+def cont(k,t,**kw):return box('4.'+str(k),r'\emph{Continued}',t,cont=True,**kw)
+block(912,966,cont(4,'''  CONTINUOUS SOURCE COEFFICIENTS:
+
+'''+coeff(916,918)+'''
+
+    ******* A STEADY-STATE PROBLEM is analyzed *******
+    *** A mesh of   TRIANGLES   is chosen by user ***
+
+  FINITE ELEMENT MESH INFORMATION:
+
+'''+variables(925,932)+'\n\n'+variables(933,933)+'''
+
+  Node    x-coord.    y-coord.     Speci. primary & secondary variables
+                                        (0, unspecified; >0, specified)
+                                         Primary DOF    Secondary DOF
+  -------------------------------------------------------------------
+'''+outdata(940,956,'    %s   %s  %s               %s               %s')+'''
+
+  NUMERICAL INTEGRATION DATA:
+
+'''+variables(961,966),step=14))
+block(969,1011,cont(4,'''    SOLUTION:
+
+    Node    x-coord.     y-coord.      Primary DOF
+    ----------------------------------------------
+'''+outdata(974,990,'      %s    %s  %s    %s')+'\n\n'+row(993)+'''
+
+ x-coord.    y-coord.  -a11(du/dx) -a22(du/dy) Flux Mgntd Orientation
+ --------------------------------------------------------------------
+'''+outdata(996,1010,'%s  %s  %s  %s  %s  %8s')))
+edit(696,('k_y = k_x','k_x = k_y'),('12.5 \\text{ W/(m}^2','12.5 \\text{ W/(m}'))
+block(1019,1027,r'\begin{center}\small'+ '\n'+r'\\[4pt] '.join('{}'+row(n).replace('BETA(D)','BETA(I)')for n in range(1019,1028,2))+'\n'+r'\end{center}')
 for i in list(pages):
- if i>687:del pages[i]
+ if i>696:del pages[i]
 from finalize import finish
 finish()
