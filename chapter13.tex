@@ -1,0 +1,555 @@
+% Source PDF 673
+\chapter{Computer Implementation of Two-Dimensional Problems}
+\origpage{667}%
+\section{Introduction}
+
+In Chapter~7, we discussed some basic ideas concerning the development of a typical finite element program, and the use of \textbf{FEM1D} in the solution of one-dimensional problems was illustrated via many example problems. Specific details of various logical units of a finite element program for one-dimensional problems were given. Most of the ideas presented there are also valid for two-dimensional problems. The imposition of the boundary conditions and the solution of the equations remain the same as in one-dimensional problems. Here we focus attention on the computer implementation of two-dimensional elements. The use of a model program \textbf{FEM2D} is discussed. The program \textbf{FEM2D} contains linear and quadratic triangular and rectangular elements, and it can be used for the solution of heat conduction and convection problems, laminar flows of viscous incompressible fluids using the penalty function formulation, plane elasticity problems, and plate-bending problems using classical and shear deformation theories. A flow chart of \textbf{FEM2D} is given in Fig.~13.1.1.
+
+In two dimensions, the element calculations are more involved than in one dimension, owing to the following considerations:
+\begin{enumerate}
+\item Various geometric shapes of elements
+\item Single as well as multivariable problems
+\item Integrations performed over areas as opposed to along lines (for one-dimensional elements)
+\item Mixed-order integrations used in certain formulations (shear-deformable plates and penalty function formulations of viscous incompressible fluids)
+\end{enumerate}
+
+A brief description of the function of each subroutine from program \textbf{FEM2D} is given below.
+
+\par\smallskip\noindent\textbf{BOUNDARY:} Subroutine to impose specified (essential, natural, and mixed) boundary conditions on the primary and secondary variables.
+% Source PDF 674
+\origpage{668}%
+\bookfig{13.1.1}{Flow chart of the computer program \textbf{FEM2D}.}
+% Source PDF 675
+\origpage{669}%
+\par\smallskip\noindent\textbf{CONCTVTY:} Subroutine called from the mesh generator \textbf{MESH2DG}.
+
+\par\smallskip\noindent\textbf{DATAECHO:} Subroutine to echo the input data to the program (to facilitate the user to check the input data).
+
+\par\smallskip\noindent\textbf{EGNBNDRY:} Subroutine to impose specified homogeneous (essential and mixed) boundary conditions on the primary variables when an eigenvalue problem is solved.
+
+\par\smallskip\noindent\textbf{EGNSOLVR:} Subroutine to determine eigenvalues and eigenvectors.
+
+\par\smallskip\noindent\textbf{ELKMFRCT:} Subroutine to compute the element matrices $[K]$, $[M]$, and $\{F\}$ for various field problems when rectangular elements are used.
+
+\par\smallskip\noindent\textbf{ELKMFTRI:} Subroutine to compute the element matrices $[K]$, $[M]$, and $\{F\}$ for various field problems when triangular elements are used.
+
+\par\smallskip\noindent\textbf{EQNSOLVR:} Subroutine to solve a banded, symmetric system of algebraic equations using the Gauss elimination method.
+
+\par\smallskip\noindent\textbf{INVERSE:} Subroutine to invert a $3 \times 3$ matrix explicitly.
+
+\par\smallskip\noindent\textbf{JACOBI:} Subroutine called inside \textbf{EGNSOLVR}.
+
+\par\smallskip\noindent\textbf{MESH2DG:} Subroutine to generate mesh for nonrectangular domains.
+
+\par\smallskip\noindent\textbf{MESH2DR:} Subroutine to generate mesh for rectangular domains only.
+
+\par\smallskip\noindent\textbf{POSTPROC:} Subroutine to postcompute the solution, gradient of solution, and stresses for various field problems.
+
+\par\smallskip\noindent\textbf{QUADRTRI:} Subroutine to generate the quadrature points and weights for triangular elements.
+
+\par\smallskip\noindent\textbf{SHAPERCT:} Subroutine to compute the shape (interpolation) functions for linear and quadratic (eight- and nine-node) rectangular elements.
+
+\par\smallskip\noindent\textbf{SHAPETRI:} Subroutine to compute the shape (interpolation) functions for linear and quadratic triangular elements.
+
+\par\smallskip\noindent\textbf{TEMPORAL:} Subroutine to compute the equivalent coefficient matrices and column vectors for parabolic and hyperbolic equations when time-dependent analysis is carried (matrices of fully discretized system).
+
+\section{Preprocessor}
+
+In the preprocessor unit, the program \textbf{MESH2DR} is used to generate triangular- and rectangular-element meshes of rectangular domains. The subroutine requires minimal input but is not general enough to generate finite element meshes of arbitrary domains. The subroutine \textbf{MESH2DG} is more general and can be used to generate meshes for nonrectangular domains. Of course, we can use any other mesh generation program in place of \textbf{MESH2DR} or \textbf{MESH2DG}. The subroutines \textbf{MESH2DR} and \textbf{MESH2DG} generate the connectivity matrix (array NOD) and the global coordinates of the nodes (array GLXY). When the mesh generators cannot be used, the mesh information should be read in.
+
+\section{Element Computations (Processor)}
+
+The two-dimensional problems of interest in this book require the evaluation of element matrices that involve products of interpolation functions and their derivatives with respect
+% Source PDF 676
+\origpage{670}%
+to the global coordinates. Since the integrals are evaluated numerically, the integrands must be evaluated at the quadrature points and summed over the number of integration points. Thus, evaluation of the interpolation functions and their derivatives must be carried out inside the do-loops.
+
+Element calculations for linear and quadratic triangular (\textbf{ELKMFTRI}) and quadrilateral (\textbf{ELKMFRCT}) elements can be carried out according to the concepts presented in Chapters 8 and 9. The principal steps involved are as follows.
+\begin{enumerate}
+\item Development of a subroutine for the evaluation of the interpolation functions and their derivatives with respect to the global coordinates [see Eqs. (9.3.7)--(9.3.11)].
+
+\item Numerical integration of the coefficients of the element matrices using numerical quadrature formulas [see Eqs. (9.3.21) and (9.3.34)].
+
+\item Setting up of the element matrices required for the class of problems being solved (e.g., static, transient, and eigenvalue problems).
+\end{enumerate}
+
+We begin with the notation used for shape functions and their derivatives with respect to the natural (local) coordinates $(\xi, \eta)$ and global coordinates $(x, y)$ for rectangular elements. The variable names adopted are very transparent, and thus it is easy to see how the theoretical developments are translated into Fortran statements. We use the following notation:
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\texttt{XI(I)} & Natural coordinate $\xi_I$ of element node I \\
+\texttt{ETA(I)} & Natural coordinate $\eta_I$ of element node I \\
+\texttt{ELXY(I, 1)} & Global coordinate $x$ of element node I \\
+\texttt{ELXY(I, 2)} & Global coordinate $y$ of element node I \\
+\texttt{GLXY(I, 1)} & Global coordinate $x$ of the $I$th node of the mesh \\
+\texttt{GLXY(I, 2)} & Global coordinate $y$ of the $I$th node of the mesh \\
+\texttt{SF(I)} & Interpolation function $\psi_I$ of the $I$th node of an element \\
+\texttt{DSF(1, I)} & Derivative of \texttt{SF(I)} with respect to $\xi$: \texttt{DSF(1, I)} $= \partial \psi_I / \partial \xi$ \\
+\texttt{DSF(2, I)} & Derivative of \texttt{SF(I)} with respect to $\eta$: \texttt{DSF(2, I)} $= \partial \psi_I / \partial \eta$ \\
+\texttt{GDSF(1, I)} & Derivative of \texttt{SF(I)} with respect to $x$: \texttt{GDSF(1, I)} $= \partial \psi_I / \partial x$ \\
+\texttt{GDSF(2, I)} & Derivative of \texttt{SF(I)} with respect to $y$: \texttt{GDSF(2, I)} $= \partial \psi_I / \partial y$ \\
+\texttt{DET} & Determinant $J$ of the Jacobian matrix [$J$] \\
+\texttt{CONST} & Product of Jacobian $J$ with the weights corresponding to the Gauss integration point $(\xi_{\mathrm{NI}}, \eta_{\mathrm{NJ}}) =$ \newline\texttt{DET * GAUSWT(NI, NGP) * GAUSWT(NJ, NGP)} \\
+\bottomrule\end{tabularx}\end{center}
+
+The subroutines \textbf{SHAPETRI} and \textbf{SHAPERCT} (called in a do-loop based on the number of quadrature points) contain the expressions of the interpolation functions and their derivatives for various-order triangular (TRI) and rectangular (RCT) elements, respectively. The derivatives of the interpolation functions with respect to global coordinates [see Eq. (9.3.9)] are also computed in these subroutines. The Fortran statements to carry out the operations in Eqs. (9.3.7)--(9.3.11) is summarized in Box 13.3.1.
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\small\raggedright \hypertarget{box.13.3.1}{}\textcolor{BodyBlue}{\bfseries Box~13.3.1}\enspace Fortran statements for the calculation of the Jacobian matrix and local and global derivatives of shape functions.\par
+{\color{BodyBlue}\rule{\linewidth}{.65pt}}
+Given the interpolation functions (SF) and their derivatives with respect to the natural coordinates (array DSF), the Jacobian matrix (GJ), its determinant (DET) and inverse (matrix GJINV), and global derivative of the shape functions (array GDSF) can be computed as follows:\par
+\fontsize{10}{11.8}\selectfont
+\begin{verbatim}
+      DO 40 I = 1, 2
+      DO 40 J = 1, 2
+        GJ(I, J) = 0.0
+        DO 40 K = 1, NPE
+   40   GJ(I, J) = GJ(I, J) + DSF(I, K)*ELXY(K, J)
+
+      DET = GJ(1, 1)*GJ(2, 2) - GJ(1, 2)*GJ(2, 1)
+      GJINV(1, 1) = GJ(2, 2)/DET
+      GJINV(2, 2) = GJ(1, 1)/DET
+      GJINV(1, 2) = -GJ(1, 2)/DET
+      GJINV(2, 1) = -GJ(2, 1)/DET
+
+      DO 50 I = 1, 2
+      DO 50 J = 1, NPE
+        GDSF(I, J) = 0.0
+        DO 50 K = 1, 2
+   50   GDSF(I, J) = GDSF(I, J) + GJINV(I, K)*DSF(K, J)
+\end{verbatim}
+\vspace{-.6\baselineskip}{\color{Guide}\rule{\linewidth}{.35pt}}
+\end{minipage}\par
+
+Once the arrays \texttt{SF} and \texttt{GDSF} are available in do-loops on a number of Gauss points in each coordinate direction, it is easy to evaluate the matrix coefficients using the Gauss
+% Source PDF 677
+\origpage{671}%
+quadrature formula (9.3.21). For example, $S_{ij}^{\alpha\beta}$ of Eq. (8.2.39)
+
+\[S_{ij}^{\alpha\beta} = \int_{\Omega^e} \frac{\partial \psi_i}{\partial x_\alpha} \frac{\partial \psi_j}{\partial x_\beta} \dd x \dd y\tag{13.3.1}\]
+where $x_1 = x$ and $x_2 = y$, can be translated into Fortran statement by
+
+\[\begin{gathered}\texttt{S00(I, J) = S00(I, J) + SF(I) * SF(J) * CONST}\\ \texttt{S11(I, J) = S11(I, J) + GDSF(1, I) * GDSF(1, J) * CONST}\\ \texttt{S12(I, J) = S12(I, J) + GDSF(1, I) * GDSF(2, J) * CONST}\\ \texttt{S22(I, J) = S22(I, J) + GDSF(2, I) * GDSF(2, J) * CONST}\end{gathered}\tag{13.3.2}\]
+
+The summed values of $S00(I, J)$, $S11(I, J)$, and so on, over the number of Gauss points yields the numerical values of the integral coefficients in (13.3.1). The Fortran statements listed in Box 13.3.2 summarize the discussion.
+
+To set up the element coefficient matrices of a given problem, we make use of the element matrices defined above. As an example, consider the problem described by the Poisson equation in Eq. (8.2.1). The element coefficient matrix and the column vectors for the problem are given by Eqs. (8.2.19b). The element matrix $K_{ij}$ [denoted \texttt{ELK(I, J)}] can be expressed in terms of $S_{ji}^{00}$, $S_{ij}^{11}$, ... by
+\[\begin{aligned}
+ &\texttt{ELK(I, J) = A00 * S00(I, J) + A11 * S11(I, J) + A12 * S12(I, J)}\\
+ &\qquad\qquad \texttt{+ A21 * S12(J, I) + A22 * S22(I, J)}
+\end{aligned}\]
+% Source PDF 678
+\origpage{672}%
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\small\raggedright \hypertarget{box.13.3.2}{}\textcolor{BodyBlue}{\bfseries Box~13.3.2}\enspace Fortran statements to compute matrix coefficients $S_{ij}^{\alpha\beta}$.\par
+{\color{BodyBlue}\rule{\linewidth}{.65pt}}
+
+\fontsize{10}{12.2}\selectfont
+\begin{verbatim}
+C     NPE = Number of nodes per elements
+C     IPDF = Number of integration points (i.e., Gauss points)
+
+      DIMENSION GAUSPT(5, 5), GAUSWT(5, 5), SF(9), GDSF(2, 9),
+     1 ELXY(9, 2), S00(9, 9), S11(9, 9), S12(9, 9), S22(9, 9)
+
+      DATA GAUSPT/5*0.0D0, -0.57735027D0, 0.57735027D0, 3*0.0D0,
+     2 -0.77459667D0, 0.0D0, 0.77459667D0, 2*0.0D0, -0.86113631D0,
+     3 -0.33998104D0, 0.33998104D0, 0.86113631D0, 0.0D0, -0.90617984D0,
+     4 -0.53846931D0, 0.0D0, 0.53846931D0, 0.90617984D0/
+
+      DATA GAUSWT/2.0D0, 4*0.0D0, 2*1.0D0, 3*0.0D0, 0.55555555D0,
+     2 0.88888888D0, 0.55555555D0, 2*0.0D0, 0.34785485D0,
+     3 2*0.65214515D0, 0.34785485D0, 0.0D0, 0.23692688D0,
+     4 0.47862867D0, 0.56888888D0, 0.47862867D0, 0.23692688D0/
+
+C     Initialize the arrays
+
+      DO 120 I = 1, NPE
+      DO 120 J = 1, NPE
+          S00(I, J) = 0.0
+          S11(I, J) = 0.0
+          S12(I, J) = 0.0
+          S21(I, J) = 0.0
+          S22(I, J) = 0.0
+  120 CONTINUE
+
+C     DO-loops on numerical (Gauss) integration begin here:
+
+      DO 200 NI = 1, IPDF
+      DO 200 NJ = 1, IPDF
+      XI = GAUSPT(NI, IPDF)
+      ETA = GAUSPT(NJ, IPDF)
+
+C     Subroutine SHAPERCT (SHAPE functions for ReCTangular
+C     elements) is called to compute arrays SF and GDSF:
+
+      CALL SHPRCT (NPE, XI, ETA, ELXY, DET, SF, GDSF)
+      CNST = DET*GAUSWT(NI, IPDF)*GAUSWT(NJ, IPDF)
+
+C     Compute S_ij^(alpha,beta) of Eq. (13.3.1):
+
+      DO 180 I = 1, NPE
+      DO 180 J = 1, NPE
+          S00(I, J) = S00(I, J) + SF(I)*SF(J)*CNST
+          S11(I, J) = S11(I, J) + GDSF(1, I)*GDSF(1, J)*CNST
+          S12(I, J) = S12(I, J) + GDSF(1, I)*GDSF(2, J)*CNST
+          S21(I, J) = S21(I, J) + GDSF(2, I)*GDSF(1, J)*CNST
+          S22(I, J) = S22(I, J) + GDSF(2, I)*GDSF(2, J)*CNST
+  180 CONTINUE
+  200 CONTINUE
+\end{verbatim}
+\vspace{-.6\baselineskip}{\color{Guide}\rule{\linewidth}{.35pt}}
+\end{minipage}\par
+% Source PDF 679
+\origpage{673}%
+where $a_{00} = A00$, $a_{11} = A11$, $a_{12} = A12$, $a_{21} = A21$, and $a_{22} = A22$ are the constant coefficients of the differential equation (8.2.1).
+
+In multivariable problems, the element matrices are themselves defined in terms of submatrices, as was the case for plane fluid flow, elasticity, and plate bending. In such cases, the nodal degrees of freedom should be renumbered to reduce the half-bandwidth of the assembled coefficient matrix. For example, consider the element equations (10.4.24) associated with the penalty formulation of two-dimensional viscous flow problems, which have a close resemblance to the finite element model of the plane elasticity problem; see Eq. (11.4.5). The element nodal variables $\Delta_i$ are given (say, for a linear rectangular element) by
+\[\begin{Bmatrix} \Delta_1 \\ \Delta_2 \\ \Delta_3 \\ \vdots \\ \Delta_8 \end{Bmatrix} = \begin{Bmatrix} v_x^1 \\ v_x^2 \\ v_x^3 \\ v_x^4 \\ v_y^1 \\ v_y^2 \\ v_y^3 \\ v_y^4 \end{Bmatrix}\tag{13.3.3}\]
+Thus, at any node, the difference between the label number of the first degree of freedom and that of the second degree of freedom is 4 (in a general case, the difference is $n$, where $n$ is the number of nodes per element). This difference contributes to an increase in the half-bandwidth of the assembled coefficient matrix and hence in computational cost when Gauss elimination methods are used to solve the equations. To remedy this situation, we reorder the element nodal degrees of freedom as follows:
+\[\begin{Bmatrix} \Delta_1 \\ \Delta_2 \\ \Delta_3 \\ \Delta_4 \\ \vdots \\ \Delta_{2n-1} \\ \Delta_{2n} \end{Bmatrix} = \begin{Bmatrix} v_x^1 \\ v_y^1 \\ v_x^2 \\ v_y^2 \\ \vdots \\ v_x^n \\ v_y^n \end{Bmatrix}\tag{13.3.4}\]
+In reordering the nodal degrees of freedom, we must retain the symmetry, if one is present, of the system of algebraic equations. This is accomplished by renumbering the equations in the same way as the nodal degrees of freedom. To illustrate how this can be done, we consider the matrix equation
+\[\begin{bmatrix} {}[S^{11}] & {}[S^{12}] \\ {}[S^{21}] & {}[S^{22}] \end{bmatrix} \begin{Bmatrix} \{u\} \\ \{v\} \end{Bmatrix} = \begin{Bmatrix} \{F^1\} \\ \{F^2\} \end{Bmatrix}\tag{13.3.5a}\]
+% Source PDF 680
+\origpage{674}%
+which is a set of four equations in four unknowns. In expanded form, we have
+\[\begin{aligned}
+ S_{11}^{11}u_1 + S_{12}^{11}u_2 + S_{11}^{12}v_1 + S_{12}^{12}v_2 &= F_1^1 \\
+ S_{21}^{11}u_1 + S_{22}^{11}u_2 + S_{21}^{12}v_1 + S_{22}^{12}v_2 &= F_2^1 \\
+ S_{11}^{21}u_1 + S_{12}^{21}u_2 + S_{11}^{22}v_1 + S_{12}^{22}v_2 &= F_1^2 \\
+ S_{21}^{21}u_1 + S_{22}^{21}u_2 + S_{21}^{22}v_1 + S_{22}^{22}v_2 &= F_2^2
+ \end{aligned}
+ \tag{13.3.5b}\]
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\small\raggedright \hypertarget{box.13.3.3}{}\textcolor{BodyBlue}{\bfseries Box~13.3.3}\enspace Fortran statements to rearrange the degrees of freedom to reduce the bandwidth of the coefficient matrix.\par
+{\color{BodyBlue}\rule{\linewidth}{.65pt}}
+Rearrangement of element equations for problems with multiple degrees of freedom per node (Illustrated using plane elasticity model, NDF = 2).\par\smallskip NDF = Number of degrees of freedom per node\\ NPE = Number of nodes per element\\ CMAT(I, J) = Matrix of elastic coefficients\\ ELK(I, J) = Element stiffness matrix coefficients\par\smallskip Dimension the arrays: ELK(NN, NN) and CMAT(3, 3), where NN = NPE*NDF\par\smallskip Computation of coefficients ELK11(I, J), ELK12(I, J), ELK21(I, J), and ELK22(I, J) of Eqs. (11.4.5) and (11.4.6) using numerical integration.\par\smallskip Initialize arrays ELK11(I, J), ELK12(I, J), ELK21(I, J) and ELK22(I, J). Initialization loops are not included here. The following statements go inside the Gauss-Legendre quadrature loops; see Box 13.3.2 for evaluation of $S_{ij}^{\alpha\beta}$:\par
+\fontsize{10}{12}\selectfont
+\begin{verbatim}
+      DO 140 I = 1, NPE
+      DO 120 J = 1, NPE
+      ELK11(I, J) = ELK11(I, J) + CMAT(1, 1)*S11(I, J) + CMAT(3, 3)*S22(I, J)
+      ELK12(I, J) = ELK12(I, J) + CMAT(1, 2)*S12(I, J) + CMAT(3, 3)*S21(I, J)
+      ELK21(I, J) = ELK21(I, J) + CMAT(1, 2)*S21(I, J) + CMAT(3, 3)*S12(I, J)
+      ELK22(I, J) = ELK22(I, J) + CMAT(3, 3)*S11(I, J) + CMAT(2, 2)*S22(I, J)
+  120 CONTINUE
+  140 CONTINUE
+
+C     Rearrange the coefficients
+
+      II = 1
+      DO 180 I = 1, NN
+        JJ = 1
+        DO 160 J = 1, NN
+          ELK(II, JJ) = ELK11(I, J)
+          ELK(II, JJ+1) = ELK12(I, J)
+          ELK(II+1, JJ) = ELK21(I, J)
+          ELK(II+1, JJ+1) = ELK22(I, J)
+  160 JJ = NDF*J+1
+  180 II = NDF*I+1
+\end{verbatim}
+\vspace{-.6\baselineskip}{\color{Guide}\rule{\linewidth}{.35pt}}
+\end{minipage}\par
+% Source PDF 681
+\origpage{675}%
+Here $(u_i, v_i)$ are the degrees of freedom at element node $i$. Now letting
+\[\Delta_1 = u_1, \quad \Delta_2 = v_1, \quad \Delta_3 = u_2, \quad \Delta_4 = v_2\tag{13.3.6}\]
+(i.e., the third nodal variable is renamed as the second, and vice versa) and rearranging (13.3.5a) (i.e., the third equation becomes the second equation, and vice versa), we obtain
+\[\begin{aligned} S_{11}^{11}\Delta_1 + S_{11}^{12}\Delta_2 + S_{12}^{11}\Delta_3 + S_{12}^{12}\Delta_4 &= F_1^1 \\ S_{11}^{21}\Delta_1 + S_{11}^{22}\Delta_2 + S_{12}^{21}\Delta_3 + S_{12}^{22}\Delta_4 &= F_1^2 \\ S_{21}^{11}\Delta_1 + S_{21}^{12}\Delta_2 + S_{22}^{11}\Delta_3 + S_{22}^{12}\Delta_4 &= F_2^1 \\ S_{21}^{21}\Delta_1 + S_{21}^{22}\Delta_2 + S_{22}^{21}\Delta_3 + S_{22}^{22}\Delta_4 &= F_2^2 \end{aligned}\tag{13.3.7a}\]
+or, in matrix form,
+\[\mathbf{S}\Delta = \mathbf{F}\tag{13.3.7b}\]
+where
+\[\begin{aligned} S_{ij} &= S_{\alpha\beta}^{11}, \quad S_{i,j+1} = S_{\alpha\beta}^{12}, \quad S_{i+1,j} = S_{\alpha\beta}^{21}, \quad S_{i+1,j+1} = S_{\alpha\beta}^{22} \\ F_i &= F_{\alpha}^1, \quad F_{i+1} = F_{\alpha}^2 \\ i &= 2\alpha - 1, \quad j = 2\beta - 1, \quad \alpha, \beta = 1, 2 \end{aligned}\tag{13.3.7c}\]
+The above discussion applies to any number of degrees of freedom per node (NDF). Computer implementation of the rearrangement of nodal degrees of freedom and the associated equations [see Eqs. (13.3.7c)] is straightforward, and the Fortran statements of the procedure are given in Box 13.3.3.
+
+The Fortran statements provided in Boxes 13.3.1 through 13.3.3 should help the reader see the ease with which finite element models can be implemented in a computer. No attempt is made here to discuss equation solver and eigenvalue solver. These are considered to be extraneous to the method. The Fortran source code of \textbf{FEM2D} gives a more complete idea as to how various computational steps of finite element analysis are carried out. The program can be modified to include one's own finite element formulation. In the next section, we illustrate the capabilities and limitations of the educational program \textbf{FEM2D}.
+
+\section{Applications of the Computer Program FEM2D}
+
+\subsection{Introduction}
+
+The computer program \textbf{FEM2D} is developed to solve the following four types of problems:
+
+\par\smallskip\noindent\hangindent=4em\textbf{Case 1.}\enspace Single-variable problems, including convective-type boundary conditions for heat transfer problems
+\[c_t \left( \frac{\partial u}{\partial t} + \frac{\partial^2 u}{\partial t^2} \right) - \frac{\partial}{\partial x} \left( a_x \frac{\partial u}{\partial x} \right) - \frac{\partial}{\partial y} \left( a_y \frac{\partial u}{\partial y} \right) + a_0 u = f\tag{13.4.1a}\]
+% Source PDF 682
+\origpage{676}%
+with
+\[\begin{aligned}
+ c_t &= c_0 + c_x x + c_y y, & a_x &= a_{10} + a_{1x} x + a_{1y} y \\
+ a_y &= a_{20} + a_{2x} x + a_{2y} y, & f_0 &= f_0 + f_x x + f_y y \\
+ a_0 &= \text{constant}
+ \end{aligned} \tag{13.4.1b}\]
+\par\smallskip\noindent\hangindent=4em\textbf{Case 2.}\enspace Viscous incompressible fluid flows using the penalty function formulation of Chapter~10 [Eqs. (10.2.9) and (10.2.10) with $P$ replaced by (10.4.20)]
+
+\par\smallskip\noindent\hangindent=4em\textbf{Case 3.}\enspace The plane elasticity problems of Chapter~11 [Eq. (11.2.18a)]
+
+\par\smallskip\noindent\hangindent=4em\textbf{Case 4.}\enspace Plate bending problems using classical plate theory [Eq. (12.2.11)] and shear deformation plate theory [Eqs. (12.3.8a)--(12.3.8c)] of Chapter~12; only rectangular elements are included
+
+The first category of problems is quite general and includes, as special cases, many other field problems of engineering and science. As a special case, axisymmetric problems can also be analyzed. The last three categories are specialized to linear (i.e., Stokes) viscous incompressible fluid flow, linear elasticity, and linear plate bending, respectively.
+
+The type of gradient of the solution computed (in subroutine \textbf{POSTPROC}) for single-variable problems (Case 1) differs for different physical problems. For heat transfer problems, we wish to compute the $x$ and $y$ components of heat flux
+\[q_x = -a_x \frac{\partial u}{\partial x}, \quad q_y = -a_y \frac{\partial u}{\partial y} \tag{13.4.2}\]
+The same definition applies to the calculation of the velocity components in the velocity potential formulation of inviscid fluid flows [i.e., $q_x$ and $q_y$ of Eq. (13.4.2) are the velocity components $v_x$ and $v_y$, respectively]. In the stream function formulation, the velocity components ($v_x$, $v_y$) are defined by
+\[v_x = a_y \frac{\partial u}{\partial y}, \quad v_y = -a_x \frac{\partial u}{\partial x} \tag{13.4.3}\]
+The (total) stresses for multivariable problems are computed using the constitutive equations, with the strains (or strain rates for fluid flow problems) computed at the reduced Gauss points using the strain-displacement relations.
+
+For heat transfer problems (i.e., ITYPE = 0), the variable ICONV is used to indicate the presence (ICONV = 1) or absence (ICONV = 0) of convective boundaries. When convective boundaries are involved (i.e., ICONV = 1), the elements whose boundaries coincide with such a boundary will have additional contributions to their coefficient matrices [see Eqs. (8.5.6)--(8.5.10)]. The array IBN is used to store elements that have convective boundaries, and the array INOD is used to store the pairs of element local nodes (of elements in array IBN) that are on the convective boundary (to specify the side of the element on the convective boundary). If an element has more than one of its sides on the convective boundary, it should be repeated as many times as the number of sides on the convective boundary.
+
+A complete list of the input variables of the program \textbf{FEM2D} is included in Table~13.4.1, which contains an explanation of the key variables for the six classes (ITYPE = 0, 1, 2, ..., 5) of problems.
+\par\clearpage
+% Source PDF 683
+\origpage{677}%
+\begin{table}[H]\centering
+\tabcap{13.4.1}{Description of the input variables to the program \textbf{FEM2D}.}
+\fontsize{10}{11.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{6mm}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 1}\\[1pt]
+TITLE & Title of the problem being solved (80 characters)\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 2}\\[1pt]
+ITYPE & Problem type\\
+ & ITYPE = 0 Single variable problems\\
+ & ITYPE = 1 Viscous incompressible flow problems\\
+ & ITYPE = 2 Plane elasticity problems\\
+ & ITYPE = 3 Plate bending problems by FSDT\\
+ & ITYPE = 4 Plate bending problems by CPT(N)\\
+ & ITYPE = 5 Plate bending problems by CPT(C)\\
+IGRAD & Indicator for computing the gradient of the solution or stresses in the postprocessor\\
+ & IGRAD = 0 No postprocessing is required\\
+ & IGRAD $>$ 0 Postprocessing is required\\
+ & When ITYPE = 0 and IGRAD = 1, the gradient is computed as in Eq. (13.4.2); for ITYPE = 0 and IGRAD $>$ 1 the gradient is computed by Eq. (13.4.3)\\
+ITEM & Indicator for dynamic analysis\\
+ & ITEM = 0 Static analysis is required\\
+ & ITEM $>$ 0 Either eigenvalue or transient analysis is required:\newline ITEM = 1 Parabolic equation\newline ITEM = 2 Hyperbolic equation\\
+NEIGN & Indicator for eigenvalue analysis\\
+ & NEIGN = 0 Static or transient analysis\\
+ & NEIGN $>$ 0 Eigenvalue analysis:\newline NEIGN = 1 Vibration analysis\newline NEIGN $>$ 1 Stability of plates\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip card 3 if NEIGN = 0.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 3}\\[1pt]
+NVALU & Number of eigenvalues to be printed\\
+NVCTR & Indicator for printing eigenvectors:\newline NVCTR = 0 Do not print eigenvectors\\
+ & NVCTR $>$ 0 Print eigenvectors\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 4}\\[1pt]
+IELTYP & Element type used in the analysis\\
+ & IELTYP = 0 Triangular elements\\
+ & IELTYP $>$ 0 Quadrilateral elements\\
+NPE & Nodes per element\\
+ & NPE = 3 Linear triangle (IELTYP = 0)\\
+ & NPE = 4 Linear quadrilateral (IELTYP $>$ 0)\\
+ & NPE = 6 Quadratic triangle (IELTYP = 0)\\
+ & NPE = 8 or 9 Quadratic quadrilateral (IELTYP $>$ 0)\\
+MESH & Indicator for mesh generation by the program\\
+ & MESH = 0 Mesh is not generated by the program\\
+ & MESH = 1 Mesh is generated by the program for rectangular domains by \textbf{MESH2DR}\\
+ & MESH $>$ 1 Mesh is generated by the program for nonrectangular domains by \textbf{MESH2DG}\\
+NPRNT & Indicator for printing certain output\\
+ & NPRNT = 0 Not print array NOD, element matrices or global matrices\\
+ & NPRNT = 1 Print array NOD and element 1 matrices ELK and ELF\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\par\clearpage
+% Source PDF 684
+\origpage{678}%
+\begin{table}[H]\centering
+\caption*{\textcolor{BodyBlue}{\textbf{Table~13.4.1}}\enspace\emph{Continued}}
+\fontsize{10}{11.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{6mm}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & NPRNT = 2 Print array NOD and assembled matrices GLK and GLF\\
+ & NPRNT $>$ 2 Combination of NPRNT = 1 and 2\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip card 5 if MESH = 1.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 5}\\[1pt]
+NEM & Number of elements in the mesh when the user inputs the mesh or the mesh is generated by \textbf{MESH2DG}\\
+NNM & Number of nodes in the mesh when the user inputs the mesh or the mesh is generated by \textbf{MESH2DG}\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip cards 6 and 7 if MESH $\neq$ 0; otherwise, read card 6 in a loop on the number of elements ($N = 1$, NEM) and card 7 in loops on I and J.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 6}\\[1pt]
+NOD(N, I) & Connectivity for the Nth element ($I=1$, NPE)\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 7}\\[1pt]
+GLXY(I, J) & Global $x$ and $y$ coordinates of the Ith global node in the mesh\\
+ & ($J = 1$, $x$ coordinate; $J = 2$, $y$ coordinate)\\
+ & Loops on I and J are: [($J = 1$, 2), $I = 1$, NNM]; the NNM pairs of ($x$, $y$) coordinates are read sequentially\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Cards 8--11 are read in \textbf{MESH2DG}. Skip them unless MESH $>$ 1.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 8}\\[1pt]
+NRECL & Number of line records to be read in the mesh\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 9}\\[1pt]
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Read the following variables NRECL times:}\\
+NOD1 & First global node number of the line segment\\
+NODL & Last global node number of the line segment\\
+NODINC & Node increment on the line\\
+X1 & The global $x$ coordinate of the NOD1\\
+Y1 & The global $y$ coordinate of the NOD1\\
+XL & The global $x$ coordinate of NODL\\
+YL & The global $y$ coordinate of NODL\\
+RATIO & The ratio of the first element length to the last element length\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 10}\\[1pt]
+NRECEL & Number of rows of elements to be read in the mesh\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 11}\\[1pt]
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Read the following variables NRECEL times:}\\
+NEL1 & First element number of the row\\
+NELL & Last element number of the row\\
+IELINC & Increment of element number in the row\\
+NODINC & Increment of the global node number in the row\\
+NPE & Number of nodes in each element\\
+NODE(I) & Connectivity array of the first element in the row ($I=1$, NPE)\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip cards 12--14 if MESH $\neq$ 1.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 12}\\[1pt]
+NX & Number of elements in the $x$ direction\\
+NY & Number of elements in the $y$ direction\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 13}\\[1pt]
+X0 & The $x$ coordinate of global node 1\\
+DX(I) & The $x$ dimension of the Ith element ($I = 1$, NX)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\par\clearpage
+% Source PDF 685
+\origpage{679}%
+\begin{table}[H]\centering
+\caption*{\textcolor{BodyBlue}{\textbf{Table~13.4.1}}\enspace\emph{Continued}}
+\fontsize{10}{11.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{6mm}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 14}\\[1pt]
+Y0 & The $y$ coordinate of global node 1\\
+DY(I) & The $y$ dimension of the $I$th element ($I = 1, NY$)\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 15}\\[1pt]
+NSPV & The number of specified primary variables\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip card 16 if NSPV = 0}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 16}\\[1pt]
+ISPV(I, J) & Node number and local degree of freedom (DOF) number of the $I$th specified primary variable\\
+ & ISPV(I, 1) = Node number\\
+ & ISPV(I, 2) = Local DOF number\\
+ & The do-loops on I and J are: $[(J = 1, 2), I = 1, NSPV]$\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip card 17 if NSPV = 0 or NEIGN $\neq 0$.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 17}\\[1pt]
+VSPV(I) & Specified value of the $I$th primary variable ($I = 1, NSPV$)\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip card 18 if NEIGN $\neq 0$.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 18}\\[1pt]
+NSSV & Number of (nonzero) specified secondary variables\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip card 19 if NSSV = 0 or NEIGN $\neq 0$.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 19}\\[1pt]
+ISSV(I, J) & Node number and local DOF number of the $I$th specified secondary variable\\
+ & ISSV(I, 1) = Node number\\
+ & ISSV(I, 2) = Local DOF number\\
+ & The loops on I and J are: $((J = 1, 2), I = 1, NSSV)$\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip card 20 if NSSV = 0 or NEIGN $\neq 0$.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 20}\\[1pt]
+VSSV(I) & Specified value of the $I$th secondary variable ($I = 1, NSSV$)\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Data Cards 21--27 are for the single variable problems (ITYPE = 0).}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 21}\\[1pt]
+A10 & Coefficients of the differential equation\\
+A1X & \\
+A1Y & $a11 = A10 + A1X*X + A1Y*Y$\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 22}\\[1pt]
+A20 & Coefficients of the differential equation\\
+A2X & \\
+A2Y & $a22 = A20 + A2X*X + A2Y*Y$\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 23}\\[1pt]
+A00 & Coefficient of the differential equation\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 24}\\[1pt]
+ICONV & Indicator for convection boundary conditions\\
+ & ICONV = 0 No convection boundary conditions\\
+ & ICONV $>$ 0 Convection boundary conditions present\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 25}\\[1pt]
+NBE & Number elements with convection\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 26}\\[1pt]
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{The following cards are read for each $I, I = 1, NBE$:}\\
+IBN(I) & $I$th element number with convection\\
+BETA(I) & Film coefficient for convection on $I$th element\\
+TINF(I) & Ambient temperature of the $I$th element\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\par\clearpage
+% Source PDF 686
+\origpage{680}%
+\begin{table}[H]\centering
+\caption*{\textcolor{BodyBlue}{\textbf{Table~13.4.1}}\enspace\emph{Continued}}
+\fontsize{10}{11.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{6mm}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 27}\\[1pt]
+INOD(I, J) & Local node numbers of the side with convection\\
+ & (J = 1, 2; for quadratic elements, give end nodes)\\
+ & Loops on I and J are: [(J = 1, 2), I = 1, NBE]\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Data Card 28 is for viscous fluid flows (ITYPE = 1) only.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 28}\\[1pt]
+VISCSITY & Viscosity of the fluid\\
+PENALTY & Value of the penalty parameter\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Data Cards 29 and 30 are for plane elasticity problems (ITYPE = 2) only.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 29}\\[1pt]
+LNSTRS & Flag for plane stress or plane strain problems\\
+ & LNSTRS = 0 Plane strain elastic problems\\
+ & LNSTRS $>$ 0 Plane stress elastic problems\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 30}\\[1pt]
+E1 & Young's moduli along the global $x$ axis\\
+E2 & Young's moduli along the global $y$ axis\\
+ANU12 & Poisson's ratio in the $xy$ plane\\
+G12 & Shear modulus in the $xy$ plane\\
+THKNS & Thickness of the plane elastic body analyzed\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Data Card 31 is for plate bending problems (ITYPE = 3 to 5) only.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 31}\\[1pt]
+E1 & Young's moduli along the global $x$ axis\\
+E2 & Young's moduli along the global $y$ axis\\
+ANU12 & Poisson's ratio in the $xy$ plane\\
+G12 & Shear modulus in the $xy$ plane\\
+G13 & Shear modulus in the $xz$ plane\\
+G23 & Shear modulus in the $yz$ plane\\
+THKNS & Thickness of the plate analyzed\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{*** Remaining data cards are for all problem types. ***}\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip card 32 if NEIGN $\neq 0$.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 32}\\[1pt]
+F0 & Coefficients to define the source term\\
+FX & \\
+FY & $f(x, y) = F0 + FX*x + FY*y$\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{*** Cards 33--37 are for transient analysis (ITEM $\neq 0$) only. ***}\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip card 33 if ITEM = 0.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 33}\\[1pt]
+C0 & Coefficients defining the temporal parts of the\\
+CX & differential equations, as defined below:\\
+CY & \\
+ & CT = C0 + CX*X + CY*Y when ITYPE = 0 or 1\\
+ & CT = (C0 + CX*X + CY*Y)*THKNS when ITYPE = 2\\
+ & I0 = C0*THKNS, I2 = C0*(THKNS**3)/12\\
+ & and CX and CY are not used (when NEIGH $\leq 1$ and ITYPE = 3 to 5)\\
+ & C0, CX, and CY denote the buckling parameters when ITYPE = 3 and NEIGN $>$ 1\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip card 34 if ITEM = 0 or NEIGN $\neq 0$.}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\par\clearpage
+% Source PDF 687
+\origpage{681}%
+\begin{table}[H]\centering
+\caption*{\textcolor{BodyBlue}{\textbf{Table~13.4.1}}\enspace\emph{Continued}}
+\fontsize{10}{11.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{6mm}}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 34}\\[1pt]
+NTIME & Number of time steps for the transient solution\\
+NSTP & Time step number at which the source is removed\\
+INTVL & Time step interval at which to print the solution\\
+INTIAL & Indicator for nature of initial conditions\\
+ & INTIAL = 0 Zero initial conditions are used\\
+ & INTIAL $>$ 0 Nonzero initial conditions are used\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip card 35 if ITEM = 0 or NEIGN $\neq$ 0.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 35}\\[1pt]
+DT & Time step used for the transient solution\\
+ALFA & Parameter in the alfa-family of time approximation used for parabolic equations:\newline ALFA = 0 The forward difference scheme (C.S.)$\dagger$\newline ALFA = 0.5 The Crank--Nicolson scheme (stable)\newline ALFA = 2/3 The Galerkin scheme (stable)\newline ALFA = 1 The backward difference scheme (stable)\newline $\dagger$C.S. = conditionally stable; for all schemes with ALFA $<$ 0.5, the time step DT is restricted to DT $<$ 2/[MAXEGN*(1-2*ALFA)], where MAXEGN is the maximum eigenvalue of the discrete problem\\
+GAMA & Parameter in the Newmark time integration scheme used for hyperbolic equations:\newline GAMA = 0.5 Constant-average acceleration (stable)\newline GAMA = 1/3 Linear acceleration scheme (C.S.)\newline GAMA = 0.0 The central difference scheme (C.S.)\newline ALFA = 0.5 for all schemes; \newline For schemes for which ALFA $\leq$ 0.5 and GAMA $<$ ALFA, DT is restricted to: DT $<$ 2/SQRT[MAXEGN*(ALFA-GAMA)], MAXEGN being the maximum eigenvalue of the discrete system\\
+EPSLN & A small parameter to check if the solution has reached a steady state\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip card 36 if ITEM or INTIAL = 0, or NEIGN $\neq$ 0.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 36}\\[1pt]
+GLU(I) & Vector of initial value of the primary variables (I = 1, NEQ), where NEQ = Number of nodal values in the mesh\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}{Skip card 37 if ITEM $\leq$ 1, NEIGN $\neq$ 0, or INTIAL = 0.}\\
+\addlinespace[3pt]\multicolumn{2}{@{}l@{}}{\bfseries\color{BodyBlue}Data Card 37}\\[1pt]
+GLV(I) & Vector of the initial values of the first derivative of the primary variables (velocity) (I = 1, NEQ)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Description of Mesh Generators}
+
+A major limitation of the program \textbf{FEM2D} lies in the mesh generation [i.e., the computation of arrays $\text{NOD}(I, J)$ and $\text{GLXY}(I, J)$ for arbitrary domains]. For such problems, the user is required to input the mesh information, which can be a tedious job if many elements are used. Of course, the program can be modified to accept other mesh generation subroutines. Here we discuss the input data to the two mesh generators, namely, \textbf{MESH2DR} and \textbf{MESH2DG}.
