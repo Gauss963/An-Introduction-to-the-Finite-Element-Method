@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\footnotesize,inner sep=1.5pt]
+\draw[profile,fill=Light] (0,0) rectangle (3.63,3.63);
+\draw[axis] (0,0)--(4.63,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,4.64) node[left]{$y$};
+\node[above] at (1.89,4.15){Square element};
+\draw[measure] (-.44,0)--(-.44,3.63) node[midway,left]{$2$};
+\foreach \x in {0,3.63}{
+ \foreach \y in {0,1.21,2.42,3.63}\node[joint] at (\x,\y){};}
+\foreach \x in {1.21,2.42}\node[joint] at (\x,3.63){};
+\draw[Guide] (.81,0)--(4.09,.86) node[above right,align=left]{Equally spaced\\nodes, except\\for these nodes}--(2.11,0);
+\node[joint,label=below:{$(a,0)$}] at (.81,0){};
+\node[joint,label=below:{$(b,0)$}] at (2.11,0){};
+\end{tikzpicture}

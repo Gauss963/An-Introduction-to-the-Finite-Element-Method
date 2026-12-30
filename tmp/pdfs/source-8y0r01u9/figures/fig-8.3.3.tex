@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=.947,font=\small,lab/.style={font=\scriptsize,text=ForceRed,inner sep=2pt}]
+\foreach \n/\tx/\p in {2/0/a,4/8/b}{
+\begin{scope}[shift={(\tx,0)}]
+\draw[profile,fill=Light] (0,0) rectangle (4.35,4.35);
+\draw[axis] (0,0)--(5.26,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,5.28) node[left]{$y$};
+\draw[measure] (0,4.77)--(4.35,4.77) node[midway,fill=white,inner sep=1.5pt]{$A=1$};
+\draw[measure] (-.68,0)--(-.68,4.35) node[midway,rotate=90,above]{$A=1$};
+\draw[Guide] (0,2.64)--(-1.01,3.36) node[left]{$\dfrac{\partial u}{\partial x}=0$}
+ (4.35,1.39)--(4.99,1.65) node[below]{$u=0$}
+ (3.47,4.35)--(3.11,5.16) node[above]{$u=0$}
+ (.53,0)--(.85,-.86) node[right]{$q_n=\dfrac{\partial u}{\partial n}=-\dfrac{\partial u}{\partial y}=0$};
+\node at (2.21,-1.77){(\p)};
+\begin{scope}[scale=4.35/\n]
+\foreach \i in {1,...,\n}{
+ \draw[mesh] (\i,0)--(\i,\n) (0,\i)--(\n,\i);
+ \pgfmathtruncatemacro{\l}{\i*(\n+1)+1}
+ \pgfmathtruncatemacro{\r}{(\i+1)*(\n+1)}
+ \node[lab,left] at (0,\i){\l};
+ \node[lab,right] at (\n,\i){\r};
+ \pgfmathtruncatemacro{\u}{\i+1}
+ \node[lab,below] at (\i,0){\u};
+}
+\node[lab,below] at (0,0){1};
+\ifnum\n=2
+ \node[lab,above left] at (1,1){5};
+ \node[lab,below left] at (1,2){8};
+ \foreach \x/\y/\k in {.5/.5/1,1.5/.5/2,.5/1.5/3,1.5/1.5/4}\node[member,font=\small] at (\x,\y){\k};
+ \foreach \x/\y in {0/0,1/0,0/1,1/1}\node[above right,font=\scriptsize] at (\x,\y){1};
+\else
+ \foreach \i/\k in {1/8,2/13,3/18}\node[lab,above left] at (2,\i){\k};
+ \foreach \x/\y/\k in {.5/.5/1,1.5/.5/2,2.5/.5/3,3.5/.5/4,.5/1.5/5,3.5/1.5/8,.5/2.5/9,3.5/2.5/12,.5/3.5/13,3.5/3.5/16}
+    \node[member,inner sep=.9pt] at (\x,\y){\k};
+ \foreach \i in {0,...,3}\node[above right,font=\tiny,inner sep=1.5pt] at (\i,0){1};
+\fi
+\end{scope}
+\end{scope}}
+\end{tikzpicture}

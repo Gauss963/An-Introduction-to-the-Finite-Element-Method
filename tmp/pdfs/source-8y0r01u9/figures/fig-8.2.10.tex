@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small]
+\draw[axis] (-1.63,-1.15)--(1.53,-1.15) node[right]{$x$};
+\draw[axis] (-1.63,-1.15)--(-1.63,2.18) node[left]{$y$};
+\foreach \tx/\i/\j/\k/\p in {0/1/2/3/a,7.63/3/1/2/b}{
+\begin{scope}[shift={(\tx,0)}]
+ \draw[axis] (0,0)--(3.35,0) node[right]{$\bar x$};
+ \draw[axis] (0,0)--(0,4.62) node[left]{$\bar y$};
+ \draw[profile,fill=Light] (0,0)--(2.34,0)--(0,3.51)--cycle;
+ \foreach \v in {(0,0),(2.34,0),(0,3.51)}\fill \v circle (1.6pt);
+ \node at (.24,.28){\i};\node at (1.81,.28){\j};\node at (.24,2.66){\k};
+ \draw[measure] (-.48,0)--(-.48,3.51) node[midway,fill=white,inner sep=1pt]{$b$};
+ \draw[measure] (0,-.44)--(2.34,-.44) node[midway,fill=white,inner sep=1pt]{$a$};
+ \draw[load] (.49,.61) arc (-113:129:.45);
+ \draw[Guide] (1.12,1.02)--(2.42,.99) node[right]{Sense of numbering};
+ \node at (1.47,-1.7){(\p)};
+\end{scope}}
+\node[anchor=west] at (.48,3.57){$[K^e]=\dfrac{k_e}{2ab}\begin{bmatrix}a^2+b^2&-b^2&-a^2\\-b^2&b^2&0\\-a^2&0&a^2\end{bmatrix}$};
+\node[anchor=west] at (8.11,3.57){$[K^e]=\dfrac{k_e}{2ab}\begin{bmatrix}b^2&0&-b^2\\0&a^2&-a^2\\-b^2&-a^2&a^2+b^2\end{bmatrix}$};
+\end{tikzpicture}

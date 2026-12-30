@@ -1,0 +1,39 @@
+\begin{tikzpicture}[font=\small,local/.style={font=\scriptsize,text=BodyBlue,inner sep=0pt},gnum/.style={joint,label={[text=ForceRed,font=\small]#1}}]
+\node at (-1.07,6.6){(a)};
+\coordinate (a) at (.7,6.48);\coordinate (b) at (3.65,5.07);\coordinate (c) at (2.74,8.49);
+\coordinate (d) at (6.23,4.49);\coordinate (e) at (7.77,8.22);
+\draw[profile,fill=Light] (a)--(b) node[midway,below,sloped]{Side 1}--(c) node[midway,below,sloped]{Side 2}--cycle;
+\path (a)--(c) node[midway,above,sloped]{Side 3};
+\draw[profile,fill=FieldTeal!10] (b)--(d) node[midway,below,sloped]{Side 1}--(e) node[midway,above,sloped]{Side 2}--(c) node[pos=.29,above,sloped]{Side 3}--(b) node[midway,above,sloped]{Side 4};
+\foreach \p/\k/\pos in {a/1/left,b/2/below,c/3/above left,d/4/below right,e/5/above}
+ \node[gnum={\pos:\k}] at (\p){};
+\foreach \x/\y/\k in {1.12/6.54/1,3.19/5.58/2,2.55/7.91/3,3.92/5.33/1,6.02/4.84/2,7.33/7.89/3,3.12/8.14/4}
+ \node[local] at (\x,\y){\k};
+\node[member] at (2.01,6.66){1};
+\node[member] at (5.26,6.86){2};
+\node[ForceRed,align=left] at (.15,8.51){Global node\\numbers};
+\draw[Guide] (.11,8.02)--(.19,6.78) (1.24,8.64)--(2.27,8.75);
+\node[FieldTeal,align=center] at (4.58,9.25){Element\\numbers};
+\draw[Guide] (4.32,8.79)--(4.64,7.89)--(5.23,7.12) (4.04,8.79)--(2.18,6.86);
+\node[BodyBlue,align=left] at (1.04,4.21){Element node\\numbers};
+\draw[Guide] (2.36,4.55)--(3.18,5.41) (2.36,4.32)--(3.86,5.22);
+\node at (-1.07,1.63){(b)};
+\foreach \p/\x/\y in {A/0/3,B/1.29/.28,C/3.69/3.29,D/3.09/.72,E/5.43/1.91,F/5.24/-.98,G/7.74/.64}
+ \coordinate (\p) at (\x,\y);
+\draw[profile,fill=Light] (A)--(B)--(D)--(C)--cycle (D)--(F)--(E)--cycle;
+\draw[profile,fill=FieldTeal!10] (D)--(E)--(C)--cycle (F)--(G)--(E)--cycle;
+\foreach \p/\k/\pos in {A/1/left,B/2/below left,C/3/above,D/4/below,E/5/above right,F/6/below,G/7/right}
+ \node[gnum={\pos:\k}] at (\p){};
+\foreach \x/\y/\k in {.42/2.77/1,1.47/.55/2,2.87/1.04/3,3.37/3.01/4,3.45/1.23/1,4.89/2/2,3.88/2.78/3,3.66/.67/1,5/.0/2,5.12/1.48/3,5.54/-.48/1,7.17/.65/2,5.71/1.47/3}
+ \node[local] at (\x,\y){\k};
+\foreach \x/\y/\k in {1.92/2.05/1,4.01/1.88/2,4.56/.56/3,6.27/.57/4}\node[member] at (\x,\y){\k};
+\node at (11.75,6.65){\renewcommand{\arraystretch}{1.45}$\begin{array}{ccc}
+\text{Global}&\Rightarrow&\text{Local (element)}\\
+K_{11}&&K_{11}^1\\K_{12}&&K_{12}^1\\K_{13}&&K_{13}^1\\
+K_{22}&&K_{22}^1+K_{11}^2\\K_{23}&&K_{23}^1+K_{14}^2\\K_{14}&&0\\K_{15}&&0
+\end{array}$};
+\node at (11.75,1.1){\renewcommand{\arraystretch}{1.45}$\begin{array}{ccc}
+K_{14}&\qquad&K_{13}^1\\K_{23}&&K_{24}^1\\K_{44}&&K_{33}^1+K_{11}^2+K_{11}^3\\
+K_{45}&&K_{12}^2+K_{13}^3\\K_{25}&&0\\K_{47}&&0
+\end{array}$};
+\end{tikzpicture}

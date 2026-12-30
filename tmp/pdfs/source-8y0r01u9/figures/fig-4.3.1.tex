@@ -1,0 +1,61 @@
+\begin{tikzpicture}[font=\footnotesize,panel/.style={profile,fill=Light},side/.style={profile,fill=BodyBlue!24}]
+\path[side](-.45,-1.42)--(-.45,1.36)--(2.4,3)--(2.4,.22)--cycle;
+\foreach \z in {-.9,-.42,.06,.54,1.02}{
+ \begin{scope}[yshift=\z cm]
+ \path[panel](0,0)--(1.84,0)--++(2.62,1.48)--++(-1.84,0)--cycle;
+ \path[side](0,0)rectangle(1.84,-.18);
+ \path[side](1.84,0)--++(2.62,1.48)--++(0,-.18)--++(-2.62,-1.48)--cycle;
+ \draw[guide](.22,0)--(2.84,1.48);
+ \end{scope}}
+\draw[Guide](3.22,-.31)--(3.59,-.9)node[below]{Rectangular fins};
+\draw[Guide](0,-1.21)--(.17,-1.78)node[below right]{Body from which heat is to be extracted};
+\begin{scope}[xshift=5.63cm,yshift=-.33cm]
+\path[panel](0,0)--(1.85,0)--++(2.7,1.53)--++(-1.85,0)--cycle;
+\path[side](0,0)rectangle(1.85,-.24);
+\path[side](1.85,0)--++(2.7,1.53)--++(0,-.24)--++(-2.7,-1.53)--cycle;
+\draw[guide](.32,0)--(3.02,1.53)--(4.55,1.53);
+\draw[Guide](0,-.3)--(0,-1.36)(1.85,-.26)--(1.85,-.88)(4.55,1.25)--(4.55,.63);
+\draw[axis](0,-1.14)--(1.46,-1.14)node[right]{$x$};
+\draw[measure](0,-.7)--node[above]{$L$}(1.85,-.7);
+\draw[measure](1.85,-.7)--node[below right]{$b$}(4.55,.83);
+\draw[axis](2.48,1.01)--(2.48,.36);
+\draw[axis](2.48,-.31)node[below right]{$t$}--(2.48,.12);
+\draw[Guide](3.08,1.03)--(3.6,1.95)node[above,align=center,xshift=-1.35cm]{Lateral surface and right end are\\exposed to ambient temperature, $T_\infty$}
+(4.08,1.14)--(4.83,2);
+\end{scope}
+\fill[Guide!19](11.86,1.6)circle(.95);
+\begin{scope}[shift={(11.86,1.6)},rotate=-46]
+\path[panel](0,.29)--(2.76,.29)arc(90:-90:.14 and .29)--(0,-.29)arc(270:90:.14 and .29);
+\draw[profile,fill=white](2.76,0)ellipse(.14 and .29);
+\draw[axis](.28,-.62)--(1.64,-.62)node[below]{$x$};
+\end{scope}
+\draw[Guide](11.83,1.28)--(11.67,-.3)node[below]{Cylindrical fin};
+\node at(6.7,-2.59){(a)};
+\begin{scope}[shift={(2.33,-7.35)}]
+\path[panel](0,0)rectangle(2.65,2.96);
+\path[side](2.65,0)--++(.95,.95)--++(0,2.96)--++(-.95,-.95)--cycle;
+\foreach \t/\c in {0/BodyBlue!12,.13/FieldTeal!24,.25/orange!24,.34/white}{
+ \draw[BodyBlue,fill=\c](2*\t,2.96+\t)--(2.65,2.96+\t)--(3.6-2*\t,3.91-\t)--(.95,3.91-\t)--cycle;}
+\draw[guide](.81,2.53)--(2.56,4.28);
+\node[below]at(1.33,-.18){Furnace};
+\node[align=center]at(4.99,2.72){Cross section\\of the wall};
+\node at(4.99,1.73){$\Longrightarrow$};
+\foreach \x/\w/\c in {6.86/.72/BodyBlue,7.58/.9/FieldTeal,8.48/1.12/orange}{
+ \draw[Ink,fill=\c!25](\x,0)rectangle++(\w,2.96);
+ \draw[Ink,fill=\c!13](\x,2.96)--++(.95,.95)--++(\w,0)--++(-.95,-.95)--cycle;}
+\draw[Ink,fill=orange!10](9.6,0)--++(.95,.95)--++(0,2.96)--++(-.95,-.95)--cycle;
+\draw[axis](6.86,-.29)--(8.65,-.29)node[right]{$x$};
+\draw(6.86,0)--(6.86,-.62);
+\end{scope}
+\node at(6.7,-8.29){(b)};
+\begin{scope}[shift={(2.47,-10.64)}]
+\path[side](0,.9)--(4.43,.9)--(4.43,-.9)--(0,-.9)arc(270:90:.42 and .9);
+\foreach \r/\c in {.9/BodyBlue!16,.66/orange!28,.44/FieldTeal!30,.28/white}{
+ \draw[Ink,fill=\c](4.43,0)ellipse({.47*\r} and \r);
+ \draw[Ink,fill=\c](7.43,0)circle({1.85*\r});}
+\draw[axis](7.43,0)--++(46:1.67);
+\draw[Guide](8.17,.79)--(9.17,1.27)node[right]{$R_0$};
+\draw[axis](7.43,0)--(10.24,0)node[right]{$r$};
+\end{scope}
+\node at(6.7,-12.76){(c)};
+\end{tikzpicture}

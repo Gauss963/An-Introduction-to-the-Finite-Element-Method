@@ -1,0 +1,40 @@
+\begin{tikzpicture}[font=\footnotesize,
+ resistor/.style={profile,decorate,decoration={zigzag,pre length=.61cm,post length=.61cm,segment length=2.7mm,amplitude=1.53mm}},
+ contact/.style={circle,draw,fill=white,inner sep=1.5pt},num/.style={circle,draw=FieldTeal,text=FieldTeal,inner sep=1.7pt}]
+\begin{scope}[shift={(5.33,5.56)}]
+\draw[resistor](0,0)--(2.2,0);
+\node[below=4pt]at(1.1,0){$R_e$};
+\foreach \x/\k in {0/1,2.2/2}{
+ \draw(\x,0)--(\x,.93);
+ \draw[FieldTeal,-Stealth](\x,.72)--++(.98,0)node[right]{$V_\k^e$};
+ \node[contact,label=below:$\k$]at(\x,0){};}
+\draw[load](-1.26,0)node[left]{$I_1^e$}--(-.12,0);
+\draw[load](3.46,0)node[right]{$I_2^e$}--(2.32,0);
+\node at(1.1,-.99){(a)};
+\end{scope}
+\foreach \dx/\letter in {0/b,7.29/c}{
+ \begin{scope}[xshift=\dx cm]
+ \foreach \x/\y/\v/\n in {0/2.2/10/2,2.2/2.2/5/1,0/0/15/4,2.2/0/20/6}{
+ \draw[resistor](\x,\y)--++(2.2,0);
+ \node at(\x+1.1,1.52*\y-.59){$R=\v\,\Omega$};}
+ \draw[resistor](0,0)--(0,2.2);
+ \draw[resistor](2.2,0)--(2.2,2.2);
+ \node[left=4pt]at(0,1.1){$R=5\,\Omega$};
+ \node[right=4pt]at(2.2,1.1){$R=10\,\Omega$};
+ \foreach \x/\i/\j in {0/3/4,2.2/2/5,4.4/1/6}{
+  \node[above]at(\x,2.2){$\i$};\node[below]at(\x,0){$\j$};}
+ \node[contact,label={right:{$V_1=200\,\mathrm V$}}]at(4.4,2.2){};
+ \node[contact,label={right:{$V_6=0\,\mathrm V$}}]at(4.4,0){};
+ \node at(2.2,-1.23){(\letter)};
+ \end{scope}}
+\begin{scope}[xshift=7.29cm]
+\foreach \x/\y/\k in {3.3/1.66/1,1.1/1.66/2,.51/1.1/3,1.1/.54/4,1.71/1.1/5,3.3/.54/6}
+ \node[num]at(\x,\y){$\k$};
+\foreach \x/\i/\j in {-.17/2/1,.17/1/1,2.02/2/2,2.38/2/1,4.06/1/2}{
+ \node[below,inner sep=1pt]at(\x,2.2){\scriptsize $\i$};
+ \node[above,inner sep=1pt]at(\x,0){\scriptsize $\j$};}
+\draw[Guide](2.2,2.61)--(2.4,3.33)node[above]{Global node numbers}
+ (3.53,1.66)--(4.50,1.52)node[right,align=left]{Element\\numbers}
+ (4.34,.27)--(4.5,.67)node[right,align=left]{Element node\\numbers};
+\end{scope}
+\end{tikzpicture}

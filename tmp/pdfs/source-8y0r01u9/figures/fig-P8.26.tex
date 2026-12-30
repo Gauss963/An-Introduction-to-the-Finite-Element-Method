@@ -1,0 +1,33 @@
+\begin{tikzpicture}[font=\small]
+\begin{scope}[yshift=1.64cm]
+\draw[profile,fill=Light] (-1.72,0)--(-1.72,3.44)--(1.72,3.44)--(1.72,0) arc (0:-180:1.72 and .56);
+\draw[profile,fill=FieldTeal!13] (0,3.44) ellipse (1.72 and .56);
+\draw[guide] (1.72,0) arc(0:180:1.72 and .56);
+\draw[axis] (0,0)--(3.27,0) node[right]{$r$};
+\draw[axis] (0,0)--(0,4.73) node[left]{$z$};
+\draw[Guide] (-1.8,0)--(-2.32,0) (-1.8,3.44)--(-2.32,3.44)
+ (-1.72,3.44)--(1.72,3.44) (-.85,3.58)--(-.57,4.22) node[left]{$R_0$}
+ (1.1,1.68)--(2.03,2.24) node[right]{$T(R_0,z)=T_0$};
+\draw[measure] (-2.18,0)--(-2.18,3.44) node[midway,left]{$L$};
+\draw[axis] (0,3.44)--(-1.37,3.73);
+\draw[Guide] (-1.13,-.07)--(-2.15,-.62) node[below,align=center]{Insulated\\(bottom)}
+ (.45,3.59)--(1.98,4.33) node[above]{Insulated (top)};
+\end{scope}
+\begin{scope}[xshift=5.72cm]
+\node[anchor=north west,align=left,inner sep=0pt] at (-.63,6.28){$k_r=k_z=k$, constant\\[2pt]
+$k=20\,\mathrm{W/(m\cdot{}^\circ C)}$\\[2pt]
+$g_0=10^7\,\mathrm{W/m^3}$ (internal heat generation)\\[2pt]
+$T_0=100^\circ\mathrm C,\ R_0=0.02$ m};
+\draw[profile,fill=Light] (0,0) rectangle (4,2);
+\foreach \i in {1,2,3}\draw[mesh] (\i,0)--(\i,2);
+\draw[axis] (0,0)--(5.1,0) node[right]{$r$};
+\draw[axis] (0,0)--(0,2.86) node[left]{$z$};
+\foreach \i in {0,...,4}{
+\pgfmathtruncatemacro{\a}{\i+1}\pgfmathtruncatemacro{\b}{\i+6}
+\ifnum\i=4\def\sty{dot}\else\def\sty{joint}\fi
+\node[\sty,label=below:\a] at (\i,0){};
+\ifnum\i=0\node[joint,label=left:6] at (0,2){};\else\node[\sty,label=above:\b] at (\i,2){};\fi}
+\draw[Guide] (0,-.55)--(0,-1) (4,-.55)--(4,-1) (4.12,2)--(4.58,2);
+\draw[measure] (0,-.84)--(4,-.84) node[midway,below]{$R_0$} (4.38,0)--(4.38,2) node[midway,right]{1.0};
+\end{scope}
+\end{tikzpicture}

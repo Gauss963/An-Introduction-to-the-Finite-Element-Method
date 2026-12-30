@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small]
+\foreach \x/\p in {0/a,7.3/b}{
+\begin{scope}[xshift=\x cm]
+\draw[profile,fill=Light] (0,0) rectangle (4.4,2.9);
+\draw[axis] (0,0)--(5.16,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,3.65) node[left]{$y$};
+\draw[measure] (0,-.51)--(4.4,-.51) node[midway,fill=white]{$a$} (-.52,0)--(-.52,2.9) node[midway,fill=white]{$b$};
+\foreach \i in {0,4.4}\draw[Guide] (\i,-.21)--(\i,-.66);
+\foreach \i in {0,2.9}\draw[Guide] (-.23,\i)--(-.68,\i);
+\foreach \X/\Y/\i/\a in {0/0/1/below left,4.4/0/2/below right,4.4/2.9/3/above,0/2.9/4/above left}
+\node[joint,label=\a:\i] at (\X,\Y){};
+\ifdim\x pt=0pt
+ \foreach \X/\Y/\i in {.24/.23/1,4.16/.23/2,4.16/2.67/3,.24/2.67/4}\node[FieldTeal] at (\X,\Y){\i};
+\else
+ \draw[mesh] (0,0)--(4.4,2.9);
+ \foreach \X/\Y/\i in {.24/2.67/1,.24/.57/2,.84/.21/3,4.16/.23/1,4.16/2.32/2,3.56/2.7/3}\node[FieldTeal] at (\X,\Y){\i};
+ \node[member] at (3.05,.93){1};\node[member] at (1.35,1.97){2};
+\fi
+\node at (2.2,-1.01){(\p)};
+\end{scope}}
+\end{tikzpicture}

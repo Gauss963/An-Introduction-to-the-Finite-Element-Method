@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small]
+\foreach \y in {0,-3.87}\draw[profile,fill=Light] (0,\y-.16) rectangle (6.3,\y+.16);
+\foreach \x/\s in {0/-1,6.3/1}{
+ \draw[Ink,very thick] (\x,-.59)--(\x,.55);
+ \path[support] (\x,-.59) rectangle ++(.32*\s,1.14);
+ \draw[Guide] (\x,-.59)--(\x,-1.07);}
+\draw[ForceRed] (0,1.36)--(6.3,1.36) (2.62,1.36) to[bend left] (3.05,1.97) node[right]{$q_0$};
+\foreach \i in {0,...,10}\draw[load] (.63*\i,1.36)--(.63*\i,.16);
+\node[right] at (7.09,0){Uniformly distributed load};
+\draw[measure] (0,-.73)--(6.3,-.73) node[midway,fill=white]{$L$};
+\draw[Guide,fill=Light] (2.98,-1.54)--(3.32,-1.54)--(3.32,-2.42)--(3.52,-2.42)--(3.15,-2.89)--(2.78,-2.42)--(2.98,-2.42)--cycle;
+\foreach \x/\s/\p in {0/-1/right,6.3/1/left}{
+ \draw[load,thick] (\x,-4.03)--(\x,-5.21) node[\p,pos=.85]{$\dfrac{q_0h}{2}$};
+ \draw[load,thick] (\x+.42*\s,-4.64)..controls(\x+.96*\s,-4.15) and (\x+.91*\s,-3.58)..(\x+.16*\s,-3.18);
+ \node[ForceRed] at (\x-.35*\s,-2.89){$\dfrac{q_0h^2}{12}$};}
+\node[right,align=center] at (7.18,-3.87){Statically equivalent point loads\\as computed by Eq. (5.2.19)};
+\end{tikzpicture}

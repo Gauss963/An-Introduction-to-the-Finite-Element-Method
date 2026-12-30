@@ -1,0 +1,26 @@
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \x in {0,3.2}{
+ \draw[profile,fill=Light] (\x-.15,0)--(\x+.15,0)--(\x+.65,-5.6)--(\x-.65,-5.6)--cycle;}
+\path[support] (-1.43,-5.6) rectangle (1.43,-6);
+\draw[thick] (-1.43,-5.6)--(1.43,-5.6);
+\draw[load,thick] (0,1) node[above] {$P$}--(0,0);
+\foreach \i in {0,...,4}\draw[load] (0,-.21-\i*1.11)--++(0,-.83);
+\draw[Guide] (0,-2.65)--(-.8,-2.11) node[left,align=center] {Body force,\\$g(x)$};
+\draw[measure] (1.46,0)--node[fill=white] {$L$} (1.46,-5.6);
+\draw[Guide] (1.22,0)--(1.7,0) (3.55,0)--(4.14,0);
+\draw[axis] (3.85,0)--(3.85,-.94) node[below] {$x$};
+\draw[FieldTeal,pattern=north west lines,pattern color=FieldTeal]
+(2.8625,-2.1)--(3.5375,-2.1)--(3.6268,-3.1)--(2.7732,-3.1)--cycle;
+\foreach \x in {4,7.7}{
+ \foreach \y in {-2.1,-3.1}\draw[Guide] (\x-.2,\y)--(\x+.2,\y);
+ \draw[measure] (\x,-2.1)--node[right] {$\Delta x$} (\x,-3.1);}
+\draw[profile,fill=Light] (5.06,-2.48)--++(.47,0)--++(0,.15)--++(.24,-.27)--++(-.24,-.27)--++(0,.15)--++(-.47,0)--cycle;
+\begin{scope}[shift={(6.62,-2.6)}]
+\draw[profile,fill=Light] (-.42,.42)--(-.55,-.43) arc(180:360:.55 and .22)--(.42,.42)--cycle;
+\draw[guide] (-.55,-.43) arc(180:0:.55 and .22);
+\draw[profile,fill=FieldTeal!15] (0,.42) ellipse (.42 and .22);
+\draw[load] (0,.42)--(0,1.54) node[above] {Stress, $(A\sigma)_x$};
+\draw[load] (0,-.65)--(0,-1.4) node[below] {Stress, $(A\sigma)_{x+\Delta x}$};
+\draw[Guide] (0,0)--(.99,.98) node[right] {Body force, $g(x)$};
+\end{scope}
+\end{tikzpicture}

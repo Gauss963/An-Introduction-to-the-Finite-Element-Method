@@ -1,5 +1,5 @@
 % Source PDF 167
-\chapter{Second-Order Differential Equations in One Dimension: Applications}
+\chapter[Second-Order Differential Equations in One Dimension:\texorpdfstring{\protect\newline}{ }Applications]{Second-Order Differential Equations in One Dimension: Applications}
 \origpage{155}%
 \section{Preliminary Comments}
 
@@ -221,6 +221,7 @@ Equations (4.2.11) and (4.3.12) are the same with the following correspondence:
 \[R_e \sim R_{th}^e, \quad I_i^e \sim Q_i^e, \quad V_i^e \sim T_i^e\tag{4.3.14}\]
 This allows us to model complicated problems involving both series and parallel thermal resistances. Typical problems and their electrical analogies are shown in Figure 4.3.2.
 
+\Needspace{6\baselineskip}
 \subsection{Numerical Examples}
 
 \examplehead{4.3.1}{}
@@ -531,6 +532,7 @@ $r/R_0$ & element & elements & elements & elements & Exact \\
 % Source PDF 193
 \origpage{181}%
 \clearpage
+\addtocontents{toc}{\protect\newpage}
 \section{Fluid Mechanics}
 
 \subsection{Governing Equations}
@@ -661,7 +663,7 @@ subject to the boundary conditions
 Equation (4.5.5a) is a special case of the model equation (3.2.1) with the following correspondence:
 \[a(x) = 0.25 E(1+x), \quad f(x) = 6.25(1+x)\tag{4.5.6}\]
 For a typical linear element, the stiffness matrix and force vector can be computed using Eq. (3.2.31b). We have
-\[\begin{aligned}[K^e] &= \frac{E}{4h_e} \left[ 1 + \frac{1}{2} (x_e + x_{e+1}) \right] \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}\\ \{f^e\} &= 6.25 \frac{h_e}{2} \left( \begin{Bmatrix} 1 \\ 1 \end{Bmatrix} + \frac{1}{3} \begin{Bmatrix} x_{e+1} + 2x_e \\ 2x_{e+1} + x_e \end{Bmatrix} \right)\end{aligned}\tag{4.5.7}\]
+\[\begin{aligned}{}[K^e] &= \frac{E}{4h_e} \left[ 1 + \frac{1}{2} (x_e + x_{e+1}) \right] \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}\\ \{f^e\} &= 6.25 \frac{h_e}{2} \left( \begin{Bmatrix} 1 \\ 1 \end{Bmatrix} + \frac{1}{3} \begin{Bmatrix} x_{e+1} + 2x_e \\ 2x_{e+1} + x_e \end{Bmatrix} \right)\end{aligned}\tag{4.5.7}\]
 % Source PDF 199
 \origpage{187}%
 Let us consider a two-element mesh with $h_1 = h_2 = 1$ m. We have

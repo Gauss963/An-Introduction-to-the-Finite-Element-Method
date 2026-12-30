@@ -1006,32 +1006,26 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (figures/fig-4.3.7) [23] [24] [25] [26
 
 ] (figures/fig-4.4.1) [27] [28] [29]
-(figures/fig-4.5.1) [30]
-
-Package amsmath Warning: Bracket group [K^e] at formula start!
-(amsmath)                It could be a misspelled positional argument.
-(amsmath)                If it belongs to the formula add a \relax in
-(amsmath)                front to hide it on input line 664.
-
-[31] (figures/fig-4.5.2) [32] [33] [34] (figures/fig-4.5.3) [35] [36]
-(figures/fig-4.5.4) [37] (figures/fig-4.6.1) (figures/fig-4.6.2) [38] [39]
-(figures/fig-4.6.3) [40] [41] [42] [43] (figures/fig-4.6.4) [44]
-(figures/fig-4.6.5) [45] [46] [47] [48] (figures/fig-4.6.6) [49] [50] [51]
-(figures/fig-4.6.7) [52] [53] [54] [55] [56] (figures/fig-P4.1)
-(figures/fig-P4.2) [57] (figures/fig-P4.3) (figures/fig-P4.4) [58]
-(figures/fig-P4.5) (figures/fig-P4.6) [59] (figures/fig-P4.7) (figures/fig-P4.8
-) [60] (figures/fig-P4.10) (figures/fig-P4.12) [61] (figures/fig-P4.14)
-[62] [63] (figures/fig-P4.16) (figures/fig-P4.17) [64] [65] (figures/fig-P4.20)
-[66] (figures/fig-P4.21) (figures/fig-P4.22) [67] (figures/fig-P4.25) [68]
-(figures/fig-P4.26) (figures/fig-P4.27) (figures/fig-P4.28) [69]
-(figures/fig-P4.29) (figures/fig-P4.30) (figures/fig-P4.31) (figures/fig-P4.32)
-[70] (figures/fig-P4.34) [71] (figures/fig-P4.35) (figures/fig-P4.36)
+(figures/fig-4.5.1) [30] [31] (figures/fig-4.5.2) [32] [33] [34]
+(figures/fig-4.5.3) [35] [36] (figures/fig-4.5.4) [37] (figures/fig-4.6.1)
+(figures/fig-4.6.2) [38] [39] (figures/fig-4.6.3) [40] [41] [42] [43]
+(figures/fig-4.6.4) [44] (figures/fig-4.6.5) [45] [46] [47] [48]
+(figures/fig-4.6.6) [49] [50] [51] (figures/fig-4.6.7) [52] [53] [54] [55]
+[56] (figures/fig-P4.1) (figures/fig-P4.2) [57] (figures/fig-P4.3)
+(figures/fig-P4.4) [58] (figures/fig-P4.5) (figures/fig-P4.6) [59]
+(figures/fig-P4.7) (figures/fig-P4.8) [60] (figures/fig-P4.10)
+(figures/fig-P4.12) [61] (figures/fig-P4.14) [62] [63] (figures/fig-P4.16)
+(figures/fig-P4.17) [64] [65] (figures/fig-P4.20) [66] (figures/fig-P4.21)
+(figures/fig-P4.22) [67] (figures/fig-P4.25) [68] (figures/fig-P4.26)
+(figures/fig-P4.27) (figures/fig-P4.28) [69] (figures/fig-P4.29)
+(figures/fig-P4.30) (figures/fig-P4.31) (figures/fig-P4.32) [70]
+(figures/fig-P4.34) [71] (figures/fig-P4.35) (figures/fig-P4.36)
 (figures/fig-P4.38) (figures/fig-P4.39) (figures/fig-P4.40) (figures/fig-P4.41)
 [72] (figures/fig-P4.42) (figures/fig-P4.43) (figures/fig-P4.44) [73]
 (figures/fig-P4.45) [74]) [75
 
 ] (part-4.aux)
 Package rerunfilecheck Info: File `part-4.out' has not changed.
-(rerunfilecheck)             Checksum: 74A274F3CC8AA03575C461C74BEC271A;4865.
+(rerunfilecheck)             Checksum: 0C625A835FCD54E882578906A7D7955A;4860.
  )
-Output written on part-4.xdv (75 pages, 2284172 bytes).
+Output written on part-4.xdv (75 pages, 2284264 bytes).

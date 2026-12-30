@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small,inner sep=2pt]
+\draw[axis](0,0)--(0,7.53);
+\draw[axis](0,0)--(7.37,0);
+\node[below]at(5.87,0){$\log h$};
+\node[left,BodyBlue]at(0,6.87){$\log\|e\|_1$};
+\node[left,FieldTeal]at(0,5.85){$\log\|e\|_0$};
+\draw[FieldTeal,dashed](0,1.56)--(.68,2.92);
+\draw[FieldTeal,very thick](.68,2.92)--(2.74,7.04);
+\draw[FieldTeal](1.58,4.72)--node[below]{1}(2.19,4.72)--node[right]{2}(2.19,5.94);
+\draw[FieldTeal](2.56,6.68)--(3.15,6.38)node[right]{$\log\|e\|_0=\log c_1+2\log h$};
+\draw[BodyBlue,dashed](0,.61)--(2,2.61);
+\draw[BodyBlue,very thick](2,2.61)--(5.23,5.84);
+\draw[BodyBlue](3.48,4.09)--node[below]{1}(4.09,4.09)--node[right]{1}(4.09,4.7);
+\draw[BodyBlue](4.66,5.27)--(5.39,4.94)node[right]{$\log\|e\|_1=\log c_2+\log h$};
+\draw[Guide](-1.15,0)--(0,0)(-1.15,1.56)--(.3,1.56)(0,.61)--(1.09,.61);
+\draw[measure](-.78,0)--node[left,FieldTeal]{$\log c_1$}(-.78,1.56);
+\draw[measure](.48,0)--(.48,.61);
+\draw[BodyBlue](.55,.31)--(1.41,.51)node[right]{$\log c_2$};
+\end{tikzpicture}

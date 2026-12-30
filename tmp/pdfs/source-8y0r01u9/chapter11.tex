@@ -1,0 +1,558 @@
+% Source PDF 614
+\chapter{Plane Elasticity}
+\origpage{607}%
+\section{Introduction}
+
+Elasticity is the part of solid mechanics that deals with stress and deformation of solid continua. Linearized elasticity is concerned with small deformations (i.e., strains and displacements that are very small compared to unity) in linear elastic solids (i.e., obey Hooke's law). There is a class of problems in elasticity whose solutions (i.e., displacements and stresses) are not dependent on one of the coordinates because of their geometry, boundary conditions, and external applied loads. Such problems are called plane elasticity problems. The plane elasticity problems considered here are grouped into \emph{plane strain} and \emph{plane stress} problems. Both classes of problems are described by a set of two \emph{coupled} partial differential equations expressed in terms of two dependent variables that represent the two components of the displacement vector. The governing equations of plane strain problems differ from those of the plane stress problems only in the coefficients of the differential equations.
+
+The primary objective of this chapter is three-fold: (1) review the governing equations in the Cartesian rectangular coordinate system ($x, y, z$), (2) develop the weak forms, and (3) construct finite element model of the plane elasticity equations. The treatment of topics (2) and (3) proceeds along the same lines as the discussion in Chapter~10 on viscous incompressible fluids. In fact, the governing equations of the two fields are quite similar, as we shall see shortly. We utilize suitable approximation functions from the library of two-dimensional finite element interopolation functions already developed in Chapters 8 and 9 to derive finite element equations.
+
+\section{Governing Equations}
+
+\subsection{Plane Strain}
+
+Plane strain problems are characterized by the displacement field
+\[u_x = u_x(x, y), \quad u_y = u_y(x, y), \quad u_z = 0\tag{11.2.1}\]
+where $(u_x, u_y, u_z)$ denote the components of the displacement vector $\mathbf{u}$ in the $(x, y, z)$ coordinate system. The displacement field (11.2.1) results in the following strain field:
+\[\begin{aligned} \varepsilon_{xz} &= \varepsilon_{yz} = \varepsilon_{zz} = 0 \\ \varepsilon_{xx} &= \frac{\partial u_x}{\partial x}, \quad 2\varepsilon_{xy} = \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x}, \quad \varepsilon_{yy} = \frac{\partial u_y}{\partial y} \end{aligned}\tag{11.2.2}\]
+% Source PDF 615
+\origpage{608}%
+Clearly, the body is in a state of plane strain. For an orthotropic material, with principal material axes $(x_1, x_2, x_3)$ coinciding with the $(x, y, z)$ coordinates, the stress components are given by
+\[\sigma_{xz} = \sigma_{yz} = 0, \quad \sigma_{zz} = E_3 \left( \frac{\nu_{13}}{E_1} \sigma_{xx} + \frac{\nu_{23}}{E_2} \sigma_{yy} \right)\tag{11.2.3a}\]
+\[\begin{Bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{xy} \end{Bmatrix} = \begin{bmatrix} \bar{c}_{11} & \bar{c}_{12} & 0 \\ \bar{c}_{12} & \bar{c}_{22} & 0 \\ 0 & 0 & \bar{c}_{66} \end{bmatrix} \begin{Bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \end{Bmatrix}\tag{11.2.3b}\]
+where $\bar{c}_{ij}$ are the elastic stiffnesses
+\[\begin{aligned} \bar{c}_{11} &= \frac{E_1(1 - \nu_{12})}{(1 + \nu_{12})(1 - \nu_{12} - \nu_{21})} \\ \bar{c}_{22} &= \frac{E_2(1 - \nu_{21})}{(1 + \nu_{21})(1 - \nu_{12} - \nu_{21})} \\ \bar{c}_{12} &= \nu_{12}\bar{c}_{22}, \quad \bar{c}_{66} = G_{12} \end{aligned}\tag{11.2.4}\]
+and $E_1$ and $E_2$ are principal (Young's) moduli in the $x$ and $y$ directions, respectively, $G_{12}$ the shear modulus in the $xy$ plane, and $\nu_{12}$ and $\nu_{21}$ the Poisson ratio (i.e., the negative of the ratio of the transverse strain in the $y$ direction to the strain in the $x$ direction when stress is applied in the $x$ direction). The Poisson ratio $\nu_{21}$ can be computed from the reciprocal relation
+\[\nu_{21} = \nu_{12} \frac{E_2}{E_1}\tag{11.2.5}\]
+Additional engineering constants $E_3$, $\nu_{23}$, and $\nu_{13}$ are required to compute $\sigma_{zz}$. For an isotropic material, we have
+\[E_1 = E_2 = E_3 = E, \quad \nu_{12} = \nu_{21} = \nu_{13} = \nu_{23} = \nu, \quad G_{12} = G = \frac{E}{2(1 + \nu)}\tag{11.2.6}\]
+The equations of motion of three-dimensional linear elasticity, $\sigma_{ij,j} + f_i = \rho \ddot{u}_i$ with the body force components $f_3 = f_z = 0$, $f_1 = f_x = f_y(x, y)$, and $f_2 = f_y = f_y(x, y)$, and $\rho$ the density of the material, reduce to the following two plane strain equations of motion
+\[\rho \frac{\partial^2 u_x}{\partial t^2} - \frac{\partial \sigma_{xx}}{\partial x} - \frac{\partial \sigma_{xy}}{\partial y} - f_x = 0\tag{11.2.7}\]
+\[\rho \frac{\partial^2 u_y}{\partial t^2} - \frac{\partial \sigma_{xy}}{\partial x} - \frac{\partial \sigma_{yy}}{\partial y} - f_y = 0\tag{11.2.8}\]
+An example of a plane strain problem is provided by the long cylindrical member under external loads that are independent of $z$, as shown in Fig.~11.2.1. For cross sections sufficiently far from the ends, it is clear that the displacement $u_z$ is zero and that $u_x$ and $u_y$ are independent of $z$, i.e., a state of plane strain exists.
+
+\subsection{Plane Stress}
+
+A state of plane stress is defined as one in which the following stress field exists:
+\[\begin{aligned} \sigma_{xz} &= \sigma_{yz} = \sigma_{zz} = 0 \\ \sigma_{xx} &= \sigma_{xx}(x, y), \quad \sigma_{xy} = \sigma_{xy}(x, y), \quad \sigma_{yy} = \sigma_{yy}(x, y) \end{aligned}\tag{11.2.9a}\]
+% Source PDF 616
+\origpage{609}%
+\clearpage\bookfig{11.2.1}{A hollow cylindrical member with internal and external applied loads.}
+
+The strain field associated with the stress field in (11.2.9a) is
+\[\begin{Bmatrix}\varepsilon_{xx}\\\varepsilon_{yy}\\2\varepsilon_{xy}\end{Bmatrix}=\begin{bmatrix} s_{11} & s_{12} & 0 \\ s_{12} & s_{22} & 0 \\ 0 & 0 & s_{66} \end{bmatrix}\begin{Bmatrix}\sigma_{xx}\\\sigma_{yy}\\\sigma_{xy}\end{Bmatrix}\tag{11.2.9b}\]
+\[\varepsilon_{xz} = \varepsilon_{yz} = 0, \quad \varepsilon_{zz} = s_{13}\sigma_{xz} + s_{23}\sigma_{yz}\tag{11.2.9c}\]
+where $s_{ij}$ are the elastic compliances
+\[\begin{aligned} s_{11} &= \frac{1}{E_1}, \quad s_{22} = \frac{1}{E_2}, \quad s_{33} = \frac{1}{E_3} \\ s_{12} &= -\nu_{21}s_{22} = -\nu_{12}s_{11}, \quad s_{66} = \frac{1}{G_{12}} \\ s_{13} &= -\nu_{31}s_{33} = -\nu_{13}s_{11}, \quad s_{23} = -\nu_{32}s_{33} = -\nu_{23}s_{22} \end{aligned}\tag{11.2.10}\]
+The inverse of (11.2.9b) is given by
+\[\begin{Bmatrix}\sigma_{xx}\\\sigma_{yy}\\\sigma_{xy}\end{Bmatrix}=\begin{bmatrix} \hat c_{11} & \hat c_{12} & 0 \\ \hat c_{12} & \hat c_{22} & 0 \\ 0 & 0 & \hat c_{66} \end{bmatrix}\begin{Bmatrix}\varepsilon_{xx}\\\varepsilon_{yy}\\2\varepsilon_{xy}\end{Bmatrix}\tag{11.2.11}\]
+where $\hat{c}_{ij}$ are the elastic stiffnesses
+\[\begin{aligned} \hat{c}_{11} &= \frac{E_1}{(1 - \nu_{12}\nu_{21})}, \quad \hat{c}_{22} = \frac{E_2}{(1 - \nu_{12}\nu_{21})} \\ \hat{c}_{12} &= \nu_{12}\hat{c}_{22} = \nu_{21}\hat{c}_{11}, \quad \hat{c}_{66} = G_{12} \end{aligned}\tag{11.2.12}\]
+The equations of motion of a plane stress problem are the same as those listed in Eqs. (11.2.7) and (11.2.8). Note that the equations of motion of plane stress and plane strain differ from each other only on account of the difference in the constitutive equations for the two cases.
+% Source PDF 617
+\origpage{610}%
+\bookfig{11.2.2}{A thin plate in a state of plane stress.}
+
+An example of a plane stress problem is provided by a thin plate under external loads applied in the $xy$ plane (or parallel to it) that are independent of $z$, as shown in Fig.~11.2.2. The top and bottom surfaces of the plate are assumed to be traction free, and the specified boundary forces are in the $xy$ plane so that $f_z = 0$ and $u_z = 0$.
+
+\subsection{Summary of Equations}
+
+The governing equations for the two types of plane elasticity problems discussed above are summarized below, both in expanded form and vector form.
+
+\topic{\emph{Equations of Motion}}
+\[\begin{aligned}\frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + f_x &= \rho \frac{\partial^2 u_x}{\partial t^2} \\ \frac{\partial \sigma_{xy}}{\partial x} + \frac{\partial \sigma_{yy}}{\partial y} + f_y &= \rho \frac{\partial^2 u_y}{\partial t^2}\end{aligned}\tag{11.2.13a}\]
+or
+\[\mathbf{D}^* \bm{\sigma} + \mathbf{f} = \rho \ddot{\mathbf{u}}\tag{11.2.13b}\]
+where $f_x$ and $f_y$ denote the components of the body force vector (measured per unit volume) along the $x$ and $y$ directions, respectively, $\rho$ is the density of the material, and
+\[\mathbf{D}^* = \begin{bmatrix} \partial/\partial x & 0 & \partial/\partial y \\ 0 & \partial/\partial y & \partial/\partial x \end{bmatrix}, \quad \bm{\sigma} = \begin{Bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{xy} \end{Bmatrix}, \quad \mathbf{f} = \begin{Bmatrix} f_x \\ f_y \end{Bmatrix}, \quad \mathbf{u} = \begin{Bmatrix} u_x \\ u_y \end{Bmatrix}\tag{11.2.13c}\]
+\topic{\emph{Strain-Displacement Relations}}
+\[\varepsilon_{xx} = \frac{\partial u_x}{\partial x}, \quad \varepsilon_{yy} = \frac{\partial u_y}{\partial y}, \quad 2\varepsilon_{xy} = \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x}\tag{11.2.14a}\]
+or
+\[\bm{\varepsilon} = \mathbf{D}\mathbf{u}, \quad \bm{\varepsilon} = \begin{Bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \end{Bmatrix}, \quad \mathbf{D} = (\mathbf{D}^*)^T\tag{11.2.14b}\]
+% Source PDF 618
+\origpage{611}%
+\topic{\emph{Stress-Strain (or Constitutive) Relations}}
+\[\begin{Bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{xy} \end{Bmatrix} = \begin{bmatrix} c_{11} & c_{12} & 0 \\ c_{12} & c_{22} & 0 \\ 0 & 0 & c_{66} \end{bmatrix} \begin{Bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \end{Bmatrix}\tag{11.2.15a}\]
+or
+\[\bm\sigma = \mathbf{C}\bm\varepsilon, \quad \mathbf{C} = \begin{bmatrix} c_{11} & c_{12} & 0 \\ c_{12} & c_{22} & 0 \\ 0 & 0 & c_{66} \end{bmatrix}\tag{11.2.15b}\]
+where $c_{ij}$ ($c_{ji} = c_{ij}$) are the elasticity (material) constants for an orthotropic medium with the material principal directions $(x_1, x_2, x_3)$ coinciding with the coordinate axes $(x, y, z)$ used to describe the problem. The $c_{ij}$ can be expressed in terms of the engineering constants $(E_1, E_2, \nu_{12}, G_{12})$ for an orthotropic material by Eqs. (11.2.3b) for plane strain problems ($c_{ij} = \bar{c}_{ij}$) and by Eqs. (11.2.11) for plane stress problems ($c_{ij} = \hat{c}_{ij}$).
+
+\topic{\emph{Boundary Conditions}}
+Natural boundary conditions are
+\[\left.\begin{aligned} t_x \equiv \sigma_{xx}n_x + \sigma_{xy}n_y = \hat{t}_x \\ t_y \equiv \sigma_{xy}n_x + \sigma_{yy}n_y = \hat{t}_y \end{aligned}\right\} \quad \text{on } \Gamma_\sigma\tag{11.2.16a}\]
+or
+\[\mathbf{t} \equiv \bar{\bm\sigma}\mathbf{n} = \hat{\mathbf{t}} \text{ on } \Gamma_\sigma, \quad \mathbf{n} = \begin{Bmatrix} n_x \\ n_y \end{Bmatrix}, \quad \bar{\bm\sigma} = \begin{bmatrix} \sigma_{xx} & \sigma_{xy} \\ \sigma_{xy} & \sigma_{yy} \end{bmatrix}\tag{11.2.16b}\]
+Essential boundary conditions are
+\[u_x = \hat{u}_x, \quad u_y = \hat{u}_y \quad \text{on } \Gamma_u\tag{11.2.17a}\]
+or
+\[\mathbf{u} = \hat{\mathbf{u}} \quad \text{on } \Gamma_u\tag{11.2.17b}\]
+where $(n_x, n_y)$ denote the components (or direction cosines) of the unit normal vector on the boundary $\Gamma$; $\Gamma_\sigma$ and $\Gamma_u$ are (disjoint) portions of the boundary; $\hat{t}_x$ and $\hat{t}_y$ denote the components of the specified traction vector; and $\hat{u}_x$ and $\hat{u}_y$ are the components of specified displacement vector. Only one element of each pair, $(u_x, t_x)$ and $(u_y, t_y)$, may be specified at a boundary point.
+
+Equations (11.2.7) and (11.2.8) can be expressed in terms of only the displacements $u_x$ and $u_y$ by substituting Eqs. (11.2.14) into Eqs. (11.2.15), and the result into Eqs. (11.2.13):
+\[\begin{aligned} -\frac{\partial}{\partial x} \left( c_{11} \frac{\partial u_x}{\partial x} + c_{12} \frac{\partial u_y}{\partial y} \right) - \frac{\partial}{\partial y} \left[ c_{66} \left( \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \right) \right] &= f_x - \rho \frac{\partial^2 u_x}{\partial t^2} \\ -\frac{\partial}{\partial x} \left[ c_{66} \left( \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \right) \right] - \frac{\partial}{\partial y} \left( c_{12} \frac{\partial u_x}{\partial x} + c_{22} \frac{\partial u_y}{\partial y} \right) &= f_y - \rho \frac{\partial^2 u_y}{\partial t^2} \end{aligned}\tag{11.2.18a}\]
+or
+\[-\mathbf{D}^* \mathbf{C} \mathbf{D} \mathbf{u} = \mathbf{f} + \rho \ddot{\mathbf{u}}\tag{11.2.18b}\]
+% Source PDF 619
+\origpage{612}%
+The boundary stress components (or tractions) can also be expressed in terms of the displacements:
+\[\begin{aligned}t_x &= \left( c_{11} \frac{\partial u_x}{\partial x} + c_{12} \frac{\partial u_y}{\partial y} \right) n_x + c_{66} \left( \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \right) n_y \\ t_y &= c_{66} \left( \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \right) n_x + \left( c_{12} \frac{\partial u_x}{\partial x} + c_{22} \frac{\partial u_y}{\partial y} \right) n_y\end{aligned}\tag{11.2.19a}\]
+or
+\[\mathbf{t} = \mathbf{\bar{n}} \mathbf{C} \mathbf{D} \mathbf{u}, \quad \mathbf{\bar{n}} = \begin{bmatrix} n_x & 0 & n_y \\ 0 & n_y & n_x \end{bmatrix}\tag{11.2.19b}\]
+This completes the review of the governing equations of a plane elastic body undergoing small deformations. Next, we discuss the finite element model development of the equations.
+
+\section{Weak Formulations}
+
+\subsection{Preliminary Comments}
+
+Here, we study two different ways of constructing the weak forms and associated finite element model of the plane elasticity equations (11.2.18a) and (11.2.19a). The first one uses the principle of virtual displacements (or the principle of minimum total potential energy), expressed in terms of matrices relating displacements to strains, strains to stresses, and the equations of motion. This approach is used in most finite element texts on solid mechanics. The second approach follows a procedure consistent with the previous sections and employs the weak formulation of Eqs. (11.2.18a) and (11.2.19a) to construct the finite element model. Of course, both methods give, mathematically, the \emph{same} finite element model, but differ in their algebraic forms.
+
+\subsection{Principle of Virtual Displacements in Vector Form}
+
+Here, we use the (dynamic version of) the principle of virtual displacements [see Reddy (2002)] applied to a plane elastic finite element $\Omega_e$ with volume $V_e = h_e \Omega_e$ (see Fig.~11.3.1)
+\[0 = \int_{V_e} (\sigma_{ij} \delta \varepsilon_{ij} + \rho \ddot{u}_i \delta u_i) \dd V - \int_{V_e} f_i \delta u_i \dd V - \oint_{s_e} \hat{t}_i \delta u_i \dd s\tag{11.3.1}\]
+where $s_e$ is the surface of the volume element $V_e$, $h_e$ is the thickness of the element, $\delta$ denotes the variational operator, $\sigma_{ij}$ and $\varepsilon_{ij}$ are the components of stress and strain tensors, respectively, and $f_i$ and $\hat{t}_i$ are the components of the body force and boundary stress vectors, respectively. The correspondence between the $(x, y)$ components and $(x_1, x_2)$ components is given by
+\[\begin{aligned} \sigma_{11} &= \sigma_{xx}, \quad \sigma_{12} = \sigma_{xy}, \quad \sigma_{22} = \sigma_{yy}, \quad \varepsilon_{11} = \varepsilon_{xx}, \quad \varepsilon_{12} = \varepsilon_{xy}, \quad \varepsilon_{22} = \varepsilon_{yy} \\ u_1 &= u_x, \quad u_2 = u_y, \quad h_e f_1 = f_x, \quad h_e f_2 = f_y, \quad h_e t_1 = t_x, \quad h_e t_2 = t_y \end{aligned}\tag{11.3.2}\]
+The first term in Eq. (11.3.1) corresponds to the virtual strain energy stored in the body, the second term corresponds to the kinetic energy stored in the body, the third term represents the virtual work done by the body forces, and the fourth term represents the virtual work done by the surface tractions. We assume that all quantities are independent of the
+
+% Source PDF 620
+\origpage{613}%
+thickness coordinate, $z$. Hence,
+\[\begin{gathered} 0 = \int_{\Omega_e} h_e [\sigma_{xx} \delta \varepsilon_{xx} + \sigma_{yy} \delta \varepsilon_{yy} + 2\sigma_{xy} \delta \varepsilon_{xy} + \rho(\ddot{u}_x \delta u_x + \ddot{u}_y \delta u_y)] \dd x \dd y \\ - \int_{\Omega_e} (f_x \delta u_x + f_y \delta u_y) \dd x \dd y - \oint_{\Gamma_e} (t_x \delta u_x + t_y \delta u_y) \dd s \end{gathered}\tag{11.3.3}\]
+wherein, now, $f_x$ and $f_y$ are body forces per unit area and $t_x$ and $t_y$ are boundary forces per unit length. When the stresses are expressed in terms of strains through Eq. (11.2.15a) and strains in terms of displacements by Eq. (11.2.14a), Eq. (11.3.3) takes the form associated with minimizing the total potential energy, $\delta \Pi_e = 0$.
+
+Equation (11.3.3) can be rewritten using the notation introduced in Eqs. (11.2.13)--(11.2.15) (note that $\delta \bm\varepsilon = \mathbf{D} \delta \mathbf{u}$ and $(\mathbf{A}\mathbf{B})^T = \mathbf{B}^T \mathbf{A}^T$)
+\[0 = \int_{\Omega_e} h_e [(\mathbf{D} \delta \mathbf{u})^T \mathbf{C} (\mathbf{D} \mathbf{u}) + \rho \mathbf{u}^T \ddot{\mathbf{u}}] \dd \mathbf{x} - \int_{\Omega_e} (\delta \mathbf{u})^T \mathbf{f} \dd \mathbf{x} - \oint_{\Gamma_e} (\delta \mathbf{u})^T \mathbf{t} \dd s\tag{11.3.4}\]
+\bookfig{11.3.1}{(a) Finite element discretization of a plane elastic domain and (b) a typical finite element.}
+
+\subsection{Weak Form of the Governing Differential Equations}
+
+Here we present an alternative procedure to develop the weak form of the plane elasticity equations (11.2.18a) and (11.2.18b). The present approach, which has been used throughout the book thus far, does not require knowledge of the principles of virtual displacements or the total minimum potential energy but only needs the governing differential equations of the problem. We use the three-step procedure for each of the two differential equations: multiply the first equation with a weight function $w_1$ and integrate by parts to trade the differentiation equally between the weight function and the dependent variables $(u_x, u_y)$. We have
+\[\begin{gathered} 0 = \int_{\Omega_e} h_e \left( \frac{\partial w_1}{\partial x} \sigma_{xx} + \frac{\partial w_1}{\partial y} \sigma_{xy} - w_1 f_x + \rho w_1 \ddot{u}_x \right) \dd x \dd y \\ - \oint_{\Gamma_e} h_e w_1 (\sigma_{xx} n_x + \sigma_{xy} n_y) \dd s \end{gathered}\tag{11.3.5}\]
+% Source PDF 621
+\origpage{614}%
+Similarly, for the second equation, we have
+\[\begin{gathered} 0 = \int_{\Omega_e} h_e \left( \frac{\partial w_2}{\partial x} \sigma_{xy} + \frac{\partial w_2}{\partial y} \sigma_{yy} - w_2 f_y + \rho w_2 \ddot{u}_y \right) \dd x \dd y \\ - \oint_{\Gamma_e} h_e w_2 (\sigma_{xy} n_x + \sigma_{yy} n_y) \dd s \end{gathered}\tag{11.3.6}\]
+where
+\[\begin{gathered} \sigma_{xx} = c_{11} \frac{\partial u_x}{\partial x} + c_{12} \frac{\partial u_y}{\partial y}, \quad \sigma_{xy} = c_{66} \left( \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \right) \\ \sigma_{yy} = c_{12} \frac{\partial u_x}{\partial x} + c_{22} \frac{\partial u_y}{\partial y} \end{gathered}\tag{11.3.7}\]
+The last step of the development is to identify the primary and secondary variables of the formulation and rewrite the boundary integrals in terms of the secondary variables. Examination of the boundary integrals in Eqs. (11.3.5) and (11.3.6) reveals that the expressions in the parentheses constitute the secondary variables. By comparing these expressions with those in Eq. (11.2.16a), it follows that the boundary forces $t_x$ and $t_y$ are the secondary variables. The weight functions $w_1$ and $w_2$ are the first variations of $u_x$ and $u_y$, respectively. Thus, the final weak forms are given by
+\[\begin{gathered} 0 = \int_{\Omega_e} h_e \left[ \frac{\partial w_1}{\partial x} \left( c_{11} \frac{\partial u_x}{\partial x} + c_{12} \frac{\partial u_y}{\partial y} \right) + c_{66} \frac{\partial w_1}{\partial y} \left( \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \right) + \rho w_1 \ddot{u}_x \right] \dd x \dd y \\ - \int_{\Omega_e} h_e w_1 f_x \dd x \dd y - \oint_{\Gamma_e} h_e w_1 t_x \dd s \end{gathered}\tag{11.3.8a}\]
+\[\begin{gathered} 0 = \int_{\Omega_e} h_e \left[ c_{66}\frac{\partial w_2}{\partial x} \left( \frac{\partial u_x}{\partial y} + \frac{\partial u_y}{\partial x} \right) + \frac{\partial w_2}{\partial y} \left( c_{12} \frac{\partial u_x}{\partial x} + c_{22} \frac{\partial u_y}{\partial y} \right) + \rho w_2 \ddot{u}_y \right] \dd x \dd y \\ - \int_{\Omega_e} h_e w_2 f_y \dd x \dd y - \oint_{\Gamma_e} h_e w_2 t_y \dd s \end{gathered}\tag{11.3.8b}\]
+This completes the development of the weak formulation of the plane elasticity equations in (11.2.18a). The alternative formulation in Eqs. (11.3.8a) and (11.3.8b) is exactly the same as that in Eq. (11.3.4); one is in vector form and the other is in explicit form. Therefore, the finite element models developed using the weak forms (11.3.4) and (11.3.8a) and (11.3.8b) would be the same.
+
+\section{Finite Element Model}
+
+\subsection{General Model}
+
+Here, we develop the finite element model of the plane elasticity equations using both the expanded forms (11.3.8a) and (11.3.8b) as well as the vector form (11.3.4) so that readers with different backgrounds can follow the development. An examination of the weak forms (11.3.8a) and (11.3.8b) reveals that: (a) $u_x$ and $u_y$ are the primary variables, which must be carried as the primary nodal degrees of freedom, and (b) only first derivatives of $u_x$ and $u_y$ with respect to $x$ and $y$, respectively, appear. Therefore, $u_x$ and $u_y$ must be approximated by the Lagrange family of interpolation functions, and at least bilinear (i.e., linear both in $x$
+% Source PDF 622
+\origpage{615}%
+and $y$) interpolation is required. The simplest elements that satisfy those requirements are the linear triangular and linear quadrilateral elements. Although $u_x$ and $u_y$ are independent of each other, they are the components of the displacement vector. Therefore, both components should be approximated using the same type and degree of interpolation.
+
+Let $u_x$ and $u_y$ be approximated by the finite element interpolations (the element label $e$ is omitted in the interest of brevity)
+\[u_x \approx \sum_{j=1}^n u_x^j \psi_j(x, y), \quad u_y \approx \sum_{j=1}^n u_y^j \psi_j(x, y)\tag{11.4.1a}\]
+or
+\[\mathbf{u} = \begin{Bmatrix} u_x \\ u_y \end{Bmatrix} = \Psi \Delta, \quad \mathbf{w} = \delta \mathbf{u} = \begin{Bmatrix} w_1 = \delta u_x \\ w_2 = \delta u_y \end{Bmatrix} = \Psi \delta \Delta\tag{11.4.1b}\]
+where
+\[\begin{aligned} \Psi &= \begin{bmatrix} \psi_1 & 0 & \psi_2 & 0 & \dots & \psi_n & 0 \\ 0 & \psi_1 & 0 & \psi_2 & \dots & 0 & \psi_n \end{bmatrix} \\ \Delta &= \begin{Bmatrix} u_x^1 & u_y^1 & u_x^2 & u_y^2 & \dots & u_x^n & u_y^n \end{Bmatrix}^T \end{aligned}\tag{11.4.2}\]
+At the moment, we will not restrict $\psi_j$ to any specific element so that the finite element formulation to be developed is valid for any admissible element. For example, if a linear triangular element ($n=3$) is used, we have two $(u_x^i, u_y^i)$ ($i=1, 2, 3$) degrees of freedom per node and a total of six nodal displacements per element [see Fig.~11.4.1(a)]. For a linear quadrilateral element, there are a total of eight nodal displacements per element [see Fig.~11.4.1(b)]. Since the first derivatives of $\psi_i$ for a triangular element are elementwise constant, all the strains $(\varepsilon_{xx}, \varepsilon_{yy}, \varepsilon_{xy})$ computed for the linear triangular element are elementwise constant. Therefore, the linear triangular element for plane elasticity problems is known as the \emph{constant-strain triangular (CST) element}. For a quadrilateral element the first derivatives of $\psi_i$ are not constant: $\partial \psi_i^e / \partial \xi$ is linear in $\eta$ and constant in $\xi$, and $\partial \psi_i^e / \partial \eta$ is linear in $\xi$ and constant in $\eta$.
+
+\bookfig{11.4.1}{(a) Linear triangular element and (b) linear quadrilateral element for plane elasticity problems.}
+% Source PDF 623
+\origpage{616}%
+The strains are
+\[\bm\varepsilon = \mathbf{D}\mathbf{u} = \mathbf{D}\Psi\Delta \equiv \mathbf{B}\Delta, \quad \bm\sigma = \mathbf{C}\mathbf{B}\Delta\tag{11.4.3}\]
+where $\mathbf{D}$ is defined earlier in Eq. (11.2.14b) and $\mathbf{B}$ is a $3 \times 2n$ matrix
+\[\mathbf{B} = \mathbf{D}\Psi = \begin{bmatrix} \dfrac{\partial \psi_1}{\partial x} & 0 & \dfrac{\partial \psi_2}{\partial x} & 0 & \dots & \dfrac{\partial \psi_n}{\partial x} & 0 \\[7pt] 0 & \dfrac{\partial \psi_1}{\partial y} & 0 & \dfrac{\partial \psi_2}{\partial y} & \dots & 0 & \dfrac{\partial \psi_n}{\partial y} \\[7pt] \dfrac{\partial \psi_1}{\partial y} & \dfrac{\partial \psi_1}{\partial x} & \dfrac{\partial \psi_2}{\partial y} & \dfrac{\partial \psi_2}{\partial x} & \dots & \dfrac{\partial \psi_n}{\partial y} & \dfrac{\partial \psi_n}{\partial x} \end{bmatrix}\tag{11.4.4}\]
+Substituting Eq. (11.4.1) for $u_x$ and $u_y$, setting $w_1 = \psi_i$ and $w_2 = \psi_i$ [to obtain the $i$th algebraic equation associated with each of the weak statements in Eqs. (11.3.8a) and (11.3.8b)], and writing the resulting algebraic equations in matrix form, we obtain
+{\renewcommand{\arraystretch}{1.35}
+\[\begin{bmatrix} [M] & [0] \\ {}[0] & [M] \end{bmatrix}
+\begin{Bmatrix}\{\ddot u_x\}\\\{\ddot u_y\}\end{Bmatrix}+
+\begin{bmatrix}[K^{11}] & [K^{12}] \\ {}[K^{12}]^T & [K^{22}]\end{bmatrix}
+\begin{Bmatrix}\{u_x\}\\\{u_y\}\end{Bmatrix}
+=\begin{Bmatrix}\{F^1\}\\\{F^2\}\end{Bmatrix}\tag{11.4.5}\]}
+where
+\[\begin{aligned} M_{ij} &= \int_{\Omega_e} \rho h \psi_i \psi_j \, \dd x \, \dd y \\ K_{ij}^{11} &= \int_{\Omega_e} h \left( c_{11} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} + c_{66} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} \right) \, \dd x \, \dd y \\ K_{ij}^{12} &= K_{ji}^{21} = \int_{\Omega_e} h \left( c_{12} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial y} + c_{66} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial x} \right) \, \dd x \, \dd y \\ K_{ij}^{22} &= \int_{\Omega_e} h \left( c_{66} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} + c_{22} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} \right) \, \dd x \, \dd y \\ F_i^1 &= \int_{\Omega_e} h \psi_i f_x \, \dd x \, \dd y + \oint_{\Gamma_e} h \psi_i t_x \, \dd s \\ F_i^2 &= \int_{\Omega_e} h \psi_i f_y \, \dd x \, \dd y + \oint_{\Gamma_e} h \psi_i t_y \, \dd s \end{aligned}\tag{11.4.6}\]
+The body forces $f_x$ and $f_y$ are measured per unit area where the coefficient matrix $[K^{12}]$, for example, corresponds to the coefficient of $u_y$ (second variable) in the first equation, i.e., the first superscript corresponds to the equation number and the second one to the variable number.
+
+To obtain the vector form of the finite element model, we substitute (11.4.1b) into the virtual work statement (11.3.4)
+\[\begin{aligned} 0 &= \int_{\Omega_e} h(\delta\Delta)^T (\mathbf{B}^T \mathbf{C}\mathbf{B}\{\Delta\} + \rho \Psi^T \Psi \ddot{\Delta}) \, \dd \mathbf{x} \\ &\quad - \int_{\Omega_e} h(\delta\Delta)^T \Psi^T \mathbf{f} \, \dd \mathbf{x} - \oint_{\Gamma_e} h(\delta\Delta)^T \Psi^T \mathbf{t} \, \dd s \\ &= (\delta\Delta)^T (\mathbf{K}^e \Delta^e + \mathbf{M}^e \ddot{\Delta}^e - \mathbf{F}^e - \mathbf{Q}^e) \end{aligned}\tag{11.4.7}\]
+Since the above equation holds for any \emph{arbitrary} variations $\delta\Delta$, it follows (from the fundamental lemma of variational calculus) that the coefficient of $\delta\Delta$ in the expression (11.4.7)
+% Source PDF 624
+\origpage{617}%
+should be identical to zero, giving the result
+\[\mathbf{M}^e \ddot{\Delta}^e + \mathbf{K}^e \Delta^e = \mathbf{F}^e + \mathbf{Q}^e\tag{11.4.8}\]
+where
+\[\begin{aligned}\mathbf{K}^e &= \int_{\Omega_e} h_e \mathbf{B}^T \mathbf{C} \mathbf{B} \, \dd \mathbf{x}, \quad \mathbf{M}^e &= \int_{\Omega_e} \rho h_e \Psi^T \Psi \, \dd \mathbf{x} \\ \mathbf{F}^e &= \int_{\Omega_e} h_e \Psi^T \mathbf{f} \, \dd \mathbf{x}, \quad \mathbf{Q}^e &= \oint_{\Gamma_e} h_e \Psi^T \mathbf{t} \, \dd s\end{aligned}\tag{11.4.9}\]
+The element mass matrix $\mathbf{M}^e$ and stiffness matrix $\mathbf{K}^e$ are of order $2n \times 2n$, and the element load vector $\mathbf{F}^e$ and the vector of internal forces $\mathbf{Q}^e$ are of order $2n \times 1$, where $n$ is the number of nodes in a Lagrange finite element [see Eq. (11.4.1)].
+
+\subsection{Eigenvalue and Transient Problems}
+
+For natural vibration study of plane elastic bodies, we seek a periodic solution of the form
+\[\{\Delta\} = \{\Delta_0\} \e^{-\ii \omega t}\tag{11.4.10}\]
+where $\omega$ is the frequency of natural vibration and $\ii = \sqrt{-1}$. Then Eq. (11.4.5) or (11.4.8) reduces to an eigenvalue problem
+\[(-\omega^2 \mathbf{M}^e + \mathbf{K}^e) \Delta_0^e = \mathbf{Q}^e\tag{11.4.11}\]
+For transient analysis, using the time-approximation method discussed in Section~6.2.4 (Newmark integration scheme), Eq. (11.4.5) or (11.4.8) can be reduced to the following system of algebraic equations:
+\[\hat{\mathbf{K}}_{s+1}^e \Delta_{s+1}^e = \hat{\mathbf{F}}_{s,s+1}^e\tag{11.4.12a}\]
+where
+\[\begin{aligned} \hat{\mathbf{K}}_{s+1}^e &= \mathbf{K}_{s+1}^e + a_3 \mathbf{M}_{s+1}^e \\ \hat{\mathbf{F}}_{s,s+1}^e &= \bar{\mathbf{F}}_{s+1}^e + \mathbf{M}_{s+1}^e (a_3 \Delta_s^e + a_4 \dot{\Delta}_s^e + a_5 \ddot{\Delta}_s^e) \end{aligned}\tag{11.4.12b}\]
+\[a_3 = \frac{2}{\gamma(\Delta t)^2}, \quad a_4 = \Delta t a_3, \quad a_5 = \frac{1}{\gamma} - 1\]
+where $\mathbf{K}^e$, $\mathbf{M}^e$, and $\bar{\mathbf{F}}^e (= \mathbf{F}^e + \mathbf{Q}^e)$ are the vectors appearing in Eq. (11.4.9) and $\gamma$ is the parameter in the Newmark scheme [see Eqs. (6.2.29)--(6.2.31)]. For $\gamma = 0$ (centered difference scheme), the alternative formulation of Problem 6.23 must be used. For additional details, the reader should consult Section~6.2.4.
+
+\section{Evaluation of Integrals}
+
+For the linear triangular (i.e., CST) element, the $\psi_i^e$ and its derivatives are given by
+\[\psi_i^e = \frac{1}{2A_e} (\alpha_i^e + \beta_i^e x + \gamma_i^e y), \quad \frac{\partial \psi_i^e}{\partial x} = \frac{\beta_i^e}{2A_e}, \quad \frac{\partial \psi_i^e}{\partial y} = \frac{\gamma_i^e}{2A_e}\tag{11.5.1}\]
+% Source PDF 625
+\origpage{618}%
+Since the derivatives of $\psi_i^e$ are constant, we have
+\[\mathbf{B}^e = \frac{1}{2A_e} \begin{bmatrix} \beta_1^e & 0 & \beta_2^e & 0 & \cdots & \beta_n^e & 0 \\ 0 & \gamma_1^e & 0 & \gamma_2^e & \cdots & 0 & \gamma_n^e \\ \gamma_1^e & \beta_1^e & \gamma_2^e & \beta_2^e & \cdots & \gamma_n^e & \beta_n^e \end{bmatrix} \quad (3 \times 2n)\tag{11.5.2}\]
+where $A_e$ is the area of the triangular element. Since $\mathbf{B}^e$ and $\mathbf{C}^e$ are independent of $x$ and $y$, the element stiffness matrix in (11.4.9) for the CST element is given by
+\[\mathbf{K}^e = h_e A_e (\mathbf{B}^e)^T \mathbf{C}^e \mathbf{B}^e \quad (2n \times 2n)\tag{11.5.3}\]
+For the case in which the body force components $f_x$ and $f_y$ are elementwise constant (say, equal to $f_{x0}^e$ and $f_{y0}^e$, respectively), the load vector $\mathbf{F}^e$ has the form
+\[\mathbf{F}^e = \int_{\Omega_e} h_e (\Psi^e)^T \mathbf{f}_0^e \, \dd \mathbf{x} = \frac{A_e h_e}{3} \begin{Bmatrix} f_{x0}^e \\ f_{y0}^e \\ f_{x0}^e \\ f_{y0}^e \\ f_{x0}^e \\ f_{y0}^e \end{Bmatrix} \quad (6 \times 1)\tag{11.5.4}\]
+For a general quadrilateral element, it is not easy to compute the coefficients of the stiffness matrix by hand. In such cases we use the numerical integration method discussed in Section~9.2. However, for a linear rectangular element of sides $a$ and $b$, the element coefficient matrices in Eq. (8.2.52) can be used to obtain the stiffness matrix. For a linear quadrilateral element with constant body force components ($f_{x0}$, $f_{y0}$), the load vector is given by
+\[\mathbf{F}^e = \frac{A_e h_e}{4} \begin{Bmatrix} f_{x0}^e \\ f_{y0}^e \\ f_{x0}^e \\ f_{y0}^e \\ \vdots \end{Bmatrix} \quad (8 \times 1)\tag{11.5.5}\]
+The vector $\mathbf{Q}^e$ is computed only when the element $\Omega_e$ falls on the boundary of the domain on which tractions are specified (i.e., known). Computation of $\mathbf{Q}^e$ involves the evaluation of line integrals (for any type of element), as explained in Sec. 8.2.6; also, see Example~8.2.4. For plane elasticity problems, the surface tractions $t_x$ and $t_y$ take the place of $q_n$ in the single-variable problems [see Eq. (8.2.56)]. However, it should be noted that $t_x$ and $t_y$ are the horizontal and vertical components (i.e., parallel to the coordinate lines $x$ and $y$), respectively, of the traction vector $\mathbf{t}$, which, in general, is oriented at an angle to the boundary. In practice, it is convenient to express the surface traction $\mathbf{t}$ in the element coordinates. In that case, $\mathbf{Q}^e$ can be evaluated in the element coordinates and then transformed to the global coordinates for assembly. If $\mathbf{Q}^e$ denotes the element load vector referred to the element coordinates, then the corresponding load vector referred to the global coordinates is given by
+\[\mathbf{F}^e = \mathbf{R}^T \mathbf{Q}^e\tag{11.5.6a}\]
+% Source PDF 626
+\origpage{619}%
+where $\mathbf{R}$ is the transformation matrix
+\[\mathbf{R}^e = \begin{bmatrix} \cos \alpha & \sin \alpha & 0 & 0 \\ -\sin \alpha & \cos \alpha & 0 & 0 \\ 0 & 0 & \cos \alpha & \sin \alpha \\ 0 & 0 & -\sin \alpha & \cos \alpha \\ & & &  & \ddots \end{bmatrix} \quad (2n \times 2n)\tag{11.5.6b}\]
+and $\alpha$ is the angle between the global $x$ axis and the traction vector $\mathbf{t}$.
+
+\examplehead{11.5.1}{}
+As a specific example, first consider the structure shown in Fig.~11.5.1(a). Side 2--3 of element 7 is subjected to linearly varying normal force:
+\[t_n \neq 0, \quad t_s = 0\]
+where the subscripts $n$ and $s$ refer to normal and tangential directions, respectively. We have (for $e = 7$)
+\[\begin{aligned}
+\mathbf Q^e&=\oint_{\Gamma_e} h_e\Psi^T\begin{Bmatrix}t_n\\t_s\end{Bmatrix}\dd s\\
+&=\int_{\Gamma^e_{12}} h_e\Psi^T\begin{Bmatrix}t_n\\t_s\end{Bmatrix}\dd s
++\int_{\Gamma^e_{23}} h_e\Psi^T\begin{Bmatrix}t_n\\0\end{Bmatrix}\dd s
++\int_{\Gamma^e_{31}} h_e\Psi^T\begin{Bmatrix}t_n\\t_s\end{Bmatrix}\dd s
+\end{aligned}\tag{11.5.7a}\]
+The first and third integrals cannot be evaluated because we do not know $t_n$ and $t_s$ on these sides of the element. However, because of internal stress equilibrium, contributions of these integrals cancel with like contributions from the neighboring elements (elements 4 and 5) in the assembled force vector of the structure. Thus, we must compute only the integral over side
+% Source PDF 627
+\origpage{620}%
+2--3 of the element. We have (for $e = 7$)
+\[\mathbf{Q}_{2-3}^{(7)} = \int_0^{L_{23}} h \Psi^T \begin{Bmatrix} t_n \\ 0 \end{Bmatrix} \dd s, \quad t_n = -p_0 \left( 1 - \frac{s}{L_{23}} \right)\tag{11.5.7b}\]
+where the minus sign in front of $p_0$ is added to account for the direction of the applied traction, which is acting toward the body in the present case. The local coordinate system $s$ used in the above expression is chosen along the side connecting node 2 to node 3, with its origin at node 2. We are not restricted to this choice. If we feel that it is convenient to choose the local coordinate system $\bar{s}$, which is taken along side 3--2, with its origin at node 3 of element 7, we can write
+\[\mathbf{Q}_{3-2}^{(7)} = \int_0^{L_{32}} h \Psi^T \begin{Bmatrix} t_n \\ 0 \end{Bmatrix} \dd \bar{s}, \quad t_n = -\frac{p_0 \bar{s}}{L_{32}}\tag{11.5.7c}\]
+wherein now $\Psi^e$ is expressed in terms of the local coordinate $\bar{s}$. We have ($L_{32} = L_{23}$)
+\[\mathbf{Q}_{3-2}^{(7)} = \int_0^{L_{32}} h \begin{Bmatrix} 0 \\ 0 \\ \psi_2^7 t_n \\ 0 \\ \psi_3^7 t_n \\ 0 \end{Bmatrix} \dd \bar{s} = -\frac{L_{32} p_0 h}{6} \begin{Bmatrix} 0 \\ 0 \\ 2 \\ 0 \\ 1 \\ 0 \end{Bmatrix}\tag{11.5.8a}\]
+The global components of this force vector are [set $\alpha = 90^\circ - \theta$ in Eq. (11.5.6b)]
+\[\mathbf{Q}_{3-2}^{(7)} = -\frac{L_{32} p_0 h}{6} \begin{Bmatrix} 0 \\ 0 \\ 2 \sin \theta \\ 2 \cos \theta \\ \sin \theta \\ \cos \theta \end{Bmatrix}\tag{11.5.8b}\]
+Next, consider the case in which the tractions are oriented at an angle $\beta$, as shown in Fig.~11.5.1(b). Then, we may resolve the applied traction into normal and tangential components
+\[t_n = t(s) \cos \beta, \quad t_s = t(s) \sin \beta\tag{11.5.9}\]
+and repeat the procedure described above.
+
+\bookfig{11.5.1}{Plane elasticity problem with (a) traction normal to the boundary and (b) traction in an arbitrary direction.}
+
+The same procedure applies to linear quadrilateral elements. In general, the loads due to specified boundary stresses can be computed using an appropriate local coordinate system and one-dimensional interpolation functions. When higher-order elements are involved, the corresponding order of one-dimensional interpolation functions must be used.
+
+\section{Assembly of Finite Element Equations}
+
+The assembly procedure for problems with many degrees of freedom is the same as that used for a single degree of freedom problem (see Section~8.2), except that the procedure should be applied to both degrees of freedom at each node. For example, consider the plane
+% Source PDF 628
+\origpage{621}%
+elastic structure and the finite element mesh used in Fig.~11.6.1(a). There are eight nodes in the mesh; hence, the total size of the assembled stiffness matrix will be $16 \times 16$, and the force vector will be $16 \times 1$. The first two rows and columns of the global stiffness matrix, for example, correspond to the global degrees (1, 2) of freedom at global node 1, which has contributions from nodes 2 and 3 of elements 1 and 2, respectively, as indicated in Fig.~11.6.1(b). Thus, the contributions to global coefficients $K_{IJ}$ ($I, J = 1, 2$) come from $K_{ij}^1$ ($i, j = 3, 4$) and $K_{ij}^2$ ($i, j = 5, 6$).
+
+\bookfig{11.6.1}{Plane elasticity problem with global degrees of freedom.}
+
+For instance, the global stiffness matrix coefficients $K_{11}$, $K_{12}$, $K_{13}$, $K_{15}$, $K_{22}$, $K_{33}$, and $K_{34}$ are known in terms of the element coefficients as follows:
+\[\begin{aligned} K_{11} &= K_{55}^1 + K_{33}^2, \quad K_{22} = K_{66}^1 + K_{44}^2, \quad K_{12} = K_{56}^1 + K_{34}^2, \quad K_{13} = K_{51}^1 \\ K_{33} &= K_{11}^1 + K_{55}^3 + K_{33}^4, \quad K_{34} = K_{12}^1 + K_{56}^3 + K_{34}^4, \quad K_{15} = 0 \end{aligned}\tag{11.6.1}\]
+Note that $K_{34}$, for example, denotes the coupling stiffness coefficient between the third ($u_x$) and fourth ($u_y$) global displacement degrees of freedom, both of which are at global node 2. On the other hand, $K_{13}$ denotes the coupling coefficient between the first displacement degree of freedom ($u_x$) at global node 1 and third global displacement degree ($u_x$) of freedom at global node 2. Similar arguments apply for the assembly of the force vector.
+
+With regard to the specification of the displacements (the primary degrees of freedom) and forces (the secondary degrees of freedom) in a finite element mesh, we have the following four distinct possibilities:
+\begin{enumerate}[label={}]
+\item Case 1: $u_x$ and $u_y$ are specified (and $t_x$ and $t_y$ are unknown)
+
+\item Case 2: $u_x$ and $t_y$ are specified (and $t_x$ and $u_y$ are unknown)
+
+\item Case 3: $t_x$ and $u_y$ are specified (and $u_x$ and $t_y$ are unknown)
+
+\item Case 4: $t_x$ and $t_y$ are specified (and $u_x$ and $u_y$ are unknown)
+\end{enumerate}
+
+In general, only one of the quantities of each of the pairs ($u_x$, $t_x$) and ($u_y$, $t_y$) is known at a nodal point in the mesh. As discussed in Chapter~9, we are required to make a decision as to which degree of freedom is known when singular points (i.e., points at which both displacement and force degrees of freedom are known or when two different values of the same degree of freedom are specified) are encountered.
+
+% Source PDF 629
+\origpage{622}%
+For time-dependent problems, the initial displacement and velocity must be specified for each component of the displacement field:
+\[\mathbf{u} = \mathbf{u}^0, \quad \dot{\mathbf{u}} = \mathbf{v}^0\tag{11.6.2}\]
+\section{Examples}
+
+Next, we consider a couple of computational examples of plane elasticity problems to illustrate the load computation and imposition of boundary conditions. The stresses are evaluated at reduced Gauss points of the elements [see Section~10.5.4 and Barlow (1976, 1989)]. These examples are actually analyzed using the program \textbf{FEM2D}, which is discussed in Chapter~13.
+
+\examplehead{11.7.1}{}
+Consider a thin elastic plate subjected to a uniformly distributed edge load, as shown in Fig.~11.7.1. We wish to determine the static solution to the problem. First, we consider a two-element discretization of the plate by triangular elements and perform the required algebra to obtain the nodal displacements.
+
+The assembly of element matrices for two \emph{degree-of-freedom} (DOF) elements is described in Section~11.6. For the finite element mesh at hand, the correspondence between the global and local nodes and stiffness is given in Table~11.7.1. If two global nodes correspond to two (local) nodes of the same element, then the corresponding stiffness coefficient is nonzero; otherwise, it is zero.
+
+The specified global degrees of freedom for the problem are
+\[U_1 = U_2 = U_5 = U_6 = 0\tag{11.7.1}\]
+The known forces are
+\[F_3 = F_3^1 = \frac{p_0 b h}{2}, \quad F_4 = F_4^1 = 0, \quad F_7 = F_5^1 + F_3^2 = \frac{p_0 b h}{2}, \quad F_8 = F_6^1 + F_4^2 = 0\tag{11.7.2}\]
+\bookfig{11.7.1}{Geometry and finite element mesh of a plane elasticity problem by the CST elements.}
+% Source PDF 630
+\origpage{623}%
+\begin{table}[htbp]
+\centering\tabcap{11.7.1}{Correspondence between the global and element nodes of the mesh shown in Fig.~11.7.1.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{clcl}
+\toprule
+\multicolumn{2}{c}{Nodal correspondence}&\multicolumn{2}{c}{Stiffness correspondence}\\
+\cmidrule(lr){1-2}\cmidrule(lr){3-4}
+Global Node (DOF) & Local Node (DOF) & Global & Local \\
+\midrule
+\multirow{3}{*}{1 (1, 2)} & 1 of element 1 (1, 2)&$K_{11}$&$K_{11}^1+K_{11}^2$ \\
+&&$K_{22}$&$K_{22}^1+K_{22}^2$ \\
+& 1 of element 2 (1, 2)&$K_{12}$&$K_{12}^1+K_{12}^2$ \\
+\midrule\multirow{3}{*}{2 (3, 4)}&&$K_{33}$&$K_{33}^1$ \\
+& 2 of element 1 (3, 4)&$K_{44}$&$K_{44}^1$ \\
+&&$K_{34}$&$K_{34}^1$ \\
+\midrule\multirow{3}{*}{3 (5, 6)}&&$K_{55}$&$K_{55}^2$ \\
+&3 of element 2 (5, 6)&$K_{66}$&$K_{66}^2$ \\
+&&$K_{56}$&$K_{56}^2$ \\
+\midrule\multirow{3}{*}{4 (7, 8)}&2 of element 2 (3, 4)&$K_{77}$&$K_{55}^1+K_{33}^2$ \\
+&&$K_{88}$&$K_{66}^1+K_{44}^2$ \\
+&3 of element 1 (5, 6)&$K_{78}$&$K_{56}^1+K_{34}^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first two rows and columns and the last two rows and columns of the assembled $[K]$ can be deleted (since the specified boundary conditions are homogeneous) to obtain the following condensed equations.
+{\renewcommand{\arraystretch}{1.5}
+\[\begin{bmatrix}
+ K_{33}^1 & K_{34}^1 & K_{35}^1 & K_{36}^1\\
+ K_{43}^1 & K_{44}^1 & K_{45}^1 & K_{46}^1\\
+ K_{53}^1 & K_{54}^1 & K_{55}^1+K_{33}^2 & K_{56}^1+K_{34}^2\\
+ K_{63}^1 & K_{64}^1 & K_{65}^1+K_{43}^2 & K_{66}^1+K_{44}^2
+\end{bmatrix}
+\begin{Bmatrix}U_3\\U_4\\U_7\\U_8\end{Bmatrix}
+=\begin{Bmatrix}\frac{p_0 b h}{2}\\0\\\frac{p_0 b h}{2}\\0\end{Bmatrix}\tag{11.7.3}\]}
+or (using $a = 120$ in., $b = 160$ in., $h = 0.036$ in., $\nu = 0.25$, $E = 30 \times 10^6$ psi, and $p_0 = 10$ lb/in.)
+\[10^4 \begin{bmatrix} 93.0 & -36.0 & -16.2 & 14.4 \\ -36.0 & 72.0 & 21.6 & -43.2 \\ -16.2 & 21.6 & 93.0 & 0.0 \\ 14.4 & -43.2 & 0.0 & 72.0 \end{bmatrix} \begin{Bmatrix} U_3 \\ U_4 \\ U_7 \\ U_8 \end{Bmatrix} = \begin{Bmatrix} 800.0 \\ 0.0 \\ 800.0 \\ 0.0 \end{Bmatrix}\tag{11.7.4}\]
+Inverting the matrix, we obtain
+\[\begin{aligned}\begin{Bmatrix} U_3 \\ U_4 \\ U_7 \\ U_8 \end{Bmatrix} &= \frac{10^{-6}}{3} \begin{bmatrix} 4.07 & 2.34 & 0.17 & 0.59 \\ 2.24 & 8.65 & -1.60 & 4.72 \\ 0.17 & -1.60 & 3.63 & -0.99 \\ 0.59 & 4.72 & -0.99 & 6.88 \end{bmatrix} \begin{Bmatrix} 800.0 \\ 0.0 \\ 800.0 \\ 0.0 \end{Bmatrix} \\ &= 10^{-4} \begin{Bmatrix} 11.291 \\ 1.964 \\ 10.113 \\ -1.080 \end{Bmatrix} \text{ in}\end{aligned}\tag{11.7.5}\]
+% Source PDF 631
+\origpage{624}%
+\begin{table}[htbp]
+\centering\tabcap{11.7.2}{Finite element results for a thin plate (plane stress assumption) using various meshes of triangular and rectangular elements and material properties.\textsuperscript{1}}
+\renewcommand{\arraystretch}{1.18}\small
+\begin{tabular}{clrrrr}
+\toprule
+Mesh & Material & \shortstack{$U_3$\\$(\times10^{-4})$}&\shortstack{$U_4$\\$(\times10^{-4})$}&\shortstack{$U_7$\\$(\times10^{-4})$}&\shortstack{$U_8$\\$(\times10^{-4})$} \\
+\midrule
+$1\times1$ & Isotropic: & $11.291$ & $1.964$ & $10.113$ & $-1.080$ \\
+ & $E=30\times10^6$ psi & $10.853$ & $2.326$ & $10.853$ & $-2.326$ \\
+ & $\nu=0.25$ &&&& \\
+ & $G=E/[2(1+\nu)]$ &&&& \\
+\midrule $1\times1$ & Orthotropic: &&&& \\
+ & $E_1=31\times10^6$ psi&&&& \\
+ & $E_2=2.7\times10^6$ psi&$10.767$&$1.666$&$10.651$&$-1.579$ \\
+ & $G_{12}=0.75\times10^6$ psi&$10.728$&$2.675$&$10.728$&$-2.675$ \\
+ & $\nu_{12}=0.28$&&&& \\
+\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{.96\linewidth}\footnotesize \textsuperscript{1}For each mesh, the first row corresponds to triangular elements and the second row to one rectangular element.\end{minipage}
+\end{table}
+
+Table~11.7.2 contains the finite element solutions (deflections and stresses) for the displacements at the points (120, 0) and (120, 160) of isotropic and orthotropic plates for the meshes shown. The results were obtained using the computer code \textbf{FEM2D}. Note that the finite element solutions (e.g., displacements) obtained with two-element meshes do not yield symmetric results (i.e., $U_3 = U_7$ and $U_4 = -U_8$). This is because of the lack of symmetry of the meshes used. As the mesh is refined, even with unsymmetric meshes, the solution will become symmetric about $y = b/2$ line within a certain degree of accuracy.
+
+\begin{table}[htbp]
+\centering\tabcap{11.7.3}{Deflections and stresses in an isotropic plate subjected to uniform edge load (Example~11.7.1).}
+\renewcommand{\arraystretch}{1.5}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccccc}
+\toprule
+& Mesh &\shortstack{$u_x(120,0)$\\$(\times10^{-4})$}&\shortstack{$u_y(120,0)$\\$(\times10^{-4})$}&$\sigma_{xx}$&$\sigma_{yy}$&$\sigma_{xy}$ \\
+\midrule
+\multirow{4}{*}{Triangles} & $1\times1$ & 11.291 & 1.964 & \shortstack{285.9\\(80, 53.33)$^1$} & \shortstack{67.42\\(40, 106.7)} & \shortstack{10.80\\(80, 53.33)} \\[6pt]
+ & $2\times2$ & 11.372 & 2.175 & \shortstack{294.1\\(40, 26.67)} & \shortstack{69.36\\(20, 53.33)} & \shortstack{23.20\\(40, 26.67)} \\[6pt]
+ & $4\times4$ & 11.284 & 2.126 & \shortstack{306.2\\(20, 13.33)} & \shortstack{69.59\\(10, 26.67)} & \shortstack{35.93\\(20, 13.33)} \\[6pt]
+ & $16\times16$ & 11.179 & 2.014 & \shortstack{372.5\\(5, 3.33)} & \shortstack{75.39\\(2.5, 6.67)} & \shortstack{58.90\\(5, 3.33)} \\[6pt]
+\midrule\multirow{4}{*}{Rectangles} & $1\times1$ & 10.853 & 2.326 & \shortstack{277.8\\(60, 80)} & \shortstack{25.84\\(60, 80)} & \shortstack{0.0\\(60, 80)} \\[6pt]
+ & $2\times2$ & 11.372 & 2.175 & \shortstack{29418\\(40, 26.67)} & \shortstack{69.36\\(20, 53.33)} & \shortstack{23.20\\(40, 26.67)} \\[6pt]
+ & $4\times4$ & 11.150 & 2.009 & \shortstack{288.1\\(15, 20)} & \shortstack{64.77\\(45, 20)} & \shortstack{27.73\\(15, 20)} \\[6pt]
+ & $16\times16$ & 11.166 & 1.992 & \shortstack{339.5\\(3.75, 5)} & \shortstack{61.2\\(3.75, 75)} & \shortstack{53.14\\(3.75, 5)} \\[6pt]
+\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{.96\linewidth}\footnotesize \textsuperscript{1}Location of the stress.\end{minipage}
+\end{table}
+% Source PDF 632
+\origpage{625}%
+Deflections and stresses obtained with various uniform meshes of triangular elements or rectangular elements are presented in Table~11.7.3. Mesh $m \times n$ means that $m$ elements in the $x$ direction and $n$ elements in the $y$ direction are used.
+
+\examplehead{11.7.2}{}
+Consider the cantilever beam ($E = 30 \times 10^6$ psi, $\nu = 0.25$, $a = 10$ in., $b = 2$ in., $h = 1$ in.) shown in Fig.~11.7.2(a). We wish to determine, using the elasticity equations, the maximum deflection and bending stress in the beam when it is subjected to a uniformly distributed shear stress $\tau_0 = 150$ psi. The boundary conditions of the problem are
+\[\begin{gathered} u_x(a, y) = 0, \quad u_y(a, b/2) = 0, \quad t_y(a, y) = 0 \text{ except at } y = b/2 \\ t_x = t_y = 0 \text{ at } y = 0, b \text{ for any } x, \quad t_x = 0, \quad t_y = -h\tau_0 \text{ at } x = 0 \text{ for any } y \end{gathered}\tag{11.7.6}\]
+We shall solve the problem using the plane stress assumption. The elastic coefficients $c_{ij}$ for the plane stress case are defined (assuming that steel is isotropic) as
+\[c_{11} = c_{12} = \frac{E}{1 - \nu^2}, \quad c_{12} = \frac{E\nu}{1 - \nu^2}, \quad c_{66} = \frac{E}{2(1 + \nu)}\;(=G)\tag{11.7.7}\]
+Three different, increasingly refined finite element meshes are shown in Fig.~11.7.2(b). The meshes shown are those consisting of linear rectangular elements. Equivalent triangular
+% Source PDF 633
+\origpage{626}%
+element meshes are obtained by joining node 1 to node 3 of each rectangular element, as indicated by the dotted lines. Equivalent meshes of nine-node quadratic Lagrange elements are obtained by considering a $2 \times 2$ mesh of linear Lagrange elements equivalent to a quadratic element.
+
+\bookfig{11.7.2}{Finite element meshes for an end-loaded cantilever beam.}
+
+\begin{table}[htbp]
+\centering\tabcap{11.7.4}{Comparison of the finite element solution with the elasticity solution for a cantilever beam subjected to a uniform shear load at the free end (Example~11.7.2).}
+\renewcommand{\arraystretch}{1.18}\footnotesize\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{ccccccc}
+\toprule
+\multirow{2}{*}{\shortstack{Number\\of nodes}}&\multicolumn{3}{c}{Tip deflection, $-u_y\times 10^{-2}$}&\multicolumn{3}{c}{Normal stress, $\sigma_{xx}$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+&LT$^*$&LR&QR&LT&LR&QR \\
+\midrule
+15&0.1611&0.3134&0.5031&1209&1196&2196\\&&&&(15)$^1$&(8.75, 1.5)$^2$&(8.943, 1.577) \\
+27&0.2662&0.4388&0.5129&2270&1793&2439\\&&&&(31)&(9.375, 1.5)&(9.471, 1.577) \\
+51&0.3166&0.4878&0.5137&2829&2056&226\\&&&&(63)&(9.6875, 1.5)&(9.736, 1.577) \\
+Elasticity\textsuperscript{\S}&&0.5188&&2876&2180&2528\\&&(0.0, 1.0)&&(9.583, 1.667)&(9.6875, 1.5)&(9.736, 1.577) \\
+\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{.96\linewidth}\footnotesize $^*$LT = linear triangular elements, LR = linear rectangular elements, and QR = quadratic rectangular elements.\\
+$^1$Element number.\qquad $^2$Quadrature points.\qquad\textsuperscript{\S}From Reddy (1984), p.~53.
+\[u_y(0,1)=-(PL^3/3EI)[1+3(1+\nu)/L^2],\quad \sigma_{xx}=Px(1-y)/I,\quad I=\frac23\]\end{minipage}
+\end{table}
+
+For the finite element model, the boundary conditions on the primary and secondary variables, e.g., for the 15-node mesh, are given by
+\[\begin{gathered}
+U_9=U_{19}=U_{20}=U_{29}=0.0\\
+F_1^y=-\frac{(\tau_0 h)b}{4}=-75.0,\qquad F_6^y=-150.0,\qquad F_{11}^y=-75.0
+\end{gathered}\tag{11.7.8}\]
+and all other forces are zero on the boundary.
+
+Table~11.7.4 contains a comparison of the finite element solutions with the elasticity solutions for the tip deflection (i.e., deflection at the center node of the left end) and bending stress $\sigma_{xx}$, obtained using two-dimensional elasticity theory [see Reddy (1984)]. The linear triangular element mesh has the slowest convergence compared to the linear and quadratic rectangular elements.
+
+The last example of this chapter deals with free vibration and transient analysis of the cantilever beam of Example~11.7.2.
+
+\examplehead{11.7.3}{}
+Consider the cantilever beam shown in Fig.~11.7.2(a). We wish to determine the natural frequencies and transient response using the plane elements. We use the finite element meshes of linear triangular and rectangular elements shown in Fig.~11.7.2(b) and their nodal equivalent meshes of quadratic elements to analyze the problem (mass density of steel is taken
+% Source PDF 634
+\origpage{627}%
+to be $\rho = 8.8255 \times 10^{-3}$ slugs/in.\textsuperscript{3}). Table~11.7.5 contains a comparison of first ten natural frequencies obtained with various meshes. The convergence of the natural frequencies with mesh refinement is clear.
+
+\begin{table}[htbp]
+\centering\tabcap{11.7.5}{Comparison of first ten frequencies of the cantilever beam of Example~11.7.3 as computed using various meshes of linear and quadratic triangular and rectangular elements.}
+\renewcommand{\arraystretch}{1.18}\footnotesize\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{crrrrrrrr}
+\toprule
+&\multicolumn{4}{c}{Triangular elements}&\multicolumn{4}{c}{Rectangular elements}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+&\multicolumn{2}{c}{Linear element}&\multicolumn{2}{c}{Quadratic element}&\multicolumn{2}{c}{Linear element}&\multicolumn{2}{c}{Quadratic element}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+$\omega$ & $4 \times 2$ & $8 \times 2$ & $2 \times 1$ & $4 \times 1$ & $4 \times 2$ & $8 \times 2$ & $2 \times 1$ & $4 \times 1$ \\
+\midrule
+1 & 2,019.4 & 1,583.0 & 1,186.4 & 1,156.7 & 1,465.5 & 1,242.3 & 1,169.9 & 1,151.8 \\
+2 & 9,207.4 & 8,264.0 & 7,896.6 & 6,496.5 & 8,457.9 & 6,845.8 & 7,197.7 & 6,341.4 \\
+3 & 10,449.6 & 9,177.7 & 9,158.2 & 9,156.0 & 9,218.4 & 9,171.7 & 9,158.2 & 9,156.0 \\
+4 & 25,339.2 & 19,540.5 & 18,369.1 & 16,219.9 & 22,334.0 & 16,887.7 & 17,890.8 & 15,572.7 \\
+5 & 29,193.2 & 27,843.9 & 27,805.3 & 27,441.7 & 29,113.3 & 27,836.8 & 27,869.8 & 27,226.3 \\
+6 & 42,363.4 & 32,727.8 & 40,399.2 & 28,696.9 & 40,309.7 & 29,433.6 & 39,583.7 & 27,442.2 \\
+7 & 52,937.0 & 46,840.4 & 50,469.6 & 39,762.6 & 52,991.9 & 44,231.1 & 50,964.4 & 39,302.3 \\
+8 & 67,964.6 & 48,014.4 & 66,260.9 & 45,815.6 & 66,842.5 & 47,441.0 & 67,015.3 & 45,839.9 \\
+9 & 76,833.2 & 61,560.4 & 74,582.1 & 57,429.5 & 74,523.3 & 60,078.3 & 74,064.6 & 56,949.9 \\
+10 & 79,443.0 & 68,257.4 & 79,241.8 & 64,867.4 & 76,515.5 & 67,813.3 & 80,029.3 & 64,636.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For transient analysis, the time step $\Delta t$ used in the linear acceleration scheme ($\alpha = 0.5$, $\gamma = 1/3$) is restricted by the stability requirement
+\[\Delta t < \Delta t_{\text{cri}} = \sqrt{\frac{12}{\lambda_{\max}}}\tag{11.7.9}\]
+For the $4 \times 2$ mesh of rectangular elements, for example, we have $\Delta t_{\text{cri}} = 1.617 \times 10^{-5}$. The load, $h\tau_0$ lb/in., is used with zero initial conditions. The load at the nodes of the free end are
+\[\begin{array}{rrrl}
+-75.0\text{ lb}, &-150.0\text{ lb},&-75\text{ lb}&\text{for linear element mesh}\\
+-50.0\text{ lb}, &-200.0\text{ lb},&-50\text{ lb}&\text{for quadratic element mesh}
+\end{array}\]
+
+Figure 11.7.3 contains plots of the tip deflection $u_y(0, 0, t)$ versus time as predicted by the $4 \times 2$ mesh of linear rectangular elements and the two time approximation schemes: (1) $\alpha = \gamma = \frac{1}{2}$ and (2) $\alpha = \frac{1}{2}$, $\gamma = \frac{1}{3}$. The time step used in these computations is greater than the critical time step for the mesh, i.e., $\Delta t = 2.5 \times 10^{-4} > \Delta t_{\text{cri}}$. Therefore, the second scheme yields unstable transient response. Note that the solution predicted by the linear acceleration scheme is stable for the first several time steps, but it eventually becomes unstable. Figures 11.7.4 contains plots of the tip deflection as a function of time as predicted by various meshes of linear and quadratic rectangular elements. The notation \emph{L4} implies a mesh of four-node linear elements, and \emph{Q9} indicates a mesh of nine-node quadratic elements. Clearly, the solution gets refined as the mesh is refined. Obviously, mesh $4 \times 2$ \emph{L4} is too crude to predict the right wavelength of the time response.
+% Source PDF 635
+\origpage{628}%
+\bookfig{11.7.3}{Stability of the finite element solutions predicted by two different time integration schemes (Example 11.7.3). The $4 \times 2$ mesh of linear rectangular elements is used.}
+
+\bookfig{11.7.4}{Tip deflection versus times, as predicted by various meshes of rectangular elements: L4, $4 \times 2$ mesh of linear elements; L8, $8 \times 2$ mesh of linear elements; Q2, $2 \times 1$ mesh of nine-node quadratic elements; and Q4, $4 \times 1$ mesh of nine-node quadratic elements.}
+% Source PDF 636
+\origpage{629}%
+\clearpage\section{Summary}
+
+In this chapter equations of the plane elasticity (i.e., two-dimensional problems of elasticity) are introduced and their finite element models are formulated. The plane strain and plane stress problems, which differ only in the use of constitutive relations, are discussed. The governing equations are expressed in terms of the displacements, and their weak form and finite element model are developed in two alternative ways:
+\begin{enumerate}
+\item The vector/matrix formulation ($\mathbf{B}^T\mathbf{C}\mathbf{B}$) using the principle virtual displacements, which is most common in finite element books on solid and structural mechanics and
+
+\item The weak-form formulation, which is used throughout the book.
+\end{enumerate}
+
+Triangular and rectangular elements are developed. The eigenvalue and time-dependent problems of plane elasticity are also discussed. Several numerical examples are presented to illustrate the evaluation of element stiffness matrices and load vectors.
+
+\backsection{Problems}
+
+\problem{11.1--11.3} Compute the contribution of the boundary forces to the global force DOF in the plane elasticity problems given in Figs.~P11.1--P11.3. Give nonzero forces for at least two global nodes. \emph{Answer for Problem 11.1:} $F_7^x = \frac{17p_1+p_0}{72}$ and $F_{14}^x = \frac{5p_1+p_0}{12}$.
+
+\begin{figure}[H]\centering\input{figures/fig-P11.1}\figcap{P11.1}{}\end{figure}
+
+\begin{figure}[H]\centering\input{figures/fig-P11.2}\figcap{P11.2}{}\end{figure}
+% Source PDF 637
+\origpage{630}%
+\begin{figure}[H]\centering\input{figures/fig-P11.3}\figcap{P11.3}{}\end{figure}
+
+\problem{11.4--11.6} Give the connectivity matrices and the specified primary degrees of freedom for the plane elasticity problems given in Figs.~P11.1--P11.3. Give only the first three rows of the connectivity matrix.
+
+\problem{11.7} Consider the cantilevered beam of length 6 cm, height 2 cm, thickness 1 cm, and material properties $E = 3 \times 10^7$ N/cm\textsuperscript{2} and $\nu = 0.3$, and subjected to a bending moment of 600 N-cm at the free end, (as shown in P11.7). Replace the moment by an equivalent distributed force at $x = 6$ cm, and model the domain by a nonuniform $10 \times 4$ mesh of linear rectangular elements. Identify the special displacements and global forces. \emph{Answer:} $F_{11}^x = -187.5$ N and $F_{22}^x = -225$ N.
+
+\begin{figure}[H]\centering\input{figures/fig-P11.7}\figcap{P11.7}{}\end{figure}
+
+\problem{11.8} Consider the (“transition”) element shown in Fig.~P11.8. Define the generalized displacement vector of the element by
+\[\{u\} = \{u_1, v_1, \Theta_1, u_2, v_2, u_3, v_3\}^T\]
+and represent the displacement components $u$ and $v$ by
+\[u = \psi_1 u_1 + \psi_2 u_2 + \psi_3 u_3 + \frac{b}{2} \eta \psi_1 \theta_1, \quad v = \psi_1 v_1 + \psi_2 v_2 + \psi_3 v_3\]
+where $\psi_1$ is the interpolation function for the beam, and $\psi_2$ and $\psi_3$ are the interpolation functions for nodes 2 and 3:
+\[\psi_1 = \frac{1}{2}(1 - \xi), \quad \psi_2 = \frac{1}{4}(1 + \xi)(1 - \eta), \quad \psi_3 = \frac{1}{4}(1 + \xi)(1 + \eta)\]
+Derive the stiffness matrix for the element.
+% Source PDF 638
+\origpage{631}%
+\begin{figure}[H]\centering\input{figures/fig-P11.8}\figcap{P11.8}{}\end{figure}
+
+\problem{11.9} Consider a square, isotropic, elastic body of thickness $h$ shown in Fig.~P11.9. Suppose that the displacements are approximated by
+\[u_x(x, y) = (1 - x)yu_x^1 + x(1 - y)u_x^2, \quad u_y(x, y) = 0\]
+Assuming that the body is in a plane state of stress, derive the $2 \times 2$ stiffness matrix for the unit square
+\[[K] \begin{Bmatrix} u_x^1 \\ u_x^2 \end{Bmatrix} = \begin{Bmatrix} F_1 \\ F_2 \end{Bmatrix}\]
+\begin{figure}[H]\centering\input{figures/fig-P11.9}\figcap{P11.9}{}\end{figure}
+
+\problem{11.10--11.14} For the plane elasticity problems shown in Figs.~P11.10--11.14, give the boundary DOF and compute the contribution of the specified forces to the nodes. \emph{Answer for Problem 11.11:} $F_{37}^y = -37.5$ kN and $F_{38}^y = -75$ kN.
+
+\begin{figure}[H]\centering\input{figures/fig-P11.10}\figcap{P11.10}{}\end{figure}
+% Source PDF 639
+\origpage{632}%
+\begin{figure}[H]\centering\input{figures/fig-P11.11}\figcap{P11.11}{}\end{figure}
+
+\begin{figure}[H]\centering\input{figures/fig-P11.12}\figcap{P11.12}{}\end{figure}
+
+\begin{figure}[H]\centering\input{figures/fig-P11.13}\figcap{P11.13}{}\end{figure}
+% Source PDF 640
+\origpage{633}%
+\begin{figure}[H]\centering\input{figures/fig-P11.14}\figcap{P11.14}{}\end{figure}
+
+\backsection{References for Additional Reading}
+\begingroup\small\begin{enumerate}[itemsep=1pt]
+\item Barlow, J., “Optimal Stress Locations in Finite Element Models,” \emph{Int. Journal for Numerical Methods in Engineering}, \textbf{10}, 243--251, 1976.
+
+\item Barlow, J., “More on Optimal Stress Points---Reduced Integration Element Distortions and Error Estimation,” \emph{Int. Journal for Numerical Methods in Engineering}, \textbf{28}, 1487--1504, 1989.
+
+\item Budynas, R. G., \emph{Advanced Strength and Applied Stress Analysis}, 2nd ed., McGraw-Hill, New York, 1999.
+
+\item Reddy, J. N. and Rasmussen, M. L., \emph{Advanced Engineering Analysis}, John Wiley, New York, 1982.
+
+\item Reddy, J. N., \emph{Energy and Variational Methods in Applied Mechanics}, (with an Introduction to the Finite Element Method), John Wiley, New York, 1984.
+
+\item Reddy, J. N., \emph{Energy Principles and Variational Methods in Applied Mechanics}, 2nd ed., John Wiley, New York, 2002.
+
+\item Rektorys, K., \emph{Variational Methods in Mathematics, Science and Engineering}, D. Reidel Publishing, Boston, MA, 1980.
+
+\item Rektorys, K., \emph{The Method of Discretization in Time}, D. Reidel Publishing, Boston, MA, 1982.
+
+\item Shames, I. H., and Dym, C. L., \emph{Energy and Finite Element Methods in Structural Mechanics}, Taylor and Francis, Philadelphia, PA, 1995.
+
+\item Slaughter, W. S., \emph{The Linearized Theory of Elasticity}, Birkhäuser, Boston, MA, 2002.
+
+\item Timoshenko, S. P. and Goodier, J. N., \emph{Theory of Elasticity}, 3rd ed., McGraw-Hill, New York, 1970.
+
+\item Ugural, A. C. and Fenster, S. K., \emph{Advanced Strength and Applied Elasticity}, Prentice Hall, Upper Saddle River, NJ, 1995.
+
+\item Volterra, E. and Gaines, J. H., \emph{Advanced Strength of Materials}, Prentice-Hall, Engelwood Cliffs, NJ, 1971.
+\end{enumerate}\endgroup

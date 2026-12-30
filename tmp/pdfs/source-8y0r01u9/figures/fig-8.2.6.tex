@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small]
+\draw[axis] (0,0)--(6.95,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,5.38) node[above]{$y$};
+\foreach \i in {0,...,6}\draw (\i,0)--++(0,-.13) node[below]{$\i$};
+\foreach \i in {0,...,4}\draw (0,\i)--++(-.13,0) node[left]{$\i$};
+\draw[profile,fill=Light] (2,1)--(5,3)--(3,4)--cycle;
+\fill (2,1) circle(1.55pt) node[below left]{1} node[right]{$(x_1,y_1)=(2,1)$};
+\fill (5,3) circle(1.55pt) node[below]{2} node[right]{$(x_2,y_2)=(5,3)$};
+\fill (3,4) circle(1.55pt) node[left]{3} node[above]{$(x_3,y_3)=(3,4)$};
+\end{tikzpicture}

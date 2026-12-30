@@ -1,0 +1,296 @@
+\contentsline {chapter}{Preface}{xv}{chapter*.3}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}General Comments}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Mathematical Models}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Numerical Simulations}{8}{section.1.3}%
+\contentsline {section}{\numberline {1.4}The Finite Element Method}{12}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}The Basic Idea}{12}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}The Basic Features}{12}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3}Some Remarks}{20}{subsection.1.4.3}%
+\contentsline {subsection}{\numberline {1.4.4}A Brief Review of History and Recent Developments}{23}{subsection.1.4.4}%
+\contentsline {section}{\numberline {1.5}The Present Study}{23}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Summary}{23}{section.1.6}%
+\contentsline {section}{Problems}{25}{section*.70}%
+\contentsline {section}{References for Additional Reading}{25}{section*.74}%
+\contentsline {chapter}{\numberline {2}Mathematical Preliminaries, Integral Formulations,\newline and Variational Methods}{27}{chapter.2}%
+\contentsline {section}{\numberline {2.1}General Introduction}{27}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Variational Principles and Methods}{27}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Variational Formulations}{28}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Need for Weighted-Integral Statements}{28}{subsection.2.1.3}%
+\contentsline {section}{\numberline {2.2}Some Mathematical Concepts and Formulae}{30}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Coordinate Systems and the Del Operator}{30}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Boundary Value, Initial Value, and Eigenvalue Problems}{33}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Integral Identities}{36}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Linear and Bilinear Functionals}{38}{subsection.2.2.4}%
+\contentsline {section}{\numberline {2.3}Elements of Calculus of Variations}{40}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Introduction}{40}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Variational Operator and First Variation}{40}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Fundamental Lemma of Variational Calculus}{43}{subsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.3.4}The Euler Equations}{43}{subsection.2.3.4}%
+\contentsline {subsection}{\numberline {2.3.5}Natural and Essential Boundary Conditions}{46}{subsection.2.3.5}%
+\contentsline {subsection}{\numberline {2.3.6}Hamilton's Principle}{53}{subsection.2.3.6}%
+\newpage 
+\contentsline {section}{\numberline {2.4}Integral Formulations}{56}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Introduction}{56}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Weighted-Integral and Weak Formulations}{56}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Linear and Bilinear Forms and Quadratic Functionals}{62}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.4}Examples}{64}{subsection.2.4.4}%
+\contentsline {section}{\numberline {2.5}Variational Methods}{72}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Introduction}{72}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}The Ritz Method}{72}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Approximation Functions}{73}{subsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.5.4}Examples}{74}{subsection.2.5.4}%
+\contentsline {subsection}{\numberline {2.5.5}The Method of Weighted Residuals}{87}{subsection.2.5.5}%
+\contentsline {section}{\numberline {2.6}Summary}{92}{section.2.6}%
+\contentsline {section}{Problems}{94}{section*.405}%
+\contentsline {section}{References for Additional Reading}{98}{section*.409}%
+\contentsline {chapter}{\numberline {3}Second-Order Differential Equations in One Dimension:\newline Finite Element Models}{100}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Background}{100}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Basic Steps of Finite Element Analysis}{101}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Model Boundary Value Problem}{101}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Discretization of the Domain}{103}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Derivation of Element Equations}{105}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Connectivity of Elements}{121}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Imposition of Boundary Conditions}{127}{subsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.2.6}Solution of Equations}{128}{subsection.3.2.6}%
+\contentsline {subsection}{\numberline {3.2.7}Postcomputation of the Solution}{129}{subsection.3.2.7}%
+\contentsline {section}{\numberline {3.3}Some Remarks}{136}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Axisymmetric Problems}{141}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Model Equation}{141}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Weak Form}{142}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Finite Element Model}{142}{subsection.3.4.3}%
+\contentsline {section}{\numberline {3.5}Summary}{144}{section.3.5}%
+\contentsline {section}{Problems}{145}{section*.534}%
+\contentsline {section}{References for Additional Reading}{148}{section*.547}%
+\contentsline {chapter}{\numberline {4}Second-Order Differential Equations in One Dimension:\newline Applications}{150}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Preliminary Comments}{150}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Discrete Systems}{150}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Linear Elastic Spring}{150}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Torsion of Circular Shafts}{153}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Electrical Resistor Circuits}{153}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Fluid Flow through Pipes}{156}{subsection.4.2.4}%
+\contentsline {section}{\numberline {4.3}Heat Transfer}{157}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Governing Equations}{157}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Finite Element Models}{160}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Numerical Examples}{161}{subsection.4.3.3}%
+\newpage 
+\contentsline {section}{\numberline {4.4}Fluid Mechanics}{175}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Governing Equations}{175}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Finite Element Model}{175}{subsection.4.4.2}%
+\contentsline {section}{\numberline {4.5}Solid and Structural Mechanics}{177}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Preliminary Comments}{177}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Finite Element Model of Bars and Cables}{178}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Numerical Examples}{179}{subsection.4.5.3}%
+\contentsline {section}{\numberline {4.6}Plane Trusses}{186}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Introduction}{186}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Basic Truss Element}{186}{subsection.4.6.2}%
+\contentsline {subsection}{\numberline {4.6.3}General Truss Element}{189}{subsection.4.6.3}%
+\contentsline {subsection}{\numberline {4.6.4}Constraint Equations: Penalty Approach}{194}{subsection.4.6.4}%
+\contentsline {subsection}{\numberline {4.6.5}Constraint Equations: A Direct Approach}{202}{subsection.4.6.5}%
+\contentsline {section}{\numberline {4.7}Summary}{205}{section.4.7}%
+\contentsline {section}{Problems}{206}{section*.743}%
+\contentsline {section}{References for Additional Reading}{224}{section*.774}%
+\contentsline {chapter}{\numberline {5}Beams and Frames}{225}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{225}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Euler--Bernoulli Beam Element}{225}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Governing Equation}{225}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Discretization of the Domain}{225}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Derivation of Element Equations}{226}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Assembly of Element Equations}{234}{subsection.5.2.4}%
+\contentsline {subsection}{\numberline {5.2.5}Imposition of Boundary Conditions}{236}{subsection.5.2.5}%
+\contentsline {subsection}{\numberline {5.2.6}Postprocessing of the Solution}{239}{subsection.5.2.6}%
+\contentsline {subsection}{\numberline {5.2.7}Numerical Examples}{240}{subsection.5.2.7}%
+\contentsline {section}{\numberline {5.3}Timoshenko Beam Elements}{251}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Governing Equations}{251}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Weak Form}{253}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}General Finite Element Model}{254}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Consistent Interpolation Elements}{257}{subsection.5.3.4}%
+\contentsline {subsection}{\numberline {5.3.5}Reduced Integration Element}{260}{subsection.5.3.5}%
+\contentsline {subsection}{\numberline {5.3.6}Numerical Examples}{261}{subsection.5.3.6}%
+\contentsline {section}{\numberline {5.4}Plane Frame Elements}{264}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Introductory Comments}{264}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Frame Element}{265}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}Summary}{271}{section.5.5}%
+\contentsline {section}{Problems}{272}{section*.915}%
+\contentsline {section}{References for Additional Reading}{281}{section*.935}%
+\contentsline {chapter}{\numberline {6}Eigenvalue and Time-Dependent Problems}{282}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Eigenvalue Problems}{282}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Introduction}{282}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Formulation of Eigenvalue Problems}{282}{subsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.1.3}Finite Element Formulation}{286}{subsection.6.1.3}%
+\contentsline {section}{\numberline {6.2}Time-Dependent Problems}{304}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Introduction}{304}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Semidiscrete Finite Element Models}{306}{subsection.6.2.2}%
+\newpage 
+\contentsline {subsection}{\numberline {6.2.3}Parabolic Equations}{308}{subsection.6.2.3}%
+\contentsline {subsection}{\numberline {6.2.4}Hyperbolic Equations}{313}{subsection.6.2.4}%
+\contentsline {subsection}{\numberline {6.2.5}Mass Lumping}{316}{subsection.6.2.5}%
+\contentsline {subsection}{\numberline {6.2.6}Applications}{317}{subsection.6.2.6}%
+\contentsline {section}{\numberline {6.3}Summary}{326}{section.6.3}%
+\contentsline {section}{Problems}{326}{section*.1107}%
+\contentsline {section}{References for Additional Reading}{332}{section*.1112}%
+\contentsline {chapter}{\numberline {7}Computer Implementation}{333}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Numerical Integration}{333}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}Background}{333}{subsection.7.1.1}%
+\contentsline {subsection}{\numberline {7.1.2}Natural Coordinates}{334}{subsection.7.1.2}%
+\contentsline {subsection}{\numberline {7.1.3}Approximation of Geometry}{336}{subsection.7.1.3}%
+\contentsline {subsection}{\numberline {7.1.4}Isoparametric Formulations}{337}{subsection.7.1.4}%
+\contentsline {subsection}{\numberline {7.1.5}Numerical Integration}{338}{subsection.7.1.5}%
+\contentsline {section}{\numberline {7.2}Computer Implementation}{345}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Introductory Comments}{345}{subsection.7.2.1}%
+\contentsline {subsection}{\numberline {7.2.2}General Outline}{346}{subsection.7.2.2}%
+\contentsline {subsection}{\numberline {7.2.3}Preprocessor}{347}{subsection.7.2.3}%
+\contentsline {subsection}{\numberline {7.2.4}Calculation of Element Matrices (Processor)}{349}{subsection.7.2.4}%
+\contentsline {subsection}{\numberline {7.2.5}Assembly of Element Equations (Processor)}{352}{subsection.7.2.5}%
+\contentsline {subsection}{\numberline {7.2.6}Imposition of Boundary Conditions (Processor)}{354}{subsection.7.2.6}%
+\contentsline {subsection}{\numberline {7.2.7}Solving Equations and Postprocessing}{356}{subsection.7.2.7}%
+\contentsline {section}{\numberline {7.3}Applications of Program FEM1D}{358}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}General Comments}{358}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.2}Illustrative Examples}{358}{subsection.7.3.2}%
+\contentsline {section}{\numberline {7.4}Summary}{389}{section.7.4}%
+\contentsline {section}{Problems}{389}{section*.1200}%
+\contentsline {section}{References for Additional Reading}{394}{section*.1205}%
+\contentsline {chapter}{\numberline {8}Single-Variable Problems in Two Dimensions}{396}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Introduction}{396}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Boundary Value Problems}{397}{section.8.2}%
+\contentsline {subsection}{\numberline {8.2.1}The Model Equation}{397}{subsection.8.2.1}%
+\contentsline {subsection}{\numberline {8.2.2}Finite Element Discretization}{398}{subsection.8.2.2}%
+\contentsline {subsection}{\numberline {8.2.3}Weak Form}{399}{subsection.8.2.3}%
+\contentsline {subsection}{\numberline {8.2.4}Finite Element Model}{402}{subsection.8.2.4}%
+\contentsline {subsection}{\numberline {8.2.5}Derivation of Interpolation Functions}{403}{subsection.8.2.5}%
+\contentsline {subsection}{\numberline {8.2.6}Evaluation of Element Matrices and Vectors}{412}{subsection.8.2.6}%
+\contentsline {subsection}{\numberline {8.2.7}Assembly of Element Equations}{422}{subsection.8.2.7}%
+\contentsline {subsection}{\numberline {8.2.8}Postcomputations}{426}{subsection.8.2.8}%
+\contentsline {subsection}{\numberline {8.2.9}Axisymmetric Problems}{427}{subsection.8.2.9}%
+\contentsline {section}{\numberline {8.3}A Numerical Example}{428}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Some Comments on Mesh Generation and Imposition of Boundary Conditions}{439}{section.8.4}%
+\contentsline {subsection}{\numberline {8.4.1}Discretization of a Domain}{439}{subsection.8.4.1}%
+\contentsline {subsection}{\numberline {8.4.2}Generation of Finite Element Data}{441}{subsection.8.4.2}%
+\contentsline {subsection}{\numberline {8.4.3}Imposition of Boundary Conditions}{441}{subsection.8.4.3}%
+\newpage 
+\contentsline {section}{\numberline {8.5}Applications}{444}{section.8.5}%
+\contentsline {subsection}{\numberline {8.5.1}Conduction and Convection Heat Transfer}{444}{subsection.8.5.1}%
+\contentsline {subsection}{\numberline {8.5.2}Fluid Mechanics}{458}{subsection.8.5.2}%
+\contentsline {subsection}{\numberline {8.5.3}Solid Mechanics}{471}{subsection.8.5.3}%
+\contentsline {section}{\numberline {8.6}Eigenvalue and Time-Dependent Problems}{477}{section.8.6}%
+\contentsline {subsection}{\numberline {8.6.1}Introduction}{477}{subsection.8.6.1}%
+\contentsline {subsection}{\numberline {8.6.2}Parabolic Equations}{478}{subsection.8.6.2}%
+\contentsline {subsection}{\numberline {8.6.3}Hyperbolic Equations}{486}{subsection.8.6.3}%
+\contentsline {section}{\numberline {8.7}Summary}{492}{section.8.7}%
+\contentsline {section}{Problems}{492}{section*.1512}%
+\contentsline {section}{References for Additional Reading}{514}{section*.1552}%
+\contentsline {chapter}{\numberline {9}Interpolation Functions, Numerical Integration,\newline and Modeling Considerations}{515}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Introduction}{515}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Element Library}{515}{section.9.2}%
+\contentsline {subsection}{\numberline {9.2.1}Triangular Elements}{515}{subsection.9.2.1}%
+\contentsline {subsection}{\numberline {9.2.2}Rectangular Elements}{521}{subsection.9.2.2}%
+\contentsline {subsection}{\numberline {9.2.3}The Serendipity Elements}{526}{subsection.9.2.3}%
+\contentsline {subsection}{\numberline {9.2.4}Hermite Cubic Interpolation Functions}{527}{subsection.9.2.4}%
+\contentsline {section}{\numberline {9.3}Numerical Integration}{528}{section.9.3}%
+\contentsline {subsection}{\numberline {9.3.1}Preliminary Comments}{528}{subsection.9.3.1}%
+\contentsline {subsection}{\numberline {9.3.2}Coordinate Transformations}{532}{subsection.9.3.2}%
+\contentsline {subsection}{\numberline {9.3.3}Integration over a Master Rectangular Element}{538}{subsection.9.3.3}%
+\contentsline {subsection}{\numberline {9.3.4}Integration over a Master Triangular Element}{545}{subsection.9.3.4}%
+\contentsline {section}{\numberline {9.4}Modeling Considerations}{550}{section.9.4}%
+\contentsline {subsection}{\numberline {9.4.1}Preliminary Comments}{550}{subsection.9.4.1}%
+\contentsline {subsection}{\numberline {9.4.2}Element Geometries}{551}{subsection.9.4.2}%
+\contentsline {subsection}{\numberline {9.4.3}Mesh Generation}{552}{subsection.9.4.3}%
+\contentsline {subsection}{\numberline {9.4.4}Load Representation}{555}{subsection.9.4.4}%
+\contentsline {section}{\numberline {9.5}Summary}{560}{section.9.5}%
+\contentsline {section}{Problems}{560}{section*.1667}%
+\contentsline {section}{References for Additional Reading}{567}{section*.1678}%
+\contentsline {chapter}{\numberline {10}Flows of Viscous Incompressible Fluids}{568}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Preliminary Comments}{568}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Governing Equations}{568}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Velocity-Pressure Formulation}{570}{section.10.3}%
+\contentsline {subsection}{\numberline {10.3.1}Weak Formulation}{570}{subsection.10.3.1}%
+\contentsline {subsection}{\numberline {10.3.2}Finite Element Model}{571}{subsection.10.3.2}%
+\contentsline {section}{\numberline {10.4}Penalty Function Formulation}{573}{section.10.4}%
+\contentsline {subsection}{\numberline {10.4.1}Preliminary Comments}{573}{subsection.10.4.1}%
+\contentsline {subsection}{\numberline {10.4.2}Formulation of the Flow Problem as a Constrained Problem}{574}{subsection.10.4.2}%
+\contentsline {subsection}{\numberline {10.4.3}Lagrange Multiplier Model}{574}{subsection.10.4.3}%
+\contentsline {subsection}{\numberline {10.4.4}Penalty Model}{575}{subsection.10.4.4}%
+\contentsline {subsection}{\numberline {10.4.5}Time Approximation}{577}{subsection.10.4.5}%
+\newpage 
+\contentsline {section}{\numberline {10.5}Computational Aspects}{578}{section.10.5}%
+\contentsline {subsection}{\numberline {10.5.1}Properties of the Matrix Equations}{578}{subsection.10.5.1}%
+\contentsline {subsection}{\numberline {10.5.2}Choice of Elements}{578}{subsection.10.5.2}%
+\contentsline {subsection}{\numberline {10.5.3}Evaluation of Element Matrices in the Penalty Model}{579}{subsection.10.5.3}%
+\contentsline {subsection}{\numberline {10.5.4}Postcomputation of Stresses}{580}{subsection.10.5.4}%
+\contentsline {section}{\numberline {10.6}Numerical Examples}{581}{section.10.6}%
+\contentsline {section}{\numberline {10.7}Summary}{593}{section.10.7}%
+\contentsline {section}{Problems}{594}{section*.1773}%
+\contentsline {section}{References for Additional Reading}{596}{section*.1782}%
+\contentsline {chapter}{\numberline {11}Plane Elasticity}{597}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Introduction}{597}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Governing Equations}{597}{section.11.2}%
+\contentsline {subsection}{\numberline {11.2.1}Plane Strain}{597}{subsection.11.2.1}%
+\contentsline {subsection}{\numberline {11.2.2}Plane Stress}{598}{subsection.11.2.2}%
+\contentsline {subsection}{\numberline {11.2.3}Summary of Equations}{600}{subsection.11.2.3}%
+\contentsline {section}{\numberline {11.3}Weak Formulations}{602}{section.11.3}%
+\contentsline {subsection}{\numberline {11.3.1}Preliminary Comments}{602}{subsection.11.3.1}%
+\contentsline {subsection}{\numberline {11.3.2}Principle of Virtual Displacements in Vector Form}{602}{subsection.11.3.2}%
+\contentsline {subsection}{\numberline {11.3.3}Weak Form of the Governing Differential Equations}{603}{subsection.11.3.3}%
+\contentsline {section}{\numberline {11.4}Finite Element Model}{604}{section.11.4}%
+\contentsline {subsection}{\numberline {11.4.1}General Model}{604}{subsection.11.4.1}%
+\contentsline {subsection}{\numberline {11.4.2}Eigenvalue and Transient Problems}{607}{subsection.11.4.2}%
+\contentsline {section}{\numberline {11.5}Evaluation of Integrals}{607}{section.11.5}%
+\contentsline {section}{\numberline {11.6}Assembly of Finite Element Equations}{609}{section.11.6}%
+\contentsline {section}{\numberline {11.7}Examples}{611}{section.11.7}%
+\contentsline {section}{\numberline {11.8}Summary}{619}{section.11.8}%
+\contentsline {section}{Problems}{619}{section*.1875}%
+\contentsline {section}{References for Additional Reading}{624}{section*.1887}%
+\contentsline {chapter}{\numberline {12}Bending of Elastic Plates}{625}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Introduction}{625}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Classical Plate Theory}{627}{section.12.2}%
+\contentsline {subsection}{\numberline {12.2.1}Displacement Field}{627}{subsection.12.2.1}%
+\contentsline {subsection}{\numberline {12.2.2}Virtual Work Statement}{627}{subsection.12.2.2}%
+\contentsline {subsection}{\numberline {12.2.3}Finite Element Model}{631}{subsection.12.2.3}%
+\contentsline {subsection}{\numberline {12.2.4}Plate Bending Elements}{633}{subsection.12.2.4}%
+\contentsline {section}{\numberline {12.3}Shear Deformation Plate Theory}{635}{section.12.3}%
+\contentsline {subsection}{\numberline {12.3.1}Displacement Field}{635}{subsection.12.3.1}%
+\contentsline {subsection}{\numberline {12.3.2}Virtual Work Statement}{637}{subsection.12.3.2}%
+\contentsline {subsection}{\numberline {12.3.3}Finite Element Model}{639}{subsection.12.3.3}%
+\contentsline {subsection}{\numberline {12.3.4}Shear Locking and Reduced Integration}{641}{subsection.12.3.4}%
+\contentsline {section}{\numberline {12.4}Eigenvalue and Time-Dependent Problems}{642}{section.12.4}%
+\contentsline {section}{\numberline {12.5}Examples}{644}{section.12.5}%
+\contentsline {section}{\numberline {12.6}Summary}{652}{section.12.6}%
+\contentsline {section}{Problems}{652}{section*.1988}%
+\contentsline {section}{References for Additional Reading}{654}{section*.1994}%
+\newpage 
+\contentsline {chapter}{\numberline {13}Computer Implementation of Two-Dimensional Problems}{656}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Introduction}{656}{section.13.1}%
+\contentsline {section}{\numberline {13.2}Preprocessor}{658}{section.13.2}%
+\contentsline {section}{\numberline {13.3}Element Computations (Processor)}{658}{section.13.3}%
+\contentsline {section}{\numberline {13.4}Applications of the Computer Program FEM2D}{664}{section.13.4}%
+\contentsline {subsection}{\numberline {13.4.1}Introduction}{664}{subsection.13.4.1}%
+\contentsline {subsection}{\numberline {13.4.2}Description of Mesh Generators}{670}{subsection.13.4.2}%
+\contentsline {subsection}{\numberline {13.4.3}Applications (Illustrative Examples)}{675}{subsection.13.4.3}%
+\contentsline {section}{\numberline {13.5}Summary}{692}{section.13.5}%
+\contentsline {section}{Problems}{694}{section*.2023}%
+\contentsline {section}{References for Additional Reading}{698}{section*.2026}%
+\contentsline {chapter}{\numberline {14}Prelude to Advanced Topics}{700}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Introduction}{700}{section.14.1}%
+\contentsline {section}{\numberline {14.2}Alternative Finite Element Models}{700}{section.14.2}%
+\contentsline {subsection}{\numberline {14.2.1}Introductory Comments}{700}{subsection.14.2.1}%
+\contentsline {subsection}{\numberline {14.2.2}Weighted Residual Finite Element Models}{701}{subsection.14.2.2}%
+\contentsline {subsection}{\numberline {14.2.3}Mixed Formulations}{710}{subsection.14.2.3}%
+\contentsline {section}{\numberline {14.3}Three-Dimensional Problems}{714}{section.14.3}%
+\contentsline {subsection}{\numberline {14.3.1}Heat Transfer}{714}{subsection.14.3.1}%
+\contentsline {subsection}{\numberline {14.3.2}Flows of Viscous Incompressible Fluids}{715}{subsection.14.3.2}%
+\contentsline {subsection}{\numberline {14.3.3}Elasticity}{716}{subsection.14.3.3}%
+\contentsline {subsection}{\numberline {14.3.4}Three-Dimensional Finite Elements}{718}{subsection.14.3.4}%
+\contentsline {subsection}{\numberline {14.3.5}A Numerical Example}{722}{subsection.14.3.5}%
+\contentsline {section}{\numberline {14.4}Nonlinear Problems}{724}{section.14.4}%
+\contentsline {subsection}{\numberline {14.4.1}General Comments}{724}{subsection.14.4.1}%
+\contentsline {subsection}{\numberline {14.4.2}Bending of Euler--Bernoulli Beams}{724}{subsection.14.4.2}%
+\contentsline {subsection}{\numberline {14.4.3}The Navier--Stokes Equations in Two Dimensions}{726}{subsection.14.4.3}%
+\contentsline {subsection}{\numberline {14.4.4}Solution Methods for Nonlinear Algebraic Equations}{727}{subsection.14.4.4}%
+\contentsline {subsection}{\numberline {14.4.5}Numerical Examples}{728}{subsection.14.4.5}%
+\contentsline {section}{\numberline {14.5}Errors in Finite Element Analysis}{731}{section.14.5}%
+\contentsline {subsection}{\numberline {14.5.1}Types of Errors}{731}{subsection.14.5.1}%
+\contentsline {subsection}{\numberline {14.5.2}Measures of Errors}{732}{subsection.14.5.2}%
+\contentsline {subsection}{\numberline {14.5.3}Convergence and Accuracy of Solutions}{733}{subsection.14.5.3}%
+\contentsline {section}{\numberline {14.6}Summary}{738}{section.14.6}%
+\contentsline {section}{Problems}{739}{section*.2212}%
+\contentsline {section}{References for Additional Reading}{741}{section*.2219}%

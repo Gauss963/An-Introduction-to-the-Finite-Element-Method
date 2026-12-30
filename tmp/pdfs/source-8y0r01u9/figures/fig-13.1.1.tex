@@ -1,0 +1,45 @@
+\begin{tikzpicture}[font=\small,yscale=.97,
+ routine/.style={rounded corners=2pt,draw=BodyBlue,fill=Light,font=\small\ttfamily,minimum height=7.6mm,minimum width=2.34cm},
+ stage/.style={draw=FieldTeal,rounded corners=4pt,fill=FieldTeal!7,font=\small\bfseries,minimum width=3.93cm,minimum height=10mm},
+ link/.style={Ink,-Stealth,semithick},return/.style={ForceRed,-Stealth,semithick}]
+\draw[guide] (2.49,1.93) rectangle (11.85,-1.98)
+ (2.49,-2.24) rectangle (11.85,-8.71)
+ (5.29,-8.91) rectangle (8.61,-11.53)
+ (5.29,-11.76) rectangle (11.85,-14.5);
+\node[stage] (pre) at (0,0){PREPROCESSOR};
+\node[stage,minimum height=11.84cm,text width=3.46cm,align=left,font=\small] (proc) at (0,-9.08){
+\centering\textbf{PROCESSOR}\par\raggedright
+\begin{itemize}[leftmargin=1em,itemsep=6pt]
+\item Calculate element matrices
+\item Assemble element matrices
+\item Impose boundary conditions
+\item Solve equations\\\underline{or}
+\item Determine eigenvalues and eigenvectors
+\end{itemize}};
+\node[stage] (post) at (0,-16.49){POSTPROCESSOR};
+\node[draw=FieldTeal,ellipse,fill=FieldTeal!7,inner sep=6pt] (stop) at (0,-18.14){STOP};
+\foreach \x/\y/\n in {3.92/1.18/DATAECHO,6.95/1.18/MESH2DR,6.95/-1.29/MESH2DG,10.28/-1.29/CONCTVTY,
+3.92/-3.86/ELKMFTRI,6.95/-2.95/QUADRTRI,6.95/-4.77/SHAPETRI,
+10.28/-5.94/TEMPORAL,3.92/-7/ELKMFRCT,6.95/-8.03/SHAPERCT,6.95/-9.58/BOUNDARY,
+6.95/-10.89/EQNSOLVR,6.95/-12.44/EGNBNDRY,10.28/-12.44/JACOBI,6.95/-13.79/EGNSOLVR,6.95/-16.49/POSTPROC}
+ \node[routine] (\n) at (\x,\y){\n};
+\draw[link] (pre)--(proc);
+\draw[link] (proc)--(post);
+\draw[link] (post)--(stop);
+\draw[link] (pre.east)++(0,.24)-|(DATAECHO);
+\draw[link] (pre.east)-|(MESH2DR);
+\draw[link] (pre.east)++(0,-.24)-|(MESH2DG);
+\draw[link] (MESH2DG)--(CONCTVTY);
+\foreach \n in {ELKMFTRI,ELKMFRCT,BOUNDARY,EQNSOLVR,EGNBNDRY,EGNSOLVR}
+ \draw[link] (proc.east|-\n)--(\n);
+\draw[link] (EGNBNDRY)--(JACOBI);
+\draw[link] (ELKMFTRI.east)++(0,.11)-|(QUADRTRI);
+\draw[link] (ELKMFTRI.east)++(0,-.11)-|(SHAPETRI);
+\draw[link] (ELKMFTRI)|-(TEMPORAL);
+\draw[link] (ELKMFRCT.east)++(0,.18)-|(TEMPORAL);
+\draw[link] (ELKMFRCT.east)++(0,-.18)-|(SHAPERCT);
+\draw[link] (post)--(POSTPROC);
+\draw[return] (POSTPROC.east)++(0,-.14)--++(4.48,0)|-(SHAPERCT);
+\draw[ForceRed,semithick] (POSTPROC.east)++(0,.14)--++(4.11,0)|-(11.33,-3.86);
+\foreach \n in {QUADRTRI,SHAPETRI}\draw[return] (11.33,-3.86)|-(\n);
+\end{tikzpicture}

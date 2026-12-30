@@ -1,0 +1,30 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[fill=ForceRed!12,preaction={fill=white}] (0,0) rectangle (1.15,3);
+\path[pattern=dots,pattern color=ForceRed!70] (0,0) rectangle (1.15,3);
+\draw[fill=FieldTeal!10] (1.15,0) rectangle (3,3);
+\begin{scope}
+\clip (1.15,0) rectangle (3,3);
+\foreach \j in {0,...,15}\draw[FieldTeal!80,thin,decoration={zigzag,segment length=3mm,amplitude=1.5pt},decorate] (1.15,.2*\j)--(3.2,.2*\j);
+\end{scope}
+\draw[fill=Light] (3,0) rectangle (4.6,3);
+\foreach \j in {0,...,11}{
+ \draw[BodyBlue,thin] (3,.25*\j)--(4.6,.25*\j);
+ \foreach \i in {.4,.8,1.2}\draw[BodyBlue,thin] ({3+\i-.2*mod(\j,2)},.25*\j)--++(0,.25);}
+\draw (0,0) rectangle (4.6,3) (1.15,0)--(1.15,3) (3,0)--(3,3);
+\draw[Guide] (.56,2.3)--(-.45,3)node[left]{Material 1, $k_1$};
+\draw[Guide] (2.22,2.68)--(1.94,3.31)node[above]{Material 2, $k_2$};
+\draw[Guide] (3.8,2.27)--(5,2.85)node[right]{Material 3, $k_3$};
+\draw[Guide] (4.56,1.91)--(5.1,.92)node[align=center,right]{Surface area,\\$A(=1)$};
+\node[ForceRed,left] at (0,.2){$T_0=200^\circ\mathrm C$};
+\node[BodyBlue,right] at (5,1.95){$T_\infty=50^\circ\mathrm C$};
+\foreach \a/\b/\j in {0/1.15/1,1.15/3/2,3/4.6/3}
+  \draw[measure] (\a,-.28)--node[below]{$h_{\j}$}(\b,-.28);
+\draw[axis] (0,-1.27)--(5.59,-1.27) node[right]{$x$};
+\draw[truss] (0,-1.27)--(4.6,-1.27);
+\draw[Guide] (0,-1.53)--(0,-.91);
+\foreach \i in {1,2,3,4}\node[joint,label={[label distance=3pt]below:\i}] at ({4.6/3*(\i-1)},-1.27){};
+\node[align=left,anchor=west] at (8,.84){$k_1=70\ \mathrm{W/(m{\cdot}K)}$\\[3pt]
+$k_2=40\ \mathrm{W/(m{\cdot}K)}$\\[3pt]$k_3=20\ \mathrm{W/(m{\cdot}K)}$\\[3pt]
+$h_1=2\ \mathrm{cm}$\\[3pt]$h_2=2.5\ \mathrm{cm}$\\[3pt]$h_3=4\ \mathrm{cm}$\\[3pt]
+$T=50^\circ\mathrm C$\\[3pt]$\beta=10\ \mathrm{W/(m^2{\cdot}K)}$};
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\scriptsize,x=.94cm]
+\draw[Guide,fill=Light] (-1.06,0) rectangle (-.85,4);
+\path[support] (-.43,0) rectangle (0,4);
+\draw[profile,fill=Light] (0,0) rectangle (3,4);
+\draw[mesh] (0,0)--(3,4);
+\draw[axis] (0,4)--(0,4.84) node[left]{$y$};
+\draw[axis] (3,0)--(4.19,0) node[right]{$x$};
+\foreach \x in {3,12.27}{
+\draw[ForceRed] (\x+.74,0)--(\x+.74,4);
+\foreach \i in {0,...,8}\draw[load] (\x,.5*\i)--++(.74,0);}
+\draw[Guide] (3.74,3.67)--(4.22,4.43) node[above,Ink]{$p_0h=10$ lb/in.};
+\draw[measure] (0,-.84)--node[fill=white]{$a=120$ in.}(3,-.84);
+\draw[measure] (5.19,0)--node[fill=white]{$b=160$ in.}(5.19,4);
+\draw[Guide] (-1.06,0)--(-1.06,-.59) (-.85,0)--(-.85,-.59) (0,-.45)--(0,-1.07) (3,-.45)--(3,-1.07);
+\draw[axis] (-1.61,-.39)--(-1.06,-.39);
+\draw[axis] (-.35,-.39)--(-.85,-.39);
+\node at (-1.07,-.99){$h=0.036$ in.};
+\foreach \x/\y/\n/\pos in {0/0/1/below,3/0/2/below,0/4/3/{above right},3/4/4/above}\node[\pos] at (\x,\y){\n};
+\foreach \x/\y/\n in {.42/.19/1,.18/.64/1,2.8/.22/2,2.49/3.8/2,2.8/3.37/3,.21/3.78/3}\node[FieldTeal] at (\x,\y){\n};
+\draw[profile,fill=Light] (6.57,0)--(6.57,4)--(9.57,4)--cycle (9.27,0)--(12.27,0)--(12.27,4)--cycle;
+\draw[axis] (13.02,0)--(13.67,0) node[right]{$x$};
+\draw[Guide] (13.01,.76)--(13.94,1.43) node[above,Ink]{10 lb/in.};
+\foreach \x/\y/\n in {1/2.92/2,1.99/1.08/1,7.57/2.92/2,11.24/1.08/1}\node[member,minimum size=14pt] at (\x,\y){\n};
+\foreach \x/\y/\n/\d/\pos in {6.57/0/1/{1,2}/below,9.27/0/1/{1,2}/below,12.27/0/2/{3,4}/below,6.57/4/3/{5,6}/above,9.57/4/4/{7,8}/above,12.27/4/4/{7,8}/above}{
+\node[joint] at (\x,\y){};
+\node[\pos=2pt] at (\x,\y){$\n\;(\d)$};}
+\foreach \x/\y/\n in {6.76/.72/1,9.72/.22/1,12/.25/2,9.12/3.8/2,6.8/3.8/3,12.08/3.23/3}
+\node[FieldTeal,inner sep=0pt] at (\x,\y){\n};
+\foreach \x/\y/\d in {7.08/1.46/{1,2},10.38/.35/{1,2},11.42/.26/{3,4},8.32/3.62/{3,4},7.39/3.56/{5,6},11.82/2.53/{5,6}}
+\node[FieldTeal] at (\x,\y){$(\d)$};
+\node at (1.5,-1.54){(a)};\node at (9.43,-1.54){(b)};
+\end{tikzpicture}

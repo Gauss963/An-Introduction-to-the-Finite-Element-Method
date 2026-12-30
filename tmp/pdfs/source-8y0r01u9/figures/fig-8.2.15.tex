@@ -1,0 +1,39 @@
+\begin{tikzpicture}[font=\small]
+\foreach \s in {0,9.45}{
+\begin{scope}[shift={(\s,0)}]
+\coordinate (A) at (0,0);\coordinate (B) at (4.3,2.4);\coordinate (C) at (1.31,3.95);
+\draw[profile,fill=Light] (A)--(B)--(C)--cycle;
+\foreach \u/\v/\k in {A/B/12,B/C/23,C/A/31}{
+ \draw[axis,FieldTeal] ($(\u)!.32!(\v)$)--($(\u)!.57!(\v)$);
+ \ifdim\s pt=0pt
+ \draw[axis] ($(\u)!3.9mm!-90:(\v)$)--++($(\u)!9mm!(\v)-(\u)$) node[above right]{$s$};
+ \else
+ \ifnum\k=12
+ \draw[axis] ($(A)!3.9mm!-90:(B)$)--++(.43,.24) node[below,xshift=-1.25mm,yshift=-1.5mm,inner sep=1pt]{$s$};
+ \else
+ \draw[axis] ($(\u)!3.9mm!-90:(\v)$)--++($(\u)!9mm!(\v)-(\u)$) node[above right]{$s$};
+ \fi\fi
+ \draw[Guide] (\u)--($(\u)!5.2mm!-90:(\v)$);}
+\foreach \p in {A,B,C} \node[joint] at (\p){};
+\foreach \x/\y/\k in {.32/.43/1,-.28/.12/2,4.11/2.78/1,4.75/2.33/2,1.06/3.74/1,1.59/4.13/2}
+ \node[font=\scriptsize] at (\x,\y){\k};
+\draw[Guide] (2.49,3.33) to[bend left=14] (2.69,4.21) node[right]{Side 2}
+ (.77,2.31) to[bend right=16] (.23,2.7) node[left]{Side 3};
+\ifdim\s pt=0pt
+\node at (2.53,.94){$h_{12}$};\node at (3.15,3.57){$h_{23}$};\node at (.04,1.35){$h_{31}$};
+\draw[Guide] (1.45,.81) to[bend right=22] (1.93,.07) node[right]{Side 1}
+ (4.52,1.99)--(5.04,1.51) node[below,align=left]{Local nodes\\along each side}
+ (.99,-.05)--(1.53,-.89) node[right,align=left]{Local coordinate\\along each side};
+\else
+\node at (1.97,1.86){$h_{12}$};\node at (2.88,2.65){$h_{23}$};\node at (1.08,1.25){$h_{31}$};
+\foreach \t in {0,...,8} \draw[load] ($(A)!{\t/8}!(B)$)--++({.3+.26*sin(22.5*\t)},{-.54-.46*sin(22.5*\t)});
+\draw[ForceRed] plot[domain=0:1] ({4.3*\x+.3+.26*sin(180*\x)},{2.4*\x-.54-.46*sin(180*\x)});
+\draw[Guide] (2.71,.2)--(3.35,-.66) node[below]{$q_n(s)$ on side 1};
+\fi
+\end{scope}}
+\node at (7.18,4.65){$\psi_1(s)=\begin{cases}
+ (1-\frac{s}{h_{12}}),&\text{on side 1}\\[4pt]
+ 0,&\text{on side 2}\\[4pt]
+ (\frac{s}{h_{31}}),&\text{on side 3}
+\end{cases}$};
+\end{tikzpicture}

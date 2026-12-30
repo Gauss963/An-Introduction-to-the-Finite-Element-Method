@@ -1,0 +1,56 @@
+\begin{tikzpicture}[font=\footnotesize,coil/.style={profile,decorate,decoration={zigzag,pre length=.5cm,post length=.5cm,segment length=4mm,amplitude=2mm}},pin/.style={circle,draw,fill=white,inner sep=1.65pt}]
+\draw[coil](-1.32,0)--(1.32,0);
+\node[below]at(0,-.21){$k_e$};
+\foreach \x/\i in {-1.32/1,1.32/2}{
+ \draw(\x,0)--(\x,.96);
+ \draw[FieldTeal,-Stealth](\x,.74)--++(.9,0)node[right]{$\delta_\i^e$};
+ \node[pin,label=below:$\i$]at(\x,0){};}
+\draw[load](-2.6,0)node[left]{$F_1^e$}--(-1.45,0);
+\draw[load](1.44,0)--(2.63,0)node[right]{$F_2^e$};
+\node at(0,-.96){(a)};
+\foreach \y in {-4,-9.76}{
+ \begin{scope}[yshift=\y cm]
+ \draw[profile,fill=Light](-.32,-1.47)rectangle(.32,1.47);
+ \foreach \s in {1,-1}{
+  \foreach \x in {-.21,0,.21}\draw(\x,1.57*\s)circle(.10);
+  \path[support](-.6,1.67*\s)rectangle(.6,1.99*\s);
+  \draw[thick](-.6,1.67*\s)--(.6,1.67*\s);}
+ \draw[load](0,0)--(1.33,0)node[right]{$P$};
+ \foreach \t in {0,1.15,-1.15}\node[pin]at(0,\t){};
+ \end{scope}}
+\begin{scope}[yshift=-4cm]
+\draw[coil](-3.9,0)--(-.32,0);
+\draw[coil](.32,1.15)--(3.9,1.15);
+\draw[coil](.32,-1.15)--(3.9,-1.15);
+\foreach \x/\w/\h in {-3.9/-.43/.69,3.9/.43/1.69}{
+ \path[support](\x,-\h)rectangle(\x+\w,\h);\draw[thick](\x,-\h)--(\x,\h);}
+\foreach \x/\y/\i in {-2.12/0/1,2.12/1.15/2,2.12/-1.15/3}{
+ \node[above=7pt,draw,circle,inner sep=2pt]at(\x,\y){$\i$};
+ \node[below=5pt,fill=white,inner sep=1pt]at(\x,\y){$k_\i$};}
+\foreach \x/\y/\i in {-3.9/.81/1,0/2.32/2,4.34/1.15/3,4.34/-1.15/4}
+ \draw[FieldTeal,-Stealth](\x,\y)--++(1,0)node[right]{$U_\i$};
+\draw[Guide](-.33,.78)--(-1.39,1.45)node[above]{Rigid bar};
+\foreach \x/\y/\a/\b in {-3.72/0/1/1,-.53/0/2/2,.51/1.15/1/,3.68/1.15/2/3,.51/-1.15/1/,3.68/-1.15/2/4}{
+ \node[above]at(\x,\y){$\a$};\node[below,FieldTeal]at(\x,\y){$\b$};}
+\draw[Guide](-3.73,-.4)--(-2.65,-1.39)node[below,FieldTeal]{Global nodes}--(-.56,-.44);
+\draw[Guide](.58,-.8)--(1.63,-2.08)node[below]{Element nodes}--(3.71,-.85);
+\end{scope}
+\begin{scope}[yshift=-9.76cm]
+\draw[guide](-2.19,-2.73)rectangle(2.19,2.11);
+\draw[coil](-5.8,0)--(-3.57,0);
+\node[above=6pt]at(-4.68,0){$k_1$};
+\draw[load](-6.98,0)node[left]{$F_1^1$}--(-5.8,0);
+\draw[load](-3.57,0)--(-2.49,0)node[above]{$F_2^1$};
+\draw[load](-.11,0)--(-1.61,0);
+\foreach \y/\i in {1.15/2,-1.15/3}{
+ \draw[coil](3.55,\y)--(5.79,\y);
+ \node[above=6pt]at(4.64,\y){$k_\i$};
+ \draw[load](1.61,\y)node[above]{$F_1^\i$}--(.11,\y);
+ \draw[load](2.2,\y)--(3.55,\y);
+ \draw[load](5.79,\y)--(6.97,\y)node[right]{$F_2^\i$};
+ \foreach \x in {3.55,5.79}\node[pin]at(\x,\y){};}
+\foreach \x in {-5.8,-3.57}\node[pin]at(\x,0){};
+\node at(0,-2.35){$P-F_2^1-F_1^2-F_1^3=0$};
+\node at(0,-3.1){(b)};
+\end{scope}
+\end{tikzpicture}

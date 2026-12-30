@@ -1,0 +1,33 @@
+\begin{tikzpicture}[font=\scriptsize,>=Stealth]
+\fill[Light] (0,0) rectangle (2.1,1.14);
+\draw[mesh] (0,0) grid[xstep=.525,ystep=.285] (2.1,1.14);
+\draw[profile] (-2.1,-1.14) rectangle (2.1,1.14);
+\foreach \s in {1,-1}{
+\draw[support] (-2.1,1.14*\s) rectangle (2.1,1.33*\s);
+\draw[load,line width=1.3pt] (-.43,1.98*\s) node[left]{$V_0$}--(-.43,1.33*\s);}
+\draw[axis] (0,0)--(2.87,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,1.96) node[above]{$y$};
+\draw[measure] (-1.73,-1.14)--node[right]{$2b$}(-1.73,1.14);
+\draw[measure] (-2.1,-.73)--node[above]{$2a$}(2.1,-.73);
+\draw[load,line width=1.3pt] (2.26,.56)--(3.16,.56);
+\draw[->] (1.62,1.7) node[above,align=center]{Computational\\domain}--(1.33,.83);
+\node at (0,-2.18){(a)};
+\begin{scope}[shift={(5.8,-1.4)}]
+\fill[Light] (0,0) rectangle (5.6,2.8);
+\foreach \x in {1.85,3.7,4.65,5.12}\draw[mesh] (\x,0)--(\x,2.8);
+\foreach \x in {.925,2.775,4.175,4.885,5.36}\draw[guide] (\x,0)--(\x,2.8);
+\foreach \y in {.7,1.4,2.1}{\draw[mesh] (0,\y)--(5.6,\y);
+\foreach \x in {1.85,2.775,3.7}\draw[BodyBlue,fill=white] (\x,\y) circle (.067);}
+\foreach \y in {.35,2.45}\draw[guide] (0,\y)--(5.6,\y);
+\draw[profile] (0,0) rectangle (5.6,2.8);
+\draw[axis] (0,0)--(6.15,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,3.63) node[left]{$y$};
+\node[left] at (-.11,1.4){$\left.\begin{aligned}v_x&=0\\t_y&=0\end{aligned}\right\}$};
+\node[right] at (5.68,1.4){$\left\{\begin{aligned}t_x&=0\\t_y&=0\end{aligned}\right.$};
+\draw[->] (1.2,3.87) node[above]{Quadratic element}--(2.49,1.51);
+\draw[->] (5.35,3.87) node[above]{Linear element}--(4.41,2.29);
+\node[above] at (3.27,2.84){$v_y=-V_0,\,v_x=0$};
+\draw (2.64,0)--(2.14,-.38) node[left]{$v_y=0,\,t_x=0$};
+\node at (2.8,-.78){(b)};
+\end{scope}
+\end{tikzpicture}

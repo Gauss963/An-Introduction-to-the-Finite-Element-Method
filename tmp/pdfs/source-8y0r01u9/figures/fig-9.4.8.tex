@@ -1,0 +1,35 @@
+\begin{tikzpicture}[font=\small]
+\foreach \x/\y/\k in {0/0/a,8.4/0/b,4.2/-5.74/c}{
+ \begin{scope}[shift={(\x,\y)}]
+ \draw[profile,fill=Light] (0,0) rectangle (6.1,4.23);
+ \node at (3.05,-.47){(\k)};
+ \end{scope}}
+\foreach \x in {.91,1.81,2.88,4.3}\draw[BodyBlue] (\x,0)--(\x,4.23);
+\foreach \y in {.8,1.32,2.09,2.92}\draw[BodyBlue] (0,\y)--(6.1,\y);
+\draw[mesh] (.455,0)--(.455,2.09)--(0,2.92) (.455,2.09)--(.91,2.92)
+ (.2275,0)--(.2275,.8)--(0,1.32) (.2275,.8)--(.455,1.32)--(.6825,.8)--(.91,1.32) (.6825,.8)--(.6825,0)
+ (0,.2)--(.91,.2)--(1.81,0) (.91,.2)--(1.81,.4)--(.91,.6)--(1.81,.8)
+ (0,.6)--(.91,.6) (0,.4)--(2.88,.4)--(4.3,.8) (2.88,.4)--(4.3,0);
+\foreach \u in {1.81,2.88}\foreach \v in {2.09,2.92}\node[dot] at (\u,\v){};
+\begin{scope}[shift={(8.4,0)}]
+\foreach \x in {1.22,2.44,3.66,4.88}\draw[BodyBlue] (\x,0)--(\x,4.23);
+\foreach \y in {.71,1.42,2.13,3.18}\draw[BodyBlue] (0,\y)--(6.1,\y);
+\foreach \x in {.61,1.83}\draw[mesh] (\x,0)--(\x,1.42);
+\foreach \y in {.355,1.065}\draw[mesh] (0,\y)--(2.44,\y);
+\foreach \x in {.305,.915}\draw[mesh] (\x,0)--(\x,.71);
+\foreach \y in {.1775,.5325}\draw[mesh] (0,\y)--(1.22,\y);
+\foreach \x in {1.22,1.83,2.44}\foreach \y in {1.065,1.42}\node[dot,fill=ForceRed] at (\x,\y){};
+\foreach \x in {1.22,2.44,3.66}\node[dot] at (\x,2.13){};
+\node[dot] at (3.66,1.42){};
+\end{scope}
+\begin{scope}[shift={(4.2,-5.74)}]
+\foreach \x in {.78,1.56,2.56,3.62}\draw[BodyBlue] (\x,0)--(\x,4.23);
+\foreach \y in {.66,1.32,1.9,2.71}\draw[BodyBlue] (0,\y)--(6.1,\y);
+\foreach \x in {.39,1.17}\draw[mesh] (\x,0)--(\x,1.32);
+\foreach \y in {.33,.99}\draw[mesh] (0,\y)--(1.56,\y);
+\foreach \x in {.78,1.17,1.56,2.06,2.56}\foreach \y in {1.32,1.90}\node[dot] at (\x,\y){};
+\foreach \x in {.78,1.56,2.56}\node[dot] at (\x,1.61){};
+\foreach \x in {.78,.975,1.17,1.365,1.56}\foreach \y in {.99,1.32}\node[dot,fill=ForceRed] at (\x,\y){};
+\foreach \x in {.78,1.17,1.56}\node[dot,fill=ForceRed] at (\x,1.155){};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light] (0,0)--(0,2.32)--(.2,2.54)--(-.2,2.76)--(.2,2.98)--(0,3.2)--(0,5.6)--(11.2,5.6)--(11.2,3.2)--(11.4,2.98)--(11,2.76)--(11.4,2.54)--(11.2,2.32)--(11.2,0)--cycle;
+\path[support] (0,-.23) rectangle (11.2,0);
+\draw[guide] (0,4.2)--(11.2,4.2);
+\foreach \x in {.85,3.65,6.45,9.25}{
+\fill[ForceRed] (\x,4.2) circle (2.4pt);
+\draw[Guide] (\x,4.35)--(\x,4.95);}
+\foreach \x in {.85,3.65,6.45}\draw[measure] (\x,4.64)--++(2.8,0) node[midway,above]{4 cm};
+\draw[measure] (10.03,0)--(10.03,4.2) node[midway,right]{6 cm} (10.03,4.2)--(10.03,5.6) node[midway,right]{2 cm};
+\draw[Guide] (1.74,3.42)--(8.36,3.42) (2.2,5.6)--(1.65,5.96) node[above right]{Convection $[T_\infty=-5^\circ\mathrm C,\ \beta=5\,\mathrm{W/(cm^2\cdot{}^\circ C)}]$};
+\foreach \x/\z in {.85/1.74,3.65/4.42,6.45/5.68,9.25/8.36}\draw[axis] (\z,3.42)--(\x,4.12);
+\node at (5,3.07){Electric cables\qquad $(Q_0=250\ \mathrm W)$};
+\node at (5,1.45){$k_x=10\,\mathrm{W/(cm\cdot{}^\circ C)},\quad k_y=15\,\mathrm{W/(cm\cdot{}^\circ C)}$};
+\draw[axis] (4.16,-.69) node[right]{Insulation}--(3.51,-.12);
+\end{tikzpicture}

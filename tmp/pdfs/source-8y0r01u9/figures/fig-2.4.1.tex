@@ -1,0 +1,35 @@
+\begin{tikzpicture}[font=\small]
+\fill[support] (-.34,-1.37) rectangle(0,1.24);
+\draw[thick] (0,-1.37)--(0,1.24);
+\draw[profile,fill=Light] (0,-.2) rectangle(7.4,.2);
+\draw[axis] (-.03,0)--(9.04,0) node[right] {$x$};
+\draw[axis] (0,0)--(0,-2.38) node[left] {$z,w$};
+\foreach \x in {.12,1.55,3,4.45,5.9,7.33}{
+ \draw[FieldTeal,thick,decorate,decoration={zigzag,segment length=6pt,amplitude=4pt,pre length=3pt,post length=3pt}] (\x,-.2)--(\x,-1.47);
+ \fill[support] (\x-.42,-1.46) rectangle(\x+.42,-1.72);
+ \draw[thick] (\x-.42,-1.46)--++(.84,0);}
+\draw[Guide] (3.08,-1.02)--(3.52,-.73) node[right] {$c_f$};
+\draw[measure] (0,-2)--(7.4,-2) node[midway,fill=white] {$L$};
+\draw[Guide] (7.4,-1.7)--(7.4,-2.18);
+\foreach \x [count=\i from 0] in {1.17,1.31,1.38,1.36,1.31,1.34,1.46,1.59,1.72,1.82,1.91,1.98,1.97,1.89,1.79,1.68,1.61,1.57,1.52,1.49,1.46}{
+ \coordinate (q\i) at (.37*\i,\x);
+ \draw[load] (q\i)--(.37*\i,.21);
+ \ifnum\i>0 \pgfmathtruncatemacro{\j}{\i-1}\draw[ForceRed] (q\j)--(q\i);\fi}
+\draw[Guide] (3.18,1.6)--(2.68,2.19) node[above] {$q(x)$};
+\draw[load,very thick] (7.4,2.56) node[above] {$F_0$}--(7.4,.19);
+\draw[load,thick] (7.4,-.39) arc (-90:90:.69) node[pos=.73,right] {$M_0$};
+\begin{scope}[shift={(11.27,.75)}]
+\draw[profile,fill=Light] (-.6,-.77) rectangle (.6,.77);
+\foreach \x/\y in {-.6/1.6,-.2/1.68,.2/1.82,.6/1.7}
+ \draw[load] (\x,\y)--(\x,.77);
+\draw[ForceRed] (-.6,1.6)..controls(-.08,1.59) and (.18,1.99)..(.6,1.7);
+\node at (0,2.08) {$q(x)$};
+\draw[load] (-.79,-.65)--(-.79,.65);
+\draw[load] (.79,.65)--(.79,-.65) node[below] {$V$};
+\draw[load] (-1.18,-.59) arc (222:128:.86);
+\draw[load] (1.18,-.59) arc (-42:52:.86) node[midway,right] {$M$};
+\node at (0,0) {$+$};
+\node at (0,-2.02) {$\dfrac{\dd M}{\dd x}=V,\quad
+ \dfrac{\dd V}{\dd x}=-q,\quad -EI\,\dfrac{\dd^2 w}{\dd x^2}=M$};
+\end{scope}
+\end{tikzpicture}

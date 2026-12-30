@@ -1,0 +1,28 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,very thick] (0,0)--(10,0);
+\draw[Guide] (0,-.09)--(0,-1.39) (10,-.1)--(10,-.84);
+\draw[measure] (0,-.58)--(10,-.58) node[midway,fill=white] {$L$};
+\draw[axis] (0,-1.13)--(2,-1.13) node[right] {$x$};
+\node at (5,-1.36) {(a)};
+\begin{scope}[yshift=-4.3cm]
+\draw[profile,very thick] (0,0)--(10,0);
+\draw[FieldTeal,line width=2pt] (6.11,0)--(7.53,0);
+\draw[Guide] (5.14,.13)--(4.66,1.65) node[left] {End points of an interval};
+\draw[Guide] (6.81,0)--(7.28,1.65) node[right] {Element \ $\Omega_e=(x_a,x_b)$};
+\foreach \x in {0,1.44,2.88,4.32,5.14,6.11,7.53,8.11,9.02,10}
+ \draw[profile,fill=white] (\x,0) circle(.115);
+\foreach \x/\l in {.72/1,2.16/2,3.6/3,9.51/N}
+ \node[above=2pt] at (\x,0) {$\Omega_\l$};
+\foreach \x/\l in {0/1{=}0,1.44/2,2.88/3,4.32/4,9.02/N}
+ \node[below=4pt] at (\x,0) {$x_\l$};
+\node[below right=3pt] at (10,0) {$x_{N+1}=L$};
+\node[above=3pt] at (6.11,0) {$A$};
+\node[above=3pt] at (7.53,0) {$B$};
+\draw[Guide] (6.11,-.17)--(6.11,-.91)--(5.66,-1.36) node[below] {$x_e=x_a$}
+ (7.53,-.17)--(7.53,-.91)--(7.98,-1.36) node[below] {$x_{e+1}=x_b$};
+\draw[measure] (6.11,-.62)--(7.53,-.62) node[midway,below] {$h_e$};
+\draw[Guide] (0,-.91)--(0,-1.63);
+\draw[axis] (0,-1.26)--(2,-1.26) node[right] {$x$};
+\node at (5,-2.34) {(b)};
+\end{scope}
+\end{tikzpicture}

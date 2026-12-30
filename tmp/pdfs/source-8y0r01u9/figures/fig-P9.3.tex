@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small,scale=.382]
+\draw[profile,fill=Light] (0,0)--(15,-3)--(10,10)--cycle;
+\draw[axis] (0,0)--(18.5,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,13.12) node[left]{$y$};
+\node[joint] at (0,0){};
+\node[joint,label=right:{$(15,-3)$}] at (15,-3){};
+\node[joint,label=left:{$(10,10)$}] at (10,10){};
+\node at (2,.86){1};\node at (13.85,-2.08){2};\node at (9.69,8.2){3};
+\node[joint,label=above:4] at (7.5,-1.5){};
+\node[joint,label=left:5] at (12.5,3.5){};
+\node[joint,label=below right:6] at (5,5){};
+\end{tikzpicture}

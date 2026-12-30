@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small]
+\path[support] (0,0) rectangle (7.8,.31) (0,-3.9) rectangle (7.8,-4.21);
+\draw[profile,fill=Light] (0,0) rectangle (7.8,-3.9);
+\draw[axis] (0,0)--(8.68,0) node[right]{$y$};
+\draw[axis] (0,0)--(0,-5.48) node[below]{$x$};
+\draw[FieldTeal,very thick] (2.6,0)--(5.2,-3.9);
+\draw[FieldTeal] (4.75,-3.225)--(4.29,-3.56) node[left]{River (0.24 m$^3$/day/m)};
+\draw[Guide] (0,0)--(0,.98) (2.6,0)--(2.6,.98)
+ (5.2,-3.9)--(5.2,-5.25) (7.8,-3.9)--(7.8,-5.25);
+\draw[measure] (0,.64)--(2.6,.64) node[midway,above]{1000 m};
+\draw[measure] (0,-4.55)--(7.8,-4.55) node[pos=.37,fill=white]{3000 m};
+\draw[measure] (5.2,-5)--(7.8,-5) node[midway,below]{1000 m};
+\draw[measure] (6.88,0)--(6.88,-3.9) node[midway,fill=Light,rotate=90]{1500 m};
+\draw[Guide] (3.79,.26)--(4.13,1.19) node[right]{Impermeable boundary, $\dfrac{\partial\phi}{\partial x}=0$}
+ (1.26,-4.1)--(2,-5.97) node[right]{Impermeable boundary, $-\dfrac{\partial\phi}{\partial x}=0$}
+ (0,-1.83)--(-.39,-2.29) node[left,align=left]{Constant water\\head, $\phi_0=200$ m}
+ (7.8,-.88)--(8.12,-1.59) node[right,align=left]{Constant water\\head, $\phi_0=200$ m};
+\node[left,align=left] at (-.08,-.65){$a_{11}=20$ m$^3$/day/m$^2$\\$a_{22}=40$ m$^3$/day/m$^2$};
+\fill[ForceRed] (2.6,-2.158) circle(2pt) node[left]{Pump 1} node[below,yshift=-1mm]{$(830,1000)$}
+ (5.07,-1.56) circle(2pt) node[above]{Pump 2} node[below,xshift=1mm]{$(600,1900)$};
+\end{tikzpicture}

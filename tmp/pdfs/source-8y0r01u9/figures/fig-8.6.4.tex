@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small]
+\path[support,even odd rule] (-.29,-.29) rectangle (5.89,3.09) (0,0) rectangle (5.6,2.8);
+\draw[profile,fill=Light] (0,0) rectangle (5.6,2.8);
+\draw[axis] (0,0)--(6.45,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,3.65) node[left]{$y$};
+\draw[axis] (2.8,1.4)--(6.45,1.4) node[right]{$\bar x$};
+\draw[axis] (2.8,1.4)--(2.8,3.65) node[left]{$\bar y$};
+\draw[measure] (.76,0)--(.76,2.8) node[midway,right]{2 ft.} (0,.51)--(5.6,.51) node[midway,above]{4 ft.};
+\node at (2.8,-1.65){(a)};
+\begin{scope}[xshift=8.88cm]
+\path[support] (0,2.6)--(0,2.88)--(5.48,2.88)--(5.48,0)--(5.2,0)--(5.2,2.6)--cycle;
+\draw[profile,fill=Light] (0,0) rectangle (5.2,2.6);
+\draw[mesh,xstep=1.3,ystep=.65] (0,0) grid (5.2,2.6);
+\draw[axis] (0,0)--(6.04,0) node[right]{$\bar x$};
+\draw[axis] (0,0)--(0,3.65) node[left]{$\bar y$};
+\node[above] at (2.6,2.9){$u=0$};
+\node[right] at (5.5,1.3){$u=0$};
+\draw[Guide] (0,.95)--(-.92,.5) node[below]{$-\dfrac{\partial u}{\partial x}=0$}
+ (1.86,0)--(2.9,-.89) node[right]{$-\dfrac{\partial u}{\partial y}=0$};
+\foreach \i in {1,...,5}\node[below] at (1.3*\i-1.3,0){\i};
+\foreach \j/\l/\r in {1/6/10,2/11/15,3/16/20,4/21/25}{
+\node[left] at (0,.65*\j){\l};\node[below left,inner sep=1pt,font=\scriptsize] at (5.2,.65*\j){\r};}
+\foreach \i in {1,...,16}{
+\pgfmathtruncatemacro{\x}{mod(\i-1,4)}
+\pgfmathtruncatemacro{\y}{int((\i-1)/4)}
+\node[FieldTeal,font=\bfseries\scriptsize] at (1.24*\x+.65,.65*\y+.31){\i};}
+\node at (2.6,-1.65){(b)};
+\end{scope}
+\end{tikzpicture}

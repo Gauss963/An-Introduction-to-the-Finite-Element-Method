@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\small]
+\draw[axis] (-1.2,-.95)--(1.15,-.95) node[right]{$x$};
+\draw[axis] (-1.2,-.95)--(.71,1.7) node[right]{$y$};
+\draw[axis] (-1.2,-.95)--(-1.2,2.09) node[above]{$z$};
+\begin{scope}[shift={(2.45,0)}]
+\path[support] (-.57,1.13) rectangle (.12,2.09);
+\fill[BodyBlue] (0,1.57).. controls (0,.34) and (1.7,0)..(3.02,0).. controls (4.72,0) and (6.41,.45)..(6.94,1.01)--(6.94,1.18)--(0,1.77)--cycle;
+\draw[profile,fill=Light] (0,1.77)..controls (0,.54) and (1.7,.2)..(3.02,.2)..controls (4.72,.2) and (6.41,.65)..(6.94,1.18)..controls (7.62,1.88) and (7.75,2.8)..(7.28,3.21)..controls (6.23,4.12) and (4.24,4.34)..(2.18,3.74)..controls (1.07,3.42) and (0,2.51)..cycle;
+\draw[load] (7.34,1.83)--(8.77,1.53) node[right]{$\mathbf F_1$};
+\draw[load] (1.46,.21)--(.36,-.88) node[below left]{$\mathbf F_2$};
+\draw[axis] (3.45,1.39) node[right]{$h$}--(3.02,.98)--(3.02,.2);
+\draw[axis] (3.02,-.84)--(3.02,0);
+\begin{scope}[shift={(2.17,3.83)},rotate=15]
+\foreach \x in {0,.23,.46}\draw[Guide,fill=white] (\x,0) circle (.085);
+\path[support] (-.13,.09) rectangle (.62,.4);
+\draw (-.13,.09)--(.62,.09);
+\end{scope}
+\foreach \x/\y in {5.08/4.01,5.7/3.91,6.29/3.78,6.83/3.52,7.28/3.21}\draw[load] (\x,\y)--++(.85,.83);
+\draw[ForceRed] (5.93,4.84)..controls (6.86,4.78) and (7.45,4.7)..(8.13,4.04);
+\node[ForceRed] at (7.06,5.04){$\mathbf t$};
+\end{scope}
+\end{tikzpicture}

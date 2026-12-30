@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small]
+\fill[support] (0,3)--(2.52,3)--(2.52,1.94)--(4.48,1.94)--(4.48,3)--(7,3)--(7,3.28)--(4.2,3.28)--(4.2,2.22)--(2.8,2.22)--(2.8,3.28)--(0,3.28)--cycle;
+\draw[profile,fill=Light] (0,0)--(7,0)--(7,3)--(4.48,3)--(4.48,1.94)--(2.52,1.94)--(2.52,3)--(0,3)--cycle;
+\draw[axis] (0,0)--(8.05,0) node[right] {$x$};
+\draw[axis] (0,0)--(0,4.08) node[above] {$y$};
+\foreach \x/\y/\l/\p in {0/3/A/below right,0/0/B/above right,7/0/C/above left,7/3/D/below left,4.48/3/E/below right,4.48/1.94/F/below right,2.52/1.94/G/below left,2.52/3/H/below left}
+ \node[\p] at (\x,\y) {\l};
+\draw[Guide] (0,0)--(0,-.56) (7,0)--(7,-.56) (7,3)--(7.54,3);
+\draw[measure] (0,-.34)--(7,-.34) node[below,midway] {$a$};
+\draw[measure] (7.34,0)--(7.34,3) node[right,midway] {$b$};
+\draw[ForceRed] (-.86,0)..controls(-1.62,2.09) and (-.31,2.13)..(-1.17,3);
+\foreach \x [count=\j from 0] in {.86,.98,1.04,1.01,.92,.86,.91,1.17}
+ \draw[load] (-\x,3*\j/7)--(0,3*\j/7);
+\draw[Guide] (-.97,2.68)--(-1.67,3.04) node[left,align=center] {Specified\\heat flux,\\$\hat q(y)$};
+\node[align=center] at (-2.31,1.21) {$-k\,\dfrac{\partial T}{\partial n}=\hat q$\\[5pt]$k\,\dfrac{\partial T}{\partial x}=\hat q$};
+\draw[Guide] (4.31,3.11)--(3.34,3.7) node[above] {Insulated (i.e., $q=0$)};
+\draw[Guide] (7,2.37)--(7.92,2.71) node[right,align=center] {Exposed to ambient\\temperature, $T_\infty$};
+\node[align=center] at (9.82,1.35) {$k\,\dfrac{\partial T}{\partial n}+\beta(T-T_\infty)=0$\\[6pt]$\dfrac{\partial T}{\partial n}=\dfrac{\partial T}{\partial x}$};
+\draw[FieldTeal,very thick] (0,0)--(7,0);
+\draw[Guide] (2.5,0)--(2.01,-.97) node[below] {Specified temperature, $T=T_0(x)$};
+\end{tikzpicture}

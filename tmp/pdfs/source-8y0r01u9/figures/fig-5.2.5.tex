@@ -1,0 +1,30 @@
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \k/\m/\u in {0/2/1.46,1/1/2.25}{
+ \begin{scope}[shift={(7.84*\k,0)}]
+ \draw[axis] (0,0)--(5.96,0) node[right]{$\bar x$};
+ \draw[Ink] (0,0)--(0,{2*\m*\u});
+ \draw[guide] (0,{\m*\u})--(5.66,{\m*\u});
+ \foreach \j in {0,...,50}\draw[Guide] (.11*\j,0)--++(0,-.055);
+ \foreach \j in {0,...,5}{\pgfmathsetmacro{\tickval}{\j/5}\draw[Guide] (1.1*\j,0)--++(0,-.12) node[below]{\pgfmathprintnumber[fixed,precision=1,fixed zerofill]{\tickval}};}
+ \pgfmathtruncatemacro{\Nt}{20*\m}
+ \foreach \j in {0,...,\Nt}\draw[Guide] (0,{.1*\j*\u})--++(-.063,0);
+ \pgfmathtruncatemacro{\Nt}{4*\m}
+ \foreach \j in {0,...,\Nt}{
+  \pgfmathsetmacro{\val}{.5*\j-\m}
+  \draw[Guide] (0,{.5*\j*\u})--++(-.12,0) node[left]{$\pgfmathprintnumber[fixed,precision=1,fixed zerofill]{\val}$};}
+ \node[above] at (.38,{2*\m*\u}){$\dfrac{\dd\phi_i^e}{\dd\bar x}$};
+ \begin{scope}[yshift={\m*\u cm}]
+ \ifnum\k=0
+  \foreach \s/\j/\col in {1/3/FieldTeal,-1/1/BodyBlue}{
+   \draw[\col,very thick] (0,0)..controls(1.833,2.92*\s) and (3.667,2.92*\s)..(5.5,0);
+   \draw[\col] ({2.75-1.1*\s},1.8396*\s)--(2.43,1.14*\s);
+   \node[\col] at (2.43+.47*\s,1.01*\s){$\dfrac{\dd\phi_\j^e}{\dd\bar x}$};}
+ \else
+  \draw[FieldTeal,very thick] (0,0)..controls(1.833,1.5) and (3.667,.75)..(5.5,-2.25);
+  \draw[BodyBlue,very thick] (0,-2.25)..controls(1.833,.75) and (3.667,1.5)..(5.5,0);
+  \draw[FieldTeal] (1.1,.63)--(.84,1.24) node[above]{$\dfrac{\dd\phi_4^e}{\dd\bar x}$};
+  \draw[BodyBlue] (4.4,.63)--(4.66,1.24) node[above]{$\dfrac{\dd\phi_2^e}{\dd\bar x}$};
+ \fi
+ \end{scope}
+ \end{scope}}
+\end{tikzpicture}

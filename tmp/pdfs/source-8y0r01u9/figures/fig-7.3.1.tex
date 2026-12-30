@@ -1,0 +1,28 @@
+\begin{tikzpicture}[font=\footnotesize,info/.style={align=center,fill=Light,draw=BodyBlue,inner sep=6pt}]
+\shade[top color=BodyBlue!80,bottom color=BodyBlue!75,middle color=Light]
+  (0,0) rectangle (7.4,1.06);
+\draw[profile] (0,0)--(7.4,0) (0,1.06)--(7.4,1.06);
+\draw[ForceRed,dashed,fill=ForceRed!12] (0,.53) ellipse (.15 and .53);
+\draw[profile,fill=BodyBlue!20] (7.4,.53) ellipse (.15 and .53);
+\draw[ForceRed] (0,.66)--(-.54,1.23) node[left]{$\theta_0=300$};
+\draw[Guide] (4.54,.59)--(3.81,1.56) node[above,align=left]{Convection heat transfer\\through surface};
+\draw[Guide] (7.4,.72)--(7.96,1.47)--(7.53,1.84) node[left]{Insulated};
+\foreach \x in {0,7.4}\draw[Guide] (\x,-.1)--(\x,-.73);
+\draw[measure] (0,-.45)--node[fill=white]{$L$}(7.4,-.45);
+\draw[axis] (0,-.73)--(1.27,-.73) node[right]{$x$};
+\node[info] at (10.77,.5){$L=0.05,\ c=400,$\\$\beta=100,\ k=50$\\(all with proper units)};
+\node at (3.7,-1){(a)};
+\begin{scope}[yshift=-3.15cm]
+\draw[truss] (0,0)--(7.4,0);
+\foreach \i in {1,...,5}{
+ \pgfmathsetmacro{\x}{1.85*(\i-1)}
+ \draw[Guide] (\x,.15)--(\x,1.01);
+ \node[joint,label=below:\i] at (\x,0){};
+ \ifnum\i>1\draw[measure] (\x-1.85,.73)--node[above]{DX(\i)}(\x,.73);\fi}
+\draw[Guide] (0,1.01)--(-.33,1.28)node[left]{$x=x_0=0.0$};
+\draw[ForceRed] (-.12,-.1)--(-1.02,-.84) node[below]{$U_1=\theta(0)=300$};
+\draw[Guide] (7.54,-.06)--(8.46,-.77)node[below]{$Q_2^4=\left.\dfrac{\dd\theta}{\dd x}\right|_{x=L}=0$};
+\node[info] at (10.77,.68){$\mathrm{DX}(1)=x_0=0.0$\\$\mathrm{DX}(\mathrm{I})=h=0.0125$\\$\mathrm{I}=2,3,4,5$};
+\node at (3.7,-1.53){(b)};
+\end{scope}
+\end{tikzpicture}

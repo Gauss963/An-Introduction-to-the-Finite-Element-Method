@@ -1,0 +1,15 @@
+chapter	title	file	first_scan	last_scan	first_pdf	last_pdf	tags	figures	tables
+1	Introduction	chapter1.tex	13	38	17	42	56	13	0
+2	Mathematical Preliminaries, Integral Formulations, and Variational Methods	chapter2.tex	39	114	43	115	316	13	4
+3	Second-Order Differential Equations in One Dimension: Finite Element Models	chapter3.tex	115	166	116	165	118	15	3
+4	Second-Order Differential Equations in One Dimension: Applications	chapter4.tex	167	243	166	240	167	59	5
+5	Beams and Frames	chapter5.tex	244	301	241	297	115	50	8
+6	Eigenvalue and Time-Dependent Problems	chapter6.tex	302	353	298	348	153	20	4
+7	Computer Implementation	chapter7.tex	354	418	349	411	64	20	5
+8	Single-Variable Problems in Two Dimensions	chapter8.tex	419	533	412	530	250	85	12
+9	Interpolation Functions, Numerical Integration, and Modeling Considerations	chapter9.tex	534	584	531	583	85	49	3
+10	Flows of Viscous Incompressible Fluids	chapter10.tex	585	613	584	612	81	19	4
+11	Plane Elasticity	chapter11.tex	614	640	613	640	77	21	5
+12	Bending of Elastic Plates	chapter12.tex	641	672	641	671	84	21	4
+13	Computer Implementation of Two-Dimensional Problems	chapter13.tex	673	716	672	715	14	11	1
+14	Prelude to Advanced Topics	chapter14.tex	717	761	716	759	176	10	6

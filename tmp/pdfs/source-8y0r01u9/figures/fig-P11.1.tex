@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\scriptsize,x=1.02cm,y=1.02cm]
+\draw[profile,fill=Light] (0,0) rectangle (6,3);
+\foreach \x in {1,...,5}\draw[mesh] (\x,0)--(\x,3);
+\foreach \i in {1,...,5}\draw[mesh] (0,.5*\i)--(6,.5*\i);
+\path[support] (-.55,-.35) rectangle (-.27,3.35) (0,0) rectangle (.23,-.35) (0,3) rectangle (.23,3.35);
+\draw[thick] (-.27,-.35)--(-.27,3.35);
+\foreach \i in {0,...,6}{
+ \pgfmathtruncatemacro{\n}{7*\i+1}
+ \pgfmathtruncatemacro{\m}{7*\i+7}
+ \ifnum\i>0 \draw[Ink] (-.135,.5*\i) circle[radius=.13cm];\fi
+ \ifnum\i=6 \draw[Guide] (0,3)--(.55,3.31) node[right]{43};
+ \else \node[above right,inner sep=1pt] at (0,.5*\i){\n};\fi
+ \node[above left,inner sep=1pt] at (6,.5*\i){\m};
+ \node[dot] at (6,.5*\i){};
+ \ifnum\i>0\ifnum\i<6 \node[dot] at (\i,0){};
+ \node[above right,inner sep=1pt] at (\i,0){\the\numexpr\i+1\relax};\fi\fi}
+\foreach \x in {3,4}\foreach \y in {1.5,2}\node[dot] at (\x,\y){};
+\draw[axis] (0,0)--(0,4.25)node[left]{$y$};
+\draw[axis] (0,0)--(1.65,0)node[below]{$x$};
+\draw[ForceRed] (7,3)node[above left]{$p_0$}--(7.65,0)node[below left]{$p_1$};
+\foreach \j in {0,...,12}\draw[load] (6,.25*\j)--({7.65-.65*\j/12},.25*\j);
+\draw[measure] (-1.1,0)--node[fill=white]{$b=3$ cm}(-1.1,3);
+\draw[measure] (0,-.61)--node[fill=white]{$a=6$ cm}(6,-.61);
+\node[align=left,right] at (.7,4.13){Plane stress ($h=5$ cm)\\$E=204$ GPa, $\nu=0.29$, $G=79$ GPa};
+\end{tikzpicture}

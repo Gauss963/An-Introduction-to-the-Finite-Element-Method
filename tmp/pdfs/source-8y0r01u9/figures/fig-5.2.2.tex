@@ -1,0 +1,43 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light] (0,-.15) rectangle (6.84,.15);
+\draw[axis] (0,0)--(7.91,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,-1.57) node[right]{$w,z$};
+\draw[Guide] (6.84,-.24)--(6.84,-1.02);
+\draw[measure] (0,-.75)--(6.84,-.75) node[midway,fill=white]{$L$};
+\draw[ForceRed] plot[smooth] coordinates {(0,1.37) (1.14,1.12) (2.28,1.37) (3.42,1.58) (4.56,1.32) (5.32,1.22) (6.84,1.42)};
+\foreach \v [count=\j from 0] in {1.37,1.26,1.17,1.12,1.16,1.26,1.37,1.47,1.55,1.58,1.53,1.43,1.32,1.25,1.22,1.25,1.31,1.36,1.42}
+ \draw[load] (.38*\j,\v)--(.38*\j,.16);
+\draw[ForceRed] (3.65,1.56) to[bend left] (4.22,2.18) node[right]{$q(x)$};
+\node at (3.42,-1.52){(a)};
+\begin{scope}[shift={(0,-3.87)}]
+ \draw[profile,fill=Light] (0,-.15) rectangle (6.84,.15);
+ \draw[FieldTeal,fill=FieldTeal!24] (2.68,-.15) rectangle (4.41,.15);
+ \draw[FieldTeal,-Stealth] (5.51,1.07) node[right]{$e$th element} to[bend right=21] (3.6,0);
+ \draw[Guide] (0,.23)--(0,1.37) (2.68,.23)--(2.68,.81) (4.41,.95)--(4.41,1.37);
+ \draw[measure] (0,.57)--(2.68,.57) node[midway,fill=white]{$x_a$};
+ \draw[measure] (0,1.2)--(4.41,1.2) node[midway,fill=white]{$x_b$};
+ \foreach \x/\n in {0/1,1.03/2,2.68/e,4.41/e+1,5.77/N,6.84/N+1}{
+  \node[joint] at (\x,0){};
+  \node at (\x,-.48){$\n$};
+  \draw[Guide] (\x,-.8)--(\x,-1.21);}
+ \foreach \a/\b/\n in {0/1.03/1,1.03/2.68/2,2.68/4.41/e,4.41/5.77/N-1,5.77/6.84/N}
+  \draw[measure] (\a,-1.02)--(\b,-1.02) node[midway,below]{$h_{\n}$};
+ \node at (3.42,-1.93){(b)};
+\end{scope}
+\foreach \k/\col in {0/FieldTeal,1/ForceRed}{
+ \begin{scope}[shift={(-1.64+7.3*\k,-7.7)}]
+  \draw[profile,fill=Light] (0,-.15) rectangle (2.82,.15);
+  \foreach \x/\n/\i/\j/\p in {0/1/1/2/left,2.82/2/3/4/right}{
+   \node[joint,label=\p:\n] at (\x,0){};
+   \draw[\col,thick,-Stealth] (\x+.81,.34) arc(30:150:.9353);
+   \draw[\col,thick,-Stealth] (\x,-.26)--(\x,-1.43) node[\p,pos=.82]{\ifnum\k=0$w_\n^e\equiv\Delta_\i^e$\else$Q_\i^e,q_\i^e$\fi};
+   \node[\col] at (\x,1.17){\ifnum\k=0$\theta_\n^e\equiv\Delta_\j^e$\else$Q_\j^e,q_\j^e$\fi};}
+  \draw[measure] (0,-.78)--(2.82,-.78) node[midway,fill=white]{$h_e$};
+  \ifnum\k=0
+   \node[align=center] at (1.41,-1.99){Primary variables\\(generalized displacements)};
+  \else
+   \node[align=center] at (1.41,-1.99){Secondary variables\\(generalized forces)};
+  \fi
+ \end{scope}}
+\node at (3.42,-2.47-7.7){(c)};
+\end{tikzpicture}

@@ -1018,15 +1018,18 @@ File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 ) [7
 
 
-] [8] [9])
+] [8] [9] [10] [11] [12])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [10] (preface
-[11
+
+[13] [14
 
 
-]) [12] (chapter1
+] (preface [15
+
+
+]) [16] (chapter1
 Chapter 1.
 [1
 
@@ -1082,30 +1085,23 @@ Chapter 4.
 (figures/fig-4.3.7) [172] [173] [174] [175
 
 ] (figures/fig-4.4.1) [176] [177]
-[178] (figures/fig-4.5.1) [179]
-
-Package amsmath Warning: Bracket group [K^e] at formula start!
-(amsmath)                It could be a misspelled positional argument.
-(amsmath)                If it belongs to the formula add a \relax in
-(amsmath)                front to hide it on input line 664.
-
-[180] (figures/fig-4.5.2) [181] [182] [183] (figures/fig-4.5.3) [184] [185]
-(figures/fig-4.5.4) [186] (figures/fig-4.6.1) (figures/fig-4.6.2) [187]
-[188] (figures/fig-4.6.3) [189] [190] [191] [192] (figures/fig-4.6.4) [193]
-(figures/fig-4.6.5) [194] [195] [196] [197] (figures/fig-4.6.6) [198] [199]
-[200] (figures/fig-4.6.7) [201] [202] [203] [204] [205] (figures/fig-P4.1)
-(figures/fig-P4.2) [206] (figures/fig-P4.3) (figures/fig-P4.4) [207]
-(figures/fig-P4.5) (figures/fig-P4.6) [208] (figures/fig-P4.7)
-(figures/fig-P4.8) [209] (figures/fig-P4.10) (figures/fig-P4.12) [210]
-(figures/fig-P4.14) [211] [212] (figures/fig-P4.16) (figures/fig-P4.17)
-[213] [214] (figures/fig-P4.20) [215] (figures/fig-P4.21) (figures/fig-P4.22)
-[216] (figures/fig-P4.25) [217] (figures/fig-P4.26) (figures/fig-P4.27)
-(figures/fig-P4.28) [218] (figures/fig-P4.29) (figures/fig-P4.30)
-(figures/fig-P4.31) (figures/fig-P4.32) [219] (figures/fig-P4.34) [220]
-(figures/fig-P4.35) (figures/fig-P4.36) (figures/fig-P4.38) (figures/fig-P4.39)
-(figures/fig-P4.40) (figures/fig-P4.41) [221] (figures/fig-P4.42)
-(figures/fig-P4.43) (figures/fig-P4.44) [222] (figures/fig-P4.45) [223])
-(chapter5 [224
+[178] (figures/fig-4.5.1) [179] [180] (figures/fig-4.5.2) [181] [182] [183]
+(figures/fig-4.5.3) [184] [185] (figures/fig-4.5.4) [186] (figures/fig-4.6.1)
+(figures/fig-4.6.2) [187] [188] (figures/fig-4.6.3) [189] [190] [191] [192]
+(figures/fig-4.6.4) [193] (figures/fig-4.6.5) [194] [195] [196] [197]
+(figures/fig-4.6.6) [198] [199] [200] (figures/fig-4.6.7) [201] [202] [203]
+[204] [205] (figures/fig-P4.1) (figures/fig-P4.2) [206] (figures/fig-P4.3)
+(figures/fig-P4.4) [207] (figures/fig-P4.5) (figures/fig-P4.6) [208]
+(figures/fig-P4.7) (figures/fig-P4.8) [209] (figures/fig-P4.10)
+(figures/fig-P4.12) [210] (figures/fig-P4.14) [211] [212] (figures/fig-P4.16)
+(figures/fig-P4.17) [213] [214] (figures/fig-P4.20) [215] (figures/fig-P4.21)
+(figures/fig-P4.22) [216] (figures/fig-P4.25) [217] (figures/fig-P4.26)
+(figures/fig-P4.27) (figures/fig-P4.28) [218] (figures/fig-P4.29)
+(figures/fig-P4.30) (figures/fig-P4.31) (figures/fig-P4.32) [219]
+(figures/fig-P4.34) [220] (figures/fig-P4.35) (figures/fig-P4.36)
+(figures/fig-P4.38) (figures/fig-P4.39) (figures/fig-P4.40) (figures/fig-P4.41)
+[221] (figures/fig-P4.42) (figures/fig-P4.43) (figures/fig-P4.44) [222]
+(figures/fig-P4.45) [223]) (chapter5 [224
 
 ]
 Chapter 5.
@@ -1147,7 +1143,9 @@ Chapter 6.
 [310] [311] [312] [313] [314] [315] [316] [317] [318] (figures/fig-6.2.3)
 (figures/fig-6.2.4) [319] [320] [321] [322] (figures/fig-6.2.5)
 (figures/fig-6.2.6) [323] (figures/fig-6.2.7) [324] [325] (figures/fig-P6.1)
-(figures/fig-P6.2) [326] (figures/fig-P6.5) (figures/fig-P6.6) [327]
+(figures/fig-P6.2) [326
+
+] (figures/fig-P6.5) (figures/fig-P6.6) [327]
 (figures/fig-P6.9) (figures/fig-P6.10) [328] [329] [330] [331]) (chapter7
 [332
 
@@ -1281,14 +1279,157 @@ Chapter 8.
 (figures/fig-P8.41) (figures/fig-P8.42) [506] (figures/fig-P8.43) [507]
 (figures/fig-P8.44) (figures/fig-P8.45) [508] (figures/fig-P8.46)
 (figures/fig-P8.48) [509] (figures/fig-P8.49) [510] (figures/fig-P8.50)
-[511] [512] [513]) [514
+[511] [512] [513]) (chapter9 [514
 
-] (main.aux (cover.aux))
+]
+Chapter 9.
+(figures/fig-9.2.1) [515
 
-LaTeX Font Warning: Size substitutions with differences
-(Font)              up to 2.02502pt have occurred.
+] [516] (figures/fig-9.2.2) [517] (figures/fig-9.2.3)
+[518] (figures/fig-9.2.4) [519] [520] [521] (figures/fig-9.2.5)
+(figures/fig-9.2.6) [522] (figures/fig-9.2.7) [523] [524] [525]
+(figures/fig-9.2.8) [526] (figures/fig-9.2.9) [527] (figures/fig-9.2.10)
+[528] [529] [530] (figures/fig-9.3.1) [531] [532] [533] [534]
+(figures/fig-9.3.2) [535] (figures/fig-9.3.3) [536] [537] (figures/fig-9.3.4)
+[538] (figures/fig-9.3.1-gauss1) (figures/fig-9.3.1-gauss2)
+(figures/fig-9.3.1-gauss3) (figures/fig-9.3.1-gauss4) [539] [540] [541]
+(figures/fig-9.3.5) [542] [543] [544] (figures/fig-9.3.3-skew) [545]
+(figures/fig-9.3.6) [546] (figures/fig-9.3.2-tri1) (figures/fig-9.3.2-tri3)
+(figures/fig-9.3.2-tri4) (figures/fig-9.3.2-tri7) [547] [548]
+(figures/fig-9.3.7) [549] [550] (figures/fig-9.4.1) [551] (figures/fig-9.4.2)
+[552] (figures/fig-9.4.3) (figures/fig-9.4.4) (figures/fig-9.4.5) [553]
+[554] (figures/fig-9.4.6) (figures/fig-9.4.7) (figures/fig-9.4.8)
+(figures/fig-9.4.9) (figures/fig-9.4.10) [555] [556] [557] [558] [559]
+(figures/fig-P9.1) (figures/fig-P9.2) [560
 
+] (figures/fig-P9.3)
+(figures/fig-P9.4) (figures/fig-P9.6) [561] (figures/fig-P9.8)
+(figures/fig-P9.9) (figures/fig-P9.10) (figures/fig-P9.12) [562]
+(figures/fig-P9.13) (figures/fig-P9.14) [563] [564] (figures/fig-P9.18)
+(figures/fig-P9.19) [565] [566]) (chapter10 [567
+
+]
+Chapter 10.
+[568
+
+] [569] [570] [571] [572] [573] [574] [575] [576] [577] [578]
+(figures/fig-10.5.1) [579] [580] [581] (figures/fig-10.6.1) [582]
+(figures/fig-10.6.2) (figures/fig-10.6.3) [583] (figures/fig-10.6.4) [584]
+(figures/fig-10.6.5) (figures/fig-10.6.6) [585] [586] [587] (figures/fig-10.6.7
+) (figures/fig-10.6.8) (figures/fig-10.6.9) (figures/fig-10.6.10) [588
+
+]
+[589] [590] (figures/fig-10.6.11) [591
+
+] [592
+
+] (figures/fig-10.6.12) [593
+
+]
+(figures/fig-P10.5) (figures/fig-P10.6) (figures/fig-P10.7) [594
+
+]
+(figures/fig-P10.8) (figures/fig-P10.9) [595] (figures/fig-P10.10)) (chapter11
+[596
+
+]
+Chapter 11.
+[597
+
+] [598] (figures/fig-11.2.1) (figures/fig-11.2.2) [599
+
+] [600] [601]
+[602] (figures/fig-11.3.1) [603] [604] (figures/fig-11.4.1) [605] [606]
+[607] [608] (figures/fig-11.5.1) [609] (figures/fig-11.6.1) [610] [611]
+(figures/fig-11.7.1) [612] [613] [614] (figures/fig-11.7.2) [615] [616]
+(figures/fig-11.7.3) (figures/fig-11.7.4) [617] [618] (figures/fig-P11.1)
+(figures/fig-P11.2) [619
+
+] (figures/fig-P11.3) (figures/fig-P11.7) [620]
+(figures/fig-P11.8) (figures/fig-P11.9) [621] (figures/fig-P11.10)
+(figures/fig-P11.11) (figures/fig-P11.12) [622] (figures/fig-P11.13)
+(figures/fig-P11.14) [623]) (chapter12 [624]
+Chapter 12.
+(figures/fig-12.1.1) [625
+
+] [626] (figures/fig-12.2.1) [627] [628] [629]
+[630] [631] [632] (figures/fig-12.2.2) [633] (figures/fig-12.2.3) [634]
+(figures/fig-12.2.4) (figures/fig-12.3.1) [635] [636] [637] [638] [639]
+[640] (figures/fig-12.3.2) [641] (figures/fig-12.4.1) [642] [643] [644]
+(figures/fig-12.5.1) [645] [646] (figures/fig-12.5.2) [647] [648] [649]
+(figures/fig-12.5.3) [650] (figures/fig-12.5.4) [651
+
+] (figures/fig-P12.2)
+(figures/fig-P12.3) (figures/fig-P12.4) (figures/fig-P12.5) (figures/fig-P12.6)
+[652] (figures/fig-P12.7) (figures/fig-P12.8) (figures/fig-P12.9)
+(figures/fig-P12.10) [653] [654]) (chapter13 [655]
+Chapter 13.
+(figures/fig-13.1.1) [656
+
+] [657] [658] [659] [660] [661] [662] [663] [664]
+[665] [666
+
+] [667
+
+] [668
+
+] [669
+
+] [670
+
+] [671
+
+] (figures/fig-13.4.1) [672
+
+]
+(figures/fig-13.4.2) [673
+
+] [674
+
+] (figures/fig-13.4.3) [675] [676] [677]
+[678] [679] [680] (figures/fig-13.4.4) [681
+
+] (figures/fig-13.4.5) [682
+
+]
+[683
+
+] [684
+
+] [685
+
+] [686
+
+] [687
+
+] [688
+
+] (figures/fig-13.4.6) [689
+
+] [690
+
+] [691
+
+]
+[692
+
+] (figures/fig-13.5.7) (figures/fig-13.5.8) [693
+
+] [694
+
+] (figures/fig-P13.18) [695] [696] (figures/fig-P13.45) [697] [698]) (chapter14
+ [699]
+Chapter 14.
+[700
+
+] [701] [702] [703] [704] [705] [706] [707] (figures/fig-14.2.1) [708]
+[709] [710] [711] (figures/fig-14.2.2) [712] [713] (figures/fig-14.3.1)
+[714] [715] [716] [717] [718] (figures/fig-14.3.2) [719] [720] [721] [722]
+(figures/fig-14.3.3) [723] [724] (figures/fig-14.4.1) [725] [726] [727]
+[728] (figures/fig-14.4.2) [729] (figures/fig-14.4.3) [730] [731]
+(figures/fig-14.5.1) [732] [733] [734] [735] (figures/fig-14.5.2) [736]
+[737] [738] [739] [740] [741] [742]) [743] (main.aux (cover.aux))
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: D30374E802C9DA6DA868881B8A9199AC;32500.
+(rerunfilecheck)             Checksum: 78B9C3FEF5F24165C3A1B50A197F1760;53448.
  )
-Output written on main.xdv (526 pages, 17307672 bytes).
+Output written on main.xdv (759 pages, 26887260 bytes).

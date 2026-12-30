@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small]
+\foreach \x/\n in {0/3,7.8/4}{
+\begin{scope}[shift={(\x,0)}]
+\ifnum\n=3
+\coordinate (p1) at (0,0);\coordinate (p2) at (3.94,2.35);\coordinate (p3) at (1.19,3.74);
+\draw[profile,fill=Light] (p1)--(p2)--(p3)--cycle;
+\node at (.46,.62){1};\node at (3.39,2.32){2};\node at (1.46,3.34){3};
+\node at (1.98,-.76){(a)};
+\else
+\coordinate (p1) at (1.24,.25);\coordinate (p2) at (3.65,.85);\coordinate (p3) at (3.92,3.92);\coordinate (p4) at (0,3.52);
+\draw[profile,fill=Light] (p1)--(p2)--(p3)--(p4)--cycle;
+\node at (1.54,.65){1};\node at (3.29,1.13){2};\node at (3.57,3.61){3};\node at (.42,3.19){4};
+\node at (1.98,-.76){(b)};
+\fi
+\foreach \i in {1,...,\n}{
+\ifnum\i=4
+\draw[load] (p\i)--++(1.24,0) node[below right]{$u_x^\i$};
+\else
+\draw[load] (p\i)--++(1.24,0) node[right]{$u_x^\i$};
+\fi
+\ifnum\i=1\ifnum\n=4 \def\ys{west}\else\def\ys{east}\fi
+\draw[load] (p\i)--++(0,1.29) node[anchor=\ys]{$u_y^\i$};
+\else
+\draw[load] (p\i)--++(0,1.29) node[above left]{$u_y^\i$};
+\fi
+\node[joint,inner sep=2pt] at (p\i){};
+}
+\end{scope}}
+\end{tikzpicture}

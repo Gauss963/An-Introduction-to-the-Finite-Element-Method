@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small,phase/.style={draw=BodyBlue,thick,fill=Light,inner sep=9pt,text width=6.88cm,align=left},flow/.style={FieldTeal,line width=2.4pt,-{Stealth[length=3.2mm]}}]
+\node[phase] (a) at (0,0) {{\centering\bfseries\color{BodyBlue}PREPROCESSOR\par}\smallskip
+Read geometry and material data, and boundary and initial conditions of the problem.};
+\node[phase,below=8mm of a] (b) {{\centering\bfseries\color{BodyBlue}PROCESSOR\par}\smallskip
+\textbullet\ Generate finite element mesh\\
+\textbullet\ Calculate element matrices\\
+\textbullet\ Assemble element equations\\
+\textbullet\ Solve the equations.};
+\node[phase,below=8mm of b] (c) {{\centering\bfseries\color{BodyBlue}POSTPROCESSOR\par}\smallskip
+Compute the solution and its derivatives at desired points of the domain, and print/plot the results.};
+\draw[flow] (a)--(b);
+\draw[flow] (b)--(c);
+\end{tikzpicture}

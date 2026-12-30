@@ -1,0 +1,39 @@
+\begin{tikzpicture}[font=\scriptsize]
+\draw[profile,fill=Light] (0,0) rectangle (7.5,1.5);
+\draw[axis] (0,0)--(0,2.69) node[left]{$y$};
+\draw[axis] (7.5,0)--(8.76,0) node[right]{$x$};
+\draw[Guide] (0,0)--(0,-.66) (7.5,0)--(7.5,-.66);
+\draw[measure] (0,-.39)--node[fill=white]{$a$}(7.5,-.39);
+\path[support] (7.76,-.21) rectangle (8,1.71);
+\draw[Ink] (7.76,-.21)--(7.76,1.71);
+\foreach \i in {0,...,5}\draw[Ink,fill=white] (7.63,.275*\i+.07) circle (.125);
+\foreach \y in {.5,1,1.5}\draw[load,thick] (-.19,\y)--++(0,-.48);
+\node[left] at (-.29,.75){$\tau_0$};
+\node[align=center] at (3.81,2.21){$E=30$ Msi, $\nu=0.25$\\$a=10$ in., $b=2$ in., $\tau_0=150$ psi};
+\draw[profile,pattern=north east lines,pattern color=Guide] (9.43,0) rectangle (10.11,1.5);
+\draw[Guide] (9.43,1.67)--(9.43,2.41) (10.11,1.67)--(10.11,2.41)
+(10.25,0)--(11.03,0) (10.25,1.5)--(11.03,1.5);
+\draw[axis] (8.85,2.04)--(9.43,2.04);
+\draw[axis] (10.88,2.45) node[above]{$h$} to[out=-112,in=0] (10.11,2.04);
+\draw[measure] (10.69,0)--node[right]{$b$}(10.69,1.5);
+\node at (-3.19,.75){(a)};
+\foreach \n/\dy/\f/\g in {4/-3.6/50/200,8/-7.5/75/150}{
+\begin{scope}[yshift=\dy cm]
+\draw[profile,fill=Light] (0,0) rectangle (7.5,1.5);
+\ifnum\n=8 \draw[mesh](0,.75)--(7.5,.75);\fi
+\foreach \i in {1,...,\n}\draw[mesh]({7.5*\i/\n},0)--++(0,1.5);
+\foreach \i in {0,...,8}{
+\foreach \j in {0,...,2}\node[dot] at (.9375*\i,.75*\j){};
+\node[below=1pt] at (.9375*\i,0){\the\numexpr\i+1\relax};}
+\foreach \i in {0,2,6,8}\node[above=1pt]at(.9375*\i,1.5){\the\numexpr\i+19\relax};
+\foreach \i in {0,2,4,6,8}\node[above right=1pt]at(.9375*\i,.75){\the\numexpr\i+10\relax};
+\foreach \x/\y/\mag in {-.32/1.5/\f,-.78/.75/\g,-1.24/0/\f}{
+\draw[Guide,thin](0,\y)--(\x,\y);
+\draw[load](\x,\y+.71)node[left]{\mag~lb}--(\x,\y);}
+\node[left] at (-2.48,.77){\ifnum\n=4 Q$4\times1$\else L$8\times2$\fi\ mesh};
+\foreach \y/\v in {1.5/t,.75/u,0/t}\node[right=3pt] at (7.5,\y){$u_x=\v _y=0$};
+\draw[Guide] (2.61,1.5)--(3.35,2.05)node[right,Ink]{$t_x=t_y=0$}
+(5.28,0)--(4.52,-.71)node[left,Ink]{$t_x=t_y=0$};
+\end{scope}}
+\node at (-3.19,-5){(b)};
+\end{tikzpicture}

@@ -1,0 +1,53 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[profile,fill=Light] (0,-.14) rectangle (4,.14);
+\draw[FieldTeal,thick,fill=FieldTeal!12] (4,-.14) rectangle (9.22,.14);
+\foreach \x/\y/\n in {0/-1.84/1,4/-3.61/2,9.22/-2.77/3}{
+ \node[dot] at (\x,0){};
+ \node[below right] at (\x,-.14){\n};
+ \draw[axis] (\x,-.12)--(\x,\y);}
+\foreach \x/\n in {.14/1,3.69/2,4.31/1,9.1/2}\node[above] at (\x,.14){\n};
+\draw[load,thick] (4,2.15) node[left]{$F_0$}--(4,.1);
+\draw[load,thick] (4.65,.63) arc(38:142:.825) node[left]{$M_0$};
+\node[align=center] at (6.81,1.71){Element node\\numbers};
+\draw[Guide] (6.28,1.29) to[bend left=8] (4.53,.44) (7.32,1.29) to[bend right=9] (8.94,.44);
+\node[align=center] at (9.91,1.69){Global node\\numbers};
+\draw[Guide] (10.03,1.2) to[bend left=33] (9.61,-.37);
+\foreach \a/\b/\e in {0/4/e,4/9.22/f}{
+ \node[below] at ({(\a+\b)/2},-.14){$\e$th element};
+ \draw[measure] (\a,-1.03)--(\b,-1.03) node[midway,fill=white]{$h_\e$};}
+\draw[FieldTeal,thick] (0,-1.84)..controls(1.27,-2.8) and (2.71,-3.43)..(4,-3.61)..controls(5.66,-3.84) and (7.63,-3.52)..(9.22,-2.77);
+\foreach \x/\y/\a/\r in {0/-1.84/-37.08/1.68,4/-3.61/-7.92/2.56,9.22/-2.77/25.25/1.14}{
+ \draw[Guide] (\x,\y)--++(\r+.25,0) (\x,\y)--++(\a:\r+.25);
+ \draw[Guide,Stealth-Stealth] (\x+\r,\y) arc (0:\a:\r);
+ \node[joint] at (\x,\y){};}
+\node[left] at (0,-.98){$w_1^e=\Delta_1^e$};
+\node[fill=white,inner sep=1pt] at (4,-1.74){$\Delta_3^e=\Delta_1^f$};
+\node[fill=white,inner sep=1pt] at (9.22,-1.58){$w_2^f=\Delta_3^f$};
+\node at (2.48,-2.29){$\theta_1^e=\Delta_2^e$};
+\node at (7.63,-3.98){$\Delta_4^e=\Delta_2^f$};
+\node at (11.28,-2.5){$\theta_2^f=\Delta_4^f$};
+\node at (4.55,-4.6){(a)};
+\foreach \a/\w/\j/\s/\t/\c in {-2.05/3.42/e/1/2/BodyBlue,7.44/4.47/f/2/3/FieldTeal}{
+ \begin{scope}[shift={(\a,-7.48)}]
+ \draw[\c,thick,fill=\c!11] (0,-.14) rectangle (\w,.14);
+ \node[member] at (.5*\w,.94){$\j$};
+ \node[dot,label=left:\s] at (0,0){};\node[dot,label=right:\t] at (\w,0){};
+ \node[above right] at (0,.14){1};\node[above left] at (\w,.14){2};
+ \draw[load] (0,1.32) node[above]{$Q_1^\j$}--(0,.1);
+ \draw[load] (\w,1.32) node[above]{$Q_3^\j$}--(\w,.1);
+ \draw[load] (-.16,.71)..controls(-.85,.3) and (-.78,-.35)..(-.16,-.71) node[below right=-2pt]{$Q_2^\j$};
+ \draw[load] (\w+.16,-.71) node[below left=-2pt]{$Q_4^\j$}..controls(\w+.78,-.35) and (\w+.85,.3)..(\w+.16,.71);
+ \end{scope}}
+\begin{scope}[shift={(4.39,-7.48)}]
+ \draw[Guide,dotted,fill=Light!35] (-1.73,-2.49) rectangle (1.73,2.49);
+ \node at (0,2.08){$\underbrace{Q_4^e+Q_2^f=M_0}$};
+ \node at (0,-2.08){$\overbrace{Q_3^e+Q_1^f=F_0}$};
+ \node[dot] at (0,0){};
+ \draw[load] (0,1.4) node[right]{$F_0$}--(0,.08);
+ \draw[load] (.66,.3) arc(24:156:.723) node[below]{$M_0$};
+ \draw[axis] (-.29,-1.04) node[below]{$Q_3^e$}--(-.29,.53);
+ \draw[axis] (.29,-1.04) node[below]{$Q_1^f$}--(.29,.53);
+ \foreach \x/\n in {-.95/4^e,1.41/2^f}\draw[axis] (\x,-.69)..controls(\x-.65,-.32) and (\x-.65,.38)..(\x,.92) node[above]{$Q_\n$};
+ \node at (0,-2.92){(b)};
+\end{scope}
+\end{tikzpicture}

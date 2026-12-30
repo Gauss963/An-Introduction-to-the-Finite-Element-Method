@@ -991,7 +991,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 32.
+(Font)              <12> on input line 33.
  [1
 
 
@@ -1050,6 +1050,6 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 ] (figures/fig-P13.18)
 [40] [41] (figures/fig-P13.45) [42] [43]) [44] (part-13.aux)
 Package rerunfilecheck Info: File `part-13.out' has not changed.
-(rerunfilecheck)             Checksum: 4DCF08A5D52203EB0B77D515F7E7FA68;2081.
+(rerunfilecheck)             Checksum: 0B9FFE6B56AB68431807CA0EDB60E439;2069.
  )
-Output written on part-13.xdv (44 pages, 1819644 bytes).
+Output written on part-13.xdv (44 pages, 1819756 bytes).

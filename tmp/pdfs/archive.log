@@ -1,0 +1,18 @@
+note: Running TeX ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Rerunning TeX because "main.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `main.log` (46.7685546875 KiB)
+note: Writing `cover.aux` (824 B)
+note: Writing `main.toc` (25.6171875 KiB)
+note: Writing `main.aux` (198.5283203125 KiB)
+note: Writing `main.out` (52.1953125 KiB)
+note: Writing `main.pdf` (3.9587173461914063 MiB)
+scans 761 pdf 759 tags 1756 tables 64 figure uses 409
+uncovered {6, 14}
+long [(193, 188, 191), (509, 499, 502), (522, 515, 518), (569, 563, 566), (575, 569, 572), (577, 571, 574), (578, 571, 576), (608, 604, 607), (636, 633, 636)]
+Traceback (most recent call last):
+  File "/Users/gauss/Documents/University/TextBook/An Introduction to the Finite Element Method/tmp/pdfs/verifyzip.py", line 10, in <module>
+    assert u.get_pixmap().samples==v.get_pixmap().samples,n
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 47

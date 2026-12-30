@@ -1,0 +1,47 @@
+\begin{tikzpicture}[font=\footnotesize,pics/coil/.style={code={
+ \draw[FieldTeal,thick] (0,0)--(0,-.18)--(-.17,-.25)--(.17,-.39)--(-.17,-.53)--(.17,-.67)--(-.17,-.81)--(.17,-.95)--(0,-1.02)--(0,-1.2);}},
+ pics/floor/.style={code={
+ \draw[Ink,thick] (-.45,0)--(.45,0);
+ \path[support] (-.45,0) rectangle (.45,-.2);}}]
+\path[support] (-.78,-.83) rectangle (0,1.48);
+\draw[Ink,very thick] (0,-.83)--(0,1.48);
+\foreach \y in {0,-4.22}\draw[profile,fill=Light] (0,\y-.13) rectangle (7.2,\y+.13);
+\draw[axis] (0,0)--(8.58,0) node[right]{$x$};
+\draw[axis] (0,-.78)--(0,-2.48) node[right]{$z,w$};
+\draw[ForceRed] (0,1.45)--(7.2,1.45);
+\draw[load] (.52,2.05) node[left]{$q_0$} to[bend left] (1.3,1.45);
+\foreach \i in {0,...,16}\draw[load] (.45*\i,1.45)--(.45*\i,.13);
+\pic at (7.2,-.13){coil};\pic at (7.2,-1.33){floor};
+\node[right] at (7.43,-.61){$k$};
+\draw[Guide] (7.2,-1.55)--(7.2,-2.23);
+\draw[measure] (0,-1.97)--(7.2,-1.97) node[midway,fill=white]{$L$};
+\node at (3.6,-2.6){(a)};
+\begin{scope}[shift={(12,.91)}]
+ \draw[profile,fill=Light] (-1.26,0) rectangle (0,.31);
+ \draw[ForceRed] (-1.26,1.13)--(0,1.13);
+ \foreach \i in {0,...,4}\draw[load] (-.315*\i,1.13)--(-.315*\i,.31);
+ \draw[load] (0,-.85) node[above right]{$kw(L)$}--(0,0);
+ \draw[load] (0,-1.18) node[below right]{$kw(L)$}--(0,-2.03);
+ \pic[scale=.73] at (0,-2.03){coil};\pic at (0,-2.906){floor};
+ \node[right] at (.21,-2.48){$k$};\node at (0,-3.69){(b)};
+\end{scope}
+\begin{scope}[shift={(0,-4.22)}]
+ \node[dot] at (0,0){};\node[above] at (0,.14){1};\node[above] at (7.2,.14){2};
+ \node[right] at (7.41,0){$U_3,U_4$};
+ \node[member] at (3.6,.73){1};\node[member] at (7.84,-.77){2};
+ \draw[load] (.69,.15) arc(12:168:.71) node[left]{$Q_2^1$};
+ \draw[load] (0,-.13)--(0,-1.03) node[right]{$Q_1^1$};
+ \pic at (7.2,-.13){coil};
+ \node[dot,label=right:3,label=below:$U_5$] at (7.2,-1.33){};
+ \draw[profile,fill=Light] (9.49,-.13) rectangle (11.01,.13);
+ \node[dot] at (11.01,0){};
+ \draw[load] (11.59,-.15) arc(0:180:.66) node[below]{$Q_2^1$};
+ \draw[load] (11.01,-.14)--(11.01,-1.06) node[below]{$Q_3^1$};
+ \pic at (12.48,-.19){coil};
+ \node[dot,label=left:1] at (12.48,-.19){};
+ \node[dot,label=left:2] at (12.48,-1.39){};
+ \draw[load] (12.48,.67) node[right]{$Q_1^2$}--(12.48,-.12);
+ \draw[load] (12.48,-1.46)--(12.48,-2.29) node[right]{$Q_2^2$};
+ \node at (3.6,-2.28){(c)};
+\end{scope}
+\end{tikzpicture}

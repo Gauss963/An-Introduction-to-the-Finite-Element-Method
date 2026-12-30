@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \p in {1,2,3}{
+ \begin{scope}[yshift={-2.25*\p cm}]
+ \draw[profile,fill=Light,dashed] (0,-.13) rectangle (4.88,.13);
+ \draw[truss] (0,0)--(4.88,0);
+ \draw[axis] (2.44,.96)--++(1.33,0) node[right]{$\xi$};
+ \draw[FieldTeal] (2.44,.73)--(2.44,1.19);
+ \foreach \i in {0,...,\p}{
+   \pgfmathtruncatemacro{\id}{\i+1}
+   \node[joint,label=above:\id] at (4.88*\i/\p,0){};
+   \node[below] at (4.88*\i/\p,-.14){$\xi=\ifnum\i=0 -1\else\ifnum\i=\p +1\else\ifnum\p=2 0\else\ifnum\i=1 -\else+\fi\tfrac13\fi\fi\fi$};}
+ \end{scope}}
+\node at (10.33,-2.25){$\psi_1(\xi)=\tfrac12(1-\xi),\qquad \psi_2(\xi)=\tfrac12(1+\xi)$};
+\node[align=center] at (10.33,-4.5){$\psi_1(\xi)=-\tfrac12\xi(1-\xi),\quad\psi_2(\xi)=(1-\xi^2)$\\[5pt]$\psi_3(\xi)=\tfrac12\xi(1+\xi)$};
+\node[align=center] at (10.33,-6.75){$\psi_1(\xi)=-\tfrac9{16}(1-\xi)(\tfrac19-\xi^2),\quad\psi_2(\xi)=\tfrac{27}{16}(1-\xi^2)(\tfrac13-\xi)$\\[5pt]
+$\psi_3(\xi)=\tfrac{27}{16}(1-\xi^2)(\tfrac13+\xi),\quad\psi_4(\xi)=-\tfrac9{16}(1+\xi)(\tfrac19-\xi^2)$};
+\end{tikzpicture}

@@ -1,0 +1,44 @@
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \a in {0,7.79}{
+ \begin{scope}[shift={(\a,0)}]
+ \draw[profile,fill=Light] (0,-.13) rectangle (5.02,.13);
+ \draw[axis] (0,0)--(5.91,0) node[right]{$x$};
+ \node[dot,label=below:1] at (0,0){};
+ \ifdim\a pt=0pt
+  \node[dot,label=below:1] at (5.02,0){};
+  \node[above] at (0,.33){$W_1=0,\Theta_1=0$};
+  \node[above] at (5.02,.33){$W_2,\Theta_2$};
+  \node at (2.42,-1.43){$\begin{aligned}W(x)&=W_1\phi_1(x)+\Theta_1\phi_2(x)\\&\quad+W_2\phi_3(x)+\Theta_2\phi_4(x)\end{aligned}$};
+ \else
+  \node[dot,label=below:2] at (2.51,0){};
+  \node[dot,label=below:3] at (5.02,0){};
+  \node[above] at (-.16,.33){$W_1=0,S_1=0$};
+  \node[above] at (2.51,.33){$W_2,S_2$};
+  \node[above] at (5.02,.33){$W_3,S_3$};
+  \node at (2.54,-1.43){$\left.\begin{aligned}W(x)&=W_1^e\Psi_1^e(x)+W_2^e\Psi_2^e(x)\\S(x)&=S_1^e\Psi_1^e(x)+S_2^e\Psi_2^e(x)\end{aligned}\right\}$ Per element};
+ \fi
+ \end{scope}}
+\begin{scope}[shift={(1.21,-6.43)}]
+ \draw[axis] (0,-3.63)--(0,3.87) node[left]{$W(x)$};
+ \draw[axis] (0,0)--(11.83,0) node[right]{$x$};
+ \draw[BodyBlue,thick,dashed] (1.64,3.74)--++(1.21,0) node[right]{Euler--Bernoulli beam element};
+ \draw[FieldTeal,thick] (1.64,3.18)--++(1.21,0) node[right]{Timoshenko beam elements};
+ \draw[guide] (4.35,1.74)--(4.35,-1.01) (8.7,0)--(8.7,-2.93);
+ \draw[FieldTeal,very thick] (8.7,-2.93)--(4.35,-1.01)--(0,0)--(4.35,1.74)--(8.7,-1.39);
+ \draw[BodyBlue,dashed,thick] (0,0)..controls(2.9,0) and (5.8,-1.68)..(8.7,-3.09)
+ (0,0)..controls(2.9,4.44) and (5.8,1)..(8.7,-.98);
+ \foreach \x in {0,4.35,8.7}\node[dot] at (\x,0){};
+ \foreach \x/\y/\z in {4.56/1.74/0,4.56/0/-1.01,8.91/0/-1.39,9.3/0/-2.93}
+   \draw[Guide,decorate,decoration={brace,amplitude=4pt}] (\x,\y)--(\x,\z);
+ \draw[Guide] (3.5,1.4)--(2.62,2.53) node[left]{Mode shape 2};
+ \draw[Guide] (3.4,-.79)--(2.62,-1.54) node[left]{Mode shape 1};
+ \draw[Guide] (4.68,.87)--(6.02,1.9) node[above] (b) {$W_2^{(1)}=W_1^{(2)}$};
+ \draw[Guide] (9.02,-.68)--(9.87,.64) node[above] (d) {$W_2^{(2)}$};
+ \node[Guide] (m) at (9.1,2.46){Mode shape 2};
+ \draw[Guide] (m.west)--(b.east) (m.south)--(d.north);
+ \draw[Guide] (4.68,-.5)--(5.3,-.5)--(4.26,-1.96) node[below] (c) {$W_2^{(1)}=W_1^{(2)}$};
+ \draw[Guide] (9.43,-1.56)--(10.28,-1.56) node[right] (e) {$W_2^{(2)}$};
+ \node[Guide] (p) at (5.85,-3.45){Mode shape 1};
+ \draw[Guide] (p.west)--(c.south) (p.east)-|(e.south);
+\end{scope}
+\end{tikzpicture}

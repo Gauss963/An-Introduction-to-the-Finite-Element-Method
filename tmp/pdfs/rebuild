@@ -1,0 +1,6 @@
+set -e
+P=/opt/homebrew/Caskroom/miniconda/base/envs/General/bin/python
+for n in front 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do
+ $P tools/chapter.py "$n" >"tmp/pdfs/current$n.log" 2>&1
+ grep -E 'Warning:|Overfull|Underfull|Output written|Missing character' "build/part-$n.log"
+done

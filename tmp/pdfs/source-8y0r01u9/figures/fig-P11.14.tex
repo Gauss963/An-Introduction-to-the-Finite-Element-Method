@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\scriptsize,x=.62cm,y=.59cm]
+\path[support] (-8,4)--(-8,3.55)--(-3.45,3.55)--(-3.45,-.43)--(3.45,-.43)--(3.45,3.55)--(8,3.55)--(8,4)--(3,4)--(3,0)--(-3,0)--(-3,4)--cycle;
+\draw[profile,fill=Light] (-8,8)--(8,8)--(8,4)--(3,4)--(3,0)--(-3,0)--(-3,4)--(-8,4)--cycle;
+\foreach \x in {-5.55,-3.95}\draw[mesh] (\x,4)--(\x,8);
+\foreach \x in {-3,-2.25,-1.5,-.75}\draw[mesh] (\x,0)--(\x,8);
+\foreach \y in {.85,1.7,2.57,3.29}\draw[mesh] (-3,\y)--(0,\y);
+\foreach \y in {4,4.89,5.78,6.64,7.45}\draw[mesh] (-8,\y)--(0,\y);
+\draw[guide] (0,0)--(0,8);
+\draw[axis] (-8,0)--(-4.68,0)node[right]{$x$};
+\draw[axis] (-8,0)--(-8,2.87)node[left]{$y$};
+\draw[axis] (-3,8)--(-3,12.05)node[left]{$t_y$};
+\draw[axis] (-3,8)--(1.38,8)node[below]{$s$};
+\draw[ForceRed] plot[domain=-3:3,samples=61] (\x,{8+3.3*cos(30*\x)});
+\foreach \i in {-3,...,3}\draw[load] (.75*\i,{8+3.3*cos(22.5*\i)})--(.75*\i,8);
+\draw[Guide] (0,11.3)--(.48,11.83)node[above]{$t_y=-p_0\sin\dfrac{\pi s}{2c}$};
+\node[right,align=left] at (3.43,10.51){Plane strain\quad $E=3\times10^7$ psi, $\nu=0.3$\\
+ \hspace*{17mm}$h=1$ in., $p_0=200$ lb/ft.\\
+ \hspace*{17mm}$a=5$ in., $b=4$ in., $c=3$ in.};
+\draw[measure] (3,4.56)--node[fill=Light]{$a$}(8,4.56);
+\draw[measure] (6.29,4)--node[fill=Light]{$b$}(6.29,8);
+\draw[measure] (2.14,0)--node[fill=Light]{$b$}(2.14,4);
+\draw[measure] (-3,-.83)--node[fill=white]{$c$}(0,-.83);
+\draw[Guide] (3.42,.91)--(5.89,2.16)node[fill=white]{Rigid walls}--(6.29,3.61);
+\end{tikzpicture}

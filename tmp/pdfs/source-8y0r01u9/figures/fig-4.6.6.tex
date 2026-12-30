@@ -1,0 +1,92 @@
+\begin{tikzpicture}[font=\footnotesize]
+\def\beam{
+ \path[profile,fill=Light] (-.08,-.17) rectangle (5.48,.17);
+ \node[right] at (5.48,0) {E};
+ \draw[load] (5.4,1.29) node[above] {$F_2$}--(5.4,.17);
+ \foreach \x in {0,1.8,3,5.4}\draw[Guide] (\x,-.2)--(\x,-.68);
+ \foreach \x/\y/\l in {0/1.8/.3,1.8/3/.2,3/5.4/.4}
+   \draw[measure] (\x,-.55)--(\y,-.55) node[midway,below] {0\l~m};
+}
+\def\posts{
+ \path[support] (1.1,1.96)--(2.22,1.96)--(2.82,2.56)--(3.65,2.56)--(3.65,2.91)--(2.7,2.91)--(2.1,2.31)--(1.1,2.31)--cycle;
+ \draw[Ink,thick] (1.1,1.96)--(2.22,1.96)--(2.82,2.56)--(3.65,2.56);
+ \foreach \x/\h/\col in {1.8/1.96/BodyBlue,3/2.56/FieldTeal}{
+   \draw[\col,fill=\col!12] (\x-.125,-.11) rectangle (\x+.125,\h);
+   \node[dot] at (\x,0) {};
+   \node[dot] at (\x,\h-.16) {};
+ }
+}
+\def\heights{
+ \foreach \x/\h/\d/\l in {1.8/1.8/1.31/.3,3/2.4/3.47/.4}{
+  \draw[Guide] (\x,\h)--(\d,\h);
+  \draw[measure] (\d,.05)--(\d,\h);
+ }
+ \node[left] at (1.31,1.03) {0.3 m};
+ \node[right] at (3.47,1.37) {0.4 m};
+ \node[right] at (1.91,1.67) {C};
+ \node[left] at (2.88,1.98) {D};
+ \node[right] at (1.95,.4) {A};
+ \node[left] at (2.84,.4) {B};
+}
+\def\actions{
+ \node[left] at (0,.22) {O};
+ \foreach \x/\k/\l in {1.8/AC/A,3/BD/B}{
+   \draw[FieldTeal,thick,-Stealth] (\x,.17)--(\x,1.26) node[above] {$F_{\k}$};
+   \node[inner sep=0pt] at (\x,0) {\l};
+ }
+}
+\beam\posts\heights
+\node[left] at (0,.23) {O};
+\draw[load] (0,1.29) node[above] {$F_1$}--(0,.17);
+\node at (2.7,-1.27) {(a)};
+\begin{scope}[yshift=-3.62cm]
+ \beam\actions
+ \draw[load] (0,1.29) node[above] {$F_1$}--(0,.17);
+ \draw[Guide] (0,-1.19)--(5.4,-1.19)--(5.4,-2.59) (0,-1.19)--(0,-1.49)
+  (1.8,-1.19)--(1.8,-1.86) (3,-1.19)--(3,-2.10);
+ \draw[guide] (1.8,-1.86)--(3,-1.86) (3,-2.10)--(5.4,-2.10);
+ \draw[profile] (0,-1.49)--(5.4,-2.59);
+ \node[right] at (1.8,-1.49) {$U_1$};
+ \node[right] at (3,-1.65) {$U_2$};
+ \node[right] at (5.4,-1.77) {$U_E$};
+ \node at (2.7,-2.88) {(b)};
+\end{scope}
+\begin{scope}[shift={(.28,-9.84)}]
+ \posts
+ \foreach \x/\h/\k/\n in {1.8/1.8/1/3,3/2.4/2/4}{
+  \node[left] at (\x-.15,{\h-(\n==4?.42:.08)}) {\n};
+  \node[right] at (\x+.13,\h) {2};
+  \node[left] at (\x-.15,0) {\k};
+  \node[right] at (\x+.13,0) {1};
+  \node[circle,draw=FieldTeal,inner sep=2pt] at (\x-.56,.9) {\k};
+  \draw[load] (\x,-.11)--(\x,-.91);
+ }
+ \node at (1.1,-1.31) {$F_{AC}=-Q_1^{(1)}$};
+ \node at (3.82,-1.31) {$F_{BD}=-Q_1^{(2)}$};
+ \node at (2.4,-1.94) {(c)};
+\end{scope}
+\draw[Guide,thin] (6.48,2.33) rectangle (13.87,-9.45);
+\begin{scope}[shift={(7.39,-1.37)}]
+ \beam\posts\heights
+ \path[support] (-.71,-.47) rectangle (-.42,.47);
+ \draw[Ink] (0,0)--(-.42,.36)--(-.42,-.36)--cycle;
+ \node[dot] at (0,0) {};
+ \node[above] at (-.04,.2) {O};
+ \node at (2.7,-1.43) {(d)};
+\end{scope}
+\begin{scope}[shift={(7.39,-6.04)}]
+ \beam\actions
+ \draw[load] (0,1.29) node[above] {$R_1$}--(0,.17);
+ \draw[Guide] (1.8,.13)--(1.44,.55) node[left] {Node 1};
+ \draw[Guide] (3,.13)--(3.38,.55) node[right] {Node 2};
+ \draw[Guide] (5.4,.13)--(5.83,.8)--(5.66,1.73) node[above] {Node 5};
+ \draw[Guide] (0,-1.29)--(5.4,-1.29)--(5.4,-2.76)
+     (1.8,-1.29)--(1.8,-1.78) (3,-1.29)--(3,-2.107);
+ \draw[guide] (3,-2.107)--(5.4,-2.107);
+ \draw[profile] (0,-1.29)--(5.4,-2.76);
+ \draw[Guide] (1.8,-1.78)--(1.18,-2.16) node[below] {$U_1$};
+ \node[right] at (3,-1.68) {$U_2$};
+ \node[right] at (5.4,-2.06) {$U_E$};
+ \node at (2.7,-3.02) {(e)};
+\end{scope}
+\end{tikzpicture}

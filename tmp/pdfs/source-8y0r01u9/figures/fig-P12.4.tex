@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\scriptsize,inner sep=2pt]
+\draw[profile,pattern=dots,pattern color=Guide] (0,3.28) rectangle (4.42,3.42);
+\draw[ForceRed] (0,3.42)--(4.42,4.51);
+\foreach \i in {1,...,8}\draw[ForceRed,-{Stealth[length=1.15mm]}] (4.42*\i/8,3.42)--++(0,1.09*\i/8);
+\draw[Guide] (1.74,3.85)--(2,4.36)node[above]{$q(x,y)=q_0\left(\dfrac xa\right)$};
+\draw[profile,fill=Light] (0,-2) rectangle (4.42,2);
+\path[support] (0,-2.16) rectangle (-.31,2.12);
+\draw[axis] (0,0)--(5.84,0)node[right]{$x$};
+\draw[axis] (0,0)--(0,2.94)node[left]{$y$};
+\draw[measure] (0,2.5)--node[fill=white]{$a$}(4.42,2.5);
+\foreach \s in {-1,1}{
+ \draw[guide] (0,1.91*\s)--(4.42,1.91*\s);
+ \draw[measure] (4.9,0)--node[fill=white]{$b$}(4.9,2*\s);}
+\draw[mesh] (0,1)--(4.42,1);
+\foreach \i in {0,...,4}{
+ \draw[mesh] (1.105*\i,0)--(1.105*\i,2);
+ \foreach \j in {0,1,2}\node[dot] at (1.105*\i,\j){};
+ \node[below right] at (1.078*\i,0){\the\numexpr\i+1\relax};}
+\node[above right] at (0,1){6};\node[above left] at (4.42,1){10};
+\node[above right] at (4.42,2){15};
+\node[align=center,below] at (2.21,-2.24){Simply supported at $y=\pm b/2$\\and under linearly varying load};
+\end{tikzpicture}

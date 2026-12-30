@@ -1,0 +1,26 @@
+\begin{tikzpicture}[font=\small]
+\path[profile,fill=Light] (-.6,0)--(.6,0)--(1.19,-4.6)--(-1.19,-4.6)--cycle;
+\path[profile,fill=Light] (3.1,0) rectangle (4.3,-4.6);
+\foreach \a in {0,3.7}{
+  \draw[ForceRed] (\a-.6,1)--++(1.2,0);
+  \foreach \b in {-.6,-.3,...,.6} \draw[load] (\a+\b,1)--++(0,-1);
+}
+\draw[ForceRed] (.6,.36)--(.96,.85) node[right] {$20$ kN/m$^2$};
+\draw[axis] (-1.67,0)--(-1.67,-1.03) node[below] {$x$};
+\draw[Ink] (-2,0)--(-1.34,0);
+\path[support] (-1.9,-4.6) rectangle (1.9,-4.83);
+\draw[Ink,thick] (-1.9,-4.6)--(1.9,-4.6);
+\draw[measure] (-.62,-.32)--(.62,-.32) node[midway,below,font=\footnotesize] {0.5 m};
+\draw[Guide,thin] (.7,0)--(2.33,0) (1.9,-4.6)--(2.33,-4.6);
+\draw[measure] (1.66,0)--(1.66,-4.6) node[midway,right] {2 m};
+\foreach \a/\b/\l in {-1.19/1.19/1.5,3.1/4.3/0.5}{
+  \draw[Guide,thin] (\a,-4.6)--++(0,-.83) (\b,-4.6)--++(0,-.83);
+  \draw[measure] (\a,-5.16)--(\b,-5.16) node[midway,below] {\l~m};
+}
+\foreach \a/\n in {7/2,9.48/4}{
+  \path[profile,fill=Light] (\a-.16,0) rectangle (\a+.16,-4.6);
+  \foreach \j in {0,...,\n}
+    \node[dot,label=right:{$\the\numexpr\j+1\relax$}] at (\a,{-4.6*\j/\n}) {};
+  \node[align=center,below] at (\a,-4.88) {\n\ linear\\elements};
+}
+\end{tikzpicture}

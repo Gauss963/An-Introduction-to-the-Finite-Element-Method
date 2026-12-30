@@ -1,0 +1,615 @@
+% Source PDF 641
+\chapter{Bending of Elastic Plates}
+\origpage{635}%
+\section{Introduction}
+
+The term “plate” refers to solid bodies that are bounded by two parallel planes whose lateral dimensions are large compared with the separation between them (i.e., thickness of the plate), as shown in Fig.~12.1.1. In most cases, the thickness is no greater than one-tenth of the smallest in-plane dimension. Geometrically, plate problems are similar to the plane stress problems considered in Chapter~11 except that plates are also subjected to transverse loads (i.e., loads perpendicular to the plane of the plate) that cause bending about axes in the plane of the plate. In other words, a plate is a two-dimensional analog of a beam (see Chapter~5). Because of the smallness of the thickness dimension, it is often not necessary to model plates using three-dimensional elasticity theory. Simple two-dimensional theories that account for the kinematics of bending deformation of thin bodies subjected to transverse loads have been developed, and they are known as \emph{plate theories}. An overview of plate theories can be found in Reddy (1999, 2002, 2004a).
+
+Governing equations of displacement-based plate theories are derived using the principle of virtual displacements [see Reddy (1999, 2002)]. As we shall see shortly (and has already been shown in Chapter~11), the principle of virtual displacements directly yields the weak forms of the governing equations. The starting point in the development of the governing equations of a plate theory is to choose a displacement field. Typically, the displacement components are selected in the form of a linear combination of unknown functions and powers of the thickness coordinate $z$ so that certain kinematics (i.e., geometry of deformation) of the plate are represented. For example, if $u_i(x, y, z, t)$ is the $i$th displacement component in the plate, it is expanded in the form
+\[u_i(x, y, z, t) = \sum_{k=0}^N (z)^k u_i^{(k)}(x, y, t)\tag{12.1.1}\]
+where $u_i^{(k)}$ are functions of $(x, y)$ that are to be determined, $(x, y)$ are the in-plane coordinates, $z$ is the thickness coordinate, and $t$ denotes time.
+
+The principle of virtual displacements or Hamilton's principle [see Reddy (1999, 2002)] requires
+\[0 = \int_{t_1}^{t_2} [\delta K - (\delta U + \delta V)] \dd t\tag{12.1.2}\]
+% Source PDF 642
+\origpage{636}%
+\bookfig{12.1.1}{A plate structure subjected to external applied loads.}
+
+where $\delta U$, $\delta V$, and $\delta K$ denote the virtual strain energy, virtual work done by external applied forces, and virtual kinetic energy, respectively (see Section~2.3.6). These quantities are expressed in terms of actual stresses and virtual strains, which depend on the assumed displacement functions, $u_i^{(k)}$, and their variations. For plate structures, the integration over the domain of the plate is represented as the (tensor) product of integration over the plane of the plate and integration over the thickness of the plate (volume integral = integral over the plane $\times$ integral over the thickness). This is possible because of the explicit nature of the assumed displacement field (12.1.1) in the thickness coordinate. Thus, we can write
+\[\int_V (\cdot) \dd V = \int_{-\frac{h}{2}}^{\frac{h}{2}} \int_{\Omega_0} (\cdot) \dd \Omega \dd z\tag{12.1.3}\]
+where $h$ denotes the total thickness of the plate and $\Omega$ denotes the undeformed midplane of the plate, which is assumed to coincide with the $xy$ plane. Since all undetermined variables are explicit functions of the thickness coordinate, integration over the plate thickness is carried out explicitly, reducing the problem to a two-dimensional one. Consequently, the governing equations associated with the assumed expansion in Eq. (12.1.1) consist of differential equations involving the dependent variables $u_i^{(k)}(x, y, t)$ and thickness-averaged stress resultants, $R_{ij}^{(m)}$:
+\[R_{ij}^{(m)} = \int_{-\frac{h}{2}}^{\frac{h}{2}} (z)^m \sigma_{ij} \dd z\tag{12.1.4}\]
+% Source PDF 643
+\origpage{637}%
+The resultants can be written in terms of $u_i^{(k)}$ with the help of the assumed constitutive equations (stress-strain relations) and strain-displacement relations. More complete development of this procedure can be found in the textbooks by Reddy (1999, 2002, 2004a).
+
+The two most commonly used displacement-based plate theories are the \emph{classical plate theory} (CPT) and \emph{first-order shear deformation theory} (SDT). CPT is an extension of the Euler--Bernoulli beam theory (see Section~5.2) from one dimension to two dimensions and is also known as the \emph{Kirchhoff plate theory}. SDT is an extension of the Timoshenko beam theory (see Section~5.3) and is often known as the \emph{Hencky--Mindlin plate theory}. A review of these plate theories and other refined plate theories can be found in Reddy (1999, 2004a). In this study, we shall review the governing equations and develop the finite element models of only the CPT and SDT.
+
+For a linear theory based on infinitesimal strains and orthotropic material properties, the in-plane displacements $(u_x, u_y)$ are uncoupled from the transverse deflection $u_z = w$. The in-plane displacements $(u_x, u_y)$ are governed by the plane elasticity equations discussed in Chapter~11. If there are no in-plane forces, the in-plane displacements will be zero. Hence, we discuss only the equations governing the bending deformation and the associated finite element models.
+
+\section{Classical Plate Theory}
+
+\subsection{Displacement Field}
+
+The CPT is based on the assumptions that a straight line perpendicular to the plane of the plate is (1) inextensible, (2) remains straight, and (3) rotates such that it remains perpendicular to the tangent to the deformed surface [see Fig.~12.2.1(a)]. These assumptions are equivalent to specifying
+\[\varepsilon_{zz} = 0, \quad \varepsilon_{yz} = 0, \quad \varepsilon_{xz} = 0\tag{12.2.1}\]
+The following assumed displacement field satisfies the assumptions
+\[\begin{aligned} u_1(x, y, z, t) &= u_x(x, y, t) - z \frac{\partial w}{\partial x} \\ u_2(x, y, z, t) &= u_y(x, y, t) - z \frac{\partial w}{\partial y} \\ u_3(x, y, z, t) &= u_z(x, y, t) \equiv w(x, y, t)\end{aligned}\tag{12.2.2}\]
+where $(u_1, u_2, u_3)$ denote the total displacements of the point $(x, y, z)$ along the $x$, $y$, and $z$ directions, respectively, and $(u_x, u_y, u_z)$ represent displacements of a point on the midplane $(x, y, 0)$ at time $t$.
+
+The linear bending strains (due to the displacement $w$ only) in (12.2.2) are (virtual strains are also listed)
+{\renewcommand{\arraystretch}{1.85}\[\left\{ \begin{array}{c} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \end{array} \right\} = -z \left\{ \begin{array}{c} \frac{\partial^2 w}{\partial x^2} \\ \frac{\partial^2 w}{\partial y^2} \\ 2 \frac{\partial^2 w}{\partial x \partial y} \end{array} \right\}, \quad \left\{ \begin{array}{c} \delta \varepsilon_{xx} \\ \delta \varepsilon_{yy} \\ 2\delta \varepsilon_{xy} \end{array} \right\} = -z \left\{ \begin{array}{c} \frac{\partial^2 \delta w}{\partial x^2} \\ \frac{\partial^2 \delta w}{\partial y^2} \\ 2 \frac{\partial^2 \delta w}{\partial x \partial y} \end{array} \right\}\tag{12.2.3}\]}
+and $\varepsilon_{xz} = 0$, $\varepsilon_{yz} = 0$, and $\varepsilon_{zz} = 0$.
+% Source PDF 644
+\origpage{638}%
+\bookfig{12.2.1}{(a) Undeformed and deformed geometries of an edge in CPT. (b) Bending moments and shear forces on a plate element.}
+
+\subsection{Virtual Work Statement}
+
+The principle of virtual displacements (12.1.2) applied to a plate finite element occupying a volume $V_e$ and whose midplane is $\Omega_e$ takes the form [Reddy (1999, 2002)]
+\[\begin{aligned}
+ 0 = \int_{V_e} & \left[ \rho z^2 \left( \frac{\partial \delta w}{\partial x} \frac{\partial^3 w}{\partial x \partial t^2} + \frac{\partial \delta w}{\partial y} \frac{\partial^3 w}{\partial y \partial t^2} \right) + \rho \delta w \frac{\partial^2 w}{\partial t^2} \right. \\
+ & \left. + \delta \varepsilon_{xx} \sigma_{xx} + \delta \varepsilon_{yy} \sigma_{yy} + 2 \delta \varepsilon_{xy} \sigma_{xy} \right] \dd V \\
+ & - \int_{\Omega_e} q \delta w \, \dd x \, \dd y - \oint_{\Gamma_e} \left( -M_{nn} \frac{\partial \delta w}{\partial n} + V_n \delta w \right) \dd s
+ \end{aligned} \tag{12.2.4}\]
+% Source PDF 645
+\origpage{639}%
+The first three terms in (12.2.4) represent the virtual work done by the inertial forces in the three coordinate directions, while the remaining terms in the volume integral represent the virtual strain energy stored in the plate. The last two integrals, one defined on the midplane $\Omega_e$ and the other on the boundary $\Gamma_e$, denote the virtual work done by the transversely distributed load $q$, edge bending moment $M_{nn}$ and shear force $V_n$ [see Fig.~12.2.1(b)]. Since $V_e = \Omega_e \times (-\frac{h_e}{2}, \frac{h_e}{2})$ and the integrand is separable into functions of $x$ and $y$ alone and functions of $z$
+\[F(x, y, z) = g(x, y) f(z)\tag{12.2.5}\]
+we can carry out integration with respect to $z$ (through thickness) explicitly.
+
+Substitution of (12.2.3) for virtual displacements and strains into (12.2.4) and integrating with respect to $z$, we obtain
+\[\begin{aligned} 0 &= \int_{\Omega_e} \left( I_0 \delta w \frac{\partial^2 w}{\partial t^2} + I_2 \frac{\partial \delta w}{\partial x} \frac{\partial^3 w}{\partial x \partial t^2} + I_2 \frac{\partial \delta w}{\partial y} \frac{\partial^3 w}{\partial y \partial t^2} \right. \\ &\quad \left. - M_{xx} \frac{\partial^2 \delta w}{\partial x^2} - M_{yy} \frac{\partial^2 \delta w}{\partial y^2} - 2M_{xy} \frac{\partial^2 \delta w}{\partial x \partial y} - q \delta w \right) \dd x \dd y \\ &\quad - \oint_{\Gamma_e} \left( -M_{nn} \frac{\partial \delta w}{\partial n} + V_n \delta w \right) \dd s \end{aligned}\tag{12.2.6}\]
+where $(M_{xx}, M_{yy}, M_{xy})$ are the bending moments [see Fig.~12.2.1(b)],
+\[\begin{aligned} M_{xx} &= \int_{-h/2}^{h/2} \sigma_{xx} z \dd z = - \left( D_{11} \frac{\partial^2 w}{\partial x^2} + D_{12} \frac{\partial^2 w}{\partial y^2} \right) \\ M_{yy} &= \int_{-h/2}^{h/2} \sigma_{yy} z \dd z = - \left( D_{12} \frac{\partial^2 w}{\partial x^2} + D_{22} \frac{\partial^2 w}{\partial y^2} \right) \\ M_{xy} &= \int_{-h/2}^{h/2} \sigma_{xy} z \dd z = -2D_{66} \frac{\partial^2 w}{\partial x \partial y} \end{aligned}\tag{12.2.7}\]
+$I_0$ and $I_2$ are the mass moments of inertia (the rotatory inertia $I_2$ is neglected often)
+\[I_0 = \int_{-h/2}^{h/2} \rho \dd z = \rho h, \quad I_2 = \int_{-h/2}^{h/2} \rho z^2 \dd z = \frac{1}{12} \rho h^3\tag{12.2.8a}\]
+and $D_{ij}$ are the plate material stiffnesses
+\[\begin{aligned} D_{11} &= \frac{E_1 h^3}{12(1 - \nu_{12} \nu_{21})}, & D_{22} &= \frac{E_2 h^3}{12(1 - \nu_{12} \nu_{21})} \\ D_{12} &= \frac{\nu_{12} E_2 h^3}{12(1 - \nu_{12} \nu_{21})}, & D_{66} &= \frac{G_{12} h^3}{12} \end{aligned}\tag{12.2.8b}\]
+where the plane-stress reduced constitutive equations (11.2.11) are used in arriving at the expressions (12.2.7); $M_{nn}$ and $M_{ns}$ denote the normal and twisting moments, respectively, on an edge with unit normal vector $\hat{\mathbf n}$, and $V_n$ is the shear force. The moment $M_{nn}$ and
+% Source PDF 646
+\origpage{640}%
+shear force $V_n$ on an edge with unit normal $\hat{\mathbf n}$ can be related to moments $M_{xx}$, $M_{yy}$, and $M_{xy}$ on edges $x = \text{constant}$ and $y = \text{constant}$ by [see Reddy (2000)]
+\[M_{nn} = M_{xx}n_x^2 + M_{yy}n_y^2 + 2M_{xy}n_xn_y, \quad V_n = \hat{Q}_n + \frac{\partial M_{ns}}{\partial s}\]
+\[\hat{Q}_n = Q_x n_x + Q_y n_y + I_2 \left( \frac{\partial^3 w}{\partial x \partial t^2} n_x + \frac{\partial^3 w}{\partial y \partial t^2} n_y \right)\tag{12.2.9a}\]
+\[M_{ns} = (M_{yy} - M_{xx})n_x n_y + M_{xy} (n_x^2 - n_y^2)\]
+\[Q_x = \frac{\partial M_{xx}}{\partial x} + \frac{\partial M_{xy}}{\partial y}, \quad Q_y = \frac{\partial M_{xy}}{\partial x} + \frac{\partial M_{yy}}{\partial y}\tag{12.2.9b}\]
+where $(n_x, n_y)$ are the direction cosines of the unit normal, $\hat{\mathbf n} = n_x \hat{\mathbf i} + n_y \hat{\mathbf j}$, on the boundary $\Gamma_e$.
+
+Substituting (12.2.7) into (12.2.6) yields the following weak form of the problem:
+\[\begin{gathered} 0 = \int_{\Omega_e} \left[ I_0 \delta w \frac{\partial^2 w}{\partial t^2} + I_2 \frac{\partial \delta w}{\partial x} \frac{\partial^3 w}{\partial x \partial t^2} + I_2 \frac{\partial \delta w}{\partial y} \frac{\partial^3 w}{\partial y \partial t^2} + 4D_{66} \frac{\partial^2 w}{\partial x \partial y} \frac{\partial^2 \delta w}{\partial x \partial y} \right. \\ \left. + \left( D_{11} \frac{\partial^2 w}{\partial x^2} + D_{12} \frac{\partial^2 w}{\partial y^2} \right) \frac{\partial^2 \delta w}{\partial x^2} + \left( D_{12} \frac{\partial^2 w}{\partial x^2} + D_{22} \frac{\partial^2 w}{\partial y^2} \right) \frac{\partial^2 \delta w}{\partial y^2} \right. \\ \left. - \delta w q \right] \dd x \dd y - \oint_{\Gamma_e} \left( -M_{nn} \frac{\partial \delta w}{\partial n} + V_n \delta w \right) \dd s \end{gathered}\tag{12.2.10}\]
+The differential equation [i.e., the Euler--Lagrange equation resulting from (12.2.10)] governing $w$ is
+\[\begin{gathered} \frac{\partial^2}{\partial x^2} \left( D_{11} \frac{\partial^2 w}{\partial x^2} + D_{12} \frac{\partial^2 w}{\partial y^2} \right) + \frac{\partial^2}{\partial y^2} \left( D_{12} \frac{\partial^2 w}{\partial x^2} + D_{22} \frac{\partial^2 w}{\partial y^2} \right) \\ + 2 \frac{\partial^2}{\partial x \partial y} \left( 2D_{66} \frac{\partial^2 w}{\partial x \partial y} \right) = q - I_0 \frac{\partial^2 w}{\partial t^2} + I_2 \frac{\partial^2}{\partial t^2} \left( \frac{\partial^2 w}{\partial x^2} + \frac{\partial^2 w}{\partial y^2} \right) \end{gathered}\tag{12.2.11}\]
+Note that the expressions in parentheses in the first three terms are the bending moments $-M_{xx}$, $-M_{yy}$, and $-M_{xy}$, respectively [see (12.2.7)]. The boundary conditions for the CPT are given below:
+\[\text{clamped: } w = 0, \quad \frac{\partial w}{\partial n} = 0\]
+\[\text{simply supported: } w = 0, \quad M_{nn} = 0\tag{12.2.12}\]
+\[\text{free: } V_n = 0, \quad M_{nn} = 0\]
+We do not need Eq. (12.2.11) but only the weak form (12.2.10) to develop the finite element model. Alternatively, we can construct the weak form of the governing equation (12.2.11) using the usual procedure. We obtain
+\[\begin{gathered} 0 = \int_{\Omega_e} \left[ \frac{\partial^2 v}{\partial x^2} \left( D_{11} \frac{\partial^2 w}{\partial x^2} + D_{12} \frac{\partial^2 w}{\partial y^2} \right) + \frac{\partial^2 v}{\partial y^2} \left( D_{12} \frac{\partial^2 w}{\partial x^2} + D_{22} \frac{\partial^2 w}{\partial y^2} \right) \right. \\ \left. + 4D_{66} \frac{\partial^2 v}{\partial x \partial y} \frac{\partial^2 w}{\partial x \partial y} - vq + I_0 v \frac{\partial^2 w}{\partial t^2} + I_2 \left( \frac{\partial v}{\partial x} \frac{\partial^3 w}{\partial x \partial t^2} + \frac{\partial v}{\partial y} \frac{\partial^3 w}{\partial y \partial t^2} \right) \right] \dd x \dd y \end{gathered}\]
+% Source PDF 647
+\origpage{641}%
+\[\begin{aligned}
+& -\oint_{\Gamma_e} v \left[ \left( \frac{\partial M_{xx}}{\partial x} + \frac{\partial M_{xy}}{\partial y} \right) n_x + \left( \frac{\partial M_{xy}}{\partial x} + \frac{\partial M_{yy}}{\partial y} \right) n_y \right. \\
+& \quad \left. + I_2 \left( \frac{\partial^3 w}{\partial x \partial t^2} n_x + \frac{\partial^3 w}{\partial y \partial t^2} n_y \right) \right] \dd s \\
+& \quad + \oint_{\Gamma_e} \left[ \frac{\partial v}{\partial x} (M_{xx} n_x + M_{xy} n_y) + \frac{\partial v}{\partial y} (M_{xy} n_x + M_{yy} n_y) \right] \dd s
+\end{aligned} \tag{12.2.13}\]
+where $v$ denotes the weight function, which can be interpreted as the first variation, $\delta w = v$. Next, we convert the derivatives of $w$ with respect to the rectangular coordinates $(x, y)$ to those with respect to the local (normal and tangential) coordinates $(n, s)$. We use the identities
+\[\frac{\partial}{\partial x} = n_x \frac{\partial}{\partial n} - n_y \frac{\partial}{\partial s}, \quad \frac{\partial}{\partial y} = n_x \frac{\partial}{\partial s} + n_y \frac{\partial}{\partial n} \tag{12.2.14}\]
+and the definitions (12.2.9) to rewrite the boundary integrals of (12.2.13) as
+\[-\oint_{\Gamma_e} v \hat{Q}_n \dd s + \oint_{\Gamma_e} \left( \frac{\partial v}{\partial n} M_{nn} + \frac{\partial v}{\partial s} M_{ns} \right) \dd s\]
+The second term in the second integral is integrated by parts to yield the expression
+\[-\oint_{\Gamma_e} \left[ v \left( \hat{Q}_n + \frac{\partial M_{ns}}{\partial s} \right) - \frac{\partial v}{\partial n} M_{nn} \right] \dd s \tag{12.2.15}\]
+The expression in parenthesis $(\cdot)$ is denoted by $V_n$, and its specification is known as the \emph{Kirchhoff free-edge condition}. We have made the assumption that $[v M_{ns}]_s = 0$, which holds only when the boundary is smooth. It is clear that the weak form in (12.2.13), with the boundary integrals replaced by (12.2.15), is the same as that in (12.2.10).
+
+The weak form (12.2.10) can be expressed in vector form as ($\mathbf{w} = w$ and $\delta \mathbf{w} = \delta w$)
+\[\begin{aligned}
+0 &= \int_{\Omega_e} [I_0(\delta \mathbf{w})^T \ddot{\mathbf{w}} + I_2(\mathbf{D}_1 \delta \mathbf{w})^T (\mathbf{D}_1 \ddot{\mathbf{w}}) + (\mathbf{D}_2 \delta \mathbf{w})^T \mathbf{C} (\mathbf{D}_2 \mathbf{w}) - (\delta \mathbf{w})^T q] \dd \mathbf{x} \\
+&\quad - \oint_{\Gamma_e} [-(\delta \mathbf{w}_{,n})^T M_{nn} + (\delta \mathbf{w})^T V_n] \dd s
+\end{aligned} \tag{12.2.16}\]
+where $\mathbf{w}_{,n} = (\partial \mathbf{w} / \partial n)$ and
+{\renewcommand{\arraystretch}{1.85}\[\mathbf{D}_1 = \left\{ \begin{array}{c}\frac{\partial}{\partial x}\\ \frac{\partial}{\partial y}\end{array} \right\}, \quad \mathbf{D}_2 = \left\{ \begin{array}{c} \frac{\partial^2}{\partial x^2} \\ \frac{\partial^2}{\partial y^2} \\ 2 \frac{\partial^2}{\partial x \partial y} \end{array} \right\}, \quad \mathbf{C} = \begin{bmatrix} D_{11} & D_{12} & 0 \\ D_{12} & D_{22} & 0 \\ 0 & 0 & D_{66} \end{bmatrix} \tag{12.2.17}\]}
+This completes the development of the CPT and its variational (or weak) form. Next, we develop the finite element model based on Eqs. (12.2.10) and (12.2.16).
+% Source PDF 648
+\origpage{642}%
+\subsection{Finite Element Model}
+
+An examination of the boundary terms in the weak form (12.2.10) suggests that the essential boundary conditions involve specifying the transverse deflection $w$ and the normal derivative of $w$, which constitute the primary variables of the problem (like in the Euler--Bernoulli beam model). Hence, the finite element interpolation of $w$ must be such that $w$ and $\partial w / \partial n$ are continuous across the interelement boundaries in CPT elements. Note that $\partial / \partial n$ and $\partial / \partial s$ are related to the global derivatives $\partial / \partial x$ and $\partial / \partial y$ by the relations [the inverse of those in (12.2.14)]
+\[\frac{\partial}{\partial n} = n_x \frac{\partial}{\partial x} + n_y \frac{\partial}{\partial y}, \quad \frac{\partial}{\partial s} = n_x \frac{\partial}{\partial y} - n_y \frac{\partial}{\partial x}\tag{12.2.18}\]
+Thus, the primary variables at the nodes of a rectangular element with sides parallel to the $x$ and $y$ axes should be
+\[w, \quad \frac{\partial w}{\partial x}, \quad \frac{\partial w}{\partial y}\]
+Finite elements that require continuity of $w$ and its first derivatives are called $C^1$ elements.
+
+Towards developing the CPT finite element model, we assume that $w$ is interpolated over a typical element $\Omega_e$ by expressions of the form
+\[w(x, y, t) = \sum_{j=1}^n \Delta_j(t) \varphi_j(x, y)\tag{12.2.19a}\]
+or
+\[\mathbf{w} = \Phi^T \Delta, \quad \Phi^T = \{\varphi_1 \varphi_2 \cdots \varphi_n\}\tag{12.2.19b}\]
+where $\Delta_j$ denote the nodal values of $w$ and its derivatives, and $\varphi_j(x, y)$ are the Hermite interpolation functions (see Table~9.2.1). The nature of the interpolation functions $\varphi_j$ will be discussed in the sequel. Substitution of (12.2.19a) for $w$ and $\delta w = \varphi_i$ ($i = 1, 2, \dots, n$) into (12.2.10) gives the finite element model
+\[[M^e]\{\ddot{\Delta}^e\} + [K^e]\{\Delta^e\} = \{F^e\} + \{Q^e\}\tag{12.2.20}\]
+where
+\[\begin{aligned} M_{ij}^e &= \int_{\Omega_e} \left[ I_0 \varphi_i \varphi_j + I_2 \left( \frac{\partial \varphi_i}{\partial x} \frac{\partial \varphi_j}{\partial x} + \frac{\partial \varphi_i}{\partial y} \frac{\partial \varphi_j}{\partial y} \right) \right] \dd x \dd y \\ K_{ij}^e &= \int_{\Omega_e} \left[ D_{11} \frac{\partial^2 \varphi_i}{\partial x^2} \frac{\partial^2 \varphi_j}{\partial x^2} + D_{12} \left( \frac{\partial^2 \varphi_i}{\partial x^2} \frac{\partial^2 \varphi_j}{\partial y^2} + \frac{\partial^2 \varphi_i}{\partial y^2} \frac{\partial^2 \varphi_j}{\partial x^2} \right) \right. \\ &\quad \left. + D_{22} \frac{\partial^2 \varphi_i}{\partial y^2} \frac{\partial^2 \varphi_j}{\partial y^2} + 4D_{66} \frac{\partial^2 \varphi_i}{\partial x \partial y} \frac{\partial^2 \varphi_j}{\partial x \partial y} \right] \dd x \dd y \\ F_i^e &= \int_{\Omega_e} q \varphi_i \dd x \dd y, \quad Q_i^e = \oint_{\Gamma_e} \left( -M_{nn} \frac{\partial \varphi_i}{\partial n} + V_n \varphi_i \right) \dd s \end{aligned}\tag{12.2.21}\]
+The vector form of the finite element model is obtained by substituting (12.2.19b) into Eq. (12.2.16) and setting the coefficient of $\delta \Delta^T$ to zero:
+\[\mathbf{M}^e \ddot{\Delta}^e + \mathbf{K}^e \Delta^e = \mathbf{F}^e + \mathbf{Q}^e\tag{12.2.22}\]
+% Source PDF 649
+\origpage{643}%
+where [see Eq. (12.2.17) for the definitions of $\mathbf{D}_1$, $\mathbf{D}_2$, and $\mathbf{C}$]
+{\renewcommand{\arraystretch}{1.95}\[\begin{aligned}\mathbf{M}^e &= \int_{\Omega_e} (I_0 \Phi \Phi^T + I_2 \mathbf{B}_1^T \mathbf{B}_1) \dd \mathbf{x} \\ \mathbf{K}^e &= \int_{\Omega_e} \mathbf{B}_2^T \mathbf{C} \mathbf{B}_2 \dd \mathbf{x}, \quad \mathbf{F}^e = \int_{\Omega_e} \Phi q \dd \mathbf{x} \\ \mathbf{Q}^e &= \oint_{\Gamma_e} (-\Phi_{,n} M_n + \Phi V_n) \dd s \\ \mathbf{B}_1 &= \mathbf{D}_1 \Phi^T = \begin{bmatrix} \frac{\partial \varphi_1}{\partial x} & \frac{\partial \varphi_2}{\partial x} & \cdots & \frac{\partial \varphi_n}{\partial x} \\ \frac{\partial \varphi_1}{\partial y} & \frac{\partial \varphi_2}{\partial y} & \cdots & \frac{\partial \varphi_n}{\partial y} \end{bmatrix}_{(2 \times n)} \\ \mathbf{B}_2 &= \mathbf{D}_2 \Phi^T = \begin{bmatrix} \frac{\partial^2 \varphi_1}{\partial x^2} & \frac{\partial^2 \varphi_2}{\partial x^2} & \cdots & \frac{\partial^2 \varphi_n}{\partial x^2} \\ \frac{\partial^2 \varphi_1}{\partial y^2} & \frac{\partial^2 \varphi_2}{\partial y^2} & \cdots & \frac{\partial^2 \varphi_n}{\partial y^2} \\ 2 \frac{\partial^2 \varphi_1}{\partial x \partial y} & 2 \frac{\partial^2 \varphi_2}{\partial x \partial y} & \cdots & 2 \frac{\partial^2 \varphi_n}{\partial x \partial y} \end{bmatrix}_{(3 \times n)}\end{aligned}\tag{12.2.23}\]}
+\subsection{Plate Bending Elements}
+
+A number of $C^1$ rectangular and triangular plate bending elements with $(w, \partial w / \partial x, \partial w / \partial y)$ or with $(w, \partial w / \partial x, \partial w / \partial y, \partial^2 w / \partial x \partial y)$ as the degrees of freedom at each node exist in the literature. A rectangular element with four nodes, with $(w, \partial w / \partial x, \partial w / \partial y)$ at each node, requires the 12-term ($n = 12$) polynomial approximation of $w$
+\[\begin{aligned}w &= a_1 + a_2 x + a_3 y + a_4 x y + a_5 x^2 + a_6 y^2 + a_7 x^2 y \\ &\quad + a_8 x y^2 + a_9 x^3 + a_{10} y^3 + a_{11} x^3 y + a_{12} x y^3\end{aligned}\tag{12.2.24}\]
+The polynomial is \emph{not} a complete fourth-order polynomial; it is a complete third-order polynomial. For a three-node triangular element with $(w, \partial w / \partial x, \partial w / \partial y)$ at each node, the following nine-term ($n = 9$) polynomial is selected
+\[w = a_1 + a_2 x + a_3 y + a_4 x y + a_5 x^2 + a_6 y^2 + a_7 (x^2 y + x y^2) + a_8 x^3 + a_9 y^3\tag{12.2.25}\]
+This is an incomplete third-order polynomial because $x^2 y$ and $y^2 x$ do not vary independently.
+
+Some comments are in order on the interelement continuity of $w$ and $\partial w / \partial n$ for the four-node rectangular element ($n = 12$) and three-node triangular element ($n = 9$). We note from (12.2.24) that $w$ varies as a cubic along any line $x = \text{constant}$ or $y = \text{constant}$. Along a given side, there are two nodes and two values ($w$ and its normal derivative) per node to define the cubic variation uniquely. Hence, $w$ is uniquely defined along the element boundary and is continuous along interelement boundaries. The normal derivative, say, $\partial w / \partial x$ on a line $x = \text{constant}$, also varies as a cubic function of $y$ along the side. Since only two values of $\partial w / \partial x$ are available on the side, the cubic variation cannot be uniquely defined and the normal slope continuity is not satisfied. In addition, $\partial^2 w / \partial x \partial y$ is not single-valued at the corner points of the element. Elements that violate any of the continuity conditions are known as 
+% Source PDF 650
+\origpage{644}%
+\emph{nonconforming elements.} Thus, the four-node rectangular element with $w$ represented by (12.2.24) is a nonconforming element. Despite this deficiency, the element is known to give good results. A similar discussion leads to the conclusion that the three-node triangular element is nonconforming. In addition, the triangular element is found to have convergence problems and singular behavior for certain meshes.
+\bookfig{12.2.2}{A nonconforming triangular element with three degrees of freedom ($w$, $\partial w/\partial x$, $\partial w/\partial y$) per node.}
+
+\topic{Triangular Elements}
+An effective nonconforming triangular element (the BCIZ triangle) was developed by Bazeley, Cheung, Irons, and Zienkiewicz (1965), and it consists of three degrees of freedom ($w$, $-\partial w/\partial y$, $\partial w/\partial x$) at the three vertex nodes (see Fig.~12.2.2). The interpolation functions for the triangular element can be expressed in terms of the area coordinates as
+{\renewcommand{\arraystretch}{1.4}\[\left\{ \begin{array}{c} \varphi_1 \\ \varphi_2 \\ \varphi_3 \\ \varphi_4 \\ \varphi_5 \\ \varphi_6 \\ \varphi_7 \\ \varphi_8 \\ \varphi_9 \end{array} \right\} = \left\{ \begin{array}{c} L_1 + L_1^2 L_2 + L_1^2 L_3 - L_1 L_2^2 - L_1 L_3^2 \\ x_{31}(L_3 L_1^2 - 0.5 L_{123}) - x_{12}(L_1^2 L_2 + 0.5 L_{123}) \\ y_{31}(L_3 L_1^2 + 0.5 L_{123}) - y_{12}(L_1^2 L_2 + 0.5 L_{123}) \\ L_2 + L_2^2 L_3 + L_2^2 L_1 - L_2 L_3^2 - L_2 L_1^2 \\ x_{12}(L_1 L_2^2 - 0.5 L_{123}) - x_{23}(L_2^2 L_3 + 0.5 L_{123}) \\ y_{12}(L_1 L_2^2 + 0.5 L_{123}) - y_{23}(L_2^2 L_3 + 0.5 L_{123}) \\ L_3 + L_3^2 L_1 + L_3^2 L_2 - L_3 L_1^2 - L_3 L_2^2 \\ x_{23}(L_2 L_3^2 - 0.5 L_{123}) - x_{31}(L_3^2 L_1 + 0.5 L_{123}) \\ y_{23}(L_2 L_3^2 + 0.5 L_{123}) - y_{31}(L_3^2 L_1 + 0.5 L_{123}) \end{array} \right\}\tag{12.2.26}\]}
+where $L_{123} = L_1 L_2 L_3$, $x_{ij} = x_i - x_j$, and $y_{ij} = y_i - y_j$, ($x_i, y_i$) being the global coordinates of the $i$th node.
+
+A conforming triangular element due to Clough and Tocher (1965) is an assemblage of three triangles as shown in Fig.~12.2.3 [Clough and Felippa (1968) developed a quadrilateral element by dividing it into four triangles and each triangle divided into three subtriangles]. The normal slope continuity is enforced at the midside nodes between the subtriangles. In the $i$th subtriangle, the transverse deflection is represented by the polynomial
+\[\begin{aligned}w^i(x, y) &= a_1^i + a_2^i \xi + a_3^i \eta + a_4^i \xi^2 + a_5^i \xi \eta + a_6^i \eta^2 \\ &\quad+ a_7^i \xi^3 + a_8^i \xi \eta^2 + a_9^i \eta \xi^2 + a_{10}^i \eta^3\end{aligned}\tag{12.2.27}\]
+% Source PDF 651
+\origpage{645}%
+\bookfig{12.2.3}{A conforming triangular element with three degrees of freedom.}
+
+where ($i = 1, 2, 3$) and ($\xi, \eta$) are the local coordinates, as shown in the Fig.~12.2.3. The thirty coefficients are reduced to nine, three ($w, \partial w/\partial x, \partial w/\partial y$) at each vertex of the triangle, by equating the variables from the vertices of each subtriangle at the common points and normal slope between the midside points of the subtriangles.
+
+\topic{Rectangular Elements}
+A nonconforming rectangular element with 12 degrees of freedom [see Eq. (12.2.24)] with $w, \partial w/\partial x$, and $\partial w/\partial y$ as the nodal variables [see Fig.~12.2.4(a)] is based on the work of Melosh (1963) and Zienkiewicz and Cheung (1964). The normal slope varies cubically along an edge whereas there are only two values of $\partial w/\partial n$ available on the edge. Therefore, the cubic polynomial for the normal derivative of $w$ is not the same on the edge common to two elements. The interpolation functions for this element can be expressed compactly as
+\[\begin{aligned} \varphi_i^e &= g_{i1} \quad (i = 1, 4, 7, 10); \quad \varphi_i^e = g_{i2} \quad (i = 2, 5, 8, 11) \\ \varphi_i^e &= g_{i3} \quad (i = 3, 6, 9, 12) \end{aligned}\tag{12.2.28a}\]
+where
+\[\begin{aligned} g_{i1} &= \frac{1}{8}(1 + \xi_0)(1 + \eta_0)(2 + \xi_0 + \eta_0 - \xi^2 - \eta^2) \\ g_{i2} &= \frac{1}{8}\xi_i(\xi_0 - 1)(1 + \eta_0)(1 + \xi_0)^2 \\ g_{i3} &= \frac{1}{8}\eta_i(\eta_0 - 1)(1 + \xi_0)(1 + \eta_0)^2 \\ \xi &= (x - x_c)/a, \quad \eta = (y - y_c)/b, \quad \xi_0 = \xi \xi_i, \quad \eta_0 = \eta \eta_i \end{aligned}\tag{12.2.28b}\]
+$2a$ and $2b$ are the sides of the rectangle, and $(x_c, y_c)$ are the global coordinates of the center of the rectangle. We denote this element as the CPT(N) element.
+
+A conforming rectangular element with $w, \partial w/\partial x, \partial w/\partial y$, and $\partial^2 w/\partial x \partial y$ as the nodal variables (a total of 16 degrees of freedom) was developed by Bogner, Fox, and Schmidt (1965). The interpolation functions (obtained from the tensor products of the one-dimensional Hermite cubic polynomials) for this element [see Fig.~12.2.4(b) and Table~9.2.1] 
+% Source PDF 652
+\origpage{646}%
+are
+\bookfig{12.2.4}{(a) A nonconforming rectangular element with three degrees of freedom ($w$, $\partial w / \partial x$, $\partial w / \partial y$) per node. (b) A conforming rectangular element with four degrees of freedom ($w$, $\partial w / \partial x$, $\partial w / \partial y$, $\partial^2 w / \partial x \partial y$) per node.}
+\[\begin{aligned} \varphi_i^e &= g_{i1} \quad (i = 1, 5, 9, 13); & \varphi_i^e &= g_{i2} \quad (i = 2, 6, 10, 14) \\ \varphi_i^e &= g_{i3} \quad (i = 3, 7, 11, 15); & \varphi_i^e &= g_{i4} \quad (i = 4, 8, 12, 16) \end{aligned}\tag{12.2.29a}\]
+where
+\[\begin{aligned} g_{i1} &= \frac{1}{16} (\xi + \xi_i)^2 (\xi_0 - 2) (\eta + \eta_i)^2 (\eta_0 - 2) \\ g_{i2} &= \frac{1}{16} \xi_i (\xi + \xi_i)^2 (1 - \xi_0) (\eta + \eta_i)^2 (\eta_0 - 2) \\ g_{i3} &= \frac{1}{16} \eta_i (\xi + \xi_i)^2 (\xi_0 - 2) (\eta + \eta_i)^2 (1 - \eta_0) \\ g_{i4} &= \frac{1}{16} \xi_i \eta_i (\xi + \xi_i)^2 (1 - \xi_0) (\eta + \eta_i)^2 (1 - \eta_0) \end{aligned}\tag{12.2.29b}\]
+This element is denoted as CPT(C).
+
+\section{Shear Deformation Plate Theory}
+
+\subsection{Displacement Field}
+
+In the SDT, we relax the normality assumption of CPT, i.e., transverse normals may rotate without remaining normal to the midplane (see Fig.~12.3.1). SDT is based on the 
+% Source PDF 653
+\origpage{647}%
+displacement field
+\bookfig{12.3.1}{Undeformed and deformed geometries of an edge in SDT.}
+\[\begin{aligned} u_1(x, y, z, t) &= u_x(x, y, t) + z\phi_x(x, y, t) \\ u_2(x, y, z, t) &= u_y(x, y, t) + z\phi_y(x, y, t) \\ u_3(x, y, z, t) &= u_z(x, y, t) \equiv w(x, y, t) \end{aligned}\tag{12.3.1}\]
+where $(u_x, u_y, u_z = w)$ are the displacements of a point on the midplane in the $(x, y, z)$ coordinate directions, and $\phi_x$ and $\phi_y$ are rotations of the transverse normal about the $y$ and $-x$ axes, respectively. Since $(u_x, u_y)$ are uncoupled from $(w, \phi_x, \phi_y)$, we develop the equations governing $(w, \phi_x, \phi_y)$.
+
+The bending strains associated with (12.3.1) are
+{\renewcommand{\arraystretch}{1.85}\[\left\{ \begin{array}{c} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{yz} \end{array} \right\} = \left\{ \begin{array}{c} z\frac{\partial \phi_x}{\partial x} \\ z\frac{\partial \phi_y}{\partial y} \\ z \left( \frac{\partial \phi_x}{\partial y} + \frac{\partial \phi_y}{\partial x} \right) \\ \phi_x + \frac{\partial w}{\partial x}\\ \phi_y + \frac{\partial w}{\partial y} \end{array} \right\}, \quad \left\{ \begin{array}{c} \delta \varepsilon_{xx} \\ \delta \varepsilon_{yy} \\ 2\delta \varepsilon_{xy} \\ 2\delta \varepsilon_{xz} \\ 2\delta \varepsilon_{yz} \end{array} \right\} = \left\{ \begin{array}{c} z\frac{\partial \delta \phi_x}{\partial x} \\ z\frac{\partial \delta \phi_y}{\partial y} \\ z \left( \frac{\partial \delta \phi_x}{\partial y} + \frac{\partial \delta \phi_y}{\partial x} \right) \\ \delta \phi_x + \frac{\partial \delta w}{\partial x} \\ \delta \phi_y + \frac{\partial \delta w}{\partial y} \end{array} \right\}\tag{12.3.2}\]}
+Note that the transverse shear strains are nonzero and $\varepsilon_{zz} = 0$.
+% Source PDF 654
+\origpage{648}%
+\subsection{Virtual Work Statement}
+
+Substituting the displacement field (12.3.1) and strains (12.3.2) into the statement of the principle of virtual displacements, we obtain
+\[\begin{aligned}0 &= \int_{V_e} \left( \rho z^2 \delta \phi_x \frac{\partial^2 \phi_x}{\partial t^2} + \rho z^2 \delta \phi_y \frac{\partial^2 \phi_y}{\partial t^2} + \rho \delta w \frac{\partial^2 w}{\partial t^2} + \delta \varepsilon_{xx} \sigma_{xx} + \delta \varepsilon_{yy} \sigma_{yy} \right. \\ &\quad\left.{}+ 2 \delta \varepsilon_{xy} \sigma_{xy} + 2 \delta \varepsilon_{xz} \sigma_{xz} + 2 \delta \varepsilon_{yz} \sigma_{yz} \right) \dd V - \int_{\Omega_e} \delta w q \, \dd x \, \dd y \\ &\quad{}- \oint_{\Gamma_e} (\delta \phi_n M_{nn} + \delta \phi_s M_{ns} + \delta w Q_n) \, \dd s\end{aligned}\]
+Carrying out the integration with respect to $z$, we arrive at
+\[\begin{aligned}0 &= \int_{\Omega_e} \left[ I_0 \delta w \frac{\partial^2 w}{\partial t^2} + I_2 \left( \delta \phi_x \frac{\partial^2 \phi_x}{\partial t^2} + \delta \phi_y \frac{\partial^2 \phi_y}{\partial t^2} \right) \right. \\ &\quad\left.{}+ M_{xx} \frac{\partial \delta \phi_x}{\partial x} + M_{yy} \frac{\partial \delta \phi_y}{\partial y} + M_{xy} \left( \frac{\partial \delta \phi_x}{\partial y} + \frac{\partial \delta \phi_y}{\partial x} \right) \right. \\ &\quad\left.{}+ Q_x \left( \delta \phi_x + \frac{\partial \delta w}{\partial x} \right) + Q_y \left( \delta \phi_y + \frac{\partial \delta w}{\partial y} \right) - \delta w q \right] \dd x \, \dd y \\ &\quad{}- \oint_{\Gamma_e} (\delta \phi_n M_{nn} + \delta \phi_s M_{ns} + \delta w Q_n) \, \dd s\end{aligned}\tag{12.3.3}\]
+where $M_{nn}$, $M_{ns}$, and $Q_n$ are defined in Eq. (12.2.9a) with
+\[\begin{gathered}Q_x = K_s \int_{-h/2}^{h/2} \sigma_{xz} \, \dd z = K_s A_{55} \left( \phi_x + \frac{\partial w}{\partial x} \right)\\Q_y = K_s \int_{-h/2}^{h/2} \sigma_{yz} \, \dd z = K_s A_{44} \left( \phi_y + \frac{\partial w}{\partial y} \right)\end{gathered}\tag{12.3.4}\]
+\[\begin{gathered}M_{xx} = D_{11} \frac{\partial \phi_x}{\partial x} + D_{12} \frac{\partial \phi_y}{\partial y}, \quad M_{yy} = D_{12} \frac{\partial \phi_x}{\partial x} + D_{22} \frac{\partial \phi_y}{\partial y}\\M_{xy} = D_{66} \left( \frac{\partial \phi_x}{\partial y} + \frac{\partial \phi_y}{\partial x} \right)\end{gathered}\tag{12.3.5}\]
+\[\begin{gathered}Q_n = Q_x n_x + Q_y n_y, \quad \phi_n = \phi_x n_x + \phi_y n_y, \quad \phi_s = \phi_y n_x - \phi_x n_y\\A_{44} = G_{23} h, \quad A_{55} = G_{13} h\end{gathered}\tag{12.3.6}\]
+Here $K_s$ denotes the shear correction coefficient. This coefficient is introduced to account for the discrepancy between the distribution of transverse shear stresses in SDT and the actual distribution (see Section~5.3 on the Timoshenko beam element).
+
+% Source PDF 655
+\origpage{649}%
+The virtual work statement (12.3.3) contains three weak forms for the three displacements ($w$, $\phi_x$, $\phi_y$). They are identified by collecting the terms involving $\delta w$, $\delta\phi_x$, and $\delta\phi_y$ separately and equating them to zero:
+\[0 = \int_{\Omega_e} \left( I_0 \delta w \frac{\partial^2 w}{\partial t^2} + Q_x \frac{\partial \delta w}{\partial x} + Q_y \frac{\partial \delta w}{\partial y} - q \delta w \right) \dd x \dd y - \oint_{\Gamma_e} \delta w Q_n \dd s\tag{12.3.7a}\]
+\[\begin{aligned}0 &= \int_{\Omega_e} \left( I_2 \delta\phi_x \frac{\partial^2 \phi_x}{\partial t^2} + M_{xx} \frac{\partial \delta\phi_x}{\partial x} + M_{xy} \frac{\partial \delta\phi_x}{\partial y} + Q_x \delta\phi_x \right) \dd x \dd y \\ &\quad{}- \oint_{\Gamma_e} \delta\phi_x (M_{nn} n_x - M_{ns} n_y) \dd s\end{aligned}\tag{12.3.7b}\]
+\[\begin{aligned}0 &= \int_{\Omega_e} \left( I_2 \delta\phi_y \frac{\partial^2 \phi_y}{\partial t^2} + M_{xy} \frac{\partial \delta\phi_y}{\partial x} + M_{yy} \frac{\partial \delta\phi_y}{\partial y} + Q_y \delta\phi_y \right) \dd x \dd y \\ &\quad{}- \oint_{\Gamma_e} \delta\phi_y (M_{nn} n_y + M_{ns} n_x) \dd s\end{aligned}\tag{12.3.7c}\]
+The governing differential equations of SDT are [obtained from the weak forms (12.3.7a)--(12.3.7c)]
+\[\frac{\partial Q_x}{\partial x} + \frac{\partial Q_y}{\partial y} + q = I_0 \frac{\partial^2 w}{\partial t^2}\tag{12.3.8a}\]
+\[\frac{\partial M_{xx}}{\partial x} + \frac{\partial M_{xy}}{\partial y} - Q_x = I_2 \frac{\partial^2 \phi_x}{\partial t^2}\tag{12.3.8b}\]
+\[\frac{\partial M_{xy}}{\partial x} + \frac{\partial M_{yy}}{\partial y} - Q_y = I_2 \frac{\partial^2 \phi_y}{\partial t^2}\tag{12.3.8c}\]
+The boundary conditions for the CPT are given below.
+\[\text{clamped: } w = 0, \quad \phi_n = 0\]
+\[\text{simply supported: } w = 0, \quad M_{nn} = 0\tag{12.3.9}\]
+\[\text{free: } Q_n = 0, \quad M_{nn} = 0\]
+The three-step procedure can be used to develop the weak forms of (12.3.8a)--(12.3.8c), which will be equivalent to those listed in (12.3.7a)--(12.3.7c). To see the equivalence, the following identities must be used:
+\[\begin{aligned} M_{nn} n_x - M_{ns} n_y &= M_{xx} n_x + M_{xy} n_y \equiv \hat{M}_{nn} \\ M_{nn} n_y + M_{ns} n_x &= M_{xy} n_x + M_{yy} n_y \equiv \hat{M}_{ns} \\ \phi_x &= \phi_n n_x - \phi_s n_y, \quad \phi_y = \phi_n n_y + \phi_s n_x \end{aligned}\tag{12.3.10}\]
+The vector form of the virtual work statement (12.3.3) [after replacing the stress resultants $Q_x$, $Q_y$, $M_{xx}$, $M_{xy}$, and $M_{yy}$ in terms of the generalized displacements ($w$, $\phi_x$, $\phi_y$)
+% Source PDF 656
+\origpage{650}%
+using Eqs. (12.3.4) and (12.3.5)] is given by
+\[\begin{aligned}0 &= \int_{\Omega_e} \left[I_0(\delta \mathbf{w})^T \ddot{\mathbf{w}} + I_2 \delta \Phi^T \ddot{\Phi} + (\delta \Phi + \mathbf{D}_1 \delta \mathbf{w})^T \mathbf{A}(\Phi + \mathbf{D}_1 \mathbf{w}) \right. \\ &\quad\left.{}+ (\mathbf{D} \delta \Phi)^T \mathbf{C}(\mathbf{D} \Phi) - \mathbf{w}^T q\right] \dd \mathbf{x} - \oint_{\Gamma_e} (\delta \Phi_n^T \mathbf{M}_n + \mathbf{w}^T Q_n) \dd s\end{aligned}\tag{12.3.11}\]
+where
+{\renewcommand{\arraystretch}{1.85}\[\Phi = \begin{Bmatrix} \phi_x \\ \phi_y \end{Bmatrix}, \quad \Phi_n = \begin{Bmatrix} \phi_n \\ \phi_s \end{Bmatrix}, \quad \mathbf{M}_n = \begin{Bmatrix} M_n \\ M_s \end{Bmatrix}, \quad \mathbf{D}_1 = \begin{Bmatrix} \frac{\partial}{\partial x} \\ \frac{\partial}{\partial y} \end{Bmatrix}\tag{12.3.12a}\]}
+{\renewcommand{\arraystretch}{1.87}\[\mathbf{D} = \begin{bmatrix} \frac{\partial}{\partial x} & 0 \\ 0 & \frac{\partial}{\partial y} \\ \frac{\partial}{\partial y} & \frac{\partial}{\partial x} \end{bmatrix}, \quad \mathbf{A} = \begin{bmatrix} A_{55} & 0 \\ 0 & A_{44} \end{bmatrix}, \quad \mathbf{C} = \begin{bmatrix} D_{11} & D_{12} & 0 \\ D_{12} & D_{22} & 0 \\ 0 & 0 & D_{66} \end{bmatrix}\tag{12.3.12b}\]}
+\subsection{Finite Element Model}
+
+We note from the boundary integrals in (12.3.7a)--(12.3.7c) that the primary variables of the theory are $(w, \phi_x, \phi_y)$ and the secondary variables are $(Q_n, M_{mn}, M_{ns})$ (or a linear combination of $Q_x, Q_y, M_{xx}, M_{yy}$, and $M_{xy}$). Therefore, the Lagrange interpolation of $w, \phi_x$ and $\phi_y$ is admissible for SDT.
+
+We assume finite element interpolation of $w, \phi_x$, and $\phi_y$ in the form
+\[\begin{gathered}w(x, y, t) = \sum_{j=1}^n w_j(t) \psi_j^1(x, y)\\\phi_x(x, y, t) = \sum_{j=1}^m S_j^x(t) \psi_j^2(x, y), \quad \phi_y(x, y, t) = \sum_{j=1}^m S_j^y(t) \psi_j^2(x, y)\end{gathered}\tag{12.3.13}\]
+or
+\[w(x, y, t) = (\Psi^1)^T \mathbf{W}, \quad \Phi = \begin{Bmatrix} \phi_x \\ \phi_y \end{Bmatrix} = \Psi^2 \mathbf{S}\tag{12.3.14}\]
+where
+\[(\Psi^1)^T = \{\psi_1^1\;\psi_2^1\;\dots\;\psi_n^1\}, \quad \Psi^2 = \begin{bmatrix} \psi_1^2 & 0 & \psi_2^2 & \dots & \psi_n^2 & 0 \\ 0 & \psi_1^2 & 0 & \psi_2^2 & \dots & \psi_n^2 \end{bmatrix}\]
+\[\mathbf{S}^T = \{S_1^x \; S_1^y \; S_2^x \; S_2^y \; \dots \; S_m^x \; S_m^y\},\quad \mathbf{W}^T = \{w_1 \; w_2 \; w_3 \; \dots \; w_n\}\tag{12.3.15}\]
+and $\psi_j^1$ and $\psi_j^2$ are interpolation functions used for $w$ and $(\phi_x, \phi_y)$, respectively. In general, $\psi_j^1$ and $\psi_j^2$ are polynomials of different degree. However, in the present study, we take $\psi_j^1 = \psi_j^2 \equiv \psi_j$. This choice, as discussed for the Timoshenko beam element, requires the use of reduced integration for the evaluation of stiffness coefficients associated with the transverse shear strains.
+
+% Source PDF 657
+\origpage{651}%
+Substituting (12.3.13) into (12.3.7a)--(12.3.7c), we obtain the finite element model in expanded form
+\[\begin{aligned} &\begin{bmatrix} [M^{11}] & [0] & [0] \\ & [M^{22}] & [0] \\ \text{symmetric} & & [M^{33}] \end{bmatrix} \begin{Bmatrix} \{\ddot{w}\} \\ \{\ddot{S}^x\} \\ \{\ddot{S}^y\} \end{Bmatrix}\\ &\quad + \begin{bmatrix} [K^{11}] & [K^{12}] & [K^{13}] \\ & [K^{22}] & [K^{23}] \\ \text{symmetric} & & [K^{33}] \end{bmatrix} \begin{Bmatrix} \{w\} \\ \{S^x\} \\ \{S^y\} \end{Bmatrix} = \begin{Bmatrix} \{F^1\} \\ \{F^2\} \\ \{F^3\} \end{Bmatrix}\end{aligned}\tag{12.3.16}\]
+where
+\[\begin{aligned} M_{ij}^{11} &= I_0 M_{ij}, \quad M_{ij}^{22} = M_{ij}^{33} = I_2 M_{ij}, \quad M_{ij} = \int_{\Omega_e} \psi_i \psi_j \, \dd x \, \dd y \\ K_{ij}^{11} &= \int_{\Omega_e} \left( A_{55} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} + A_{44} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} \right) \, \dd x \, \dd y \\ K_{ij}^{12} &= \int_{\Omega_e} A_{55} \frac{\partial \psi_i}{\partial x} \psi_j \, \dd x \, \dd y \\ K_{ij}^{13} &= \int_{\Omega_e} A_{44} \frac{\partial \psi_i}{\partial y} \psi_j \, \dd x \, \dd y \\ K_{ij}^{22} &= \int_{\Omega_e} \left( D_{11} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} + D_{66} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} + A_{55} \psi_i \psi_j \right) \, \dd x \, \dd y \\ K_{ij}^{23} &= \int_{\Omega_e} \left( D_{12} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial y} + D_{66} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial x} \right) \, \dd x \, \dd y \\ K_{ij}^{33} &= \int_{\Omega_e} \left( D_{66} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} + D_{22} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} + A_{44} \psi_i \psi_j \right) \, \dd x \, \dd y \\ F_i^1 &= \int_{\Omega_e} q \psi_i \, \dd x \, \dd y + \oint_{\Gamma_e} Q_n \psi_i \, \dd s \\ F_i^2 &= \oint_{\Gamma_e} \hat{M}_{nn} \psi_i \, \dd s, \quad F_i^3 = \oint_{\Gamma_e} \hat{M}_{ns} \psi_i \, \dd s \end{aligned}\tag{12.3.17}\]
+The vector of the finite element model is obtained by substituting (12.3.14) into (12.3.11):
+\[\begin{bmatrix} \mathbf{M}^{11} & \mathbf{0} \\ \mathbf{0} & \mathbf{M}^{22} \end{bmatrix} \begin{Bmatrix} \ddot{\mathbf{W}} \\ \ddot{\mathbf{S}} \end{Bmatrix} + \begin{bmatrix} \mathbf{K}^{11} & \mathbf{K}^{12} \\ \mathbf{K}^{21} & \mathbf{K}^{22} \end{bmatrix} \begin{Bmatrix} \mathbf{W} \\ \mathbf{S} \end{Bmatrix} = \begin{Bmatrix} \mathbf{F}^1 \\ \mathbf{F}^2 \end{Bmatrix}\tag{12.3.18}\]
+where [see Eqs. (12.3.12a) and (12.3.12b) for the definitions of $\mathbf{D}$, $\mathbf{D}_1$, etc.]
+\[\begin{aligned} \mathbf{M}^{11} &= \int_{\Omega_e} I_0 \Psi^1 (\Psi^1)^T \, \dd \mathbf{x}, \quad \mathbf{M}^{22} = \int_{\Omega_e} I_2 (\Psi^2)^T (\Psi^2) \, \dd \mathbf{x} \\ \mathbf{K}^{11} &= \int_{\Omega_e} \mathbf{B}_1^T \mathbf{A} \mathbf{B}_1 \, \dd \mathbf{x}, \quad \mathbf{K}^{12} = \int_{\Omega_e} \mathbf{B}_1^T \mathbf{A} \Psi^2 \, \dd \mathbf{x} = (\mathbf{K}^{21})^T \\ \mathbf{K}^{22} &= \int_{\Omega_e} [(\Psi^2)^T \mathbf{A} \Psi^2 + \mathbf{B}^T \mathbf{C} \mathbf{B}] \, \dd \mathbf{x} \end{aligned}\tag{12.3.19}\]
+% Source PDF 658
+\origpage{652}%
+\[\begin{aligned}
+ \mathbf{F}^1 &= \int_{\Omega_e} \Psi^1 q \, \dd \mathbf{x} + \oint_{\Gamma_e} \Psi^1 Q_n \, \dd s, \quad \mathbf{F}^2 = \oint_{\Gamma_e} (\Psi^2)^T \mathbf{M}_{nn} \, \dd s \\
+ \mathbf{B}_1 &= \mathbf{D}_1(\Psi^1)^T = \begin{bmatrix} \psi_{1,x}^1 & \psi_{2,x}^1 & \dots & \psi_{n,x}^1 \\ \psi_{1,y}^1 & \psi_{2,y}^1 & \dots & \psi_{n,y}^1 \end{bmatrix}_{(2 \times n)} \\
+ \mathbf{B} &= \mathbf{D}\Psi^2 = \begin{bmatrix} \psi_{1,x}^2 & 0 & \psi_{2,x}^2 & 0 & \dots & \psi_{m,x}^2 & 0 \\ 0 & \psi_{1,y}^2 & 0 & \psi_{2,y}^2 & \dots & 0 & \psi_{m,y}^2 \\ \psi_{1,y}^2 & \psi_{1,x}^2 & \psi_{2,y}^2 & \psi_{2,x}^2 & \dots & \psi_{m,y}^2 & \psi_{m,x}^2 \end{bmatrix}_{(3 \times 2m)}
+ \end{aligned}\]
+The element equations (12.3.16) and (12.3.18) both can be written in compact form as
+\[\mathbf{M}\ddot{\bm{\Delta}} + \mathbf{K}\bm{\Delta} = \mathbf{F}\tag{12.3.20}\]
+where $\bm{\Delta} = \{\mathbf{W} \mathbf{S}\}^T$. The element stiffness matrix $\mathbf{K}$ and mass matrix $\mathbf{M}$ in (12.3.20) are of order $(n + 2m) \times (n + 2m)$, where $n$ is the number of nodes per the Lagrange element used for $w$ and $m$ is the number of nodes per the Lagrange element used for $\phi_x$ and $\phi_y$. The individual matrices in (12.3.18) have the following dimensions: $\mathbf{M}^{11}$ is $n \times n$; $\mathbf{M}^{22}$ is $2m \times 2m$; $\mathbf{K}^{11}$ is $n \times n$; $\mathbf{K}^{12}$ is $n \times 2m$; $\mathbf{K}^{22}$ is $2m \times 2m$; $\mathbf{F}^1$ is $n \times 1$; and $\mathbf{F}^2$ is $2m \times 1$. When equal interpolation is used, $\psi_i^1 = \psi_i^2$, the four-node quadrilateral element has a total of 12 degrees of freedom and the nine-node quadrilateral element has 27 degrees of freedom (see Fig.~12.3.2).
+
+\subsection{Shear Locking and Reduced Integration}
+
+The transverse shear strains (i.e., terms involving $A_{44}$ and $A_{55}$) in the element equations of SDT present computational difficulties when the side-to-thickness ratio, $a/h$, of the plate
+
+\bookfig{12.3.2}{Linear and quadratic rectangular elements for SDT with three degrees of freedom ($w, \phi_x, \phi_y$) per node.}
+% Source PDF 659
+\origpage{653}%
+is large (i.e., when the plate becomes thin, say $a/h \geq 50$). For thin plates, the transverse shear strains $2\varepsilon_{xz} = \gamma_{xz} = \phi_x + \partial w/\partial x$ and $2\varepsilon_{yz} = \gamma_{yz} = \phi_y + \partial w/\partial y$ are negligible, and consequently the element stiffness matrix becomes stiff and yields erroneous results for the generalized displacements ($w_i$, $S_i^x$, $S_i^y$). This phenomenon is known as \emph{shear locking}, and it can be interpreted as being caused by the inclusion of the following constraints into the variational form [see Reddy (1980) and Averill and Reddy (1990)]:
+\[\phi_x + \frac{\partial w}{\partial x} = 0, \quad \phi_y + \frac{\partial w}{\partial y} = 0\tag{12.3.21}\]
+The energy due to transverse shear strains in the total potential energy of SDT is given by
+\[\frac{1}{2} \int_{\Omega_e} \left[ A_{44} \left( \phi_y + \frac{\partial w}{\partial y} \right)^2 + A_{55} \left( \phi_x + \frac{\partial w}{\partial x} \right)^2 \right] \dd x \dd y\tag{12.3.22}\]
+The locking observed in the displacement finite element model of SDT is the result of the fact that the discrete form of (12.3.21) is not satisfied when the plate is very thin. Of course, when the plate is thick, the relations (12.3.21) do not have to be satisfied, and the locking does not occur (at least, it is not severe enough to give completely wrong results). However, for thin plates, the constraints (12.3.21) are valid but not satisfied in the numerical model, and we therefore face the same problem as in the Timoshenko beam finite element. Therefore, we use the same remedy as before: reduced integration to evaluate stiffness coefficients involving the transverse shear terms [see Zienkiewicz, et al. (1971) and Hughes, et al. (1977)]. For example, when a four-node rectangular element is used, the one-point Gauss rule should be used to evaluate the shear energy terms (i.e., terms involving $A_{44}$ and $A_{55}$) while the two-point Gauss rule should be used for all other terms. When an eight- or nine-node rectangular element is used, the two- and three-point Gauss rules should be used to evaluate the shear and bending terms, respectively. For the triangular elements, we use one- and three-point integrations for transverse shear stiffnesses in the linear and quadratic elements, respectively. However, in the present study, we shall not consider triangular plate bending elements.
+
+\section{Eigenvalue and Time-Dependent Problems}
+
+The differential equations in (12.2.20) and (12.3.20) can be reduced to various special cases depending on the type of analysis. In both cases, the finite element equations have the same vector form, namely (12.3.20), facilitating the discussion of the eigenvalue and transient analysis for both CPT and SDT.
+
+\topic{Static Analysis}
+For static analysis, we set the inertia term $\{\ddot{\bm{\Delta}}\}$ equal to zero and solve the problem
+\[\mathbf{K}^e \bm{\Delta}^e = \mathbf{F}^e\tag{12.4.1}\]
+\topic{Natural Vibration}
+For natural vibration problems, we replace the inertia term by
+\[\ddot{\bm{\Delta}}^e = -\omega^2 \bm{\Delta}_0^e \quad (\text{or } \bm{\Delta}^e = \bm{\Delta}_0^e \e^{-\ii \omega t})\tag{12.4.2}\]
+% Source PDF 660
+\origpage{654}%
+\bookfig{12.4.1}{Biaxial compression of a rectangular plate.}
+
+Then Eq. (12.3.20) takes the form of an eigenvalue problem:
+\[(\mathbf{K}^e - \omega^2 \mathbf{M}^e) \bm{\Delta}_0^e = \mathbf{0}\tag{12.4.3}\]
+\topic{Buckling Analysis}
+For buckling analysis (i.e., to determine the value of the in-plane compressive forces at which the plate buckles; also see Fig.~12.4.1), we replace the mass matrix in (12.4.3) with the stability matrix $\mathbf{G}$ and $\omega^2$ with the buckling load $\lambda$. This expression comes from the in-plane force due to the nonlinear inplane strains (underlined);
+\[\begin{aligned} \varepsilon_{xx} &= \underline{\frac{1}{2} \left( \frac{\partial w}{\partial x} \right)^2} - z \frac{\partial^2 w}{\partial x^2}, & \varepsilon_{yy} &= \underline{\frac{1}{2} \left( \frac{\partial w}{\partial y} \right)^2} - z \frac{\partial^2 w}{\partial y^2} \\ 2\varepsilon_{xy} &= \underline{\frac{\partial w}{\partial x} \frac{\partial w}{\partial y}} - 2z \frac{\partial^2 w}{\partial x \partial y} \end{aligned}\tag{12.4.4}\]
+For CPT, $\mathbf{G}$ is given by
+\[G_{ij} = \int_{\Omega_e} \left[ \bar{N}_{xx} \frac{\partial \varphi_i}{\partial x} \frac{\partial \varphi_j}{\partial x} + \bar{N}_{yy} \frac{\partial \varphi_i}{\partial y} \frac{\partial \varphi_j}{\partial y} + \bar{N}_{xy} \left( \frac{\partial \varphi_i}{\partial x} \frac{\partial \varphi_j}{\partial y} + \frac{\partial \varphi_i}{\partial y} \frac{\partial \varphi_j}{\partial x} \right) \right] \dd x \dd y\tag{12.4.5}\]
+where $\bar{N}_{xx}$, $\bar{N}_{yy}$, and $\bar{N}_{xy}$ are the applied in-plane force resultants. The eigenvalue $\lambda$ represents the ratio of the actual buckling load to the applied in-plane forces:
+\[\lambda = \frac{N_{xx}}{\bar{N}_{xx}} = \frac{N_{yy}}{\bar{N}_{yy}} = \frac{N_{xy}}{\bar{N}_{xy}}\tag{12.4.6}\]
+For SDT, only $\mathbf{M}^{11}$ [see Eq. (12.3.18)] is replaced by $\mathbf{G}$, where
+\[G_{ij} = \int_{\Omega_e} \left[ \bar{N}_{xx} \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial x} + \bar{N}_{yy} \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial y} + \bar{N}_{xy} \left( \frac{\partial \psi_i}{\partial x} \frac{\partial \psi_j}{\partial y} + \frac{\partial \psi_i}{\partial y} \frac{\partial \psi_j}{\partial x} \right) \right] \dd x \dd y\tag{12.4.7}\]
+and $\mathbf{M}^{22}$ is set equal to zero. Hence, the stability matrix is non-positive-definite, requiring special eigenvalue solvers for SDT.
+% Source PDF 661
+\origpage{655}%
+\topic{Transient Analysis}
+To solve a time-dependent problem, we must approximate the time derivatives in (12.2.20) or (12.3.20) to obtain algebraic equations relating solution $\bm{\Delta}_{s+1}$ at time $t + \Delta t$ to solution $\bm{\Delta}_s$ at time $t_s$, where $\Delta t$ is the time step. In the Newmark integration scheme (see Section~6.2.4), the vectors $\bm{\Delta}_{s+1}$ and $\dot{\bm{\Delta}}_{s+1}$ at time $t = (s + 1)\Delta t$ are approximated by the expressions
+\[\begin{aligned}\dot{\bm{\Delta}}_{s+1} &= \dot{\bm{\Delta}}_s + a_1 \ddot{\bm{\Delta}}_s + a_2 \ddot{\bm{\Delta}}_{s+1} \\ \bm{\Delta}_{s+1} &= \bm{\Delta}_s + \dot{\bm{\Delta}}_s \Delta t + \frac{1}{2} [(1 - \gamma) \ddot{\bm{\Delta}}_s + \gamma \ddot{\bm{\Delta}}_{s+1}](\Delta t)^2\end{aligned}\tag{12.4.8}\]
+where $a_1 = (1 - \alpha) \Delta t$ and $a_2 = \alpha \Delta t$, ($\alpha$ and $\gamma$ are parameters that control the accuracy and stability of the scheme), and the subscript $s$ indicates that the vectors are evaluated at the $s$th time step (i.e., at time $t = s \Delta t$).
+
+Rearranging (12.3.20) and (12.4.8), we obtain
+\[\hat{\mathbf{K}}_{s+1} \bm{\Delta}_{s+1} = \hat{\mathbf{F}}_{s,s+1}\tag{12.4.9a}\]
+where
+\[\begin{aligned}\hat{\mathbf{K}}_{s+1} &= \mathbf{K}_{s+1} + a_3 \mathbf{M}_{s+1} \\ \hat{\mathbf{F}}_{s,s+1} &= \mathbf{F}_{s+1} + \mathbf{M}_{s+1} (a_3 \bm{\Delta}_s + a_4 \dot{\bm{\Delta}}_s + a_5 \ddot{\bm{\Delta}}_s) \\ a_3 &= \frac{2}{\gamma(\Delta t)^2}, \quad a_4 = a_3 \Delta t, \quad a_5 = \frac{1}{\gamma} - 1\end{aligned}\tag{12.4.9b}\]
+Once the solution $\bm{\Delta}_{s+1}$ at time $t_{s+1} = (s + 1)\Delta t$ is known, the velocity and acceleration at $t_{s+1}$ are computed from
+\[\begin{aligned}\ddot{\bm{\Delta}}_{s+1} &= a_3 (\bm{\Delta}_{s+1} - \bm{\Delta}_s) - a_4 \dot{\bm{\Delta}}_s - a_5 \ddot{\bm{\Delta}}_s, \\ \dot{\bm{\Delta}}_{s+1} &= \dot{\bm{\Delta}}_s + a_1 \ddot{\bm{\Delta}}_s + a_2 \ddot{\bm{\Delta}}_{s+1}\end{aligned}\tag{12.4.10}\]
+\section{Examples}
+
+Here we consider several numerical examples of rectangular plates with different boundary conditions. We will use the conforming CPT(C) and nonconforming CPT(N) rectangular elements and the linear and quadratic SDT elements to present numerical results. Various types of boundary conditions on an edge of a plate element are given in Eqs. (12.2.12) and (12.3.9) for CPT and SDT, respectively. When the edge is parallel to the $x$ (or $y$) axis, the normal and tangential components of a variable become the $y$ and $x$ (or $x$ and $y$) components, respectively, of the variable. For CPT, $\phi_n$ and $\phi_s$ of SDT must be replaced with $-\partial w / \partial n$ and $-\partial w / \partial s$, respectively. In all cases, the stresses are computed at the reduced Gauss points.
+
+The first example deals with the bending of a simply supported plate using CPT and SDT. The effect of reduced integration on the deflections and stresses of a simply supported plate as computed using the SDT plate element is investigated.
+% Source PDF 662
+\origpage{656}%
+\examplehead{12.5.1}{}
+Consider a simply supported, isotropic ($\nu = 0.25$), square plate subjected to a uniformly distributed transverse load of intensity $q_0$. We shall solve the problem using CPT and SDT plate bending elements. Owing to the biaxial symmetry, we need to model only a quadrant of the plate. The essential (i.e., geometric) boundary conditions at simply supported edges ($x = \frac{1}{2}a$ and $y = \frac{1}{2}a$), for SDT, are (see Fig.~12.5.1)
+\[\begin{aligned} w &= 0, \quad \phi_y = 0 \quad \text{at } x = a/2 \\ w &= 0, \quad \phi_x = 0 \quad \text{at } y = a/2 \end{aligned}\tag{12.5.1}\]
+The essential boundary conditions along the symmetry lines ($x = 0$ and $y = 0$) are
+\[\phi_x(0, y) = \phi_y(x, 0) = 0\tag{12.5.2}\]
+The natural (i.e., force) boundary conditions, which enter the finite element equations through the forces $\{F\}$, are
+\[\begin{aligned} Q_n &= 0 \quad \text{along } x = 0 \quad \text{and} \quad y = 0 \\ M_{xx} &= 0 \quad \text{along } y = 0 \quad \text{and} \quad x = a/2 \\ M_{yy} &= 0 \quad \text{along } x = 0 \quad \text{and} \quad y = a/2 \end{aligned}\tag{12.5.3}\]
+The essential boundary conditions for a quadrant, when using the CPT element, are shown in Fig.~12.5.1.
+
+\bookfig{12.5.1}{Geometry and coordinate system used for a rectangular plate. Boundary and symmetry conditions in CPT and SDT for simply supported plates.}
+% Source PDF 663
+\origpage{657}%
+For a linear (four-node) rectangular element of SDT, the contribution of a uniformly distributed load $q_0$ is given by
+\[f_i = \int_0^{h_x} \int_0^{h_y} q_0 \psi_i \, \dd x \, \dd y = \frac{1}{4} h_x h_y q_0\tag{12.5.4}\]
+where $h_x$ and $h_y$ are the plane-form dimensions of the element. This contribution goes to the first, fourth, seventh, and tenth nodal degrees of freedom of the element (corresponding to $w$). For CPT, the nodal forces due to the uniform transverse load of intensity $q_0$ are computed using the definition
+\[f_i = \int_{\Omega_e} q_0 \varphi_i \, \dd x \, \dd y\tag{12.5.5}\]
+The effect of reduced integration, thickness, and mesh on the center deflection and normal stress $\sigma_{xx}$ is investigated, and the results are presented in Table~12.5.1. The displacement and stress are nondimensionalized as
+\[\bar{w} = \frac{w(0, 0) E h^3 \times 10^2}{q_0 a^4}, \quad \bar{\sigma}_{xx} = \left(\frac{h}{a}\right)^2 \frac{1}{q_0} \sigma_{xx} \left(A, A, \pm \frac{1}{2} h\right)\tag{12.5.6}\]
+where $A$ is the Gauss-point location with respect to the $(x, y)$ system located at the center of the plate (see Fig.~12.5.1), Q4 denotes the four-node rectangular element, and Q9
+
+\begin{table}[htbp]
+\centering\tabcap{12.5.1}{The effect of reduced integration, thickness, and mesh refinement on the center deflections and stresses$^\dagger$ of a simply supported, isotropic ($\nu = 0.25$), square plate under a uniform transverse load of intensity $q_0$ (Example~12.5.1).}
+\renewcommand{\arraystretch}{1.18}\footnotesize\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+&&\multicolumn{2}{c}{$1\times1$}&\multicolumn{2}{c}{$2\times2$}&\multicolumn{2}{c}{$4\times4$}&\multicolumn{2}{c}{$2\times2$}&\multicolumn{2}{c}{}\\
+&&\multicolumn{2}{c}{Linear}&\multicolumn{2}{c}{Linear}&\multicolumn{2}{c}{Linear}&\multicolumn{2}{c}{Quadratic}&\multicolumn{2}{c}{Exact$^\ddagger$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+$a/h$&Integ.&$\bar w$&$\bar\sigma_x$&$\bar w$&$\bar\sigma_x$&$\bar w$&$\bar\sigma_x$&$\bar w$&$\bar\sigma_x$&$\bar w$&$\bar\sigma_x$ \\
+\midrule
+10 & F & 0.964 & 0.018 & 2.474 & 0.119 & 3.883 & 0.216 & 4.770 & 0.290 & 4.791 & 0.276 \\
+& M & 3.950 & 0.095 & 4.712 & 0.235 & 4.773 & 0.266 & 4.799 & 0.272 &  & \\
+20 & F & 0.270 & 0.005 & 0.957 & 0.048 & 2.363 & 0.138 & 4.570 & 0.268 & 4.625 & 0.276 \\
+& M & 3.669 & 0.095 & 4.524 & 0.235 & 4.603 & 0.266 & 4.633 & 0.272 &  & \\
+40 & F & 0.070 & 0.001 & 0.279 & 0.014 & 0.944 & 0.056 & 4.505 & 0.270 & 4.584 & 0.276 \\
+& M & 3.599 & 0.095 & 4.375 & 0.235 & 4.560 & 0.266 & 4.592 & 0.271 &  & \\
+50 & F & 0.005 & 0.000 & 0.182 & 0.009 & 0.652 & 0.039 & 4.496 & 0.267 & 4.579 & 0.276 \\
+& M & 3.590 & 0.095 & 4.472 & 0.235 & 4.555 & 0.266 & 4.587 & 0.271 &  & \\
+100 & F & 0.011 & 0.000 & 0.047 & 0.002 & 0.182 & 0.011 & 4.482 & 0.266 & 4.572 & 0.276 \\
+& M & 3.579 & 0.095 & 4.465 & 0.235 & 4.548 & 0.266 & 4.580 & 0.272 &  & \\
+CPT(N) &  & 5.643 & 0.260 & 4.857 & 0.274 & 4.643 & 0.276 & --- & --- & 4.570 & 0.276 \\
+CPT(C) &  & 4.638 & 0.262 & 4.574 & 0.272 & 4.570 & 0.275 & --- & --- & 4.570 & 0.276 \\
+\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{\linewidth}\footnotesize
+$^\dagger\bar w=wEh^3\times 10^2/q_0a^4$, $\bar\sigma_x=\sigma_x(A,A,\pm h)h^2/q_0a^2$,
+$A=\tfrac14 a$ ($1\times 1$ linear), $\tfrac18 a$ ($2\times 2$ linear), $\tfrac1{16} a$ ($4\times 4$ linear), $0.05283a$ ($2\times 2$ quadratic).\\
+$^\ddagger$ From Reddy (2002).\end{minipage}
+\end{table}
+% Source PDF 664
+\origpage{658}%
+the nine-node rectangular element. The Gauss point locations for various meshes are given below.
+\begin{center}
+\begin{tabular}{ccc}\toprule
+$2\times 2$ Q4 & $4\times 4$ Q4 & $2\times 2$ Q9 \\\midrule
+$0.125a$ & $0.0625a$ & $0.05283a$\\\bottomrule
+\end{tabular}
+\end{center}
+
+In Table~12.5.1, F denotes full integration for all terms, and M denotes mixed integration: full integration for bending terms and reduced integration for the shear terms. The following observations can be made from the results of Table~12.5.1:
+\begin{enumerate}
+\item The nine-node element gives virtually the same results for full ($3 \times 3$ Gauss rule) and mixed ($3 \times 3$ and $2 \times 2$ Gauss rules for bending and shear terms, respectively) integrations. However, the results obtained using the mixed integration are closest to the exact solution.
+
+\item Full integration gives less accurate results than mixed integration, and the error increases with an increase in side-to-thickness ratio ($a/h$). This implies that mixed integration is essential for thin plates, especially when modeled by lower-order elements.
+
+\item Full integration results in smaller errors for quadratic elements and refined meshes than for linear elements and/or coarser meshes.
+
+\item The conforming plate finite element CPT(C) gives more accurate results when compared with the nonconforming plate element CPT(N).
+\end{enumerate}
+
+The next example deals with a clamped square plate under a distributed transverse load. The mixed integration rule is used in the evaluation of stiffness coefficients of the SDT model.
+
+\examplehead{12.5.2}{}
+Consider an isotropic ($\nu = 0.3$) square plate under a uniform load of intensity $q_0$. We shall consider clamped boundary conditions (see Fig.~12.5.2). Note that, for the case of the conforming displacement model based on CPT, we must also specify the boundary conditions on the cross-derivative $\partial^2 w / \partial x \partial y$. Once again, we exploit the biaxial symmetry and model only a quadrant of the plate.
+
+The center deflection $\bar{w} = w(0, 0)D \times 10^2/q_0a^4$ [where $D = Eh^3/12(1 - \nu^2)$] and center normal stress $\bar{\sigma}_x = \sigma_x(A, A) \times 10/q_0$ as obtained using uniform meshes of the two types of elements, CPT(N) and CPT(C), are presented in Table~12.5.2. In both models, the values of $A$ used are given in the following table.
+\begin{center}\small
+\begin{tabular}{llcccc}\toprule
+\multicolumn{2}{l}{Element type}&\multicolumn{4}{c}{Location $A$}\\
+\cmidrule(lr){3-6}
+\multicolumn{2}{l}{Mesh for CPT \& SDT(L)}&$1\times 1$&$2\times 2$&$4\times 4$&$8\times 8$\\
+\multicolumn{2}{l}{Mesh for SDT(Q)}&&$1\times 1$&$2\times 2$&$4\times 4$\\\midrule
+CPT model&&$0.05635a$&$0.02817a$&$0.01409a$&$0.03125a$\\
+SDT model&linear&$0.25a$&$0.125a$&$0.0625a$&$0.03125a$\\
+&quadratic&---&$0.1057a$&$0.0528a$&$0.02642a$\\\bottomrule
+\end{tabular}
+\end{center}
+% Source PDF 665
+\origpage{659}%
+
+\bookfig{12.5.2}{Boundary and symmetry conditions in CPT and SDT for clamped rectangular plates.}
+
+The distance is measured from the center of the plate. The mesh SDT(L) refers to four-node linear elements and SDT(Q) refers to the nine-node quadratic elements used in the SDT model. Clearly, both finite element models exhibit good convergence characteristics. The difference between the CPT and SDT is attributed to the inclusion of transverse shear strains in SDT.
+
+\begin{table}[htbp]
+\centering\tabcap{12.5.2}{Comparison of the center deflection and normal stress of a clamped square plate under a uniformly distributed load as obtained using various finite element meshes.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{12pt}
+\begin{tabular}{cccc}
+\toprule
+&&\multicolumn{2}{c}{Displacement model}\\
+&Displacement&\multicolumn{2}{c}{(SDT; $a/h=10$)}\\
+\cmidrule(lr){3-4}
+Mesh&model (CPT)&Linear&Quadratic \\
+\midrule
+\multicolumn{4}{c}{\itshape Center deflection $\bar w$} \\
+$1 \times 1$ & 0.1943 & 0.0357 & --- \\
+$2 \times 2$ & 0.1265 & 0.1459 & 0.1757 \\
+$4 \times 4$ & 0.1266 & 0.1495 & 0.1586 \\
+Analytical & 0.1266&& \\
+\midrule\multicolumn{4}{c}{\itshape Center stress $\bar\sigma_{xx}$} \\
+$1 \times 1$ & 2.443 & 0.000 & --- \\
+$2\times2$ &1.415&1.142&1.321 \\
+$4\times4$ &1.381&1.333&1.345 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% Source PDF 666
+\origpage{660}%
+The next example deals with a simply supported orthotropic plate under a uniformly distributed transverse load.
+
+\examplehead{12.5.3}{}
+Here we consider an orthotropic square plate with the following material (graphite-epoxy) properties ($\nu_{21} = \nu_{12}E_2/E_1$; Mpsi = $10^6$ psi):
+\[E_1 = 31.8 \text{ Mpsi}, \quad E_2 = 1.02 \text{ Mpsi}, \quad \nu_{12} = 0.31, \; G_{12} = G_{23} = G_{13} = 0.96 \text{ Mpsi}\tag{12.5.7}\]
+The nondimensionalized center deflection $\bar{w}$ and normal stress $\bar{\sigma}_{xx}$ obtained using the conforming CPT(C) element and the SDT element are compared in Table~12.5.3.
+
+\begin{table}[H]
+\centering\tabcap{12.5.3}{Comparison of the center deflection [$\bar{w} = w \times 10^3(H/q_0a^4)$] and normal stress [$\bar{\sigma}_{xx} = \sigma_{xx} \times 10(h^2/q_0a^2)$] of a graphite-epoxy, simply supported square plate under a uniform transverse load (Example~12.5.3).}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{12pt}
+\begin{tabular}{cccc}
+\toprule
+&&\multicolumn{2}{c}{Displacement model}\\
+&Displacement&\multicolumn{2}{c}{(SDT; $a/h=10$)}\\
+\cmidrule(lr){3-4}
+Mesh&model (CPT)&Linear&Quadratic \\
+\midrule
+\multicolumn{4}{c}{\itshape Center deflection $\bar w$} \\
+$2 \times 2$ & 0.9220 & 1.2545 & 1.2715 \\
+$4 \times 4$ & 0.9224 & 1.2186 & 1.2147 \\
+$8 \times 8$ & 0.9224 & 1.2152 & 1.2147 \\
+Exact$^\dagger$&0.9225&\multicolumn{2}{c}{1.215} \\
+\midrule\multicolumn{4}{c}{\itshape Center stress $\bar\sigma_{xx}$} \\
+$2 \times 2$ & 7.678 & 6.277 & 7.192 \\
+$4 \times 4$ & 7.616 & 7.256 & 7.399 \\
+$8 \times 8$ & 7.600 & 7.449 & 7.478 \\
+Exact$^\dagger$&7.595&\multicolumn{2}{c}{7.512} \\
+\bottomrule
+\end{tabular}\par\smallskip\footnotesize $^\dagger$From Reddy (2002); $H=D_{12}+2D_{66}$.
+\end{table}
+
+The next example deals with natural vibration of the plate of Example~12.5.1.
+
+\examplehead{12.5.4}{}
+Consider the simply supported, isotropic, square plate of Example~12.5.1. We wish to determine the natural frequencies of the plate. Once again, a quadrant of the plate is used as the computational domain to obtain the first few symmetric natural frequencies. To obtain all the frequencies (i.e., symmetric as well as antisymmetric), we must use the full plate model. The geometric boundary conditions used are shown in Fig.~12.5.1.
+
+The natural frequencies of the simply supported plate, obtained using various meshes of CPT and SDT elements, are presented in Table~12.5.4. It is clear that CPT overpredicts the natural frequencies for the side-to-thickness ratio of $a/h = 10$ (i.e., thick plate) when compared to SDT. The difference is attributed to the inclusion of transverse shear strains, $\gamma_{xz}$ and $\gamma_{yz}$, in SDT. In other words, the normality assumption (or neglecting transverse shear strains) in CPT amounts to overestimating the stiffness of the plate.
+% Source PDF 667
+\origpage{661}%
+\begin{table}[H]
+\centering\tabcap{12.5.4}{The first three symmetric vibrational frequencies ($\bar{\omega} \times 10^{-2}$)\textsuperscript{1} of an isotropic, simply supported square plate obtained using CPT and SDT ($a/h = 10$).}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{13pt}
+\begin{tabular}{ccccc}
+\toprule
+Theory & Mesh & $\bar{\omega}_{11}$ & $\bar{\omega}_{13}$ & $\bar{\omega}_{33}$ \\
+\midrule
+\multirow{6}{*}{SDT} & $1 \times 1$ Q4 & 0.0746 & --- & --- \\
+& $2 \times 2$ Q4 & 0.0608 & 0.4473 & 0.4810 \\
+& $4 \times 4$ Q4 & 0.0579 & 0.2913 & 0.4654 \\
+& $1 \times 1$ Q9 & 0.0575 & 0.4030 & 0.5476 \\
+& $3 \times 2$ Q9 & 0.0570 & 0.2651 & 0.4342 \\
+& Exact & 0.0569 & 0.2552 & 0.4217 \\
+\midrule CPT(N) & $1 \times 1$ & 0.0535 & 0.3118 & 0.3565 \\
+CPT(C) & $1 \times 1$ & 0.0597 & 0.2912 & 0.3360 \\
+CPT(N) & $2 \times 2$ & 0.0567 & 0.2762 & 0.4406 \\
+CPT(C) & $2 \times 2$ & 0.0584 & 0.4842 & 0.4842 \\
+CPT(N) & $4 \times 4$ & 0.0579 & 0.2792 & 0.4665 \\
+CPT(C) & $4 \times 4$ & 0.0584 & 0.2821 & 0.4900 \\
+& Exact & 0.0584 & 0.2829 & 0.4943 \\
+\bottomrule
+\end{tabular}\par\smallskip\footnotesize \textsuperscript{1}$\bar{\omega} = \omega(\rho/E)^{1/2}a^2/h$.
+\end{table}
+
+The final example deals with the transient response of an isotropic plate subjected to a sudden uniform patch loading at the center of the plate (an idealization of impact load).
+
+\examplehead{12.5.5}{}
+Consider an isotropic ($\nu = 0.3$, $\rho = 1.0$), simply supported, rectangular plate ($a/b = \sqrt{2}$, $h/b = 0.2$) under a suddenly applied, uniformly distributed load on a square ($c/b = 0.4$) area at the center (see Fig.~12.5.3):
+
+\bookfig{12.5.3}{Domain, boundary conditions, and finite element mesh for the bending of a rectangular plate under a suddenly applied pulse loading at the central square area.}
+% Source PDF 668
+\origpage{662}%
+\clearpage\bookfig{12.5.4}{Comparison of the finite element solution with the analytical solution for a simply supported rectangular isotropic plate under a suddenly applied pulse loading at the central square area. (a) Deflection $\bar{w}$ versus time $t$. (b) Center bending moment $\bar{M}_{yy}$ versus time $t$.}
+% Source PDF 669
+\origpage{663}%
+\[a/b = \sqrt{2}, \quad \Delta t = 0.01\]
+\[q(x, y, t) = q_0(x, y)H(t) \quad \text{where} \quad q_0(x, y) = \begin{cases} 1 & \text{for } 0 < x, y \leq 0.2 \\ 0 & \text{for } x, y > 0.2 \end{cases}\tag{12.5.8}\]
+and $H(t)$ is the Heaviside unit step function. The geometry and boundary conditions are shown in Fig.~12.5.3. A nonuniform mesh of $4 \times 4$ nine-node shear deformation elements is used in a quadrant of the plate.
+
+The center deflection and bending moments of the present linear analysis are compared with the analytical thick- and thin-plate solutions of Reismann and Lee (1969) in Fig.~12.5.4. We note significant difference between the solutions of the two theories. The present finite element solutions for the center deflection and bending moment are in excellent agreement with the thick-plate solution of Reismann and Lee (1969). Since the bending moment in the finite element method is calculated at the Gauss points, it is not expected to match exactly with the analytical solution at the center of the plate.
+
+\section{Summary}
+
+Finite element models of the CPT and SDT have been developed in this chapter. $C^1$ continuity of the transverse deflection $w$ (i.e., the deflection and its derivatives are continuous between elements) is required in CPT, whereas $C^0$ continuity (i.e., only the variables are continuous between elements) of the generalized displacements $(w, \phi_x, \phi_y)$ is required in SDT. Triangular and rectangular elements with $C^1$ continuity have been discussed. Two four-node rectangular elements, one with $(w, \partial w/\partial x, \partial w/\partial y)$ and another with $(w, \partial w/\partial x, \partial w/\partial y, \partial^2 w/\partial x \partial y)$ as degrees of freedom, have been presented for CPT. The first one is a nonconforming element that does not satisfy continuity of the normal derivative along element sides, and the second is a conforming element. Linear and quadratic rectangular elements of SDT have been developed. They require selective evaluation of the stiffness coefficients. The bending stiffness coefficients are evaluated using full integration, and the transverse shear stiffness coefficients are evaluated using reduced integration to avoid the shear locking that occurs when these elements are used to model thin plates. Finite element equations of vibration, stability, and static and dynamic responses have been developed and numerical results are presented.
+
+\backsection{Problems}
+
+\problem{12.1} Investigate the displacement and slope compatibility of the nonconforming rectangular element CPT(N). \emph{Hint:} Use the edge connecting nodes 1 and 2 and check if the displacement $w$ and slopes $\partial w/\partial x$ and $\partial w/\partial y$ are continuous.
+
+\problem{12.2--12.10} For the plate bending problems (CPT and SDT) given in Figs.~P12.2--P12.10, give the specified primary and secondary degrees of freedom and their values for the meshes shown. The dashed lines in the figures indicate simply supported boundary conditions. You are required to give values of the loads for at least a couple of representative loads.
+% Source PDF 670
+\origpage{664}%
+\bookfig{P12.2}{}
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.3}\figcap{P12.3}{}
+\end{minipage}\hfill
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.4}\figcap{P12.4}{}
+\end{minipage}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.5}\figcap{P12.5}{}
+\end{minipage}\hfill
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.6}\figcap{P12.6}{}
+\end{minipage}
+\end{figure}
+% Source PDF 671
+\origpage{665}%
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.7}\figcap{P12.7}{}
+\end{minipage}\hfill
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.8}\figcap{P12.8}{}
+\end{minipage}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.9}\figcap{P12.9}{}
+\end{minipage}\hfill
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.10}\figcap{P12.10}{}
+\end{minipage}
+\end{figure}
+
+\backsection{References for Additional Reading}
+\begingroup\small\begin{enumerate}
+\item Averill, R. C. and Reddy, J. N., “On the Behavior of Plate Elements Based on the First-Order Shear Deformation Theory,” \emph{Engineering Computations}, \textbf{7}(1), 57--74, 1990.
+
+\item Bathe, K. J. and Dvorkin, E. N., “A Four-Node Plate Bending Element Based on Mindlin/Reissner Plate Theory and a Mixed Interpolation,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{21}, 367--383, 1985.
+
+\item Bazeley, G. P., Cheung, Y. K., Irons, B. M., and Zienkiewicz, O. C., “Triangular Elements in Plate Bending---Conforming and Non-Conforming Solutions,” \emph{Proceedings of the First Conference on Matrix Methods in}
+
+% Source PDF 672
+\origpage{666}%
+\emph{Structural Mechanics}, AFFDL-TR-66-80, Air Force Institute of Technology, Wright-Patterson Air Force Base, Ohio, 547--576, 1965.
+
+\item Belytschko, T., Tsay, C. S., and Liu, W. K., “Stabilization Matrix for the Bilinear Mindlin Plate Element,” \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{29}, 313--327, 1981.
+
+\item Bogner, F. K., Fox, R. L., and Schmidt, Jr. L. A., “The Generation of Inter-Element-Compatible Stiffness and Mass Matrices by the Use of Interpolation Formulas,” \emph{Proceedings of the First Conference on Matrix Methods in Structural Mechanics}, AFFDL-TR-66-80, Air Force Institute of Technology, Wright-Patterson Air Force Base, Ohio, 397--443, 1965.
+
+\item Clough, R. W. and Felippa, C. A., “A Refined Quadrilateral Element for Analysis of Plate Bending,” \emph{Proceedings of the Second Conference on Matrix Methods in Structural Mechanics}, Air Force Institute of Technology, Wright-Patterson Air Force Base, Ohio, 399--440, 1968.
+
+\item Clough, R. W. and Tocher, J. L., “Finite Element Stiffness Matrices for Analysis of Plate Bending,” \emph{Proceedings of the First Conference on Matrix Methods in Structural Mechanics}, AFFDL-TR-66-80, Air Force Institute of Technology, Wright-Patterson Air Force Base, Ohio, 515--545, 1965.
+
+\item Hughes, T. J. R., Taylor, R. L., and Kanoknukulchai, W., “A Simple and Efficient Finite Element for Plate Bending,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{11}, 1529--1543, 1977.
+
+\item Hughes, T. J. R., Cohen, M., and Haroun, M., “Reduced and Selective Integration Techniques in the Finite Element Analysis of Plates,” \emph{Nuclear Engineering and Design}, \textbf{46}, 203--222, 1978.
+
+\item Melosh, R. J., “Basis of Derivation of Matrices for the Direct Stiffness Method,” \emph{AIAA Journal}, \textbf{1}, 1631--1637, 1963.
+
+\item Reddy, J. N., “A Penalty Plate-Bending Element for the Analysis of Laminated Anisotropic Composite Plates,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{15}(8), 1187--1206, 1980.
+
+\item Reddy, J. N., “On the Solutions to Forced Motions of Rectangular Composite Plates,” \emph{Journal of Applied Mechanics}, \textbf{49}, 403--408, 1982.
+
+\item Reddy, J. N., \emph{Theory and Analysis of Elastic Plates}, Taylor and Francis, Philadelphia, PA, 1999.
+
+\item Reddy, J. N., \emph{Energy Principles and Variational Methods in Applied Mechanics}, 2nd ed., John Wiley, New York, 2002.
+
+\item Reddy, J. N., \emph{Mechanics of Laminates Composite Plates and Shells: Theory and Analysis}, CRC Press, 2nd ed., Boca Raton, FL, 2004a.
+
+\item Reddy, J. N., \emph{An Introduction to Nonlinear Finite Element Analysis}, Oxford University Press, Oxford, UK, 2004b.
+
+\item Reismann, H. and Lee, Y., “Forced Motions of Rectangular Plates,” in \emph{Developments in Theoretical and Applied Mechanics}, Vol. 4, Frederick, D. (ed.), Pergamon Press, New York, pp. 3--18, 1969.
+
+\item Tsay, C. S. and Reddy, J. N., “Bending, Stability, and Free Vibration of Thin Orthotropic Plates by Simplified Mixed Finite Elements,” \emph{Journal of Sound and Vibration}, \textbf{59}, 307--311, 1978.
+
+\item Zienkiewicz, O. C. and Cheung, Y. K., “The Finite Element Method for Analysis of Elastic Isotropic and Orthotropic Slabs,” \emph{Proceeding of the Institute of Civil Engineers}, London, \textbf{28}, 471--488, 1964.
+
+\item Zienkiewicz, O. C., Taylor, R. L., and Too, J. M., “Reduced Integration Technique in General Analysis of Plates and Shells,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{3}, 275--290, 1971.
+\end{enumerate}\endgroup

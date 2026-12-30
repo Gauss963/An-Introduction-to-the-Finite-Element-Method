@@ -1,0 +1,45 @@
+\begin{tikzpicture}[font=\small, every node/.append style={inner sep=2pt}]
+\coordinate (n1) at (2,0);\coordinate (n3) at (6.5,2.55);\coordinate (n5) at (3.4,4.06);
+\coordinate (m1) at (10.1,.4);\coordinate (m3) at (12.57,1.05);
+\coordinate (m5) at (13.26,4.06);\coordinate (m7) at (8.8,3.8);
+\draw[profile,fill=Light] (n1)--(n3)--(n5)--cycle (m1)--(m3)--(m5)--(m7)--cycle;
+\foreach \p/\q/\r/\t/\pos in {n1/n3/n2/.97/right,n3/n5/n4/.83/above,n5/n1/n6/.84/left,m1/m3/m2/.77/below,m3/m5/m4/.84/right,m5/m7/m6/.93/left,m7/m1/m8/.87/below}{
+\coordinate (\r) at ($(\p)!.5!(\q)$);
+\draw[Guide] (\p)--($(\p)!6mm!-90:(\q)$);
+\draw[load] ($(\p)!4mm!-90:(\q)$)--++($(\p)!\t cm!(\q)-(\p)$) node[\pos]{$s$};}
+\foreach \p/\q/\r/\t in {n1/n3/1/13,n3/n5/2/35,n5/n1/3/15}{
+\draw[FieldTeal,thick,-Stealth] ($(\p)!.53!(\q)$)--($(\p)!.68!(\q)$) coordinate (a\r);}
+\draw[Guide] (a1) to[bend left=23] (5.47,.98) node[below]{Side 1 ($h_{13}$)}
+(a2) to[bend left=23] (5.02,4.12) node[right]{Side 2 ($h_{35}$)}
+(a3) to[bend right=25] (2.05,2.24) node[left]{Side 3 ($h_{15}$)};
+\foreach \i/\p/\q in {1/below left/below left,2/below/below,3/right/below,4/above/right,5/above/above right,6/left/above}{
+\foreach \a/\b in {n/\p,m/\q}\node[joint,inner sep=1.55pt,label={[label distance=0pt]\b:\i}] at (\a\i){};}
+\node[joint,inner sep=1.55pt,label=above left:7] at (m7){};
+\node[joint,inner sep=1.55pt,label=below left:8] at (m8){};
+\foreach \i/\x/\y in {1/11.1/1.14,2/12/2.17,3/10.65/3.51,4/10.38/2.36}\node at (\x,\y){Side \i};
+\foreach \k in {0,1}{
+\begin{scope}[shift={({.35+7.7*\k},-6.43)}]
+\coordinate (u) at (1.1,1);\coordinate (v) at (4.74,2.82);
+\coordinate (w) at (2,4.81);\coordinate (z) at (.43,3.63);
+\coordinate (b) at (3.214,1.697);
+\draw[FieldTeal,thick,dashed,fill=Light] (u)--(z)--(w)--(v)
+ \ifnum\k=1 --(b)\fi --cycle;
+\draw[profile] (.1,1.15) to[bend right=7] (u) .. controls (2.62,1.27) and (4.16,1.96) .. (v) --(5.06,3.47);
+\foreach \i in {0,...,7}{
+\pgfmathsetmacro{\t}{\i/7}
+\pgfmathsetmacro{\s}{1-\t}
+\coordinate (D\i) at ({1.1*\s^3+7.86*\t*\s^2+12.48*\s*\t^2+4.74*\t^3},{\s^3+3.81*\t*\s^2+5.88*\s*\t^2+2.82*\t^3});
+\draw[load] (D\i)--++({.89*sin(7*\i)},{-.89*cos(7*\i)}) coordinate (E\i);}
+\draw[ForceRed] plot[smooth] coordinates {(E0)(E1)(E2)(E3)(E4)(E5)(E6)(E7)};
+\foreach \p in {u,v,w,z}\node[joint,inner sep=1.55pt] at (\p){};
+\ifnum\k=1
+\foreach \p/\q in {u/z,z/w,w/v}\node[joint,inner sep=1.55pt] at ($(\p)!.5!(\q)$){};
+\node[joint,inner sep=1.55pt] at (b){};
+\coordinate (t) at ($(b)!.46!(v)$);
+\else \coordinate (t) at ($(u)!.74!(v)$);\fi
+\node[below left] at (u){1};
+\draw[Guide] (t)--(4.54,4.37) node[above,align=left]{Boundary of the\\discretized domain}
+ (4.895,3.14)--(5.79,3.71) node[below right,align=left,xshift=-2mm,yshift=2mm]{Boundary of\\the problem\\domain}
+ (E3)--(3.54,.04) node[right,align=left]{Boundary\\flux, $q_n(s)$};
+\end{scope}}
+\end{tikzpicture}

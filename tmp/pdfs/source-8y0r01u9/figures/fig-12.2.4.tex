@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small]
+\foreach \i/\p in {0/a,1/b}{
+\begin{scope}[shift={({4.45*\i},{-3.99*\i})}]
+\node at (-1.36,1.75){(\p)};
+\draw[profile,fill=Light] (0,0)--(4.26,0)--(5.46,1.84)--(1.2,1.84)--cycle;
+\foreach \j/\x/\y/\side in {1/0/0/below,2/4.26/0/below,3/5.46/1.84/above,4/1.2/1.84/above}{
+ \node[dot] at (\x,\y){};\node[\side] at (\x,\y){\j};}
+\draw[axis] (2.73,.92)--(6.14,.92)node[right]{$x,\;\xi=\dfrac xa$};
+\draw[axis] (2.73,.92)--(4.06,3.0)node[above right]{$y,\;\eta=\dfrac yb$};
+\draw[axis] (2.73,.92)--(2.73,2.66)node[above]{$z$};
+\draw[measure] (-.4,-.64)--node[fill=white,inner sep=1pt]{$2a$}(3.86,-.64);
+\draw[measure] (-.72,0)--node[fill=white,inner sep=1pt]{$2b$}(.48,1.84);
+\draw[axis] (-.82,-1.45)node[right]{$w,\;\dfrac{\partial w}{\partial x},\;\dfrac{\partial w}{\partial y}\ifnum\i=1,\;\dfrac{\partial^2 w}{\partial x\partial y}\fi$} to[bend left=35] (-.08,-.04);
+\end{scope}}
+\end{tikzpicture}

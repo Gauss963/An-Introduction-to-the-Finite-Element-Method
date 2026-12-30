@@ -1,0 +1,34 @@
+\begin{tikzpicture}[font=\scriptsize]
+\foreach \x/\l in {0/6,9/5}{
+ \begin{scope}[xshift=\x cm]
+ \draw[profile,fill=Light] (0,-.14) rectangle (\l,.14);
+ \draw[ForceRed] (.4*\l,.14)--(\l,1.37);
+ \foreach \j in {1,...,8}\draw[load,-{Stealth[length=1.2mm]}] ({(.4+.075*\j)*\l},.14+1.23*\j/8)--({(.4+.075*\j)*\l},.14);
+ \end{scope}}
+\path[support] (-.27,-.7) rectangle (0,.82);
+\draw[thick] (0,-.7)--(0,.82);
+\node at (1.46,1.22){$EI=10^6$ lb-ft$^2$};
+\draw[Guide] (6,.89)--(6.54,1.43)node[above]{$q_0=100$ lb/ft};
+\draw[axis] (6.43,.57)--(6.43,.14);\draw[axis] (6.43,-.57)--(6.43,-.14);
+\draw[Guide] (6.43,.55)--(6.43,.55)--(6.89,.81)node[right]{$H$};
+\draw[axis] (0,-.48)--(1.19,-.48)node[right]{$x$};
+\draw[axis] (0,-.7)--(0,-1.78)node[right]{$z,w$};
+\draw[axis] (2.4,-.48)--(3.44,-.48)node[right]{$\bar{x}$};
+\draw[Guide] (2.4,-.28)--(2.4,-1.43);
+\draw[measure] (0,-1.21)--node[fill=white]{4 ft}(2.4,-1.21);
+\draw[measure] (2.4,-1.21)--node[fill=white]{6 ft}(5.77,-1.21);
+\draw[FieldTeal,thick] (6,-.14)--(6,-.39)--(5.85,-.49)--(6.15,-.66)--(5.85,-.83)--(6.15,-1)--(5.85,-1.17)--(6,-1.27)--(6,-1.48);
+\node[right] at (6.16,-.91){$k=\mu EI$};
+\path[support] (5.49,-1.48) rectangle (6.51,-1.72);
+\draw[thick] (5.49,-1.48)--(6.51,-1.48);
+\foreach \x/\k/\q in {9/1/Q_1^1,11/2/Q_3^1+Q_1^2=0,14/3/Q_3^2=-kU_5}{
+ \draw[load] (\x,-.14)--(\x,-1.4)node[below]{$\q$};
+ \draw[load] (\x+.47,-.42) arc[start angle=0,end angle=180,x radius=.47,y radius=.83];
+ \node[joint] at (\x,0){};
+ \node[below right] at (\x+.02,-.16){\k};}
+\node at (8.45,-.75){$Q_2^1$};
+\draw[Guide] (10.57,-.24)--(10.14,.83)node[above]{$Q_4^1+Q_2^2=0$};
+\draw[Guide] (13.53,-.4)--(13.43,-.99)node[left]{$Q_4^2=0$};
+\node[member] at (10,-.65){1};
+\node[member] at (11.98,-.55){2};
+\end{tikzpicture}

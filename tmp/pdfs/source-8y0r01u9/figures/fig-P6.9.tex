@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[truss] (0,0)--(2.8,2.8)--(4.2,0);
+\pic at (0,0){pinned};
+\pic at (4.2,0){pinned};
+\node[joint,label=left:1] at (0,0){};
+\node[joint,label=above:2] at (2.8,2.8){};
+\node[joint,label=right:3] at (4.2,0){};
+\node[member] at (1.01,1.74){1};
+\node[member] at (3.78,2.12){2};
+\draw[Guide] (.13,0)--(1.66,0) (2.8,2.66)--(2.8,.08) (4.2,.58)--(4.2,1.32);
+\draw[axis] (1.12,0) arc(0:45:1.12);
+\node at (1.5,.56){$45^\circ$};
+\draw[Guide] (3.12,2.16)--node[left,inner sep=1.2pt]{2}(3.12,1.4)--node[below,inner sep=.8pt]{3}(3.5,1.4);
+\draw[measure] (2.8,.72)--node[below left,inner sep=1.8pt,pos=.66]{5 ft.}(4.2,.72);
+\draw[Guide] (0,-.53)--(0,-1.14) (4.2,-.53)--(4.2,-1.14);
+\draw[measure] (0,-.88)--node[below]{15 ft.}(4.2,-.88);
+\node[right,align=left] at (4.46,1.47){$E=30$ msi\\$A_1=3$ in.$^2$\\$A_2=4$ in.$^2$};
+\end{tikzpicture}

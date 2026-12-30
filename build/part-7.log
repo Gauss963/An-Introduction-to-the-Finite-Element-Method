@@ -1080,11 +1080,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 ] (figures/fig-P7.16) (figures/fig-P7.17) [58] [59] (figures/fig-P7.31) [60] (f
 igures/fig-P7.53) (figures/fig-P7.54) [61] [62]) [63] (part-7.aux)
-
-LaTeX Font Warning: Size substitutions with differences
-(Font)              up to 2.02502pt have occurred.
-
 Package rerunfilecheck Info: File `part-7.out' has not changed.
-(rerunfilecheck)             Checksum: 7E03E2A6BF406D33D7078CA0E9648E03;3831.
+(rerunfilecheck)             Checksum: 5F9C498F03BE04515EC6C243D023AB65;3825.
  )
-Output written on part-7.xdv (63 pages, 1589420 bytes).
+Output written on part-7.xdv (63 pages, 1589276 bytes).

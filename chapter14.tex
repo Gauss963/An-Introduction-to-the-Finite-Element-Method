@@ -20,6 +20,7 @@ The finite element models presented in Chapters 3 through 12 were based on \emph
 
 While specific sets of equations are chosen to illustrate the basic ideas behind the two formulations, the ideas are applicable to other field equations and to two- and three-dimensional problems.
 
+\Needspace{6\baselineskip}
 \subsection{Weighted Residual Finite Element Models}
 
 In a weak formulation, integration by parts is used to introduce the secondary variables (i.e., natural boundary conditions) into the integral form. On the other hand, weighted residual methods are based on a weighted integral statement of a given differential equation and no integration by parts is employed. They are the natural and only choice for first-order equations, which do not admit a weak formulation. For second- and higher-order equations, we have a choice between the weak formulation and the weighted residual formulation to construct finite element models that will be different from each other. We begin with the description of weighted residual finite element models of a first-order differential equation in one dimension.
@@ -374,8 +375,7 @@ over the element $\Omega_e$ (see Fig.~14.3.1). Substituting $w = \psi_i^e$ and (
 % Source PDF 733
 \origpage{727}%
 where
-\[K_{ij}^e = \int_{\Omega_e} \left( k_x \frac{\partial \psi_i^e}{\partial x} \frac{\partial \psi_j^e}{\partial x} + k_y \frac{\partial \psi_i^e}{\partial y} \frac{\partial \psi_j^e}{\partial y} + k_z \frac{\partial \psi_i^e}{\partial z} \frac{\partial \psi_j^e}{\partial z} \right) \dd \mathbf{x} + \oint_{\Gamma^e} \beta \psi_i^e \psi_j^e \dd s\tag{14.3.5b}\]
-\[f_i^e = \int_{\Omega_e} g \psi_i^e \dd \mathbf{x}, \quad Q_i^e = \oint_{\Gamma^e} (q_n + \beta T_\infty) \psi_i^e \dd s\]
+\[\begin{gathered} K_{ij}^e = \int_{\Omega_e} \left( k_x \frac{\partial \psi_i^e}{\partial x} \frac{\partial \psi_j^e}{\partial x} + k_y \frac{\partial \psi_i^e}{\partial y} \frac{\partial \psi_j^e}{\partial y} + k_z \frac{\partial \psi_i^e}{\partial z} \frac{\partial \psi_j^e}{\partial z} \right) \dd \mathbf{x} + \oint_{\Gamma^e} \beta \psi_i^e \psi_j^e \dd s\\f_i^e = \int_{\Omega_e} g \psi_i^e \dd \mathbf{x}, \quad Q_i^e = \oint_{\Gamma^e} (q_n + \beta T_\infty) \psi_i^e \dd s\end{gathered}\tag{14.3.5b}\]
 Note that the boundary $\Gamma_e$ of a three-dimensional element is a collection of two-dimensional elements. The numerical integration of volume and surface integrals is carried out in the same way as described in Chapter~9.
 
 \subsection{Flows of Viscous Incompressible Fluids}
@@ -395,8 +395,7 @@ where the bilinear forms $B_v(\mathbf{w}, \mathbf{v})$ and $\bar{B}_p(\mathbf{w}
 We assume finite element approximation of the form
 \[\mathbf{v} = \begin{Bmatrix} v_x \\ v_y \\ v_z \end{Bmatrix} = \Psi \Delta, \quad \mathbf{w} = \begin{Bmatrix} w_1 \\ w_2 \\ w_3 \end{Bmatrix} = \Psi \delta \Delta\tag{14.3.12}\]
 where
-\[\Psi = \begin{bmatrix} \psi_1 & 0 & 0 & \psi_2 & 0 & 0 & \dots & \psi_n & 0 & 0 \\ 0 & \psi_1 & 0 & 0 & \psi_2 & 0 & 0 & \dots & \psi_n & 0 \\ 0 & 0 & \psi_1 & 0 & 0 & \psi_2 & 0 & 0 & \dots & \psi_n \end{bmatrix} \quad (3 \times 3n)\tag{14.3.13}\]
-\[\Delta = \{ v_x^1 \quad v_y^1 \quad v_z^1 \quad v_x^2 \quad v_y^2 \quad v_z^2 \quad \dots \quad v_x^n \quad v_y^n \quad v_z^n \}^T (3n \times 1)\]
+\[\begin{gathered} \Psi = \begin{bmatrix} \psi_1 & 0 & 0 & \psi_2 & 0 & 0 & \dots & \psi_n & 0 & 0 \\ 0 & \psi_1 & 0 & 0 & \psi_2 & 0 & 0 & \dots & \psi_n & 0 \\ 0 & 0 & \psi_1 & 0 & 0 & \psi_2 & 0 & 0 & \dots & \psi_n \end{bmatrix} \quad (3 \times 3n)\\\Delta = \{ v_x^1 \quad v_y^1 \quad v_z^1 \quad v_x^2 \quad v_y^2 \quad v_z^2 \quad \dots \quad v_x^n \quad v_y^n \quad v_z^n \}^T (3n \times 1)\end{gathered}\tag{14.3.13}\]
 Substituting (14.3.12) into the variational statement (14.3.8), we obtain the following finite element equation:
 \[(\mathbf{K}_v + \mathbf{K}_p) \Delta = \mathbf{F}\tag{14.3.14}\]
 where $\mathbf{K}_v$ is the contribution of the viscous terms (i.e., terms containing the viscosity $\mu$), $\mathbf{K}_p$ is the contribution of the penalty terms (i.e., terms containing the penalty parameter $\gamma$), and $\mathbf{K}_v$ and $\mathbf{K}_p$ are of the order $3n \times 3n$; and $\mathbf{F}$ is the contribution of the body forces ($f_x$, $f_y$, $f_z$) as well as the boundary stresses ($t_x$, $t_y$, $t_z$), and $\mathbf{F}$ is of the order $3n \times 1$
@@ -420,3 +419,559 @@ where $f_x$, $f_y$, and $f_z$ denote the components of the body force vector (me
 \[\bm{\sigma} = \begin{Bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \sigma_{xy} \\ \sigma_{xz} \\ \sigma_{yz} \end{Bmatrix}, \quad \mathbf{f} = \begin{Bmatrix} f_x \\ f_y \\ f_z \end{Bmatrix}, \quad \mathbf{u} = \begin{Bmatrix} u_x \\ u_y \\ u_z \end{Bmatrix}\tag{14.3.17c}\]
 \topic{\emph{Stress-Strain (or Constitutive) Relations}}
 \[\begin{Bmatrix} \sigma_{xx} \\ \sigma_{yy} \\ \sigma_{zz} \\ \sigma_{xz} \\ \sigma_{yz} \\ \sigma_{xy} \end{Bmatrix} = \begin{bmatrix} c_{11} & c_{12} & c_{13} & 0 & 0 & 0 \\ c_{12} & c_{22} & c_{23} & 0 & 0 & 0 \\ c_{13} & c_{23} & c_{33} & 0 & 0 & 0 \\ 0 & 0 & 0 & c_{44} & 0 & 0 \\ 0 & 0 & 0 & 0 & c_{55} & 0 \\ 0 & 0 & 0 & 0 & 0 & c_{66} \end{bmatrix}\begin{Bmatrix} \varepsilon_{xx} \\ \varepsilon_{yy} \\ \varepsilon_{zz} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{yz} \\ 2\varepsilon_{xy} \end{Bmatrix} \quad \text{or } \bm{\sigma} = \mathbf{C}\bm{\varepsilon}\tag{14.3.18}\]
+% Source PDF 736
+\origpage{730}%
+where $c_{ij}$ ($c_{ji} = c_{ij}$) are the elasticity (material) constants for an orthotropic medium with the material principal directions $(x_1, x_2, x_3)$ coinciding with the coordinate axes $(x, y, z)$ used to describe the problem. The $c_{ij}$ can be expressed in terms of the engineering constants ($E_1, E_2, E_3, \nu_{12}, \nu_{13}, \nu_{23}, G_{12}, G_{13}, G_{23}$) for an orthotropic material by Eqs. (2.3.48b).
+
+\topic{\emph{Boundary Conditions}}
+\[\text{Natural}\quad \left. \begin{aligned} t_x &\equiv \sigma_{xx}n_x + \sigma_{xy}n_y + \sigma_{xz}n_z = \hat{t}_x \\ t_y &\equiv \sigma_{xy}n_x + \sigma_{yy}n_y + \sigma_{yz}n_z = \hat{t}_y \\ t_z &\equiv \sigma_{xz}n_x + \sigma_{yz}n_y + \sigma_{zz}n_z = \hat{t}_z \end{aligned} \right\} \text{ on } \Gamma_\sigma\tag{14.3.19}\]
+\[\text{Essential } \mathbf{u} = \hat{\mathbf{u}} \text{ on } \Gamma_u\tag{14.3.20}\]
+The principle of virtual displacements for the three-dimensional elasticity problem can be expressed in vector form as in (11.3.4)
+\[0 = \int_{\Omega_e} [(\mathbf{D}\delta\mathbf{u})^T \mathbf{C} (\mathbf{D}\mathbf{u}) + \rho\mathbf{u}^T \ddot{\mathbf{u}}] \dd \mathbf{x} - \int_{\Omega_e} (\delta\mathbf{u})^T \mathbf{f} \dd \mathbf{x} - \oint_{\Gamma_e} (\delta\mathbf{u})^T \mathbf{t} \dd s\tag{14.3.21}\]
+The finite element approximation is assumed to be in the form
+\[\mathbf{u} = \begin{Bmatrix} u_x \\ u_y \\ u_z \end{Bmatrix} = \Psi \Delta, \quad \mathbf{w} = \delta\mathbf{u} = \begin{Bmatrix} w_1 = \delta u_x \\ w_2 = \delta u_y \\ w_3 = \delta u_z \end{Bmatrix} = \Psi \delta \Delta\tag{14.3.22}\]
+where
+\[\begin{gathered} \Psi = \begin{bmatrix} \psi_1 & 0 & 0 & \psi_2 & 0 & 0 & \dots & \psi_n & 0 & 0 \\ 0 & \psi_1 & 0 & 0 & \psi_2 & 0 & 0 & \dots & \psi_n & 0 \\ 0 & 0 & \psi_1 & 0 & 0 & \psi_2 & 0 & 0 & \dots & \psi_n \end{bmatrix}\\\Delta = \{ v_x^1 \quad v_y^1 \quad v_z^1 \quad v_x^2 \quad v_y^2 \quad v_z^2 \quad \dots \quad v_x^n \quad v_y^n \quad v_z^n \}^T\end{gathered}\tag{14.3.23}\]
+Substituting Eq. (14.3.22) into the statement of the principle of virtual work (14.3.21), we arrive at the finite element model of a three-dimensional elastic body
+\[\mathbf{M}^e \ddot{\Delta}^e + \mathbf{K}^e \Delta^e = \mathbf{F}^e + \mathbf{Q}^e\tag{14.3.24}\]
+where
+\[\begin{gathered} \mathbf{K}^e = \int_{\Omega_e} \mathbf{B}^T \mathbf{C} \mathbf{B} \dd \mathbf{x}, \quad \mathbf{M}^e = \int_{\Omega_e} \rho \Psi^T \Psi^e \dd \mathbf{x}\\\mathbf{F}^e = \int_{\Omega_e} \Psi^T \mathbf{f} \dd \mathbf{x}, \quad \mathbf{Q}^e = \oint_{\Gamma_e} \Psi^T \mathbf{t} \dd s\end{gathered}\tag{14.3.25}\]
+The element mass matrix $\mathbf{M}^e$ and stiffness matrix $\mathbf{K}^e$ are of order $3n \times 3n$ and the element load vector $\mathbf{F}^e$ and the vector of internal forces $\mathbf{Q}^e$ is of order $3n \times 1$, where $n$ is the number of nodes in a finite element.
+
+Computer implementation of three classes of problems described in this section is straightforward, and we can modify the computer program \textbf{FEM2D} to implement the finite
+% Source PDF 737
+\origpage{731}%
+element models in (14.3.5a), (14.3.14), and (14.3.24). The main change is in the subroutine \textbf{SHAPE3D} in which the interpolation functions and their global derivatives are evaluated. In the next section, interpolation functions for a number of commonly used three-dimensional finite elements are presented. We note that in going from two dimensions to three dimensions, we increase the number of geometries (i.e., shapes) that can be used to define finite element interpolation functions.
+
+\subsection{Three-Dimensional Finite Elements}
+
+The element matrices in (14.3.5b), (14.3.15), and (14.3.25) require the use of $C^0$ (i.e., the Lagrange) family of interpolation functions. The interpolation functions can be derived as described in Chapters 8 and 9 for two-dimensional elements, and they have the same interpolation properties as those of two-dimensional elements
+\[\sum_{i=1}^n \psi_i^e(x, y, z) = 1, \quad \psi_i^e(x_j, y_j, z_j) = \delta_{ij}\tag{14.3.26}\]
+For example, consider the linear elements shown in the first column of Fig.~14.3.2. The polynomials used to develop the interpolation functions for these elements are of the form
+{\small \[\begin{aligned} u(x, y, z) &= a_0 + a_1x + a_2y + a_3z && \text{(four-node tetrahedral element)} \\ u(x, y, z) &= a_0 + a_1x + a_2y + a_3z + a_4xz + a_5yz && \text{(six-node prism element)} \\ u(x, y, z) &= a_0 + a_1x + a_2y + a_3z + a_4yz + a_5xz && \text{(eight-node brick or} \\ &\quad + a_6xy + a_7xyz && \text{hexahedral element)} \end{aligned}\tag{14.3.27}\]}
+In evaluating the element matrices numerically, the geometry of the elements can be described by the transformation equations
+\[x = \sum_{i=1}^m x_i \hat{\psi}_i(\xi, \eta, \zeta), \quad y = \sum_{i=1}^m y_i \hat{\psi}_i(\xi, \eta, \zeta), \quad z = \sum_{i=1}^m z_i \hat{\psi}_i(\xi, \eta, \zeta)\tag{14.3.28}\]
+Under these transformations, the master tetrahedral and prism elements transform to the arbitrary tetrahedral, prism, and hexahedral elements shown in Fig.~14.3.2. The definition of the Jacobian matrix and the numerical quadrature rules described in Chapter~9 can easily be extended to the three-dimensional case. For example, Eqs. (9.3.8) and (9.3.9) take the form
+{\renewcommand{\arraystretch}{1.55}\[[J] = \begin{bmatrix} \frac{\partial x}{\partial \xi} & \frac{\partial y}{\partial \xi} & \frac{\partial z}{\partial \xi} \\ \frac{\partial x}{\partial \eta} & \frac{\partial y}{\partial \eta} & \frac{\partial z}{\partial \eta} \\ \frac{\partial x}{\partial \zeta} & \frac{\partial y}{\partial \zeta} & \frac{\partial z}{\partial \zeta} \end{bmatrix} = \begin{bmatrix} \frac{\partial \hat{\psi}_1}{\partial \xi} & \frac{\partial \hat{\psi}_2}{\partial \xi} & \dots & \frac{\partial \hat{\psi}_m}{\partial \xi} \\ \frac{\partial \hat{\psi}_1}{\partial \eta} & \frac{\partial \hat{\psi}_2}{\partial \eta} & \dots & \frac{\partial \hat{\psi}_m}{\partial \eta} \\ \frac{\partial \hat{\psi}_1}{\partial \zeta} & \frac{\partial \hat{\psi}_2}{\partial \zeta} & \dots & \frac{\partial \hat{\psi}_m}{\partial \zeta} \end{bmatrix} \begin{bmatrix} x_1 & y_1 & z_1 \\ x_2 & y_2 & z_2 \\ \vdots & \vdots & \vdots \\ x_m & y_m & z_m \end{bmatrix}\tag{14.3.29}\]}
+% Source PDF 738
+\origpage{732}%
+\begin{figure}[H]\centering\input{figures/fig-14.3.2}\figcap{14.3.2}{Linear and quadratic tetrahedral, prism, and brick elements (whose surfaces are two-dimensional triangular or quadrilateral elements).}\end{figure}
+{\renewcommand{\arraystretch}{2.2}\[\left\{ \begin{array}{c} \dfrac{\partial \psi_i^e}{\partial x} \\ \dfrac{\partial \psi_i^e}{\partial y} \\ \dfrac{\partial \psi_i^e}{\partial z} \end{array} \right\} = [J]^{-1} \left\{ \begin{array}{c} \dfrac{\partial \psi_i^e}{\partial \xi} \\ \dfrac{\partial \psi_i^e}{\partial \eta} \\ \dfrac{\partial \psi_i^e}{\partial \zeta} \end{array} \right\}\tag{14.3.30}\]}
+% Source PDF 739
+\origpage{733}%
+Interpolation functions for some standard elements are recorded in Eqs. (14.3.31)--(14.3.35) [see Reddy and Gartling (2001)].
+
+\topic{\emph{Linear and Quadratic Hexhedral (Brick) Elements}}
+{\renewcommand{\arraystretch}{1.34}\[\{\Psi^e\} = \frac{1}{8} \left\{ \begin{array}{c} (1 - \xi)(1 - \eta)(1 - \zeta) \\ (1 + \xi)(1 - \eta)(1 - \zeta) \\ (1 + \xi)(1 + \eta)(1 - \zeta) \\ (1 - \xi)(1 + \eta)(1 - \zeta) \\ (1 - \xi)(1 - \eta)(1 + \zeta) \\ (1 + \xi)(1 - \eta)(1 + \zeta) \\ (1 + \xi)(1 + \eta)(1 + \zeta) \\ (1 - \xi)(1 + \eta)(1 + \zeta) \end{array} \right\}\tag{14.3.31}\]}
+{\renewcommand{\arraystretch}{1.34}\[\{\Psi^e\} = \frac{1}{8} \left\{ \begin{array}{c} (1 - \xi)(1 - \eta)(1 - \zeta)(-\xi - \eta - \zeta - 2) \\ (1 + \xi)(1 - \eta)(1 - \zeta)(\xi - \eta - \zeta - 2) \\ (1 + \xi)(1 + \eta)(1 - \zeta)(\xi + \eta - \zeta - 2) \\ (1 - \xi)(1 + \eta)(1 - \zeta)(-\xi + \eta - \zeta - 2) \\ (1 - \xi)(1 - \eta)(1 + \zeta)(-\xi - \eta + \zeta - 2) \\ (1 + \xi)(1 - \eta)(1 + \zeta)(\xi - \eta + \zeta - 2) \\ (1 + \xi)(1 + \eta)(1 + \zeta)(\xi + \eta + \zeta - 2) \\ (1 - \xi)(1 + \eta)(1 + \zeta)(-\xi + \eta + \zeta - 2) \\ 2(1 - \xi^2)(1 - \eta)(1 - \zeta) \\ 2(1 + \xi)(1 - \eta^2)(1 - \zeta) \\ 2(1 - \xi^2)(1 + \eta)(1 - \zeta) \\ 2(1 - \xi)(1 - \eta^2)(1 - \zeta) \\ 2(1 - \xi)(1 - \eta)(1 - \zeta^2) \\ 2(1 + \xi)(1 - \eta)(1 - \zeta^2) \\ 2(1 + \xi)(1 + \eta)(1 - \zeta^2) \\ 2(1 - \xi)(1 + \eta)(1 - \zeta^2) \\ 2(1 - \xi^2)(1 - \eta)(1 + \zeta) \\ 2(1 + \xi)(1 - \eta^2)(1 + \zeta) \\ 2(1 - \xi^2)(1 + \eta)(1 + \zeta) \\ 2(1 - \xi)(1 - \eta^2)(1 + \zeta) \end{array} \right\}\tag{14.3.32}\]}
+% Source PDF 740
+\origpage{734}%
+\topic{\emph{Linear and Quadratic Prism Elements}}
+{\renewcommand{\arraystretch}{1.34}\[\{\Psi^e\} = \frac{1}{2} \left\{ \begin{array}{c} L_1(1 - \zeta) \\ L_2(1 - \zeta) \\ L_3(1 - \zeta) \\ L_1(1 + \zeta) \\ L_2(1 + \zeta) \\ L_3(1 + \zeta) \end{array} \right\}\tag{14.3.33}\]}
+{\renewcommand{\arraystretch}{1.34}\[\{\Psi^e\} = \frac{1}{2} \left\{ \begin{array}{c} L_1[(2L_1 - 1)(1 - \zeta) - (1 - \zeta^2)] \\ L_2[(2L_2 - 1)(1 - \zeta) - (1 - \zeta^2)] \\ L_3[(2L_3 - 1)(1 - \zeta) - (1 - \zeta^2)] \\ L_1[(2L_1 - 1)(1 + \zeta) - (1 - \zeta^2)] \\ L_2[(2L_2 - 1)(1 + \zeta) - (1 - \zeta^2)] \\ L_3[(2L_3 - 1)(1 + \zeta) - (1 - \zeta^2)] \\ 4L_1L_2(1 - \zeta) \\ 4L_2L_3(1 - \zeta) \\ 4L_3L_1(1 - \zeta) \\ 2L_1(1 - \zeta^2) \\ 2L_2(1 - \zeta^2) \\ 2L_3(1 - \zeta^2) \\ 4L_1L_2(1 + \zeta) \\ 4L_2L_3(1 + \zeta) \\ 4L_3L_1(1 + \zeta) \end{array} \right\}\tag{14.3.34}\]}
+\topic{\emph{Linear and Quadratic Tetrahedral Elements}}
+{\renewcommand{\arraystretch}{1.34}\[\{\Psi^e\} = \left\{ \begin{array}{c} L_1 \\ L_2 \\ L_3 \\ L_4 \end{array} \right\}, \quad \{\Psi^e\} = \left\{ \begin{array}{c} L_1(2L_1 - 1) \\ L_2(2L_2 - 1) \\ L_3(2L_3 - 1) \\ L_4(2L_4 - 1) \\ 4L_1L_2 \\ 4L_2L_3 \\ 4L_3L_1 \\ 4L_1L_4 \\ 4L_2L_4 \\ 4L_3L_4 \end{array} \right\}\tag{14.3.35}\]}
+The volume coordinates, $L_i$, are used to describe the interpolation functions for linear and quadratic elements, where $L_1 + L_2 + L_3 + L_4 = 1$.
+% Source PDF 741
+\origpage{735}%
+\subsection{A Numerical Example}
+
+Here, we consider an example of heat conduction in a three-dimensional solid. The problem is analyzed using program \textbf{FEM3D}, which is an extension of \textbf{FEM2D}. The program \textbf{FEM3D} is not discussed here.
+
+\examplehead{14.3.1}{}
+Consider an isotropic slab of dimensions $1 \times 1 \times 10$ m. The left face is maintained at a temperature of $100^\circ\text{C}$ while the bottom, top and the right faces are maintained at $0^\circ\text{C}$, as shown in Fig.~14.3.3(a). The front and back faces are assumed to be insulated. There is no internal heat generation. Since only temperature boundary conditions are involved, the solution will be independent of the conductivity of the medium. Using the symmetry, a quadrant of the domain is modeled using a $4 \times 2 \times 2$ mesh of eight-node brick elements [see Fig.~14.3.3(b)].
+
+\bookfig{14.3.3}{Heat conduction in an isotropic slab. (a) Geometry and boundary conditions. (b) Computational domain. (c) Predicted temperature field.}
+% Source PDF 742
+\origpage{736}%
+The resulting temperature field is depicted in Fig.~14.3.3(c). As we might expect, the three-dimensional solution is the same as the two-dimensional (in the $xy$ plane) solution because the two-dimensional problem is equivalent to assuming that the slab is infinitely long in the $z$ direction. Thus, all planes parallel to the plane $z = 0$ have the same temperature distribution. The three-dimensional solution would have been different from the two-dimensional one if we had specified, for example, the temperature on the front and back faces (AEFB and DHGC).
+
+\Needspace{6\baselineskip}
+\section{Nonlinear Problems}
+
+\subsection{General Comments}
+
+Many engineering problems are described by nonlinear differential equations. Under certain simplifying assumptions, these problems can be described by linear differential equations. While a small percentage (about 10 percent) of practical engineering problems require nonlinear analysis, it is not a trivial task to determine when to use nonlinear analysis. It requires a good understanding of the system being analyzed and the allowed design tolerances in manufacturing the system.
+
+In this section, we give some taste of nonlinear finite element formulations by considering the one-dimensional problem of beam bending and two-dimensional flows of viscous incompressible fluids. The finite element formulation of nonlinear problems precedes in much the same way as for linear problems. The main difference lies in the solution of the finite element algebraic equations. For more complete details and applications to nonlinear problems in heat transfer, fluid dynamics, and solid and structural mechanics (e.g., beams, plates, and shells), the reader is advised to consult the companion nonlinear finite element analysis book by the author (2004).
+
+\subsection{Bending of Euler--Bernoulli Beams}
+
+The equations governing the large-deflection bending of elastic beams are [see Reddy (2004)]
+\[-\frac{\dd}{\dd x} \left\{ EA \left[ \frac{\dd u}{\dd x} + \frac{1}{2} \left( \frac{\dd w}{\dd x} \right)^2 \right] \right\} - f = 0\tag{14.4.1}\]
+\[\frac{\dd^2}{\dd x^2} \left( EI \frac{\dd^2 w}{\dd x^2} \right) - \frac{\dd}{\dd x} \left\{ EA \frac{\dd w}{\dd x} \left[ \frac{\dd u}{\dd x} + \frac{1}{2} \left( \frac{\dd w}{\dd x} \right)^2 \right] \right\} - q = 0\tag{14.4.2}\]
+where $u$ is the longitudinal displacement, $w$ is the transverse deflection, $E$ is the modulus of elasticity, $A$ is the cross-sectional area, $f$ is the axial distributed load, and $q$ is the transverse loading. Under the assumption that the slope $\dd w/\dd x$ is small compared with unity [i.e., $(\dd w/\dd x)(\dd u/\dd x) \approx 0$, $(\dd w/\dd x)^2 \approx 0$], Eqs. (14.4.1) and (14.4.2) become uncoupled and reduce to the bar equation (3.2.1) and beam equation (14.2.39), respectively. However, when the slope $\dd w/\dd x$ is not too small, we must solve the coupled set of nonlinear equations (14.4.1) and (14.4.2).
+
+% Source PDF 743
+\origpage{737}%
+These weak forms of (14.4.1) and (14.4.2) over an element $(x_a, x_b)$ are
+\[0 = \int_{x_a}^{x_b} \left\{ EA \frac{\dd v_1}{\dd x} \left[ \frac{\dd u}{\dd x} + \frac{1}{2} \left( \frac{\dd w}{\dd x} \right)^2 \right] - v_1 f \right\} \dd x - Q_1^e v_1(x_a) - Q_4^e v_1(x_b)\tag{14.4.3a}\]
+where $v_1$ is the weight function ($v_1 \sim \delta u$) and
+\[Q_1^e = - \left\{ EA \left[ \frac{\dd u}{\dd x} + \frac{1}{2} \left( \frac{\dd w}{\dd x} \right)^2 \right] \right\} \Big|_{x_a}, \quad Q_4^e = \left\{ EA \left[ \frac{\dd u}{\dd x} + \frac{1}{2} \left( \frac{\dd w}{\dd x} \right)^2 \right] \right\} \Big|_{x_b}\tag{14.4.3b}\]
+Similarly,
+\[\begin{gathered} 0 = \int_{x_a}^{x_b} \left\{ EI \frac{\dd^2 v_2}{\dd x^2} \frac{\dd^2 w}{\dd x^2} + EA \frac{\dd v_2}{\dd x} \frac{\dd w}{\dd x} \left[ \frac{\dd u}{\dd x} + \frac{1}{2} \left( \frac{\dd w}{\dd x} \right)^2 \right] - v_2 q \right\} \dd x \\ - Q_2^e v_2(x_a) - Q_3^e \left( -\frac{\dd v_2}{\dd x} \right) \Big|_{x_a} - Q_5^e v_2(x_b) - Q_6^e \left( -\frac{\dd v_2}{\dd x} \right) \Big|_{x_b} \end{gathered}\tag{14.4.4a}\]
+where $v_2$ is the weight function ($v_2 \sim \delta w$), and
+\[\begin{gathered} Q_2^e = \left\{ \frac{\dd}{\dd x} \left( EI \frac{\dd^2 w}{\dd x^2} \right) - EA \frac{\dd w}{\dd x} \left[ \frac{\dd u}{\dd x} + \frac{1}{2} \left( \frac{\dd w}{\dd x} \right)^2 \right] \right\} \Big|_{x_a} \\ Q_5^e = - \left\{ \frac{\dd}{\dd x} \left( EI \frac{\dd^2 w}{\dd x^2} \right) - EA \frac{\dd w}{\dd x} \left[ \frac{\dd u}{\dd x} + \frac{1}{2} \left( \frac{\dd w}{\dd x} \right)^2 \right] \right\} \Big|_{x_b}  \\ Q_3^e = \left( EI \frac{\dd^2 w}{\dd x^2} \right) \Big|_{x_a}, \quad Q_6^e = - \left( EI \frac{\dd^2 w}{\dd x} \right) \Big|_{x_b} \end{gathered}\tag{14.4.4b}\]
+The primary variables of the formulation (as in the frame element formulation of the Euler--Bernoulli beam theory) are
+\[u, \quad w, \quad \theta \equiv -\frac{\dd w}{\dd x}\]
+From the discussions presented in Chapters 3 and 5, it is clear that we must use a Lagrange interpolation of $u$ and a Hermite interpolation of $w$:
+\[u = \sum_{j=1}^n u_j \psi_i(x), \quad w = \sum_{j=1}^4 \Delta_j \phi_j(x)\tag{14.4.5}\]
+where $\psi_j$ are the Lagrange interpolation functions of degree $n-1$ and $\phi_j$ are the Hermite cubic interpolation functions. For $n=2$ (i.e., linear approximation of $u$), the elements used for $u$ and $w$ contain the same number of nodes, which is convenient in the computer implementation of the model (see Fig.~14.4.1).
+
+Substituting the approximations (14.4.5) for $u$ and $w$, and $v_1 = \psi_i$ and $v_2 = \phi_i$, into (14.4.3a) and (14.4.4a), we obtain the finite element model
+\[\begin{bmatrix} \mathbf{K}^{11} & \mathbf{K}^{12} \\ \mathbf{K}^{21} & \mathbf{K}^{22} \end{bmatrix} \begin{Bmatrix} \mathbf{u} \\ \Delta \end{Bmatrix} = \begin{Bmatrix} \mathbf{F}^1 \\ \mathbf{F}^2 \end{Bmatrix}\tag{14.4.6a}\]
+% Source PDF 744
+\origpage{738}%
+\bookfig{14.4.1}{Nonlinear Euler--Bernoulli beam element based on linear interpolation of the axial displacement $u$ and Hermite cubic interpolation of the transverse deflection $w$.}
+
+where
+\[\begin{aligned}
+ K_{ij}^{11} &= \int_{x_a}^{x_b} EA \frac{\dd \psi_i}{\dd x} \frac{\dd \psi_j}{\dd x} \dd x, \quad K_{ij}^{12} = \int_{x_a}^{x_b} \frac{1}{2} EA \frac{\dd w}{\dd x} \frac{\dd \psi_i}{\dd x} \frac{\dd \phi_j}{\dd x} \dd x \\
+ K_{ij}^{22} &= \int_{x_a}^{x_b} EI \frac{\dd^2\phi_i}{\dd x^2} \frac{\dd^2\phi_j}{\dd x^2} \dd x + \int_{x_a}^{x_b} \frac{1}{2} EA \left( \frac{\dd w}{\dd x} \right)^2 \frac{\dd \phi_i}{\dd x} \frac{\dd \phi_j}{\dd x} \dd x \\
+ K_{ji}^{21} &= \int_{x_a}^{x_b} EA \frac{\dd w}{\dd x} \frac{\dd \phi_j}{\dd x} \frac{\dd \psi_i}{\dd x} \dd x, \quad F_i^1 = \int_{x_a}^{x_b} \psi_i f \dd x + Q_{3i-2} \\
+ F_i^2 &= \int_{x_a}^{x_b} \phi_i q \dd x + Q_{i+I} \quad \begin{cases} I=1 & \text{if } i=1 \text{ or } 2 \\ I=2 & \text{if } i=3 \text{ or } 4 \end{cases}
+ \end{aligned} \tag{14.4.6b}\]
+This completes the finite element model of the nonlinear bending of beams.
+
+\subsection{The Navier--Stokes Equations in Two Dimensions}
+
+When the inertial effects are larger than the viscous effects, Eqs. (10.2.9) and (10.2.10) must be modified to include the convective terms, i.e., the following Navier--Stokes equations must be solved:
+\[\begin{aligned}
+ \rho \left( v_x \frac{\partial v_x}{\partial x} + v_y \frac{\partial v_x}{\partial y} \right) - \mu \left[ 2 \frac{\partial^2 v_x}{\partial x^2} + \frac{\partial}{\partial y} \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) \right] + \frac{\partial P}{\partial x} &= f_x \\
+ \rho \left( v_x \frac{\partial v_y}{\partial x} + v_y \frac{\partial v_y}{\partial y} \right) - \mu \left[ \frac{\partial}{\partial x} \left( \frac{\partial v_x}{\partial y} + \frac{\partial v_y}{\partial x} \right) + 2 \frac{\partial^2 v_y}{\partial y^2} \right] + \frac{\partial P}{\partial y} &= f_y \\
+ \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} &= 0
+ \end{aligned}\tag{14.4.7}\]
+where $\rho$ is the density of the fluid and all the other symbols have the same meaning as in Chapter~10.
+
+Here, we present the penalty finite element model of the Navier--Stokes equations (14.4.7) over an element, i.e., replace the pressure $P$ by
+\[P = -\gamma \left( \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} \right) \tag{14.4.8}\]
+% Source PDF 745
+\origpage{739}%
+and omit the continuity equation. The weak form is given by (see Section~10.3 for details)
+\[\begin{gathered}\int_{\Omega_e} \left\{ w_1 \rho \left( v_x \frac{\partial v_x}{\partial x} + v_y \frac{\partial v_x}{\partial y} \right) + [\dots] \right\} \dd \mathbf{x} - \int_{\Omega_e} w_1 f_x \dd \mathbf{x} - \oint_{\Gamma_e} w_1 t_x \dd s = 0\\\int_{\Omega_e} \left\{ w_2 \rho \left( v_x \frac{\partial v_y}{\partial x} + v_y \frac{\partial v_y}{\partial y} \right) + [\dots] \right\} \dd \mathbf{x} - \int_{\Omega_e} w_2 f_y \dd \mathbf{x} - \oint_{\Gamma_e} w_2 t_y \dd s = 0\end{gathered}\tag{14.4.9}\]
+where $[\dots]$ denotes the expressions (omitting the time-derivative terms) in the square brackets of Eqs. (10.4.21) and (10.4.22) (also, note that $w_1 = \delta v_x$ and $w_2 = \delta v_y$). The finite element model of these equations is given by
+\[(\mathbf{K}_c + \mathbf{K}_v + \mathbf{K}_p) \bm{\Delta} = \mathbf{F}\tag{14.4.10a}\]
+where $\mathbf{K}_v$, $\mathbf{K}_p$, and $\mathbf{F}$ are defined in Eq. (10.4.28) [also, see Eq. (10.3.10b)] and $\mathbf{K}_c$ is the contribution of the nonlinear (convective) terms to the coefficient matrix
+\[\mathbf{K}_c = \int_{\Omega_e} \rho (\Psi \bar{\mathbf{v}}^T \mathbf{D}_1)^T \Psi \dd \mathbf{x}, \quad \bar{\mathbf{v}} = \Psi \bar{\bm{\Delta}}\tag{14.4.10b}\]
+and $\bar{\bm{\Delta}}$ is the solution vector known from the previous iteration.
+
+\subsection{Solution Methods for Nonlinear Algebraic Equations}
+
+Note that the element coefficient matrices in Eqs. (14.4.6a) and (14.4.10a) are nonlinear and unsymmetric. In the case of beams, the element stiffness matrix is a function of the unknown transverse deflection, whereas in the case of fluid flow, the coefficient matrix is a function of unknown velocity components. The assembled nonlinear equations must be solved, after imposing boundary conditions, by a suitable method. Here, we describe two iterative methods in which we seek an approximate solution to the nonlinear algebraic equations by linearization. The iterative methods are outlined using a nonlinear matrix equation of the form
+\[\mathbf{K}(\bm{\Delta}) \bm{\Delta} = \mathbf{F}\tag{14.4.11}\]
+where $\bm{\Delta}$ is the vector of unknown nodal values; the dependence of $\mathbf{K}$ on $\bm{\Delta}$ is clearly indicated.
+
+The \emph{direct iteration method}, also known as the \emph{Picard method}, is based on the scheme
+\[\mathbf{K}(\bm{\Delta}^r) \bm{\Delta}^{r+1} = \mathbf{F}\tag{14.4.12}\]
+where $\bm{\Delta}^r$ denotes the solution at the $r$th iteration. Thus, in the direct iteration method, the coefficients $K_{ij}$ (and hence $K_{ij}^{\alpha\beta}$) are evaluated using the solution $\bm{\Delta}^r$ from the previous iteration, and the solution at the $(r+1)$th iteration is obtained by solving (14.4.12):
+\[\bm{\Delta}^{r+1} = (\mathbf{K}(\bm{\Delta}^r))^{-1} \mathbf{F}\tag{14.4.13}\]
+At the beginning of the iteration (i.e., $r=0$), we assume a solution $\bm{\Delta}^0$ based on our qualitative understanding of the solution behavior. For example, $\bm{\Delta}^0 = \mathbf{0}$ for large-deflection bending would reduce the nonlinear stiffness matrix to a linear one, and (14.4.13) would
+% Source PDF 746
+\origpage{740}%
+yield the linear solution of the problem at the end of the first iteration, $\bm{\Delta}^1$. The iteration is continued [i.e., (14.4.13) is solved in each iteration] until the difference between $\bm{\Delta}^r$ and $\bm{\Delta}^{r+1}$ reduces to a preselected error tolerance. The \emph{error criterion} is of the form (other criteria may also be used)
+\[\frac{|\bm{\Delta}^{r+1} - \bm{\Delta}^r|}{|\bm{\Delta}^{r+1}|} < \epsilon \quad (\text{say, } 10^{-3})\tag{14.4.14}\]
+where $|\cdot|$ denotes the Euclidean norm (root-mean-square value) of $N$ nodal values, where $N$ is the total number of primary unknowns (i.e., generalized displacements) in the finite element mesh.
+
+The other iterative method is the \emph{Newton--Raphson method}, which is based on the Taylor series expansion of the algebraic equations (14.4.11) about the known solution $\bm{\Delta}^r$. To describe the method, we rewrite (14.4.11) in the form
+\[\mathbf{R} \equiv \mathbf{K}\bm{\Delta} - \mathbf{F} = \mathbf{0}\tag{14.4.15}\]
+where $\mathbf{R}$ denotes the residual due to the linearization of $\mathbf{K}$. Expanding $\mathbf{R}$ about $\bm{\Delta}^r$, we obtain
+\[\mathbf{0} = \mathbf{R} = \mathbf{R}^r + \left( \frac{\partial \mathbf{R}}{\partial \bm{\Delta}} \right)_r (\bm{\Delta}^{r+1} - \bm{\Delta}^r) + \frac{1}{2!} \left( \frac{\partial^2 \mathbf{R}}{\partial \bm{\Delta}^2} \right)_r (\bm{\Delta}^{r+1} - \bm{\Delta}^r)^2 + \dots\tag{14.4.16a}\]
+or
+\[\mathbf{0} \approx \mathbf{R}^r + \mathbf{K}_T^r \delta \bm{\Delta} + O(\delta \bm{\Delta})^2\tag{14.4.16b}\]
+where $\delta \bm{\Delta}$ denotes the increment in $\bm{\Delta}$ and $\mathbf{K}_T$ is the \emph{tangent (stiffness) matrix}
+\[\mathbf{K}_T^r \equiv \frac{\partial \mathbf{R}}{\partial \bm{\Delta}} \quad \text{evaluated at } \bm{\Delta} = \bm{\Delta}^r\]
+\[\delta \bm{\Delta} = \bm{\Delta}^{r+1} - \bm{\Delta}^r \quad (\text{incremental solution})\tag{14.4.17}\]
+For structural problems with variational principles, it can be shown that $\mathbf{K}_T$ is symmetric even if $\mathbf{K}$ is not. From (14.4.16b), we have
+\[\delta \bm{\Delta} = -(\mathbf{K}_T)^{-1} \mathbf{R}^r = (\mathbf{K}_T(\bm{\Delta}^r))^{-1} (\mathbf{F} - \mathbf{K}(\bm{\Delta}^r) \bm{\Delta}^r)\tag{14.4.18a}\]
+and the total solution at the $(r + 1)$th iteration is given by
+\[\bm{\Delta}^{r+1} = \bm{\Delta}^r + \delta \bm{\Delta}\tag{14.4.18b}\]
+The iteration in (14.4.18a) is continued until the convergence criteria in (14.4.14) is satisfied or the residual $\mathbf{R}$ [measured in the same way as the solution error in (14.4.14)] is less than a certain preselected value. For additional details on iterative methods, consult the references at the end of the chapter [e.g., Reddy (2004) and Reddy and Gartling (2001)].
+
+\subsection{Numerical Examples}
+
+In this section we present some representative numerical examples of nonlinear bending of beams and fluid flow. A more complete discussion of the nonlinear formulations presented in Sections 14.4.2 and 14.4.3 as well as examples presented here can be found in Reddy (2004).
+% Source PDF 747
+\origpage{741}%
+\examplehead{14.4.1}{}
+Consider a straight beam made of steel ($E = 30 \times 10^6$ psi), of length $L = 100$ in., width $B$, and height $H$, and subjected to uniformly distributed load of intensity $q_0$ lb/in. The beam is assumed to be fixed at both ends. Noting the symmetry of the solution about $x = L/2$, one-half of the domain is used as the computational domain. The geometric boundary conditions for the computational domain of the problem are
+\[u(0) = w(0) = \left. \frac{\dd w}{\dd x} \right|_{x=0} = u\left(\frac{L}{2}\right) = \left. \frac{\dd w}{\dd x} \right|_{x=\frac{L}{2}} = 0\tag{14.4.19}\]
+The load increments of $\Delta q_0 = 1.0$ lb/in., a tolerance of $\epsilon = 10^{-3}$, and maximum allowable iterations of 25 (per load step) are used in the analysis. The initial solution vector is chosen to be the zero vector. The exact solution to the linear problem is
+\[u(x) = 0, \quad w(x) = \frac{q_0 L^4}{24D} \left( \frac{x}{L} - 2 \frac{x^3}{L^3} + \frac{x^4}{L^4} \right)\tag{14.4.20}\]
+and the maximum deflections occurs at $L/2$. For $q_0 = 1$ lb/in., $L = 100$ in., $B \times H = 1$ in. $\times 1$ in., and $E = 30 \times 10^6$ psi, they are given by ($D = EH^3/12$, $H = 1$)
+\[w\left(\frac{L}{2}\right) = \frac{q_0 L^4}{384D} = 0.1042 \text{ in.}\tag{14.4.21}\]
+Table~14.4.1 contains the results of the nonlinear analysis of the clamped-clamped beam; the results were obtained with both the direct and Newton--Raphson iteration methods. The two-point Gauss rule for the linear terms and one-point Gauss rule for nonlinear terms is used to eliminate the so-called membrane locking (Reddy, 2004). Figure 14.4.2 shows the load-deflection curve for the beam.
+
+\begin{table}[H]
+\centering\tabcap{14.4.1}{Finite element results for the deflections of a clamped-clamped beam under uniform load.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{ccccc}
+\toprule
+&\multicolumn{2}{c}{Direct iteration}&\multicolumn{2}{c}{Newton--Raphson iteration}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Load $q_0$ & 4 elements & 8 elements & 4 elements & 8 elements \\
+\midrule
+1.0 & 0.1033 (3)\textsuperscript{*} & 0.1034 (3) & 0.1034 (3) & 0.1034 (3) \\
+2.0 & 0.2022 (4) & 0.2023 (4) & 0.2022 (3) & 0.2023 (3) \\
+3.0 & 0.2938 (4) & 0.2939 (4) & 0.2939 (3) & 0.2939 (3) \\
+4.0 & 0.3773 (5) & 0.3774 (5) & 0.3773 (3) & 0.3774 (3) \\
+5.0 & 0.4529 (5) & 0.4531 (5) & 0.4528 (3) & 0.4530 (3) \\
+6.0 & 0.5213 (6) & 0.5215 (6) & 0.5214 (3) & 0.5216 (3) \\
+7.0 & 0.5840 (7) & 0.5842 (7) & 0.5839 (3) & 0.5841 (3) \\
+8.0 & 0.6412 (8) & 0.6412 (8) & 0.6413 (3) & 0.6414 (3) \\
+9.0 & 0.6945 (9) & 0.6944 (9) & 0.6943 (3) & 0.6943 (3) \\
+10.0 & 0.7433 (10) & 0.7431 (10) & 0.7435 (3) & 0.7433 (3) \\
+\bottomrule
+\end{tabular}\par\smallskip{\footnotesize \textsuperscript{*} Number of iterations taken to converge.}
+\end{table}
+% Source PDF 748
+\origpage{742}%
+\bookfig{14.4.2}{Load versus deflection curves for a clamped beam.}
+
+\examplehead{14.4.2}{}
+Here, we consider the lid-driven cavity problem of Example~10.6.3 for nonlinear analysis (i.e., solve Navier--Stokes equations). For the problem at hand, the Reynolds number, $\mathrm{Re} = \rho v_0 a / \mu$, can be varied by varying the density while keeping the viscosity constant. Thus, we take ($v_0 = 1$ and $a = 1$) $\mu = 1$ so that $\mathrm{Re} = \rho$. The problem is solved using uniform $8 \times 8$ mesh of linear elements as well as $4 \times 4$ mesh of nine-node quadratic elements, and the results are presented in Table~14.4.2 for $\mathrm{Re} = 100, 500$, and $700$ ($\gamma = 10^8$ and $\epsilon = 10^{-2}$). The converged nonlinear solution of the preceding Reynolds number, is used as the initial guess in the first iteration of the next Reynolds number. In general, for very high Reynolds numbers, underrelaxation must be used to accelerate the convergence by using the weighted average of velocities from two consecutive iterations
+
+\begin{table}[htbp]
+\centering\tabcap{14.4.2}{Velocity $v_x(0.5,y)$ obtained with linear and quadratic elements and for various values of the Reynolds number.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{ccccccc}
+\toprule
+$y$ &\multicolumn{3}{c}{$8\times8\mathrm{L}$}&\multicolumn{3}{c}{$4\times4\mathrm{Q9}$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$\mathrm{Re}\ \rightarrow$ & 100(5) & 500(8) & 700(9) & 100(5) & 500(8) & 700(10)\textsuperscript{*} \\
+\midrule
+$0.125$ & $-0.0498$ & $-0.0242$ & $-0.0140$ & $-0.0554$ & $-0.0141$ & $-0.0106$ \\
+$0.250$ & $-0.0870$ & $-0.0503$ & $-0.0345$ & $-0.0968$ & $-0.0540$ & $-0.0089$ \\
+$0.375$ & $-0.1164$ & $-0.0733$ & $-0.0564$ & $-0.1313$ & $-0.1143$ & $-0.0672$ \\
+$0.500$ & $-0.1231$ & $-0.0700$ & $-0.0586$ & $-0.1414$ & $-0.1252$ & $-0.1181$ \\
+$0.625$ & $-0.0635$ & $0.0027$ & $0.0039$ & $-0.0814$ & $-0.0455$ & $-0.0831$ \\
+$0.750$ & $0.0649$ & $0.0389$ & $0.0354$ & $0.0486$ & $0.1045$ & $0.0808$ \\
+$0.875$ & $0.3750$ & $0.1761$ & $0.1241$ & $0.3629$ & $0.2113$ & $0.1628$ \\
+\bottomrule
+\end{tabular}\par\smallskip{\footnotesize \textsuperscript{*} Number in parentheses denotes the number of iterations taken for convergence.}
+\end{table}
+% Source PDF 749
+\origpage{743}%
+
+\[v^* = \beta v^{(r)} + (1 - \beta) v^{(r-1)}\tag{14.4.22}\]
+to compute the coefficient matrix. Here $\beta$ is known as the acceleration parameter. Figure 14.4.3 contains plots of the horizontal velocity obtained with $16 \times 20$ mesh for $\mathrm{Re} = 500$, $10^3$, $5 \times 10^3$, $10^4$ (the increment of $\mathrm{Re}$ is taken to be 500 and $\beta = 0.5$).
+
+\begin{figure}[H]\centering\input{figures/fig-14.4.3}\figcap{14.4.3}{Velocity $v_x(0.5, y)$ versus $y$ for various Reynolds numbers.}\end{figure}
+
+\section{Errors in Finite Element Analysis}
+
+\subsection{Types of Errors}
+
+The errors introduced into the finite element solution of a given differential equation can be attributed to three basic sources:
+\begin{enumerate}
+\item \emph{Domain approximation error}, which is due to the approximation of the domain.
+
+\item \emph{Quadrature and finite arithmetic errors}, which are due to the numerical evaluation of integrals and the numerical computation on a computer.
+
+\item \emph{Approximation error}, which is due to the approximation of the solution:
+\end{enumerate}
+\[u \approx u_h \equiv \sum_{I=1}^N U_I \Phi_I\tag{14.5.1}\]
+where $U_I$ denotes the value of $u$ at global node $I$ and $\Phi_I$ denotes the global interpolation function associated with global node $I$ (see Fig.~3.2.9).
+
+In the one-dimensional problems, the domains considered have been straight lines. Therefore, no approximation of the domain has been necessary. In two-dimensional problems involving nonrectangular domains, domain (or boundary) approximation errors are introduced into the finite element solutions. In general, these can be interpreted as errors in
+% Source PDF 750
+\origpage{744}%
+the specification of the data of the problem because we are now solving the given differential equation on a modified domain. As we refine the mesh, the domain is more accurately represented, and, therefore, the boundary approximation errors are expected to approach zero.
+
+When finite element computations are performed on a computer, round-off errors in the computation of numbers and errors due to the numerical evaluation of integrals are introduced into the solution. In most linear problems with a reasonably small number of total degrees of freedom in the system, these errors are expected to be small (or zero when only a certain decimal point accuracy is desired).
+
+The error introduced into the finite element solution $u_h^e$ because of the approximation of the dependent variable $u$ in an element $\Omega_e$ is inherent to any problem
+\[u \approx u_h = \sum_{e=1}^N \sum_{i=1}^n u_i^e \psi_i^e = \sum_{I=1}^M U_I \Phi_I\tag{14.5.2}\]
+where $u_h$ is the finite element solution over the domain ($u_h = u_h^e$ in $\Omega_e$), $N$ is the number of elements in the mesh, $M$ is the total number of global nodes, and $n$ is the number of nodes in an element. We wish to know how the error $E = u - u_h$, measured in a meaningful way, behaves as the number of elements in the mesh is increased. It can be shown that the approximation error is zero for the single second-order and fourth-order equations with elementwise-constant coefficients.
+
+\subsection{Measures of Errors}
+
+There are several ways in which we can measure the “difference” (or distance) between any two functions $u$ and $u_h$. The \emph{pointwise error} is the difference of $u$ and $u_h$ at each point of the domain. We can also define the difference of $u$ and $u_h$ to be the maximum of all absolute values of the differences of $u$ and $u_h$ in the domain $\Omega = (a, b)$:
+\[\|u - u_h\|_\infty \equiv \max_{a \leq x \leq b} |u(x) - u_h(x)|\tag{14.5.3}\]
+This measure of difference is called the \emph{supmetric}. Note that the supmetric is a real number, whereas the pointwise error is a function and does not qualify as a distance or \emph{norm} in a strict mathematical sense. The norm of a function is a nonnegative real number.
+
+More generally used measures (or norms) of the difference of two functions are the \emph{energy norm} and the \emph{$L_2$ norm} (pronounced “L-two norm”). For any square-integrable functions $u$ and $u_h$ defined on the domain $\Omega = (a, b)$, the two norms are defined by
+\[\text{energy norm} \quad \|u - u_h\|_m = \left( \int_a^b \sum_{i=0}^m \left| \frac{\dd^i u}{\dd x^i} - \frac{\dd^i u_h}{\dd x^i} \right|^2 \dd x \right)^{1/2}\tag{14.5.4}\]
+\[L_2 \text{ norm} \quad \|u - u_h\|_0 = \left( \int_a^b |u - u_h|^2 \dd x \right)^{1/2}\tag{14.5.5}\]
+where $2m$ is the order of the differential equation being solved. The term “energy norm” is used to indicate that this norm contains the same-order derivatives as the quadratic functional (which, for most solid mechanics problems, denotes the energy) associated with the equation. Various measures of the distance between two functions are illustrated in Fig.~14.5.1. These definitions can easily be modified for two-dimensional domains.
+% Source PDF 751
+\origpage{745}%
+\bookfig{14.5.1}{Different measures of the error $E = u - u_h$ between the exact solution $u$ and the finite element solution $u_h$. The maximum norm and the $L_2$ norms are illustrated.}
+
+\subsection{Convergence and Accuracy of Solutions}
+
+The finite element solution $u_h$ in (14.5.1) is said to \emph{converge in the energy norm} to the true solution $u$ if
+\[\|u - u_h\|_m \leq ch^p \quad \text{for} \quad p > 0\tag{14.5.6}\]
+where $c$ is a constant independent of $u$ and $u_h$, and $h$ is the characteristic length of an element. The constant $p$ is called the \emph{rate of convergence}. Note that the convergence depends on $h$ as well as on $p$; $p$ depends on the order of the derivative of $u$ in the weak form and the degree of the polynomials used to approximate $u$ [see (14.5.15) below]. Therefore, the error in the approximation can be reduced either by reducing the size of the elements or increasing the degree of approximation. Convergence of the finite element solutions with mesh refinements (i.e., more of the same kind of elements are used) is termed \emph{$h$-convergence}. Convergence with increasing degree of polynomials is called \emph{$p$-convergence}.
+
+Returning to the question of estimating the approximation error, we consider a $2m$th-order differential equation in one dimension ($m = 1$, second-order equations; $m = 2$, fourth-order equations):
+\[\sum_{i=1}^m (-1)^i \frac{\dd^i}{\dd x^i} \left( a_i \frac{\dd^i u}{\dd x^i} \right) = f \quad \text{for} \quad 0 < x < L\tag{14.5.7}\]
+where the coefficients $a_i(x)$ are assumed to be positive. Suppose that the essential boundary conditions of the problem are
+\[u(0) = u(L) = 0 \quad (m = 1, 2)\tag{14.5.8}\]
+\[\left( \frac{\dd u}{\dd x} \right) \Big|_{x=0} = \left( \frac{\dd u}{\dd x} \right) \Big|_{x=L} = 0 \quad (m = 2)\tag{14.5.9}\]
+The variational formulation of (14.5.7) and (14.5.9) is given by
+\[0 = \int_0^L \left( \sum_{i=1}^m a_i \frac{\dd^i v}{\dd x^i} \frac{\dd^i u}{\dd x^i} - v f \right) \dd x\tag{14.5.10}\]
+The quadratic functional corresponding to the variational form is
+\[I(u) = \int_0^L \frac{1}{2} \left[ \sum_{i=1}^m a_i \left( \frac{\dd^i u}{\dd x^i} \right)^2 \right] \dd x - \int_0^L u f \dd x\tag{14.5.11}\]
+% Source PDF 752
+\origpage{746}%
+Now consider a finite element discretization of the domain by $N$ elements of equal length $h$. If $u_h$ denotes the finite element solution in (14.5.1), we have, from (14.5.11),
+\[I(u_h) = \int_0^L \frac{1}{2} \left[ \sum_{i=1}^m a_i \left( \frac{\dd^i u_h}{\dd x^i} \right)^2 \right] \dd x - \int_0^L u_h f \dd x\tag{14.5.12}\]
+In the following paragraphs, we show that the energy $I$ associated with the finite element solution approaches the true energy from above, and we then give an error estimate. We confine our discussion, for the sake of simplicity, to the second-order equation ($m = 1$).
+
+From (14.5.11) and (14.5.12), and
+\[f = -\frac{\dd}{\dd x} \left( a_1 \frac{\dd u}{\dd x} \right)\]
+we have
+\[\begin{aligned} I(u_h) - I(u) &= \int_0^L \frac{1}{2} \left[ a_1 \left( \frac{\dd u_h}{\dd x} \right)^2 - a_1 \left( \frac{\dd u}{\dd x} \right)^2 + 2f(u - u_h) \right] \dd x \\ &= \int_0^L \left[ \frac{a_1}{2} \left( \frac{\dd u_h}{\dd x} \right)^2 - \frac{a_1}{2} \left( \frac{\dd u}{\dd x} \right)^2 - \frac{\dd}{\dd x} \left( a_1 \frac{\dd u}{\dd x} \right) (u - u_h) \right] \dd x \\ &= \int_0^L \left\{ \frac{a_1}{2} \left[ \left( \frac{\dd u_h}{\dd x} \right)^2 - \left( \frac{\dd u}{\dd x} \right)^2 \right] + a_1 \frac{\dd u}{\dd x} \frac{\dd}{\dd x} (u - u_h) \right\} \dd x \\ &= \int_0^L \frac{a_1}{2} \left[ \left( \frac{\dd u_h}{\dd x} \right)^2 + \left( \frac{\dd u}{\dd x} \right)^2 - 2 \frac{\dd u}{\dd x} \frac{\dd u_h}{\dd x} \right] \dd x \\ &= \int_0^L \frac{a_1}{2} \left( \frac{\dd u_h}{\dd x} - \frac{\dd u}{\dd x} \right)^2 \dd x \geq 0 \end{aligned}\tag{14.5.13}\]
+Thus,
+\[I(u_h) \geq I(u)\tag{14.5.14}\]
+The equality holds only for $u = u_h$. Equation (14.5.14) implies that the convergence of the energy of the finite element solution to the true energy is from above. Since the relation in (14.5.14) holds for any $u_h$, the inequality also indicates that the true solution $u$ minimizes the energy. A similar relation can be established for the fourth-order equation ($m = 2$).
+
+Now suppose that the finite element interpolation functions $\Phi_I$ ($I = 1, 2, \dots, M$) are complete polynomials of degree $k$. Then the error in the energy norm can be shown to satisfy the inequality [see Reddy (1991), p. 401]
+\[\|e\|_m \equiv \|u - u_h\|_m \leq ch^p, \quad p = k + 1 - m > 0\tag{14.5.15}\]
+where $c$ is a constant. This estimate implies that the error goes to zero as the $p$th power of $h$ as $h$ is decreased (or the number of elements is increased). In other words, the logarithm of the error in the energy norm versus the logarithm of $h$ is a straight line whose slope is $k + 1 - m$. The greater the degree of the interpolation functions, the more rapid the rate of convergence. Note also that the error in the energy goes to zero at the rate of $k + 1 - m$;
+% Source PDF 753
+\origpage{747}%
+the error in the $L_2$ norm will decrease even more rapidly, namely, at the rate of $k + 1$, i.e., derivatives converge more slowly than the solution itself.
+
+Error estimates of the type in (14.5.15) are very useful because they give an idea of the accuracy of the approximate solution, whether or not we know the true solution. While the estimate gives an idea of how rapidly the finite element solution converges to the true solution, it does not tell us when to stop refining the mesh. This decision rests with the analysts, because only they know what a reasonable tolerance is for the problems they are solving.
+
+As an example of estimating the error in the approximation, i.e., (14.5.15), consider the linear (two-node) element for a second-order equation ($m = 1$). We have for an element
+\[u_h = u_1(1 - s) + u_2s\tag{14.5.16}\]
+where $s = \bar{x}/h$ and $\bar{x}$ is the local coordinate. Since $u_2$ can be viewed as a function of $u_1$ via (14.5.16), we can expand $u_2$ in a Taylor series around node 1 to obtain
+\[u_2 = u_1 + u'_1 + \frac{1}{2}u''_1 + \dots\tag{14.5.17}\]
+where $u' \equiv \dd u/\dd s$. Substituting this into (14.5.16), we obtain
+\[u_h = u_1 + u'_1s + \frac{1}{2}u''_1s + \dots\tag{14.5.18}\]
+Expanding the true solution in a Taylor series about node 1, we obtain
+\[u = u_1 + u'_1s + \frac{1}{2}u''_1s^2 + \dots\tag{14.5.19}\]
+Therefore, we have, from (14.5.18) and (14.5.19),
+\[|u_h - u| \leq \frac{1}{2}(s - s^2) \max_{0 \leq s \leq 1} \left| \frac{\dd^2u_1}{\dd s^2} \right| = \frac{1}{2}(s - s^2)h^2 \max_{0 \leq \bar{x} \leq h} \left| \frac{\dd^2u}{\dd \bar{x}^2} \right|\tag{14.5.20}\]
+\[\left| \frac{\dd}{\bar{x}}(u_h - u) \right| \leq \frac{1}{2}h \max_{0 \leq \bar{x} \leq h} \left| \frac{\dd^2u_1}{\dd \bar{x}^2} \right|\tag{14.5.21}\]
+These lead to
+\[\|u - u_h\|_0 \leq c_1h^2, \quad \|u - u_h\|_1 \leq c_2h\tag{14.5.22}\]
+where the constants $c_1$ and $c_2$ depend only on the length $L$ of the domain. The reader may wish to perform a similar error analysis for the fourth-order equation (14.2.39).
+
+\examplehead{14.5.1}{}
+Here we consider a computational example to verify the error estimates in (14.5.22). Consider the differential equation
+\[-\frac{\dd^2u}{\dd x^2} = 2 \quad \text{for } 0 < x < 1\tag{14.5.23}\]
+with
+\[u(0) = u(1) = 0\]
+% Source PDF 754
+\origpage{748}%
+The exact solution is
+\[u(x) = x(1-x)\tag{14.5.24}\]
+while the finite element solutions are, for $N=2$,
+\[u_h = \begin{cases} h^2(x/h) & \text{for } 0 \leq x \leq h \\ h^2(2-x/h) & \text{for } h \leq x \leq 2h \end{cases}\]
+for $N=3$,
+\[u_h = \begin{cases} 2h^2(x/h) & \text{for } 0 \leq x \leq h \\ 2h^2(2-x/h) + 2h^2(x/h-1) & \text{for } h \leq x \leq 2h \\ 2h^2(3-x/h) & \text{for } 2h \leq x \leq 3h \end{cases}\tag{14.5.25}\]
+and, for $N=4$,
+\[u_h = \begin{cases} 3h^2(x/h) & \text{for } 0 \leq x \leq h \\ 3h^2(2-x/h) + 4h^2(x/h-1) & \text{for } h \leq x \leq 2h \\ 4h^2(3-x/h) + 3h^2(x/h-2) & \text{for } 2h \leq x \leq 3h \\ 3h^2(4-x/h) & \text{for } 3h \leq x \leq 4h \end{cases}\]
+For the two-element case ($h=0.5$), the errors are given by
+\[\begin{aligned} \|u - u_h\|_0^2 &= \int_0^h (x-x^2-hx)^2 \dd x + \int_h^{2h} (x-x^2-2h^2+xh)^2 \dd x \\ &= 0.002083 \end{aligned}\tag{14.5.26}\]
+\[\begin{aligned} \left\| \frac{\dd u}{\dd x} - \frac{\dd u_h}{\dd x} \right\|_0^2 &= \int_0^h (1-2x-h)^2 \dd x + \int_h^{2h} (1-2x+h)^2 \dd x \\ &= 0.08333 \end{aligned}\]
+Similar calculations can be performed for $N=3$ and $N=4$. Table~14.5.1 gives the errors for $N=2$, 3, and 4.
+
+Plots of $\log \|e\|_0$ and $\log \|e\|_1$ versus $\log h$ show that (see Fig.~14.5.2)
+\[\log \|e\|_0 = 2 \log h + \log c_1, \quad \log \|e\|_1 = \log h + \log c_2\tag{14.5.27}\]
+In other words, the rate of convergence of the finite element solution is 2 in the $L_2$ norm and 1 in the energy norm, verifying the estimates in (14.5.22).
+
+\begin{table}[H]
+\centering\tabcap{14.5.1}{The $L_2$ error and error in the energy norm of the solution to (14.5.23) (Example~14.5.1).}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{cccccc}
+\toprule
+$h$ & $\log_{10} h$ & $\|e\|_0$ & $\log_{10} \|e\|_0$ & $\|e\|_1$ & $\log_{10} \|e\|_1$ \\
+\midrule
+$\frac{1}{2}$ & $-0.301$ & $0.04564$ & $-1.341$ & $0.2887$ & $-0.5396$ \\
+$\frac{1}{3}$ & $-0.477$ & $0.02028$ & $-1.693$ & $0.1925$ & $-0.7157$ \\
+$\frac{1}{4}$ & $-0.601$ & $0.01141$ & $-1.943$ & $0.1443$ & $-0.8406$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+% Source PDF 755
+\origpage{749}%
+\begin{figure}[H]\centering\input{figures/fig-14.5.2}\figcap{14.5.2}{Plots of the $L_2$ and energy norms of errors versus the mesh size. The log-log plots give the rates of convergence in the respective norms. The rates of convergence are given by the slopes of the lines (the plots shown are for linear elements).}\end{figure}
+
+Much of the discussion presented in this section can be carried over to curved elements and two-dimensional elements. When the former, i.e., elements with nonstraight sides, are involved, the error estimate also depends on the Jacobian of the transformation. Because of the introductory nature of the present study, these topics are not discussed here. Interested readers can consult Wait and Mitchell (1985), Oden and Reddy (1982), Strang and Fix (1973), and Reddy (1991).
+
+As noted earlier, in the case of both second- and fourth-order equations in a single unknown and with constant coefficients $a$ and $b$, the finite element solutions of the equations
+\[-\frac{\dd}{\dd x} \left( a \frac{\dd u}{\dd x} \right) = f(x)\tag{14.5.28}\]
+\[-\frac{\dd^2}{\dd x^2} \left( b \frac{\dd^2u}{\dd x^2} \right) = f(x)\tag{14.5.29}\]
+coincide with the exact solutions at the nodes. The proof is presented below for the second-order equation.
+
+Consider the equation
+\[-a \frac{\dd^2u}{\dd x^2} = f \quad \text{for } 0 < x < L\tag{14.5.30}\]
+with
+\[u(0) = 0, \quad u(L) = 0\tag{14.5.31}\]
+% Source PDF 756
+\origpage{750}%
+The global finite element solution is given by $(U_1 = U_N = 0)$
+\[u_h = \sum_{I=2}^{N-1} U_I \Phi_I\tag{14.5.32}\]
+where $\Phi_I$ are the linear global interpolation functions shown in Fig.~3.2.9. From the definition of the variational problem, we have
+\[\int_0^L \left( \frac{\dd u}{\dd x} - \frac{\dd u_h}{\dd x} - \Phi_I \hat{f} \right) \dd x = 0 \quad \text{for each } I = 2, \dots, N-1\tag{14.5.33}\]
+where $\hat{f} = f/a$. The exact solution also satisfies this equation. Hence, by subtracting the finite element equation (14.5.33) from the exact solution, we obtain
+\[\int_0^L \left( \frac{\dd u}{\dd x} - \frac{\dd u_h}{\dd x} \right) \frac{\dd \Phi_I}{\dd x} \dd x = 0 \quad (I = 2, \dots, N-1)\]
+Since we have $\Phi_I = 0$ for $x \leq (I+1)h$ and $x \geq (I-1)h$, and $\dd \Phi_I/\dd x = 1/h$ for $(I-1)h \leq x \leq Ih$ and $\dd \Phi_I/\dd x = -1/h$ for $Ih \leq x \leq (I+1)h$, it follows that
+\[\int_{(I-1)h}^{Ih} \left( \frac{\dd u}{\dd x} - \frac{\dd u_h}{\dd x} \right) \frac{1}{h} \dd x + \int_{Ih}^{(I+1)h} \left( \frac{\dd u}{\dd x} - \frac{\dd u_h}{\dd x} \right) \left( -\frac{1}{h} \right) \dd x = 0\tag{14.5.34}\]
+for $I = 2, 3, \dots, N-1$. Denoting $\epsilon(x) = u(x) - u_h(x)$, we have
+\[\frac{1}{h}(\epsilon_I - \epsilon_{I-1}) + \left( -\frac{1}{h} \right)(\epsilon_{I+1} - \epsilon_I) = 0\]
+or
+\[\frac{1}{h}(-\epsilon_{I-1} + 2\epsilon_I - \epsilon_{I+1}) = 0 \quad (I = 2, 3, \dots, N-1)\tag{14.5.35}\]
+where $\epsilon_I = \epsilon(Ih)$ (i.e., the value of $\epsilon$ at $x = Ih$). Since $\epsilon_0 = \epsilon_N = 0$ (because both $u$ and $u_h$ satisfy the essential boundary conditions), it follows from the above homogeneous equations that the solution is trivial: $\epsilon_1 = \epsilon_2 = \dots = \epsilon_{N-1} = 0$. This implies that the finite element solution coincides with the exact solution at the nodes.
+
+\section{Summary}
+
+Three advanced topics have been discussed in this chapter: (1) weighted residual and mixed finite element formulations of differential equations; (2) finite element models of three-dimensional problems; and (3) finite element models of nonlinear equations. The weighted residual models discussed include the Petrov--Galerkin model, Bubnov--Galerkin model, collocation model, subdomain model, and least-squares model. First- and second-order differential equations have been considered. Three-dimensional finite element models of heat transfer, flows of viscous incompressible fluids, and elasticity have been also presented. A library of interpolation functions of some commonly used three-dimensional finite elements have been presented. Nonlinear finite element models of the Euler--Bernoulli beam theory and the Navier--Stokes equations governing two-dimensional viscous incompressible flows have been developed. Two iterative schemes, Picard and Newton--Raphson, for solving nonlinear algebraic equations have been discussed. Finally, various types of errors in the finite element approximation of differential equations have been discussed and different
+% Source PDF 757
+\origpage{751}%
+measures of the error have been defined. It has been shown that the finite element solutions of differential equations with constant coefficients are exact at the nodes. This result does not hold for coupled second-order differential equations with constant coefficients.
+
+The alternate finite element models presented in Section~14.2 can also be extended to nonlinear problems. For example, mixed least-squares finite element models of plates and shells as well as the Navier--Stokes equations have been already reported. The reader may consult the references listed at the end of the chapter.
+
+\backsection{Problems}
+
+\problem{14.1} Consider the second-order equation
+\[-\frac{\dd}{\dd x} \left( a \frac{\dd u}{\dd x} \right) = f \tag{1}\]
+and rewrite it as a pair of first-order equations,
+\[-\frac{\dd u}{\dd x} + \frac{P}{a} = 0, \quad -\frac{\dd P}{\dd x} - f = 0 \tag{2}\]
+Construct the weighted residual finite element model of the equations, and specialize it to the Galerkin model. Assume interpolation in the form
+\[u = \sum_{j=1}^m u_j \psi_j(x), \quad P = \sum_{j=1}^n P_j \phi_j(x) \tag{3}\]
+and use the equations in (2) in the right order that yields symmetric element equations:
+\[\begin{bmatrix} {}[K^{11}] & [K^{12}] \\ {}[K^{12}]^T & [K^{22}] \end{bmatrix} \begin{Bmatrix} \{u\} \\ \{P\} \end{Bmatrix} = \begin{Bmatrix} \{F^1\} \\ \{F^2\} \end{Bmatrix} \tag{4}\]
+The model can also be called a mixed model because $(u, P)$ are of different kinds.
+
+\problem{14.2} Evaluate the coefficient matrices $[K^{\alpha\beta}]$ in Problem 14.1 for $a$ = constant and column vectors $\{F^\alpha\}$ for $f$ = constant. Assume that $\psi_i = \phi_i$ are the linear interpolation functions. Eliminate $\{P\}$ from the two sets of equations (4) to obtain an equation of the form
+\[[K]\{u\} = \{F\}\]
+Compare the coefficient matrix $[K]$ and vector $\{F\}$ with those obtained with the weak form finite element model of (1). What conclusions can you draw?
+
+\problem{14.3} Develop the least-squares finite element model of (2) in Problem 14.1, and compute element coefficient matrices and vectors when $\psi_i = \phi_i$ are the linear interpolation functions.
+
+\problem{14.4} Solve the problem in Example~14.3.1 using three elements of the least-squares model developed in Problem 14.3. Compare the results with the exact solution and those of the weak form finite element model.
+
+\problem{14.5} Show that the mixed finite element model of the Euler--Bernoulli beam theory, Eq. (14.2.47a), is the same as that used in Eq. (5.2.18) for the linear interpolation of $w$ and $M$.
+
+\problem{14.6} Consider the pair of equations
+
+\[\nabla u - \mathbf{q}/k = 0, \quad \nabla \cdot \mathbf{q} + f = 0 \quad \text{in } \Omega\]
+% Source PDF 758
+\origpage{752}%
+where $u$ and $\mathbf q$ are the dependent variables, and $k$ and $f$ are given functions of position $(x, y)$ in a two-dimensional domain $\Omega$. Derive the finite element formulation of the equations in the form
+\[\begin{bmatrix} {}[K^{11}] & [K^{12}] & [K^{13}] \\ & [K^{22}] & [K^{23}] \\ \text{symm.} & & [K^{33}] \end{bmatrix} \begin{Bmatrix} \{u\} \\ \{q^1\} \\ \{q^2\} \end{Bmatrix} = \begin{Bmatrix} \{F^1\} \\ \{F^2\} \\ \{F^3\} \end{Bmatrix}\]
+\emph{Caution:} Do not eliminate the variable $u$ from the given equations.
+
+\problem{14.7} Compute the element coefficient matrices $[K^{\alpha\beta}]$ and vectors $\{F^\alpha\}$ of Problem 14.6 using linear triangular elements for all variables. Assume that $k$ is a constant.
+
+\problem{14.8} Repeat Problem 14.7 with linear rectangular elements.
+
+\problem{14.9} Consider the following form of the governing equations of the classical plate theory:
+\[-\left(\frac{\partial^2 M_{xx}}{\partial x^2} - 4D_{66}\frac{\partial^4 w}{\partial x^2 \partial y^2} + \frac{\partial^2 M_{yy}}{\partial y^2}\right) = q \tag{a}\]
+\[\frac{\partial^2 w}{\partial x^2} = -(\bar{D}_{22}M_{xx} + \bar{D}_{12}M_{yy}),\]
+\[\frac{\partial^2 w}{\partial y^2} = -(\bar{D}_{12}M_{xx} + \bar{D}_{11}M_{yy}) \tag{b}\]
+where $M_{xx}$ and $M_{yy}$ are the bending moments, $w$ is the transverse deflection, $q$ is the distributed load, $\nu$ is the Poisson ratio, and
+\[\bar{D}_{ij} = \frac{D_{ij}}{D_0}, \quad D_0 = D_{11}D_{22} - D_{12}^2\]
+(a) Give the weak form of the equations, and (b) assume approximation of the form
+\[w = \sum_{i=1}^4 w_i \psi_i^1, \quad M_{xx} = \sum_{i=1}^2 M_{xi} \psi_i^2, \quad M_{yy} = \sum_{i=1}^2 M_{yi} \psi_j^3\]
+to develop the (mixed) finite element model in the form
+\[\begin{bmatrix} {}[K^{11}] & [K^{12}] & [K^{13}] \\ & [K^{22}] & [K^{23}] \\ \text{symm.} & & [K^{33}] \end{bmatrix} \begin{Bmatrix} \{w\} \\ \{M_x\} \\ \{M_y\} \end{Bmatrix} = \begin{Bmatrix} \{F^1\} \\ \{F^2\} \\ \{F^3\} \end{Bmatrix}\]
+Comment on the choice of the functions $\psi_i^\alpha$ for $\alpha = 1, 2, 3$.
+
+\problem{14.10} Use the interpolation
+\[w = \sum_{i=1}^4 w_i \psi_i^1, \quad M_{xx} = \sum_{i=1}^2 M_{xi} \psi_i^2, \quad M_{yy} = \sum_{i=1}^2 M_{yi} \psi_j^3\]
+with
+\[\psi_1^1 = \left(1 - \frac{x}{a}\right) \left(1 - \frac{y}{b}\right), \quad \psi_2^1 = \frac{x}{a} \left(1 - \frac{y}{b}\right), \quad \psi_3^1 = \frac{x}{a} \frac{y}{b}, \quad \psi_4^1 = \left(1 - \frac{x}{a}\right) \frac{y}{b}\]
+\[\psi_1^2 = 1 - \frac{x}{a}, \quad \phi_2^2 = \frac{x}{a}, \quad \psi_1^3 = 1 - \frac{y}{b}, \quad \psi_2^3 = \frac{y}{b}\]
+% Source PDF 759
+\origpage{753}%
+for a rectangular element with sides $a$ and $b$ to evaluate the matrices $[K^{\alpha\beta}](\alpha, \beta = 1, 2, 3)$ in Problem 14.9.
+
+\problem{14.11} Repeat Problem 14.10 for the case in which $\phi_i^1 = \phi_i^2 = \psi_i$. 
+\problem{14.12} Evaluate the element matrices in (14.4.6b) by assuming that the nonlinear parts in the element coefficients are elementwise constant. 
+\problem{14.13} Give the finite element formulation of the following nonlinear equation over an element $(x_a, x_b)$:
+\[-\frac{\dd}{\dd x} \left( u \frac{\dd u}{\dd x} \right) + 1 = 0 \quad \text{for } 0 < x < 1\]
+\[\left( \frac{\dd u}{\dd x} \right) \Big|_{x=0} = 0, \quad u(1) = \sqrt{2}\]
+\problem{14.14} Compute the tangent coefficient matrix for the nonlinear problems in Problem 14.13. What restriction(s) should be placed on the initial guess vector? 
+\problem{14.15} Compute the tangent stiffness matrix $\mathbf{K}_T$ in (14.4.17) for the Euler--Bernoulli beam element in (14.4.6a). 
+\problem{14.16} Develop the nonlinear finite element model of the Timoshenko beam theory. Equations (14.4.1) and (14.4.2) are valid for this case, with the following changes. In place of $(\dd^2/\dd x^2)(EI\dd^2w/\dd x^2)$ use $-(\dd /\dd x)(EI\dd \Psi/\dd x) + GAk(\dd w/\dd x + \Psi)$ and add the following additional equation for $w$:
+\[-\frac{\dd}{\dd x} \left[ GAk \left( \frac{\dd w}{\dd x} + \Psi \right) \right] = q\]
+See Section~5.3 for additional details.
+
+\problem{14.17} Compute the tangent stiffness matrix for the Timoshenko beam element in Problem 14.16. 
+\problem{14.18} (\emph{Natural convection flow between heated vertical plates}) Consider the flow of a viscous incompressible fluid in the presence of a temperature gradient between two stationary long vertical plates. Assuming zero pressure gradient between the plates, we can write $v_x = v_x(y)$, $v_y = 0$, $T = T(y)$, and
+\[0 = \rho \beta g (T - T_m) + \mu \frac{\dd^2 v_x}{\dd y^2}, \quad 0 = k \frac{\dd^2 T}{\dd y^2} + \mu \left( \frac{\dd v_x}{\dd y} \right)^2\]
+where $T_m = \frac{1}{2}(T_0 + T_1)$ is the mean temperature of the two plates, $g$ the gravitational acceleration, $\rho$ the density, $\beta$ the coefficient of thermal expansion, $\mu$ the viscosity, and $k$ the thermal conductivity of the fluid. Give a finite element formulation of the equations and discuss the solution strategy for the computational scheme.
+
+\problem{14.19} Derive the interpolation functions $\psi_1$, $\psi_5$, and $\psi_8$ for the eight-node prism element using the alternative procedure described in Section~8.2 for rectangular elements. 
+\problem{14.20} Evaluate the source vector components $f_i^e$ and coefficients $K_{ij}^e$ over a master prism element when $f$ is a constant, $f_0$, and $k_x = k_y = k_z = k$, a constant in (14.3.5b).
+
+\backsection{References for Additional Reading}
+\begingroup\small\begin{enumerate}
+\item Bathe, K. J., \emph{Finite Element Procedures}, Prentice-Hall, Englewood Cliffs, NJ, 1996.
+
+\item Bell, B. C. and Surana, K. S., “A Space-Time Coupled $p$-Version Least-Squares Finite Element Formulation for Unsteady Fluid Dynamics Problems,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{37}, 3545--3569, 1994.
+
+% Source PDF 760
+\origpage{754}%
+
+\item Belytschko, T., Liu, W. K., and Moran, B., \emph{Nonlinear Finite Elements for Continua and Structures}, John Wiley, Chichester, UK, 2000.
+
+\item Bochev, P. B. and Gunzburger, M. D., “Finite Element Methods of Least-Squares Type,” \emph{SIAM Review}, \textbf{40}, 789--837, 1998.
+
+\item Brezzi, F. and Fortin, M., \emph{Mixed and Hybrid Finite Element Methods}, Springer-Verlag, Berlin (1991).
+
+\item Crisfield, M. A., \emph{Non-Linear Finite Element Analysis of Solids and Structures}, Vol. 1: \emph{Essentials}, John Wiley, Chichester, UK, 1991.
+
+\item Crisfield, M. A., \emph{Non-Linear Finite Element Analysis of Solids and Structures}, Vol. 2: \emph{Advanced Topics}, John Wiley, Chichester, UK, 1997.
+
+\item Gresho, P. M. and Sani, R. L., \emph{Incompressible Flow and the Finite Element Method}, John Wiley, West Sussex, UK, 2000.
+
+\item Hinton, E. (ed.) \emph{NAFEMS Introduction to Nonlinear Finite Element Analysis}, NAFEMS, Glasgow, UK, 1992.
+
+\item Irons, B. and Ahmad, S., “Quadrature Rules for Brick-Based Finite Elements,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{3}, 293--294, 1971.
+
+\item Jiang, B. N., “The Least-Squares Finite Element Method for Elasticity. Part II: Bending of Thin Plates,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{54}, 1459--1475, 2002.
+
+\item Oden, J. T., \emph{Finite Elements of Nonlinear Continua}, McGraw-Hill, New York, 1972.
+
+\item Oden, J. T. and Reddy, J. N., \emph{An Introduction to the Mathematical Theory of Finite Elements}, Wiley-Interscience, New York, 1982.
+
+\item Owen, D. R. J. and Hinton, E., \emph{Finite Elements in Plasticity: Theory and Practice}, Pineridge Press, Swansea, UK, 1991.
+
+\item Pontaza, J. P. and Reddy, J. N., “Spectral/$hp$ Least-Squares Finite Element Formulation for the Navier--Stokes Equations,” \emph{Journal of Computational Physics}, \textbf{190}(2), 523--549, 2003.
+
+\item Pontaza, J. P. and Reddy, J. N., “Mixed Plate Bending Elements Based on Least-Squares Formulation,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{60}, 891--922, 2004.
+
+\item Pontaza, J. P. and Reddy, J. N., “Hierarchical Least-Squares Shear Deformable Shell Elements,” \emph{Computer Methods in Applied Mechanics and Engineering}, to appear.
+
+\item Pontaza, J. P. and Reddy, J. N., “Space-Time Coupled Spectral/$hp$ Least-Squares Finite Element Formulation for the Incompressible Navier--Stokes Equations,” \emph{Journal of Computational Physics}, \textbf{197}(2), 418--459, 2004.
+
+\item Putcha, N. S. and Reddy, J. N., “A Mixed Shear Flexible Finite Element for the Analysis of Laminated Plates,” \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{44}, 213--227, 1984.
+
+\item Reddy, J. N., \emph{Applied Functional Analysis and Variational Methods in Engineering}, McGraw-Hill, New York, 1986; Krieger, Melbourne, FL, 1991.
+
+\item Reddy, J. N., \emph{Energy Principles and Variational Methods in Applied Mechanics}, 2nd ed., John Wiley, New York, 2002.
+
+\item Reddy, J. N., \emph{An Introduction to Nonlinear Finite Element Analysis}, Oxford University Press, Oxford, UK, 2004.
+
+\item Reddy, J. N., “Penalty-Finite-Element Analysis of 3-D Navier--Stokes Equations,” \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{35}, 87--106, 1982.
+
+\item Reddy, J. N. and Gartling, D. K., \emph{The Finite Element Method in Heat Transfer and Fluid Dynamics}, 2nd ed., CRC Press, Boca Raton, FL, 2001.
+
+\item Reddy, J. N. and Sandidge, D., “Mixed Finite Element Models for Laminated Composite Plates,” \emph{Journal of Engineering for Industry}, \textbf{109}, 39--45, 1987.
+
+\item Reddy, J. N. and Tsay, C. S., “Mixed Rectangular Finite Elements for Plate Bending,” \emph{Proceedings of the Oklahoma Academy of Science}, \textbf{47}, 144--148, 1977.
+
+\item Reddy, J. N. and Tsay, C. S., “Stability and Vibration of Thin Rectangular Plates by Simplified Mixed Finite Elements,” \emph{Journal of Sound \& Vibration}, \textbf{55}(2), 289--302, 1977.
+
+\item Reddy, M. P. and Reddy, J. N., “Finite-Element Analysis of Flows of Non-Newtonian Fluids in Three-Dimensional Enclosures,” \emph{International Journal of Non-Linear Mechanics}, \textbf{27}, 9--26, 1992.
+
+% Source PDF 761
+\origpage{755}%
+
+\item Pian, T. H. H. and Tong, P., “Basis of Finite Element Methods for Solid Continua,” \emph{International Journal of Numerical Methods in Engineering}, \textbf{1}, 3--28, 1969.
+\item Strang, G. and Fix, G. J., \emph{An Analysis of the Finite Element Method}, Prentice-Hall, Englewood Cliffs, NJ, 1973.
+\item Tong, P., “New Displacement Hybrid Finite Element Methods for Solid Continua,” \emph{International Journal of Numerical Methods in Engineering}, \textbf{2}, 73--85, 1970.
+\item Wait, R. and Mitchell, A. R., \emph{Finite Element Analysis and Applications}, John Wiley, New York, 1985.
+\item Wang, C. M., Reddy, J. N., and Lee, K. H., \emph{Shear Deformable Beams and Plates. Relationships with Classical Solutions}, Elsevier, Oxford, UK, 2000.
+\item Winterscheidt, D. and Surana, K. S., “$p$-Version Least-Squares Finite Element Formulation for Two-Dimensional Incompressible Fluid Flow,” \emph{International Journal for Numerical Methods in Fluids}, \textbf{18}, 43--69, 1994.
+\item Zienkiewicz, O. C. and Taylor, R. L., \emph{The Finite Element Method}, 4th ed., Vol. 1: Basic Formulation and Linear Problems, McGraw-Hill, London, UK, 1989.
+\item Zienkiewicz, O. C. and Taylor, R. L., \emph{The Finite Element Method}, 4th ed., Vol. 2: Solid and Fluid Mechanics, Dynamics and Non-linearity, McGraw-Hill, London, UK, 1989.
+\end{enumerate}\endgroup

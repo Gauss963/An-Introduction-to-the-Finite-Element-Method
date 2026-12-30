@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\scriptsize,>=Stealth]
+\path[support] (3.84,1.4)--(4.28,0)--(2.08,0) arc[start angle=180,end angle=100,x radius=2.13,y radius=1.422]--cycle;
+\begin{scope}
+\clip (0,0)--(2.08,0) arc[start angle=180,end angle=100,x radius=2.13,y radius=1.422]--(3.84,3.35)--(0,3.35)--cycle;
+\fill[Light] (0,0) rectangle (3.84,3.35);
+\foreach \x in {.52,1.04,1.56,2.2,2.78,3.31}\draw[mesh] (\x,0)--(\x,3.35);
+\foreach \y in {.51,1.05,1.84,2.6}\draw[mesh] (0,\y)--(3.84,\y);
+\end{scope}
+\path[support] (0,3.35) rectangle (3.84,3.56);
+\draw[profile] (0,0)--(2.08,0) arc[start angle=180,end angle=100,x radius=2.13,y radius=1.422]--(3.84,3.35)--(0,3.35)--cycle;
+\foreach \x in {1.04,1.56}\foreach \y in {1.05,1.84}\node[dot] at (\x,\y){};
+\draw[ForceRed] (-.65,0)--(-.65,3.35);
+\foreach \i in {0,...,6}\draw[load] (-.65,3.35*\i/6)--(0,3.35*\i/6);
+\node[align=left,left] at (-.65,1.66){$v_x=1$\\$t_y=0$};
+\node[align=left,right] at (4.33,2.68){$v_y=0$\\$t_x=0$};
+\node at (1.92,3.84){Fixed wall};
+\foreach \i in {1,...,5}\node[below] at ({(\i-1)*.52},0){\i};
+\foreach \i/\y in {6/.51,11/1.05,19/1.84,27/2.6,35/2.95}\node[anchor=south west,inner sep=1pt] at (0,\y){\i};
+\foreach \i/\y in {42/3.35,34/2.6,26/1.84,18/1.4}\node[right] at (3.84,\y){\i};
+\foreach \i/\x/\y in {10/2.2/.51,16/2.78/1.05,17/3.31/1.28}\node[above left,inner sep=1pt] at (\x,\y){\i};
+\node at (1,-.67){$v_y=0,\,t_x=0$};
+\node[fill=white,inner sep=1pt] at (3.44,.46){$v_x=0,\,v_y=0$};
+\end{tikzpicture}

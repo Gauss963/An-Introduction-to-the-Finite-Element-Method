@@ -1,0 +1,55 @@
+\begin{tikzpicture}[font=\small,scale=1.4]
+\draw[profile,fill=Light] (0,0)--(2,0)--(2,2)--(0,2)--cycle;
+\draw[profile,fill=Light] (0,2)--(2,2)--(2,3.5)--(0,3.5)--cycle;
+\draw[profile,fill=Light] (2,0)--(4,0)--(4,2)--(2,2)--cycle;
+\draw[profile,fill=Light] (2,2)--(4,2)--(4,3.5)--(2,3.5)--cycle;
+\draw[profile,fill=Light] (4,0)--(5,0)--(5,2)--(4,2)--cycle;
+\draw[profile,fill=Light] (4,2)--(5,2)--(4,3.5)--cycle;
+\draw[profile,fill=Light] (5,0)--(6.4,0)--(5,2)--cycle;
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]above right:1}] at (0,0){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:2}] at (0,1){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]below right:3}] at (0,2){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:4}] at (0,2.75){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]below right:5}] at (0,3.5){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]above:6}] at (1,0){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]below:7}] at (1,2){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]below:8}] at (1,3.5){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]above right:9}] at (2,0){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:10}] at (2,1){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]below right:11}] at (2,2){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:12}] at (2,2.75){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]below right:13}] at (2,3.5){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]above:14}] at (3,0){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]below:15}] at (3,2){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]below:16}] at (3,3.5){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]above left:17}] at (4,0){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:}] at (4,1){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]above left:19}] at (4,2){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]left:}] at (4,2.75){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:21}] at (4,3.5){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]above:22}] at (4.5,0){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]below:23}] at (4.5,2){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:24}] at (4.5,2.75){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:}] at (5,1){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]above:}] at (5,0){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:27}] at (5,2){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:}] at (5.7,0){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:29}] at (5.7,1){};
+\node[joint,inner sep=1.25pt,label={[font=\scriptsize]right:30}] at (6.4,0){};
+\node[member,fill=white,inner sep=1.1pt] at (1,1){1};
+\node[member,fill=white,inner sep=1.1pt] at (1,2.74){2};
+\node[member,fill=white,inner sep=1.1pt] at (3,1){3};
+\node[member,fill=white,inner sep=1.1pt] at (3,2.74){4};
+\node[member,fill=white,inner sep=1.1pt] at (4.5,1){5};
+\node[member,fill=white,inner sep=1.1pt] at (4.32,2.35){6};
+\node[member,fill=white,inner sep=1.1pt] at (5.46,0.62){7};
+
+\foreach \i in {1,...,7}\draw[load] (.5*\i,3.52)--(.5*\i,{3.5+1.36-.34*abs(4-\i)});
+\draw[ForceRed] (0,3.5)--(2,4.86)--(4,3.5);
+\draw[Guide] (2,4.27)--(2.82,5.12) node[right]{$q_0$} (0,2.5)--(-1.1,2.24) node[left]{$u=u_0$}
+ (4.74,2.34)--(6,2.94) node[right]{$u=u_1$} (1.5,0)--(1.82,-1.08) node[below]{$q_n=0$};
+\foreach \i in {0,2,4,5,6.4}\draw[Guide] (\i,-.1)--(\i,-.52);
+\foreach \x/\d/\t in {0/2/2,2/2/2,4/1/1,5/1.4/1.4}\draw[measure] (\x,-.36)--++(\d,0) node[midway,below]{\t\ cm};
+\foreach \i in {0,2,3.5}\draw[Guide] (-.1,\i)--(-.58,\i);
+\draw[measure] (-.42,0)--(-.42,2) node[midway,left]{2 cm} (-.42,2)--(-.42,3.5) node[midway,left]{1.5 cm};
+\end{tikzpicture}

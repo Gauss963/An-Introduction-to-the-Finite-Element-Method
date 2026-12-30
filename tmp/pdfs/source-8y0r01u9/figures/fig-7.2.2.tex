@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\footnotesize,
+ routine/.style={rounded corners=4pt,draw=FieldTeal,thick,align=center,minimum width=3.1cm,minimum height=1.35cm},
+ phase/.style={routine,draw=BodyBlue,fill=Light,minimum width=4.14cm},
+ forward/.style={axis,draw=BodyBlue,semithick},
+ back/.style={axis,draw=FieldTeal,semithick}]
+\node[phase,minimum height=1.62cm] (pre) at (0,0){PREPROCESSOR};
+\node[phase,rounded corners=12pt,minimum height=5.87cm] (proc) at (0,-4.61){PROCESSOR};
+\node[phase,minimum height=1.62cm] (post) at (0,-9.2){POSTPROCESSOR};
+\node[routine] (ec) at (5.48,0){ECHODATA\\and\\MESH1D};
+\node[routine] (as) at (5.48,-2.57){ASSEMBLE};
+\node[routine] (bd) at (5.48,-4.61){BOUNDARY};
+\node[routine] (eq) at (5.48,-6.63){EQNSOLVR\\or\\EIGNSLVR};
+\node[routine] (po) at (5.48,-9.2){POSTPROC\\or\\REACTION};
+\node[routine,minimum height=1.88cm] (co) at (9.83,-3.25){COEFFCNT\\or\\TRANSFRM};
+\node[routine,minimum height=1.05cm] (sh) at (9.83,-6.46){SHAPE1D};
+\draw[forward] (pre)--(proc);
+\draw[forward] (proc)--(post);
+\foreach \a/\b in {pre/ec,proc/as,proc/bd,proc/eq,post/po}{
+ \draw[forward] ([yshift=6pt]\a.east |- \b.west)--([yshift=6pt]\b.west);
+ \draw[back] ([yshift=-6pt]\b.west)--([yshift=-6pt]\a.east |- \b.west);}
+\draw[forward] (as.east)--(as.east -| co.west);
+\draw[back] ([yshift=-12pt]as.east -| co.west)--([yshift=-12pt]as.east);
+\draw[forward] ([xshift=-16pt]co.south)--([xshift=-16pt]sh.north);
+\draw[back] ([xshift=16pt]sh.north)--([xshift=16pt]co.south);
+\draw[forward] ([yshift=-7pt]po.east)-|([xshift=16pt]sh.south);
+\draw[back] ([xshift=-16pt]sh.south)|-([yshift=7pt]po.east);
+\end{tikzpicture}

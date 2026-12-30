@@ -1,0 +1,37 @@
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \k in {0,1}{
+ \begin{scope}[shift={(7.8*\k,0)}]
+ \draw[Guide,fill=Guide!10] (-1.84,0)--(1.84,0)..controls(2.25,-2.04) and (1.53,-2.08)..(.18,-2.04)..controls(-2.01,-1.81) and (-2.48,-1.53)..cycle;
+ \foreach \x/\y/\a in {-1.57/-.35/12,-1.32/-1.08/35,-.9/-.64/120,-.45/-1.13/15,-.69/-.28/67,-.14/-.49/89,-.33/-1.61/39,.1/-.84/20,.56/-.37/143,.46/-1.41/88,1.1/-.66/26,1.37/-1.51/-10,1.52/-.22/65,.83/-1.03/160,1.54/-.96/77,.08/-1.8/110,-1.69/-.71/83}
+ \draw[Guide,fill=white,shift={(\x,\y)},rotate=\a] (-.19,-.08)--(.11,-.08) to[bend left=28] (.19,.08)--cycle;
+ \draw[Ink,very thick] (-1.84,0)--(1.84,0);
+ \draw[profile,fill=Light] (-.34,0) rectangle (.34,5.42);
+ \foreach \s in {-1,1}\draw[BodyBlue] (.23*\s,0)--++(0,5.42);
+ \foreach \j/\p in {1/35,2/32,3/30,4/25}{
+  \begin{scope}[shift={(0,1.35*\j)}]
+  \foreach \s in {-1,1}{
+   \begin{scope}[xscale=\s]
+   \draw[FieldTeal,fill=FieldTeal!14] (.34,0)--(.95,0)--(.34,-.26)--cycle;
+   \draw[load,thick] (.61,.91)--(.61,.02);
+   \ifnum\k=0
+    \draw[BodyBlue] (.34,.04)--(2.92,.04)--(2.7,-.44)--(1.2,-.44)--(.8,.04) (1.2,-.44)--(1.57,.04)--(1.95,-.44)--(2.32,.04)--(2.7,-.44);
+   \fi
+   \end{scope}}
+  \node[circle,draw=BodyBlue,fill=white,inner sep=1.2pt] at (0,-.12){};
+  \ifnum\k=0
+   \node[draw=Guide,circle,inner sep=1.9pt] at (3.41,-.34){\j};
+  \else
+   \node[left] at (-.76,.76){\p,000 lb};
+   \node at (0,-.44){\the\numexpr5-\j\relax};
+   \draw[Guide] (1.07,0)--(2.04,0);
+   \draw[measure] (1.84,0)--(1.84,-1.35) node[midway,right]{12.5 ft.};
+  \fi
+  \end{scope}}
+ \ifnum\k=0
+  \node at (.9,6.52){Load};\node at (3.39,1.57){Floor};
+ \else
+  \node at (0,.21){5};
+  \draw[axis] (1.3,5.4)--(1.3,4.67) node[below]{$x$};
+ \fi
+ \end{scope}}
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\scriptsize,inner sep=2pt]
+\begin{scope}[shift={(0,3.24)}]
+\draw[profile,pattern=dots,pattern color=Guide] (-2,0) rectangle (2,.14);
+\draw[ForceRed] (-2,.89)--(2,.89);
+\foreach \i in {-4,...,4}\draw[load] (.5*\i,.14)--(.5*\i,.89);
+\draw[Guide] (-.27,.89)--(.12,1.26)node[right]{$q(x,y)=q_0$};
+\end{scope}
+\draw[profile,fill=Light] (-2,-2) rectangle (2,2);
+\foreach \s in {-1,1}\draw[guide] (1.91*\s,-2)--(1.91*\s,2);
+\draw[axis] (0,0)--(3.36,0)node[right]{$x$};
+\draw[axis] (0,0)--(0,2.99)node[left]{$y$};
+\foreach \s in {-1,1}{
+\draw[measure] (2.56,0)--node[fill=white]{$b/2$}(2.56,2*\s);
+\draw[measure] (0,2.43)--node[fill=white]{$a/2$}(2*\s,2.43);}
+
+\foreach \i in {0,1}\draw[mesh] (\i,0)--(\i,2) (0,\i)--(2,\i);
+\foreach \i in {0,...,4}\foreach \j in {0,...,4}\node[dot,inner sep=1.16pt] at (.5*\i,.5*\j){};
+\foreach \i in {0,1,2}\node[below] at (.5*\i,0){\the\numexpr\i+1\relax};
+\node[left] at (0,1){11};\node[above right,inner sep=.8pt] at (2,2){25};
+\node[below,align=center] at (0,-2.24){Simply supported at $x=\pm a/2$\\and under uniform load\\Use $2\times2$ mesh for CPT(C)};
+\end{tikzpicture}

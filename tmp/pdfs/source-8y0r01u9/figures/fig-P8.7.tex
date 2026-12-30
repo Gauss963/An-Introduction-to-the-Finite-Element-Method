@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small]
+\foreach \x/\p in {0/a,7/b}{
+\begin{scope}[xshift=\x cm]
+\draw[axis] (0,0)--(4.65,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,4.35) node[left]{$y$};
+\draw[Guide] (0,-.12)--(0,-.58) (3.2,-.12)--(3.2,-.58) (3.32,0)--(3.78,0) (3.32,3.2)--(3.78,3.2);
+\draw[measure] (0,-.39)--(3.2,-.39) node[midway,below]{0.5} (3.59,0)--(3.59,3.2) node[midway,right]{0.5};
+\node at (1.6,-1.2){(\p)};
+\ifnum\x=0
+ \draw[profile,fill=Light] (0,0)--(3.2,0)--(3.2,3.2)--cycle;
+ \node at (.72,.22){1};\node at (2.98,2.51){3};
+\else
+ \draw[profile,fill=Light] (0,0) rectangle (3.2,3.2);
+ \node[joint,label=below right:4] at (0,3.2){};
+ \node at (.25,.26){1};\node at (2.95,2.94){3};
+\fi
+\node at (2.95,.26){2};
+\foreach \p in {(0,0),(3.2,0),(3.2,3.2)}\node[joint] at \p{};
+\end{scope}}
+\end{tikzpicture}

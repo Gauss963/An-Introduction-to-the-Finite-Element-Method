@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\scriptsize,x=.73cm,y=.64cm]
+\draw[profile,fill=Light] (0,0) rectangle (8,4);
+\path[support] (0,0) rectangle (8,-.41);
+\foreach \i in {.75,1.5,2.25,3,4.25,5.5,6.75}\draw[mesh] (\i,0)--(\i,4);
+\foreach \i in {1,2,3}\draw[mesh] (0,\i)--(8,\i);
+\foreach \i in {0,...,4}{
+ \node[right] at (8,\i){\the\numexpr9*\i+9\relax};
+ \ifnum\i>0\node[left] at (0,\i){\the\numexpr9*\i+1\relax};\fi
+ \draw[load] (.75*\i,5.33)--(.75*\i,4);}
+\draw[ForceRed] (0,5.33)--(3,5.33);
+\draw[Guide] (3,4.85)--(3.73,5.36)node[right]{$p_0=100$ kN/m$^2$};
+\draw[Guide] (0,0)--(-.6,-.97)node[left]{1};
+\draw[measure] (-1.45,0)--node[fill=white]{4 m}(-1.45,4);
+\draw[measure] (0,-.84)--node[fill=white]{8 m}(8,-.84);
+\draw[measure] (0,-1.45)--node[fill=white]{3 m}(3,-1.45);
+\node at (4,-2.16){Plane strain\quad $E=40$ GPa, $\nu=0.15$};
+\draw[profile,pattern=dots,pattern color=Guide] (10,0) rectangle (10.4,4);
+\draw[axis] (9.1,-.51)--(10,-.51);
+\draw[axis] (11.85,.1)node[above]{$h=1$ cm}--(11.18,-.51)--(10.4,-.51);
+\end{tikzpicture}

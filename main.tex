@@ -75,7 +75,7 @@
 \newcommand{\examplehead}[2]{\par\Needspace{5\baselineskip}\bigskip\noindent
   \hypertarget{example.#1}{}\textcolor{ForceRed}{\bfseries Example~#1}\enspace\textbf{#2}\par\nopagebreak\smallskip\noindent\ignorespaces}
 \newcommand{\problem}[1]{\par\medskip\noindent\hypertarget{problem.#1}{}\textbf{#1}\enspace\ignorespaces}
-\newcommand{\backsection}[1]{\section*{#1}\markright{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\backsection}[1]{\Needspace{5\baselineskip}\section*{#1}\phantomsection\markright{#1}\addcontentsline{toc}{section}{#1}}
 \newcommand{\frontchapter}[1]{\chapter*{#1}\markboth{#1}{#1}\addcontentsline{toc}{chapter}{#1}}
 \newcommand{\figcap}[2]{\renewcommand{\thefigure}{#1}\caption{#2}\label{fig:#1}}
 \newcommand{\tabcap}[2]{\renewcommand{\thetable}{#1}\caption{#2}\label{tab:#1}}
@@ -90,7 +90,8 @@
 \input{publication}
 \blankleaf
 \begingroup
-\small\tableofcontents\clearpage
+\small\linespread{1.025}\selectfont
+\tableofcontents\clearpage
 \endgroup
 \ifodd\value{page}\else\blankleaf\fi
 \input{preface}

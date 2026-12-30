@@ -1,0 +1,38 @@
+\begin{tikzpicture}[font=\footnotesize,brc/.style={decorate,decoration={brace,amplitude=3pt},Guide}]
+\foreach \x/\s in {0/-1,12/1}{
+ \path[support] (\x,-1.03) rectangle (\x+.32*\s,1.03);
+ \draw[Ink,very thick] (\x,-1.03)--(\x,1.03);}
+\draw[Ink,thick] (0,0)--(12,0);
+\draw[BodyBlue,very thick] (0,0)..controls(.73,1) and (1.76,2)..(2.45,2)
+ ..controls(3.18,2) and (3.88,1.61)..(4.52,1.25)
+ ..controls(5.77,.55) and (6.31,-.71)..(7.31,-.71)
+ ..controls(8.14,-.71) and (8.56,1.65)..(9.72,1.65)
+ ..controls(10.49,1.65) and (11.07,.71)..(12,0);
+\draw[FieldTeal,thick] (0,0)..controls(.92,.49) and (1.77,.95)..(2.45,.95)
+ ..controls(4.86,.95) and (6.08,-.29)..(7.31,-.29)
+ ..controls(8.23,-.29) and (8.91,.78)..(9.72,.78)
+ ..controls(10.52,.78) and (11.16,.48)..(12,0);
+\draw[ForceRed,thick] (0,0)..controls(.79,-.81) and (1.6,-1.04)..(2.45,-1.2)
+ ..controls(3.3,-1.36) and (3.93,-1.47)..(4.52,-1.47)
+ ..controls(6.23,-1.47) and (6.16,1.39)..(7.16,1.39)
+ ..controls(8.41,1.39) and (9.52,-.94)..(10.75,-.94)..controls(11.42,-.94) and (11.6,-.63)..(12,0);
+\draw[dashed,Guide] (2.45,0)--(4.52,-1.47) (2.45,-1.2)--(4.52,0);
+\draw[Guide,thin] (2.45,-1.2)--(2.45,2) (4.52,-1.47)--(4.52,1.25) (7.31,-.71)--(7.31,1.38) (9.72,-.35)--(9.72,1.65);
+\foreach \x in {0,2.45,4.52,7.31,9.72,12}\node[joint] at (\x,0){};
+\node[below right] at (0,-.08){1};
+\node[below right] at (2.37,-.06){2};
+\node[above] at (-.34,1.13){$u_1(t_1)=0$};
+\node[above] at (12,1.13){$u_N(t_1)=0$};
+\foreach \x/\y/\z/\a/\b/\i in {2.23/2/0/1.84/2.46/2,4.3/1.25/0/4.2/2.2/3,7.09/1.39/0/6.58/2/4,9.5/1.65/0/9.16/2.16/N-1}{
+ \draw[brc] (\x,0)--(\x,\y);
+ \draw[Guide,thin] (\x-.11,\y/2)--(\a,\b) node[above,BodyBlue]{$u_{\i}(t_1)$};}
+\draw[brc] (2.68,.95)--(2.68,0);
+\draw[Guide] (2.79,.475)--(3.53,3) node[above,FieldTeal]{$u_2(t_2)$};
+\draw[brc] (2.22,-1.2)--(2.22,0);
+\draw[brc] (4.74,0)--(4.74,-1.47);
+\draw[Guide] (2.11,-.6)--(.62,-1.91) node[below,ForceRed]{$u_2(t_3)$}
+ (4.85,-.735)--(6.36,-1.9) node[below,ForceRed]{$u_3(t_3)$}
+ (10.34,-.85)--(9.43,-1.97) node[below,ForceRed]{Deflection at time $t_3$};
+\draw[Guide] (2.95,-.91)--(3.02,-2.31) node[below]{$\psi_1^{(2)}(x)$}
+ (4.07,-1.15)--(4.76,-2.31) node[below]{$\psi_2^{(2)}(x)$};
+\end{tikzpicture}

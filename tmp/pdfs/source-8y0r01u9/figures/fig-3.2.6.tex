@@ -1,0 +1,31 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light] (0,-.18) rectangle (8,.18);
+\draw[Guide] (-2.42,-.92)--(-2.42,2.22);
+\foreach \x/\i/\h in {0/1/.71,4/2/1.39,8/3/2.07}{
+ \draw[Guide] (\x,.21)--(\x,\h+.15);
+ \draw[axis] (-2.42,\h)--(\x,\h) node[midway,fill=white,inner sep=1pt] {$x_\i^e$};
+ \draw[profile,fill=white] (\x,0) circle(.16);}
+\node at (-.37,-.41) {1};
+\node at (4,-.47) {2};
+\node at (8.38,-.41) {3};
+\draw[Guide] (0,-.21)--(0,-1.48) (8,-.21)--(8,-1.48);
+\draw[axis] (-2.42,-.59)--(-1.26,-.59) node[right] {$x$};
+\draw[axis] (0,-.59)--(1.16,-.59) node[right] {$\bar x$};
+\draw[measure] (0,-1.28)--(8,-1.28) node[midway,fill=white] {$h_e$};
+\node at (4,-2.22) {(a)};
+\begin{scope}[yshift=-7.44cm]
+\draw[axis] (0,0)--(9.31,0) node[right] {$\bar x$};
+\draw[axis] (0,0)--(0,4.03) node[left] {$\psi_i^e(\bar x)$};
+\foreach \x/\i in {0/1,4/2,8/3} \node at (\x,-.63) {\i};
+\draw[guide] (4,0)--(4,2.8) (8,0)--(8,2.8);
+\foreach \x in {-.67,4.78,8.61}
+ \draw[measure] (\x,0)--(\x,2.8) node[midway,fill=white,inner sep=1pt] {$1.0$};
+\draw[profile] plot[domain=0:1,samples=71] ({8*\x},{2.8*(1-\x)*(1-2*\x)});
+\draw[FieldTeal,thick] plot[domain=0:1,samples=71] ({8*\x},{11.2*\x*(1-\x)});
+\draw[ForceRed,thick] plot[domain=0:1,samples=71] ({8*\x},{2.8*\x*(2*\x-1)});
+\draw[BodyBlue] (.31,2.48)--(.84,3.03) node[above] {$\psi_1^e(\bar x)$};
+\draw[FieldTeal] (3.1,2.66)--(2.79,3.42) node[above] {$\psi_2^e(\bar x)$};
+\draw[ForceRed] (7.31,2.12)--(6.61,2.84) node[above] {$\psi_3^e(\bar x)$};
+\node at (4,-1.36) {(b)};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+\begin{tikzpicture}[font=\small]
+\draw[axis] (-1.1,0)--(.24,0) node[right]{$x$};
+\draw[axis] (-1.1,0)--(-1.1,1.52) node[left]{$y$};
+\foreach \i/\x/\y in {0/0/2.93,1/.18/4.2,2/.64/5.38,3/1.95/5.91,4/3.34/5.39,5/4.61/4.11,6/4.73/2.6,7/4.2/.65,8/2.97/-.12,9/1.89/0,10/.72/.74,11/.06/1.68}
+\coordinate (a\i) at (\x,\y);
+\foreach \i/\x/\y in {0/1.01/2.9,1/1.4/3.84,2/1.39/4.75,3/2/5.1,4/2.87/4.68,5/3.54/3.86,6/3.75/2.65,7/3.35/1.65,8/2.88/1.02,9/2.15/1.12,10/1.3/1.37,11/1.08/2.08}
+\coordinate (b\i) at (\x,\y);
+\draw[profile] plot[smooth cycle,tension=.83] coordinates {(a0)(a1)(a2)(a3)(a4)(a5)(a6)(a7)(a8)(a9)(a10)(a11)};
+\draw[mesh,fill=Light] (a0)--(a1)--(a2)--(a3)--(a4)--(a5)--(a6)--(a7)--(a8)--(a9)--(a10)--(a11)--cycle;
+\draw[mesh] (b0)--(b1)--(b2)--(b3)--(b4)--(b5)--(b6)--(b7)--(b8)--(b9)--(b10)--(b11)--cycle;
+\foreach \i in {0,...,11}{\draw[mesh] (a\i)--(b\i);\node[joint,inner sep=.88pt] at (a\i){};\node[joint,inner sep=.88pt] at (b\i){};}
+\coordinate (c1) at (2.42,3.35);\coordinate (c2) at (2.42,2.65);\coordinate (c3) at (2.42,1.88);
+\draw[mesh] (b1)--(b4) (b1)--(c1)--(b5) (c1)--(c2)--(c3)--(b9) (c2)--(b6) (c3)--(b7);
+\draw[mesh,fill=FieldTeal!24] (b0)--(c2)--(c3)--(b11)--cycle;
+\foreach \i in {1,2,3}\node[joint,inner sep=.88pt] at (c\i){};
+\node at (1.59,2.43){$\Omega$};
+\draw[Guide] (2.4,5.87) to[out=60,in=180] (2.98,6.29) node[right]{$\Gamma$};
+\draw[axis,Guide] (2.07,2.1)--(6.41,3.9);
+\begin{scope}[shift={(6.5,2.42)}]
+\draw[profile,fill=FieldTeal!24] (0,2.42)--(2.91,1.91)--(2.34,0)--(.45,.56)--cycle;
+\foreach \p in {(0,2.42),(2.91,1.91),(2.34,0),(.45,.56)}\node[dot] at \p{};
+\draw[Guide] (1.46,3.89)--(1.46,2.164)--(3.74,2.164);
+\draw[axis] (1.46,2.164)--++(80:1.53) node[above right]{$\hat{\mathbf n}$};
+\draw (2.4,2.164) arc (0:80:.94) node[midway,above right]{$\alpha$};
+\draw (2.78,1.47)--(3.41,1.47)--(3.82,1.71) node[right]{$\Gamma_e$}
+(1.45,1.03)--(.82,.04) node[below]{$\Omega_e$};
+\draw[load] (2.34,0)--(3.37,0) node[right]{$u_x^i$};
+\draw[load] (2.34,0)--(2.34,1.16) node[left]{$u_y^i$};
+\node[below left] at (2.34,0){$i$};
+\draw (2.34,0) to[out=-7,in=60] (2.62,-.78) node[below,align=center]{Displacement degrees of\\freedom at a typical node $i$};
+\end{scope}
+\node at (2.42,-.68){(a)};\node at (8.63,-.68){(b)};
+\end{tikzpicture}

@@ -1,0 +1,58 @@
+\begin{tikzpicture}[scale=.954,font=\footnotesize]
+\draw[axis] (0,7.76)--(1.38,7.76) node[right]{$x$};
+\draw[axis] (0,7.76)--(0,6.8) node[below]{$z$};
+\node[draw=Guide,fill=Light,align=center,inner sep=6pt] at (6.87,7.65)
+ {The $y$-axis is out of the plane of the paper, and\\
+ $\theta$ is measured clockwise from $x$-axis to $\bar x$-axis.\\
+ $A=10~\mathrm{in.}^2,\quad I=10~\mathrm{in.}^4,\quad E=30\times10^6~\mathrm{psi}$};
+\path[support] (-.71,0) rectangle (.71,-.25) (3.32,5.24) rectangle (3.55,6.38);
+\draw[Ink,thick] (-.71,0)--(.71,0) (3.32,5.24)--(3.32,6.38);
+\draw[Guide] (0,0)--(4.64,0) (0,3.32)--(4.64,3.32) (3.32,5.81)--(4.64,5.81)
+ (3.32,5.22)--(3.32,2.41);
+\draw[truss,line width=2.7pt] (0,0)--(0,3.32) node[below right]{B}--(3.32,5.81);
+\draw[ForceRed] (-.78,0)--(-.78,3.32);
+\foreach \j in {0,...,8}\draw[load] (-.78,.415*\j)--(0,.415*\j);
+\node[left] at (-.78,1.66){$\dfrac{P}{72}~\mathrm{lb/in.}$};
+\draw[load] (0,5.04) node[left]{$2P$}--(0,3.32);
+\draw[load] (1.66,6.16) node[above]{$4P$}--(1.66,4.565);
+\draw[Guide] (0,5.04)--(0,6.08);
+\draw[measure] (0,5.65)--(1.66,5.65) node[midway,below]{72 in.};
+\draw[measure] (0,2.61)--(3.32,2.61) node[midway,below]{144 in.};
+\draw[measure] (4.22,0)--(4.22,3.32) node[midway,fill=white]{144 in.};
+\draw[measure] (4.22,3.32)--(4.22,5.81) node[midway,fill=white]{108 in.};
+\draw[Guide,<-] (0,1.14) arc(90:0:1.14) node[pos=.48,right]{$\alpha_1=-90^\circ$};
+\draw[Guide,->] (2.38,3.32) arc(0:36.87:2.38) node[midway,left]{$\alpha_2$};
+\draw[Guide] (2.3,5.045)--(2.9,5.045) node[midway,below]{4}--(2.9,5.495) node[midway,right]{3};
+\node at (2.43,-.77){$\alpha_2=-\tan^{-1}\!\left(\dfrac34\right)$};
+\node at (.34,.32){1};\node at (-.34,3.61){2};\node at (2.95,5.98){3};
+\node[member] at (.53,1.84){1};\node[member] at (2.1,5.49){2};
+\begin{scope}[shift={(7.48,.8)}]
+ \draw[truss,line width=2.7pt] (0,0)--(0,3.87);
+ \foreach \y/\n/\m/\k/\q/\r in {0/1/2/3/1/2,3.87/2/5/6/3/4}{
+  \draw[load] (-.95,\y) node[left]{$\bar Q_\m^1+\bar q_\q^1$}--(0,\y);
+  \draw[load] (0,\y)++(-12:.78) arc(-12:202:.78);
+  \node[joint] at (0,\y){};\node[right] at (.05,\y){\n};}
+ \draw[load] (0,-1.05) node[below]{$\bar Q_1^1+\bar f_1^1$}--(0,-.1);
+ \draw[load] (0,4)--(0,5.13) node[above]{$\bar Q_4^1+\bar f_2^1$};
+ \node at (-1.19,-.81){$\bar Q_3^1+\bar q_2^1$};
+ \node at (1.45,4.69){$\bar Q_6^1+\bar q_4^1$};
+ \node[member] at (-.56,2.45){1};
+ \draw[axis] (-1.96,1.39)--++(0,1.22) node[above]{$\bar x$};
+ \draw[axis] (-1.96,1.39)--++(.89,0) node[right]{$\bar z$};
+\end{scope}
+\begin{scope}[shift={(9.65,1.11)}]
+ \draw[truss,line width=2.7pt] (0,0)--(2.88,2.16);
+ \node[member] at (.89,1.23){2};
+ \draw[load] (0,2.05) node[above]{$2P$}--(0,0);
+ \draw[load] (1.44,3.02) node[above]{$4P$}--(1.44,1.08);
+ \draw[load] (-1,-.75) node[below]{$\bar Q_1^2$}--(0,0);
+ \draw[load] (2.88,2.16)--++(.87,.6525) node[above]{$\bar Q_4^2$};
+ \foreach \x/\y/\j/\k/\l in {0/0/1/2/3,2.88/2.16/2/5/6}{
+  \draw[load] (\x,\y)--++(.75,-1) node[below]{$\bar Q_\k^2$};
+  \draw[load] (\x,\y)++(-62:.67) arc(-62:113:.67) node[above left]{$\bar Q_\l^2$};
+  \node[joint] at (\x,\y){};\node[below=3pt] at (\x,\y){\j};}
+ \draw[axis] (1.34,-.14)--++(.96,.72) node[right]{$\bar x$};
+ \draw[axis] (1.34,-.14)--++(.69,-.92) node[below]{$\bar z$};
+\end{scope}
+\node at (1.66,-1.67){(a)}; \node at (9.49,-1.67){(b)};
+\end{tikzpicture}

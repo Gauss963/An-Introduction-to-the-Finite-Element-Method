@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small]
+\draw[axis] (0,0)--(5.7,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,4.8) node[left]{$y$};
+\draw[profile,fill=Light] (1,1)--(4,1.5)--(2.5,4)--cycle;
+\foreach \x/\y/\i/\p in {1/1/1/below,4/1.5/2/right,2.5/4/3/above}
+ \node[joint,label=\p:{$(\x,\y)$}] at (\x,\y){};
+\node at (1.35,1.3){1};\node at (3.58,1.66){2};\node at (2.5,3.55){3};
+\node at (2.75,-.57){(a)};
+\begin{scope}[xshift=7.9cm]
+\draw[axis] (0,0)--(5.7,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,4.8) node[left]{$y$};
+\draw[profile,fill=Light] (1,1) rectangle (4.5,3.5);
+\foreach \x/\y/\i/\p/\a in {1/1/1/below/above right,4.5/1/2/right/above left,4.5/3.5/3/above/below left,1/3.5/4/above/below right}
+ \node[joint,label=\p:{$(\x,\y)$},label=\a:\i] at (\x,\y){};
+\node at (2.75,-.57){(b)};
+\end{scope}
+\end{tikzpicture}

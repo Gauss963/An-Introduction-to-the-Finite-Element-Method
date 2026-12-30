@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=.137cm,y=2.65cm,font=\small]
+\draw[axis] (0,0)--(98,0);\draw[axis] (0,0)--(0,3.27) node[left]{$v_t$};
+\foreach \x in {0,10,...,90}\draw (\x,0)--++(0,-.06) node[below]{$\x^\circ$};
+\foreach \y in {0,1,2,3}\draw (0,\y)--++(-1.2,0) node[left]{\y.0};
+\foreach \y in {.5,1.5,2.5}\draw (0,\y)--++(-.78,0);
+\node at (47,-.44){Angle, $\theta$};
+\draw[Ink,thick,domain=0:90,samples=72] plot (\x,{2*sin(\x)});
+\draw[Guide] (52,{2*sin(52)})--(54,1.35) node[right]{Potential solution};
+\draw[BodyBlue,only marks,mark=o,mark size=1.9pt] plot coordinates {(6.95,0)(28.66,.8013)(58.89,1.9653)(82.72,2.5879)(5.3,2.51)};
+\draw[BodyBlue,only marks,mark=*,mark size=1.65pt] plot coordinates {(6.95,.4285)(28.66,1.2276)(58.89,1.9883)(82.72,2.1460)(5.3,2.25)};
+\draw[FieldTeal,only marks,mark=triangle,mark size=2.65pt] plot coordinates {(10.705,.3967)(31.93,1.1512)(53.59,1.8448)(77.57,2.5072)(5.3,1.99)};
+\draw[FieldTeal,only marks,mark=triangle*,mark size=2.35pt] plot coordinates {(10.705,.4066)(31.93,1.1789)(53.59,1.7357)(77.57,2.1371)(5.3,1.73)};
+% Q2 plotted points read off the print.
+\draw[ForceRed,dashed,mark=diamond,mark size=2.75pt,mark options={solid,fill=white}] plot coordinates
+{(3.6,.13)(11.3,.41)(17.1,.66)(23.5,.90)(31.2,1.16)(37.4,1.40)(45.2,1.66)(52,1.89)(59.2,2.09)(68,2.29)(77.3,2.44)(85.8,2.53)};
+\draw[ForceRed,only marks,mark=diamond,mark size=2.75pt] plot coordinates {(5.3,1.47)};
+\foreach \lab/\y in {SFF/2.51,VPF/2.25}\node[right] at (7.7,\y){\lab, mesh T1};
+\foreach \lab/\y in {SFF/1.99,VPF/1.73}\node[right] at (7.7,\y){\lab, mesh Q1};
+\node[right] at (7.7,1.47){SFF, mesh Q2};
+\node[right,align=left] at (36,.49){SFF $=$ Stream function formulation\\VPF $=$ Velocity potential formulation};
+\end{tikzpicture}

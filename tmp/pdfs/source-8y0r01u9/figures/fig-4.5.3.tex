@@ -1,0 +1,40 @@
+\begin{tikzpicture}[font=\small]
+\path[support] (-1.02,0)--(-1.02,4.36)--(1.02,4.36)--(1.02,0)--(.66,0)--(.66,4)--(-.66,4)--(-.66,0)--cycle;
+\path[profile,fill=Light] (-.66,4)--(-.66,0) arc[start angle=180,end angle=360,x radius=.66,y radius=.23]--(.66,4);
+\draw[profile,fill=white] (0,4) ellipse (.66 and .23);
+\draw[guide] (-.227,4)--(-.227,0) arc[start angle=180,end angle=360,x radius=.227,y radius=.114]--(.227,4);
+\draw[FieldTeal,fill=FieldTeal!20] (0,4) ellipse (.227 and .114);
+\draw[axis,dashed] (0,0)--(0,5.49) node[above] {$z$};
+\draw[load,very thick] (0,4)--(0,4.91) node[right] {$P$};
+\draw[axis] (-1.22,0)--(2,0) node[right] {$r$};
+\draw[Guide] (1.02,4)--(1.86,4);
+\draw[measure] (1.49,0)--(1.49,4) node[right,midway] {$L$};
+\begin{scope}[shift={(4.55,2.42)}]
+ \path[support,even odd rule] (0,0) circle(1.85) (0,0) circle(1.56);
+ \draw[profile,fill=Light] (0,0) circle (1.56);
+ \draw[FieldTeal,fill=FieldTeal!26] (0,0) circle (.4);
+ \draw[axis] (0,0)--(0,2.23) node[above] {$x_2$};
+ \draw[axis] (0,0)--(2.57,0) node[right] {$x_1$};
+ \draw[axis] (0,0)--(35:2.52) node[right] {$r$};
+ \draw[axis] (1.94,0) arc(0:35:1.94) node[midway,right] {$\theta$};
+ \draw[axis] (0,0)--(232:1.56) node[pos=.72,above left,inner sep=1pt] {$b$};
+ \draw[FieldTeal] (-54:.4)--(-54:.73) node[below] {$a$};
+ \node at (1.74,-1.95) {$a\le r\le b$};
+\end{scope}
+\begin{scope}[xshift=11.3cm]
+ \foreach \s in {-1,1}{
+   \path[support] (2.18*\s,0) rectangle (2.69*\s,4);
+   \path[profile,fill=Light] (.85*\s,0) rectangle (2.18*\s,4);
+   \foreach \j in {0,...,4}{
+     \draw[load] (.69*\s,{.8*\j+.70})--++(0,-.6);
+     \draw[FieldTeal,semithick,-Stealth] (.39*\s,{.8*\j+.10})--++(0,.6);
+   }
+   \node[ForceRed] at (1*\s,4.4) {$\sigma_{rz}$};
+ }
+ \draw[FieldTeal,fill=FieldTeal!10] (-.22,4)--(-.22,0) arc[start angle=180,end angle=360,x radius=.22,y radius=.12]--(.22,4);
+ \draw[FieldTeal,fill=white] (0,4) ellipse (.22 and .12);
+ \draw[load,very thick] (0,4)--(0,4.96) node[above] {$P$};
+ \draw[Guide] (-2.18,4)--(-3.46,4) (-2.18,0)--(-3.46,0);
+ \draw[measure] (-3.15,0)--(-3.15,4) node[midway,right] {$L$};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,62 @@
+\begin{tikzpicture}[font=\scriptsize,inner sep=1.4pt]
+\begin{scope}[x=3.55cm,y=2.75cm,z={(2.45cm,2.45cm)}]
+\fill[ForceRed!13](0,0,0)--(0,0,1)--(0,1,1)--(0,1,0)--cycle;
+\fill[BodyBlue!18](1,0,0)--(1,0,1)--(1,1,1)--(1,1,0)--cycle;
+\fill[Light](0,1,0)--(1,1,0)--(1,1,1)--(0,1,1)--cycle;
+\draw[guide](0,0,0)--(0,0,1)--(0,1,1)(0,0,1)--(1,0,1);
+\draw[profile](0,0,0)node[left]{A}--(0,1,0)node[left]{B}--(0,1,1)node[above left]{C}--(1,1,1)node[right]{G}--(1,0,1)node[right]{H}--(1,0,0)node[right]{E}--cycle
+ (0,1,0)--(1,1,0)node[above left]{F}--(1,1,1)(1,1,0)--(1,0,0);
+\node[below left]at(0,0,1){D};
+\draw[FieldTeal,dashed,semithick](0,.5,0)--(1,.5,0)--(1,.5,.5)--(0,.5,.5)--cycle
+ (0,0,.5)--(0,.5,.5)(0,0,.5)--(1,0,.5)--(1,.5,.5);
+\draw[ForceRed](0,.44,.31)to[out=150,in=-90](-.03,1.5,0)node[above]{$100^\circ$C};
+\draw[BodyBlue](1,.29,.39)to[out=-78,in=180](1.43,.35,0)node[right]{$0^\circ$C};
+\node[BodyBlue]at(.46,1,.6){$0^\circ$C};
+\end{scope}
+\node at (3,-.89){(a)};
+\node[align=left,anchor=west,font=\footnotesize] at (7.21,4.83)
+ {On ABCD, \textcolor{ForceRed}{$100^\circ$C}\\[3pt]On EFGH, AEHD, and BFGC, \textcolor{BodyBlue}{$0^\circ$C}};
+\begin{scope}[shift={(8.38,0)},x=.99cm,y=.78cm,z={(1.03cm,1.03cm)}]
+\fill[Light](0,2,0)--(4,2,0)--(4,2,2)--(0,2,2)--cycle;
+\fill[BodyBlue!20](4,0,0)--(4,2,0)--(4,2,2)--(4,0,2)--cycle;
+\draw[axis](0,0,0)--(0,3.65,0)node[above]{$y$};
+\draw[axis](0,0,0)--(4.58,0,0)node[right]{$x$};
+\draw[guide](0,0,0)--(0,0,2);
+\draw[axis](1.25,2,2)--(1.25,2,2.48)node[above]{$z$};
+\foreach \i in {0,...,4}
+ \draw[profile](\i,0,0)--(\i,2,0)--(\i,2,2);
+\foreach \j in {0,1,2}{
+ \draw[profile](0,\j,0)--(4,\j,0)--(4,\j,2)(0,2,\j)--(4,2,\j)--(4,0,\j);
+ \foreach \i in {0,...,4}{
+  \node[dot]at(\i,\j,0){};
+  \node[dot]at(\i,2,\j){};}
+ \foreach \i in {0,1,2}\node[dot]at(4,\i,\j){};}
+\foreach \i in {0,...,4}\node[below,inner sep=2.6pt] at (\i,0,0){\the\numexpr\i+1\relax};
+\foreach \x/\y/\z/\k/\p in {0/1/0/6/left,0/2/0/11/left,1/2/0/12/above left,4/1/0/10/above left,4/2/0/15/above left,
+4/0/1/20/below right,4/1/1/25/right,4/2/1/30/above left,0/2/1/26/left,0/2/2/41/left,4/2/2/45/right,4/1/2/40/right,4/0/2/35/right}
+ \node[\p,inner sep=2.6pt]at(\x,\y,\z){\k};
+\draw[measure](-.8,0,0)--node[fill=white]{0.5 m}(-.8,2,0);
+\draw[measure](0,-.88,0)--node[fill=white]{1 m}(4,-.88,0);
+\draw[measure](4.68,-.49,0)--node[fill=white]{5 m}(4.68,-.49,2);
+\end{scope}
+\node at (11.38,-1.18){(b)};
+\foreach \l/\depth in {0/0,1/2.5,2/5}{
+\begin{scope}[shift={({5.3*\l-.6},-5.17)},x=1cm,y=1.25cm]
+\node[above,font=\footnotesize]at(2,2.59){$z=\depth$ m};
+\foreach \i/\hot/\cold in {0/35/15,1/15/5,2/5/0,3/0/0}{
+ \fill[ForceRed!\hot!Light](\i,1)rectangle(\i+1,2);
+ \fill[ForceRed!\cold!Light](\i,0)rectangle(\i+1,1);}
+\draw[profile](0,0)grid[xstep=1cm,ystep=1.25cm](4,2);
+\foreach \i/\a in {0/100,1/58.48,2/27.86,3/10.09,4/0}
+ \node[above,ForceRed] at (\i,2.05){$\a$};
+\foreach \i/\a in {0/100,1/50.70,2/19.29,3/7.15,4/0}{
+ \node[above,ForceRed,fill=white] at (\i,1.06){$\a$};
+ \node[below,ForceRed]at (\i,-.06){$\ifnum\i=0 100\else 0\fi$};
+ \foreach \j in {0,1,2}{
+  \node[dot]at(\i,\j){};
+  \ifnum\i=4\def\side{-1}\else\def\side{1}\fi
+  \ifnum\j=0\def\sg{1}\else\def\sg{-1}\fi
+  \node[BodyBlue] at (\i+.23*\side,\j+.16*\sg){\the\numexpr 15*\l+5*\j+\i+1\relax};}}
+\end{scope}}
+\node[font=\footnotesize] at (6.7,-6.14){(c)\quad\textcolor{BodyBlue}{Node number}\qquad\textcolor{ForceRed}{Temperature ($^\circ$C)}};
+\end{tikzpicture}

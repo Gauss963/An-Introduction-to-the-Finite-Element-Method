@@ -1,0 +1,42 @@
+\begin{tikzpicture}[font=\small,scale=.963]
+\node at (4.45,4.73){$\displaystyle L_i=\frac{A_i}{A}\quad\left(A=\frac12 bh,\ A_1=\frac12 bs,\ L_1=\frac{A_1}A=\frac{s}h\right)$};
+\foreach \x in {0,7.65}{
+\begin{scope}[xshift=\x cm]
+\coordinate (A) at (0,0);\coordinate (B) at (4.88,1.25);\coordinate (C) at (.89,3.65);
+\coordinate (P) at (1.83,1.51);
+\ifdim\x pt=0pt
+ \coordinate (D) at ($(B)!(A)!(C)$);
+ \coordinate (E) at ($(B)!(P)!(C)$);
+ \draw[profile,fill=Light] (P)--(B)--(C)--cycle;
+ \draw[profile] (A)--(B)--(C)--cycle;
+ \draw[mesh] (A)--(P);
+ \node at (2.42,2.03){$A_1$};
+ \node at (.84,1.68){$A_2$};
+ \node at (2.12,.95){$A_3$};
+ \draw[guide] (P)--($(P)+(B)-(E)$);
+ \coordinate (X) at ($(A)-(D)+(C)$);
+ \coordinate (Y) at ($(B)+(P)-(E)$);
+ \draw[Guide] (A)--($(A)!1.26!(X)$) (C)--($(D)!1.26!(C)$)
+ (B)--($(B)!1.15!(Y)$) (C)--($(C)!-.19!(X)$) (B)--($(B)!-.36!(Y)$);
+ \draw[measure] ($(A)!1.12!(X)$)--($(D)!1.12!(C)$) node[midway,left]{$h$};
+ \draw[measure] ($(B)+(0.21,.349)$)--($(C)+(.21,.349)$) node[midway,above]{$b$};
+ \draw[measure] (B)--(Y) node[pos=.72,right]{$s$};
+ \node[left] at (P){P};
+\else
+ \draw[profile,fill=Light] (A)--(B)--(C)--cycle;
+ \coordinate (L) at ($(A)!.5!(C)$);
+ \coordinate (R) at ($(B)!.5!(C)$);
+ \draw[Guide] (B)--($(B)!-.16!(A)$) node[right]{$L_3=0.0$}
+  ($(L)!-.25!(R)$)--($(R)!-.32!(L)$) node[right]{$L_3=0.5$}
+  ($(C)- (1.54,.394)$)--($(C)+(1.41,.361)$) node[right]{$L_3=1.0$};
+ \draw[load] (R)--++(-.36,-.6) node[right]{$L_1$};
+ \draw[load] (.32,1.35)--++(.68,-.17) node[below]{$L_2$};
+ \draw[load] (2.42,.62)--++(-.14,.59) node[right]{$L_3$};
+ \node[above left] at (P){P};
+\fi
+\node[dot] at (P){};
+\node[joint,label=below:1] at (A){};
+\node[joint,label=below right:2] at (B){};
+\node[joint,label=above:3] at (C){};
+\end{scope}}
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[Guide] (-.63,0)--(-.19,0) (-.63,2.7)--(1.43,2.7) (0,-.59)--(0,-1.41) (2.16,2.7)--(2.16,-.95) (5.4,-.74)--(5.4,-1.41);
+\draw[measure] (-.47,0)--(-.47,2.7) node[midway,right]{15 ft.};
+\draw[measure] (0,-.79)--(2.16,-.79) node[midway,below]{12 ft.};
+\draw[measure] (0,-1.26)--(5.4,-1.26) node[pos=.68,above]{30 ft.};
+\draw[truss] (0,0)--(2.16,2.7)--(5.4,0)--cycle;
+\pic at (0,0){pinned};\pic at (5.4,0){roller};
+\draw[load] (2.16,3.77) node[right]{20 kips}--(2.16,2.7);
+\foreach \x/\y/\n/\p in {0/0/1/above left,2.16/2.7/2/left,5.4/0/3/above right}\node[joint,label=\p:\n] at (\x,\y){};
+\foreach \x/\y/\n in {1.38/1.04/1,2.68/.37/2,3.56/1.01/3}\node[member] at (\x,\y){\n};
+\node[right,align=left] at (4.28,2.36){$E=30$ msi\\$A_1=15$ in.$^2$\\$A_2=20$ in.$^2$\\$A_3=15$ in.$^2$};
+\end{tikzpicture}

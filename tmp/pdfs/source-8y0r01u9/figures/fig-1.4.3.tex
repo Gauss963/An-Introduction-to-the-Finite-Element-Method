@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \x/\y/\s in {0/0/a,6/0/b,0/-4.6/c,6/-4.6/d}{
+ \node at (\x,\y-2.02) {(\s)};}
+\draw[profile] (0,0) circle(1.55);
+\node[dot] at (0,0) {};
+\draw[axis] (0,0)--(20:1.55) node[above,midway] {$R$};
+\foreach \x/\y/\n in {6/0/12,0/-4.6/5}{
+ \begin{scope}[shift={(\x,\y)}]
+ \draw[guide] (0,0) circle(1.55);
+ \draw[profile] (90:1.55) \foreach \i in {1,...,\n}{--({90+360*\i/\n}:1.55)}--cycle;
+ \foreach \i in {1,...,\n}\node[dot] at ({90+360*\i/\n}:1.55) {};
+ \end{scope}}
+\begin{scope}[shift={(6,-4.6)}]
+\draw[guide] (0,0) circle(1.55) (0,1.82)--(0,0)--(18:1.86);
+\draw[FieldTeal,very thick] (18:1.55) arc(18:90:1.55);
+\draw[profile] (18:1.55)--(90:1.55);
+\draw[measure] (18:.8) arc(18:90:.8) node[midway,above right=-1pt] {$\theta_e$};
+\draw[axis] (0,0)--(-45:1.55) node[midway,above right=-1pt] {$R$};
+\draw[Guide] (55:1.55)--(1.53,1.97) node[right] {Arc length, $S_e$};
+\draw[Guide] (1.18,.7)--(1.99,1.16) node[right] {Line length, $h_e$};
+\end{scope}
+\end{tikzpicture}

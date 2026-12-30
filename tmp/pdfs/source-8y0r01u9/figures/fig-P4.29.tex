@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[BodyBlue,fill=BodyBlue!30] (0,.7)--(.25,.89)--(5.65,.89)--(5.65,-.51)--(5.4,-.7)--cycle;
+\draw[BodyBlue] (5.4,.7)--(5.65,.89);
+\draw[profile,fill=Light] (0,-.7) rectangle (5.4,.7);
+\draw[BodyBlue,fill=BodyBlue!35] (1.52,-.17)--(3.88,-.17) arc(-90:90:.17)--(1.52,.17) arc(90:270:.17);
+\draw[BodyBlue,fill=white] (1.65,-.07)--(3.93,-.07) arc(-90:90:.12)--(1.65,.17) arc(90:270:.12);
+\foreach \x/\s in {0/-1,5.57/1}\draw[load] (\x,0)--++(.62*\s,0) node[above]{$P$};
+\draw[measure] (.33,-.7)--(.33,.7) node[right,midway]{6 in.};
+\draw[measure] (1.96,-.17)--(1.96,.17);
+\draw[Guide] (1.96,.17)--(3.23,1.24) node[above]{1.5 in.};
+\draw[Guide] (5.4,.7)--(5.4,1.14) (5.65,.89)--(5.65,1.33);
+\draw[axis] (4.89,.63)--(5.4,1.02);
+\draw[axis] (5.93,1.44) node[above]{0.2 in.}--(5.65,1.21);
+\foreach \x/\y in {0/-.7,1.35/0,2.7/-.17,4.05/0,5.4/-.7} \draw[Guide] (\x,\y)--(\x,-1.11);
+\foreach \x in {0,1.35,2.7,4.05}\draw[measure] (\x,-.99)--++(1.35,0) node[midway,below]{6 in.};
+\end{tikzpicture}

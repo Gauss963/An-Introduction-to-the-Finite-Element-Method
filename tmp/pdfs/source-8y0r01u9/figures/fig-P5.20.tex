@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[profile,fill=Light] (0,-0.13) rectangle (6,0.13);
+\path[support] (0,-.49) rectangle (-0.300,.49);
+\draw[thick] (0,-.49)--(0,.49);
+\path[support] (6,-.49) rectangle (6.300,.49);
+\draw[thick] (6,-.49)--(6,.49);
+\draw[ForceRed] (2.46,1.24)--(6,1.24);
+\foreach \j in {0,...,7}\draw[load] ({2.46+(6-2.46)*\j/7},1.24)--++(0,-1.1100);
+\draw[Guide] (0,-0.9199999999999999)--++(0,.4) (2.46,-0.9199999999999999)--++(0,.4);
+\draw[measure] (0,-0.73)--(2.46,-0.73) node[midway,fill=white,inner sep=1.35pt]{$a$};
+\draw[Guide] (2.46,-0.9199999999999999)--++(0,.4) (6,-0.9199999999999999)--++(0,.4);
+\draw[measure] (2.46,-0.73)--(6,-0.73) node[midway,fill=white,inner sep=1.35pt]{$b$};
+
+\draw[load] (2.46,2.19) node[above]{$F_0$}--(2.46,.14);
+\draw[ForceRed] (2.77,1.24) to[bend left] (3.37,1.87) node[right]{$q_0$};
+\node[joint,inner sep=3.7pt] at (2.46,0){};\node[dot] at (2.46,0){};
+\draw[Guide] (2.37,.11)--(1.54,1.06) node[left]{Hinge};
+\node at (.22,.43){1};\node at (2.21,.72){2};\node at (5.75,.34){3};
+\foreach \x/\n in {1.9/1,4.92/2}\draw[FieldTeal] (\x,-.11)--++(-.33,-1.42) node[member]{\n};
+\end{tikzpicture}

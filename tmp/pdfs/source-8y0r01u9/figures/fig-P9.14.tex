@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\footnotesize,inner sep=1.5pt]
+\draw[profile,fill=Light] (0,0)--(3.5,0)--(4.31,4.72)--(0,3.5)--cycle;
+\draw[axis] (0,0)--(4.94,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,5.21) node[left]{$y$};
+\draw[measure] (-.53,0)--(-.53,3.5) node[midway,left]{2~in.};
+\draw[measure] (0,-.53)--(3.5,-.53) node[midway,below]{2~in.};
+\node[joint,label=above right:1] at (0,0){};
+\node[joint,label=above left:2] at (3.5,0){};
+\node[joint,label=below left:3,label=right:{$(a,b)$}] at (4.31,4.72){};
+\node[joint,label=below right:4] at (0,3.5){};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\footnotesize]
+\path[support] (0-.45,0) rectangle ++(.9,-.29);
+\draw[Ink,thick] (0-.45,0)--++(.9,0);
+
+\draw[truss] (0,0)--(0,4.36)--(4.36,4.36);
+\path[support] (4.36,3.91) rectangle (4.71,4.81);
+\draw[thick] (4.36,3.91)--(4.36,4.81);
+\draw[load] (2.18,5.78) node[above]{8 kips}--(2.18,4.36);
+\draw[load] (-1.43,3.052) node[left]{10 kips}--(0,3.052);
+\node[left] at (0,.22){A};\node[above left] at (0,4.36){B};\node[above left] at (4.36,4.36){C};
+\node at (1.09,4.68){5 ft.};\node at (3.27,4.68){5 ft.};
+\node[left] at (-.08,3.74){3 ft.};\node[left] at (-.08,1.52){7 ft.};
+\node[member] at (.48,2.43){1};\node[member] at (1.83,3.9){2};
+\node at (.6,1.33){$2EI$};\node at (.73,3.9){$EI$};
+\draw[Guide] (2.42,0)--(3.73,0) (4.36,.49)--(4.36,1.76);
+\draw[measure] (3.12,0)--(3.12,4.36) node[pos=.53,fill=white,right]{10 ft.};
+\draw[measure] (0,.8)--(4.36,.8) node[pos=.45,above]{10 ft.};
+\node[align=center] at (8.07,3.44){$EI$, $EA$ are the same\\for the two members\\[4pt]$E=30\times10^6~\mathrm{lb/in.}^2$, $\nu=0.3$\\[4pt]$A=100~\mathrm{in.}^2$, $I=100~\mathrm{in.}^4$};
+\end{tikzpicture}

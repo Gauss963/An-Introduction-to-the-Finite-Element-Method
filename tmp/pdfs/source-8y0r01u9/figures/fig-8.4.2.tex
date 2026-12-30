@@ -1,0 +1,31 @@
+\begin{tikzpicture}[font=\small]
+\foreach \p/\tx/\ty/\idx in {a/4.12/7.91/1,b/0/0/2,c/8.09/0/3}{
+\begin{scope}[shift={(\tx,\ty)}]
+ \draw[profile,fill=Light] (0,0) rectangle (4.24,4.24);
+ \draw[mesh] (2.12,0)--(2.12,4.24) (0,2.12)--(4.24,2.12);
+ \draw[axis] (0,0)--(5.01,0) node[right]{$x$};
+ \draw[axis] (0,0)--(0,5.16) node[left]{$y$};
+ \ifnum\idx=1
+ \draw[mesh] (0,0)--(4.24,4.24) (0,2.12)--(2.12,4.24) (2.12,0)--(4.24,2.12);
+ \foreach \x/\y/\k in {1.46/.64/1,.62/1.5/2,3.58/.64/3,2.74/1.5/4,1.46/2.76/5,.62/3.62/6,3.58/2.76/7,2.74/3.62/8}
+ \node[member] at (\x,\y){\k};
+ \draw[measure] (0,4.77)--(4.24,4.77) node[midway,fill=white,inner sep=1pt]{$1.0$};
+ \draw[measure] (-.68,0)--(-.68,4.24) node[midway,left]{$1.0$};
+ \draw[Guide] (0,2.56)--(-.98,3.22) node[left]{$q_n=\dfrac{\partial u}{\partial n}=-\dfrac{\partial u}{\partial x}=0$}
+ (.61,0)--(.93,-.9) node[right]{$q_n=\dfrac{\partial u}{\partial n}=-\dfrac{\partial u}{\partial y}=0$};
+ \else
+ \ifnum\idx=2
+ \draw[mesh] (0,4.24)--(4.24,0) (0,0)--(4.24,4.24);
+ \else
+ \draw[mesh] (0,4.24)--(4.24,0) (2.12,4.24)--(4.24,2.12) (0,2.12)--(2.12,0);
+ \fi
+ \draw[Guide] (0,2.55)--(-.61,3.15) node[left]{$-\dfrac{\partial u}{\partial x}=0$}
+ (.61,0)--(1.13,-.89) node[right]{$-\dfrac{\partial u}{\partial y}=0$};
+ \fi
+ \foreach \x/\y/\k/\pos in {0/0/1/below,1/0/2/below,2/0/3/below,0/1/4/left,1/1/5/above,2/1/6/right,0/2/7/left,1/2/8/above,2/2/9/right}
+  \node[\pos,font=\scriptsize,text=ForceRed,fill=white,inner sep=1.25pt,outer sep=1.1pt] at (2.12*\x,2.12*\y){\k};
+ \draw[Guide] (3.12,4.24)--(3.61,5.08) node[above]{$u=0$}
+ (4.24,2.58)--(4.89,2.99) node[above]{$u=0$};
+ \node at (2.12,-1.83){(\p)};
+\end{scope}}
+\end{tikzpicture}

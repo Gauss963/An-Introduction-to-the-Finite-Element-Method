@@ -1,0 +1,33 @@
+\begin{tikzpicture}[font=\footnotesize,pipe/.style={BodyBlue,line width=4.8mm},num/.style={FieldTeal,draw,circle,inner sep=1.6pt}]
+\coordinate (a) at (0,0);
+\coordinate (b) at (3,-3.08);
+\coordinate (c) at (7.09,-4.56);
+\coordinate (d) at (4.07,-7.16);
+\coordinate (e) at (8.36,-7.85);
+\coordinate (f) at (12.53,-8.26);
+\def\network{(a)--(b)--(c)--(e)--(f) (b)--(d)--(e)}
+\draw[pipe] \network;
+\draw[Light,line width=4.2mm] \network;
+\draw[load] (-.81,.86) node[above right] {$Q=5\times10^{-4}$ m$^3$/s}--(a);
+\draw[load] (f)--++(1.03,-.11);
+\foreach \p/\i/\l in {a/1/above,b/2/left,c/3/above,d/4/left,e/5/below,f/6/below left}
+ \node[dot,label={[label distance=6pt]\l:\i}] at (\p) {};
+\foreach \x/\y/\i in {.83/-2.22/1,4.91/-4.46/2,4.15/-5.28/3,6.94/-5.97/4,5.86/-6.92/5,10.43/-8.73/6}
+ \node[num] at (\x,\y) {\i};
+\foreach \x/\y/\l/\d in {2.58/-.88/70/10,5.96/-2.95/50/7.5,2.11/-5.14/50/7.5,8.94/-5.34/55/5,5.51/-8.41/70/5,10.43/-7.07/60/8}
+ \node[align=center] at (\x,\y) {$L=\l$ m\\$D=\d$ cm};
+\begin{scope}[shift={(8.5,.17)}]
+ \draw[Guide] (-4.67,-1.88) rectangle (4.67,1.82);
+ \node at (0,1.16) {Pipe resistance, $R_e=\dfrac{128\,\mu h_e}{\pi d_e^4}$};
+ \path[profile,fill=Light] (-2.31,-.26) rectangle (2.31,.26);
+ \draw[load] (-3.83,0) node[left] {$Q_1^e$}--(-2.42,0);
+ \draw[load] (2.42,0)--(3.83,0) node[right] {$Q_2^e$};
+ \foreach \x/\k/\dir in {-2.31/1/left,2.31/2/right}{
+   \node[dot] at (\x,0) {};
+   \node[above] at (\x,.29) {$P_\k^e$};
+   \node[\dir] at (\x,-.42) {\k};
+   \draw[Guide] (\x,-.26)--(\x,-1.44);
+ }
+ \draw[measure] (-2.31,-1.08)--(2.31,-1.08) node[midway,fill=white] {$h_e$};
+\end{scope}
+\end{tikzpicture}

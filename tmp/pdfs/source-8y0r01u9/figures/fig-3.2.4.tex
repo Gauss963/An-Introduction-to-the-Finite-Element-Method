@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\footnotesize]
+\draw[very thick] (0,0)--(3.52,0);
+\draw[guide] (0,0)--(0,2) (3.52,0)--(3.52,2);
+\draw[profile] (0,2)--(3.52,0);
+\draw[FieldTeal,thick] (0,0)--(3.52,2);
+\draw[BodyBlue] (1,1.432)--(.78,2.23) node[above] {$\psi_1^e$};
+\draw[FieldTeal] (2.52,1.432)--(2.32,2.23) node[above] {$\psi_2^e$};
+\foreach \x/\n/\p in {0/1/left,3.52/2/right} \draw[profile,fill=white] (\x,0) circle(.06) node[below \p] {$\n$};
+\draw[measure] (-.38,0)--(-.38,2) node[midway,left] {1};
+\draw[measure] (3.9,0)--(3.9,2) node[midway,right] {1};
+\draw[measure] (0,-.39)--(3.52,-.39) node[midway,below] {$h_e$};
+\node at (1.76,-1.23) {(a)};
+\begin{scope}[xshift=5.45cm]
+\draw[axis] (0,0)--(8.23,0) node[right] {$x$};
+\draw[axis] (0,0)--(0,4.25) node[left] {$u(x)$};
+\draw[very thick] (3.5,0)--(6.78,0);
+\draw[thin] (3.5,0)--(3.5,2.22) (6.78,0)--(6.78,3.8);
+\draw[profile] (2.96,1.48)..controls(3.18,1.81) and (3.34,2.04)..(3.5,2.22)..controls(4.53,3.38) and (5.79,3.69)..(6.78,3.8)--(7.51,3.87);
+\draw[ForceRed,densely dashed,thick] (3.5,2.22)--(6.78,3.8);
+\draw[dash dot,FieldTeal] (3.5,2.22)--(6.78,0) (3.5,0)--(6.78,3.8);
+\draw[measure] (3.04,0)--(3.04,2.22) node[pos=.29,left] {$u_1^e$};
+\draw[measure] (7.22,0)--(7.22,3.8) node[pos=.29,right] {$u_2^e$};
+\draw[Guide,-Stealth] (0,1.92)--(3.5,1.92) node[pos=.42,fill=white] {$x=x_a=x_1^e$};
+\draw[Guide,-Stealth] (0,1.17)--(6.78,1.17) node[pos=.22,fill=white] {$x=x_b=x_2^e$};
+\draw[profile] (4.56,3.03)--(3.34,4.1) node[left] {True solution, $u(x)$};
+\draw[FieldTeal] (4.34,1.65) to[bend right=19] (3.34,3.05) node[left] {$u_1^e\psi_1^e(x)$};
+\draw[FieldTeal] (5.86,2.73) to[bend right] (7.42,2.31) node[right] {$u_2^e\psi_2^e(x)$};
+\draw[ForceRed] (5.25,3.06) to[bend left=18] (5.2,4.47) node[above,align=left] {$u^e(x)=c_1^e+c_2^ex$\\$=u_1^e\psi_1^e(x)+u_2^e\psi_2^e(x)$};
+\draw[profile,fill=white] (3.5,0) circle(.09) node[below] {$1$} (6.78,0) circle(.09) node[below] {$2$};
+\node at (4.14,-1.23) {(b)};
+\end{scope}
+\end{tikzpicture}

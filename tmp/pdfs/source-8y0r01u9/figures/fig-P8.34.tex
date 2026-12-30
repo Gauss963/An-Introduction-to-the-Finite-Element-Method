@@ -1,0 +1,57 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light] (0,0) rectangle (5.6,5.6);
+\draw[mesh,step=1.4] (0,0) grid (5.6,5.6);
+\draw[axis] (0,0)--(6.85,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,6.56) node[left]{$y$};
+\node[dot,inner sep=1pt] at (0.0,0.0){};
+\node[above right,inner sep=2pt,font=\scriptsize] at (0.0,0.0){1};
+\node[member] at (0.700,0.700){1};
+\node[dot,inner sep=1pt] at (1.4,0.0){};
+\node[above right,inner sep=2pt,font=\scriptsize] at (1.4,0.0){2};
+\node[dot,inner sep=1pt] at (2.8,0.0){};
+\node[above right,inner sep=2pt,font=\scriptsize] at (2.8,0.0){3};
+\node[dot,inner sep=1pt] at (4.2,0.0){};
+\node[above right,inner sep=2pt,font=\scriptsize] at (4.2,0.0){4};
+\node[member] at (4.900,0.700){4};
+\node[dot,inner sep=1pt] at (5.6,0.0){};
+\node[above right,inner sep=2pt,font=\scriptsize] at (5.6,0.0){5};
+\node[dot,inner sep=1pt] at (0.0,1.4){};
+\node[above right,inner sep=2pt,font=\scriptsize] at (0.0,1.4){6};
+\node[member] at (0.700,2.100){5};
+\node[dot,inner sep=1pt] at (1.4,1.4){};
+\node[dot,inner sep=1pt] at (2.8,1.4){};
+\node[dot,inner sep=1pt] at (4.2,1.4){};
+\node[member] at (4.900,2.100){8};
+\node[dot,inner sep=1pt] at (5.6,1.4){};
+\node[right,inner sep=2pt,font=\scriptsize] at (5.6,1.4){10};
+\node[dot,inner sep=1pt] at (0.0,2.8){};
+\node[above right,inner sep=2pt,font=\scriptsize] at (0.0,2.8){11};
+\node[dot,inner sep=1pt] at (1.4,2.8){};
+\node[joint] at (2.8,2.8){};
+\node[above left,inner sep=2pt,font=\scriptsize] at (2.8,2.8){13};
+\node[dot,inner sep=1pt] at (4.2,2.8){};
+\node[dot,inner sep=1pt] at (5.6,2.8){};
+\node[right,inner sep=2pt,font=\scriptsize] at (5.6,2.8){15};
+\node[joint] at (0.0,4.2){};
+\node[above right,inner sep=2pt,font=\scriptsize] at (0.0,4.2){16};
+\node[dot,inner sep=1pt] at (1.4,4.2){};
+\node[dot,inner sep=1pt] at (2.8,4.2){};
+\node[joint] at (4.2,4.2){};
+\node[member] at (4.900,4.900){16};
+\node[dot,inner sep=1pt] at (5.6,4.2){};
+\node[right,inner sep=2pt,font=\scriptsize] at (5.6,4.2){20};
+\node[dot,inner sep=1pt] at (0.0,5.6){};
+\node[dot,inner sep=1pt] at (1.4,5.6){};
+\node[dot,inner sep=1pt] at (2.8,5.6){};
+\node[dot,inner sep=1pt] at (4.2,5.6){};
+\node[dot,inner sep=1pt] at (5.6,5.6){};
+\node[right,inner sep=2pt,font=\scriptsize] at (5.6,5.6){25};
+\draw[Guide] (-.14,0)--(-.69,0) (-.14,5.6)--(-.69,5.6) (0,-.12)--(0,-.67) (5.6,-.12)--(5.6,-.67);
+\draw[measure] (-.5,0)--(-.5,5.6) node[pos=.78,left]{$4a$}
+ (0,-.48)--(5.6,-.48) node[pos=.27,below]{$4a$};
+\draw[Guide] (0,3.96)--(-1.07,3.16) node[left]{Insulated}
+ (5.6,2.4)--(6.36,1.78) node[right]{$T=0^\circ\mathrm C$}
+ (.57,5.6)--(1.12,6.37) node[right]{$T=T_0\cos\dfrac{\pi x}{8a}$}
+ (2.19,0)--(3.08,-.91) node[right]{$T=0^\circ\mathrm C$};
+\node[align=left,anchor=west] at (6.86,4.64){$k=25\,\mathrm{W/(m\cdot{}^\circ C)},\ g_0=0\,\mathrm{W/m^3}$\\[4pt]$a=1$ m, $T_0=100^\circ\mathrm C$};
+\end{tikzpicture}

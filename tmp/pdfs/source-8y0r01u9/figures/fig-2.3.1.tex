@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small]
+\draw[axis] (0,0)--(7.98,0) node[right] {$x$};
+\draw[axis] (0,0)--(0,6.35) node[left] {$u(x)$};
+\draw[guide] (0,3.1) node[left] {$u_a$}--(1.6,3.1)--(1.6,0) node[below] {$a$};
+\draw[guide] (0,5.42) node[left] {$u_b$}--(6.71,5.42)--(6.71,0) node[below] {$b$};
+\draw[profile] (1.6,3.1)..controls(2.5,4.95) and (5.55,3.61)..(6.71,5.42);
+\draw[FieldTeal,thick] (1.6,0)..controls (3,1.2) and (4.67,-.96)..(6.71,0);
+\draw[ForceRed,thick,densely dotted] (1.6,3.1)..controls(2.63,7.43) and (5,1.2)..(6.71,5.42);
+\foreach \p in {(1.6,3.1),(6.71,5.42)}\draw[profile,fill=white] \p circle(.09);
+\draw[Guide] (2.27,3.83)--(3.22,2.68) node[below,BodyBlue] {$u(x)$};
+\draw[Guide] (2.58,.32)--(3.3,1) node[above,FieldTeal] {$v(x)$};
+\draw[Guide] (2.56,4.75)--(1.84,5.66) node[above right,ForceRed] {$\bar{u}(x)=u(x)+\alpha v(x)$};
+\end{tikzpicture}

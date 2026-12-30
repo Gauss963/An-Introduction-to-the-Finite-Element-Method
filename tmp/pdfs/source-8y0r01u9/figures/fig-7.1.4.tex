@@ -1,0 +1,41 @@
+\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}[xshift=2.74cm]
+\draw[axis] (0,0)--(9.42,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,4.21) node[left]{$F(x)$};
+\draw[profile] (1.91,1.42)..controls(2.34,2.45) and (2.65,2.75)..(3.38,2.75)
+ ..controls(3.87,2.75) and (4.35,2.55)..(4.85,2.41)
+ ..controls(5.32,2.28) and (5.84,2.21)..(6.32,2.39)
+ ..controls(6.91,2.61) and (7.44,3.12)..(7.79,3.59);
+\draw[ForceRed,dashed,thick] plot[domain=0:4,samples=97] ({1.91+1.47*\x},{1.42+\x*(3.1008333+\x*(-2.3295833+\x*(.60416667-.04541667*\x)))});
+\draw[ForceRed] (3.74,2.74)--(4.42,3.46) node[right]{$P_4(x)$};
+\foreach \i/\x/\y in {1/1.91/1.42,2/3.38/2.75,3/4.85/2.41,4/6.32/2.39,5/7.79/3.59}{
+ \draw[guide] (\x,0)--(\x,\y) node[dot]{};
+ \node[left] at (\x,.89){$F(x_{\i})$};
+ \node[below] at (\x,0){$x_{\i}\ifnum\i=1=x_a\fi\ifnum\i=5=x_b\fi$};}
+\node at (4.85,-.97){(a)};
+\end{scope}
+\foreach \n/\x/\a in {1/0/b,2/8/c}{
+ \begin{scope}[shift={(\x,-5.81)}]
+ \draw[axis] (0,0)--(6.38,0) node[right]{$x$};
+ \draw[axis] (0,0)--(0,3.75) node[left]{$F(x)$};
+ \draw[profile] (.54,1.51)..controls(.81,2.47) and (1.25,2.77)..(1.88,2.63)
+ ..controls(2.28,2.54) and (2.84,2.39)..(3.28,2.29)
+ ..controls(3.84,2.16) and (4.34,2.42)..(4.68,2.78)
+ ..controls(4.89,3) and (5.04,3.23)..(5.24,3.46);
+ \ifnum\n=1
+  \draw[ForceRed,thick,dashed] (1.88,2.63)--(4.68,2.78);
+  \draw[ForceRed] (3.46,2.715)--(3,3.31) node[above]{$P_1(x)$};
+ \else
+  \draw[ForceRed,thick,dashed] plot[domain=-1:1,samples=51] ({3.28+1.4*\x},{2.29+.075*\x+.415*\x*\x});
+  \draw[ForceRed] (3.98,2.43)--(3.55,3.15) node[above]{$P_2(x)$};
+ \fi
+ \foreach \i in {0,...,\n}{
+  \pgfmathtruncatemacro{\id}{\i+1}
+  \pgfmathsetmacro{\xx}{1.88+2.8*\i/\n}
+  \pgfmathsetmacro{\yy}{\i==0?2.63:(\i==\n?2.78:2.29)}
+  \draw[guide] (\xx,0)--(\xx,\yy) node[dot]{};
+  \node[fill=white] at (\xx,1.13){$F(x_{\id})$};
+  \node[below] at (\xx,0){$x_{\id}$};}
+ \node at (3.27,-.93){(\a)};
+ \end{scope}}
+\end{tikzpicture}

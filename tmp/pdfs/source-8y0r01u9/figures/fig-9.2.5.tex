@@ -1,0 +1,40 @@
+\begin{tikzpicture}[font=\footnotesize,scale=.981]
+\foreach \x/\t in {1.95/{Pascal's triangle},7.41/{Rectangular array\\of elements},12.02/{Lagrange\\elements},14.52/{Serendipity\\elements}}
+\node[BodyBlue,align=center,font=\small] at (\x,1.11){\t};
+\def\mono#1#2{$\ifnum#1=0\ifnum#2=0\relax 1\fi\fi\ifnum#1>0 x\ifnum#1>1 ^{#1}\fi\fi\ifnum#2>0 y\ifnum#2>1 ^{#2}\fi\fi$}
+\draw[BodyBlue,dashed] (1.95,.55)--(3.36,-2.47)--(1.95,-5.38)--(.54,-2.47)--cycle
+ (1.18,-1.16)--(1.95,-3.43)--(2.72,-1.16);
+\draw[ForceRed,dashed] (.94,-6.77)--(1.59,-4.63) .. controls (1.81,-4.07) and (2.09,-4.07) .. (2.31,-4.63)--(2.96,-6.77);
+\foreach \j in {0,...,5}{
+\foreach \i in {0,...,\j}{
+ \pgfmathtruncatemacro{\k}{\j-\i}
+ \node[fill=white,inner sep=.35pt] at (1.95+.795*\i-.3975*\j,-1.2*\j){\mono{\k}{\i}};}
+\foreach \i in {0,...,5}\node[inner sep=1pt] at (4.85+.88*\i,-1.2*\j){\mono{\i}{\j}};
+\node at (10.13,-1.2*\j){$\cdots$};}
+\foreach \i in {0,...,6}\node at (-.435+.795*\i,-7.19){$\cdot$};
+\foreach \i in {0,...,5}\node at (4.85+.88*\i,-7.19){$\cdot$};
+\draw[guide] (4.44,.39) rectangle (7.92,-4.17) (4.5,-1.78)-|(6.16,.39)
+ (4.5,-2.94)-|(7.04,.39);
+\draw[BodyBlue] (4.85,0) circle (.27);
+\draw[axis] (5.07,.16) to[out=22,in=180] (11.35,.25);
+\foreach \j in {1,2,3}{
+ \pgfmathsetmacro{\h}{.41-1.2*\j}
+ \draw[axis,dashed,thin] (5.28+.88*\j,\h)--(11.38,\h);
+ \draw[axis,dashed,thin] (12.64,\h)--(13.9,\h);
+ \foreach \x in {12.02,14.52}{
+ \begin{scope}[shift={(\x,-1.2*\j)}]
+ \draw[profile,fill=Light] (-.45,-.45) rectangle (.45,.45);
+ \foreach \i in {0,...,\j}\foreach \k in {0,...,\j}{
+  \pgfmathtruncatemacro{\edge}{min(\i,\j-\i,\k,\j-\k)}
+  \ifnum\edge=0
+   \node[dot] at (-.45+.9*\i/\j,-.45+.9*\k/\j){};
+  \else
+   \ifdim\x pt<13pt
+    \node[dot,fill=ForceRed] at (-.45+.9*\i/\j,-.45+.9*\k/\j){};
+   \fi
+  \fi}
+ \end{scope}}}
+\draw[profile,fill=Light] (11.57,-.45) rectangle (12.47,.45);
+\node[dot] at (12.02,0){};
+\foreach \y in {-4.8,-6}\node at (13.27,\y){Figures not shown};
+\end{tikzpicture}

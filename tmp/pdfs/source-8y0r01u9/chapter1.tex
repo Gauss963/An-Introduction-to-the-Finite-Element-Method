@@ -1,0 +1,470 @@
+% Source PDF 13
+\chapter{Introduction}
+\origpage{1}%
+\section{General Comments}
+
+One of the most important things engineers and scientists do is to model physical phenomena. Virtually every phenomenon in nature, whether aerospace, biological, chemical, geological, or mechanical can be described, with the aid of the laws of physics or other fields in terms of algebraic, differential, and/or integral equations relating various quantities of interest. Determining the stress distribution in a pressure vessel with oddly shaped holes and numerous stiffeners and subjected to mechanical, thermal, and/or aerodynamic loads, finding the concentration of pollutants in lakes and seawater or in the atmosphere, and simulating weather in an attempt to understand and predict the formation of thunderstorms and tornadoes are a few examples of many important practical problems that engineers deal with.
+
+Analytical descriptions of physical phenomena and processes are called \emph{mathematical models}. Mathematical models of a process are developed using assumptions concerning how the process works and using appropriate axioms or laws governing the process, and they are often characterized by very complex differential and/or integral equations posed on geometrically complicated domains. Consequently, the processes to be studied, until the advent of electronic computation, were drastically simplified so that the governing equations can be solved analytically. Over the last three decades, however, computers have made it possible, with the help of suitable mathematical models and numerical methods, to solve many practical problems of engineering. The use of a numerical method and a computer to evaluate the mathematical model of a process and estimate its characteristics is called a \emph{numerical simulation}. There now exists a new and growing body of knowledge connected with the development of mathematical models and use of numerical simulations of physical systems, and it is known as \emph{computational mechanics} [1].
+
+Any numerical simulation, such as the one by the finite element method, is not an end in itself but rather an aid to design and manufacturing. There are several reasons why an engineer or a scientist should study a numerical method, especially the finite element method:
+\begin{enumerate}
+\item Most practical problems involve complicated domains (both geometry and material constitution), loads, and nonlinearities that forbid the development of analytical solutions. Therefore, the only alternative is to find approximate solutions using numerical methods.
+
+% Source PDF 14
+\origpage{2}%
+
+\item A numerical method, with the advent of a computer, can be used to investigate the effects of various parameters (e.g., geometry, material parameters, or loads) of the system on its response to gain a better understanding of the process/system being analyzed. It is cost-effective and saves time and material resources compared to the multitude of physical experiments needed to gain the same level of understanding.
+
+\item Because of the power of numerical methods and electronic computation, it is possible to include all relevant features in a mathematical model of a physical process without worrying about its solution by exact means.
+
+\item Those who are quick to use a computer program rather than \emph{think} about the problem to be analyzed may find it difficult to interpret or explain the computer-generated results. Even to develop proper input data to the computer program, a good understanding of the underlying theory of the problem as well as the numerical method (on which the computer program is based) is required.
+
+\item The finite element method and its generalizations are the most powerful computer-oriented methods ever devised to analyze practical engineering problems. Today, finite element analysis is an integral and major component in many fields of engineering design and manufacturing. Major established industries such as the automobile, aerospace, chemical, pharmaceutical, petroleum, electronics, and communications, as well as emerging technologies such as nanotechnology and biotechnology rely on the finite element method to simulate complex phenomenon at different scales for design and manufacture of high-technology products.
+\end{enumerate}
+
+\section{Mathematical Models}
+
+A \emph{mathematical model} can be broadly defined as a set of equations that expresses the essential features of a physical system in terms of variables that describe the system. The mathematical models of physical phenomena are often based on fundamental scientific laws of physics such as the principle of conservation of mass, conservation of linear momentum, and conservation of energy. Below we consider three simple examples drawn from dynamics, heat transfer, and solid mechanics to illustrate how mathematical models of physical problems are formulated.
+
+\examplehead{1.2.1}{(A Dynamics Problem)}
+
+A simple pendulum (such as the one used in a clock) consists of a bob of mass $m$ (kg) attached to one end of a rod of length $\ell$ (m) and the other end is pivoted to a fixed point $O$, as shown in Fig.~1.2.1. In order to derive the governing equation of the problem, we must make certain assumptions concerning the system (the bob and rod) consistent with the goal of the analysis. If the goal is to study the simplest linear motion of the pendulum, we assume that the bob as well as the rod are rigid (i.e., not deformable) and the rod is massless (i.e., compared to that of the bob). In addition, we assume that there is no friction at the pivot point $O$ and the resistance offered by the surrounding medium to the pendulum is also negligible.
+
+Under these assumptions, the equation governing the motion of the system can be formulated using the \emph{principle of conservation of linear momentum} (or simply Newton's second law),
+\bookfig{1.2.1}{Simple pendulum.}
+which states, in the present case, that the vector sum of externally applied forces on a system is equal to the time rate of change of the linear momentum (mass times velocity) of the system:
+% Source PDF 15
+\origpage{3}%
+\[\mathbf{F} = \frac{\dd}{\dd t} (m\mathbf{v}) = m\mathbf{a}\tag{1.2.1}\]
+where $\mathbf{F}$ is the vector sum of all forces acting on the system, $m$ is the mass of the system, $\mathbf{v}$ is the velocity vector, and $\mathbf{a}$ is the acceleration vector of the system. To write the equation governing the angular motion, we set up a coordinate system, as shown in Fig.~1.2.1. Applying Newton's second law to the $x$-direction (note that the dynamic equilibrium of forces in the $y$-direction gives the reaction force $R\,(\mathrm{N})$ in terms of the weight $mg$ of the bob), we obtain
+\[F_x = m \frac{\dd v_x}{\dd t}\tag{1.2.2}\]
+where $F_x = -mg \sin \theta$, $v_x = \ell \frac{\dd \theta}{\dd t}$, $\theta$ is the angular displacement (radians), $v_x$ is the component of velocity (m/s) along the $x$ coordinate, and $t$ denotes time (s). Thus, the equation for angular motion becomes
+\[-mg \sin \theta = m\ell \frac{\dd^2\theta}{\dd t^2} \quad \text{or} \quad \frac{\dd^2\theta}{\dd t^2} + \frac{g}{\ell} \sin \theta = 0\tag{1.2.3}\]
+Equation (1.2.3) is nonlinear on account of the term $\sin \theta$. For small angular motions (consistent with the goal of the study), $\sin \theta$ is approximated as $\theta$. Thus, the angular motion is described by the linear differential equation
+\[\frac{\dd^2\theta}{\dd t^2} + \frac{g}{\ell} \theta = 0\tag{1.2.4}\]
+Equations (1.2.3) and (1.2.4) represent mathematical models of nonlinear and linear motions, respectively, of a rigid pendulum. Their solution requires knowledge of conditions at time $t = 0$ on $\theta$ and its time derivative $\dot{\theta}$ (angular velocity). These conditions are known as the \emph{initial conditions}. Thus, the linear problem involves solving the differential equation (1.2.4) subjected to the initial conditions
+\[\theta(0) = \theta_0, \quad \frac{\dd \theta}{\dd t}(0) = v_0\tag{1.2.5}\]
+The problem described by Eqs. (1.2.4) and (1.2.5) is called an \emph{initial-value problem}.
+
+The linear problem described by Eqs. (1.2.4) and (1.2.5) can be solved analytically. The general analytical solution of the linear equation (1.2.4) ($\ddot{\theta} + \lambda^2\theta = 0$) is given by
+\[\theta(t) = A \sin \lambda t + B \cos \lambda t\tag{1.2.6}\]
+% Source PDF 16
+\origpage{4}%
+where $\lambda = \sqrt{\frac{g}{\ell}}$ and $A$ and $B$ are constants to be determined using the initial conditions in (1.2.5). We obtain
+\[A = \frac{v_0}{\lambda}, \quad B = \theta_0\tag{1.2.7}\]
+and the solution to the linear problem is
+\[\theta(t) = \frac{v_0}{\lambda} \sin \lambda t + \theta_0 \cos \lambda t\tag{1.2.8}\]
+For zero initial velocity and nonzero initial position $\theta_0$, we have
+\[\theta(t) = \theta_0 \cos \lambda t\tag{1.2.9}\]
+which represents a simple harmonic motion.
+
+If we were to solve the nonlinear equation (1.2.3) subject to the conditions in (1.2.5), we may consider using a numerical method because it is not possible to solve it exactly for large values of $\theta$. We will revisit this issue in the sequel.
+
+\examplehead{1.2.2}{(A Heat Transfer Problem)}
+
+Here we wish to derive the governing equations (i.e., develop the mathematical model) of steady-state heat transfer through a cylindrical bar of nonuniform cross section. The bar is subject to a known temperature $T_0$ ($^{\circ}\text{C}$) at the left end and exposed, both on the surface and at the right end, to a medium (such as cooling fluid or air) at temperature $T_{\infty}$. We assume that temperature is uniform at any section of the bar, $T = T(x)$. Due to the difference between the temperatures of the bar and the surrounding medium, there is convective heat transfer across the surface of the body and at the right end. The principle of conservation of energy (or the \emph{second law of thermodynamics}) can be used to derive the governing equations of the problem. The principle of conservation of energy requires that the rate of change (increase) of internal energy is equal to the sum of heat gained by conduction, convection, and internal heat generation (radiation not included). For a steady process, the time rate of internal energy is zero.
+
+Consider a volume element of length $\Delta x$ and having an area of cross section $A(x)$ ($\text{m}^2$) normal to the $x$ axis (see Fig.~1.2.2). If $q$ denotes the heat flux (heat flow per unit area, $\text{W/m}^2$), then $[Aq]_x$ is the net heat flow into the volume element at $x$, $[Aq]_{x+\Delta x}$ is the net heat flow out of the volume element at $x + \Delta x$, and $\beta P \Delta x (T_{\infty} - T)$ is the heat flow through the surface of the rod into the body. Here $\beta$ denotes the film (that is formed between the body and the medium around) conductance $[\text{W/(m}^2 \cdot \text{C)}]$, $T_{\infty}$ is the temperature of the surrounding medium, and $P$ is the perimeter (m). We also assume that there is a heat source within the rod generating energy at a rate of $g$ ($\text{W/m}^3$). In practice, such energy source can be due to nuclear fission or chemical reactions taking place within the rod, or due to the passage of electric current through the medium (i.e., volume heating). Then the energy balance gives
+\[[Aq]_x - [Aq]_{x+\Delta x} + \beta P \Delta x (T_{\infty} - T) + g A \Delta x = 0\tag{1.2.10}\]
+% Source PDF 17
+\origpage{5}%
+\bookfig{1.2.2}{Heat transfer in a bar.}
+
+or, dividing throughout by $\Delta x$,
+\[-\frac{[Aq]_{x+\Delta x} - [Aq]_x}{\Delta x} + \beta P(T_\infty - T) + Ag = 0\]
+and taking the limit $\Delta x \rightarrow 0$, we obtain
+\[-\frac{\dd}{\dd x} (Aq) + \beta P(T_\infty - T) + Ag = 0\tag{1.2.11}\]
+We can relate the heat flux $q$ (W/m\textsuperscript{2}) to the temperature gradient. Such a relation is provided by the \emph{Fourier law}
+\[q(x) = -k \frac{\dd T}{\dd x}\tag{1.2.12}\]
+where $k$ denotes the thermal conductivity [$\mathrm{W/(m\cdot{}^\circ C)}$] of the material. The minus sign on the right side of the equality in the above equation indicates that heat flows from high temperature to low temperature. Equation (1.2.12) is known as a \emph{constitutive relation} because it contains a material property.
+
+Now using the Fourier law (1.2.12) in (1.2.11), we arrive at the heat \emph{conduction equation}
+\[\frac{\dd}{\dd x} \left( kA \frac{\dd T}{\dd x} \right) + \beta P(T_\infty - T) + Ag = 0\tag{1.2.13}\]
+which can also be written as
+\[-\frac{\dd}{\dd x} \left( kA \frac{\dd T}{\dd x} \right) + \beta P(T - T_\infty) = Ag\tag{1.2.14}\]
+Equation (1.2.14) is a linear, (nonhomogeneous) second-order differential equation, which can be solved with known conditions on temperature $T$ or heat $Aq$ (not both) at a boundary
+% Source PDF 18
+\origpage{6}%
+point (e.g., ends of the bar). The known end conditions for the present case (recall the problem description at the start of this example) can be expressed as
+\[T(0) = T_0, \quad \left[ kA \frac{\dd T}{\dd x} + \beta A(T - T_\infty) \right]_{x=L} = 0\tag{1.2.15}\]
+These conditions are called \emph{boundary conditions} because they represent conditions at the boundary points of the bar. The first condition in (1.2.15) is obvious. The second condition represents the balance of heat due to conduction [$kA(\dd T/\dd x)$] and convection [$\beta A(T - T_\infty)$]. The problem described by Eqs. (1.2.14) and (1.2.15) is called, for obvious reasons, a \emph{boundary-value problem}. This completes the mathematical model development of the problem.
+
+Equations (1.2.14) and (1.2.15) can be simplified for various special cases. First let
+\[\theta \equiv T - T_\infty, \quad a \equiv kA (\text{W}\cdot\text{m}/^\circ\text{C}), \quad c \equiv \beta P [\text{W}/(\text{m}\cdot^\circ\text{C})], \quad f \equiv Ag (\text{W}/\text{m})\tag{1.2.16}\]
+so that Eqs. (1.2.14) and (1.2.15) can be written as (note that $a$ and $c$ are always positive in heat transfer problems)
+\[-\frac{\dd}{\dd x} \left( a \frac{\dd \theta}{\dd x} \right) + c\theta = f\tag{1.2.17}\]
+\[\theta(0) = T_0 - T_\infty, \quad \left[ a \frac{\dd \theta}{\dd x} + \beta A\theta \right]_{x=L} = 0\tag{1.2.18}\]
+Now if $a$ and $c$ are constant (e.g., homogeneous bar of constant cross section) and $g = 0$ (no internal heat generation), Eqs. (1.2.17) and (1.2.18) become
+\[-\frac{\dd^2\theta}{\dd x^2} + \frac{c}{a} \theta = 0, \quad \text{where } 0 < x < L\tag{1.2.19}\]
+\[\theta(0) = T_0 - T_\infty \equiv \theta_0, \quad \left[ \frac{\dd \theta}{\dd x} + \frac{\beta}{k} \theta \right]_{x=L} = 0\tag{1.2.20}\]
+The general solution of (1.2.19) ($\theta'' - m^2\theta = 0$) is
+\[\theta(x) = C_1 \cosh mx + C_2 \sinh mx, \quad m = \sqrt{\frac{c}{a}} = \sqrt{\frac{\beta P}{kA}}\tag{1.2.21a}\]
+where $C_1$ and $C_2$ are constants that can be determined using the boundary conditions (1.2.20). Using $\sinh x = (\e^x - \e^{-x})/2$ and $\cosh x = (\e^x + \e^{-x})/2$, we have
+\[C_1 = \theta_0, \quad C_2 = -\theta_0 \left[ \frac{\sinh mL + (\beta/mk) \cosh mL}{\cosh mL + (\beta/mk) \sinh mL} \right]\tag{1.2.21b}\]
+Hence, the solution of Eqs. (1.2.19) and (1.2.20) becomes
+\[\theta(x) = \theta(0) \left[ \frac{\cosh m(L - x) + (\beta/mk) \sinh m(L - x)}{\cosh mL + (\beta/mk) \sinh mL} \right]\tag{1.2.22}\]
+% Source PDF 19
+\origpage{7}%
+\examplehead{1.2.3}{(A Solid Mechanics Problem)}
+
+The last example is concerned with the mathematical formulation of the axial deformation of a bar of variable cross section. The term \emph{bar} is used in solid and structural mechanics to mean a structural element that carries only axial loads (tensile as well as compressive). Practical examples of the problem are provided by the deformation of a slender body under its own weight and by a concrete pier supporting a bridge.
+
+In the case of the concrete pier, it may be treated as a three-dimensional problem. The weight of the bridge as well as the weight of vehicles on the bridge is carried by the piers. The piers at the ends of a bridge take slightly different load than the ones in the interior. In a preliminary design of structures, we often try to obtain the orders-of-magnitude of the significant deformation and stress components in a typical pier rather than determine the detailed three-dimensional deformation and stress fields. With the former in mind, we make several simplifying assumptions to reduce the problem to a one-dimensional problem that allows us to determine the compression and associated stress in a typical pier. First, we know that the significant load taken by a pier is vertical (along the height of the pier). So the axial deformation (compression) and stress will be the significant quantities, and the lateral deformation due to the Poisson effect may be neglected. Second, we wish to consider the static case (as if all of the traffic on the bridge is standing still---like during heavy rush hour) with a magnitude of the axial load to represent the worst case scenario of heaviest traffic as well as snow fall (a quasi-static case may be included by magnifying the static loads). We may also take into account the weight (which is a volume force, called body force) of the pier itself. The governing equations of this simplified problem can be obtained using Newton's second law and a uniaxial stress--strain (constitutive) relation (note the similarity in the derivation of the equations of this solid mechanics problem with the heat transfer problem discussed earlier).
+
+\bookfig{1.2.3}{Axial deformation of a bar.}
+
+Figure 1.2.3 shows an element of length $\Delta x$ with axial forces acting at both ends of the element, where $\sigma_x$ denotes stress (i.e., force per unit area; $\mathrm{N/m}^2$) in the $x$ direction, which is taken positive downward, and $g(x)$ denotes the body force measured per unit volume ($\mathrm{N/m}^3$). Hence, $[A\sigma_x]_x$ is the net tensile force on the volume element at $x$ and $[A\sigma]_{x+\Delta x}$ is the net
+% Source PDF 20
+\origpage{8}%
+tensile force at $x + \Delta x$. Then setting the sum of the forces to zero (i.e., applying Newton's second law in the $x$-direction) yields
+\[-[A\sigma_x]_x + [A\sigma_x]_{x+\Delta x} + gA\Delta x = 0\]
+where $g(x)$ is the body force (i.e., weight of the body). Dividing throughout by $\Delta x$ and taking the limit $\Delta x \rightarrow 0$, we obtain
+\[\frac{\dd}{\dd x}(A\sigma_x) + Ag(x) = 0\tag{1.2.23}\]
+which represents the equilibrium of forces in the $x$-direction.
+
+The stress $\sigma_x$ can be related to the axial displacement using \emph{Hooke's law}
+\[\sigma_x = E\varepsilon_x, \quad \varepsilon_x = \frac{\dd u}{\dd x}\tag{1.2.24}\]
+where $E$ is Young's modulus (N/m\textsuperscript{2}), $u$ denotes the axial displacement (m), and $\varepsilon_x$ is the axial strain (m/m). Again, we see that Eq. (1.2.24) is a constitutive equation. Note that a system can have several constitutive relations, each depending on the phenomenon being studied. The study of heat transfer in a bar (with nonuniform temperature) required us to employ Fourier's law to relate temperature gradient to heat flow, and the study of deformation of the same bar (subjected to axial forces) requires us to use Hooke's law to connect stress to displacement gradient.
+
+Now using Eq. (1.2.24) in Eq. (1.2.23), we arrive at the equilibrium equation in terms of the displacement
+\[\frac{\dd}{\dd x} \left( EA \frac{\dd u}{\dd x} \right) + gA = 0, \quad 0 < x < L\tag{1.2.25}\]
+This second-order equation can be solved using known boundary conditions at $x = 0$ and $x = L$. The boundary conditions of a bar involve specifying either the displacement $u$ or the force $A\sigma_x$ at a boundary point.
+
+The known boundary conditions of the problem at hand are (see Fig.~1.2.3)
+\[u(L) = 0, \quad \left[ EA \frac{\dd u}{\dd x} \right]_{x=0} = -P\tag{1.2.26}\]
+where $P$ is the load carried by the pier (i.e., weight of the bridge and the load it carries divided by the number of piers supporting the bridge). The second boundary condition in (1.2.26) represents the force equilibrium at $x = L$. Equations (1.2.25) and (1.2.26) may not admit an analytical solution when $a = a(x)$, requiring us to seek approximate solutions using numerical methods.
+
+The analytical solution of Eq. (1.2.25) subject to the boundary conditions in (1.2.26) may be found for the simple case in which $a \equiv EA$ and $f \equiv Ag$ are constant (homogeneous and uniform cross-sectional, pier). The general solution of (1.2.25) in this case is given by
+\[u(x) = \frac{1}{a} \left( -\frac{f}{2}x^2 + C_1x + C_2 \right)\tag{1.2.27}\]
+Use of the boundary conditions (1.2.26) give $C_1 = -P$ and $C_2 = fL^2/2 - PL$, and the solution becomes
+\[u(x) = \frac{1}{E} \left[ \frac{g}{2} (L^2 - x^2) + \frac{P}{A} (L - x) \right]\tag{1.2.28}\]
+% Source PDF 21
+\origpage{9}%
+\section{Numerical Simulations}
+
+While the derivation of the governing equations for most problems is not unduly difficult, their solution by exact methods of analysis is often difficult due to geometric and material complexities. In such cases, numerical methods of analysis provide alternative means of finding solutions. By a \emph{numerical simulation} of a process, we mean the solution of the governing equations (or mathematical model) of the process using a numerical method and a computer. Numerical methods typically transform differential equations governing a continuum to a set of algebraic equations of a discrete model of the continuum that are to be solved using computers.
+
+There exist a number of numerical methods, many of which are developed to solve differential equations. In the finite difference approximation of a differential equation, the derivatives in the latter are replaced by difference quotients (or the function is expanded in a Taylor series) that involve the values of the solution at discrete mesh points of the domain. The resulting algebraic equations are solved for the values of the solution at the mesh points after imposing the boundary conditions. These ideas are illustrated with the help of two examples, one for an initial-value problem and another for a boundary-value problem.
+
+In the solution of a differential equation by a classical variational method, the equation is put into an equivalent weighted-integral form and then the approximate solution over the domain is assumed to be a linear combination ($\sum_j c_j \phi_j$) of appropriately chosen approximation functions $\phi_j$ and undetermined coefficients $c_j$. The coefficients $c_j$ are determined such that the integral statement equivalent to the original differential equation is satisfied. Various variational methods, e.g., the Ritz, Galerkin, collocation, and least-squares methods, differ from each other in the choice of the integral form, weight functions, and/or approximation functions. A more detailed discussion of variational methods will be given in Chapter~2. The classical variational methods, which are truly meshless methods, are powerful methods that provide globally continuous solutions but suffer from the disadvantage that the approximation functions for problems with arbitrary domains are difficult to construct (the modern meshless methods seem to provide a way to construct approximation functions for arbitrary domains).
+
+Here we consider two examples of numerical simulations using the finite difference method to give the reader a taste of numerical methods and, in the process, introduce the finite difference method. The examples discussed here are based on the problems introduced in Examples 1.2.1 and 1.2.2. The bar problem of Example~1.2.3 is mathematically the same as the heat transfer problem in Example~1.2.2; therefore, its numerical solution is not discussed here.
+
+\examplehead{1.3.1}{(Pendulum Problem)}
+
+Here we consider the numerical solution of Eq. (1.2.4) governing a simple pendulum. To introduce the finite difference method, we consider the first-order differential equation
+\[\frac{\dd u}{\dd t} = f(t, u)\tag{1.3.1}\]
+% Source PDF 22
+\origpage{10}%
+where $f$ is a known function of the unknown. Equation (1.3.1) must be solved for $t > 0$ subject to the (initial) condition $u(0) = u_0$. We approximate the derivative at $t_i$ by
+\[\left( \frac{\dd u}{\dd t} \right) \bigg|_{t=t_i} \approx \frac{u(t_{i+1}) - u(t_i)}{t_{i+1} - t_i}\tag{1.3.2}\]
+Note that we replaced the derivative at $t = t_i$ by its definition except that we did not take the limit $\Delta t \equiv t_{i+1} - t_i \rightarrow 0$; that is why it is an approximation. For increasingly small values of $\Delta t$, we expect the approximation to have decreasingly small error. Substituting (1.3.2) into (1.3.1) at $t = t_i$, we obtain
+\[u_{i+1} = u_i + \Delta t f(u_i, t_i), \quad u_i = u(t_i), \quad \Delta t = t_{i+1} - t_i\tag{1.3.3}\]
+Equation (1.3.3) can be solved, starting from the known value $u_0$ of $u(t)$ at $t = 0$, for $u_1 = u(t_1) = u(\Delta t)$. This process can be repeated to determine the values of $u$ at times $t = \Delta t, 2\Delta t, \dots, n\Delta t$. This is known as \emph{Euler's explicit scheme} (or first-order Runga--Kutta method), also known as the \emph{forward difference scheme}. Of course there are higher-order finite difference schemes that are more accurate than Euler's scheme, and we will not discuss them as they are outside the scope of this study. Note that we are able to convert the ordinary differential equation (1.3.1) to an algebraic equation (1.3.3) that needs to be evaluated at different times to construct the time history of $u(t)$.
+
+We now apply Euler's explicit scheme to the second-order equation (1.2.4) subjected to the initial conditions (1.2.5). To apply the procedure described above to the equation at hand, we rewrite Eq. (1.2.4) as a pair of coupled (i.e., one cannot be solved without the other) first-order equations
+\[\frac{\dd \theta}{\dd t} = v, \quad \frac{\dd v}{\dd t} = -\lambda^2\theta\tag{1.3.4}\]
+\bookfig{1.3.1}{Analytical and numerical solutions $\theta(t)$ of the simple pendulum.}
+% Source PDF 23
+\origpage{11}%
+where $\lambda^2 = g/\ell$. Applying the scheme of Eq. (1.3.3) to the equations at hand, we obtain
+\[\theta_{i+1} = \theta_i + \Delta t v_i; \quad v_{i+1} = v_i - \Delta t \lambda^2 \theta_i\tag{1.3.5}\]
+The expressions for $\theta_{i+1}$ and $v_{i+1}$ in Eq. (1.3.5) are repeatedly computed using the known solution ($\theta_i$, $v_i$) from the previous time step. At time $t = 0$, we use the known initial values ($\theta_0$, $v_0$). Thus, one needs a computer and a computer language like Fortran or C++ to implement the logic of repeatedly computing $\theta_{i+1}$ and $v_{i+1}$ with the help of Eq. (1.3.5).
+
+The numerical solutions of equation (1.3.5) for three different time steps, $\Delta t = 0.05$, $0.025$, and $0.001$, along with the exact linear solution (1.2.9) (with $\ell = 2.0$, $g = 32.2$, $\theta_0 = \pi/4$, and $v_0 = 0$) are presented in Fig.~1.3.1. The accuracy of the numerical solutions is dependent on the size of the time step; the solution is more accurate with smaller time steps. For large time steps, the solution even diverges from the true solution.
+
+\examplehead{1.3.2}{(Heat Transfer Problem)}
+
+Here we consider the boundary-value problem of Example~1.2.2. The finite difference approximation of a boundary-value problem differs from that of an initial value problem. First we divide the domain $(0, L)$ into a finite set of $N$ intervals of equal length $\Delta x$, as shown in Fig.~1.3.2. The ends of each interval is called a mesh point. Thus, there are $N + 1$ mesh points in the domain. Then we approximate the second-derivative directly using the centered difference scheme where the error is of order $O(\Delta x)^2$
+\[\left( \frac{\dd^2 \theta}{\dd x^2} \right)_{x=x_i} \approx \left( \frac{\theta_{i-1} - 2\theta_i + \theta_{i+1}}{(\Delta x)^2} \right)\tag{1.3.6}\]
+Using the above approximation in Eq. (1.2.19), we obtain
+\[\begin{aligned}
+  -(\theta_{i-1}-2\theta_i+\theta_{i+1})+(m\Delta x)^2\theta_i &=0 \\
+  \text{or}\qquad -\theta_{i-1}+[2+(m\Delta x)^2]\theta_i-\theta_{i+1} &=0
+\end{aligned}\tag{1.3.7}\]
+\bookfig{1.3.2}{Heat transfer in a bar and a typical finite difference mesh.}
+
+Equation (1.3.7) is valid for any mesh point $x = x_i$, $i = 1, 2, \dots, N$, and it contains values of $\theta$ both at $x = x_{i-1}$ and $x = x_{i+1}$. Note that Eq. (1.3.7) is not used at mesh point $x = x_0 = 0$ because the temperature is known there [see Eq. (1.2.20)]. However, use of Eq. (1.3.7) at mesh point $x = x_N = L$ requires the knowledge of the fictitious value $\theta_{N+1}$ (as we see in the sequel,
+% Source PDF 24
+\origpage{12}%
+we never have to deal with such fictitious values in the finite element method). The forward finite difference approximation of the second boundary condition in (1.2.20) at mesh point $x = L$ gives
+\[\frac{\theta_{N+1} - \theta_N}{\Delta x} + \frac{\beta}{k} \theta_N = 0\]
+from which we have
+\[\theta_{N+1} = \left(1 - \frac{\beta \Delta x}{k}\right) \theta_N\tag{1.3.8}\]
+Application of the formula (1.3.7) to mesh points at $x_1, x_2, \dots, x_N$ yields
+\[\begin{aligned} & -\theta_0 + D\theta_1 - \theta_2 = 0 \\ & -\theta_1 + D\theta_2 - \theta_3 = 0 \\ & -\theta_2 + D\theta_3 - \theta_4 = 0 \\ & \cdots\quad\cdots\quad\cdots \\ & -\theta_{N-1} + D\theta_N - \theta_{N+1} = 0 \end{aligned}\tag{1.3.9}\]
+where $D = [2 + (m\Delta x)^2]$; Eq. (1.3.9) consists of $N$ equations in $N$ unknowns, $\theta_1, \theta_2, \dots, \theta_N$.
+
+As a specific example, consider a steel rod of diameter $d = 0.02$ m, length $L = 0.05$ m, and thermal conductivity $k = 50$ W/(m·\textdegree{}C). Suppose that the temperature at the left end is $T_0 = 320$ \textdegree{}C, ambient temperature is $T_\infty = 20$ \textdegree{}C and film conductance (or heat transfer coefficient) $\beta = 100$ W/(m\textsuperscript{2}·\textdegree{}C). For this data, we have
+\[\frac{\beta}{k} = 2, \quad m^2 = \frac{\beta P}{k A} = \frac{\beta(\pi d)}{k(\pi d^2/4)} = 400, \quad \theta_0 = \theta(0) = 300\,^\circ\mathrm C\]
+For a subdivision of four intervals ($N = 4$), we have $\Delta x = 0.0125$ m and $D = 2 + (20 \times 0.0125)^2 = 2.0625$. For this case, there are four equations in four unknowns:
+\[\begin{array}{rrrrcr}
+2.0625\theta_1 & -\theta_2 & & & = & 300 \\
+-\theta_1 & +2.0625\theta_2 & -\theta_3 & & = & 0 \\
+& -\theta_2 & +2.0625\theta_3 & -\theta_4 & = & 0 \\
+& & -\theta_3 & +1.0875\theta_4 & = & 0
+\end{array}\tag{1.3.10}\]
+The above \emph{tridiagonal} system of algebraic equations can be solved using the Gauss elimination method (this is where we need a computer!). The solution is given by
+\[\{\theta\} = \{245.81, 206.98, 181.10, 166.52\}^T\]
+The analytical solution at the same points is
+\[\{\theta\} = \{248.75, 213.13, 190.90, 180.66\}^T\]
+The maximum error is about 7.8 percent. When the number of mesh points is doubled, the maximum error goes down to 4.2 percent, and it is 1 percent when the number of mesh points is increased to 32.
+% Source PDF 25
+\origpage{13}%
+\section{The Finite Element Method}
+
+\subsection{The Basic Idea}
+
+The finite element method is a numerical method like the finite difference method but is more general and powerful in its application to real-world problems that involve complicated physics, geometry, and/or boundary conditions. In the finite element method, a given domain is viewed as a collection of subdomains, and over each subdomain the governing equation is approximated by any of the traditional variational methods. The main reason behind seeking approximate solution on a collection of subdomains is the fact that it is easier to represent a complicated function as a collection of simple polynomials, as can be seen from Fig.~1.4.1. Of course, each individual segment of the solution should fit with its neighbors in the sense that the function and possibly derivatives up to a chosen order are continuous at the connecting points. These ideas will be more clear in the sequel.
+
+\subsection{The Basic Features}
+
+The method is endowed with three distinct features that account for its superiority over other competing methods. First, a geometrically complex domain $\Omega$ of the problem, such as the one in Fig.~1.4.2(a), is represented as a collection of geometrically simple subdomains, called \emph{finite elements} [see Fig.~1.4.2(b)]. Each finite element $\Omega_e$ [Fig.~1.4.2(c)] is viewed as an independent domain by itself. Here the word “domain” refers to the geometric region over which the equations are solved. Second, over each finite element, algebraic equations among the quantities of interest are developed using the governing equations of the problem. Third, the relationships from all elements are assembled (i.e., elements are put back into their original positions of the total domain) as indicated in Fig.~1.4.2(d), using certain interelement relationships. These statements may not make complete sense to the reader until some specific examples to illustrate the features are discussed in the coming pages.
+
+\bookfig{1.4.1}{Piecewise approximation of a function.}
+
+\bookfig{1.4.2}{Representation of a two-dimensional domain by a collection of triangles and quadrilaterals.}
+
+Approximations enter engineering analyses at several stages. The division of the whole domain into finite elements may not be exact (i.e., the assemblage of elements, $\Omega_h$, does not match the original domain $\Omega$), introducing error in the domain being modeled. The second stage is when element equations are derived. Typically, the dependent unknowns ($u$) of the problem are approximated using the basic idea that any continuous function can be
+% Source PDF 26
+\origpage{14}%
+represented by a linear combination of known functions $\phi_i$ and undetermined coefficients $c_i$ ($u \approx u_h = \sum c_i \phi_i$). Algebraic relations among the undetermined coefficients $c_j$ are obtained by satisfying the governing equations, in a weighted-integral sense, over each element. The approximation functions $\phi_i$ are often taken to be polynomials, and they are derived using concepts from interpolation theory. Therefore, they are termed \emph{interpolation functions}. Thus, approximation errors in the second stage are introduced both in representing the solution $u$ as well as in evaluating the integrals. Finally, errors are introduced in solving the assembled system of equations. Obviously, some of the errors discussed above can be zero. When all the errors are zero, we obtain the exact solution of the problem (which is not the case in most problems).
+
+Next, the basic ideas and some terminology of the finite element method are introduced via several simple examples. The reader should try to understand the basic features rather than to question the use of an approximation method to solve such a simple problem (which can possibly be solved exactly without using the finite element method).
+
+\examplehead{1.4.1}{(Approximation of the Perimeter of a Circle)}
+
+\bookfig{1.4.3}{Determination of the perimeter of a circle.}
+
+This discussion is an expansion of an article written by the author in 1978 for a student magazine at the University of Oklahoma (Reddy, 1978). Consider the problem of determining the perimeter (quantity of interest) of a circle of radius $R$ [see Fig.~1.4.3(a)]. We \emph{pretend}
+% Source PDF 27
+\origpage{15}%
+that we do not know the formula ($P = 2\pi R$) for the perimeter (circumference) of a circle. Ancient mathematicians estimated the value of the perimeter of a circle by approximating it by (straight) line segments, whose lengths they were able to measure. The approximate value of the circumference is obtained by summing the lengths of the line segments used to represent it.
+
+The three basic features of the finite element method in the present case take the following form. First, the division of the perimeter of a circle into a collection of line segments. In theory, we need an infinite number of such line elements to represent the perimeter; otherwise, the value computed will have some error. Second, writing an equation for the quantity of interest (perimeter) over an element (line segment) in this case is exact, as we shall see. Third, assembly of elements amounts to simply adding the element lengths to obtain the total value.
+
+Although this is a trivial example, it illustrates several (but not all) ideas and steps involved in the finite element analysis of a problem. We outline the steps involved in computing an approximate value of the perimeter of the circle. In doing so, we introduce certain terms that are used in the finite element analysis of any problem.
+\begin{enumerate}
+\item \emph{Finite element discretization.} First, the domain (i.e., the perimeter of the circle) is represented as a collection of a finite number $n$ of subdomains, namely, line segments [Fig.~1.4.3(b)]. This is called \emph{discretization of the domain}. Each subdomain (i.e., line segment) is called an \emph{element}. The collection of elements is called the \emph{finite element mesh}. The elements are connected to each other at points called \emph{nodes}. In the present case, we discretize the perimeter into a mesh of five ($n = 5$) line segments [Fig.~1.4.3(c)]. The line segments can be of different lengths. When all the elements are of the same length, the mesh is said to be \emph{uniform}; otherwise, it is called a \emph{nonuniform mesh}.
+
+\item \emph{Element equations.} A typical element (i.e., line segment, $\Omega_e$) is isolated and its required properties, i.e., length, are computed by some appropriate means. Let $h_e$ be the length of element
+
+% Source PDF 28
+\origpage{16}%
+$\Omega_e$ in the mesh. For a typical element $\Omega_e$, $h_e$ is given by [see Fig.~1.4.3(d)]
+\[h_e = 2R \sin \frac{1}{2} \theta_e\tag{1.4.1}\]
+where $R$ is the radius of the circle and $\theta_e < \pi$ is the angle subtended by the line segment. The above equations are called \emph{element equations}. Ancient mathematicians most likely made measurements, rather than using Eq. (1.4.1), to find $h_e$ (they did not know $\pi$).
+
+\item \emph{Assembly of element equations and solution.} The approximate value of the perimeter of the circle is obtained by putting together the element properties in a meaningful way; this process is called the \emph{assembly} of the element equations. It is based, in the present case, on the simple idea that the total perimeter of the polygon $\Omega_h$ (assembly of elements) is equal to the sum of the lengths of individual elements:
+\[P_h = \sum_{e=1}^n h_e\tag{1.4.2}\]
+Then $P_h$ represents an approximation to the actual perimeter, $P$. If the mesh is uniform, or $h_e$ is the same for each of the elements in the mesh, then $\theta_e = 2\pi/n$, and we have
+\[P_h = n \left( 2R \sin \frac{\pi}{n} \right)\tag{1.4.3}\]
+\item \emph{Convergence and error estimate.} For this simple problem, we know the exact solution: $P = 2\pi R$. We can estimate the error in the approximation and show that the approximate solution $P_h$ converges to the exact value $P$ in the limit as $n \rightarrow \infty$. Consider a typical element $\Omega_e$. The error in the approximation is equal to the difference between the length of the sector and that of the line segment [see Fig.~1.4.3(d)]
+\[E_e = |S_e - h_e|\tag{1.4.4}\]
+where $S_e = R\theta_e$ is the length of the sector. Thus, the error estimate for an element in the mesh is given by
+\[E_e = R \left( \frac{2\pi}{n} - 2 \sin \frac{\pi}{n} \right)\tag{1.4.5}\]
+The total error (called \emph{global error}) is given by multiplying $E_e$ by $n$:
+\[E = n E_e = 2R \left( \pi - n \sin \frac{\pi}{n} \right) = 2\pi R - P_h = P - P_h\tag{1.4.6}\]
+We now show that $E$ goes to zero as $n \rightarrow \infty$. Letting $x = 1/n$, we have
+\[P_h = 2R n \sin \frac{\pi}{n} = 2R \frac{\sin \pi x}{x}\]
+and
+\[\lim_{n \rightarrow \infty} P_h = \lim_{x \rightarrow 0} \left( 2R \frac{\sin \pi x}{x} \right) = \lim_{x \rightarrow 0} \left( 2\pi R \frac{\cos \pi x}{1} \right) = 2\pi R\tag{1.4.7}\]
+Hence, $E_h$ goes to zero as $n \rightarrow \infty$. This completes the proof of convergence.
+\end{enumerate}
+% Source PDF 29
+\origpage{17}%
+\examplehead{1.4.2}{(Geometric Centroid of an Irregular Body)}
+
+It should be recalled, from a first course on statics of rigid bodies, that the calculation of the \emph{mass center} or the \emph{geometric centroid} (quantity of interest) of an irregular volume makes use of the so-called method of composite bodies, in which a body is conveniently divided (mesh discretization) into several parts (elements) of simple shape for which the mass and the center of mass (element properties) can be computed readily. The center of mass of the whole body is then obtained using the moment \emph{principle of Varignon} (a basis for the assembly of element equations):
+\[(m_1 + m_2 + \dots + m_n) \bar{X} = m_1 \bar{x}_1 + m_2 \bar{x}_2 + \dots + m_n \bar{x}_n\tag{1.4.8}\]
+where $\bar{X}$ is the $x$-coordinate of the center of mass of the whole body, $m_i$ is the mass of the $i$th part, and $\bar{x}_i$ is the $x$-coordinate of the center of mass of the $i$th part. Similar expressions hold for the $y$ and $z$ coordinates of the center of mass of the whole body. Analogous relations hold for composite lines, areas, and volumes, wherein the masses are replaced by lengths, areas, and volumes, respectively.
+
+\bookfig{1.4.4}{Determination of the centroid of an irregular region.}
+
+When a given body is not expressible in terms of simple geometric shapes (elements) for which the mass and the center of the mass can be represented mathematically, it is necessary to use a method of approximation to represent the “properties” of an element. As an example, consider the problem of finding the centroid ($\bar{X}, \bar{Y}$) of the irregular region shown in Fig.~1.4.4(a). The region can be divided into a finite number of trapezoidal strips (elements), a typical element
+% Source PDF 30
+\origpage{18}%
+having width $h_e$ and heights $b_e$ and $b_{e+1}$ [see Fig.~1.4.4(b)]. The area of the $e$th strip is given by
+\[A_e = \frac{1}{2} h_e (b_e + b_{e+1})\tag{1.4.9}\]
+The area $A_e$ is an approximation of the true area of the element because $(b_e + b_{e+1})/2$ is an estimated average height of the element. The coordinates of the centroid of the region are obtained by applying the moment principle:
+\[\bar{X} = \frac{\sum_{e} A_{e} \bar{x}_{e}}{\sum_{e} A_{e}}, \quad \bar{Y} = \frac{\sum_{e} A_{e} \bar{y}_{e}}{\sum_{e} A_{e}}\tag{1.4.10}\]
+where $\bar{x}_e$ and $\bar{y}_e$ are the coordinates of the centroid of the $e$th element with respect to the coordinate system used for the whole body. It should be noted that the accuracy of the approximation will be improved by increasing the number of strips (i.e., decreasing their width, $h_e$).
+
+When the center of mass is required, $A_e$ in the above equations is replaced by the mass $m_e = \rho_e A_e$, $\rho_e$ being the mass density of the $e$th element. For a homogeneous body, $\rho_e$ is the same for all elements, and therefore Eq. (1.4.10) also gives the coordinates of the center of mass of a homogeneous body.
+
+\bookfig{1.4.5}{Approximation of a curved surface by a planar surface.}
+
+The two examples considered above illustrates how the idea of piecewise approximation is used to approximate irregular geometry and calculate required quantities. Thus, subdividing a geometrically complex domain into parts that allow the evaluation of desired quantities is a very natural and practical approach. The idea can be extended to approximate functions representing physical quantities. For example, the temperature variation in a two-dimensional domain can be viewed as a curved surface, and it can be approximated over any part of the domain, i.e., over a subdomain, by a polynomial of desired degree. A curved surface over a triangular subregion may be approximated by a planar surface,
+% Source PDF 31
+\origpage{19}%
+as shown in Fig.~1.4.5. Such ideas form the basis of finite element approximations. The next example illustrates this idea for a one-dimensional continuous system described by a differential equation.
+
+\examplehead{1.4.3}{(Solution of a Differential Equation)}
+
+Consider the temperature variation in a composite cylinder consisting of two coaxial layers in perfect thermal contact, as shown in Fig.~1.4.6(a). Heat dissipation from a wire (with two insulations) carrying an electric current and heat flow across a thick-walled composite circular cylindrical tube are typical examples. Because of the axisymmetric geometry, boundary conditions, material and loading, the temperature $T$ is independent of the angular coordinate $\theta$, i.e., every radial line has the same temperature $T$ at any radial distance $r$, $T = T(r)$. Therefore, it is sufficient to consider an arbitrary radial line and determine temperature along it. We wish to determine an approximation $T_e(r)$ to $T(r)$ over the radius of the cylinder. The equation governing the axisymmetric heat transfer can be formulated using the principle of conservation of energy (as was done in Example~1.2.2):
+\[-\frac{1}{r} \frac{\dd}{\dd r} \left( rk \frac{\dd T}{\dd r} \right) = g(r)\tag{1.4.11}\]
+\bookfig{1.4.6}{(a) Coaxial cylinder made of two different materials. (b) Typical cross section of the composite cylinder. (c) Finite element discretization by line segments (linear elements).}
+% Source PDF 32
+\origpage{20}%
+Equation (1.4.11) is subject to appropriate boundary conditions, for example, insulated at $r = R_i$ and subjected to a temperature $T_0$ at $r = R_0$:
+\[kr \frac{\dd T}{\dd r} = 0 \quad \text{at} \quad r = R_i; \quad T(r) = T_0 \quad \text{at} \quad r = R_0\tag{1.4.12}\]
+Here $k$ denotes the thermal conductivity, which varies from layer to layer, $R_i$ and $R_0$ are the inner and outer radii of the cylinder [Fig.~1.4.6(b)], and $g$ is the rate of energy generation in the medium. When it is difficult to obtain an exact solution of Eqs. (1.4.11) and (1.4.12), either because of complex geometry and material properties or because $g(r)$ is a complicated function that does not allow exact evaluation of its integral, we seek an approximate one. In the finite element method, the domain $(R_i, R_0)$ is divided into $N$ subintervals [Fig.~1.4.6(c)], and the approximate solution is sought in the form
+\[\begin{aligned}
+T_1(r) &= \sum_{j=1}^n T_j^{(1)} \psi_j^{(1)}(r),\quad R_i &\le r \le R_i + h_1 \quad \text{(first interval)} \\
+T_2(r) &= \sum_{j=1}^n T_j^{(2)} \psi_j^{(2)}(r),\quad R_i + h_1 &\le r \le R_i + h_1 + h_2 \quad \text{(second interval)} \\
+&\vdots \\
+T_N(r) &= \sum_{j=1}^n T_j^{(N)} \psi_j^{(N)}(r),\quad R_i + h_1 + \cdots + h_{N-1} &\le r \le R_0 \quad \text{($N$th interval)}
+\end{aligned}\tag{1.4.13}\]
+\bookfig{1.4.7}{(a) Linear approximation $T_e(r)$ of a function $T(r)$ over an element. (b) Quadratic approximation $T_e(r)$ of $T(r)$.}
+
+where $h_e$ denotes the length of the $e$th interval, $T_j$ (the element label “$e$” is omitted in the interest of brevity) is the value of the temperature $T_e(r)$ at the $j$th geometric point (called the node) of the $e$th interval, $\psi_j$ are the interpolation polynomials on the $e$th interval (finite element), and $T_j$ are termed the nodes values (which are unknown). Thus, the continuous function $T(r)$ is approximated in each finite element by a desired degree of interpolation polynomials, and the polynomial is expressed in terms of the values of the function at a selected number of points in the interval. The number of points is equal to the number of parameters in the polynomial. For example, a linear polynomial approximation of the temperature over the interval requires two values, and hence two points, are identified in the interval. The endpoints of the interval are selected for this purpose because the two points, called nodes, also define the length of the interval (see Fig.~1.4.7). For higher-order polynomial approximations, additional nodes are
+% Source PDF 33
+\origpage{21}%
+identified inside the element domain. The importance of these geometric points (i.e., nodes) is that they are the base points required to define the interpolation polynomials. The nodal values $T_j$ are determined such that $T_e(r)$ satisfies the differential equation (1.4.11) and boundary conditions (1.4.12) in some sense, often, in integral sense over each element:
+\[0 = \int_{r_a}^{r_b} w(r) \left[ -\frac{1}{r} \frac{\dd}{\dd r} \left( rk \frac{\dd T}{\dd r} \right) - g(r) \right] r \dd r\tag{1.4.14}\]
+for all independent choices of the weight function, $w$. Often we select $w = \psi_i$ ($i = 1, 2, \dots$) to obtain $n$ relations among the $n$ unknowns. These ideas will be discussed in more detail in Chapter~3.
+
+The piecewise (i.e., elementwise) approximation of the solution allows us to include any discontinuous data, such as the material properties, and to use meshes of many lower-order elements or a mesh of few higher-order elements to represent large gradients of the solution. Polynomial approximations of the form (1.4.13) can be derived systematically for any assumed degree of variation. The satisfaction of the differential equation in a weighted-integral sense leads, for steady-state problems, to algebraic relations among nodal temperatures $T_j$ and heats $Q_j$ of the element. The algebraic equations of all elements are assembled (i.e., related to each other) such that the temperature is continuous and the heats are balanced at nodes common to elements. Then the assembled equations are solved for the nodal values of temperatures and heats after imposing the boundary conditions of the problem. More details of this example will be presented in Chapter~3.
+
+\subsection{Some Remarks}
+
+In summary, in the finite element method a given domain is divided into subdomains, called finite elements, and an approximate solution to the problem is developed over each element. The subdivision of a whole domain into parts has two advantages:
+\begin{enumerate}
+\item Allows accurate representation of complex geometry and inclusion of dissimilar material properties.
+
+\item Enables easy representation of the total solution by functions defined within each element that capture local effects (e.g., large gradients of the solution).
+\end{enumerate}
+
+The three fundamental steps of the finite element method that are illustrated via the examples are:
+\begin{enumerate}
+\item Divide the whole domain into parts (both to represent the geometry and solution of the problem).
+
+\item Over each part, seek an approximation to the solution as a linear combination of nodal values and approximation functions, and derive the algebraic relations among the nodal values of the solution over each part.
+
+\item Assemble the parts and obtain the solution to the whole.
+\end{enumerate}
+
+Although the above examples illustrate the basic idea of the finite element method, there are several other features that are either not present or not apparent from the examples. Some remarks are in order.
+% Source PDF 34
+\origpage{22}%
+\begin{enumerate}
+\item We can discretize the geometry of the domain, depending on its shape, into a mesh of more than one type of element (by shape or order). For example, in the approximation of an irregular domain, we can use a combination of rectangles and triangles. However, the element interfaces must be compatible in the sense that the solution is continuous.
+
+\item If more than one type of element is used in the representation of the domain, one of each kind should be isolated and its equations developed.
+
+\item The governing equations of problems considered in this book are differential equations. In most cases, the equations cannot be solved over an element for two reasons. First, they do not permit the exact solution. It is here that the variational methods come into play. Second, the discrete equations obtained in the variational methods cannot be solved independent of the remaining elements because the assemblage of the elements is subjected to certain continuity, boundary, and/or initial conditions.
+
+\item There are two main differences in the form of the approximate solution used in the finite element method and in the classical variational methods (i.e., variational methods applied to the whole domain). First, instead of representing the solution $u$ as a linear combination ($u_h = \sum_j c_j \phi_j$) in terms of arbitrary parameters $c_j$ as in the variational methods, in the finite element method the solution is often represented as a linear combination ($u_h = \sum_j c_j \phi_j$) in terms of the values $u_j$ of $u_h$ (and possibly its derivatives as well) at the nodal points. Second, the approximate functions in the finite element method are often polynomials that are derived using interpolation theory. However, the finite element method is not restricted to the use of approximations that are linear combinations of nodal values $u_j$ and interpolation functions $\psi_j$ that are algebraic polynomials. One may use nodeless variables and nonpolynomial functions to approximate a function (like in meshless or element-free methods).
+
+\item The number and the location of the nodes in an element depend on (a) the geometry of the element, (b) the degree of the polynomial approximation, and (c) the weighted-integral form of the equations. By representing the required solution in terms of its values at the nodes, we directly obtain the approximate solution at the nodes.
+
+\item The assembly of elements, in a general case, is based on the idea that the solution (and possibly its derivatives for higher-order equations) is continuous at the interelement boundaries.
+
+\item In general, the assemblage of finite elements is subjected to boundary and/or initial conditions. The discrete equations associated with the finite element mesh are solved only after the boundary and/or initial conditions have been imposed.
+
+\item There are three sources of error in a finite element solution: (a) those due to the approximation of the domain (this was the only error present in the first two examples); (b) those due to the approximation of the solution; and (c) those due to numerical computation (e.g., numerical integration and round-off errors in a computer). The estimation of these errors, in general, is not simple. However, under certain conditions, they can be estimated for an element and problem.
+
+\item The accuracy and convergence of the finite element solution depends on the differential equation, its integral form, and the element used. “Accuracy” refers to the difference between the exact solution and the finite element solution, while “convergence” refers to the accuracy as the number of elements in the mesh is increased.
+
+% Source PDF 35
+\origpage{23}%
+\bookfig{1.4.8}{Finite element discretization of a connecting rod and piston.}
+
+\item For time-dependent problems, a two-stage formulation is usually followed. In the first stage, the differential equations are approximated by the finite element method to obtain a set of ordinary differential equations in time. In the second, the differential equations in time are solved exactly or further approximated by either variational methods or finite difference methods to obtain algebraic equations, which are then solved for the nodal values (see Chapter~6).
+
+\item The desktop computers of today are more powerful than the supercomputers that existed when the finite element method was first implemented. Consequently, the analysis time is considerably reduced, provided the mesh used to model the problem is adequate (a finite element mesh of a connecting rod and piston is shown in Fig.~1.4.8). Even the automatic mesh generation programs cannot guarantee meshes that are free of irregularly shaped elements or have sufficient number of elements in a region containing high gradients in the solution, both of which result in loss of accuracy or, in the case of nonlinear problems, nonconvergence of solutions.
+
+\item Element-free methods that require no assembly (because there are no elements) are being developed. Such methods have applications in fracture mechanics and wave propagation problems where re-meshing is necessary.
+\end{enumerate}
+
+\subsection{A Brief Review of History and Recent Developments}
+
+The idea of representing a given domain as a collection of discrete parts is not unique to the finite element method. It was recorded that ancient mathematicians estimated the value of $\pi$ by noting that the perimeter of a polygon inscribed in a circle approximates the circumference of the latter. They predicted the value of $\pi$ to accuracy of almost 40 significant digits by representing the circle as a polygon of a finitely large number of sides (Reddy, 1978, 1993). In modern times, the idea found a home in aircraft structural analysis, where, for example, wings and fuselages are treated as assemblages of stringers, skins, and shear panels. In 1941, Hrenikoff [1941] introduced the so-called framework method in which a plane elastic medium was represented as a collection of bars and beams. The use of piecewise-continuous functions defined over a subdomain to approximate an unknown function can be found in the work of Courant (1943), who used an assemblage of triangular elements and the principle of minimum total potential energy to study the St. Venant torsion problem. Although certain key features of the finite element method can be found in
+% Source PDF 36
+\origpage{24}%
+the works of Hrenikoff (1941) and Courant (1943), its formal presentation is attributed to Turner, Clough, Martin, and Topp (1956) and Argyris and Kelsey (1960). The term “finite element” was first used by Clough (1960). Since its inception, the literature on finite element applications has grown exponentially, and today there are numerous journals that are primarily devoted to the theory and application of the method. Additional information on the history of the finite element method can be found in the review article by Babuska (1994) and in the early books on the finite element method [e.g., Zienkiewicz and Cheung (1967), Oden (1972), Strang and Fix (1973), and Oden and Reddy (1976)].
+
+In recent years, extensions and modifications of the finite element method have been proposed. These include the \emph{partition of unity method} (PUM) of Melenk and Babuska (1996), the \emph{h-p Cloud method} of Duarte and Oden (1996) and \emph{meshless methods} advanced by Belytschko and his colleagues (1996). All of these methods and numerous other methods not named here are very closely related.
+
+\section{The Present Study}
+
+This is a book on the finite element method and its application to linear problems in engineering and applied sciences. Most introductory finite element textbooks written for use in engineering schools are intended for students of solid and structural mechanics, and these introduce the method as an offspring of matrix methods of structural analysis. A few texts that treat the method as a variationally based technique leave the variational formulations and the associated methods of approximation to an appendix. The approach taken in this book is one in which the finite element method is introduced as a numerical technique of solving classes of problems, each class having a common mathematical structure in the form of governing differential equations. This approach makes the student understand the generality of the finite element method, irrespective of the student’s subject background. It also enables the student to see the mathematical structure common to various physical problems, and thereby to gain additional insight into various engineering problems.
+
+\section{Summary}
+
+Scientists and engineers develop conceptual and mathematical models of phenomena and systems that they wish to understand. The understanding may be used to develop and improve systems that contribute to human convenience and comfort. Mathematical models are developed using axioms or laws of nature that govern the phenomena. Mathematical models consist of algebraic, differential, and/or integral equations, which are often difficult to solve for the desired variables of the system for a variety of input parameters (called data), necessitating the use of numerical simulations of the phenomena.
+
+In a numerical simulation of physical processes, we employ a numerical method and computer to evaluate the mathematical model of the process. The finite element method is a powerful numerical method of solving algebraic, differential, and integral equations, and it is devised to study complex physical processes. The method is characterized by three features:
+\begin{enumerate}
+\item The domain of the problem is represented by a collection of simple subdomains, called finite elements. The collection of finite elements is called the finite element mesh.
+
+% Source PDF 37
+\origpage{25}%
+
+\item Over each finite element, the physical process is approximated by functions of the desired type (polynomials or otherwise), and algebraic equations relating physical quantities at selective points, called nodes, of the element are developed.
+
+\item The element equations are assembled using continuity and/or “balance” of physical quantities.
+\end{enumerate}
+
+In the finite element method, we seek an approximation $u_h$ of $u$ in the form
+\[u \approx u_h = \sum_{j=1}^n u_j \psi_j + \sum_{j=1}^m c_j \phi_j\]
+where $u_j$ are the values of $u_h$ at the element nodes, $\psi_j$ are the interpolation functions, $c_j$ are coefficients that are \emph{not} associated with nodes, and $\phi_j$ are the associated approximation functions. Direct substitution of such approximations into the governing differential equations does not always result, for an arbitrary choice of the data of the problem, in a necessary and sufficient number of equations for the undetermined coefficients $u_j$ and $c_j$. Therefore, a procedure whereby a necessary and sufficient number of equations can be obtained is needed. One such procedure is provided by a weighted-integral form of the governing differential equation. Chapter~2 is devoted to the study of weighted-integral formulations of differential equations and their solution by variational methods of approximation.
+
+There is only one method of finite elements that is characterized by the three features stated above. Of course, there can be more than one \emph{finite element model} of the same problem (i.e., governing equations). The type of model depends on the differential equations, methods used to derive the algebraic equations (i.e., the weighted-integral form used) for the undetermined coefficients over an element, and nature of the approximation functions used. Although the Ritz-Galerkin methods and polynomial approximations are used frequently to generate the finite element equations, any appropriate method and approximations can be used, in principle, to generate the algebraic equations. In this spirit, the collocation method, subdomain method, boundary integral methods, etc., can be used to generate the algebraic equations among discrete values of the primary and secondary variables (see Chapter~14).
+
+The basic theory of the finite element method can be found in more than three dozen textbooks. For the beginner, it is not necessary to consult any of the other books on the finite element method as the present book provides complete details of the method as applied to linear field problems, with examples drawn from fluid mechanics, heat transfer, and solid and structural mechanics.
+
+\backsection{Problems}
+
+\problem{1.1} Newton’s second law can be expressed as
+\[\mathbf{F} = m\mathbf{a} \tag{1}\]
+where $\mathbf{F}$ is the net force acting on the body, $m$ mass of the body, and $\mathbf{a}$ is the acceleration of the body in the direction of the net force. Use Eq. (1) to determine the mathematical model, i.e., governing equation, of a free-falling body. Consider only the forces due to gravity and the air resistance. Assume that the air resistance is linearly proportional to the velocity of the falling body.
+% Source PDF 38
+\origpage{26}%
+\problem{1.2} A cylindrical storage tank of diameter $D$ contains a liquid at depth (or head) $h(x, t)$. Liquid is supplied to the tank at a rate of $q_i$ ($\text{m}^3/\text{day}$) and drained at a rate of $q_0$ ($\text{m}^3/\text{day}$). Use the principle of conservation of mass to arrive at the governing equation of the flow problem.
+
+
+\problem{1.3} Consider the simple pendulum (Example~1.3.1). Write a computer program to numerically solve the nonlinear equation (1.2.3) using the Euler method. Tabulate the numerical results for two different time steps $\Delta t = 0.05$ and $\Delta t = 0.025$ along with the exact linear solution.
+
+
+\problem{1.4} An improvement of Euler's method is provided by Heun's method, which uses the average of the derivatives at the two ends of the interval to estimate the slope. Applied to the equation
+\[\frac{\dd u}{\dd t} = f(t, u) \tag{1}\]
+Heun's scheme has the form
+\[u_{i+1} = u_i + \frac{\Delta t}{2} \left[ f(t_i, u_i) + f(t_{i+1}, u_{i+1}^0) \right],\qquad u_{i+1}^0 = u_i + \Delta t f(t_i, u_i) \tag{2}\]
+Equation (2) is called the \emph{predictor} equation, and Eq. (1) is called the \emph{corrector} equation. Apply Heun's method to Eqs. (1.3.4) and obtain the numerical solution for $\Delta t = 0.05$.
+
+\backsection{References for Additional Reading}
+\begingroup\small\begin{enumerate}[nosep,leftmargin=2em]
+\item \emph{Research Directions in Computational Mechanics}, National Academy Press, Washington, DC, 1991.
+
+\item Argyris, J. H. and Kelsey, S., \emph{Energy Theorems and Structural Analysis}, Butterworth, London, 1960; first appeared in \emph{Aircraft Engineering}, \textbf{26}, 1954 and \textbf{27}, 1955.
+
+\item Babuska, I., “Courant Element: Before and After,” Krizek, M. and Neittaanmäki, P. (eds.), \emph{In Finite Element Methods: Fifty Years of the Courant Element}, Marcel Dekker, 1994.
+
+\item Belytschko, T., Krongauz, Y., Organ, D., Fleming, M., and Krysl, P., “Meshless Methods: An Overview and Recent Developments,” \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{139}, 3--47, 1996.
+
+\item Clough, R. W., “The Finite Element Method in Plane Stress Analysis,” \emph{Journal of Structures Division, ASCE, Proceedings of 2nd Conference on Electronic Computation}, 345--378, 1960.
+
+\item Courant, R., “Variational Methods for the Solution of Problems of Equilibrium and Vibrations,” \emph{Bulletin of the American Mathematical Society}, \textbf{49}, 1--23, 1943.
+
+\item Duarte, C. A. and Oden, J. T., “An $h$-$p$ Adaptive Method Using Clouds,” \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{139}, 237--262, 1996.
+
+\item Hrenikoff, A., “Solution of Problems in Elasticity by the Frame Work Method,” \emph{Journal of Applied Mechanics, Transactions of the ASME}, \textbf{8}, 169--175, 1941.
+
+\item Melenk, J. M. and Babuska, I., “The Partition of Unity Finite Element Method: Basic Theory and Applications,” \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{139}, 289--314, 1996.
+
+\item Oden, J. T., \emph{Finite Elements of Nonlinear Continua}, McGraw-Hill, New York, 1972.
+
+\item Oden, J. T. and Reddy, J. N., \emph{An Introduction to the Mathematical Theory of Finite Elements}, John Wiley, New York, 1976.
+
+\item Reddy, J. N., “The Finite Element Method: A Child of the Computer Age,” \emph{Sooner Shamrock} (engineering student magazine at the University of Oklahoma), 23--26, Fall 1978.
+
+\item Reddy, J. N., \emph{An Introduction to the Finite Element Method}, 2nd ed., McGraw-Hill, New York, 1993 (see Chapter~1).
+
+\item Strang, G. and Fix, G., \emph{An Analysis of the Finite Element Method}, Prentice Hall, Englewood Cliffs, NJ, 1973.
+
+\item Turner, M. J., Clough, R. W., Martin, H. C., and Topp, L. J., “Stiffness and Deflection Analysis of Complex Structures,” \emph{Journal of Aeronautical Science}, \textbf{23}, 805--823, 1956.
+
+\item Zienkiewicz, O. C. and Cheung, Y. K., \emph{The Finite Element Method in Structural and Continuum Mechanics}, McGraw-Hill, London, 1967.
+\end{enumerate}\endgroup

@@ -990,18 +990,22 @@ File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 
 ] [2] [3]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 102.
+(Font)              <10.95> on input line 103.
  [4] [5] [6]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 210.
+(Font)              <10> on input line 211.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 210.
+(Font)              <7> on input line 211.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 210.
+(Font)              <5> on input line 211.
  [7] [8]
 (figures/fig-14.2.1) [9] [10] [11] [12] (figures/fig-14.2.2) [13] [14]
-(figures/fig-14.3.1) [15] [16] [17]) [18] (part-14.aux)
+(figures/fig-14.3.1) [15] [16] [17] [18] [19] (figures/fig-14.3.2) [20]
+[21] [22] [23] (figures/fig-14.3.3) [24] [25] (figures/fig-14.4.1) [26]
+[27] [28] [29] (figures/fig-14.4.2) [30] (figures/fig-14.4.3) [31] [32]
+(figures/fig-14.5.1) [33] [34] [35] [36] (figures/fig-14.5.2) [37] [38]
+[39] [40] [41] [42] [43]) [44] (part-14.aux)
 Package rerunfilecheck Info: File `part-14.out' has not changed.
-(rerunfilecheck)             Checksum: 1ED31EE5BF7249B93FE119A700614621;1825.
+(rerunfilecheck)             Checksum: 5B17AB284B510C21488C4F84A0B0F1A9;4771.
  )
-Output written on part-14.xdv (18 pages, 454748 bytes).
+Output written on part-14.xdv (44 pages, 1382160 bytes).

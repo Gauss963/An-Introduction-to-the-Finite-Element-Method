@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\footnotesize]
+\path[support](-.7,-1.1) rectangle(0,1.1);
+\draw[profile,fill=Light] (0,.87)--(4.8,.435)--(4.8,-.435)--(0,-.87)--cycle;
+\draw[thick](0,-1.1)--(0,1.1);
+\path[pattern=dots,pattern color=FieldTeal](1.6,.725)--(3.2,.58)--(3.2,-.58)--(1.6,-.725)--cycle;
+\draw[axis](0,0)--(5.7,0) node[right]{$x$};
+\foreach \x/\h/\k/\y in {1.6/.725/x_e/1.2,3.2/.58/x_{e+1}/1.6,4.8/.435/L/2}{
+ \draw(\x,\h)--(\x,-\h) node[pos=.5,dot]{};
+ \draw[thin,Guide](\x,-\h)--(\x,-\y-.1);
+ \draw[measure](0,-\y)--node[midway,fill=white,inner sep=1pt]{$\k$}(\x,-\y);}
+\draw[Guide](0,-1.1)--(0,-2.1);
+\draw[Guide](.8,.7)--(1.45,1.3)node[above]{$A(x)=A_0[2-(x/L)]$};
+\draw[Guide](4.8,.23)--(5.35,.95)node[above,align=left]{Area of\\cross section, $A_0$};
+\draw[profile,fill=Light](7,.8)--(8.6,.64)--(8.6,-.64)--(7,-.8)--cycle;
+\path[pattern=dots,pattern color=FieldTeal](7,.8)--(8.6,.64)--(8.6,-.64)--(7,-.8)--cycle;
+\path(7,0)node[dot,label=left:$A_e$]{}(8.6,0)node[dot,label=right:$A_{e+1}$]{};
+\node at (10.2,0){$\Longrightarrow$};
+\draw[profile,fill=Light](11,-.72) rectangle (12.6,.72);
+\draw[Guide](11,.48)to[bend left=50](10.65,1.3)node[right]{$\bar A=\dfrac{A_e+A_{e+1}}{2}$};
+\node at (9.1,-1.6){$A_e=A_0[2-(x_e/L)],\quad A_{e+1}=A_0[2-(x_{e+1}/L)]$};
+\end{tikzpicture}

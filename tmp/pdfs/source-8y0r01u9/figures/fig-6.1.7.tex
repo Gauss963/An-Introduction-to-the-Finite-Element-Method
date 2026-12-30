@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small]
+\pic[rotate=180] at (0,4.6){pinned};
+\draw[profile,fill=Light] (-.18,0) rectangle (.18,4.6);
+\foreach \t in {-1,1}{
+ \path[support] (.4*\t,0) rectangle (.87*\t,-.98);
+ \draw[thick] (.4*\t,0)--(.4*\t,-.98);
+ \foreach \y in {-.17,-.49,-.81}\draw[Ink] (.29*\t,\y) circle (.11);
+ \draw[FieldTeal,thick] (.18*\t,0)..controls(.18*\t,1.22) and (.74+.18*\t,1.83)..(.74+.18*\t,2.62)..controls(.74+.18*\t,3.34) and (.37+.18*\t,4.1)..(.18*\t,4.6);}
+\draw[profile,fill=Light] (-.18,0) rectangle (.18,-.98);
+\node[joint] at (0,4.6){};
+\draw[axis] (0,0)--(2.38,0) node[right]{$z$};
+\draw[axis] (0,0)--(0,1.78) node[above]{$x$};
+\draw[measure] (1.52,0)--node[fill=white]{$L$}(1.52,4.6);
+\draw[Guide,thin] (1.27,4.6)--(1.77,4.6);
+\draw[load,very thick] (0,-2.26) node[right]{$N^0$}--(0,-.98);
+\draw[profile,fill=Light] (4.77,0) rectangle (5.03,4.6);
+\foreach \i in {1,2,3}\node[dot,label=right:\i] at (4.9,{2.3*(\i-1)}){};
+\foreach \i in {1,2}\node[member] at (5.51,{2.3*\i-1.15}){\i};
+\node[left] at (4.74,4.6){$w=0$};
+\node[below] at (4.9,-.27){$w=\dfrac{\dd w}{\dd x}=0$};
+\end{tikzpicture}

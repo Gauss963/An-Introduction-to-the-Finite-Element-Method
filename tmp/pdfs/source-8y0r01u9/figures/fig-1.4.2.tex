@@ -1,0 +1,43 @@
+\begin{tikzpicture}[font=\footnotesize]
+\def\boundary{(0,0)..controls(-.48,.64) and (1.48,1.02)..(2.18,1.1)
+ ..controls(3.3,1.26) and (5.6,-.5)..(4.85,-.97)
+ ..controls(4.42,-1.56) and (3,-2.29)..(2.39,-2.17)
+ ..controls(1.77,-2.1) and (.52,-1.59)..(.3,-1.31)
+ ..controls(-.04,-1.1) and (.1,-.31)..cycle}
+\def\parts{(0,.22)--(.94,.73)--(2.24,1.1)--(3.7,.64)--(4.92,-.84)--(2.55,-2.16)--(.31,-1.27)--cycle}
+\draw[profile,fill=Light] \boundary;
+\node at (2.21,-.46) {Domain, $\Omega$};
+\draw[load] (.05,.31)--(-.5,.84);
+\draw[load] (4.05,.37)--(4.66,.64);
+\foreach \x in {1.25,1.5,...,2.5} \draw[load] (\x,{1.13-.21*(\x-2.2)^2})--++({.33*(\x-2.15)},.68);
+\draw[Guide] (.95,1.63) to[bend left=9] (2.63,1.79);
+\draw[axis] (4.88,-2.56) node[right] {Boundary, $\Gamma$} to[bend left] (3,-2.12);
+\begin{scope}[xshift=7.45cm]
+\draw[guide] \boundary;
+\draw[profile,fill=Light] \parts;
+\draw[mesh] (.94,.73)--(1.54,-.03)--(1.39,-.44)--(.31,-1.27)
+ (0,.22)--(1.39,-.44)--(2.42,-1.03)--(2.55,-2.16)
+ (1.54,-.03)--(2.39,-.08)--(3.7,.64)
+ (2.24,1.1)--(2.39,-.08)--(2.42,-1.03)--(4.92,-.84);
+\foreach \p in {(0,.22),(.94,.73),(2.24,1.1),(3.7,.64),(4.92,-.84),(2.55,-2.16),(.31,-1.27),(1.54,-.03),(1.39,-.44),(2.42,-1.03),(2.39,-.08)}
+ \node[dot] at \p {};
+\node at (1.97,-.4) {$\Omega_e$};
+\end{scope}
+\begin{scope}[shift={(2.33,-5.63)}]
+\coordinate (a) at (-.43,.68);\coordinate (b) at (.86,.5);
+\coordinate (c) at (.61,-1.15);\coordinate (d) at (-.93,-.07);
+\draw[profile,fill=Light] (a)--(b)--(c)--(d)--cycle;
+\node at (0,-.03) {$\Omega_e$};
+\foreach \p/\q/\r in {a/b/82,b/c/-9,c/d/-125,d/a/147}{
+ \foreach \t in {0,.2,...,1} \draw[load] ($(\p)!\t!(\q)$)--++(\r:.58);
+ \draw[Guide] ($(\p)+(\r:.58)$)--($(\q)+(\r:.58)$);}
+\draw[Guide] (-1.42,.24)--(-2.55,-.55) node[below] {Inter-element flux};
+\end{scope}
+\begin{scope}[shift={(7.45,-5.32)}]
+\draw[guide] \boundary;
+\draw[profile,fill=Light] \parts;
+\node at (2.25,-.54) {Domain, $\Omega_h$};
+\end{scope}
+\foreach \x/\y/\s in {2.3/-3/a,9.8/-3/b,2.3/-8/c,9.8/-8/d}
+ \node at (\x,\y) {(\s)};
+\end{tikzpicture}

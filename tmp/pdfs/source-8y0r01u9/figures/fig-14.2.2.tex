@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small]
+\foreach \p/\s/\col in {a/0/BodyBlue,b/7.6/ForceRed}{
+\begin{scope}[xshift=\s cm]
+\draw[profile,fill=Light] (0,-.14)rectangle(3.56,.14);
+\foreach \i/\x/\side/\dir in {1/0/left/1,2/3.56/right/-1}{
+ \draw[\col,thick,-Stealth] (\x,0)--++(0,1.48)node[above]{\ifnum\dir=1\ifdim\s pt=0pt $w_1^e$\else $\bar Q_1^e$\fi\else\ifdim\s pt=0pt $w_2^e$\else $\bar Q_2^e$\fi\fi};
+ \draw[\col,thick,-Stealth] (\x-.87*\dir,.46)node[\side]{\ifdim\s pt=0pt $M_\i^e$\else $\Theta_\i^e$\fi}to[out={90-43*\dir},in={90+43*\dir}](\x+.87*\dir,.26);
+ \node[joint,minimum size=7pt]at(\x,0){};
+ \node[\side=4pt]at(\x,0){\i};
+ \draw[Guide](\x,-.28)--(\x,-1.14);}
+\draw[measure](0,-.9)--node[fill=white]{$h_e$}(3.56,-.9);
+\node at (1.78,-1.56){(\p)};
+\end{scope}}
+\end{tikzpicture}

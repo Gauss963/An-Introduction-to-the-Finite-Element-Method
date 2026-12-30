@@ -1,0 +1,37 @@
+\begin{tikzpicture}[font=\scriptsize,x=.259cm,y=.259cm,inner sep=1.4pt]
+\path[support] (-10,0) rectangle (10,-.85);
+\def\widthat#1{10-5*(#1/20)^2}
+\draw[profile,fill=Light] plot[domain=0:20,samples=41] ({\widthat{\x}},\x)--(-5,20)
+ --plot[domain=20:0,samples=41] ({-(\widthat{\x})},\x)--cycle;
+\draw[FieldTeal,thick] (0,0)--(0,20);
+\foreach \i in {0,...,8}{
+ \pgfmathsetmacro{\y}{2.5*\i}\pgfmathsetmacro{\w}{\widthat{\y}}
+ \pgfmathtruncatemacro{\n}{4*\i+1+mod(\i,2)}
+ \pgfmathtruncatemacro{\m}{4*\i+5-mod(\i,2)}
+ \ifodd\i\else
+  \ifnum\i>0\ifnum\i<8\draw[mesh] (-\w,\y)--(\w,\y);\fi\fi
+  \foreach \j in {-1,1}{\node[dot] at (.5*\j*\w,\y){};
+  \ifnum\i<4\node[above left] at (.5*\j*\w,\y){\the\numexpr\n+2+\j\relax};\fi}
+ \fi
+ \foreach \j in {-1,0,1}\node[dot] at (\j*\w,\y){};
+ \ifnum\i=6\node[below left] at (-\w,\y){25};
+ \else\ifnum\i=5\else\ifnum\i=3\else\node[left,inner sep=2.5pt] at (-\w,\y){\n};\fi\fi\fi
+ \node[right,inner sep=2.3pt] at (\w,\y){\m};
+ \ifnum\i<4\node[above left] at (0,\y){\the\numexpr4*\i+3\relax};\fi}
+\foreach \i/\x in {0/5,1/4.7,2/4,3/3}{
+ \node[member] at (-\x,2.5+5*\i){\the\numexpr2*\i+1\relax};
+ \node[member] at (\x,2.5+5*\i){\the\numexpr2*\i+2\relax};}
+\draw[ForceRed] (-5,24)--(5,24);
+\foreach \i in {-4,...,4}\draw[load] (1.25*\i,24)--(1.25*\i,20);
+\draw[measure] (-5,25.2)--node[fill=white]{10 in.}(5,25.2);
+\draw[Guide] (5,22.5)--(7,23.5)node[right]{$p_0=200$ lb/in.};
+\node at (12,25.5){Plane strain};
+\draw[measure] (14.8,0)--node[fill=white]{20 in.}(14.8,20);
+\draw[measure] (-8.6,10.7)--(8.6,10.7);
+\draw[Guide] (4.7,10.7)--(10,15.6)node[above right]{15 in.};
+\draw[Guide] (-8.6,11)--(-12,12.3)node[left,align=center]{Quadratic\\curve};
+\foreach \i in {-1,1}\draw[measure] (0,-1.65)--node[fill=white]{10 in.}(10*\i,-1.65);
+\draw[Guide] (0,1.4)--(2.4,-3.2)node[below]{Line of symmetry};
+\draw[load,thick] (-14.1875,18.6)--(-7.1875,15);
+\draw (-13,18.12)--node[left]{3}(-13,16.92)--node[below]{4}(-10.58,16.92);
+\end{tikzpicture}

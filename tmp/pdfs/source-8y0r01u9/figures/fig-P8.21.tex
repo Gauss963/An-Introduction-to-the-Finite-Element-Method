@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light] (0,0) rectangle (4,4);
+\draw[axis] (4,0)--(5,0) node[right]{$x$};
+\draw[axis] (0,4)--(0,5) node[left]{$y$};
+\draw[measure] (0,.61)--(4,.61) node[midway,below]{1.0} (3.2,0)--(3.2,4) node[pos=.62,right]{1.0};
+\draw[Guide] (0,1.55)--(-.48,2.02) node[left]{$\dfrac{\partial u}{\partial x}=0$}
+ (4,1.55)--(4.38,2.04) node[right]{$\dfrac{\partial u}{\partial x}=0$}
+ (3.47,4)--(3.15,4.68) node[left]{$\dfrac{\partial u}{\partial y}+u=2$}
+ (1.7,0)--(.94,-.54) node[below]{$u=1$};
+\node at (1.55,2.1){$-\nabla^2u=0$};
+\end{tikzpicture}

@@ -1,0 +1,290 @@
+section	title	scan	folio	pdf	file	line
+1	Introduction	13	1	17	chapter1.tex	2
+1.1	General Comments	13	1	17	chapter1.tex	4
+1.2	Mathematical Models	14	2	18	chapter1.tex	26
+1.3	Numerical Simulations	21	9	24	chapter1.tex	144
+1.4	The Finite Element Method	25	13	28	chapter1.tex	215
+1.4.1	The Basic Idea	25	13	28	chapter1.tex	217
+1.4.2	The Basic Features	25	13	28	chapter1.tex	221
+1.4.3	Some Remarks	33	21	36	chapter1.tex	330
+1.4.4	A Brief Review of History and Recent Developments	35	23	39	chapter1.tex	381
+1.5	The Present Study	36	24	39	chapter1.tex	390
+1.6	Summary	36	24	39	chapter1.tex	394
+1 Problems	Problems	37	25	41	chapter1.tex	418
+1 References	References for Additional Reading	38	26	41	chapter1.tex	437
+2	Mathematical Preliminaries, Integral Formulations, and Variational Methods	39	27	43	chapter2.tex	2
+2.1	General Introduction	39	27	43	chapter2.tex	4
+2.1.1	Variational Principles and Methods	39	27	43	chapter2.tex	6
+2.1.2	Variational Formulations	40	28	44	chapter2.tex	18
+2.1.3	Need for Weighted-Integral Statements	40	28	44	chapter2.tex	26
+2.2	Some Mathematical Concepts and Formulae	43	31	46	chapter2.tex	72
+2.2.1	Coordinate Systems and the Del Operator	43	31	46	chapter2.tex	74
+2.2.2	Boundary Value, Initial Value, and Eigenvalue Problems	45	33	49	chapter2.tex	117
+2.2.3	Integral Identities	48	36	52	chapter2.tex	173
+2.2.4	Linear and Bilinear Functionals	51	39	54	chapter2.tex	234
+2.3	Elements of Calculus of Variations	53	41	56	chapter2.tex	272
+2.3.1	Introduction	53	41	56	chapter2.tex	274
+2.3.2	Variational Operator and First Variation	53	41	56	chapter2.tex	282
+2.3.3	Fundamental Lemma of Variational Calculus	56	44	59	chapter2.tex	322
+2.3.4	The Euler Equations	56	44	59	chapter2.tex	336
+2.3.5	Natural and Essential Boundary Conditions	59	47	62	chapter2.tex	403
+2.3.6	Hamilton's Principle	66	54	69	chapter2.tex	555
+2.4	Integral Formulations	70	58	72	chapter2.tex	631
+2.4.1	Introduction	70	58	72	chapter2.tex	633
+2.4.2	Weighted-Integral and Weak Formulations	70	58	72	chapter2.tex	639
+2.4.3	Linear and Bilinear Forms and Quadratic Functionals	76	64	78	chapter2.tex	758
+2.4.4	Examples	78	66	80	chapter2.tex	789
+2.5	Variational Methods	86	74	88	chapter2.tex	946
+2.5.1	Introduction	86	74	88	chapter2.tex	948
+2.5.2	The Ritz Method	86	74	88	chapter2.tex	952
+2.5.3	Approximation Functions	88	76	89	chapter2.tex	979
+2.5.4	Examples	89	77	90	chapter2.tex	1007
+2.5.5	The Method of Weighted Residuals	103	91	103	chapter2.tex	1315
+2.6	Summary	109	97	108	chapter2.tex	1457
+2 Problems	Problems	110	98	110	chapter2.tex	1480
+2 References	References for Additional Reading	114	102	114	chapter2.tex	1610
+3	Second-Order Differential Equations in One Dimension: Finite Element Models	115	103	116	chapter3.tex	2
+3.1	Background	115	103	116	chapter3.tex	4
+3.2	Basic Steps of Finite Element Analysis	116	104	117	chapter3.tex	33
+3.2.1	Model Boundary Value Problem	116	104	117	chapter3.tex	35
+3.2.2	Discretization of the Domain	118	106	119	chapter3.tex	104
+3.2.3	Derivation of Element Equations	120	108	121	chapter3.tex	151
+3.2.4	Connectivity of Elements	137	125	137	chapter3.tex	460
+3.2.5	Imposition of Boundary Conditions	144	132	143	chapter3.tex	570
+3.2.6	Solution of Equations	144	132	144	chapter3.tex	582
+3.2.7	Postcomputation of the Solution	146	134	145	chapter3.tex	617
+3.3	Some Remarks	153	141	152	chapter3.tex	766
+3.4	Axisymmetric Problems	158	146	157	chapter3.tex	872
+3.4.1	Model Equation	158	146	157	chapter3.tex	874
+3.4.2	Weak Form	159	147	158	chapter3.tex	887
+3.4.3	Finite Element Model	160	148	158	chapter3.tex	897
+3.5	Summary	162	150	160	chapter3.tex	944
+3 Problems	Problems	163	151	161	chapter3.tex	960
+3 References	References for Additional Reading	166	154	164	chapter3.tex	1050
+4	Second-Order Differential Equations in One Dimension: Applications	167	155	166	chapter4.tex	2
+4.1	Preliminary Comments	167	155	166	chapter4.tex	4
+4.2	Discrete Systems	168	156	166	chapter4.tex	11
+4.2.1	Linear Elastic Spring	168	156	166	chapter4.tex	13
+4.2.2	Torsion of Circular Shafts	170	158	169	chapter4.tex	53
+4.2.3	Electrical Resistor Circuits	171	159	169	chapter4.tex	65
+4.2.4	Fluid Flow through Pipes	173	161	172	chapter4.tex	128
+4.3	Heat Transfer	174	162	173	chapter4.tex	149
+4.3.1	Governing Equations	174	162	173	chapter4.tex	151
+4.3.2	Finite Element Models	178	166	176	chapter4.tex	214
+4.3.3	Numerical Examples	178	166	177	chapter4.tex	225
+4.4	Fluid Mechanics	193	181	191	chapter4.tex	536
+4.4.1	Governing Equations	193	181	191	chapter4.tex	538
+4.4.2	Finite Element Model	193	181	191	chapter4.tex	554
+4.5	Solid and Structural Mechanics	195	183	193	chapter4.tex	598
+4.5.1	Preliminary Comments	195	183	193	chapter4.tex	600
+4.5.2	Finite Element Model of Bars and Cables	196	184	194	chapter4.tex	608
+4.5.3	Numerical Examples	197	185	195	chapter4.tex	638
+4.6	Plane Trusses	206	194	202	chapter4.tex	815
+4.6.1	Introduction	206	194	202	chapter4.tex	817
+4.6.2	Basic Truss Element	206	194	202	chapter4.tex	821
+4.6.3	General Truss Element	207	195	205	chapter4.tex	844
+4.6.4	Constraint Equations: Penalty Approach	214	202	210	chapter4.tex	990
+4.6.5	Constraint Equations: A Direct Approach	223	211	218	chapter4.tex	1167
+4.7	Summary	226	214	221	chapter4.tex	1229
+4 Problems	Problems	227	215	222	chapter4.tex	1241
+4 References	References for Additional Reading	243	231	240	chapter4.tex	1507
+5	Beams and Frames	244	233	241	chapter5.tex	2
+5.1	Introduction	244	233	241	chapter5.tex	4
+5.2	Euler–Bernoulli Beam Element	244	233	241	chapter5.tex	8
+5.2.1	Governing Equation	244	233	241	chapter5.tex	10
+5.2.2	Discretization of the Domain	245	234	241	chapter5.tex	19
+5.2.3	Derivation of Element Equations	245	234	242	chapter5.tex	23
+5.2.4	Assembly of Element Equations	254	243	250	chapter5.tex	140
+5.2.5	Imposition of Boundary Conditions	256	245	252	chapter5.tex	171
+5.2.6	Postprocessing of the Solution	258	247	255	chapter5.tex	222
+5.2.7	Numerical Examples	259	248	256	chapter5.tex	238
+5.3	Timoshenko Beam Elements	272	261	267	chapter5.tex	494
+5.3.1	Governing Equations	272	261	267	chapter5.tex	496
+5.3.2	Weak Form	273	262	269	chapter5.tex	512
+5.3.3	General Finite Element Model	275	264	270	chapter5.tex	537
+5.3.4	Consistent Interpolation Elements	277	266	273	chapter5.tex	588
+5.3.5	Reduced Integration Element	281	270	276	chapter5.tex	659
+5.3.6	Numerical Examples	282	271	277	chapter5.tex	680
+5.4	Plane Frame Elements	285	274	280	chapter5.tex	799
+5.4.1	Introductory Comments	285	274	280	chapter5.tex	801
+5.4.2	Frame Element	285	274	281	chapter5.tex	805
+5.5	Summary	292	281	287	chapter5.tex	961
+5 Problems	Problems	293	282	288	chapter5.tex	970
+5 References	References for Additional Reading	301	290	297	chapter5.tex	1087
+6	Eigenvalue and Time-Dependent Problems	302	291	298	chapter6.tex	2
+6.1	Eigenvalue Problems	302	291	298	chapter6.tex	4
+6.1.1	Introduction	302	291	298	chapter6.tex	6
+6.1.2	Formulation of Eigenvalue Problems	303	292	298	chapter6.tex	19
+6.1.3	Finite Element Formulation	306	295	302	chapter6.tex	107
+6.2	Time-Dependent Problems	325	314	320	chapter6.tex	533
+6.2.1	Introduction	325	314	320	chapter6.tex	535
+6.2.2	Semidiscrete Finite Element Models	327	316	322	chapter6.tex	585
+6.2.3	Parabolic Equations	329	318	324	chapter6.tex	612
+6.2.4	Hyperbolic Equations	335	324	329	chapter6.tex	726
+6.2.5	Mass Lumping	337	326	332	chapter6.tex	795
+6.2.6	Applications	339	328	333	chapter6.tex	836
+6.3	Summary	348	337	342	chapter6.tex	1033
+6 Problems	Problems	348	337	342	chapter6.tex	1039
+6 References	References for Additional Reading	353	342	348	chapter6.tex	1151
+7	Computer Implementation	354	343	349	chapter7.tex	2
+7.1	Numerical Integration	354	343	349	chapter7.tex	4
+7.1.1	Background	354	343	349	chapter7.tex	6
+7.1.2	Natural Coordinates	356	345	350	chapter7.tex	35
+7.1.3	Approximation of Geometry	357	346	352	chapter7.tex	66
+7.1.4	Isoparametric Formulations	358	347	353	chapter7.tex	90
+7.1.5	Numerical Integration	359	348	354	chapter7.tex	106
+7.2	Computer Implementation	367	356	361	chapter7.tex	273
+7.2.1	Introductory Comments	367	356	361	chapter7.tex	275
+7.2.2	General Outline	368	357	362	chapter7.tex	295
+7.2.3	Preprocessor	370	359	363	chapter7.tex	353
+7.2.4	Calculation of Element Matrices (Processor)	371	360	365	chapter7.tex	367
+7.2.5	Assembly of Element Equations (Processor)	374	363	368	chapter7.tex	473
+7.2.6	Imposition of Boundary Conditions (Processor)	376	365	370	chapter7.tex	514
+7.2.7	Solving Equations and Postprocessing	378	367	372	chapter7.tex	576
+7.3	Applications of Program FEM1D	381	370	374	chapter7.tex	637
+7.3.1	General Comments	381	370	374	chapter7.tex	639
+7.3.2	Illustrative Examples	381	370	374	chapter7.tex	645
+7.4	Summary	412	401	405	chapter7.tex	2029
+7 Problems	Problems	412	401	405	chapter7.tex	2035
+7 References	References for Additional Reading	417	406	410	chapter7.tex	2176
+8	Single-Variable Problems in Two Dimensions	419	409	412	chapter8.tex	2
+8.1	Introduction	419	409	412	chapter8.tex	4
+8.2	Boundary Value Problems	420	410	413	chapter8.tex	44
+8.2.1	The Model Equation	420	410	413	chapter8.tex	46
+8.2.2	Finite Element Discretization	421	411	414	chapter8.tex	80
+8.2.3	Weak Form	422	412	415	chapter8.tex	101
+8.2.4	Finite Element Model	425	415	418	chapter8.tex	154
+8.2.5	Derivation of Interpolation Functions	427	417	419	chapter8.tex	187
+8.2.6	Evaluation of Element Matrices and Vectors	435	425	428	chapter8.tex	326
+8.2.7	Assembly of Element Equations	446	436	438	chapter8.tex	492
+8.2.8	Postcomputations	450	440	442	chapter8.tex	562
+8.2.9	Axisymmetric Problems	451	441	443	chapter8.tex	580
+8.3	A Numerical Example	452	442	444	chapter8.tex	609
+8.4	Some Comments on Mesh Generation and Imposition of Boundary Conditions	463	453	455	chapter8.tex	810
+8.4.1	Discretization of a Domain	463	453	455	chapter8.tex	812
+8.4.2	Generation of Finite Element Data	465	455	457	chapter8.tex	835
+8.4.3	Imposition of Boundary Conditions	466	456	457	chapter8.tex	848
+8.5	Applications	468	458	460	chapter8.tex	912
+8.5.1	Conduction and Convection Heat Transfer	468	458	460	chapter8.tex	914
+8.5.2	Fluid Mechanics	482	472	474	chapter8.tex	1175
+8.5.3	Solid Mechanics	495	485	487	chapter8.tex	1392
+8.6	Eigenvalue and Time-Dependent Problems	500	490	493	chapter8.tex	1517
+8.6.1	Introduction	500	490	493	chapter8.tex	1519
+8.6.2	Parabolic Equations	501	491	494	chapter8.tex	1529
+8.6.3	Hyperbolic Equations	509	499	502	chapter8.tex	1726
+8.7	Summary	514	504	508	chapter8.tex	1849
+8 Problems	Problems	514	504	508	chapter8.tex	1853
+8 References	References for Additional Reading	532	522	530	chapter8.tex	2167
+9	Interpolation Functions, Numerical Integration, and Modeling Considerations	534	525	531	chapter9.tex	2
+9.1	Introduction	534	525	531	chapter9.tex	4
+9.2	Element Library	534	525	531	chapter9.tex	10
+9.2.1	Triangular Elements	534	525	531	chapter9.tex	12
+9.2.2	Rectangular Elements	541	532	537	chapter9.tex	101
+9.2.3	The Serendipity Elements	546	537	542	chapter9.tex	164
+9.2.4	Hermite Cubic Interpolation Functions	548	539	543	chapter9.tex	194
+9.3	Numerical Integration	549	540	544	chapter9.tex	232
+9.3.1	Preliminary Comments	549	540	544	chapter9.tex	234
+9.3.2	Coordinate Transformations	552	543	548	chapter9.tex	274
+9.3.3	Integration over a Master Rectangular Element	558	549	554	chapter9.tex	361
+9.3.4	Integration over a Master Triangular Element	566	557	561	chapter9.tex	482
+9.4	Modeling Considerations	570	561	566	chapter9.tex	592
+9.4.1	Preliminary Comments	570	561	566	chapter9.tex	594
+9.4.2	Element Geometries	571	562	567	chapter9.tex	605
+9.4.3	Mesh Generation	572	563	568	chapter9.tex	622
+9.4.4	Load Representation	576	567	571	chapter9.tex	658
+9.5	Summary	578	569	576	chapter9.tex	674
+9 Problems	Problems	579	570	576	chapter9.tex	681
+9 References	References for Additional Reading	584	575	583	chapter9.tex	789
+10	Flows of Viscous Incompressible Fluids	585	577	584	chapter10.tex	2
+10.1	Preliminary Comments	585	577	584	chapter10.tex	4
+10.2	Governing Equations	585	577	584	chapter10.tex	12
+10.3	Velocity-Pressure Formulation	587	579	586	chapter10.tex	52
+10.3.1	Weak Formulation	587	579	586	chapter10.tex	54
+10.3.2	Finite Element Model	589	581	587	chapter10.tex	92
+10.4	Penalty Function Formulation	591	583	589	chapter10.tex	121
+10.4.1	Preliminary Comments	591	583	589	chapter10.tex	123
+10.4.2	Formulation of the Flow Problem as a Constrained Problem	591	583	590	chapter10.tex	127
+10.4.3	Lagrange Multiplier Model	592	584	590	chapter10.tex	151
+10.4.4	Penalty Model	593	585	591	chapter10.tex	169
+10.4.5	Time Approximation	596	588	593	chapter10.tex	211
+10.5	Computational Aspects	596	588	594	chapter10.tex	223
+10.5.1	Properties of the Matrix Equations	596	588	594	chapter10.tex	225
+10.5.2	Choice of Elements	597	589	594	chapter10.tex	241
+10.5.3	Evaluation of Element Matrices in the Penalty Model	598	590	595	chapter10.tex	254
+10.5.4	Postcomputation of Stresses	599	591	596	chapter10.tex	267
+10.6	Numerical Examples	599	591	597	chapter10.tex	283
+10.7	Summary	610	602	609	chapter10.tex	494
+10 Problems	Problems	611	603	610	chapter10.tex	501
+10 References	References for Additional Reading	613	605	612	chapter10.tex	543
+11	Plane Elasticity	614	607	613	chapter11.tex	2
+11.1	Introduction	614	607	613	chapter11.tex	4
+11.2	Governing Equations	614	607	613	chapter11.tex	10
+11.2.1	Plane Strain	614	607	613	chapter11.tex	12
+11.2.2	Plane Stress	615	608	614	chapter11.tex	34
+11.2.3	Summary of Equations	617	610	616	chapter11.tex	58
+11.3	Weak Formulations	619	612	618	chapter11.tex	103
+11.3.1	Preliminary Comments	619	612	618	chapter11.tex	105
+11.3.2	Principle of Virtual Displacements in Vector Form	619	612	618	chapter11.tex	109
+11.3.3	Weak Form of the Governing Differential Equations	620	613	619	chapter11.tex	127
+11.4	Finite Element Model	621	614	620	chapter11.tex	142
+11.4.1	General Model	621	614	620	chapter11.tex	144
+11.4.2	Eigenvalue and Transient Problems	624	617	623	chapter11.tex	188
+11.5	Evaluation of Integrals	624	617	623	chapter11.tex	201
+11.6	Assembly of Finite Element Equations	627	620	625	chapter11.tex	252
+11.7	Examples	629	622	627	chapter11.tex	282
+11.8	Summary	636	629	635	chapter11.tex	472
+11 Problems	Problems	636	629	635	chapter11.tex	483
+11 References	References for Additional Reading	640	633	640	chapter11.tex	531
+12	Bending of Elastic Plates	641	635	641	chapter12.tex	2
+12.1	Introduction	641	635	641	chapter12.tex	4
+12.2	Classical Plate Theory	643	637	643	chapter12.tex	30
+12.2.1	Displacement Field	643	637	643	chapter12.tex	32
+12.2.2	Virtual Work Statement	644	638	643	chapter12.tex	47
+12.2.3	Finite Element Model	648	642	647	chapter12.tex	114
+12.2.4	Plate Bending Elements	649	643	649	chapter12.tex	136
+12.3	Shear Deformation Plate Theory	652	646	651	chapter12.tex	180
+12.3.1	Displacement Field	652	646	651	chapter12.tex	182
+12.3.2	Virtual Work Statement	654	648	653	chapter12.tex	197
+12.3.3	Finite Element Model	656	650	655	chapter12.tex	233
+12.3.4	Shear Locking and Reduced Integration	658	652	657	chapter12.tex	267
+12.4	Eigenvalue and Time-Dependent Problems	659	653	658	chapter12.tex	280
+12.5	Examples	661	655	660	chapter12.tex	319
+12.6	Summary	669	663	668	chapter12.tex	523
+12 Problems	Problems	669	663	668	chapter12.tex	527
+12 References	References for Additional Reading	671	665	670	chapter12.tex	570
+13	Computer Implementation of Two-Dimensional Problems	673	667	672	chapter13.tex	3
+13.1	Introduction	673	667	672	chapter13.tex	5
+13.2	Preprocessor	675	669	674	chapter13.tex	57
+13.3	Element Computations (Processor)	675	669	674	chapter13.tex	61
+13.4	Applications of the Computer Program FEM2D	681	675	680	chapter13.tex	268
+13.4.1	Introduction	681	675	680	chapter13.tex	270
+13.4.2	Description of Mesh Generators	687	681	686	chapter13.tex	554
+13.4.3	Applications (Illustrative Examples)	692	686	691	chapter13.tex	718
+13.5	Summary	709	703	708	chapter13.tex	1425
+13 Problems	Problems	711	705	710	chapter13.tex	1436
+13 References	References for Additional Reading	715	709	714	chapter13.tex	1584
+14	Prelude to Advanced Topics	717	711	716	chapter14.tex	2
+14.1	Introduction	717	711	716	chapter14.tex	4
+14.2	Alternative Finite Element Models	717	711	716	chapter14.tex	8
+14.2.1	Introductory Comments	717	711	716	chapter14.tex	10
+14.2.2	Weighted Residual Finite Element Models	718	712	717	chapter14.tex	24
+14.2.3	Mixed Formulations	728	722	726	chapter14.tex	286
+14.3	Three-Dimensional Problems	731	725	730	chapter14.tex	353
+14.3.1	Heat Transfer	732	726	730	chapter14.tex	358
+14.3.2	Flows of Viscous Incompressible Fluids	733	727	731	chapter14.tex	381
+14.3.3	Elasticity	734	728	732	chapter14.tex	405
+14.3.4	Three-Dimensional Finite Elements	737	731	734	chapter14.tex	446
+14.3.5	A Numerical Example	741	735	738	chapter14.tex	477
+14.4	Nonlinear Problems	742	736	740	chapter14.tex	490
+14.4.1	General Comments	742	736	740	chapter14.tex	492
+14.4.2	Bending of Euler–Bernoulli Beams	742	736	740	chapter14.tex	498
+14.4.3	The Navier–Stokes Equations in Two Dimensions	744	738	742	chapter14.tex	536
+14.4.4	Solution Methods for Nonlinear Algebraic Equations	745	739	743	chapter14.tex	558
+14.4.5	Numerical Examples	746	740	744	chapter14.tex	590
+14.5	Errors in Finite Element Analysis	749	743	747	chapter14.tex	660
+14.5.1	Types of Errors	749	743	747	chapter14.tex	662
+14.5.2	Measures of Errors	750	744	748	chapter14.tex	686
+14.5.3	Convergence and Accuracy of Solutions	751	745	749	chapter14.tex	700
+14.6	Summary	756	750	754	chapter14.tex	821
+14 Problems	Problems	757	751	755	chapter14.tex	830
+14 References	References for Additional Reading	759	753	757	chapter14.tex	905

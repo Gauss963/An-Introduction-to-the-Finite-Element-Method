@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\small]
+\draw[axis] (0,0)--(8.36,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,4.68) node[left]{$y$};
+\draw[profile,fill=Light] (0,0) rectangle (6.4,3.2);
+\draw[profile,fill=BodyBlue!18] (6.4,0) circle(1.6);
+\foreach \a/\x/\y/\p in {A/0/0/below left,B/4.8/0/below left,C/6.4/1.6/above right,D/6.4/3.2/above,E/0/3.2/left}
+ \node[\p] at (\x,\y){\a};
+\draw[Guide] (7.49,1.17)--(7.94,1.78) node[right,align=left]{Rigid\\cylinder};
+\foreach \i in {0,...,7}\draw[load] (-4.84,3.2*\i/7)--++(.87,0);
+\draw[ForceRed] (-4.84,0)--(-4.84,3.2) (-3.97,0)--(-3.97,3.2);
+\draw[Guide] (-4.84,1.21)--(-5.19,.95) node[left]{$U_0$};
+\draw[Guide] (0,1.46)--(-.54,1.13) node[left]{$U_0=-\dfrac{\partial\phi}{\partial y}$}
+ (2,3.2)--(2.55,3.94) node[right]{$\dfrac{\partial\phi}{\partial y}=0$}
+ (6.4,2.48)--(6.99,3.01) node[right]{$\phi=0$}
+ (1.77,0)--(1.19,-.85) node[left]{$\dfrac{\partial\phi}{\partial y}=0$};
+\node (a) at (3,-.85){$\dfrac{\partial\phi}{\partial n}=0$};
+\draw[Guide,-Stealth] (a.east) .. controls (4.66,-1.22) and (5.44,-.28) .. (5.069,.888);
+\end{tikzpicture}

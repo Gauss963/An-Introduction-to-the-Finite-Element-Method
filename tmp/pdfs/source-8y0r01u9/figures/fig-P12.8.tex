@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\scriptsize,inner sep=2pt]
+\begin{scope}[shift={(0,2.87)}]
+\draw[profile,pattern=dots,pattern color=Guide] (-2,0) rectangle (2,.14);
+\draw[ForceRed] (-2,.89)--(2,.89);
+\foreach \i in {-4,...,4}\draw[load] (.5*\i,.14)--(.5*\i,.89);
+\draw[Guide] (-.27,.89)--(.12,1.26)node[right]{$q(x,y)=q_0$};
+\end{scope}
+
+\path[support] (-2.49,-1.76) rectangle (-2.2,1.76) (2.2,-1.76) rectangle (2.49,1.76);
+\draw[profile,fill=Light] (-2.2,-1.65) rectangle (2.2,1.65);
+\foreach \s in {-1,1}\draw[guide] (-2.2,1.56*\s)--(2.2,1.56*\s);
+\foreach \i in {0,1}\draw[mesh] (1.1*\i,0)--(1.1*\i,1.65) (0,.825*\i)--(2.2,.825*\i);
+\foreach \j in {0,1,2}\foreach \i in {0,1,2}{
+ \node[dot] at (1.1*\i,.825*\j){};
+ \pgfmathtruncatemacro{\n}{1+\i+3*\j}
+ \ifnum\n=9\node[above right,yshift=3pt] at (2.2,1.65){9};
+ \else\ifnum\j=1\node[above left] at (1.1*\i,.825*\j){\n};
+ \else\node[below left,yshift=-2pt] at (1.1*\i,.825*\j){\n};\fi\fi}
+\draw[measure] (-2.2,2.12)--node[fill=white]{$a=20$ in.}(2.2,2.12);
+\draw[measure] (3.03,-1.65)--node[right]{$b=15$ in.}(3.03,1.65);
+\node[below,align=center] at (0,-2){$E_1=30\times10^6$ psi, $E_2=0.75\times10^6$ psi\\
+$\nu_{12}=0.25,\;G_{12}=0.375\times10^6$ psi\\
+$h=2$ in., $q_0=100$ lb/in.};
+\end{tikzpicture}

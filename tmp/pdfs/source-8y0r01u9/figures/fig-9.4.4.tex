@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small]
+\foreach \x in {0,8.13}\foreach \y in {0,-5.39}{
+ \begin{scope}[shift={(\x,\y)}]
+ \draw[profile,fill=Light] (0,0) rectangle (5.53,3.91);
+ \foreach \u in {.65,1.62,2.93,4.23} \draw[BodyBlue] (\u,0)--(\u,3.91);
+ \foreach \v in {.65,1.63,2.65} \draw[BodyBlue] (0,\v)--(5.53,\v);
+ \ifdim\y pt<0pt
+ \foreach \u in {1.62,2.93}\foreach \v in {1.63,2.65}\node[joint] at (\u,\v){};
+ \ifdim\x pt>0pt
+ \foreach \p in {(1.62,2.14),(2.93,2.14),(2.275,1.63),(2.275,2.65)}\node[dot,fill=ForceRed] at \p{};
+ \fi\else\ifdim\x pt>0pt
+ \foreach \u in {.325,1.135,2.275,3.58,4.88}\draw[FieldTeal,dashed] (\u,0)--(\u,3.91);
+ \foreach \v in {.325,1.14,2.14,3.28}\draw[FieldTeal,dashed] (0,\v)--(5.53,\v);
+ \fi\fi
+ \end{scope}}
+\node at (6.84,1.92){(a)};\node at (6.84,-3.45){(b)};
+\end{tikzpicture}

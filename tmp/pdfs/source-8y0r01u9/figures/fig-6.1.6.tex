@@ -1,0 +1,43 @@
+\begin{tikzpicture}[font=\small]
+\foreach \k/\letter in {0/a,1/b,2/c,3/d}{
+ \begin{scope}[xshift={\k*3.7cm}]
+ \ifnum\k<2
+   \pic at (0,0){pinned};
+ \else
+   \path[support] (-.68,0) rectangle (.68,-.72);
+   \draw[thick] (-.68,0)--(.68,0);
+ \fi
+ \ifnum\k<3
+   \foreach \t in {-1,1}{
+   \path[support] (.37*\t,3.65) rectangle (.69*\t,4.48);
+   \draw[thick] (.37*\t,3.65)--(.37*\t,4.48);
+   \foreach \y in {3.83,4.09,4.35}\draw[Ink,fill=white] (.27*\t,\y) circle (.1);}
+   \draw[load,very thick] (0,5.68) node[right]{$N^0$}--(0,4.48);
+ \else
+   \draw[load,very thick] (0,5.05) node[right]{$N^0$}--(0,3.6);
+ \fi
+ \ifcase\k
+   \draw[FieldTeal,thick] (-.13,0)..controls(.59,1.2) and (.59,2.4)..(-.13,3.6)
+   (.13,0)..controls(.85,1.2) and (.85,2.4)..(.13,3.6);
+   \draw[profile,fill=Light] (-.17,3.96) rectangle (.17,4.48);
+   \draw[Ink] (0,3.6)--(-.13,3.96)--(.13,3.96)--cycle;
+ \or
+   \foreach \t in {-.13,.13}\draw[FieldTeal,thick] (\t,0)..controls(.92+\t,1.38) and (.63+\t,1.75)..(.22+\t,2.67)..controls(.08+\t,3.02) and (\t,3.3)..(\t,3.61);
+ \or
+   \foreach \t in {-.13,.13}\draw[FieldTeal,thick] (\t,0)..controls(\t,.88) and (.54+\t,1.19)..(.54+\t,1.8)..controls(.54+\t,2.41) and (\t,2.72)..(\t,3.61);
+ \or
+   \draw[FieldTeal,thick] (-.13,0)..controls(-.13,1.35) and (.32,2.61)..(.82,3.48)--(1.06,3.34)..controls(.56,2.48) and (.13,1.35)..(.13,0);
+ \fi
+ \draw[profile,fill=Light] (-.13,0) rectangle (.13,3.6);
+ \ifnum\k>0\ifnum\k<3\draw[profile,fill=Light] (-.17,3.6) rectangle (.17,4.48);\fi\fi
+ \draw[axis] (0,0)--(1.29,0) node[below]{$z$};
+ \draw[axis] (0,0)--(0,1.12) node[above]{$x$};
+ \ifnum\k<2\node[joint] at (0,0){};\fi
+ \ifnum\k=0\node[joint] at (0,3.6){};\fi
+ \ifnum\k=1\else\ifnum\k=2\else
+   \draw[measure] (-1.32,0)--node[fill=white]{$L$}(-1.32,3.6);
+   \draw[Guide,thin] (-1.53,0)--(-1.03,0) (-1.53,3.6)--(-1.03,3.6);
+ \fi\fi
+ \node at (0,-1.05){(\letter)};
+ \end{scope}}
+\end{tikzpicture}

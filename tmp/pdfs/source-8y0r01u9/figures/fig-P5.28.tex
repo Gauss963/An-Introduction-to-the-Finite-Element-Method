@@ -1,0 +1,38 @@
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \a in {0,9.34}{
+ \begin{scope}[xshift=\a cm]
+ \draw[profile,fill=Light] (-.16,0)--(.16,0)--(.16,3.82)--(2.4,3.82)--(2.4,4.18)--(-.16,4.18)--cycle;
+ \path[support] (-.54,0) rectangle (.54,-.27);
+ \draw[Ink,thick] (-.54,0)--(.54,0);
+ \node[above left] at (-.14,0){A};\node[above] at (-.03,4.18){B};
+ \end{scope}}
+\draw[load] (2.4,5.46) node[above]{$P$}--(2.4,4.18);
+\node[right] at (2.4,4){C};
+\draw[Guide] (-.16,0)--(-1,0) (-.16,4)--(-1,4) (0,4)--(0,3.02) (2.4,3.72)--(2.4,3.02);
+\draw[measure] (-.8,0)--(-.8,4) node[midway,left]{$b$};
+\draw[measure] (0,3.26)--(2.4,3.26) node[midway,above]{$c$};
+\node[member] at (.64,2){1};\node[member] at (1.25,4.68){2};
+\node[align=left] at (4.72,1.78){$b=10$ ft., $c=8$ ft., $P=10^3$ lb\\[5pt]$A=10^2~\mathrm{in.}^2$, $I=10^2~\mathrm{in.}^4$\\[5pt]$E=30\times10^6$ psi};
+\begin{scope}[shift={(9.34,0)}]
+ \draw[guide] (0,0)--(0,4)--(2.4,4);
+ \draw[axis] (-2.13,2.36)--(-1.38,2.36) node[right]{$\bar x$};
+ \node[above] at (2.4,4.18){C};
+ \draw[FieldTeal,very thick] (0,0)..controls(0,1.72) and (.48,2.62)..(1.27,3.54)..controls(2.1,3.32) and (2.78,2.98)..(3.46,2.52);
+ \draw[Guide] (0,4.72)--(0,5.68) (1.27,2.89)--(1.27,5.68) (2.4,4.72)--(2.4,5.68) (3.46,2.52)--(3.46,5.68);
+ \draw[axis] (0,5.17)--(1.27,5.17) node[midway,above]{$u_x^B$};
+ \draw[axis] (2.4,5.17)--(3.46,5.17) node[midway,above]{$u_x^C$};
+ \draw[Guide] (-1.04,4)--(0,4) (-1.04,3.54)--(1.27,3.54) (2.4,4)--(4.47,4) (3.46,2.52)--(4.47,2.52);
+ \draw[axis] (-1.29,5.03) node[left]{$u_z^B$}--(-.74,4.73)--(-.74,4);
+ \draw[axis] (-.74,2.86)--(-.74,3.54);
+ \draw[axis] (4.05,4)--(4.05,2.52) node[midway,right]{$u_z^C$};
+ \draw[Guide] (1.27,3.54)--++(.98,1.14127) (3.46,2.52)--++(.86,-.58176);
+ \draw[Guide,-Stealth] (1.27,4.4) arc(90:49.12:.86); 
+ \draw[Guide] (1.62,4.33)--(1.95,5.9) node[above]{$-\theta_y^B$};
+ \draw[Guide,-Stealth] (4.25,2.52) arc(0:-34.08:.79) node[right]{$-\theta_y^C$};
+ \node[joint] at (2.21,.92){};\node[dot] at (2.21,.92){};
+ \draw[axis] (2.21,.92)--++(1.03,0) node[right]{$x$};
+ \draw[axis] (2.21,.92)--++(0,-.86) node[below]{$z$};
+ \draw[axis] (2.21,.92)++(-112:.52) arc(-112:148:.52);
+ \node at (2.67,-.79){$y$ out of the paper};
+\end{scope}
+\end{tikzpicture}

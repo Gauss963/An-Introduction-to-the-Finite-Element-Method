@@ -1,0 +1,26 @@
+\begin{tikzpicture}[font=\footnotesize,scale=.97,transform shape]
+\path[profile,fill=Light,even odd rule] (0,0) rectangle (2.4,4)
+ (.45,.75) rectangle (.65,3.25) (1.1,.75) rectangle (1.3,3.25) (1.75,.75) rectangle (1.95,3.25);
+\draw[profile,fill=Light] (5.28,0)--(5.28,.75)--(5.54,.75)--(5.54,3.25)--(5.28,3.25)--(5.28,4)--(6.04,4)--(6.04,3.25)--(5.78,3.25)--(5.78,.75)--(6.04,.75)--(6.04,0)--cycle;
+\foreach \x/\w in {1.2/1.37,5.66/.57}{
+ \path[support] (\x-\w,4) rectangle (\x+\w,4.25);
+ \draw[Ink,thick] (\x-\w,4)--(\x+\w,4);
+ \draw[load] (\x,0)--++(0,-.66);}
+\node[right] at (1.2,-.45){800 lb};\node[left] at (5.66,-.45){800 lb};
+\foreach \y/\a/\x in {.37/1/5.28,2/2/5.54,3.62/1/5.28}\node[left] at (\x,\y){$A_\a$};
+\foreach \x in {0,2.4}\draw[Guide] (\x,4.25)--(\x,4.77);
+\draw[measure] (0,4.48)--(2.4,4.48) node[midway,above]{12 in.};
+\foreach \y in {0,4}\draw[Guide] (0,\y)--(-.53,\y);
+\draw[measure] (-.46,0)--(-.46,4) node[midway,fill=white,inner sep=1pt]{16 in.};
+\foreach \y in {0,3.25}{
+ \draw[Guide] (2.4,\y)--(2.8,\y) (2.4,\y+.75)--(2.8,\y+.75);
+ \draw[measure] (2.68,\y)--++(0,.75) node[midway,right]{3 in.};}
+\node[align=center] at (3.85,4.35){Plate thickness\\0.25 in.};
+\draw[axis] (1.41,2.03)--(1.75,2.03);
+\draw[axis] (2.52,2.38) node[right]{1 in. (all three)}--(2.29,2.03)--(1.95,2.03);
+\draw[Guide] (.45,.75)--(.45,.24);
+\draw[axis] (1.06,.47)--(.45,.47);
+\draw[axis] (-.72,.99) node[above]{2.25 in.}--(-.11,.47)--(0,.47);
+\node at (1.2,-1.08){(\textit{a}) Actual plate};
+\node at (5.17,-1.08){(\textit{b}) Idealized plate};
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\small]
+\foreach \n/\y/\p/\q/\k in {4/6.7/a/b/5,8/0/c/d/9}{
+\node at (6.01,\y+.27){$\n\times\n$ mesh};
+\foreach \x/\id/\v in {0/\p/1,8.03/\q/0}{
+\begin{scope}[shift={(\x,\y)}]
+\draw[profile,fill=Light] (0,0) rectangle (4,4);
+\foreach \i in {1,...,\n}\draw[mesh] ({4*\i/\n},0)--++(0,4) (0,{4*\i/\n})--++(4,0);
+\draw[profile] (-.22,0)--(-.22,4);
+\ifnum\v=1
+ \draw[ForceRed,fill=ForceRed!9] (0,4.25) rectangle (4,5.28)
+ (-.22,4)--(-1.27,4)--(-.22,{4-4/\n})--cycle;
+ \draw[Guide] (-1.11,5.09) node[left]{$U_{\k}=1$}--(-.47,4.04)
+ (-1.13,5.15)--(0,5.21);
+ \ifnum\n=4
+ \draw[measure] (-.59,4.29)--(-.59,5.28) (-1.27,4.15)--(-.22,4.15);\fi
+\else
+ \draw[ForceRed,fill=ForceRed!9] (0,4.25)--({4/\n},5.28)--(4,5.28)--(4,4.25)--cycle;
+ \draw[measure] (4.33,4.25)--(4.33,5.28) node[midway,right]{$1.0$};
+ \draw[Guide] (-.15,4.14)--(-.74,4.83) node[left]{$U_{\k}=0$};
+\fi
+\ifnum\n=4
+ \foreach \i/\j in {0/1,1/6,2/11,3/16,4/21}\node[below] at (\i,0){\j};
+ \foreach \i in {2,...,5}\node[below right] at (0,\i-1){\i};
+ \node[right] at (4,4){25};
+\else
+ \foreach \i/\j in {0/1,.5/10,4/73}\node[below] at (\i,0){\j};
+ \foreach \i/\j in {.5/74,1/75,4/81}\node[right] at (4,\i){\j};
+ \node[below right,inner sep=1.3pt,font=\scriptsize] at (0,4){9};
+\fi
+\node at (-1.61,1.98){(\id)};
+\end{scope}}}
+\end{tikzpicture}

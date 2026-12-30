@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small,x=.94cm,y=7.3cm]
+\draw[profile](0,0)rectangle(10,1.2);
+\foreach \i in {0,...,50}
+ \draw[Guide,thin](.2*\i,0)--++(0,-.014)(.2*\i,1.2)--++(0,.014);
+\foreach \i in {0,...,60}
+ \draw[Guide,thin](0,.02*\i)--++(-.1,0)(10,.02*\i)--++(.1,0);
+\foreach \i in {0,...,10}
+ \draw(\i,1.2)--++(0,.025)(\i,0)--++(0,-.025)node[below]{$\i.0$};
+\foreach \i [evaluate=\i as \v using \i/10] in {0,...,12}
+ \draw(10,.1*\i)--++(.18,0)(0,.1*\i)--++(-.18,0)node[left]{\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\v}};
+\node[rotate=90] at (-1.64,.6){Deflection, $w$};
+\node at (5,-.132){Load, $q_0$};
+\draw[FieldTeal,thick]plot[mark=*,mark size=2pt,smooth]coordinates{
+(0,0)(1,.1034)(2,.2023)(3,.2939)(4,.3774)(5,.4530)(6,.5216)(7,.5841)(8,.6414)(9,.6943)(10,.7433)};
+\node[FieldTeal] at(7.1,.382){Clamped--clamped};
+\draw[truss](1.2,.88)--(4.8,.88);
+\foreach \x/\w in {1.2/-.29,4.8/.29}{
+ \path[support](\x,.83)rectangle++(\w,.1);
+ \draw[Ink,thick](\x,.83)--(\x,.93);
+ \draw[Guide](\x,.83)--(\x,.745);}
+\draw[ForceRed](1.2,1.01)--node[above]{$q_0$}(4.8,1.01);
+\foreach \i in {0,...,6}\draw[load](1.2+.6*\i,1.01)--++(0,-.12);
+\draw[measure](1.2,.795)--node[fill=white]{$L$}(4.8,.795);
+\end{tikzpicture}

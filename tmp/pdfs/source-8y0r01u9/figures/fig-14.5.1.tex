@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small,inner sep=2pt]
+\draw[axis](0,0)--(10.67,0)node[right]{$x$};
+\draw[axis](0,0)--(0,5.2);
+\node[left,BodyBlue]at(0,4.75){$u(x)$};
+\node[left,FieldTeal]at(0,4.08){$u_h(x)$};
+\def\exact{(1.35,1.24) .. controls (2.06,3.51) and (2.6,3.95) .. (3.34,3.95)
+ .. controls (4.48,3.95) and (5.35,2.32) .. (6.55,2.32)
+ .. controls (7.4,2.32) and (7.99,3.56) .. (8.54,4.22)}
+\def\approxline{(1.35,1.24)--(1.98,2.79)--(3.14,3.93)--(4.45,3.55)--(5.35,2.91)--(6.03,2.43)--(7.19,2.64)--(8.54,4.22)}
+\path[fill=ForceRed!32,even odd rule]\exact--cycle \approxline--cycle;
+\draw[BodyBlue,very thick]\exact;
+\draw[FieldTeal,thick]\approxline;
+\draw[BodyBlue](2.26,3.31)--(1.78,4.07)node[above]{$u(x)$};
+\draw[FieldTeal](2.53,3.32)--(3.29,2.69)node[below]{$u_h(x)$}--(3.91,3.71);
+\draw[ForceRed](6.15,2.525)--(6.99,2.525)(6.15,2.32)--(6.99,2.32);
+\draw[load](5.77,4.71)--(6.55,4.06)--(6.55,2.54);
+\draw[load](6.55,1.58)--(6.55,2.31);
+\node[above,anchor=south west]at(4.48,4.7){Maximum value: $L_\infty$-norm of the error};
+\node[below]at(6.55,1.56){Area shaded: $L_2$-norm of the error};
+\end{tikzpicture}

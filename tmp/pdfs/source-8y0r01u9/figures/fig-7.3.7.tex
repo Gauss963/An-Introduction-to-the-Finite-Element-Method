@@ -1,0 +1,42 @@
+\begin{tikzpicture}[font=\scriptsize,localaxis/.style={FieldTeal,thin,-Stealth},bc/.style={align=center,draw=Guide,fill=Light}]
+\begin{scope}[shift={(0,1.46)}]
+\draw[axis] (0,0)--(0,2.6)node[above]{$y$};
+\draw[axis] (0,0)--(3.99,0)node[right]{$x$};
+\draw[truss] (0,0)--(3.1,0)--(3.1,3.1)--cycle;
+\foreach \x in {0,3.1}{
+ \pic at (\x,0){pinned};
+ \draw[Guide] (\x,-.55)--(\x,-1.1);}
+\draw[measure] (0,-.95)--node[fill=white]{$L$}(3.1,-.95);
+\draw[measure] (3.48,0)--node[fill=white]{$L$}(3.48,3.1);
+\draw[load] (3.1,4.23)node[above]{$2P=200$ kN}--(3.1,3.18);
+\draw[load] (3.1,3.1)--(4.13,3.1)node[right]{$P=100$ kN};
+\node[joint,label=left:A] at (0,0){};
+\node[joint,label=above left:B] at (3.1,0){};
+\node[joint,label=left:C] at (3.1,3.1){};
+\node at (1.17,1.95){$\sqrt2 L$};
+\end{scope}
+\begin{scope}[shift={(6.67,0)}]
+\draw[BodyBlue,line width=3pt] (0,0)--(4.45,0)--(4.45,4.45)--cycle;
+\draw[load] (-1.73,0)node[above]{$F_{1x}=Q_1^1+Q_1^3$}--(-.13,0);
+\draw[load] (0,-1.45)node[below]{$F_{1y}=Q_2^1+Q_2^3$}--(0,-.12);
+\draw[load] (4.45,-1.45)node[below]{$F_{2y}=Q_4^1+Q_2^2$}--(4.45,-.12);
+\draw[load] (4.55,0)--(6.31,0)node[above right]{$F_{2x}=Q_3^1+Q_1^2$};
+\draw[load] (4.45,5.8)node[above]{$F_{3y}=Q_4^3+Q_4^2=-2P$}--(4.45,4.56);
+\draw[load] (4.56,4.45)--(6.19,4.45)node[below,align=center]{$F_{3x}=Q_3^3+Q_3^2$\\$=-2P$};
+\node[bc] at (-1.56,-.79){$U_1=0$\\$U_2=0$};
+\node[bc] at (6.78,-.79){$U_3=0$\\$U_4=0$};
+\node[bc] at (3.05,4.92){$U_5\ne0$\\$U_6\ne0$};
+\draw[axis] (1.69,0) arc(0:45:1.69)node[pos=.64,right]{$\theta_3=45^\circ$};
+\draw[axis] (5.5,0) arc(0:90:1.05)node[pos=.62,above right]{$\theta_2=90^\circ$};
+\node[above] at (3.22,.05){$\theta_1=0^\circ$};
+\node[member] at (2.29,-.41){1};
+\node[member] at (4.94,2.6){2};
+\node[member] at (2,2.83){3};
+\foreach \x/\y/\a in {.63/-1.03/0,4.04/2.02/90,.58/1.39/45}{
+ \draw[localaxis] (\x,\y)--++(\a:.82)node[above right]{$\bar x$};
+ \draw[localaxis] (\x,\y)--++(\a+90:.82)node[left]{$\bar y$};}
+\node[joint,label=below left:1] at (0,0){};
+\node[joint,label=below right:2] at (4.45,0){};
+\node[joint,label=above right:3] at (4.45,4.45){};
+\end{scope}
+\end{tikzpicture}

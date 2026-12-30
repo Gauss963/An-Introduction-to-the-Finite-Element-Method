@@ -1,0 +1,762 @@
+scan	folio	title	section	pdf	first_pdf	last_pdf	file	line	tags	items	marker_y_pt
+1	iii	Title		3	3	3	publication.tex	1		imprint	0
+2	iv	Publication		4	4	4	publication.tex	20		company,imprint	0
+3	v	About the Author		5	5	5	publication.tex	50			0
+4	vii	Contents		7	7	7	main.tex	94			0
+5	viii	Contents		8	8	8	main.tex	94			0
+6	ix	Contents		9	9	9	main.tex	94			0
+7	x	Contents		10	10	10	main.tex	94			0
+8	xi	Contents		11	11	11	main.tex	94			0
+9	xii	Contents		12	12	12	main.tex	94			0
+10	xiii	Contents		13	13	13	main.tex	94			0
+11	xv	Preface		15	15	15	preface.tex	1			0
+12	xvi	Preface		16	16	16	preface.tex	38			0
+13	1	Introduction	1.1	17	17	17	chapter1.tex	1			196.3
+14	2	Introduction	1.2	17	17	18	chapter1.tex	14		Example 1.2.1	673.6
+15	3	Introduction	1.2	18	18	19	chapter1.tex	37	1.2.1,1.2.2,1.2.3,1.2.4,1.2.5,1.2.6	Fig. 1.2.1	666.8
+16	4	Introduction	1.2	19	19	20	chapter1.tex	52	1.2.7,1.2.8,1.2.9,1.2.10	Example 1.2.2	683.6
+17	5	Introduction	1.2	20	20	21	chapter1.tex	70	1.2.11,1.2.12,1.2.13,1.2.14	Fig. 1.2.2	590.6
+18	6	Introduction	1.2	21	21	22	chapter1.tex	87	1.2.15,1.2.16,1.2.17,1.2.18,1.2.19,1.2.20,1.2.21a,1.2.21b,1.2.22		576.6
+19	7	Introduction	1.2	22	22	23	chapter1.tex	107		Example 1.2.3,Fig. 1.2.3	510.0
+20	8	Introduction	1.2	23	23	24	chapter1.tex	118	1.2.23,1.2.24,1.2.25,1.2.26,1.2.27,1.2.28		518.3
+21	9	Introduction	1.3	24	24	25	chapter1.tex	142	1.3.1	Example 1.3.1	534.9
+22	10	Introduction	1.3	25	25	26	chapter1.tex	158	1.3.2,1.3.3,1.3.4	Fig. 1.3.1	498.2
+23	11	Introduction	1.3	26	26	27	chapter1.tex	169	1.3.5,1.3.6,1.3.7	Example 1.3.2,Fig. 1.3.2	169.0
+24	12	Introduction	1.3	27	27	28	chapter1.tex	189	1.3.8,1.3.9,1.3.10		500.5
+25	13	Introduction	1.4.2	28	28	30	chapter1.tex	213		Fig. 1.4.1	443.5
+26	14	Introduction	1.4.2	30	29	30	chapter1.tex	230		Fig. 1.4.2,Example 1.4.1	123.3
+27	15	Introduction	1.4.2	30	30	31	chapter1.tex	241		Fig. 1.4.3	684.4
+28	16	Introduction	1.4.2	31	31	32	chapter1.tex	253	1.4.1,1.4.2,1.4.3,1.4.4,1.4.5,1.4.6,1.4.7		378.3
+29	17	Introduction	1.4.2	32	32	33	chapter1.tex	275	1.4.8	Example 1.4.2,Fig. 1.4.4	308.0
+30	18	Introduction	1.4.2	32	32	34	chapter1.tex	286	1.4.9,1.4.10	Fig. 1.4.5	631.8
+31	19	Introduction	1.4.2	33	33	35	chapter1.tex	299	1.4.11	Example 1.4.3,Fig. 1.4.6	665.4
+32	20	Introduction	1.4.2	34	34	36	chapter1.tex	308	1.4.12,1.4.13	Fig. 1.4.7	546.0
+33	21	Introduction	1.4.3	36	36	37	chapter1.tex	322	1.4.14		341.2
+34	22	Introduction	1.4.3	37	37	38	chapter1.tex	349			272.3
+35	23	Introduction	1.4.4	38	38	39	chapter1.tex	370		Fig. 1.4.8	245.3
+36	24	Introduction	1.6	39	39	40	chapter1.tex	384			290.0
+37	25	Introduction	1 Problems	40	40	41	chapter1.tex	402	1	Problem 1.1	244.0
+38	26	Introduction	1 References	41	41	42	chapter1.tex	423	1,2	Problem 1.2,Problem 1.3,Problem 1.4	223.4
+39	27	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.1.1	43	43	43	chapter2.tex	1			221.2
+40	28	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.1.3	43	43	44	chapter2.tex	13	2.1.1		631.0
+41	29	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.1.3	44	44	45	chapter2.tex	31	2.1.2a,2.1.2b,2.1.3,2.1.4		572.9
+42	30	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.1.3	45	45	46	chapter2.tex	47	2.1.5,2.1.6,2.1.7,2.1.8		544.7
+43	31	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.2.1	46	46	47	chapter2.tex	66	2.2.1,2.2.2,2.2.3		462.5
+44	32	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.2.1	47	47	48	chapter2.tex	86	2.2.4,2.2.5,2.2.6,2.2.7	Fig. 2.2.1	663.0
+45	33	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.2.2	48	48	49	chapter2.tex	103	2.2.8,2.2.9,2.2.10,2.2.11,2.2.12	Fig. 2.2.2	404.1
+46	34	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.2.2	49	49	50	chapter2.tex	122	2.2.13a,2.2.13b,2.2.14a,2.2.14b		438.8
+47	35	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.2.2	51	50	51	chapter2.tex	139	2.2.15a,2.2.15b,2.2.16a,2.2.16b,2.2.17a,2.2.17b	Fig. 2.2.3	80.0
+48	36	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.2.3	51	51	52	chapter2.tex	152	2.2.18a,2.2.18b,2.2.19a,2.2.19b,2.2.19c,2.2.20a,2.2.20b,2.2.21a,2.2.21b		406.3
+49	37	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.2.3	52	52	53	chapter2.tex	176	2.2.22,2.2.23a,2.2.23b		386.9
+50	38	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.2.3	53	53	54	chapter2.tex	196	2.2.24a,2.2.24b,2.2.25,2.2.26,2.2.27a,2.2.27b,2.2.28a,2.2.28b		293.7
+51	39	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.2.4	54	54	55	chapter2.tex	217	2.2.29,2.2.30a,2.2.30b,2.2.31,2.2.32a,2.2.32b,2.2.33,2.2.34		202.4
+52	40	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.2.4	55	55	56	chapter2.tex	241	2.2.35,2.2.36a,2.2.36b,2.2.37,2.2.38,2.2.39		205.5
+53	41	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.2	56	56	57	chapter2.tex	266	2.2.40,2.3.1		164.7
+54	42	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.2	57	57	58	chapter2.tex	288	2.3.2,2.3.3,2.3.4	Fig. 2.3.1	141.5
+55	43	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.2	58	58	59	chapter2.tex	301	2.3.5,2.3.6,2.3.7a,2.3.7b,2.3.8,2.3.9	Example 2.3.1	152.2
+56	44	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.4	59	59	60	chapter2.tex	320	2.3.10,2.3.11a,2.3.11b,2.3.12a,2.3.12b		94.4
+57	45	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.4	60	60	61	chapter2.tex	346	2.3.13,2.3.14,2.3.15,2.3.16,2.3.17,2.3.18,2.3.19		97.4
+58	46	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.4	61	61	62	chapter2.tex	368	2.3.20,2.3.21,2.3.22,2.3.23,2.3.24,2.3.25		111.3
+59	47	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.5	62	62	63	chapter2.tex	388	2.3.26,2.3.27a,2.3.27b,2.3.28,2.3.29,2.3.30,2.3.31		96.9
+60	48	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.5	63	63	63	chapter2.tex	419	2.3.32a,2.3.32b,2.3.33a,2.3.33b,2.3.34a,2.3.34b		143.1
+61	49	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.5	64	64	64	chapter2.tex	439	2.3.35	Example 2.3.2,Fig. 2.3.2	80.0
+62	50	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.5	65	65	65	chapter2.tex	453	2.3.36a,2.3.36b,2.3.37,2.3.38,2.3.39	Example 2.3.3	68.0
+63	51	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.5	65	65	66	chapter2.tex	472	2.3.40,2.3.41,2.3.42	Fig. 2.3.3	698.8
+64	52	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.5	66	66	67	chapter2.tex	486	2.3.43,2.3.44,2.3.45,2.3.46,2.3.47		715.2
+65	53	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.5	67	67	68	chapter2.tex	507	2.3.48a,2.3.48b,2.3.49,2.3.50		657.8
+66	54	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.6	68	68	69	chapter2.tex	545	2.3.51,2.3.52,2.3.53,2.3.54,2.3.55a,2.3.55b		559.7
+67	55	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.6	69	69	70	chapter2.tex	564	2.3.56,2.3.57,2.3.58,2.3.59a,2.3.59b,2.3.60,2.3.61		484.2
+68	56	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.6	70	70	71	chapter2.tex	586	2.3.62,2.3.63,2.3.64,2.3.65a,2.3.65b,2.3.65c	Example 2.3.4	483.3
+69	57	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.3.6	71	71	72	chapter2.tex	603	2.3.66,2.3.67a,2.3.67b,2.3.68a,2.3.68b,2.3.69,2.3.70a,2.3.70b		391.2
+70	58	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.2	72	72	73	chapter2.tex	628	2.4.1a,2.4.1b		274.7
+71	59	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.2	73	73	74	chapter2.tex	648	2.4.2,2.4.3a,2.4.3b,2.4.4	Table 2.4.1	282.2
+72	60	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.2	74	74	75	chapter2.tex	681	2.4.5,2.4.6,2.4.7,2.4.8		286.1
+73	61	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.2	75	75	76	chapter2.tex	704	2.4.9,2.4.10		267.8
+74	62	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.2	76	76	77	chapter2.tex	720	2.4.11		211.4
+75	63	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.2	77	77	78	chapter2.tex	735	2.4.12,2.4.13		181.1
+76	64	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.3	78	78	79	chapter2.tex	750	2.4.14,2.4.15,2.4.16,2.4.17,2.4.18a		152.2
+77	65	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.3	79	79	79	chapter2.tex	770	2.4.18b,2.4.19,2.4.20		135.1
+78	66	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.4	80	79	80	chapter2.tex	787	2.4.21a,2.4.21b,2.4.22,2.4.23a,2.4.23b,2.4.23c	Example 2.4.1	771.0
+79	67	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.4	80	80	81	chapter2.tex	810	2.4.24,2.4.25	Example 2.4.2,Fig. 2.4.1	712.2
+80	68	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.4	81	81	82	chapter2.tex	824	2.4.26,2.4.27,2.4.28a,2.4.28b,2.4.29,2.4.30a,2.4.30b		627.6
+81	69	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.4	82	82	83	chapter2.tex	843	2.4.31,2.4.32a,2.4.32b,2.4.33a	Example 2.4.3	728.3
+82	70	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.4	83	83	84	chapter2.tex	860	2.4.33b,2.4.34a,2.4.34b,2.4.35,2.4.36a,2.4.36b,2.4.37,2.4.38		635.2
+83	71	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.4	84	84	85	chapter2.tex	881	2.4.39a,2.4.39b,2.4.40,2.4.41	Example 2.4.4,Fig. 2.4.2	533.7
+84	72	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.4	85	85	86	chapter2.tex	896	2.4.42,2.4.43,2.4.44,2.4.45,2.4.46a,2.4.46b,2.4.46c		469.7
+85	73	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.4.4	86	86	87	chapter2.tex	917	2.4.47,2.4.48,2.4.49,2.4.50	Fig. 2.4.3	397.2
+86	74	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.2	87	87	88	chapter2.tex	934	2.4.51,2.4.52a,2.4.52b,2.4.53		392.8
+87	75	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.2	88	88	89	chapter2.tex	955	2.5.1,2.5.2,2.5.3,2.5.4a,2.5.4b,2.5.5		357.8
+88	76	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.3	89	89	90	chapter2.tex	973	2.5.6		321.9
+89	77	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	90	90	91	chapter2.tex	990	2.5.7,2.5.8,2.5.9,2.5.10	Example 2.5.1	262.7
+90	78	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	91	91	92	chapter2.tex	1019	2.5.11,2.5.12,2.5.13,2.5.14a,2.5.14b		195.8
+91	79	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	92	92	93	chapter2.tex	1039	2.5.15a,2.5.15b,2.5.16		187.7
+92	80	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	93	93	94	chapter2.tex	1060	2.5.17,2.5.18,2.5.19	Table 2.5.1	143.1
+93	81	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	94	94	95	chapter2.tex	1100	2.5.20,2.5.21	Fig. 2.5.1	144.0
+94	82	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	95	95	96	chapter2.tex	1116	2.5.22,2.5.23,2.5.24	Table 2.5.2,Example 2.5.2	139.7
+95	83	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	96	96	97	chapter2.tex	1154	2.5.25,2.5.26a,2.5.26b,2.5.26c,2.5.27,2.5.28,2.5.29,2.5.30		146.5
+96	84	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	97	97	97	chapter2.tex	1185	2.5.31,2.5.32a,2.5.32b,2.5.33a,2.5.33b,2.5.34	Example 2.5.3	146.7
+97	85	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	97	97	98	chapter2.tex	1206	2.5.35a,2.5.35b,2.5.36,2.5.37,2.5.38,2.5.39		724.9
+98	86	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	98	98	99	chapter2.tex	1222	2.5.40	Fig. 2.5.2,Example 2.5.4	649.3
+99	87	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	99	99	100	chapter2.tex	1234	2.5.41,2.5.42,2.5.43,2.5.44,2.5.45	Fig. 2.5.3	500.8
+100	88	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	100	100	101	chapter2.tex	1250	2.5.46a,2.5.46b,2.5.47a,2.5.47b,2.5.47c,2.5.48a,2.5.48b		488.5
+101	89	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	101	101	102	chapter2.tex	1274	2.5.49,2.5.50a,2.5.50b,2.5.51a		468.4
+102	90	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.4	102	102	103	chapter2.tex	1298	2.5.51b	Fig. 2.5.4	438.0
+103	91	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.5	103	102	104	chapter2.tex	1313	2.5.52,2.5.53,2.5.54		771.0
+104	92	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.5	104	104	105	chapter2.tex	1329	2.5.55,2.5.56a,2.5.56b		407.6
+105	93	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.5	105	105	106	chapter2.tex	1344	2.5.57,2.5.58,2.5.59a,2.5.59b,2.5.60a		340.0
+106	94	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.5	106	106	107	chapter2.tex	1366	2.5.60b,2.5.60c,2.5.61,2.5.62,2.5.63,2.5.64	Example 2.5.5	286.0
+107	95	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.5	107	107	108	chapter2.tex	1392	2.5.65,2.5.66,2.5.67,2.5.68,2.5.69		232.5
+108	96	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.5.5	108	108	109	chapter2.tex	1418	2.5.70,2.5.71,2.5.72,2.5.73,2.5.74	Table 2.5.3	178.2
+109	97	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2.6	108	108	110	chapter2.tex	1455			554.9
+110	98	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2 Problems	110	110	111	chapter2.tex	1473	1	Problem 2.1,Problem 2.2,Problem 2.3,Problem 2.4	137.8
+111	99	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2 Problems	111	111	112	chapter2.tex	1500	2,3	Problem 2.5,Problem 2.6,Problem 2.7,Problem 2.8	206.9
+112	100	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2 Problems	112	112	113	chapter2.tex	1525		Problem 2.9,Problem 2.10,Problem 2.11,Problem 2.12,Problem 2.13,Problem 2.14,Problem 2.15,Problem 2.16	157.0
+113	101	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2 Problems	113	113	114	chapter2.tex	1556		Problem 2.17,Problem 2.18,Problem 2.19,Problem 2.20,Problem 2.21,Problem 2.22	241.7
+114	102	Mathematical Preliminaries, Integral Formulations, and Variational Methods	2 References	114	114	115	chapter2.tex	1598		Problem 2.23,Problem 2.24	302.6
+115	103	Second-Order Differential Equations in One Dimension: Finite Element Models	3.1	116	116	116	chapter3.tex	1			221.2
+116	104	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.1	116	116	117	chapter3.tex	16	3.2.1		612.6
+117	105	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.1	117	117	119	chapter3.tex	39	3.2.2	Table 3.1.1	591.4
+118	106	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.2	119	119	120	chapter3.tex	97		Fig. 3.2.1	108.9
+119	107	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.2	120	120	121	chapter3.tex	109		Table 3.2.1,Fig. 3.2.2	108.9
+120	108	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	120	120	121	chapter3.tex	112			181.1
+121	109	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	121	121	123	chapter3.tex	165	3.2.3,3.2.4	Fig. 3.2.3	719.0
+122	110	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	123	123	124	chapter3.tex	175	3.2.5		176.1
+123	111	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	124	124	125	chapter3.tex	191	3.2.6,3.2.7,3.2.8,3.2.9		164.1
+124	112	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	125	125	126	chapter3.tex	209	3.2.10		152.2
+125	113	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	126	126	126	chapter3.tex	222	3.2.11,3.2.12,3.2.13,3.2.14		96.9
+126	114	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	127	127	128	chapter3.tex	245	3.2.15,3.2.16,3.2.17,3.2.18a,3.2.18b		80.0
+127	115	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	128	128	128	chapter3.tex	270	3.2.19,3.2.20	Fig. 3.2.4	323.4
+128	116	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	129	129	129	chapter3.tex	284	3.2.21a,3.2.21b,3.2.22	Fig. 3.2.5	80.0
+129	117	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	130	130	130	chapter3.tex	294	3.2.23,3.2.24,3.2.25,3.2.26,3.2.27		80.0
+130	118	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	131	130	131	chapter3.tex	311		Fig. 3.2.6	742.1
+131	119	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	132	131	132	chapter3.tex	324	3.2.28,3.2.29a		756.6
+132	120	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	133	133	133	chapter3.tex	353	3.2.29b,3.2.30		80.0
+133	121	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	133	133	134	chapter3.tex	376	3.2.31a,3.2.31b,3.2.32,3.2.33a,3.2.33b		714.8
+134	122	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	134	134	135	chapter3.tex	394	3.2.34,3.2.35		684.6
+135	123	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	135	135	136	chapter3.tex	414	3.2.36a,3.2.36b	Fig. 3.2.7	558.0
+136	124	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.3	136	136	137	chapter3.tex	427	3.2.37a,3.2.37b,3.2.38		408.9
+137	125	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.4	137	137	138	chapter3.tex	448	3.2.39,3.2.40		252.6
+138	126	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.4	138	138	139	chapter3.tex	465	3.2.41,3.2.42,3.2.43,3.2.44	Fig. 3.2.8	123.3
+139	127	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.4	138	138	139	chapter3.tex	480	3.3.45a,3.3.45b,3.2.46		462.8
+140	128	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.4	139	139	141	chapter3.tex	498	3.2.47	Fig. 3.2.9	709.2
+141	129	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.4	141	141	141	chapter3.tex	505	3.2.48,3.2.49,3.2.50		107.1
+142	130	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.4	141	141	142	chapter3.tex	529	3.2.51,3.2.52	Fig. 3.2.10	641.0
+143	131	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.4	142	142	143	chapter3.tex	541	3.2.53		520.8
+144	132	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.6	143	143	144	chapter3.tex	561	3.3.54a,3.3.54b,3.2.55		455.6
+145	133	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.6	144	144	145	chapter3.tex	586	3.2.56,3.2.57,3.2.58,3.2.59,3.2.60a,3.2.60b		396.3
+146	134	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.7	145	145	146	chapter3.tex	609	3.2.60c,3.2.61		333.9
+147	135	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.7	146	146	146	chapter3.tex	632	3.2.62	Fig. 3.2.11	204.1
+148	136	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.7	147	147	147	chapter3.tex	641	3.2.63,3.2.64,3.2.65	Example 3.2.1	80.0
+149	137	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.7	147	147	148	chapter3.tex	668			729.8
+150	138	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.7	148	148	149	chapter3.tex	688			652.1
+151	139	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.7	149	149	151	chapter3.tex	708		Table 3.2.1	618.8
+152	140	Second-Order Differential Equations in One Dimension: Finite Element Models	3.2.7	151	150	151	chapter3.tex	751		Fig. 3.2.12,Fig. 3.2.13	646.6
+153	141	Second-Order Differential Equations in One Dimension: Finite Element Models	3.3	152	152	152	chapter3.tex	756	3.3.1		68.0
+154	142	Second-Order Differential Equations in One Dimension: Finite Element Models	3.3	152	152	153	chapter3.tex	778	3.3.2,3.3.3,3.3.4		655.6
+155	143	Second-Order Differential Equations in One Dimension: Finite Element Models	3.3	153	153	154	chapter3.tex	802	3.3.5a		592.6
+156	144	Second-Order Differential Equations in One Dimension: Finite Element Models	3.3	154	154	155	chapter3.tex	820	3.3.5b,3.3.6a,3.3.6b		597.2
+157	145	Second-Order Differential Equations in One Dimension: Finite Element Models	3.3	155	155	156	chapter3.tex	837	3.3.7,3.3.8,3.3.9,3.3.10,3.3.11,3.3.12		546.8
+158	146	Second-Order Differential Equations in One Dimension: Finite Element Models	3.4.1	156	156	157	chapter3.tex	857	3.3.13,3.3.14,3.3.15,3.3.16		482.6
+159	147	Second-Order Differential Equations in One Dimension: Finite Element Models	3.4.2	157	157	158	chapter3.tex	877	3.4.1,3.4.2	Fig. 3.4.1	377.3
+160	148	Second-Order Differential Equations in One Dimension: Finite Element Models	3.4.3	158	158	159	chapter3.tex	891	3.4.3a,3.4.3b,3.4.4,3.4.5a,3.4.5b,3.4.6,3.4.7,3.4.8		315.8
+161	149	Second-Order Differential Equations in One Dimension: Finite Element Models	3.4.3	159	159	160	chapter3.tex	913	3.4.9,3.4.10	Example 3.4.1	236.2
+162	150	Second-Order Differential Equations in One Dimension: Finite Element Models	3.5	160	160	160	chapter3.tex	932	3.4.11		172.5
+163	151	Second-Order Differential Equations in One Dimension: Finite Element Models	3 Problems	161	160	162	chapter3.tex	958	1,1a,1b,1a,1b	Problem 3.1,Problem 3.2,Problem 3.3,Problem 3.4	771.0
+164	152	Second-Order Differential Equations in One Dimension: Finite Element Models	3 Problems	162	162	163	chapter3.tex	987	2,3a,3b,1,2,1	Problem 3.5,Problem 3.6,Problem 3.7,Problem 3.8,Problem 3.9	182.8
+165	153	Second-Order Differential Equations in One Dimension: Finite Element Models	3 Problems	163	163	164	chapter3.tex	1012		Fig. P3.9,Problem 3.10,Problem 3.11,Problem 3.12,Problem 3.13	194.1
+166	154	Second-Order Differential Equations in One Dimension: Finite Element Models	3 References	164	164	165	chapter3.tex	1038		Problem 3.14,Problem 3.15	195.5
+167	155	Second-Order Differential Equations in One Dimension: Applications	4.1	166	166	166	chapter4.tex	1			221.2
+168	156	Second-Order Differential Equations in One Dimension: Applications	4.2.1	166	166	167	chapter4.tex	9	4.2.1,4.2.2,4.2.3a,4.2.3b	Example 4.2.1	549.0
+169	157	Second-Order Differential Equations in One Dimension: Applications	4.2.1	167	167	168	chapter4.tex	33	4.2.4a	Fig. 4.2.1	538.3
+170	158	Second-Order Differential Equations in One Dimension: Applications	4.2.2	167	167	169	chapter4.tex	43	4.2.4b,4.2.5,4.2.6,4.2.7,4.2.8		704.8
+171	159	Second-Order Differential Equations in One Dimension: Applications	4.2.3	169	169	170	chapter4.tex	59	4.2.9,4.2.10	Fig. 4.2.2,Fig. 4.2.3	437.4
+172	160	Second-Order Differential Equations in One Dimension: Applications	4.2.3	170	170	171	chapter4.tex	74	4.2.11,4.2.12	Example 4.2.2	147.2
+173	161	Second-Order Differential Equations in One Dimension: Applications	4.2.4	171	171	172	chapter4.tex	111		Fig. 4.2.4	375.2
+174	162	Second-Order Differential Equations in One Dimension: Applications	4.3.1	172	172	173	chapter4.tex	131	4.2.13a,4.2.13b,4.2.14	Fig. 4.2.5	362.5
+175	163	Second-Order Differential Equations in One Dimension: Applications	4.3.1	173	173	174	chapter4.tex	155	4.3.1,4.3.2,4.3.3,4.3.4,4.3.5,4.3.6		310.0
+176	164	Second-Order Differential Equations in One Dimension: Applications	4.3.1	174	174	175	chapter4.tex	175	4.3.7a,4.3.7b,4.3.8,4.3.9,4.3.10,4.3.11a		263.9
+177	165	Second-Order Differential Equations in One Dimension: Applications	4.3.1	175	175	176	chapter4.tex	200	4.3.11b	Fig. 4.3.1	211.5
+178	166	Second-Order Differential Equations in One Dimension: Applications	4.3.3	176	176	177	chapter4.tex	210	4.3.12,4.3.13,4.3.14,4.3.15	Fig. 4.3.2,Example 4.3.1	157.1
+179	167	Second-Order Differential Equations in One Dimension: Applications	4.3.3	177	177	178	chapter4.tex	232	4.3.16	Fig. 4.3.3	235.1
+180	168	Second-Order Differential Equations in One Dimension: Applications	4.3.3	178	178	179	chapter4.tex	250	4.3.17a,4.3.17b,4.3.18,4.3.19a,4.3.19b	Example 4.3.2	319.1
+181	169	Second-Order Differential Equations in One Dimension: Applications	4.3.3	179	179	180	chapter4.tex	270		Fig. 4.3.4	292.4
+182	170	Second-Order Differential Equations in One Dimension: Applications	4.3.3	179	179	181	chapter4.tex	285			723.8
+183	171	Second-Order Differential Equations in One Dimension: Applications	4.3.3	181	181	181	chapter4.tex	310	4.3.20a,4.3.20b		132.3
+184	172	Second-Order Differential Equations in One Dimension: Applications	4.3.3	182	181	182	chapter4.tex	326			744.9
+185	173	Second-Order Differential Equations in One Dimension: Applications	4.3.3	182	182	183	chapter4.tex	349	4.3.21a,4.3.21b,4.3.22	Example 4.3.3,Fig. 4.3.5	702.3
+186	174	Second-Order Differential Equations in One Dimension: Applications	4.3.3	183	183	184	chapter4.tex	368	4.3.23,4.3.24,4.3.25,4.3.26,4.3.27,4.3.28,4.3.29a,4.3.29b		418.1
+187	175	Second-Order Differential Equations in One Dimension: Applications	4.3.3	184	184	185	chapter4.tex	391	4.3.30		498.2
+188	176	Second-Order Differential Equations in One Dimension: Applications	4.3.3	185	185	186	chapter4.tex	412	4.3.31		423.1
+189	177	Second-Order Differential Equations in One Dimension: Applications	4.3.3	186	186	187	chapter4.tex	433	4.3.32,4.3.33,4.3.34a,4.3.34b	Table 4.3.1,Example 4.3.4	325.0
+190	178	Second-Order Differential Equations in One Dimension: Applications	4.3.3	187	187	188	chapter4.tex	472			245.5
+191	179	Second-Order Differential Equations in One Dimension: Applications	4.3.3	188	188	189	chapter4.tex	494	4.3.35,4.3.36	Table 4.3.2	202.3
+192	180	Second-Order Differential Equations in One Dimension: Applications	4.3.3	188	188	190	chapter4.tex	527		Fig. 4.3.6,Fig. 4.3.7	536.3
+193	181	Second-Order Differential Equations in One Dimension: Applications	4.4.2	188	188	191	chapter4.tex	532	4.4.1,4.4.2,4.4.3		536.3
+194	182	Second-Order Differential Equations in One Dimension: Applications	4.4.2	191	191	192	chapter4.tex	558	4.4.4a,4.4.4b,4.4.5,4.4.6,4.4.7,4.4.8	Example 4.4.1	725.4
+195	183	Second-Order Differential Equations in One Dimension: Applications	4.5.1	192	192	193	chapter4.tex	586	4.4.9,4.4.10	Fig. 4.4.1	630.7
+196	184	Second-Order Differential Equations in One Dimension: Applications	4.5.2	193	193	194	chapter4.tex	604	4.5.1,4.5.2,4.5.3		608.8
+197	185	Second-Order Differential Equations in One Dimension: Applications	4.5.3	194	194	195	chapter4.tex	624	4.5.4a,4.5.4b	Example 4.5.1	592.2
+198	186	Second-Order Differential Equations in One Dimension: Applications	4.5.3	195	195	196	chapter4.tex	649	4.5.5a,4.5.5b,4.5.6,4.5.7	Fig. 4.5.1	512.2
+199	187	Second-Order Differential Equations in One Dimension: Applications	4.5.3	196	196	197	chapter4.tex	667	4.5.8	Example 4.5.2	546.8
+200	188	Second-Order Differential Equations in One Dimension: Applications	4.5.3	197	197	198	chapter4.tex	692	4.5.9,4.5.10,4.5.11a,4.5.11b	Fig. 4.5.2	482.7
+201	189	Second-Order Differential Equations in One Dimension: Applications	4.5.3	198	198	199	chapter4.tex	708			493.5
+202	190	Second-Order Differential Equations in One Dimension: Applications	4.5.3	199	199	200	chapter4.tex	727			391.9
+203	191	Second-Order Differential Equations in One Dimension: Applications	4.5.3	200	200	201	chapter4.tex	747	4.5.12	Table 4.5.1,Example 4.5.3,Fig. 4.5.3	286.0
+204	192	Second-Order Differential Equations in One Dimension: Applications	4.5.3	201	201	202	chapter4.tex	778	4.5.13a,4.5.13b,4.5.14,4.5.15,4.5.16,4.5.17,4.5.18		300.4
+205	193	Second-Order Differential Equations in One Dimension: Applications	4.5.3	202	202	203	chapter4.tex	801	4.5.19,4.5.20	Fig. 4.5.4	248.5
+206	194	Second-Order Differential Equations in One Dimension: Applications	4.6.2	202	202	204	chapter4.tex	813	4.6.1	Fig. 4.6.1	489.0
+207	195	Second-Order Differential Equations in One Dimension: Applications	4.6.3	203	203	205	chapter4.tex	828	4.6.2,4.6.3a,4.6.3b,4.6.4,4.6.5	Fig. 4.6.2	649.6
+208	196	Second-Order Differential Equations in One Dimension: Applications	4.6.3	205	205	205	chapter4.tex	848	4.6.6,4.6.7,4.6.8,4.6.9,4.6.10	Example 4.6.1	160.9
+209	197	Second-Order Differential Equations in One Dimension: Applications	4.6.3	205	205	206	chapter4.tex	866	4.6.11	Fig. 4.6.3	713.2
+210	198	Second-Order Differential Equations in One Dimension: Applications	4.6.3	206	206	207	chapter4.tex	888	4.6.12,4.6.13,4.6.14,4.6.15,4.6.16		619.2
+211	199	Second-Order Differential Equations in One Dimension: Applications	4.6.3	207	207	208	chapter4.tex	926	4.6.17,4.6.18,4.6.19,4.6.20,4.6.21,4.6.22,4.6.23		526.5
+212	200	Second-Order Differential Equations in One Dimension: Applications	4.6.3	208	208	209	chapter4.tex	950	4.6.24,4.6.25,4.6.26,4.6.27,4.6.28,4.6.29		427.0
+213	201	Second-Order Differential Equations in One Dimension: Applications	4.6.3	209	209	210	chapter4.tex	975	4.6.30a,4.6.30b,4.6.30c,4.6.30d	Fig. 4.6.4	298.7
+214	202	Second-Order Differential Equations in One Dimension: Applications	4.6.4	210	210	211	chapter4.tex	986	4.6.31,4.6.32a,4.6.32b,4.6.33	Fig. 4.6.5	244.8
+215	203	Second-Order Differential Equations in One Dimension: Applications	4.6.4	211	211	212	chapter4.tex	1005	4.6.34,4.6.35,4.6.36a,4.6.36b	Example 4.6.2	291.3
+216	204	Second-Order Differential Equations in One Dimension: Applications	4.6.4	212	212	213	chapter4.tex	1028		Table 4.6.1	174.7
+217	205	Second-Order Differential Equations in One Dimension: Applications	4.6.4	212	212	214	chapter4.tex	1066	4.6.37,4.6.38,4.6.39,4.6.40a,4.6.40b,4.6.41,4.6.42		693.0
+218	206	Second-Order Differential Equations in One Dimension: Applications	4.6.4	214	214	215	chapter4.tex	1083		Example 4.6.3,Fig. 4.6.6	179.5
+219	207	Second-Order Differential Equations in One Dimension: Applications	4.6.4	214	214	216	chapter4.tex	1091	4.6.43,4.6.44		391.7
+220	208	Second-Order Differential Equations in One Dimension: Applications	4.6.4	216	216	216	chapter4.tex	1112	4.6.45,4.6.46,4.6.47,4.6.48,4.6.49a		141.2
+221	209	Second-Order Differential Equations in One Dimension: Applications	4.6.4	216	216	217	chapter4.tex	1128	4.6.49b	Example 4.6.4,Fig. 4.6.7	715.1
+222	210	Second-Order Differential Equations in One Dimension: Applications	4.6.4	217	217	218	chapter4.tex	1142	4.6.50		333.1
+223	211	Second-Order Differential Equations in One Dimension: Applications	4.6.5	218	218	219	chapter4.tex	1159	4.6.51a,4.6.51b,4.6.52,4.6.53		586.5
+224	212	Second-Order Differential Equations in One Dimension: Applications	4.6.5	219	219	220	chapter4.tex	1179	4.6.54,4.6.55,4.6.56,4.6.57	Example 4.6.5	496.8
+225	213	Second-Order Differential Equations in One Dimension: Applications	4.6.5	220	220	221	chapter4.tex	1198	4.6.58a	Example 4.6.6	378.2
+226	214	Second-Order Differential Equations in One Dimension: Applications	4.7	221	221	222	chapter4.tex	1213	4.6.58b,4.6.59,4.6.60a,4.6.60b		265.0
+227	215	Second-Order Differential Equations in One Dimension: Applications	4 Problems	222	222	222	chapter4.tex	1235		Problem 4.1,Fig. P4.1	111.9
+228	216	Second-Order Differential Equations in One Dimension: Applications	4 Problems	223	222	224	chapter4.tex	1249		Problem 4.2,Fig. P4.2,Problem 4.3,Fig. P4.3,Problem 4.4,Fig. P4.4	752.2
+229	217	Second-Order Differential Equations in One Dimension: Applications	4 Problems	224	224	225	chapter4.tex	1262		Problem 4.5,Fig. P4.5,Problem 4.6,Fig. P4.6,Problem 4.7	361.7
+230	218	Second-Order Differential Equations in One Dimension: Applications	4 Problems	225	225	226	chapter4.tex	1273		Fig. P4.7,Fig. P4.8,Problem 4.8,Problem 4.9,Problem 4.10,Fig. P4.10	452.0
+231	219	Second-Order Differential Equations in One Dimension: Applications	4 Problems	226	226	227	chapter4.tex	1288		Problem 4.11,Problem 4.12,Fig. P4.12,Problem 4.13,Problem 4.14	449.4
+232	220	Second-Order Differential Equations in One Dimension: Applications	4 Problems	227	227	228	chapter4.tex	1303		Fig. P4.14,Problem 4.15,Problem 4.16	644.9
+233	221	Second-Order Differential Equations in One Dimension: Applications	4 Problems	228	228	229	chapter4.tex	1323		Fig. P4.16,Problem 4.17	687.9
+234	222	Second-Order Differential Equations in One Dimension: Applications	4 Problems	229	229	231	chapter4.tex	1338		Fig. P4.17,Problem 4.18,Problem 4.19,Problem 4.20	687.0
+235	223	Second-Order Differential Equations in One Dimension: Applications	4 Problems	231	231	232	chapter4.tex	1357		Fig. P4.20,Problem 4.21	129.3
+236	224	Second-Order Differential Equations in One Dimension: Applications	4 Problems	232	232	233	chapter4.tex	1373		Fig. P4.21,Problem 4.22,Fig. P4.22,Problem 4.23	125.8
+237	225	Second-Order Differential Equations in One Dimension: Applications	4 Problems	233	233	234	chapter4.tex	1390		Table P4.23,Problem 4.24,Problem 4.25,Fig. P4.25,Problem 4.26	291.5
+238	226	Second-Order Differential Equations in One Dimension: Applications	4 Problems	234	234	235	chapter4.tex	1421		Fig. P4.26,Problem 4.27,Fig. P4.27,Problem 4.28,Fig. P4.28,Problem 4.29	318.2
+239	227	Second-Order Differential Equations in One Dimension: Applications	4 Problems	235	235	236	chapter4.tex	1434		Fig. P4.29,Fig. P4.30,Problem 4.30,Problem 4.31,Problem 4.32,Problem 4.33,Fig. P4.31,Fig. P4.32,Problem 4.34	368.8
+240	228	Second-Order Differential Equations in One Dimension: Applications	4 Problems	236	236	237	chapter4.tex	1455		Fig. P4.34,Problem 4.35,Fig. P4.35,Fig. P4.36,Problem 4.36,Problem 4.37	367.9
+241	229	Second-Order Differential Equations in One Dimension: Applications	4 Problems	237	237	238	chapter4.tex	1472		Problem 4.38–4.44,Fig. P4.38,Fig. P4.39,Fig. P4.40,Fig. P4.41,Fig. P4.42	401.1
+242	230	Second-Order Differential Equations in One Dimension: Applications	4 Problems	238	238	239	chapter4.tex	1494		Fig. P4.43,Fig. P4.44,Problem 4.45,Fig. P4.45,Problem 4.46	455.3
+243	231	Second-Order Differential Equations in One Dimension: Applications	4 References	239	239	240	chapter4.tex	1505			586.2
+244	233	Beams and Frames	5.2.1	241	241	241	chapter5.tex	1	5.2.1		196.3
+245	234	Beams and Frames	5.2.3	241	241	242	chapter5.tex	15		Fig. 5.2.1	649.2
+246	235	Beams and Frames	5.2.3	242	242	243	chapter5.tex	30	5.2.2	Fig. 5.2.2	666.1
+247	236	Beams and Frames	5.2.3	243	243	244	chapter5.tex	39	5.2.3,5.2.4	Fig. 5.2.3	727.7
+248	237	Beams and Frames	5.2.3	245	245	245	chapter5.tex	51	5.2.5,5.2.6,5.2.7,5.2.8		80.0
+249	238	Beams and Frames	5.2.3	246	246	246	chapter5.tex	67	5.2.9,5.2.10,5.2.11		80.0
+250	239	Beams and Frames	5.2.3	246	246	247	chapter5.tex	82	5.2.12,5.2.13a,5.2.13b,5.2.13c	Fig. 5.2.4	667.4
+251	240	Beams and Frames	5.2.3	247	247	248	chapter5.tex	96	5.2.14a,5.2.14b	Fig. 5.2.5	584.6
+252	241	Beams and Frames	5.2.3	248	248	249	chapter5.tex	114	5.2.15a,5.2.15b,5.2.16a,5.2.16b	Fig. 5.2.6	570.5
+253	242	Beams and Frames	5.2.3	249	249	250	chapter5.tex	125	5.2.17,5.2.18,5.2.19	Fig. 5.2.7	531.1
+254	243	Beams and Frames	5.2.4	250	250	251	chapter5.tex	134	5.2.20,5.2.21	Fig. 5.2.8	339.8
+255	244	Beams and Frames	5.2.4	251	251	252	chapter5.tex	145	5.2.22,5.2.23,5.2.24a,5.2.24b		220.2
+256	245	Beams and Frames	5.2.5	252	252	253	chapter5.tex	169	5.2.25	Table 5.2.1,Table 5.2.1（1）,Table 5.2.1（2）,Table 5.2.1（3）,Table 5.2.1（4）,Table 5.2.1（5）,Table 5.2.1（6）	500.4
+257	246	Beams and Frames	5.2.5	252	252	254	chapter5.tex	196		Fig. 5.2.9	719.8
+258	247	Beams and Frames	5.2.6	254	253	255	chapter5.tex	206			761.9
+259	248	Beams and Frames	5.2.7	255	255	256	chapter5.tex	225	5.2.26,5.2.27,5.2.28	Example 5.2.1	411.1
+260	249	Beams and Frames	5.2.7	256	256	257	chapter5.tex	247		Fig. 5.2.10	313.8
+261	250	Beams and Frames	5.2.7	257	257	257	chapter5.tex	257			200.5
+262	251	Beams and Frames	5.2.7	258	258	258	chapter5.tex	269	5.2.29,5.2.30		80.0
+263	252	Beams and Frames	5.2.7	259	259	259	chapter5.tex	288	5.2.31a,5.2.31b,5.2.32,5.2.33		80.0
+264	253	Beams and Frames	5.2.7	259	259	260	chapter5.tex	304	5.2.34a,5.2.34b	Table 5.2.2,Example 5.2.2	652.3
+265	254	Beams and Frames	5.2.7	260	260	261	chapter5.tex	347		Fig. 5.2.11	709.2
+266	255	Beams and Frames	5.2.7	262	262	262	chapter5.tex	363			80.0
+267	256	Beams and Frames	5.2.7	262	262	263	chapter5.tex	393		Example 5.2.3	654.5
+268	257	Beams and Frames	5.2.7	263	263	264	chapter5.tex	411		Fig. 5.2.12	436.1
+269	258	Beams and Frames	5.2.7	263	263	265	chapter5.tex	421		Table 5.2.3	664.3
+270	259	Beams and Frames	5.2.7	265	265	266	chapter5.tex	465	5.2.35	Example 5.2.4,Fig. 5.2.13	509.1
+271	260	Beams and Frames	5.2.7	266	266	267	chapter5.tex	476	5.2.36,5.2.37,5.2.38,5.2.39		251.2
+272	261	Beams and Frames	5.3.1	267	267	268	chapter5.tex	490		Fig. 5.3.1	533.2
+273	262	Beams and Frames	5.3.2	267	267	269	chapter5.tex	499	5.3.1,5.3.2a,5.3.2b,5.3.3		727.7
+274	263	Beams and Frames	5.3.2	269	269	270	chapter5.tex	520	5.3.4,5.3.5,5.3.6,5.3.7		460.2
+275	264	Beams and Frames	5.3.3	270	270	271	chapter5.tex	535	5.3.8,5.3.9,5.3.10	Fig. 5.3.2	401.2
+276	265	Beams and Frames	5.3.3	271	271	272	chapter5.tex	554	5.3.11,5.3.12,5.3.13		234.6
+277	266	Beams and Frames	5.3.4	272	272	273	chapter5.tex	578	5.3.14,5.3.15,5.3.16		371.0
+278	267	Beams and Frames	5.3.4	273	273	274	chapter5.tex	592	5.3.17,5.3.18,5.3.19,5.3.20	Fig. 5.3.3	262.7
+279	268	Beams and Frames	5.3.4	273	273	275	chapter5.tex	607	5.3.21,5.3.22,5.3.23a,5.3.23b		700.0
+280	269	Beams and Frames	5.3.4	275	275	275	chapter5.tex	624	5.3.24a,5.3.24b,5.3.25a,5.3.25b,5.3.26,5.3.27a,5.3.27b		155.2
+281	270	Beams and Frames	5.3.5	276	276	276	chapter5.tex	647	5.3.28a,5.3.28b,5.3.28c,5.3.29		80.0
+282	271	Beams and Frames	5.3.6	276	276	277	chapter5.tex	665	5.3.30a,5.3.30b,5.3.31,5.3.32	Example 5.3.1	701.9
+283	272	Beams and Frames	5.3.6	277	277	279	chapter5.tex	685	5.3.33,5.3.34,5.3.35	Table 5.3.1	575.1
+284	273	Beams and Frames	5.3.6	279	279	280	chapter5.tex	733		Example 5.3.2,Table 5.3.2	176.6
+285	274	Beams and Frames	5.4.2	280	280	281	chapter5.tex	771		Table 5.3.3	311.5
+286	275	Beams and Frames	5.4.2	281	281	282	chapter5.tex	808	5.4.1a,5.4.1b,5.4.2a,5.4.2b	Fig. 5.4.1	306.3
+287	276	Beams and Frames	5.4.2	282	282	283	chapter5.tex	819	5.4.3,5.4.4	Fig. 5.4.2	219.3
+288	277	Beams and Frames	5.4.2	283	283	284	chapter5.tex	830	5.4.5,5.4.6a,5.4.6b,5.4.7,5.4.8,5.4.9		218.7
+289	278	Beams and Frames	5.4.2	284	284	284	chapter5.tex	857	5.4.10a,5.4.10b,5.4.11	Example 5.4.1	107.1
+290	279	Beams and Frames	5.4.2	284	284	285	chapter5.tex	888	5.4.12	Fig. 5.4.3	656.4
+291	280	Beams and Frames	5.4.2	285	285	286	chapter5.tex	899	5.4.13a,5.4.13b,5.4.14,5.4.15,5.4.16a,5.4.16b,5.4.17		625.8
+292	281	Beams and Frames	5.5	286	286	287	chapter5.tex	918		Table 5.4.1,Table 5.4.2	480.2
+293	282	Beams and Frames	5 Problems	287	287	288	chapter5.tex	964		Problem 5.1,Problem 5.2	589.0
+294	283	Beams and Frames	5 Problems	288	288	289	chapter5.tex	982	1,2	Problem 5.3,Problem 5.4,Problem 5.5,Problem 5.6–5.20	578.6
+295	284	Beams and Frames	5 Problems	289	289	290	chapter5.tex	1008		Fig. P5.6,Fig. P5.7,Fig. P5.8,Fig. P5.9,Fig. P5.10,Fig. P5.11,Fig. P5.12,Fig. P5.13	534.7
+296	285	Beams and Frames	5 Problems	290	290	291	chapter5.tex	1029		Fig. P5.14,Fig. P5.15,Fig. P5.16,Fig. P5.17,Fig. P5.18,Fig. P5.19	563.4
+297	286	Beams and Frames	5 Problems	292	292	292	chapter5.tex	1044		Fig. P5.20,Fig. P5.24,P5.signs,Fig. P5.28	68.0
+298	287	Beams and Frames	5 Problems	292	292	293	chapter5.tex	1052		Problem 5.21,Problem 5.22,Problem 5.23,Problem 5.24,Problem 5.25,Problem 5.26,Problem 5.27,Problem 5.28–5.35,Fig. P5.29	736.2
+299	288	Beams and Frames	5 Problems	294	294	295	chapter5.tex	1071		Fig. P5.30,Fig. P5.31,Fig. P5.32	68.0
+300	289	Beams and Frames	5 Problems	295	295	296	chapter5.tex	1078		Fig. P5.33,Fig. P5.34,Fig. P5.35	322.1
+301	290	Beams and Frames	5 References	296	296	297	chapter5.tex	1085			537.4
+302	291	Eigenvalue and Time-Dependent Problems	6.1.1	298	298	298	chapter6.tex	1	6.1.1		196.3
+303	292	Eigenvalue and Time-Dependent Problems	6.1.2	298	298	299	chapter6.tex	17	6.1.2,6.1.3,6.1.4,6.1.5,6.1.6,6.1.7		625.9
+304	293	Eigenvalue and Time-Dependent Problems	6.1.2	299	299	300	chapter6.tex	42	6.1.8,6.1.9,6.1.10,6.1.11,6.1.12,6.1.13		578.9
+305	294	Eigenvalue and Time-Dependent Problems	6.1.2	300	300	301	chapter6.tex	64	6.1.14,6.1.15,6.1.16,6.1.17,6.1.18		636.3
+306	295	Eigenvalue and Time-Dependent Problems	6.1.3	301	301	302	chapter6.tex	89	6.1.19,6.1.20a,6.1.20b,6.1.21		588.5
+307	296	Eigenvalue and Time-Dependent Problems	6.1.3	302	302	303	chapter6.tex	114	6.1.22,6.1.23,6.1.24,6.1.25,6.1.26,6.1.27a,6.1.27b,6.1.28a,6.1.28b	Example 6.1.1	558.8
+308	297	Eigenvalue and Time-Dependent Problems	6.1.3	303	303	304	chapter6.tex	138	6.1.29a,6.1.29b,6.1.30a,6.1.30b,6.1.30c,6.1.31a,6.1.31b,6.1.32a,6.1.32b		527.9
+309	298	Eigenvalue and Time-Dependent Problems	6.1.3	304	304	305	chapter6.tex	166	6.1.33,6.1.34		536.4
+310	299	Eigenvalue and Time-Dependent Problems	6.1.3	305	305	306	chapter6.tex	190			533.3
+311	300	Eigenvalue and Time-Dependent Problems	6.1.3	306	306	307	chapter6.tex	218	6.1.35a,6.1.35b	Table 6.1.1	613.2
+312	301	Eigenvalue and Time-Dependent Problems	6.1.3	308	307	308	chapter6.tex	261		Fig. 6.1.1,Fig. 6.1.2	773.5
+313	302	Eigenvalue and Time-Dependent Problems	6.1.3	309	309	309	chapter6.tex	266	6.1.36	Fig. 6.1.3	68.0
+314	303	Eigenvalue and Time-Dependent Problems	6.1.3	309	309	310	chapter6.tex	279	6.1.37,6.1.38,6.1.39,6.1.40,6.1.41a,6.1.41b,6.1.41c		506.3
+315	304	Eigenvalue and Time-Dependent Problems	6.1.3	310	310	311	chapter6.tex	301	6.1.42,6.1.43a,6.1.43b,6.1.44,6.1.45a,6.1.45b,6.1.46,6.1.47		483.1
+316	305	Eigenvalue and Time-Dependent Problems	6.1.3	311	311	312	chapter6.tex	324	6.1.48a,6.1.48b,6.1.49a,6.1.49b,6.1.50a,6.1.50b	Example 6.1.2	498.7
+317	306	Eigenvalue and Time-Dependent Problems	6.1.3	312	312	313	chapter6.tex	346		Fig. 6.1.4	453.0
+318	307	Eigenvalue and Time-Dependent Problems	6.1.3	313	313	314	chapter6.tex	359			451.8
+319	308	Eigenvalue and Time-Dependent Problems	6.1.3	314	314	315	chapter6.tex	385		Table 6.1.2	544.2
+320	309	Eigenvalue and Time-Dependent Problems	6.1.3	315	315	316	chapter6.tex	428		Fig. 6.1.5	519.8
+321	310	Eigenvalue and Time-Dependent Problems	6.1.3	317	316	317	chapter6.tex	445	6.1.51,6.1.52a,6.1.52b,6.1.52c	Fig. 6.1.6	80.0
+322	311	Eigenvalue and Time-Dependent Problems	6.1.3	317	317	318	chapter6.tex	457	6.1.53a,6.1.53b,6.1.54a,6.1.54b		471.9
+323	312	Eigenvalue and Time-Dependent Problems	6.1.3	318	318	319	chapter6.tex	480	6.1.55	Example 6.1.3,Fig. 6.1.7	382.7
+324	313	Eigenvalue and Time-Dependent Problems	6.1.3	319	319	320	chapter6.tex	501			340.8
+325	314	Eigenvalue and Time-Dependent Problems	6.2.1	320	320	321	chapter6.tex	527	6.1.56,6.2.1a,6.2.1b		289.7
+326	315	Eigenvalue and Time-Dependent Problems	6.2.1	321	321	322	chapter6.tex	543	6.2.2	Fig. 6.2.1	152.2
+327	316	Eigenvalue and Time-Dependent Problems	6.2.2	322	322	322	chapter6.tex	563	6.2.3a,6.2.3b,6.2.3c		166.7
+328	317	Eigenvalue and Time-Dependent Problems	6.2.2	323	323	323	chapter6.tex	591	6.2.4a,6.2.4b,6.2.5,6.2.6,6.2.7a		80.0
+329	318	Eigenvalue and Time-Dependent Problems	6.2.3	323	323	324	chapter6.tex	604	6.2.7b,6.2.7c,6.2.8,6.2.9,6.2.10a,6.2.10b		719.8
+330	319	Eigenvalue and Time-Dependent Problems	6.2.3	325	324	326	chapter6.tex	627	6.2.11a,6.2.11b	Fig. 6.2.2	762.3
+331	320	Eigenvalue and Time-Dependent Problems	6.2.3	326	326	326	chapter6.tex	646	6.2.12,6.2.13,6.2.14,6.2.15,6.2.16,6.2.17		108.9
+332	321	Eigenvalue and Time-Dependent Problems	6.2.3	327	326	327	chapter6.tex	669	6.2.18,6.2.19,6.2.20,6.2.21a,6.2.21b		771.0
+333	322	Eigenvalue and Time-Dependent Problems	6.2.3	327	327	328	chapter6.tex	689	6.2.22a,6.2.22b,6.2.23a,6.2.23b,6.2.24a,6.2.24b,6.2.25		712.3
+334	323	Eigenvalue and Time-Dependent Problems	6.2.3	328	328	329	chapter6.tex	710	6.2.26,6.2.27		698.8
+335	324	Eigenvalue and Time-Dependent Problems	6.2.4	329	329	330	chapter6.tex	724	6.2.28a,6.2.28b,6.2.29a,6.2.29b		578.1
+336	325	Eigenvalue and Time-Dependent Problems	6.2.4	330	330	331	chapter6.tex	750	6.2.29c,6.2.30,6.2.31,6.2.32,6.2.33,6.2.34,6.2.35,6.2.36,6.2.37		517.4
+337	326	Eigenvalue and Time-Dependent Problems	6.2.5	331	331	332	chapter6.tex	779	6.2.38,6.2.39,6.2.40,6.2.41,6.2.42,6.2.43,6.2.44		361.6
+338	327	Eigenvalue and Time-Dependent Problems	6.2.5	332	332	333	chapter6.tex	801	6.2.45,6.2.46,6.2.47,6.2.48		294.6
+339	328	Eigenvalue and Time-Dependent Problems	6.2.6	333	333	333	chapter6.tex	822	6.2.49,6.2.50,6.2.51a,6.2.51b,6.2.51c	Example 6.2.1	195.6
+340	329	Eigenvalue and Time-Dependent Problems	6.2.6	334	334	334	chapter6.tex	849	6.2.52		80.0
+341	330	Eigenvalue and Time-Dependent Problems	6.2.6	335	335	336	chapter6.tex	878		Fig. 6.2.3	80.0
+342	331	Eigenvalue and Time-Dependent Problems	6.2.6	335	335	336	chapter6.tex	890		Fig. 6.2.4	414.9
+343	332	Eigenvalue and Time-Dependent Problems	6.2.6	335	335	337	chapter6.tex	903	6.2.53a,6.2.53b,6.2.53c,6.2.53d	Table 6.2.1,Example 6.2.2	733.9
+344	333	Eigenvalue and Time-Dependent Problems	6.2.6	338	337	338	chapter6.tex	947			748.3
+345	334	Eigenvalue and Time-Dependent Problems	6.2.6	339	338	339	chapter6.tex	968	6.2.54	Fig. 6.2.5	742.1
+346	335	Eigenvalue and Time-Dependent Problems	6.2.6	339	339	340	chapter6.tex	986	6.2.55,6.2.56a,6.2.56b	Fig. 6.2.6	701.5
+347	336	Eigenvalue and Time-Dependent Problems	6.2.6	340	340	341	chapter6.tex	994		Table 6.2.2,Fig. 6.2.7	720.1
+348	337	Eigenvalue and Time-Dependent Problems	6 Problems	342	342	342	chapter6.tex	1030		Problem 6.1,Fig. P6.1,Fig. P6.2	68.0
+349	338	Eigenvalue and Time-Dependent Problems	6 Problems	343	343	344	chapter6.tex	1053		Problem 6.2,Problem 6.3,Problem 6.4,Problem 6.5,Fig. P6.5,Problem 6.6,Fig. P6.6,Problem 6.7	68.0
+350	339	Eigenvalue and Time-Dependent Problems	6 Problems	344	344	345	chapter6.tex	1073		Problem 6.8,Problem 6.9,Fig. P6.9,Fig. P6.10,Problem 6.10,Problem 6.11,Problem 6.12,Problem 6.13	298.2
+351	340	Eigenvalue and Time-Dependent Problems	6 Problems	345	345	346	chapter6.tex	1097		Problem 6.14,Problem 6.15,Problem 6.16,Problem 6.17,Problem 6.18,Problem 6.19,Problem 6.20	372.7
+352	341	Eigenvalue and Time-Dependent Problems	6 Problems	346	346	347	chapter6.tex	1120		Problem 6.21,Problem 6.22,Problem 6.23,Problem 6.24,Problem 6.25,Problem 6.26	380.3
+353	342	Eigenvalue and Time-Dependent Problems	6 References	347	347	348	chapter6.tex	1143		Problem 6.27,Problem 6.28	409.6
+354	343	Computer Implementation	7.1.1	349	349	349	chapter7.tex	1	7.1.1,7.1.2,7.1.3		196.3
+355	344	Computer Implementation	7.1.1	349	349	350	chapter7.tex	18	7.1.4,7.1.5	Fig. 7.1.1	737.9
+356	345	Computer Implementation	7.1.2	350	350	351	chapter7.tex	31	7.1.6,7.1.7	Fig. 7.1.2	703.2
+357	346	Computer Implementation	7.1.3	351	351	352	chapter7.tex	54	7.1.8,7.1.9	Fig. 7.1.3	730.5
+358	347	Computer Implementation	7.1.4	352	352	353	chapter7.tex	72	7.1.10,7.1.11,7.1.12,7.1.13,7.1.14		687.8
+359	348	Computer Implementation	7.1.5	353	353	354	chapter7.tex	95	7.1.15,7.1.16		657.9
+360	349	Computer Implementation	7.1.5	354	354	355	chapter7.tex	115	7.1.17,7.1.18	Fig. 7.1.4	576.2
+361	350	Computer Implementation	7.1.5	355	355	356	chapter7.tex	133	7.1.19,7.1.20,7.1.21	Table 7.1.1	608.2
+362	351	Computer Implementation	7.1.5	356	356	357	chapter7.tex	164	7.1.22,7.1.23,7.1.24,7.1.25,7.1.26	Table 7.1.2	583.8
+363	352	Computer Implementation	7.1.5	357	357	358	chapter7.tex	203	7.1.27,7.1.28,7.1.29		661.4
+364	353	Computer Implementation	7.1.5	358	358	359	chapter7.tex	215	7.1.30,7.1.31	Table 7.1.3	578.8
+365	354	Computer Implementation	7.1.5	359	359	360	chapter7.tex	243		Example 7.1.1	493.5
+366	355	Computer Implementation	7.1.5	360	360	361	chapter7.tex	259			439.2
+367	356	Computer Implementation	7.2.1	361	361	362	chapter7.tex	269	7.2.1		260.8
+368	357	Computer Implementation	7.2.2	362	362	363	chapter7.tex	291		Fig. 7.2.1	181.1
+369	358	Computer Implementation	7.2.2	362	362	364	chapter7.tex	320		Fig. 7.2.2	541.3
+370	359	Computer Implementation	7.2.3	363	363	364	chapter7.tex	331			460.0
+371	360	Computer Implementation	7.2.4	365	365	365	chapter7.tex	364			68.0
+372	361	Computer Implementation	7.2.4	365	365	366	chapter7.tex	385			736.1
+373	362	Computer Implementation	7.2.4	366	366	367	chapter7.tex	418	7.2.2,7.2.3,7.2.4,7.2.5a,7.2.5b		645.1
+374	363	Computer Implementation	7.2.5	367	367	368	chapter7.tex	445	7.2.6		625.7
+375	364	Computer Implementation	7.2.5	368	368	369	chapter7.tex	478	7.2.7a,7.2.7b,7.2.8,7.2.9a		523.8
+376	365	Computer Implementation	7.2.6	369	369	370	chapter7.tex	502	7.2.9b,7.2.10a,7.2.10b	Fig. 7.2.3	488.3
+377	366	Computer Implementation	7.2.6	370	370	371	chapter7.tex	526	7.2.11		436.7
+378	367	Computer Implementation	7.2.7	371	371	372	chapter7.tex	552	7.2.12,7.2.13		465.8
+379	368	Computer Implementation	7.2.7	373	373	373	chapter7.tex	587		Table 7.3.1	68.0
+380	369	Computer Implementation	7.2.7	373	373	373	chapter7.tex	608		Table 7.3.1（續）	443.8
+381	370	Computer Implementation	7.3.2	374	373	374	chapter7.tex	627	7.2.14,7.2.15		752.5
+382	371	Computer Implementation	7.3.2	375	375	375	chapter7.tex	651		Table 7.3.2	68.0
+383	372	Computer Implementation	7.3.2	376	376	376	chapter7.tex	705		Table 7.3.2（續）	68.0
+384	373	Computer Implementation	7.3.2	377	377	377	chapter7.tex	764		Table 7.3.2（續）	68.0
+385	374	Computer Implementation	7.3.2	378	378	378	chapter7.tex	819		Table 7.3.2（續）	68.0
+386	375	Computer Implementation	7.3.2	379	379	379	chapter7.tex	864	7.3.1	Example 7.3.1,Fig. 7.3.1	68.0
+387	376	Computer Implementation	7.3.2	380	380	380	chapter7.tex	879		Box 7.3.1,Box 7.3.2	68.0
+388	377	Computer Implementation	7.3.2	381	381	381	chapter7.tex	940		Box 7.3.3	68.0
+389	378	Computer Implementation	7.3.2	382	382	382	chapter7.tex	1003	7.3.2a,7.3.2b	Example 7.3.2	68.0
+390	379	Computer Implementation	7.3.2	383	383	383	chapter7.tex	1051		Fig. 7.3.2,Box 7.3.4	68.0
+391	380	Computer Implementation	7.3.2	384	384	384	chapter7.tex	1096	7.3.3a,7.3.3b	Example 7.3.3,Box 7.3.5	68.0
+392	381	Computer Implementation	7.3.2	385	385	385	chapter7.tex	1135		Box 7.3.6	68.0
+393	382	Computer Implementation	7.3.2	386	386	386	chapter7.tex	1188	7.3.4a,7.3.4b	Example 7.3.4,Fig. 7.3.3	68.0
+394	383	Computer Implementation	7.3.2	387	387	387	chapter7.tex	1204		Box 7.3.7,Box 7.3.8	68.0
+395	384	Computer Implementation	7.3.2	388	388	388	chapter7.tex	1256	7.3.5a,7.3.5b	Example 7.3.5,Fig. 7.3.4	68.0
+396	385	Computer Implementation	7.3.2	389	389	389	chapter7.tex	1294		Box 7.3.9,Box 7.3.10	68.0
+397	386	Computer Implementation	7.3.2	390	390	390	chapter7.tex	1352			68.0
+398	387	Computer Implementation	7.3.2	391	391	391	chapter7.tex	1407	7.3.6,7.3.7	Example 7.3.6,Fig. 7.3.5	68.0
+399	388	Computer Implementation	7.3.2	392	392	392	chapter7.tex	1420		Box 7.3.11	68.0
+400	389	Computer Implementation	7.3.2	393	393	393	chapter7.tex	1462			68.0
+401	390	Computer Implementation	7.3.2	394	394	394	chapter7.tex	1513		Example 7.3.7	68.0
+402	391	Computer Implementation	7.3.2	395	395	395	chapter7.tex	1554		Fig. 7.3.6	68.0
+403	392	Computer Implementation	7.3.2	396	396	396	chapter7.tex	1580		Box 7.3.12	68.0
+404	393	Computer Implementation	7.3.2	397	397	397	chapter7.tex	1630			68.0
+405	394	Computer Implementation	7.3.2	398	398	398	chapter7.tex	1688		Box 7.3.13	68.0
+406	395	Computer Implementation	7.3.2	399	399	399	chapter7.tex	1745		Example 7.3.8,Fig. 7.3.7	68.0
+407	396	Computer Implementation	7.3.2	400	400	400	chapter7.tex	1782		Box 7.3.14,Example 7.3.9	68.0
+408	397	Computer Implementation	7.3.2	401	401	401	chapter7.tex	1835		Fig. 7.3.8,Box 7.3.15	68.0
+409	398	Computer Implementation	7.3.2	402	402	402	chapter7.tex	1874		Example 7.3.10	68.0
+410	399	Computer Implementation	7.3.2	403	403	403	chapter7.tex	1916	7.3.8,7.3.9,7.3.10	Box 7.3.16,Example 7.3.11	68.0
+411	400	Computer Implementation	7.3.2	404	404	404	chapter7.tex	1965		Box 7.3.17	68.0
+412	401	Computer Implementation	7 Problems	405	405	405	chapter7.tex	2021			68.0
+413	402	Computer Implementation	7 Problems	405	405	406	chapter7.tex	2039		Problem 7.1,Problem 7.2,Problem 7.3,Problem 7.4,Problem 7.5,Problem 7.6,Problem 7.7,Problem 7.8,Problem 7.9,Problem 7.10	610.0
+414	403	Computer Implementation	7 Problems	406	406	407	chapter7.tex	2069		Problem 7.11,Problem 7.12,Problem 7.13,Problem 7.14,Problem 7.15,Problem 7.16,Fig. P7.16,Problem 7.17,Fig. P7.17,Problem 7.18–7.25,Problem 7.26,Problem 7.27,Problem 7.28	615.2
+415	404	Computer Implementation	7 Problems	407	407	408	chapter7.tex	2096		Problem 7.29,Problem 7.30,Problem 7.31,Fig. P7.31,Problem 7.32,Problem 7.33–7.47,Problem 7.48	707.1
+416	405	Computer Implementation	7 Problems	408	408	409	chapter7.tex	2120		Problem 7.49,Problem 7.50,Problem 7.51,Problem 7.52,Problem 7.53	724.9
+417	406	Computer Implementation	7 References	409	409	411	chapter7.tex	2153		Fig. P7.53,Fig. P7.54,Problem 7.54,Problem 7.55,Problem 7.56	651.5
+418	407	Computer Implementation	7 References	411	411	411	chapter7.tex	2229			137.6
+419	409	Single-Variable Problems in Two Dimensions	8.1	412	412	412	chapter8.tex	1			196.3
+420	410	Single-Variable Problems in Two Dimensions	8.2.1	412	412	413	chapter8.tex	9	8.2.1	Table 8.1.1	553.0
+421	411	Single-Variable Problems in Two Dimensions	8.2.2	413	413	414	chapter8.tex	51	8.2.2,8.2.3		690.3
+422	412	Single-Variable Problems in Two Dimensions	8.2.3	414	414	415	chapter8.tex	87	8.2.4a,8.2.4b	Fig. 8.2.1	665.4
+423	413	Single-Variable Problems in Two Dimensions	8.2.3	415	415	416	chapter8.tex	109	8.2.5a,8.2.5b,8.2.6a,8.2.6b,8.2.7,8.2.8,8.2.9,8.2.10		723.4
+424	414	Single-Variable Problems in Two Dimensions	8.2.3	416	416	417	chapter8.tex	127	8.2.11a,8.2.11b,8.2.12a,8.2.12b,8.2.13,8.2.14		686.5
+425	415	Single-Variable Problems in Two Dimensions	8.2.4	417	417	418	chapter8.tex	147	8.2.15a,8.2.15b,8.2.16a,8.2.16b,8.2.17,8.2.18a,8.2.18b		563.6
+426	416	Single-Variable Problems in Two Dimensions	8.2.4	418	418	419	chapter8.tex	170	8.2.19a,8.2.19b,8.2.20a,8.2.20b		560.9
+427	417	Single-Variable Problems in Two Dimensions	8.2.5	419	419	420	chapter8.tex	185	8.2.21,8.2.22	Fig. 8.2.2	457.5
+428	418	Single-Variable Problems in Two Dimensions	8.2.5	420	420	421	chapter8.tex	206	8.2.23	Fig. 8.2.3	174.8
+429	419	Single-Variable Problems in Two Dimensions	8.2.5	421	421	422	chapter8.tex	224	8.2.24a,8.2.24b,8.2.25a,8.2.25b,8.2.26a,8.2.26b	Fig. 8.2.4	400.4
+430	420	Single-Variable Problems in Two Dimensions	8.2.5	422	422	423	chapter8.tex	240		Fig. 8.2.5,Example 8.2.1,Fig. 8.2.6	192.7
+431	421	Single-Variable Problems in Two Dimensions	8.2.5	423	423	424	chapter8.tex	250	8.2.27		244.4
+432	422	Single-Variable Problems in Two Dimensions	8.2.5	424	424	425	chapter8.tex	270	8.2.28,8.2.29,8.2.30,8.2.31	Fig. 8.2.7	424.2
+433	423	Single-Variable Problems in Two Dimensions	8.2.5	425	425	426	chapter8.tex	285	8.2.32a,8.2.32b,8.2.33	Fig. 8.2.8	422.0
+434	424	Single-Variable Problems in Two Dimensions	8.2.5	425	425	427	chapter8.tex	295	8.2.34,8.2.35,8.2.36		642.5
+435	425	Single-Variable Problems in Two Dimensions	8.2.6	428	427	428	chapter8.tex	319	8.2.37,8.2.38	Fig. 8.2.9	767.5
+436	426	Single-Variable Problems in Two Dimensions	8.2.6	428	428	429	chapter8.tex	332	8.2.39,8.2.40,8.2.41,8.2.42a,8.2.42b,8.2.43		397.9
+437	427	Single-Variable Problems in Two Dimensions	8.2.6	429	429	430	chapter8.tex	349	8.2.44,8.2.45,8.2.46,8.2.47	Example 8.2.2	490.5
+438	428	Single-Variable Problems in Two Dimensions	8.2.6	430	430	431	chapter8.tex	366	8.2.48,8.2.49,8.2.50	Fig. 8.2.10	587.6
+439	429	Single-Variable Problems in Two Dimensions	8.2.6	431	431	432	chapter8.tex	379		8.2.10-order,Fig. 8.2.11	342.3
+440	430	Single-Variable Problems in Two Dimensions	8.2.6	431	431	433	chapter8.tex	393	8.2.51,8.2.52	Fig. 8.2.12	664.7
+441	431	Single-Variable Problems in Two Dimensions	8.2.6	433	433	434	chapter8.tex	404	8.2.53,8.2.54,8.2.55,8.2.56	Example 8.2.3	362.8
+442	432	Single-Variable Problems in Two Dimensions	8.2.6	434	434	435	chapter8.tex	421		Fig. 8.2.13,Fig. 8.2.14	271.0
+443	433	Single-Variable Problems in Two Dimensions	8.2.6	435	435	436	chapter8.tex	431	8.2.57,8.2.58a		153.7
+444	434	Single-Variable Problems in Two Dimensions	8.2.6	436	436	437	chapter8.tex	458	8.2.58b	Fig. 8.2.15,Example 8.2.4	615.4
+445	435	Single-Variable Problems in Two Dimensions	8.2.6	437	437	438	chapter8.tex	475		Fig. 8.2.16	315.5
+446	436	Single-Variable Problems in Two Dimensions	8.2.7	438	438	439	chapter8.tex	488	8.2.59,8.2.60		322.7
+447	437	Single-Variable Problems in Two Dimensions	8.2.7	439	439	440	chapter8.tex	511	8.2.61,8.2.62a	Fig. 8.2.17	616.5
+448	438	Single-Variable Problems in Two Dimensions	8.2.7	440	440	441	chapter8.tex	522	8.2.62b,8.2.62c,8.2.63a,8.2.63b		209.3
+449	439	Single-Variable Problems in Two Dimensions	8.2.7	441	441	442	chapter8.tex	540	8.2.64		155.3
+450	440	Single-Variable Problems in Two Dimensions	8.2.8	442	442	442	chapter8.tex	556	8.2.65,8.2.66,8.2.67,8.2.68		152.2
+451	441	Single-Variable Problems in Two Dimensions	8.2.9	443	443	443	chapter8.tex	576	8.2.69,8.2.70		80.0
+452	442	Single-Variable Problems in Two Dimensions	8.3	443	443	444	chapter8.tex	592	8.2.71,8.2.72,8.2.73,8.2.74a,8.2.74b		665.1
+453	443	Single-Variable Problems in Two Dimensions	8.3	444	444	445	chapter8.tex	612	8.3.1,8.3.2	Example 8.3.1,Fig. 8.3.1	617.2
+454	444	Single-Variable Problems in Two Dimensions	8.3	445	445	446	chapter8.tex	626	8.3.2,8.3.4		596.2
+455	445	Single-Variable Problems in Two Dimensions	8.3	446	446	447	chapter8.tex	643	8.3.5,8.3.6,8.3.7	Fig. 8.3.2	578.9
+456	446	Single-Variable Problems in Two Dimensions	8.3	448	448	448	chapter8.tex	666	8.3.8,8.3.9,8.3.10,8.3.11		80.0
+457	447	Single-Variable Problems in Two Dimensions	8.3	448	448	449	chapter8.tex	692	8.3.12,8.3.13a,8.3.13b,8.3.14,8.3.15,8.3.16		705.5
+458	448	Single-Variable Problems in Two Dimensions	8.3	449	449	450	chapter8.tex	710	8.3.17,8.3.18,8.3.19a	Fig. 8.3.3	640.6
+459	449	Single-Variable Problems in Two Dimensions	8.3	450	450	451	chapter8.tex	724	8.3.19b,8.3.20a,8.3.20b,8.3.21,8.3.22,8.3.23a,8.3.23b,8.3.24		395.8
+460	450	Single-Variable Problems in Two Dimensions	8.3	451	451	452	chapter8.tex	742	8.3.25a	Table 8.3.1,Fig. 8.3.4	565.1
+461	451	Single-Variable Problems in Two Dimensions	8.3	452	452	453	chapter8.tex	768	8.3.25b,8.3.26a,8.3.26b,8.3.27,8.3.28a		264.8
+462	452	Single-Variable Problems in Two Dimensions	8.3	453	453	455	chapter8.tex	791	8.3.28b	Fig. 8.3.5,Fig. 8.3.6	613.8
+463	453	Single-Variable Problems in Two Dimensions	8.4.1	455	455	455	chapter8.tex	800			96.9
+464	454	Single-Variable Problems in Two Dimensions	8.4.1	456	455	456	chapter8.tex	819		Fig. 8.4.1	760.2
+465	455	Single-Variable Problems in Two Dimensions	8.4.2	457	456	457	chapter8.tex	831			754.3
+466	456	Single-Variable Problems in Two Dimensions	8.4.3	457	457	459	chapter8.tex	844		Fig. 8.4.2,Table 8.4.1	682.3
+467	457	Single-Variable Problems in Two Dimensions	8.4.3	459	459	460	chapter8.tex	868		Fig. 8.4.3,Table 8.4.2	291.5
+468	458	Single-Variable Problems in Two Dimensions	8.5.1	460	460	461	chapter8.tex	903		Fig. 8.4.4	423.0
+469	459	Single-Variable Problems in Two Dimensions	8.5.1	461	460	462	chapter8.tex	918	8.5.1,8.5.2,8.5.3		757.5
+470	460	Single-Variable Problems in Two Dimensions	8.5.1	462	462	463	chapter8.tex	940	8.5.4a,8.5.4b,8.5.5,8.5.6a,8.5.6b		404.4
+471	461	Single-Variable Problems in Two Dimensions	8.5.1	463	463	464	chapter8.tex	956	8.5.7	Fig. 8.5.1	288.7
+472	462	Single-Variable Problems in Two Dimensions	8.5.1	463	463	465	chapter8.tex	967	8.5.8a,8.5.8b,8.5.9a,8.5.9b,8.5.10a		573.2
+473	463	Single-Variable Problems in Two Dimensions	8.5.1	465	465	466	chapter8.tex	979	8.5.10b,8.5.11,8.5.12,8.5.13a,8.5.13b,8.5.14		252.1
+474	464	Single-Variable Problems in Two Dimensions	8.5.1	466	466	466	chapter8.tex	1000	8.5.15a,8.5.15b,8.5.16	Example 8.5.1	171.4
+475	465	Single-Variable Problems in Two Dimensions	8.5.1	466	466	467	chapter8.tex	1019		Fig. 8.5.2	719.7
+476	466	Single-Variable Problems in Two Dimensions	8.5.1	467	467	468	chapter8.tex	1030	8.5.17,8.5.18,8.5.19,8.5.20		668.2
+477	467	Single-Variable Problems in Two Dimensions	8.5.1	468	468	469	chapter8.tex	1054	8.5.21,8.5.22,8.5.23,8.5.24,8.5.25,8.5.26		571.0
+478	468	Single-Variable Problems in Two Dimensions	8.5.1	469	469	470	chapter8.tex	1070	8.5.27,8.5.28	Table 8.5.1	509.2
+479	469	Single-Variable Problems in Two Dimensions	8.5.1	470	470	471	chapter8.tex	1103	8.5.29,8.5.30	Example 8.5.2,Fig. 8.5.3	532.8
+480	470	Single-Variable Problems in Two Dimensions	8.5.1	471	471	472	chapter8.tex	1117	8.5.31,8.5.32		250.8
+481	471	Single-Variable Problems in Two Dimensions	8.5.1	472	472	473	chapter8.tex	1137		Example 8.5.3,Fig. 8.5.4	449.8
+482	472	Single-Variable Problems in Two Dimensions	8.5.2	473	473	474	chapter8.tex	1153	8.5.33		541.6
+483	473	Single-Variable Problems in Two Dimensions	8.5.2	474	474	475	chapter8.tex	1179	8.5.34,8.5.35a,8.5.35b,8.5.35c,8.5.35d,8.5.35e,8.5.36,8.5.37,8.5.38,8.5.39		512.7
+484	474	Single-Variable Problems in Two Dimensions	8.5.2	475	475	476	chapter8.tex	1204	8.5.40,8.5.41,8.5.42,8.5.43,8.5.44,8.5.45	Example 8.5.4	446.7
+485	475	Single-Variable Problems in Two Dimensions	8.5.2	476	476	477	chapter8.tex	1227	8.5.46	Fig. 8.5.5	425.2
+486	476	Single-Variable Problems in Two Dimensions	8.5.2	477	477	478	chapter8.tex	1245		Fig. 8.5.6	430.5
+487	477	Single-Variable Problems in Two Dimensions	8.5.2	477	477	479	chapter8.tex	1253			652.8
+488	478	Single-Variable Problems in Two Dimensions	8.5.2	479	479	480	chapter8.tex	1278		Fig. 8.5.7	509.9
+489	479	Single-Variable Problems in Two Dimensions	8.5.2	479	479	481	chapter8.tex	1287		Example 8.5.5,Fig. 8.5.8	728.8
+490	480	Single-Variable Problems in Two Dimensions	8.5.2	481	481	482	chapter8.tex	1303	8.5.47,8.5.48	Fig. 8.5.9	563.7
+491	481	Single-Variable Problems in Two Dimensions	8.5.2	482	482	484	chapter8.tex	1320		Fig. 8.5.10,Fig. 8.5.11	648.3
+492	482	Single-Variable Problems in Two Dimensions	8.5.2	484	484	485	chapter8.tex	1332	8.5.49	Table 8.5.2	259.8
+493	483	Single-Variable Problems in Two Dimensions	8.5.2	485	485	486	chapter8.tex	1372		Fig. 8.5.12	607.9
+494	484	Single-Variable Problems in Two Dimensions	8.5.2	485	485	487	chapter8.tex	1375	8.5.50a,8.5.50b	Fig. 8.5.13	607.9
+495	485	Single-Variable Problems in Two Dimensions	8.5.3	487	487	488	chapter8.tex	1388	8.5.51	Fig. 8.5.14	592.8
+496	486	Single-Variable Problems in Two Dimensions	8.5.3	488	488	489	chapter8.tex	1406	8.5.52,8.5.53,8.5.54,8.5.55,8.5.56		582.5
+497	487	Single-Variable Problems in Two Dimensions	8.5.3	489	489	490	chapter8.tex	1422	8.5.57,8.5.58,8.5.59,8.5.60,8.5.61a,8.5.61b	Example 8.5.6	496.8
+498	488	Single-Variable Problems in Two Dimensions	8.5.3	490	490	491	chapter8.tex	1445	8.5.62a,8.5.62b,8.5.62c	Table 8.5.3,Table 8.5.4	456.1
+499	489	Single-Variable Problems in Two Dimensions	8.5.3	491	491	492	chapter8.tex	1501		Fig. 8.5.15	230.2
+500	490	Single-Variable Problems in Two Dimensions	8.6.1	491	491	493	chapter8.tex	1508	8.5.63a,8.5.63b		692.0
+501	491	Single-Variable Problems in Two Dimensions	8.6.2	493	493	494	chapter8.tex	1524	8.6.1,8.6.2a,8.6.2b,8.6.3,8.6.4		644.0
+502	492	Single-Variable Problems in Two Dimensions	8.6.2	494	494	495	chapter8.tex	1546	8.6.5,8.6.6a,8.6.6b,8.6.6c,8.6.7,8.6.8		578.8
+503	493	Single-Variable Problems in Two Dimensions	8.6.2	495	495	496	chapter8.tex	1565	8.6.9,8.6.10a,8.6.10b,8.6.11		431.4
+504	494	Single-Variable Problems in Two Dimensions	8.6.2	496	496	497	chapter8.tex	1587	8.6.12a,8.6.12b,8.6.12c	Example 8.6.1	337.0
+505	495	Single-Variable Problems in Two Dimensions	8.6.2	497	497	498	chapter8.tex	1610	8.6.13a,8.6.13b,8.6.13c	Table 8.6.1,Example 8.6.2	305.6
+506	496	Single-Variable Problems in Two Dimensions	8.6.2	498	498	499	chapter8.tex	1646		Fig. 8.6.1	281.0
+507	497	Single-Variable Problems in Two Dimensions	8.6.2	499	499	500	chapter8.tex	1661		Fig. 8.6.2,Fig. 8.6.3	311.1
+508	498	Single-Variable Problems in Two Dimensions	8.6.2	499	499	501	chapter8.tex	1666		Table 8.6.2,Table 8.6.3	679.6
+509	499	Single-Variable Problems in Two Dimensions	8.6.3	499	499	502	chapter8.tex	1723	8.6.14a,8.6.14b,8.6.14c,8.6.15,8.6.16a,8.6.16b,8.6.17		679.6
+510	500	Single-Variable Problems in Two Dimensions	8.6.3	502	502	503	chapter8.tex	1750		Example 8.6.3,Fig. 8.6.4	730.7
+511	501	Single-Variable Problems in Two Dimensions	8.6.3	503	503	504	chapter8.tex	1764	8.6.18a,8.6.18b,8.6.19	Table 8.6.4	732.8
+512	502	Single-Variable Problems in Two Dimensions	8.6.3	504	504	505	chapter8.tex	1806	8.6.20a,8.6.20b,8.6.21,8.6.22,8.6.23	Example 8.6.4	677.5
+513	503	Single-Variable Problems in Two Dimensions	8.6.3	505	505	506	chapter8.tex	1830	8.6.24a,8.6.24b	Fig. 8.6.5	617.1
+514	504	Single-Variable Problems in Two Dimensions	8 Problems	506	506	508	chapter8.tex	1844		Fig. 8.6.6	644.6
+515	505	Single-Variable Problems in Two Dimensions	8 Problems	508	508	509	chapter8.tex	1856		Problem 8.1,Problem 8.2,Problem 8.3,Problem 8.4,Fig. P8.4,Problem 8.5	385.8
+516	506	Single-Variable Problems in Two Dimensions	8 Problems	509	509	510	chapter8.tex	1880		Problem 8.6,Fig. P8.6,Problem 8.7,Fig. P8.7,Problem 8.8,Problem 8.9	376.7
+517	507	Single-Variable Problems in Two Dimensions	8 Problems	510	510	511	chapter8.tex	1899		Fig. P8.9,Problem 8.10,Problem 8.11,Fig. P8.11,Problem 8.12,Fig. P8.12	340.9
+518	508	Single-Variable Problems in Two Dimensions	8 Problems	510	510	512	chapter8.tex	1914		Problem 8.13,Fig. P8.13,Problem 8.14,Fig. P8.14,Problem 8.15,Fig. P8.15	726.9
+519	509	Single-Variable Problems in Two Dimensions	8 Problems	512	512	514	chapter8.tex	1927		Problem 8.16,Problem 8.17,Problem 8.18,Fig. P8.18	672.3
+520	510	Single-Variable Problems in Two Dimensions	8 Problems	513	513	515	chapter8.tex	1954		Problem 8.19,Problem 8.20,Problem 8.21,Fig. P8.21,Problem 8.22,Problem 8.23,Fig. P8.23	506.2
+521	511	Single-Variable Problems in Two Dimensions	8 Problems	515	515	516	chapter8.tex	1975		Problem 8.24,Fig. P8.24,Fig. P8.25,Problem 8.25,Problem 8.26,Fig. P8.26,Problem 8.27	149.7
+522	512	Single-Variable Problems in Two Dimensions	8 Problems	515	515	518	chapter8.tex	1991		Fig. P8.27,Problem 8.28,Fig. P8.28,Problem 8.29	589.8
+523	513	Single-Variable Problems in Two Dimensions	8 Problems	518	517	518	chapter8.tex	2000		Fig. P8.29,Problem 8.30,Fig. P8.30,Problem 8.31,Fig. P8.31,Problem 8.32	94.4
+524	514	Single-Variable Problems in Two Dimensions	8 Problems	518	518	520	chapter8.tex	2013		Fig. P8.32,Problem 8.33,Problem 8.34,Fig. P8.34,Problem 8.35,Fig. P8.35,Problem 8.36	737.3
+525	515	Single-Variable Problems in Two Dimensions	8 Problems	519	519	521	chapter8.tex	2028		Problem 8.37,Fig. P8.37,Problem 8.38,Fig. P8.38,Problem 8.39,Fig. P8.39	692.0
+526	516	Single-Variable Problems in Two Dimensions	8 Problems	521	521	522	chapter8.tex	2041		Problem 8.40,Fig. P8.40,Problem 8.41,Fig. P8.41	663.1
+527	517	Single-Variable Problems in Two Dimensions	8 Problems	523	523	523	chapter8.tex	2050		Problem 8.42,Fig. P8.42,Problem 8.43,Fig. P8.43	68.0
+528	518	Single-Variable Problems in Two Dimensions	8 Problems	524	524	525	chapter8.tex	2063		Problem 8.44,Fig. P8.44,Problem 8.45,Fig. P8.45,Problem 8.46	68.0
+529	519	Single-Variable Problems in Two Dimensions	8 Problems	525	525	526	chapter8.tex	2078		Fig. P8.46,Problem 8.47,Problem 8.48,Fig. P8.48,Problem 8.49,Fig. P8.49	446.4
+530	520	Single-Variable Problems in Two Dimensions	8 Problems	526	526	528	chapter8.tex	2091		Problem 8.50,Fig. P8.50,Problem 8.51,Problem 8.52,Problem 8.53,Problem 8.54,Problem 8.55	723.0
+531	521	Single-Variable Problems in Two Dimensions	8 Problems	528	528	529	chapter8.tex	2113		Problem 8.56,Problem 8.57,Problem 8.58,Problem 8.59	141.4
+532	522	Single-Variable Problems in Two Dimensions	8 References	529	529	530	chapter8.tex	2141	i,ii,iii,iv	Problem 8.60	132.1
+533	523	Single-Variable Problems in Two Dimensions	8 References	530	530	530	chapter8.tex	2179			241.4
+534	525	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.1	531	531	531	chapter9.tex	1			221.2
+535	526	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.1	531	531	532	chapter9.tex	15	9.2.1,9.2.2,9.2.3	Fig. 9.2.1	635.5
+536	527	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.1	532	532	533	chapter9.tex	25	9.2.4,9.2.5	Fig. 9.2.2	662.6
+537	528	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.1	533	533	534	chapter9.tex	34	9.2.6,9.2.7,9.2.8,9.2.9	Fig. 9.2.3	678.6
+538	529	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.1	534	534	535	chapter9.tex	51	9.2.10,9.2.11	Fig. 9.2.4	459.1
+539	530	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.1	535	535	536	chapter9.tex	62	9.2.12,9.2.13,9.2.14,9.2.15a,9.2.15b,9.2.16a	Example 9.2.1	271.7
+540	531	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.1	536	536	537	chapter9.tex	80	9.2.16b,9.2.16c,9.2.17,9.2.18a,9.2.18b		567.0
+541	532	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.2	537	537	538	chapter9.tex	95	9.2.19,9.2.20a,9.2.20b		465.9
+542	533	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.2	538	538	538	chapter9.tex	110		Fig. 9.2.5	385.0
+543	534	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.2	538	538	539	chapter9.tex	113	9.2.21	Fig. 9.2.6	385.0
+544	535	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.2	539	539	540	chapter9.tex	127	9.2.22,9.2.23	Fig. 9.2.7	700.9
+545	536	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.2	541	540	541	chapter9.tex	144	9.2.24,9.2.25,9.2.26,9.2.27		740.6
+546	537	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.3	541	541	542	chapter9.tex	159	9.2.28	Fig. 9.2.8	692.6
+547	538	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.3	542	542	543	chapter9.tex	170	9.2.29a,9.2.29b,9.2.30,9.2.31a,9.2.31b,9.2.32		350.0
+548	539	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.2.4	543	543	544	chapter9.tex	186	9.2.33	Fig. 9.2.9	628.5
+549	540	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.1	544	544	546	chapter9.tex	197		Table 9.2.1	585.9
+550	541	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.1	546	546	547	chapter9.tex	237	9.3.1	Fig. 9.2.10	166.7
+551	542	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.1	547	547	548	chapter9.tex	244	9.3.2	Fig. 9.3.1	180.6
+552	543	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.2	548	548	549	chapter9.tex	255	9.3.3,9.3.4,9.3.5		270.0
+553	544	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.2	549	549	550	chapter9.tex	278	9.3.6,9.3.7a,9.3.7b,9.3.8,9.3.9,9.3.10		226.9
+554	545	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.2	550	550	551	chapter9.tex	296	9.3.11a,9.3.11b,9.3.12	Example 9.3.1	188.4
+555	546	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.2	551	551	551	chapter9.tex	312	9.3.13	Fig. 9.3.2	140.8
+556	547	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.2	552	551	552	chapter9.tex	320	9.3.14a,9.3.14b,9.3.15a,9.3.15b,9.3.16a,9.3.16b		769.1
+557	548	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.2	553	552	554	chapter9.tex	338	9.3.17,9.3.18,9.3.19	Fig. 9.3.3	754.2
+558	549	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.3	554	554	554	chapter9.tex	355	9.3.20,9.3.21		110.0
+559	550	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.3	555	554	555	chapter9.tex	368	9.3.22	Fig. 9.3.4	745.4
+560	551	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.3	555	555	557	chapter9.tex	378		Table 9.3.1,Table 9.3.1（gauss1）,Table 9.3.1（gauss2）,Table 9.3.1（gauss3）,Table 9.3.1（gauss4）,Example 9.3.2	715.1
+561	552	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.3	557	557	557	chapter9.tex	397	9.3.23		125.4
+562	553	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.3	557	557	558	chapter9.tex	422	9.3.24	Example 9.3.3,Fig. 9.3.5	718.7
+563	554	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.3	558	558	559	chapter9.tex	439	9.3.25		456.6
+564	555	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.3	559	559	560	chapter9.tex	453			598.3
+565	556	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.3	560	560	561	chapter9.tex	463		9.3.3-skew	556.6
+566	557	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.4	561	561	562	chapter9.tex	480	9.3.26,9.3.27,9.3.28,9.3.29,9.3.30		566.4
+567	558	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.4	562	562	563	chapter9.tex	500	9.3.31,9.3.32a,9.3.32b	Fig. 9.3.6	522.5
+568	559	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.4	563	563	564	chapter9.tex	525	9.3.33,9.3.34	Table 9.3.2,Table 9.3.2（tri1）,Table 9.3.2（tri3）,Table 9.3.2（tri4）,Table 9.3.2（tri7）	542.9
+569	560	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.3.4	564	563	566	chapter9.tex	563	9.3.35a,9.3.35b	Example 9.3.4,Fig. 9.3.7	774.0
+570	561	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.4.1	565	565	566	chapter9.tex	576	9.3.36,9.3.37		510.2
+571	562	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.4.2	566	566	567	chapter9.tex	597	9.4.1		727.7
+572	563	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.4.3	567	567	568	chapter9.tex	616		Fig. 9.4.1	669.3
+573	564	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.4.3	568	568	569	chapter9.tex	628		Fig. 9.4.2	611.3
+574	565	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.4.3	569	569	570	chapter9.tex	640		Fig. 9.4.3,Fig. 9.4.4	674.9
+575	566	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.4.3	570	569	572	chapter9.tex	646		Fig. 9.4.5,Fig. 9.4.6	761.6
+576	567	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.4.4	571	571	573	chapter9.tex	653		Fig. 9.4.7	500.3
+577	568	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.4.4	571	571	574	chapter9.tex	661		Fig. 9.4.8,Fig. 9.4.9	669.2
+578	569	Interpolation Functions, Numerical Integration, and Modeling Considerations	9.5	572	571	576	chapter9.tex	669		Fig. 9.4.10	772.7
+579	570	Interpolation Functions, Numerical Integration, and Modeling Considerations	9 Problems	576	576	577	chapter9.tex	677		Problem 9.1,Fig. P9.1,Problem 9.2,Fig. P9.2	222.5
+580	571	Interpolation Functions, Numerical Integration, and Modeling Considerations	9 Problems	577	577	578	chapter9.tex	694		Problem 9.3,Fig. P9.3,Problem 9.4,Fig. P9.4,Fig. P9.6,Problem 9.5,Problem 9.6,Problem 9.7,Problem 9.8–9.10	313.5
+581	572	Interpolation Functions, Numerical Integration, and Modeling Considerations	9 Problems	578	578	579	chapter9.tex	717		Fig. P9.8,Fig. P9.9,Fig. P9.10,Fig. P9.12,Problem 9.11,Problem 9.12,Problem 9.13,Fig. P9.13	347.5
+582	573	Interpolation Functions, Numerical Integration, and Modeling Considerations	9 Problems	579	579	580	chapter9.tex	742		Problem 9.14,Fig. P9.14,Problem 9.15,Problem 9.16	494.0
+583	574	Interpolation Functions, Numerical Integration, and Modeling Considerations	9 Problems	581	581	581	chapter9.tex	759		Problem 9.17,Problem 9.18,Fig. P9.18,Problem 9.19	80.0
+584	575	Interpolation Functions, Numerical Integration, and Modeling Considerations	9 References	582	582	583	chapter9.tex	774		Fig. P9.19,Problem 9.20	80.0
+585	577	Flows of Viscous Incompressible Fluids	10.2	584	584	584	chapter10.tex	1			196.3
+586	578	Flows of Viscous Incompressible Fluids	10.2	584	584	585	chapter10.tex	21	10.2.1,10.2.2,10.2.3,10.2.4,10.2.5,10.2.6,10.2.7,10.2.8		637.9
+587	579	Flows of Viscous Incompressible Fluids	10.3.1	585	585	586	chapter10.tex	40	10.2.9,10.2.10,10.2.11,10.2.12,10.3.1		373.9
+588	580	Flows of Viscous Incompressible Fluids	10.3.1	586	586	587	chapter10.tex	58	10.3.2,10.3.3,10.3.4,10.3.5,10.3.6,10.3.7		307.7
+589	581	Flows of Viscous Incompressible Fluids	10.3.2	587	587	588	chapter10.tex	80	10.3.8,10.3.9,10.3.10a,10.3.10b		216.3
+590	582	Flows of Viscous Incompressible Fluids	10.3.2	588	588	589	chapter10.tex	96	10.3.11a,10.3.11b,10.3.12,10.3.13,10.3.14a		161.7
+591	583	Flows of Viscous Incompressible Fluids	10.4.2	589	589	590	chapter10.tex	111	10.3.14b,10.3.15,10.3.16		182.3
+592	584	Flows of Viscous Incompressible Fluids	10.4.3	590	590	591	chapter10.tex	130	10.4.1,10.4.2,10.4.3,10.4.4,10.4.5,10.4.6,10.4.7,10.4.8		131.1
+593	585	Flows of Viscous Incompressible Fluids	10.4.4	591	591	591	chapter10.tex	157	10.4.9,10.4.10,10.4.11,10.4.12,10.4.13,10.4.14,10.4.15		147.2
+594	586	Flows of Viscous Incompressible Fluids	10.4.4	592	592	592	chapter10.tex	175	10.4.16,10.4.17,10.4.18,10.4.19,10.4.20,10.4.21,10.4.22		80.0
+595	587	Flows of Viscous Incompressible Fluids	10.4.4	592	592	593	chapter10.tex	193	10.4.23,10.4.24,10.4.25,10.4.26,10.4.27,10.4.28		716.6
+596	588	Flows of Viscous Incompressible Fluids	10.5.1	593	593	594	chapter10.tex	209	10.4.29,10.4.30,10.4.31,10.4.32		601.9
+597	589	Flows of Viscous Incompressible Fluids	10.5.2	594	594	595	chapter10.tex	239		Fig. 10.5.1	560.9
+598	590	Flows of Viscous Incompressible Fluids	10.5.3	595	595	596	chapter10.tex	250	10.5.1		497.7
+599	591	Flows of Viscous Incompressible Fluids	10.6	596	596	597	chapter10.tex	263	10.5.2,10.5.3,10.5.4,10.5.5		455.6
+600	592	Flows of Viscous Incompressible Fluids	10.6	597	597	598	chapter10.tex	286	10.6.1	Example 10.6.1,Fig. 10.6.1	368.0
+601	593	Flows of Viscous Incompressible Fluids	10.6	598	598	599	chapter10.tex	296		Table 10.6.1,Fig. 10.6.2	123.3
+602	594	Flows of Viscous Incompressible Fluids	10.6	599	599	600	chapter10.tex	326		Fig. 10.6.3,Example 10.6.2	80.0
+603	595	Flows of Viscous Incompressible Fluids	10.6	600	600	601	chapter10.tex	338	10.6.2a,10.6.2b,10.6.2c,10.6.3a,10.6.3b,10.6.3c	Fig. 10.6.4	299.2
+604	596	Flows of Viscous Incompressible Fluids	10.6	601	601	603	chapter10.tex	352	10.6.4,10.6.5	Table 10.6.2	252.6
+605	597	Flows of Viscous Incompressible Fluids	10.6	601	601	603	chapter10.tex	398		Fig. 10.6.5,Fig. 10.6.6	491.6
+606	598	Flows of Viscous Incompressible Fluids	10.6	604	604	605	chapter10.tex	405		Example 10.6.3,Fig. 10.6.7,Fig. 10.6.8	68.0
+607	599	Flows of Viscous Incompressible Fluids	10.6	604	604	606	chapter10.tex	411		Fig. 10.6.9,Fig. 10.6.10	256.3
+608	600	Flows of Viscous Incompressible Fluids	10.6	604	604	607	chapter10.tex	423		Table 10.6.3,Example 10.6.4,Fig. 10.6.11	570.8
+609	601	Flows of Viscous Incompressible Fluids	10.6	607	607	608	chapter10.tex	449		Example 10.6.5,Table 10.6.4	184.1
+610	602	Flows of Viscous Incompressible Fluids	10.7	608	608	609	chapter10.tex	491		Fig. 10.6.12	468.1
+611	603	Flows of Viscous Incompressible Fluids	10 Problems	609	609	610	chapter10.tex	499	1,2,3,4	Problem 10.1,Problem 10.2,Problem 10.3,Problem 10.4,Problem 10.5–10.7,Fig. P10.5,Fig. P10.6	698.8
+612	604	Flows of Viscous Incompressible Fluids	10 Problems	611	611	611	chapter10.tex	525		Fig. P10.7,Problem 10.8,Fig. P10.8,Fig. P10.9,Problem 10.9,Problem 10.10	68.0
+613	605	Flows of Viscous Incompressible Fluids	10 References	611	611	612	chapter10.tex	539		Fig. P10.10	728.4
+614	607	Plane Elasticity	11.2.1	613	613	613	chapter11.tex	1	11.2.1,11.2.2		196.3
+615	608	Plane Elasticity	11.2.2	613	613	614	chapter11.tex	18	11.2.3a,11.2.3b,11.2.4,11.2.5,11.2.6,11.2.7,11.2.8,11.2.9a		719.7
+616	609	Plane Elasticity	11.2.2	614	614	615	chapter11.tex	38	11.2.9b,11.2.9c,11.2.10,11.2.11,11.2.12	Fig. 11.2.1	718.1
+617	610	Plane Elasticity	11.2.3	615	615	616	chapter11.tex	52	11.2.13a,11.2.13b,11.2.13c,11.2.14a,11.2.14b	Fig. 11.2.2	713.2
+618	611	Plane Elasticity	11.2.3	616	616	617	chapter11.tex	72	11.2.15a,11.2.15b,11.2.16a,11.2.16b,11.2.17a,11.2.17b,11.2.18a,11.2.18b		682.4
+619	612	Plane Elasticity	11.3.2	617	617	618	chapter11.tex	95	11.2.19a,11.2.19b,11.3.1,11.3.2		674.5
+620	613	Plane Elasticity	11.3.3	618	618	619	chapter11.tex	117	11.3.3,11.3.4,11.3.5	Fig. 11.3.1	658.7
+621	614	Plane Elasticity	11.4.1	619	619	620	chapter11.tex	131	11.3.6,11.3.7,11.3.8a,11.3.8b		692.9
+622	615	Plane Elasticity	11.4.1	620	620	621	chapter11.tex	147	11.4.1a,11.4.1b,11.4.2	Fig. 11.4.1	645.9
+623	616	Plane Elasticity	11.4.1	621	621	622	chapter11.tex	160	11.4.3,11.4.4,11.4.5,11.4.6,11.4.7		612.0
+624	617	Plane Elasticity	11.5	622	622	623	chapter11.tex	180	11.4.8,11.4.9,11.4.10,11.4.11,11.4.12a,11.4.12b,11.5.1		606.9
+625	618	Plane Elasticity	11.5	623	623	624	chapter11.tex	205	11.5.2,11.5.3,11.5.4,11.5.5,11.5.6a		524.9
+626	619	Plane Elasticity	11.5	624	624	626	chapter11.tex	217	11.5.6b,11.5.7a	Example 11.5.1,Fig. 11.5.1	443.5
+627	620	Plane Elasticity	11.6	625	625	626	chapter11.tex	234	11.5.7b,11.5.7c,11.5.8a,11.5.8b,11.5.9		137.8
+628	621	Plane Elasticity	11.6	626	626	627	chapter11.tex	255	11.6.1	Fig. 11.6.1	412.1
+629	622	Plane Elasticity	11.7	627	627	628	chapter11.tex	278	11.6.2,11.7.1,11.7.2	Example 11.7.1,Fig. 11.7.1	408.2
+630	623	Plane Elasticity	11.7	628	628	629	chapter11.tex	296	11.7.3,11.7.4,11.7.5	Table 11.7.1	135.9
+631	624	Plane Elasticity	11.7	629	629	630	chapter11.tex	337		Table 11.7.2,Table 11.7.3	446.4
+632	625	Plane Elasticity	11.7	630	630	631	chapter11.tex	379	11.7.6,11.7.7	Example 11.7.2,Fig. 11.7.2	480.1
+633	626	Plane Elasticity	11.7	631	631	632	chapter11.tex	389	11.7.8	Table 11.7.4,Example 11.7.3	80.0
+634	627	Plane Elasticity	11.7	632	632	633	chapter11.tex	427	11.7.9	Table 11.7.5	440.6
+635	628	Plane Elasticity	11.7	633	633	634	chapter11.tex	465		Fig. 11.7.3,Fig. 11.7.4	368.5
+636	629	Plane Elasticity	11 Problems	633	633	636	chapter11.tex	470		Problem 11.1–11.3,Fig. P11.1,Fig. P11.2	706.1
+637	630	Plane Elasticity	11 Problems	636	636	637	chapter11.tex	490		Fig. P11.3,Problem 11.4–11.6,Problem 11.7,Fig. P11.7,Problem 11.8	330.6
+638	631	Plane Elasticity	11 Problems	637	637	638	chapter11.tex	507		Fig. P11.8,Problem 11.9,Fig. P11.9,Problem 11.10–11.14,Fig. P11.10	446.2
+639	632	Plane Elasticity	11 Problems	638	638	639	chapter11.tex	520		Fig. P11.11,Fig. P11.12,Fig. P11.13	426.3
+640	633	Plane Elasticity	11 References	640	640	640	chapter11.tex	527		Fig. P11.14	68.0
+641	635	Bending of Elastic Plates	12.1	641	641	641	chapter12.tex	1	12.1.1,12.1.2		196.3
+642	636	Bending of Elastic Plates	12.1	641	641	642	chapter12.tex	14	12.1.3,12.1.4	Fig. 12.1.1	680.3
+643	637	Bending of Elastic Plates	12.2.1	642	642	643	chapter12.tex	22	12.2.1,12.2.2,12.2.3		646.3
+644	638	Bending of Elastic Plates	12.2.2	643	643	644	chapter12.tex	43	12.2.4	Fig. 12.2.1	614.5
+645	639	Bending of Elastic Plates	12.2.2	644	644	645	chapter12.tex	55	12.2.5,12.2.6,12.2.7,12.2.8a,12.2.8b		544.7
+646	640	Bending of Elastic Plates	12.2.2	645	645	646	chapter12.tex	70	12.2.9a,12.2.9b,12.2.10,12.2.11,12.2.12		566.8
+647	641	Bending of Elastic Plates	12.2.2	646	646	647	chapter12.tex	89	12.2.13,12.2.14,12.2.15,12.2.16,12.2.17		574.7
+648	642	Bending of Elastic Plates	12.2.3	647	647	648	chapter12.tex	112	12.2.18,12.2.19a,12.2.19b,12.2.20,12.2.21,12.2.22		496.0
+649	643	Bending of Elastic Plates	12.2.4	648	648	649	chapter12.tex	132	12.2.23,12.2.24,12.2.25		513.7
+650	644	Bending of Elastic Plates	12.2.4	649	649	650	chapter12.tex	145	12.2.26,12.2.27	Fig. 12.2.2	471.7
+651	645	Bending of Elastic Plates	12.2.4	650	650	651	chapter12.tex	157	12.2.28a,12.2.28b	Fig. 12.2.3	507.2
+652	646	Bending of Elastic Plates	12.3.1	651	651	652	chapter12.tex	171	12.2.29a,12.2.29b	Fig. 12.2.4	445.2
+653	647	Bending of Elastic Plates	12.3.1	652	651	653	chapter12.tex	185	12.3.1,12.3.2	Fig. 12.3.1	762.4
+654	648	Bending of Elastic Plates	12.3.2	653	653	654	chapter12.tex	195	12.3.3,12.3.4,12.3.5,12.3.6		355.7
+655	649	Bending of Elastic Plates	12.3.2	654	654	655	chapter12.tex	209	12.3.7a,12.3.7b,12.3.7c,12.3.8a,12.3.8b,12.3.8c,12.3.9,12.3.10		218.6
+656	650	Bending of Elastic Plates	12.3.3	655	655	655	chapter12.tex	226	12.3.11,12.3.12a,12.3.12b,12.3.13,12.3.14,12.3.15		94.4
+657	651	Bending of Elastic Plates	12.3.3	655	655	656	chapter12.tex	246	12.3.16,12.3.17,12.3.18,12.3.19		730.2
+658	652	Bending of Elastic Plates	12.3.4	657	657	657	chapter12.tex	256	12.3.20	Fig. 12.3.2	80.0
+659	653	Bending of Elastic Plates	12.4	658	657	658	chapter12.tex	272	12.3.21,12.3.22,12.4.1,12.4.2		744.0
+660	654	Bending of Elastic Plates	12.4	658	658	659	chapter12.tex	290	12.4.3,12.4.4,12.4.5,12.4.6,12.4.7	Fig. 12.4.1	720.5
+661	655	Bending of Elastic Plates	12.5	659	659	660	chapter12.tex	306	12.4.8,12.4.9a,12.4.9b,12.4.10		727.4
+662	656	Bending of Elastic Plates	12.5	660	660	661	chapter12.tex	324	12.5.1,12.5.2,12.5.3	Example 12.5.1,Fig. 12.5.1	683.6
+663	657	Bending of Elastic Plates	12.5	661	661	662	chapter12.tex	336	12.5.4,12.5.5,12.5.6	Table 12.5.1	623.0
+664	658	Bending of Elastic Plates	12.5	662	662	663	chapter12.tex	374		Example 12.5.2	526.7
+665	659	Bending of Elastic Plates	12.5	663	663	664	chapter12.tex	412		Fig. 12.5.2,Table 12.5.2	445.8
+666	660	Bending of Elastic Plates	12.5	664	664	665	chapter12.tex	441	12.5.7	Example 12.5.3,Table 12.5.3,Example 12.5.4	391.1
+667	661	Bending of Elastic Plates	12.5	665	665	666	chapter12.tex	480		Table 12.5.4,Example 12.5.5,Fig. 12.5.3	583.2
+668	662	Bending of Elastic Plates	12.5	667	666	667	chapter12.tex	512		Fig. 12.5.4	769.6
+669	663	Bending of Elastic Plates	12 Problems	667	667	668	chapter12.tex	515	12.5.8	Problem 12.1,Problem 12.2–12.10	602.6
+670	664	Bending of Elastic Plates	12 Problems	668	668	669	chapter12.tex	532		Fig. P12.2,Fig. P12.3,Fig. P12.4,Fig. P12.5,Fig. P12.6	550.1
+671	665	Bending of Elastic Plates	12 References	670	670	670	chapter12.tex	551		Fig. P12.7,Fig. P12.8,Fig. P12.9,Fig. P12.10	68.0
+672	666	Bending of Elastic Plates	12 References	671	670	671	chapter12.tex	578			746.2
+673	667	Computer Implementation of Two-Dimensional Problems	13.1	672	672	672	chapter13.tex	1			221.2
+674	668	Computer Implementation of Two-Dimensional Problems	13.1	672	672	673	chapter13.tex	20		Fig. 13.1.1	625.7
+675	669	Computer Implementation of Two-Dimensional Problems	13.3	672	672	674	chapter13.tex	23			625.7
+676	670	Computer Implementation of Two-Dimensional Problems	13.3	674	674	676	chapter13.tex	64		Box 13.3.1	638.9
+677	671	Computer Implementation of Two-Dimensional Problems	13.3	676	676	676	chapter13.tex	124	13.3.1,13.3.2		412.2
+678	672	Computer Implementation of Two-Dimensional Problems	13.3	677	676	677	chapter13.tex	140		Box 13.3.2	740.9
+679	673	Computer Implementation of Two-Dimensional Problems	13.3	678	677	678	chapter13.tex	203	13.3.3,13.3.4,13.3.5a		743.1
+680	674	Computer Implementation of Two-Dimensional Problems	13.3	678	678	679	chapter13.tex	213	13.3.5b	Box 13.3.3	643.1
+681	675	Computer Implementation of Two-Dimensional Problems	13.4.1	679	679	680	chapter13.tex	254	13.3.6,13.3.7a,13.3.7b,13.3.7c,13.4.1a		559.1
+682	676	Computer Implementation of Two-Dimensional Problems	13.4.1	680	680	681	chapter13.tex	276	13.4.1b,13.4.2,13.4.3		487.7
+683	677	Computer Implementation of Two-Dimensional Problems	13.4.1	682	682	682	chapter13.tex	302		Table 13.4.1	68.0
+684	678	Computer Implementation of Two-Dimensional Problems	13.4.1	683	683	683	chapter13.tex	354		Table 13.4.1（續）	68.0
+685	679	Computer Implementation of Two-Dimensional Problems	13.4.1	684	684	684	chapter13.tex	408		Table 13.4.1（續）	68.0
+686	680	Computer Implementation of Two-Dimensional Problems	13.4.1	685	685	685	chapter13.tex	467		Table 13.4.1（續）	68.0
+687	681	Computer Implementation of Two-Dimensional Problems	13.4.2	686	686	686	chapter13.tex	524		Table 13.4.1（續）	68.0
+688	682	Computer Implementation of Two-Dimensional Problems	13.4.2	687	687	687	chapter13.tex	558			68.0
+689	683	Computer Implementation of Two-Dimensional Problems	13.4.2	688	688	688	chapter13.tex	600		Fig. 13.4.1	68.0
+690	684	Computer Implementation of Two-Dimensional Problems	13.4.2	689	689	689	chapter13.tex	604		Fig. 13.4.2	68.0
+691	685	Computer Implementation of Two-Dimensional Problems	13.4.2	690	690	690	chapter13.tex	608		Box 13.4.1,Box 13.4.2	68.0
+692	686	Computer Implementation of Two-Dimensional Problems	13.4.3	690	690	691	chapter13.tex	677		Example 13.4.1	727.9
+693	687	Computer Implementation of Two-Dimensional Problems	13.4.3	691	691	692	chapter13.tex	725		Fig. 13.4.3	679.7
+694	688	Computer Implementation of Two-Dimensional Problems	13.4.3	692	692	693	chapter13.tex	740		Box 13.4.3,Box 13.4.4	616.3
+695	689	Computer Implementation of Two-Dimensional Problems	13.4.3	693	693	694	chapter13.tex	809			719.5
+696	690	Computer Implementation of Two-Dimensional Problems	13.4.3	694	694	695	chapter13.tex	865		Example 13.4.2	734.5
+697	691	Computer Implementation of Two-Dimensional Problems	13.4.3	695	695	696	chapter13.tex	912		Box 13.4.5	648.8
+698	692	Computer Implementation of Two-Dimensional Problems	13.4.3	697	697	697	chapter13.tex	959		Fig. 13.4.4	68.0
+699	693	Computer Implementation of Two-Dimensional Problems	13.4.3	698	698	698	chapter13.tex	963		Fig. 13.4.5	68.0
+700	694	Computer Implementation of Two-Dimensional Problems	13.4.3	699	699	699	chapter13.tex	967		Example 13.4.3,Example 13.4.4	68.0
+701	695	Computer Implementation of Two-Dimensional Problems	13.4.3	700	700	700	chapter13.tex	991		Box 13.4.6	68.0
+702	696	Computer Implementation of Two-Dimensional Problems	13.4.3	701	701	701	chapter13.tex	1048		Box 13.4.7	68.0
+703	697	Computer Implementation of Two-Dimensional Problems	13.4.3	702	702	702	chapter13.tex	1100		Box 13.4.8	68.0
+704	698	Computer Implementation of Two-Dimensional Problems	13.4.3	703	703	703	chapter13.tex	1154		Box 13.4.9	68.0
+705	699	Computer Implementation of Two-Dimensional Problems	13.4.3	704	704	704	chapter13.tex	1211		Example 13.4.5,Box 13.4.10	68.0
+706	700	Computer Implementation of Two-Dimensional Problems	13.4.3	705	705	705	chapter13.tex	1259		Example 13.4.6,Fig. 13.4.6	68.0
+707	701	Computer Implementation of Two-Dimensional Problems	13.4.3	706	706	706	chapter13.tex	1274		Box 13.4.11,Example 13.4.7	68.0
+708	702	Computer Implementation of Two-Dimensional Problems	13.4.3	707	707	707	chapter13.tex	1326		Box 13.4.12	68.0
+709	703	Computer Implementation of Two-Dimensional Problems	13.5	708	708	708	chapter13.tex	1378		Example 13.4.8,Box 13.4.13	68.0
+710	704	Computer Implementation of Two-Dimensional Problems	13.5	709	709	709	chapter13.tex	1428		Fig. 13.5.7（內文 13.4.7）,Fig. 13.5.8（內文 13.4.8）	68.0
+711	705	Computer Implementation of Two-Dimensional Problems	13 Problems	710	710	711	chapter13.tex	1434		Problem 13.1,Problem 13.2,Problem 13.3,Problem 13.4,Problem 13.5,Problem 13.6,Problem 13.7,Problem 13.8,Problem 13.9,Problem 13.10,Problem 13.11,Problem 13.12	68.0
+712	706	Computer Implementation of Two-Dimensional Problems	13 Problems	711	711	712	chapter13.tex	1465		Problem 13.13,Problem 13.14,Problem 13.15,Problem 13.16,Problem 13.17,Problem 13.18,Fig. P13.18,Problem 13.19,Problem 13.20,Problem 13.21,Problem 13.22,Problem 13.23,Problem 13.24,Problem 13.25,Problem 13.26	94.6
+713	707	Computer Implementation of Two-Dimensional Problems	13 Problems	712	712	713	chapter13.tex	1498		Problem 13.27,Problem 13.28,Problem 13.29,Problem 13.30,Problem 13.31,Problem 13.32,Problem 13.33,Problem 13.34,Problem 13.35,Problem 13.36,Problem 13.37,Problem 13.38,Problem 13.39,Problem 13.40,Problem 13.41,Problem 13.42,Problem 13.43,Problem 13.44,Problem 13.45	128.8
+714	708	Computer Implementation of Two-Dimensional Problems	13 Problems	713	713	714	chapter13.tex	1539		Fig. P13.45,Problem 13.46,Problem 13.47,Problem 13.48,Problem 13.49,Problem 13.50–13.59,Problem 13.60,Problem 13.61,Problem 13.62,Problem 13.63–13.66,Problem 13.67,Problem 13.68,Problem 13.69,Problem 13.70–13.72	227.1
+715	709	Computer Implementation of Two-Dimensional Problems	13 References	714	714	715	chapter13.tex	1570		Problem 13.73–13.75,Problem 13.76,Problem 13.77,Problem 13.78,Problem 13.79,Problem 13.80	229.5
+716	710	Computer Implementation of Two-Dimensional Problems	13 References	715	715	715	chapter13.tex	1631			307.8
+717	711	Prelude to Advanced Topics	14.2.1	716	716	716	chapter14.tex	1			196.3
+718	712	Prelude to Advanced Topics	14.2.2	716	716	717	chapter14.tex	13	14.2.1,14.2.2,14.2.3		653.9
+719	713	Prelude to Advanced Topics	14.2.2	717	717	718	chapter14.tex	42	14.2.4,14.2.5a,14.2.5b,14.2.6a,14.2.6b,14.2.7		650.3
+720	714	Prelude to Advanced Topics	14.2.2	718	718	719	chapter14.tex	72	14.2.8,14.2.9,14.2.10a,14.2.10b,14.2.11,14.2.12,14.2.13,14.2.14,14.2.15	Example 14.2.1	541.9
+721	715	Prelude to Advanced Topics	14.2.2	719	719	720	chapter14.tex	98	14.2.16,14.2.17,14.2.18a,14.2.18b,14.2.19	Table 14.2.1	465.2
+722	716	Prelude to Advanced Topics	14.2.2	720	720	721	chapter14.tex	132	14.2.20,14.2.21,14.2.22		467.0
+723	717	Prelude to Advanced Topics	14.2.2	721	721	722	chapter14.tex	148	14.2.23a,14.2.23b,14.2.24,14.2.25,14.2.26,14.2.27a,14.2.27b	Example 14.2.2	463.3
+724	718	Prelude to Advanced Topics	14.2.2	722	722	723	chapter14.tex	172	14.2.28,14.2.29,14.2.30	Table 14.2.2	387.2
+725	719	Prelude to Advanced Topics	14.2.2	723	723	724	chapter14.tex	213	14.2.31,14.2.32,14.2.33,14.2.34,14.2.35a,14.2.35b,14.2.36a,14.2.36b		488.4
+726	720	Prelude to Advanced Topics	14.2.2	724	724	725	chapter14.tex	235	14.2.37a,14.2.37b,14.2.38	Example 14.2.3,Fig. 14.2.1	439.6
+727	721	Prelude to Advanced Topics	14.2.2	724	724	726	chapter14.tex	246		Table 14.2.3	713.2
+728	722	Prelude to Advanced Topics	14.2.3	726	726	727	chapter14.tex	284	14.2.39,14.2.40		483.6
+729	723	Prelude to Advanced Topics	14.2.3	727	727	728	chapter14.tex	296	14.2.41a,14.2.41b,14.2.42,14.2.43,14.2.44,14.2.45	Fig. 14.2.2	443.1
+730	724	Prelude to Advanced Topics	14.2.3	728	728	729	chapter14.tex	313	14.2.46a,14.2.46b,14.2.47a,14.2.47b,14.2.48a,14.2.48b,14.2.49,14.2.50a		432.5
+731	725	Prelude to Advanced Topics	14.3	729	729	730	chapter14.tex	335	14.2.50b,14.2.51a,14.2.51b,14.2.52a,14.2.52b		378.2
+732	726	Prelude to Advanced Topics	14.3.1	730	730	731	chapter14.tex	356	14.3.1,14.3.2,14.3.3,14.3.4,14.3.5a	Fig. 14.3.1	208.0
+733	727	Prelude to Advanced Topics	14.3.2	730	730	732	chapter14.tex	375	14.3.5b,14.3.6,14.3.7,14.3.8,14.3.9,14.3.10		707.0
+734	728	Prelude to Advanced Topics	14.3.3	732	732	732	chapter14.tex	392	14.3.11,14.3.12,14.3.13,14.3.14,14.3.15		128.2
+735	729	Prelude to Advanced Topics	14.3.3	732	732	733	chapter14.tex	408	14.3.16a,14.3.16b,14.3.17a,14.3.17b,14.3.17c,14.3.18		693.8
+736	730	Prelude to Advanced Topics	14.3.3	733	733	734	chapter14.tex	422	14.3.19,14.3.20,14.3.21,14.3.22,14.3.23,14.3.24,14.3.25		603.4
+737	731	Prelude to Advanced Topics	14.3.4	734	734	735	chapter14.tex	442	14.3.26,14.3.27,14.3.28,14.3.29		526.7
+738	732	Prelude to Advanced Topics	14.3.4	735	735	736	chapter14.tex	456	14.3.30	Fig. 14.3.2	452.4
+739	733	Prelude to Advanced Topics	14.3.4	737	736	737	chapter14.tex	460	14.3.31,14.3.32		756.6
+740	734	Prelude to Advanced Topics	14.3.4	737	737	738	chapter14.tex	467	14.3.33,14.3.34,14.3.35		638.5
+741	735	Prelude to Advanced Topics	14.3.5	738	738	739	chapter14.tex	475		Example 14.3.1,Fig. 14.3.3	620.4
+742	736	Prelude to Advanced Topics	14.4.2	739	739	740	chapter14.tex	485	14.4.1,14.4.2		588.8
+743	737	Prelude to Advanced Topics	14.4.2	740	740	741	chapter14.tex	505	14.4.3a,14.4.3b,14.4.4a,14.4.4b,14.4.5,14.4.6a		562.5
+744	738	Prelude to Advanced Topics	14.4.3	741	741	742	chapter14.tex	523	14.4.6b,14.4.7,14.4.8	Fig. 14.4.1	508.0
+745	739	Prelude to Advanced Topics	14.4.4	742	742	743	chapter14.tex	548	14.4.9,14.4.10a,14.4.10b,14.4.11,14.4.12,14.4.13		542.8
+746	740	Prelude to Advanced Topics	14.4.5	743	743	744	chapter14.tex	569	14.4.14,14.4.15,14.4.16a,14.4.16b,14.4.17,14.4.18a,14.4.18b		445.4
+747	741	Prelude to Advanced Topics	14.4.5	744	744	745	chapter14.tex	593	14.4.19,14.4.20,14.4.21	Example 14.4.1,Table 14.4.1	417.1
+748	742	Prelude to Advanced Topics	14.4.5	745	745	746	chapter14.tex	626		Fig. 14.4.2,Example 14.4.2,Table 14.4.2	400.8
+749	743	Prelude to Advanced Topics	14.5.1	746	746	747	chapter14.tex	652	14.4.22,14.5.1	Fig. 14.4.3	472.7
+750	744	Prelude to Advanced Topics	14.5.2	748	747	748	chapter14.tex	676	14.5.2,14.5.3,14.5.4,14.5.5		742.1
+751	745	Prelude to Advanced Topics	14.5.3	748	748	749	chapter14.tex	696	14.5.6,14.5.7,14.5.8,14.5.9,14.5.10,14.5.11	Fig. 14.5.1	737.8
+752	746	Prelude to Advanced Topics	14.5.3	750	750	750	chapter14.tex	715	14.5.12,14.5.13,14.5.14,14.5.15		80.0
+753	747	Prelude to Advanced Topics	14.5.3	751	750	751	chapter14.tex	732	14.5.16,14.5.17,14.5.18,14.5.19,14.5.20,14.5.21,14.5.22,14.5.23	Example 14.5.1	756.6
+754	748	Prelude to Advanced Topics	14.5.3	752	751	752	chapter14.tex	758	14.5.24,14.5.25,14.5.26,14.5.27	Table 14.5.1	744.2
+755	749	Prelude to Advanced Topics	14.5.3	753	753	753	chapter14.tex	790	14.5.28,14.5.29,14.5.30,14.5.31	Fig. 14.5.2	68.0
+756	750	Prelude to Advanced Topics	14.6	753	753	754	chapter14.tex	805	14.5.32,14.5.33,14.5.34,14.5.35		666.2
+757	751	Prelude to Advanced Topics	14 Problems	754	754	755	chapter14.tex	824	1,2,3,4	Problem 14.1,Problem 14.2,Problem 14.3,Problem 14.4,Problem 14.5,Problem 14.6	637.1
+758	752	Prelude to Advanced Topics	14 Problems	755	755	756	chapter14.tex	855	a,b	Problem 14.7,Problem 14.8,Problem 14.9,Problem 14.10	703.7
+759	753	Prelude to Advanced Topics	14 References	756	756	757	chapter14.tex	882		Problem 14.11,Problem 14.12,Problem 14.13,Problem 14.14,Problem 14.15,Problem 14.16,Problem 14.17,Problem 14.18,Problem 14.19,Problem 14.20	697.2
+760	754	Prelude to Advanced Topics	14 References	757	757	759	chapter14.tex	911			738.6
+761	755	Prelude to Advanced Topics	14 References	759	759	759	chapter14.tex	966			167.4

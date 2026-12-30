@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small]
+\path[support,even odd rule] (0,0) circle (3.89) (0,0) circle (3.54);
+\draw[profile] (0,0) circle (3.54);
+\draw[guide] (-3.54,0)--(0,0)--(0,-3.54);
+\draw[profile,fill=Light] (0,0)--(3.54,0)--(30:3.54)--(45:3.54)--cycle;
+\draw[mesh] (1.77,0)--(1.77,1.77)--(30:3.54)--(1.77,0);
+\draw[axis] (0,0)--(4.6,0) node[right]{$x$};
+\draw[axis] (0,0)--(0,4.45) node[left]{$y$};
+\draw[axis] (0,0)--(195:3.54) node[midway,below,yshift=-2mm]{$a=10$ cm};
+\foreach \p/\q/\i in {(0,0)/below right/1,(1.77,0)/below/2,(3.54,0)/below left/3,(1.77,1.77)/left/4,(30:3.54)/right/5,(45:3.54)/left/6}
+\node[dot,label={[fill=white,inner sep=1pt]\q:\i}] at \p{};
+\foreach \x/\y/\i in {1.23/.55/1,2.88/.58/2,2.18/1.27/3,2.45/2.025/4}
+\node[member,inner sep=.8pt] at (\x,\y){\i};
+\draw[Guide] (-29:3.72)--(4.34,-2.8) node[right]{$u=0$ on the boundary};
+\node[align=left,anchor=north west] at (3.61,4.08){By symmetry, any sector can be\\used as the computational domain};
+\end{tikzpicture}

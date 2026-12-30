@@ -362,6 +362,7 @@ This array is used in the assembly procedure as well as to transfer information 
 \[\{x_i^{(n)}\} = \{X_I\}, \quad I = \text{NOD}(n, i) \rightarrow \text{ELX}(i) = \text{GLX}(\text{NOD}(n, i))\]
 The arrays ELX and GLX are used in \textbf{FEM1D} to denote $\{x^{(n)}\}$ and $\{X\}$, respectively.
 % Source PDF 371
+\Needspace{6\baselineskip}
 \origpage{360}%
 \subsection{Calculation of Element Matrices (Processor)}
 
@@ -587,33 +588,33 @@ for the Hermite cubic elements. The nodal values $u_j^e$ of the element $\Omega_
 \origpage{368}%
 \begin{table}[H]\centering
 \tabcap{7.3.1}{Meaning of the program variables for various field problems. Subscripts 0, 1, and 2 on the variables denote the constant, linear, and quadratic coefficients of the variables, respectively, (e.g., $f_0$, $f_1$, $f_2$ denotes the coefficients in $f(x) = f_0 + f_1 \cdot x + f_2 \cdot x^2$).}
-\fontsize{8.5}{10.2}\selectfont
-\setlength{\tabcolsep}{2.15pt}
+\fontsize{9}{10.2}\selectfont
+\setlength{\tabcolsep}{1.5pt}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X*{14}{c}@{}}
 \toprule
-Field problem & MODEL & NTYPE & ITEM\textsuperscript{$\dagger$} & AX0 & AX1 & BX0 & BX1 & CX0 & CX1 & FX0 & FX1 & FX2 & CT0\textsuperscript{$\ddagger$} & CT1\textsuperscript{$\ddagger$} \\
+Field problem & MODEL & NTYPE & ITEM$^\dagger$ & AX0 & AX1 & BX0 & BX1 & CX0 & CX1 & FX0 & FX1 & FX2 & CT0$^\ddagger$ & CT1$^\ddagger$ \\
 \midrule
-1. Plane wall & 1 & 0 & 1 & $k_0$ & $k_1$ & 0.0 & 0.0 & 0.0 & 0.0 & $f_0$ & $f_1$ & $f_2$ & $\rho_0$ & $\rho_1$\\[4pt]
-2. Heat Exchanger fin & 1 & 0 & 1 & $(kA)_0$ & $(kA)_1$ & 0.0 & 0.0 & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $f_2$ & $\rho_0$ & $\rho_1$\\[4pt]
-3. Radially symmetric heat transfer & 1 & 0 & 1 & 0.0 & $k_1$ & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & $f_1$ & $f_2$ & 0.0 & $\rho_1$\\[4pt]
-4. Viscous flow through channels & 1 & 0 & 1 & $\mu_0$ & $\mu_1$ & 0.0 & 0.0 & 0.0 & 0.0 & $f_0$ & $f_1$ & $f_2$ & $\rho_0$ & $\rho_1$\\[4pt]
-5. Viscous flow through pipes & 1 & 0 & 1 & 0.0 & $\mu_1$ & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & $f_1$ & $f_2$ & 0.0 & $\rho_1$\\[4pt]
-6. Unidirectional seepage & 1 & 0 & 1 & $\mu_0$ & $\mu_1$ & 0.0 & 0.0 & 0.0 & 0.0 & $f_0$ & $f_1$ & $f_2$ & $\rho_0$ & $\rho_1$\\[4pt]
-7. Radially symmetric seepage (ground water flow) & 1 & 0 & 1 & 0.0 & $\mu_1$ & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & $f_1$ & $f_2$ & 0.0 & $\rho_1$\\[4pt]
-8. Axial deformation of a bar & 1 & 0 & 2 & $(AE)_0$ & $(AE)_1$ & 0.0 & 0.0 & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $f_2$ & $(\rho A)_0$ & $(\rho A)_1$\\[4pt]
-9. Radially symmetric deformation of a disk (plane stress) & 1 & 1 & 2 & $E_1$ & $E_2$ & $\nu_{12}$ & $H$ & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $f_2$ & $(\rho A)_0$ & $(\rho A)_1$\\[4pt]
-10. Radially symmetric deformation of a cylinder (plane strain) & 1 & 2 & 2 & $E_1$ & $E_2$ & $\nu_{12}$ & $H$ & $c_0$ & $c_2$ & $f_0$ & $f_1$ & $f_2$ & $(\rho A)_0$ & $(\rho A)_1$\\[4pt]
-11. Euler--Bernoulli beam theory & 3 & 0 & 2 & 0.0 & 0.0 & $(EI)_0$ & $(EI)_1$ & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $f_2$ & $\rho A$ & $\rho_I$\\[4pt]
+1. Plane wall & 1 & 0 & 1 & $k_0$ & $k_1$ & 0.0 & 0.0 & 0.0 & 0.0 & $f_0$ & $f_1$ & $f_2$ & $\rho_0$ & $\rho_1$\\[2pt]
+2. Heat Exchanger fin & 1 & 0 & 1 & $(kA)_0$ & $(kA)_1$ & 0.0 & 0.0 & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $f_2$ & $\rho_0$ & $\rho_1$\\[2pt]
+3. Radially symmetric heat transfer & 1 & 0 & 1 & 0.0 & $k_1$ & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & $f_1$ & $f_2$ & 0.0 & $\rho_1$\\[2pt]
+4. Viscous flow through channels & 1 & 0 & 1 & $\mu_0$ & $\mu_1$ & 0.0 & 0.0 & 0.0 & 0.0 & $f_0$ & $f_1$ & $f_2$ & $\rho_0$ & $\rho_1$\\[2pt]
+5. Viscous flow through pipes & 1 & 0 & 1 & 0.0 & $\mu_1$ & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & $f_1$ & $f_2$ & 0.0 & $\rho_1$\\[2pt]
+6. Unidirectional seepage & 1 & 0 & 1 & $\mu_0$ & $\mu_1$ & 0.0 & 0.0 & 0.0 & 0.0 & $f_0$ & $f_1$ & $f_2$ & $\rho_0$ & $\rho_1$\\[2pt]
+7. Radially symmetric seepage (ground water flow) & 1 & 0 & 1 & 0.0 & $\mu_1$ & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & $f_1$ & $f_2$ & 0.0 & $\rho_1$\\[2pt]
+8. Axial deformation of a bar & 1 & 0 & 2 & $(AE)_0$ & $(AE)_1$ & 0.0 & 0.0 & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $f_2$ & $(\rho A)_0$ & $(\rho A)_1$\\[2pt]
+9. Radially symmetric deformation of a disk (plane stress) & 1 & 1 & 2 & $E_1$ & $E_2$ & $\nu_{12}$ & $H$ & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $f_2$ & $(\rho A)_0$ & $(\rho A)_1$\\[2pt]
+10. Radially symmetric deformation of a cylinder (plane strain) & 1 & 2 & 2 & $E_1$ & $E_2$ & $\nu_{12}$ & $H$ & $c_0$ & $c_2$ & $f_0$ & $f_1$ & $f_2$ & $(\rho A)_0$ & $(\rho A)_1$\\[2pt]
+11. Euler--Bernoulli beam theory & 3 & 0 & 2 & 0.0 & 0.0 & $(EI)_0$ & $(EI)_1$ & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $f_2$ & $\rho A$ & $\rho_I$\\[2pt]
 % Source PDF 380
-\leavevmode\origpage{369}12. Euler--Bernoulli theory for circular plates & 3 & 1 & 2 & $E_1$ & $E_2$ & $\nu_{12}$ & $H$ & $c_0$ & $c_2$ & $f_0$ & $f_1$ & $f_2$ & $\rho_A$ & $\rho_I$\\[4pt]
-13. Timoshenko beam theory (RIE)* & 2 & 0 & 2 & $(SK)_0$ & $(SK)_1$ & $(EI)_0$ & $(EI)_1$ & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $f_2$ & $\rho_A$ & $\rho_I$\\[4pt]
-14. Timoshenko beam theory (CIE)* & 2 & 2 & 2 & $(SK)_0$ & $(SK)_1$ & $(EI)_0$ & $(EI)_1$ & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $f_2$ & $\rho_A$ & $\rho_I$\\[4pt]
-15. Timoshenko theory of circular plates (RIE) & 2 & 1 & 2 & $E_1$ & $E_2$ & $\nu_{12}$ & $H$ & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $KG_{13}$ & $\rho_A$ & $\rho_I$\\[4pt]
-16. Timoshenko theory of circular plates (CIE) & 2 & 3 & 2 & $E_1$ & $E_2$ & $\nu_{12}$ & $H$ & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $KG_{13}$ & $\rho_A$ & $\rho_I$\\[4pt]
+\leavevmode\origpage{369}12. Euler--Bernoulli theory for circular plates & 3 & 1 & 2 & $E_1$ & $E_2$ & $\nu_{12}$ & $H$ & $c_0$ & $c_2$ & $f_0$ & $f_1$ & $f_2$ & $\rho_A$ & $\rho_I$\\[2pt]
+13. Timoshenko beam theory (RIE)* & 2 & 0 & 2 & $(SK)_0$ & $(SK)_1$ & $(EI)_0$ & $(EI)_1$ & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $f_2$ & $\rho_A$ & $\rho_I$\\[2pt]
+14. Timoshenko beam theory (CIE)* & 2 & 2 & 2 & $(SK)_0$ & $(SK)_1$ & $(EI)_0$ & $(EI)_1$ & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $f_2$ & $\rho_A$ & $\rho_I$\\[2pt]
+15. Timoshenko theory of circular plates (RIE) & 2 & 1 & 2 & $E_1$ & $E_2$ & $\nu_{12}$ & $H$ & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $KG_{13}$ & $\rho_A$ & $\rho_I$\\[2pt]
+16. Timoshenko theory of circular plates (CIE) & 2 & 3 & 2 & $E_1$ & $E_2$ & $\nu_{12}$ & $H$ & $c_0$ & $c_1$ & $f_0$ & $f_1$ & $KG_{13}$ & $\rho_A$ & $\rho_I$\\[2pt]
 \midrule
-17. Plane truss & 4 & 0 & 0 & \multicolumn{11}{l}{}\\[4pt]
-18. The Euler--Bernoulli frame element & 4 & 1 & 0 & \multicolumn{11}{l}{}\\[4pt]
-19. The Timoshenko frame element & 4 & 2 & 0 & \multicolumn{11}{l}{}\\[4pt]
+17. Plane truss & 4 & 0 & 0 & \multicolumn{11}{l}{}\\[2pt]
+18. The Euler--Bernoulli frame element & 4 & 1 & 0 & \multicolumn{11}{l}{}\\[2pt]
+19. The Timoshenko frame element & 4 & 2 & 0 & \multicolumn{11}{l}{}\\[2pt]
 \bottomrule
 \end{tabularx}
 \par\smallskip\begin{minipage}{\linewidth}\footnotesize

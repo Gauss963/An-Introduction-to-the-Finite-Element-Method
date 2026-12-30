@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile] (0,0)--(0,3.4641)--(6,0);
+\draw[profile,fill=Light] (0,0)--(0,-3.4641)--(6,0)--cycle;
+\draw[axis] (0,0)--(7.34,0) node[right]{$x$};
+\draw[axis] (2,0)--(2,-4.33) node[right]{$y$};
+\draw[mesh] (0,0)--(2,-1.1547)--(3.6,-1.38564)--(3.6,0)--(2,-1.1547)--(0,-2.3094)--(2,-2.3094)
+ (3.6,0)--(4.8,-.69282)--(4.8,0);
+\foreach \x/\y/\p/\i in {0/-3.4641/below left/1,0/-2.3094/left/2,2/-2.3094/below right/3,3.6/-1.38564/below right/4,2/-1.1547/left/5,0/0/above left/6,2/0/above left/7,3.6/0/above left/8,4.8/0/above left/9,4.8/-.69282/below right/10,6/0/above right/11}
+\node[dot,label={[font=\scriptsize,inner sep=1.25pt,fill=white,fill opacity=.9,text opacity=1]\p:\i}] at (\x,\y){};
+\foreach \x/\y/\k in {.46/-2.73/1,1.49/-1.99/2,.6/-1.16/3,1.53/-.38/4,2.43/-1.63/5,2.42/-.36/6,3.11/-.9/7,3.98/-.7/8}
+\node[member,inner sep=.85pt] at (\x,\y){\k};
+\draw[Guide] (5.12,-.21)--(6.85,-1.44) node[member,right]{9}
+ (0,-3.59)--(0,-4.06) (-.14,0)--(-.86,0) (-.14,-3.4641)--(-.86,-3.4641)
+ (6,-.14)--(6,-3.72) (2,.16)--(2,.78) (3.6,.16)--(3.6,1.04) (4.8,.16)--(4.8,1.04);
+\draw[measure] (-.69,0)--(-.69,-3.4641) node[midway,left]{$\dfrac1{\sqrt3}a$};
+\draw[measure] (0,-3.89)--(2,-3.89) node[midway,below]{$\dfrac13a$};
+\draw[measure] (2,-3.09)--(6,-3.09) node[midway,below]{$\dfrac23a$};
+\draw[measure] (2,.54)--(3.6,.54);
+\draw[measure] (3.6,.83)--(4.8,.83);
+\draw[Guide] (2.8,.54)--(3.56,1.98) node[above]{$0.2667a$} (4.2,.83)--(5.23,1.56) node[right]{$0.2a$};
+\node[align=left,anchor=west] at (7.96,.81){$y_5=0.5y_3,\ y_2=y_3$\\[3pt]$x_8=0.2667a$\\[3pt]$x_9=x_8+0.2a$\\[3pt]$x_{10}=x_8+0.4a$};
+\node[align=left,anchor=west] at (6.57,-2.85){Use the smallest node as the first node\\of the element to write the connectivity};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light] (0,0) circle (3.2);
+\draw[ForceRed,fill=ForceRed!11] (0,0) circle (1.6);
+\node[FieldTeal,left] at (-3.36,0) {Coolant};
+\draw[BodyBlue] (2.13,2.08)--(3.63,2.5) node[right,align=left] {Aluminum\\cladding};
+\draw[ForceRed] (1.03,.54)--(3.63,1.12) node[right,align=left] {Fissionable\\material};
+\draw[Guide,thin] (-.19,0)--(4.21,0) (0,.22)--(0,-4.93) (1.6,0)--(1.6,-4.93) (3.2,0)--(3.2,-4.93);
+\draw[measure] (0,-2.1)--(1.6,-2.1) node[midway,below] {$R_F$};
+\draw[measure] (0,-1.83)--(3.2,-1.83) node[pos=.67,above] {$R_C$};
+\draw[FieldTeal,thick] (0,-3.54) .. controls (.65,-3.54) and (1.07,-3.88)..(1.6,-4.19) .. controls (2.15,-4.6) and (2.66,-4.82)..(3.2,-4.82);
+\foreach \p in {(0,-3.54),(1.6,-4.19),(3.2,-4.82)}\node[dot,fill=FieldTeal] at \p {};
+\end{tikzpicture}

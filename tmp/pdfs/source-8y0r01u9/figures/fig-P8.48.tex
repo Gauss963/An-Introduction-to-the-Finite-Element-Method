@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small]
+\path[support] (-.32,4.8)--(-.32,-.32)--(6.32,-.32)--(6.32,4.8)--(6,4.8)--(6,0)--(0,0)--(0,4.8)--cycle;
+\draw[profile] (0,0) rectangle (6,4.8);
+\draw[profile,fill=Light] (0,0) rectangle (3,4.8);
+\draw[mesh] (0,2.4)--(3,2.4) (1.5,0)--(1.5,4.8);
+\draw[axis] (0,0)--(0,6.21) node[left]{$y$};
+\draw[axis] (0,0)--(7.23,0) node[right]{$x$};
+\foreach \x/\y/\i/\p in {0/0/1/above right,1/0/2/above right,2/0/3/above right,0/1/4/above right,1/1/5/above right,2/1/6/above right,0/2/7/below right,1/2/8/below right,2/2/9/below right}
+\node[dot,inner sep=1pt,label=\p:\i] at (1.5*\x,2.4*\y){};
+\foreach \x/\y/\i in {.75/1.2/1,2.25/1.2/2,.75/3.6/3,2.25/3.6/4}\node[member] at (\x,\y){\i};
+\draw[Guide] (3,4.97)--(3,5.57) (0,-.4)--(0,-.9) (6,-.4)--(6,-.9) (-.41,0)--(-1,0) (-.41,4.8)--(-1,4.8)
+ (4,4.8)--(3.58,5.71) node[right]{$u=(10-x)x$}
+ (-.17,2.48)--(-1.3,3.33) node[left]{$u=0$}
+ (6.12,1.5)--(6.94,2.18) node[right]{$u=0$}
+ (4.92,-.16)--(4.24,-1.11) node[below]{$u=0$};
+\draw[measure] (0,5.29)--(3,5.29) node[midway,above]{5 cm};
+\draw[measure] (-.84,0)--(-.84,4.8) node[pos=.3,left]{8 cm};
+\draw[measure] (0,-.79)--(6,-.79) node[pos=.31,below]{10 cm};
+\end{tikzpicture}

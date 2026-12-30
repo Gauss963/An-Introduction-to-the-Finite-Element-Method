@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small]
+\path[support] (-4,2) rectangle (4,2.35) (-4,-2) rectangle (4,-2.35);
+\fill[Light] (-4,0)rectangle(0,2);
+\draw[profile] (-4,-2)rectangle(4,2) (-4,0)--(0,0)--(0,2);
+\draw[guide] (0,-2)--(0,0)--(4,0);
+\fill[white](0,0)circle(1);\draw[FieldTeal,thick,pattern=dots,pattern color=FieldTeal] (0,0)circle(1);
+\node[above] at (0,2.35){Insulated};
+\node[below] at (0,-2.35){Insulated};
+\draw[measure](-4,-3.04)--node[below]{8 cm}(4,-3.04);
+\draw[measure](4.33,-2)--node[right]{4 cm}(4.33,2);
+\draw[Guide](-4,-2.45)--(-4,-3.21) (4,-2.45)--(4,-3.21) (4,2)--(4.55,2) (4,-2)--(4.55,-2);
+\draw[ForceRed] (-4,-2)--(-4,2);
+\draw[Guide](-4,1)--(-4.44,.42) node[left,ForceRed]{$T=300^\circ$C};
+\draw[Guide](42:1)--(1.15,1.32) node[right,align=left,Ink,font=\scriptsize]{Rigid cylinder\\of 2 cm diameter\\at $20^\circ$C};
+\draw[Guide](-2.39,.83)--(-2.98,-.7)node[below,Ink]{Domain modeled};
+\foreach \x/\y/\v/\d in {-4/0/A/{below right},-1/0/B/{below left},0/1/C/{above right},0/2/D/{below right},-4/2/E/left}
+\node[\d,font=\scriptsize]at(\x,\y){\v};
+\node[align=left,anchor=west,font=\scriptsize] at (4.55,-1.18){$k_x=k_y=10\ \mathrm{W/(m\cdot{}^\circ C)}$\\[4pt]$\beta=40\ \mathrm{W/(m^2\cdot{}^\circ C)}$};
+\end{tikzpicture}

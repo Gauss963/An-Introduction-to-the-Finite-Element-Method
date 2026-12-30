@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small]
+\foreach \x/\y/\p/\a/\b/\c/\d/\sx/\sy in {
+0/0/a/1.57/2.49/1.86/2.6/{.32,.84,1.57,2.49,3.72}/{.25,.67,1.16,1.86,2.6},
+7.97/0/b/1.26/3.22/1.26/2.56/{.315,.63,.945,1.26,3.22}/{.315,.63,.945,1.26,2.56},
+0/-5.44/c/1.39/2.23/1.68/2.4/{.56,1.39,2.23,3.15}/{.42,1,1.68,2.4},
+7.97/-5.44/d/.76/1.2/1.02/1.37/{.36,.76,1.2,1.6}/{.34,.68,1.02,1.37}}{
+ \begin{scope}[shift={(\x,\y)}]
+ \draw[profile,fill=Light] (0,0) rectangle (5.32,3.78);
+ \ifdim\x pt>0pt\fill[ForceRed!20] (\a,\c) rectangle (\b,\d);
+ \else \fill[FieldTeal!24] (\a,\c) rectangle (\b,\d);\fi
+ \foreach \u in \sx \draw[BodyBlue,thin] (\u,0)--(\u,3.78);
+ \foreach \v in \sy \draw[BodyBlue,thin] (0,\v)--(5.32,\v);
+ \ifdim\y pt<0pt
+  \foreach \u in {0,.5,1}\foreach \v in {0,.5,1}
+   \node[joint,inner sep=1.04pt] at ({\a+(\b-\a)*\u},{\c+(\d-\c)*\v}){};
+ \else
+  \foreach \u in {\a,\b}\foreach \v in {\c,\d}\node[joint] at (\u,\v){};
+ \fi
+ \node at (-.68,1.89){(\p)};
+ \end{scope}}
+\end{tikzpicture}

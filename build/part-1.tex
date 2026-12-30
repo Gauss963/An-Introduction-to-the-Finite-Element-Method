@@ -22,6 +22,17 @@
   measure/.style={Guide,thin,{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}},
   dot/.style={circle,fill=Ink,inner sep=1.45pt},mesh/.style={draw=FieldTeal,thin},
   support/.style={pattern=north east lines,pattern color=Guide},every picture/.style={line join=round}}
+\tikzset{truss/.style={BodyBlue,line width=1.8pt},joint/.style={circle,draw=BodyBlue,fill=white,inner sep=1.5pt},
+ member/.style={circle,draw=FieldTeal,text=FieldTeal,inner sep=1.45pt,font=\scriptsize},
+ pics/pinned/.style={code={
+  \draw[Ink,fill=white] (0,0)--(-.18,-.34)--(.18,-.34)--cycle;
+  \path[support] (-.29,-.34) rectangle (.29,-.54);
+  \draw[Ink,thick] (-.29,-.34)--(.29,-.34);}},
+ pics/roller/.style={code={
+  \draw[Ink,fill=white] (0,0)--(-.17,-.3)--(.17,-.3)--cycle;
+  \foreach \xx in {-.11,.11}\draw[Ink,fill=white] (\xx,-.385) circle (.085);
+  \path[support] (-.29,-.47) rectangle (.29,-.67);
+  \draw[Ink,thick] (-.29,-.47)--(.29,-.47);}}}
 \pgfmathsetseed{2006}
 \setlength{\parindent}{1.5em}
 \setlength{\emergencystretch}{2em}
@@ -64,7 +75,7 @@
 \newcommand{\examplehead}[2]{\par\Needspace{5\baselineskip}\bigskip\noindent
   \hypertarget{example.#1}{}\textcolor{ForceRed}{\bfseries Example~#1}\enspace\textbf{#2}\par\nopagebreak\smallskip\noindent\ignorespaces}
 \newcommand{\problem}[1]{\par\medskip\noindent\hypertarget{problem.#1}{}\textbf{#1}\enspace\ignorespaces}
-\newcommand{\backsection}[1]{\section*{#1}\markright{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\backsection}[1]{\Needspace{5\baselineskip}\section*{#1}\phantomsection\markright{#1}\addcontentsline{toc}{section}{#1}}
 \newcommand{\frontchapter}[1]{\chapter*{#1}\markboth{#1}{#1}\addcontentsline{toc}{chapter}{#1}}
 \newcommand{\figcap}[2]{\renewcommand{\thefigure}{#1}\caption{#2}\label{fig:#1}}
 \newcommand{\tabcap}[2]{\renewcommand{\thetable}{#1}\caption{#2}\label{tab:#1}}

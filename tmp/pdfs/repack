@@ -1,0 +1,7 @@
+set -e
+P=/opt/homebrew/Caskroom/miniconda/base/envs/General/bin/python
+Q=tmp/pdfs
+dest=$($P "$Q/bundle.py")
+echo "$dest" > $Q/latest
+(cd "$dest";tectonic --keep-logs --keep-intermediates main.tex && $P tools/proofs.py)
+$P $Q/verifyzip.py "$dest"

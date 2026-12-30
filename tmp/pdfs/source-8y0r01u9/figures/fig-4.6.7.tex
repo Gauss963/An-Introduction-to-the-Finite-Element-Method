@@ -1,0 +1,45 @@
+\begin{tikzpicture}[font=\footnotesize,member/.style={circle,draw=FieldTeal,text=FieldTeal,inner sep=2pt},localaxis/.style={FieldTeal,semithick,-Stealth}]
+\foreach \k in {0,1}{
+ \begin{scope}[shift={({7.74*\k},0)}]
+ \draw[BodyBlue,line width=2.6pt] (0,0)--(0,3.52)--(3.52,3.52)--cycle;
+ \draw[load,thick] (-1.94,3.52) node[left] {$P$}--(-.13,3.52);
+ \draw[Guide] (0,0)--(1.41,0);
+ \draw[axis] (1.1,0) arc(0:45:1.1) node[right,midway] {\ifnum\k=0$\theta_3=45^\circ$\else$45^\circ$\fi};
+ \ifnum\k=0
+   \path[support] (-.6,-.35) rectangle (.6,-.6);
+   \draw[Ink] (-.6,-.35)--(.6,-.35) (0,0)--(-.21,-.35)--(.21,-.35)--cycle;
+   \foreach \x/\a in {0/0,3.52/-135}{
+     \begin{scope}[shift={(\x,3.52)},rotate=\a]
+      \draw[Ink] (0,0)--(-.23,.35)--(.23,.35)--cycle (-.56,.35)--(.56,.35) (-.56,.66)--(.56,.66);
+      \path[support] (-.56,.66) rectangle (.56,.87);
+      \foreach \u in {-.31,0,.31} \draw[Ink] (\u,.505) circle(.155);
+     \end{scope}
+   }
+   \draw[Guide] (0,4.42)--(0,5.12) (3.52,3.99)--(3.52,5.12) (-1.13,0)--(-.42,0);
+   \draw[measure] (0,4.91)--(3.52,4.91) node[fill=white,midway] {$L$};
+   \draw[measure] (-.96,0)--(-.96,3.52) node[fill=white,midway] {$L$};
+   \draw[axis] (-2.36,0)--++(0,1.13) node[above] {$y$};
+   \draw[axis] (-2.36,0)--++(.61,0) node[right] {$x$};
+   \node[member] at (.4,1.44) {1};
+   \node[member] at (1.39,3.1) {2};
+   \node[member] at (2.28,1.49) {3};
+   \draw[localaxis] (1.36,1.9)--++(.87,.87) node[right] {$\bar x$};
+   \draw[localaxis] (1.36,1.9)--++(-.59,.59) node[left] {$\bar y$};
+   \draw[localaxis] (3.52,3.52)--++(.92,.92) node[right] {$\hat x,\hat u_3$};
+   \draw[localaxis] (3.52,3.52)--++(-.72,.72) node[left] {$\hat y,\hat v_3$};
+   \draw[Guide] (4.21,2.98)--(3.16,1.93)--++(1.1,0);
+   \draw[axis] (3.96,1.93) arc(0:45:.8) node[midway,right] {$\alpha=45^\circ$};
+ \else
+   \draw[load] (0,0)--(-1.48,0) node[left] {$P/2$};
+   \draw[load] (0,0)--(0,-1.26) node[right] {$P/2$};
+   \draw[load] (3.52,2.22) node[below] {$P/2$}--(3.52,3.39);
+   \draw[load] (4.77,3.52) node[right] {$P/2$}--(3.65,3.52);
+   \draw[load,dashed] (4.5,2.54) node[below right,inner sep=0pt] {$P/\sqrt2$}--(3.61,3.43);
+   \node[align=left,anchor=west] at (-1.78,5.52) {$E=210$ GPa for all members\\[3pt]$L=1$ m, $A_1=A_2=A_0=6\times10^{-4}$ m$^2$\\[3pt]$A_3=\sqrt2 A_0$ m$^2$, $P=10^3$ kN};
+ \fi
+ \foreach \p/\l/\i in {(0,0)/above left/1,(0,3.52)/below left/2,(3.52,3.52)/above/3}
+   \node[draw=Ink,fill=white,circle,inner sep=2.5pt,label=\l:\i] at \p {};
+ \node at (1.68,-1.78) {\ifnum\k=0(a)\else(b)\fi};
+ \end{scope}
+}
+\end{tikzpicture}

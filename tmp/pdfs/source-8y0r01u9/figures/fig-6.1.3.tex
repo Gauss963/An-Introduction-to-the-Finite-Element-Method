@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small]
+\foreach \x/\r in {0/5.63,7.38/7.53}{
+ \begin{scope}[xshift=\x cm]
+ \path[support] (-.37,-1.24) rectangle (0,1.11) (\r,-1.24) rectangle ++(.37,2.35);
+ \draw[thick] (0,-1.24)--(0,1.11) (\r,-1.24)--(\r,1.11);
+ \draw[profile,fill=Light] (0,-.18) rectangle (5.63,.18);
+ \draw[BodyBlue] (1.54,.18) to[bend left] (2,.92) node[right]{$E,A$};
+ \draw[measure] (0,-.61)--(5.63,-.61) node[midway,fill=white]{$L=1$};
+ \draw[axis] (0,-1.02)--(1.83,-1.02) node[right]{$x$};
+ \ifdim\x pt=0pt
+ \node at (2.81,-2){Set 1: $U(0)=0,\ U(L)=0$};
+ \else
+ \draw[Guide] (5.63,-.18)--(5.63,-.84);
+ \draw[FieldTeal,thick] (5.63,0)--(5.94,0) decorate[decoration={zigzag,segment length=2mm,amplitude=1.53mm}]{--(7.12,0)}--(\r,0);
+ \node[FieldTeal] at (6.52,.48){$k$};
+ \node at (3.48,-2){Set 2: $U(0)=0,\ \left[\dfrac{\dd U}{\dd x}+HU\right]_{x=L}=0$};
+ \fi
+ \end{scope}}
+\end{tikzpicture}
