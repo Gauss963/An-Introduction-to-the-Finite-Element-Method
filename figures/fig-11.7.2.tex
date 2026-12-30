@@ -1,0 +1,45 @@
+\begin{tikzpicture}[font=\scriptsize]
+\draw[profile,fill=Light] (0,0) rectangle (7.5,1.5);
+\draw[axis] (0,0)--(0,2.69) node[left]{$y$};
+\draw[axis] (7.5,0)--(8.76,0) node[right]{$x$};
+\draw[Guide] (0,0)--(0,-.66) (7.5,0)--(7.5,-.66);
+\draw[measure] (0,-.39)--node[fill=white]{$a$}(7.5,-.39);
+\path[support] (7.76,-.21) rectangle (8,1.71);
+\draw[Ink] (7.76,-.21)--(7.76,1.71);
+\foreach \i in {0,...,5}\draw[Ink,fill=white] (7.63,.275*\i+.07) circle (.125);
+\foreach \y in {.5,1,1.5}\draw[load,thick] (-.19,\y)--++(0,-.48);
+\node[left] at (-.29,.75){$\tau_0$};
+\node[align=center] at (3.81,2.21){$E=30$ Msi, $\nu=0.25$\\$a=10$ in., $b=2$ in., $\tau_0=150$ psi};
+\draw[profile,pattern=north east lines,pattern color=Guide] (9.43,0) rectangle (10.11,1.5);
+\draw[Guide] (9.43,1.67)--(9.43,2.41) (10.11,1.67)--(10.11,2.41)
+(10.25,0)--(11.03,0) (10.25,1.5)--(11.03,1.5);
+\draw[axis] (8.85,2.04)--(9.43,2.04);
+\draw[axis] (10.88,2.45) node[above]{$h$} to[out=-112,in=0] (10.11,2.04);
+\draw[measure] (10.69,0)--node[right]{$b$}(10.69,1.5);
+\node at (-3.19,.75){(a)};
+\node at (-3.19,-5.32){(b)};
+\foreach \n/\dy in {4/-3.42,8/-6.56,16/-9.33}{
+\begin{scope}[shift={(0,\dy)}]
+\draw[profile,fill=Light] (0,0) rectangle (7.5,1.5);
+\draw[mesh] (0,.75)--(7.5,.75);
+\foreach \i in {1,...,\n}\draw[mesh] ({7.5*\i/\n},0)--++(0,1.5);
+\ifnum\n=4
+\foreach \i in {0,...,3}\foreach \j in {0,1}\draw[guide] (1.875*\i,.75*\j)--++(1.875,.75);
+\foreach \i in {0,...,4}{
+\foreach \j in {0,...,2}\node[dot] at (1.875*\i,.75*\j){};
+\node[below] at (1.875*\i,0){\the\numexpr\i+1\relax};
+\node[above] at (1.875*\i,1.5){\the\numexpr\i+11\relax};
+\node[above left,inner sep=1.5pt] at (1.875*\i,.75){\the\numexpr\i+6\relax};}
+\node at (-1.59,1.94){$4\times2$ mesh};
+\draw (-.69,.73)--(0,1.16);
+\node[left] at (-.59,.71){$\left.\begin{aligned}t_x&=0\\ t_y&=h\tau_0\end{aligned}\right\}$};
+\draw (2.29,1.5)--(2.68,2.17) node[right]{$t_x=t_y=0$}
+(5.38,0)--(4.64,-.81) node[left]{$t_x=t_y=0$};
+\node[right] at (7.62,1.5){$u_x=t_y=0$};
+\node[right] at (7.62,.75){$u_x=u_y=0$};
+\node[right] at (7.62,0){$u_x=t_y=0$};
+\else
+\node[left] at (-.22,.75){$\n\times2$ mesh};
+\fi
+\end{scope}}
+\end{tikzpicture}

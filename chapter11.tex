@@ -365,14 +365,105 @@ Table~11.7.2 contains the finite element solutions (deflections and stresses) fo
 \toprule
 & Mesh &\shortstack{$u_x(120,0)$\\$(\times10^{-4})$}&\shortstack{$u_y(120,0)$\\$(\times10^{-4})$}&$\sigma_{xx}$&$\sigma_{yy}$&$\sigma_{xy}$ \\
 \midrule
-\multirow{6}{*}{Triangles} & $1\times1$ & 11.291 & 1.964 & \shortstack{285.9\\(80, 53.33)$^1$} & \shortstack{67.42\\(40, 106.7)} & \shortstack{10.80\\(80, 53.33)} \\
- & $2\times2$ & 11.372 & 2.175 & \shortstack{294.1\\(40, 26.67)} & \shortstack{69.36\\(20, 53.33)} & \shortstack{23.20\\(40, 26.67)} \\
- & $4\times4$ & 11.284 & 2.126 & \shortstack{306.2\\(20, 13.33)} & \shortstack{69.59\\(10, 26.67)} & \shortstack{35.93\\(20, 13.33)} \\
- & $16\times16$ & 11.179 & 2.014 & \shortstack{372.5\\(5, 3.33)} & \shortstack{75.39\\(2.5, 6.67)} & \shortstack{58.90\\(5, 3.33)} \\
-\midrule\multirow{6}{*}{Rectangles} & $1\times1$ & 10.853 & 2.326 & \shortstack{277.8\\(60, 80)} & \shortstack{25.84\\(60, 80)} & \shortstack{0.0\\(60, 80)} \\
- & $2\times2$ & 11.372 & 2.175 & \shortstack{29418\\(40, 26.67)} & \shortstack{69.36\\(20, 53.33)} & \shortstack{23.20\\(40, 26.67)} \\
- & $4\times4$ & 11.150 & 2.009 & \shortstack{288.1\\(15, 20)} & \shortstack{64.77\\(45, 20)} & \shortstack{27.73\\(15, 20)} \\
- & $16\times16$ & 11.166 & 1.992 & \shortstack{339.5\\(3.75, 5)} & \shortstack{61.2\\(3.75, 75)} & \shortstack{53.14\\(3.75, 5)} \\
+\multirow{4}{*}{Triangles} & $1\times1$ & 11.291 & 1.964 & \shortstack{285.9\\(80, 53.33)$^1$} & \shortstack{67.42\\(40, 106.7)} & \shortstack{10.80\\(80, 53.33)} \\[6pt]
+ & $2\times2$ & 11.372 & 2.175 & \shortstack{294.1\\(40, 26.67)} & \shortstack{69.36\\(20, 53.33)} & \shortstack{23.20\\(40, 26.67)} \\[6pt]
+ & $4\times4$ & 11.284 & 2.126 & \shortstack{306.2\\(20, 13.33)} & \shortstack{69.59\\(10, 26.67)} & \shortstack{35.93\\(20, 13.33)} \\[6pt]
+ & $16\times16$ & 11.179 & 2.014 & \shortstack{372.5\\(5, 3.33)} & \shortstack{75.39\\(2.5, 6.67)} & \shortstack{58.90\\(5, 3.33)} \\[6pt]
+\midrule\multirow{4}{*}{Rectangles} & $1\times1$ & 10.853 & 2.326 & \shortstack{277.8\\(60, 80)} & \shortstack{25.84\\(60, 80)} & \shortstack{0.0\\(60, 80)} \\[6pt]
+ & $2\times2$ & 11.372 & 2.175 & \shortstack{29418\\(40, 26.67)} & \shortstack{69.36\\(20, 53.33)} & \shortstack{23.20\\(40, 26.67)} \\[6pt]
+ & $4\times4$ & 11.150 & 2.009 & \shortstack{288.1\\(15, 20)} & \shortstack{64.77\\(45, 20)} & \shortstack{27.73\\(15, 20)} \\[6pt]
+ & $16\times16$ & 11.166 & 1.992 & \shortstack{339.5\\(3.75, 5)} & \shortstack{61.2\\(3.75, 75)} & \shortstack{53.14\\(3.75, 5)} \\[6pt]
 \bottomrule
 \end{tabular}\par\smallskip\begin{minipage}{.96\linewidth}\footnotesize \textsuperscript{1}Location of the stress.\end{minipage}
 \end{table}
+% Source PDF 632
+\origpage{625}%
+Deflections and stresses obtained with various uniform meshes of triangular elements or rectangular elements are presented in Table~11.7.3. Mesh $m \times n$ means that $m$ elements in the $x$ direction and $n$ elements in the $y$ direction are used.
+
+\examplehead{11.7.2}{}
+Consider the cantilever beam ($E = 30 \times 10^6$ psi, $\nu = 0.25$, $a = 10$ in., $b = 2$ in., $h = 1$ in.) shown in Fig.~11.7.2(a). We wish to determine, using the elasticity equations, the maximum deflection and bending stress in the beam when it is subjected to a uniformly distributed shear stress $\tau_0 = 150$ psi. The boundary conditions of the problem are
+\[\begin{gathered} u_x(a, y) = 0, \quad u_y(a, b/2) = 0, \quad t_y(a, y) = 0 \text{ except at } y = b/2 \\ t_x = t_y = 0 \text{ at } y = 0, b \text{ for any } x, \quad t_x = 0, \quad t_y = -h\tau_0 \text{ at } x = 0 \text{ for any } y \end{gathered}\tag{11.7.6}\]
+We shall solve the problem using the plane stress assumption. The elastic coefficients $c_{ij}$ for the plane stress case are defined (assuming that steel is isotropic) as
+\[c_{11} = c_{12} = \frac{E}{1 - \nu^2}, \quad c_{12} = \frac{E\nu}{1 - \nu^2}, \quad c_{66} = \frac{E}{2(1 + \nu)}\;(=G)\tag{11.7.7}\]
+Three different, increasingly refined finite element meshes are shown in Fig.~11.7.2(b). The meshes shown are those consisting of linear rectangular elements. Equivalent triangular
+% Source PDF 633
+\origpage{626}%
+element meshes are obtained by joining node 1 to node 3 of each rectangular element, as indicated by the dotted lines. Equivalent meshes of nine-node quadratic Lagrange elements are obtained by considering a $2 \times 2$ mesh of linear Lagrange elements equivalent to a quadratic element.
+
+\bookfig{11.7.2}{Finite element meshes for an end-loaded cantilever beam.}
+
+\begin{table}[htbp]
+\centering\tabcap{11.7.4}{Comparison of the finite element solution with the elasticity solution for a cantilever beam subjected to a uniform shear load at the free end (Example~11.7.2).}
+\renewcommand{\arraystretch}{1.18}\footnotesize\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{ccccccc}
+\toprule
+\multirow{2}{*}{\shortstack{Number\\of nodes}}&\multicolumn{3}{c}{Tip deflection, $-u_y\times 10^{-2}$}&\multicolumn{3}{c}{Normal stress, $\sigma_{xx}$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+&LT$^*$&LR&QR&LT&LR&QR \\
+\midrule
+15&0.1611&0.3134&0.5031&1209&1196&2196\\&&&&(15)$^1$&(8.75, 1.5)$^2$&(8.943, 1.577) \\
+27&0.2662&0.4388&0.5129&2270&1793&2439\\&&&&(31)&(9.375, 1.5)&(9.471, 1.577) \\
+51&0.3166&0.4878&0.5137&2829&2056&226\\&&&&(63)&(9.6875, 1.5)&(9.736, 1.577) \\
+Elasticity\textsuperscript{\S}&&0.5188&&2876&2180&2528\\&&(0.0, 1.0)&&(9.583, 1.667)&(9.6875, 1.5)&(9.736, 1.577) \\
+\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{.96\linewidth}\footnotesize $^*$LT = linear triangular elements, LR = linear rectangular elements, and QR = quadratic rectangular elements.\\
+$^1$Element number.\qquad $^2$Quadrature points.\qquad\textsuperscript{\S}From Reddy (1984), p.~53.
+\[u_y(0,1)=-(PL^3/3EI)[1+3(1+\nu)/L^2],\quad \sigma_{xx}=Px(1-y)/I,\quad I=\frac23\]\end{minipage}
+\end{table}
+
+For the finite element model, the boundary conditions on the primary and secondary variables, e.g., for the 15-node mesh, are given by
+\[\begin{gathered}
+U_9=U_{19}=U_{20}=U_{29}=0.0\\
+F_1^y=-\frac{(\tau_0 h)b}{4}=-75.0,\qquad F_6^y=-150.0,\qquad F_{11}^y=-75.0
+\end{gathered}\tag{11.7.8}\]
+and all other forces are zero on the boundary.
+
+Table~11.7.4 contains a comparison of the finite element solutions with the elasticity solutions for the tip deflection (i.e., deflection at the center node of the left end) and bending stress $\sigma_{xx}$, obtained using two-dimensional elasticity theory [see Reddy (1984)]. The linear triangular element mesh has the slowest convergence compared to the linear and quadratic rectangular elements.
+
+The last example of this chapter deals with free vibration and transient analysis of the cantilever beam of Example~11.7.2.
+
+\examplehead{11.7.3}{}
+Consider the cantilever beam shown in Fig.~11.7.2(a). We wish to determine the natural frequencies and transient response using the plane elements. We use the finite element meshes of linear triangular and rectangular elements shown in Fig.~11.7.2(b) and their nodal equivalent meshes of quadratic elements to analyze the problem (mass density of steel is taken
+% Source PDF 634
+\origpage{627}%
+to be $\rho = 8.8255 \times 10^{-3}$ slugs/in.\textsuperscript{3}). Table~11.7.5 contains a comparison of first ten natural frequencies obtained with various meshes. The convergence of the natural frequencies with mesh refinement is clear.
+
+\begin{table}[htbp]
+\centering\tabcap{11.7.5}{Comparison of first ten frequencies of the cantilever beam of Example~11.7.3 as computed using various meshes of linear and quadratic triangular and rectangular elements.}
+\renewcommand{\arraystretch}{1.18}\footnotesize\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{crrrrrrrr}
+\toprule
+&\multicolumn{4}{c}{Triangular elements}&\multicolumn{4}{c}{Rectangular elements}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+&\multicolumn{2}{c}{Linear element}&\multicolumn{2}{c}{Quadratic element}&\multicolumn{2}{c}{Linear element}&\multicolumn{2}{c}{Quadratic element}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+$\omega$ & $4 \times 2$ & $8 \times 2$ & $2 \times 1$ & $4 \times 1$ & $4 \times 2$ & $8 \times 2$ & $2 \times 1$ & $4 \times 1$ \\
+\midrule
+1 & 2,019.4 & 1,583.0 & 1,186.4 & 1,156.7 & 1,465.5 & 1,242.3 & 1,169.9 & 1,151.8 \\
+2 & 9,207.4 & 8,264.0 & 7,896.6 & 6,496.5 & 8,457.9 & 6,845.8 & 7,197.7 & 6,341.4 \\
+3 & 10,449.6 & 9,177.7 & 9,158.2 & 9,156.0 & 9,218.4 & 9,171.7 & 9,158.2 & 9,156.0 \\
+4 & 25,339.2 & 19,540.5 & 18,369.1 & 16,219.9 & 22,334.0 & 16,887.7 & 17,890.8 & 15,572.7 \\
+5 & 29,193.2 & 27,843.9 & 27,805.3 & 27,441.7 & 29,113.3 & 27,836.8 & 27,869.8 & 27,226.3 \\
+6 & 42,363.4 & 32,727.8 & 40,399.2 & 28,696.9 & 40,309.7 & 29,433.6 & 39,583.7 & 27,442.2 \\
+7 & 52,937.0 & 46,840.4 & 50,469.6 & 39,762.6 & 52,991.9 & 44,231.1 & 50,964.4 & 39,302.3 \\
+8 & 67,964.6 & 48,014.4 & 66,260.9 & 45,815.6 & 66,842.5 & 47,441.0 & 67,015.3 & 45,839.9 \\
+9 & 76,833.2 & 61,560.4 & 74,582.1 & 57,429.5 & 74,523.3 & 60,078.3 & 74,064.6 & 56,949.9 \\
+10 & 79,443.0 & 68,257.4 & 79,241.8 & 64,867.4 & 76,515.5 & 67,813.3 & 80,029.3 & 64,636.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For transient analysis, the time step $\Delta t$ used in the linear acceleration scheme ($\alpha = 0.5$, $\gamma = 1/3$) is restricted by the stability requirement
+\[\Delta t < \Delta t_{\text{cri}} = \sqrt{\frac{12}{\lambda_{\max}}}\tag{11.7.9}\]
+For the $4 \times 2$ mesh of rectangular elements, for example, we have $\Delta t_{\text{cri}} = 1.617 \times 10^{-5}$. The load, $h\tau_0$ lb/in., is used with zero initial conditions. The load at the nodes of the free end are
+\[\begin{array}{rrrl}
+-75.0\text{ lb}, &-150.0\text{ lb},&-75\text{ lb}&\text{for linear element mesh}\\
+-50.0\text{ lb}, &-200.0\text{ lb},&-50\text{ lb}&\text{for quadratic element mesh}
+\end{array}\]
+
+Figure 11.7.3 contains plots of the tip deflection $u_y(0, 0, t)$ versus time as predicted by the $4 \times 2$ mesh of linear rectangular elements and the two time approximation schemes: (1) $\alpha = \gamma = \frac{1}{2}$ and (2) $\alpha = \frac{1}{2}$, $\gamma = \frac{1}{3}$. The time step used in these computations is greater than the critical time step for the mesh, i.e., $\Delta t = 2.5 \times 10^{-4} > \Delta t_{\text{cri}}$. Therefore, the second scheme yields unstable transient response. Note that the solution predicted by the linear acceleration scheme is stable for the first several time steps, but it eventually becomes unstable. Figures 11.7.4 contains plots of the tip deflection as a function of time as predicted by various meshes of linear and quadratic rectangular elements. The notation \emph{L4} implies a mesh of four-node linear elements, and \emph{Q9} indicates a mesh of nine-node quadratic elements. Clearly, the solution gets refined as the mesh is refined. Obviously, mesh $4 \times 2$ \emph{L4} is too crude to predict the right wavelength of the time response.
+% Source PDF 635
+\origpage{628}%
+\bookfig{11.7.3}{Stability of the finite element solutions predicted by two different time integration schemes (Example 11.7.3). The $4 \times 2$ mesh of linear rectangular elements is used.}
+
+\bookfig{11.7.4}{Tip deflection versus times, as predicted by various meshes of rectangular elements: L4, $4 \times 2$ mesh of linear elements; L8, $8 \times 2$ mesh of linear elements; Q2, $2 \times 1$ mesh of nine-node quadratic elements; and Q4, $4 \times 1$ mesh of nine-node quadratic elements.}

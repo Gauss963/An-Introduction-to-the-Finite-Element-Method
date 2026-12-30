@@ -89,3 +89,50 @@ if __name__=='__main__':
     for initial in (True,False):
         for g in (.5,1/3):
             print(initial,g,(history(4,1,g,initial)*1000).round(4))
+
+def graph(stability):
+    low,high=(-10,4) if stability else (-12,0)
+    tex=[r'\begin{tikzpicture}[font=\footnotesize]']
+    add=tex.append
+    def pt(i,v):return '(%.5f,%.5f)'%(i*.485,(v-low)*8/(high-low))
+    add(r'\draw (0,0) rectangle (9.7,8);')
+    for i in range(26):
+        l=.21 if i%5==0 else .09
+        add(r'\draw[Guide] (%.4f,0)--+(0,-%g) (%.4f,8)--+(0,%g);'%(i*.388,l,i*.388,l))
+        if i%5==0:add(r'\node[below] at (%.3f,-.18){$%.3f$};'%(i*.388,i*.0002))
+    for i in range(low*5,high*5+1):
+        major=i%(10 if stability else 5)==0
+        l=.21 if major else .09
+        y=(i/5-low)*8/(high-low)
+        add(r'\draw[Guide] (0,%g)--+(-%g,0) (9.7,%g)--+(%g,0);'%(y,l,y,l))
+        if major:add(r'\node[left] at (-.2,%g){$%d$};'%(y,i//5))
+    add(r'''\node at (4.85,-.99){Time, $t$};
+\node[rotate=90] at (-1.49,4){Deflection, $u_y(0,0)$ $(\times10^{-3})$};''')
+    cases=[(4,1,.5,'BodyBlue,mark=*',r'$\alpha=0.5,\;\gamma=0.5$'),(4,1,1/3,'ForceRed,dashed',r'$\alpha=0.5,\;\gamma=\frac13$')] if stability else [
+        (2,2,.5,'BodyBlue,mark=*',r'$2\times1$ Q9'),(4,1,.5,'ForceRed,dashed,mark=diamond*',r'$4\times2$ L4'),
+        (4,2,.5,'FieldTeal,mark=+',r'$4\times1$ Q9'),(8,1,.5,'Ink,dashed,mark=triangle',r'$8\times2$ L4')]
+    for j,(x,k,g,style,label) in enumerate(cases):
+        vals=history(x,k,g)*1000
+        if g<.5:vals=vals[:9]
+        style+=',semithick,mark size=1.5pt,mark options={solid}'
+        add(r'\draw[%s] plot coordinates {%s};'%(style,' '.join(pt(i,v) for i,v in enumerate(vals,1))))
+        y=1.82-.69*j if stability else 7.44-.59*j
+        add(r'\begin{scope}[shift={(%g,%g)}]'%(4.68 if stability else 3.07,y))
+        add(r'\draw[%s,mark indices={2}] plot coordinates {(0,0)(.4,0)(.8,0)};'%style)
+        add(r'\node[right] at (.94,0){%s};\end{scope}'%label)
+    if stability:
+        add(r'''\draw[Guide] (4.31,6.52)--(3.94,6.2) node[left,ForceRed]{Unstable};
+\node at (7.35,.41){$\Delta t=0.25\times 10^{-3}$};''')
+    else:add(r'\node at (6.16,.41){$\alpha=0.5,\;\gamma=0.5,\;\Delta t=0.25\times10^{-3}$};')
+    add(r'\begin{scope}[shift={(%g,%g)}]'%((6.19,6.92) if stability else (.56,1.77)))
+    add(r'''\draw[profile,fill=Light] (0,0) rectangle (2.8,.23);
+\path[support] (2.8,-.23) rectangle (3.14,.48);
+\draw[Ink,thick] (2.8,-.23)--(2.8,.48);
+\draw[load,thick] (0,.91)--(0,.21);
+\node[dot] at (0,0){};
+\end{scope}
+\end{tikzpicture}''')
+    (Path(__file__).resolve().parents[1]/'figures'/('fig-11.7.%d.tex'%(3 if stability else 4))).write_text('\n'.join(tex)+'\n')
+if __name__=='__main__':
+    graph(True)
+    graph(False)

@@ -110,7 +110,62 @@ block(354,385,table('11.7.3',cap(354),'ccccccc',r'''& Mesh &\shortstack{$u_x(120
 &$2\times2$&11.372&2.175&29418 (40, 26.67)&69.36 (20, 53.33)&23.20 (40, 26.67)
 &$4\times4$&11.150&2.009&288.1 (15, 20)&64.77 (45, 20)&27.73 (15, 20)
 &$16\times16$&11.166&1.992&339.5 (3.75, 5)&61.2 (3.75, 75)&53.14 (3.75, 5)'''),r'\footnotesize\setlength{\tabcolsep}{4pt}',notes(ls[384])).replace(r'\multirow{4}{*}',r'\multirow{6}{*}').replace(r'\arraystretch}{1.18}',r'\arraystretch}{1.5}'))
+def group_rows(s):
+ lines=[]
+ for v in s.splitlines():
+  cells=v.split('&')
+  l=[c.split(' (') for c in cells]
+  lines.append(' & '.join(c[0] for c in l)+r'\\')
+  lines.append(' & '.join('('+c[1] if len(c)==2 else '' for c in l))
+ return '\n'.join(lines)
+edit(631,(r'\multirow{6}',r'\multirow{4}'))
+def space_rows(s):
+ i=s.index(r'\multirow{4}')
+ j=s.index(r'\bottomrule',i)
+ return s[:i]+s[i:j].replace(' \\\\\n',' \\\\[6pt]\n').replace(r'\multirow{4}',r'\multirow{4}')+s[j:]
+page(631,space_rows)
+line(393,lambda s:s.replace('aligned','gathered').replace('&','').replace('t_x(a, y)','t_y(a, y)').replace('t_y = 0, \\quad t_x = -','t_x = 0, \\quad t_y = -'))
+edit(632,('$v = ',r'$\nu = '),('coefficients $c_{11}','coefficients $c_{ij}'),(r'\tag{11.7.7}',r'\;(=G)\tag{11.7.7}'))
+block(401,424,table('11.7.4',cap(401),'ccccccc',r'''\multirow{2}{*}{\shortstack{Number\\of nodes}}&\multicolumn{3}{c}{Tip deflection, $-u_y\times 10^{-2}$}&\multicolumn{3}{c}{Normal stress, $\sigma_{xx}$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+&LT$^*$&LR&QR&LT&LR&QR''',r'''15&0.1611&0.3134&0.5031&1209&1196&2196\\
+&&&&(15)$^1$&(8.75, 1.5)$^2$&(8.943, 1.577)
+27&0.2662&0.4388&0.5129&2270&1793&2439\\
+&&&&(31)&(9.375, 1.5)&(9.471, 1.577)
+51&0.3166&0.4878&0.5137&2829&2056&226\\
+&&&&(63)&(9.6875, 1.5)&(9.736, 1.577)
+Elasticity\textsuperscript{\S}&&0.5188&&2876&2180&2528\\
+&&(0.0, 1.0)&&(9.583, 1.667)&(9.6875, 1.5)&(9.736, 1.577)'''.replace('\\\\\n','\\\\'),r'\footnotesize\setlength{\tabcolsep}{3.7pt}',notes(r'''$^*$LT = linear triangular elements, LR = linear rectangular elements, and QR = quadratic rectangular elements.\\
+$^1$Element number.\qquad $^2$Quadrature points.\qquad\textsuperscript{\S}From Reddy (1984), p.~53.
+\[u_y(0,1)=-(PL^3/3EI)[1+3(1+\nu)/L^2],\quad \sigma_{xx}=Px(1-y)/I,\quad I=\frac23\]''')))
+block(428,429,r'''\[\begin{gathered}
+U_9=U_{19}=U_{20}=U_{29}=0.0\\
+F_1^y=-\frac{(\tau_0 h)b}{4}=-75.0,\qquad F_6^y=-150.0,\qquad F_{11}^y=-75.0
+\end{gathered}\tag{11.7.8}\]''')
+edit(633,(r'\sigma_{cc}',r'\sigma_{xx}'))
+def nums(a,b):
+ return '\n'.join(t.removesuffix(r'\\').strip() for t in ls[a-1:b] if t)
+block(441,467,table('11.7.5',cap(441),'crrrrrrrr',r'''&\multicolumn{4}{c}{Triangular elements}&\multicolumn{4}{c}{Rectangular elements}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+&\multicolumn{2}{c}{Linear element}&\multicolumn{2}{c}{Quadratic element}&\multicolumn{2}{c}{Linear element}&\multicolumn{2}{c}{Quadratic element}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+$\omega$ & '''+nums(447,447),nums(448,466),r'\footnotesize\setlength{\tabcolsep}{4.1pt}'))
+block(474,478,r'''\[\begin{array}{rrrl}
+-75.0\text{ lb}, &-150.0\text{ lb},&-75\text{ lb}&\text{for linear element mesh}\\
+-50.0\text{ lb}, &-200.0\text{ lb},&-50\text{ lb}&\text{for quadratic element mesh}
+\end{array}\]''')
+edit(634,(r'\alpha = \gamma = \frac{1}{3}',r'\alpha = \gamma = \frac{1}{2}'),(r'\alpha = \frac{1}{4}$, $\gamma = \frac{1}{4}',r'\alpha = \frac{1}{2}$, $\gamma = \frac{1}{3}'),(r'$u_i(0,',r'$u_y(0,'),('$h t_0$',r'$h\tau_0$'))
+for a,b in [(632,633),(634,634)]:
+ i=pages[b].index(r'\begin{table}')
+ j=pages[b].index(r'\end{table}',i)+11
+ t=pages[b][i:j]
+ pages[b]=pages[b][:i]+pages[b][j:].lstrip()
+ if a==632:
+  t=ls[397]+'\n\n'+t
+  pages[a]=pages[a].replace(ls[397],'').rstrip()+'\n'
+ i=pages[b].index('\n\n',pages[b].index('}%\n'))
+ pages[b]=pages[b][:i]+'\n\n'+t+pages[b][i:]
 for i in list(pages):
- if i>631:del pages[i]
+ if i>635:del pages[i]
 from finalize import finish
 finish()
