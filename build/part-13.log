@@ -1012,17 +1012,41 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 ] (figures/fig-13.4.1) [17
 
 ]
-(figures/fig-13.4.2) [18] [19
+(figures/fig-13.4.2) [18
 
+] [19
 
 ] (figures/fig-13.4.3) [20] [21] [22] [23]
-[24] [25] (figures/fig-13.4.4) [26] (figures/fig-13.4.5) [27]) [28
+[24] [25] (figures/fig-13.4.4) [26
 
+] (figures/fig-13.4.5) [27
 
+] [28
+
+] [29
 
 ]
-(part-13.aux)
+[30
+
+] [31
+
+] [32
+
+] [33
+
+] (figures/fig-13.4.6) [34
+
+] [35
+
+] [36
+
+] [37
+
+]
+(figures/fig-13.5.7) (figures/fig-13.5.8) [38
+
+] [39]) (part-13.aux)
 Package rerunfilecheck Info: File `part-13.out' has not changed.
-(rerunfilecheck)             Checksum: 262FD693FAB147070A1E47B52EAF47B6;1652.
+(rerunfilecheck)             Checksum: 1BB3CAFC74C0C60FBB2503CDE04B4419;1743.
  )
-Output written on part-13.xdv (28 pages, 1317604 bytes).
+Output written on part-13.xdv (39 pages, 1648972 bytes).

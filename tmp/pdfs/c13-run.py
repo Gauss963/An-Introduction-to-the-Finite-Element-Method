@@ -267,7 +267,292 @@ block(1034,1093,box('4.5',title(1034),'''Example 13.4.2: Convective heat transfe
 for n,k in [(1103,'r'),(1104,'z')]:line(n,lambda t:t.replace('k_+','k_'+k))
 edit(700,(r'\text{ \cdot }',r'\cdot '))
 for i in (698,699,700):pages[i]='\\clearpage\n'+pages[i]
+for i in (689,690,698,699):
+ page(i,lambda s:re.sub(r'\\origpage\{(\d+)\}%\n\\bookfig\{([^}]+)\}\{(.*)\}',r'\\begin{figure}[H]\\centering\\origpage{\1}%\n\\input{figures/fig-\2}\\figcap{\2}{\3}\\end{figure}',s))
+def data(t,width=43):
+ return '\n'.join((' '+a.split('|')[0].ljust(width)+a.split('|')[1] if '|'in a else a) for a in t.splitlines())
+block(1127,1130,box('4.6',r'The input data to program \textbf{FEM2D} for the flow of an inviscid fluid around a cylinder.',data('''Example 13.4.3(a): Flow around a circular cylinder (VEL.POTENTIAL)
+ 0   1   0   0|ITYPE,IGRAD,ITEM,NEIGN
+ 0   3   2   0|IEL, NPE, MESH, NPRNT
+
+  *** See TABLE 13.4.1(a) for the MESH2DG input ***
+
+ 5|NSPV
+21 1   22 1   23 1   24 1   25 1|ISPV(I,J)
+ 0.0    0.0    0.0    0.0    0.0|VSPV(I)
+ 3|NSSV
+ 1 1    6 1   11 1|ISSV(I,J)
+ 0.5    1.0    0.5|VSSV(I)
+ 1.0    0.0    0.0|A10, A1X, A1Y
+ 1.0    0.0    0.0|A20, A2X, A2Y
+ 0.0|A00
+ 0|ICONV
+ 0.0    0.0    0.0|F0, FX, FY
+
+Example 13.4.3(b): Flow around a circular cylinder(STRM FUNCN)
+ 0   2   0   0|ITYPE,IGRAD,ITEM,NEIGN
+ 0   3   2   0|IELTYP,NPE,MESH,NPRNT
+
+  *** See TABLE 13.4.1(a) for the MESH2DG input ***
+
+13|NSPV
+  1 1   2 1   3 1   4 1   5 1   10 1   15 1   20 1   25 1
+ 6 1   11 1   16 1   21 1|ISPV(I,J)
+  0.0   0.0   0.0   0.0   0.0    0.0    0.0    0.0    0.0
+ 1.0    2.0    2.0    2.0|VSPV(I)
+ 0|NSSV
+
+*** Remaining data is the same as in Example 13.4.3(a) above ***'''))+r'''
+
+For eigenvalue analysis, we set ITEM = 1 and NEIGN = 1; for the transient analysis, we set ITEM = 1 (parabolic equation) and NEIGN = 0. In addition, we must input the following parameters:
+
+\topic{\emph{Eigenvalue Analysis}}
+NVALU (number of eigenvalues to be printed) and NVCTR (if eigenvectors to be printed).
+
+\topic{\emph{Transient Analysis}}
+\begin{center}
+NTIME = 20,\quad NSTP = 21,\quad ($>$ NTIME),\quad INTVL = 1\\
+INTIAL = 0,\quad DT = 0.05,\quad ALFA = 0.5,\quad GAMA = 0.5 (not used)\\
+C0 = 1.0,\quad CX = 0.0,\quad CY = 0.0
+\end{center}''')
+grid=''' 1   4   1   0|IELTYP,NPE,MESH,NPRNT
+ 4   4|NX,NY
+ 0.0  0.25  0.25  0.25  0.25|X0,DX(I)
+ 0.0  0.25  0.25  0.25  0.25|Y0,DY(I)
+ 9|NSPV
+'''
+coefs=''' 1.0   0.0   0.0|A10, A1X, A1Y
+ 1.0   0.0   0.0|A20, A2X, A2Y
+ 0.0|A00
+ 0|ICONV
+'''
+eigs='343256 253701 253701 196500 196500 174127 174127 164145 106945 106945 845720 845720 497442 273714 273714 499854'.split()
+block(1139,1141,box('4.7',title(1139),data('''Example 13.4.4: EIGENVALUE ANALYSIS of a parabolic equation
+ 0   0   1   1|ITYPE,IGRAD,ITEM,NEIGN
+16   0|NVALU, NVCTR
+'''+grid+'''  5 1   10 1   15 1   20 1   21 1
+22 1   23 1   24 1   25 1|ISPV
+'''+coefs+''' 1.0   0.0   0.0|C0, CX, CY
+    S O L U T I O N (from FEM2D):
+       Number of Jacobi iterations .... NROT = 371''')+'\n'+'\n'.join('       E I G E N V A L U E  (%2d) = 0.%sE+0%d'%(j,t,3 if j<=10 else 2 if j<=15 else 1) for j,t in enumerate(eigs,1)),step=12.3))
+block(1144,1148,box('4.8',title(1144),data('''Example 13.4.4: TRANSIENT ANALYSIS of a parabolic equation
+ 0   0   1   0|ITYPE,IGRAD,ITEM,NEIGN
+'''+grid+'''  5 1   10 1   15 1   20 1   21 1   22 1
+23 1   24 1   25 1|ISPV
+ 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0|VSPV
+ 0|NSSV
+'''+coefs+''' 1.0   0.0   0.0|F0, FX, FY
+ 1.0   0.0   0.0|C0, CX, CY
+20     21    1     0|NTIME,NSTP,INTVL,INTIAL
+ 0.05  0.5   0.5   1.0E-3|DT,ALFA,GAMA,EPSLN
+
+   Edited output from FEM2D
+
+    *TIME* = 0.50000E-01       Time Step Number = 1
+    S O L U T I O N :
+
+    Node     x-coord.       y-coord.        Primary DOF
+    ----------------------------------------------------
+     1      0.00000E+00    0.00000E+00      0.49867E-01
+     2      0.25000E+00    0.00000E+00      0.49718E-01
+     3      0.50000E+00    0.00000E+00      0.48620E-01
+     4      0.75000E+00    0.00000E+00      0.41808E-01
+
+    *TIME* = 0.10000E+01       Time Step Number = 20
+    S O L U T I O N :
+
+    Node     x-coord.       y-coord.        Primary DOF
+    ----------------------------------------------------
+     1      0.00000E+00    0.00000E+00      0.29621E+00
+     2      0.25000E+00    0.00000E+00      0.28037E+00
+     3      0.50000E+00    0.00000E+00      0.23065E+00
+     4      0.75000E+00    0.00000E+00      0.14053E+00'''),step=14))
+block(1151,1168,box('4.9',title(1151),data('''Example 13.4.4: Natural vibration of a rectangular membrane
+ 0   0   2   1|ITYPE,IGRAD,ITEM,NEIGN
+10   0|NVALU, NVCTR
+ 1   4   1   0|IELTYP,NPE,MESH,NPRNT
+ 4   4|NX,NY
+ 0.0   1.0   1.0   1.0   1.0|X0,DX(I)
+ 0.0   0.5   0.5   0.5   0.5|Y0,DY(I)
+16|NSPV
+  1 1   2 1   3 1   4 1   5 1   6 1  10 1  11 1
+ 15 1  16 1  20 1  21 1  22 1  23 1  24 1  25 1
+12.5   0.0   0.0|A10, A1X, A1Y
+12.5   0.0   0.0|A20, A2X, A2Y
+ 0.0|A00
+ 0|ICONV
+ 2.5   0.0   0.0|C0, CX, CY
+
+Example 13.4.4: Transient analysis of a rectangular membrane
+ 0   0   2   0|ITYPE,IGRAD,ITEM,NEIGN
+ 1   4   1   0|IELTYP,NPE,MESH,NPRNT
+ 4   4|NX,NY
+ 0.0   0.5   0.5   0.5   0.5|X0,DX(I) (a quadrant)
+ 0.0   0.25  0.25  0.25  0.25|Y0,DY(I) (is used)
+ 9|NSPV
+ 5 1  10 1  15 1  20 1  21 1  22 1  23 1  24 1  25 1  ISPV
+ 0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0  VSPV
+ 0|NSSV
+12.5   0.0   0.0|A10, A1X, A1Y
+12.5   0.0   0.0|A20, A2X, A2Y
+ 0.0|A00
+ 0|ICONV
+ 0.0   0.0   0.0|F0, FX, FY
+ 2.5   0.0   0.0|C0, CX, CY
+20     21    1     1|NTIME,NSTP,INTVL,INTIAL
+ 0.025 0.5   0.5   1.0E-3|DT,ALFA,GAMA,EPSLN
+ 0.400    0.375    0.300    0.175    0.0
+ 0.375    0.35156  0.28125  0.16406  0.0
+ 0.300    0.28125  0.225    0.13125  0.0
+ 0.175    0.16406  0.13125  0.076563 0.0
+ 0.0      0.0      0.0      0.0      0.0    Ini. cond., GLU(I)
+ 0.0      0.0      0.0      0.0      0.0
+ 0.0      0.0      0.0      0.0      0.0
+ 0.0      0.0      0.0      0.0      0.0
+ 0.0      0.0      0.0      0.0      0.0
+ 0.0      0.0      0.0      0.0      0.0    Ini. cond., GLV(I)'''),step=13))
+for i in range(701,705):pages[i]='\\clearpage\n'+pages[i]
+for i in range(705,710):pages[i]='\\clearpage\n'+pages[i]
+line(1175,r'''\begin{center}
+ITYPE = 1,\quad IGRAD = 1,\quad ITEM = 0 (for static analysis)\\
+ITEM = 1 (for transient analysis),\quad NEIGN = 0\\
+NX = 6,\quad NY = 4,\quad NSPV = 47\\
+AMU $(=\mu)=1.0$,\quad PENLTY $(=\gamma)=10^8$
+\end{center}
+Box 13.4.10 contains the complete input data for the $6\times4$ mesh of nine-node elements for the transient case. For additional details, see Examples 10.6.1 and 10.6.4.
+'''+box('4.10',r'The input data to program \textbf{FEM2D} for the transient analysis of fluid squeezed between plates (Example~13.4.5).',data('''Example 13.4.5: TRANSIENT ANALYSIS of fluid squeezed between plates
+  1    1    1    0|ITYPE,IGRAD,ITEM,NEIGN
+  2    9    1    0|IEL, NPE, MESH, NPRNT
+  6    4|NX, NY
+  0.0  1.0  1.0  1.0  1.0  1.0  1.0|X0, DX(I)
+  0.0  0.5  0.5  0.5  0.5|Y0, DY(I)
+ 47|NSPV
+   1 1   1 2   2 2   3 2   4 2   5 2   6 2   7 2   8 2   9 2
+  10 2  11 2  12 2  13 2  14 1  27 1  40 1  53 1  66 1  79 1
+  92 1 105 1 105 2 106 1 106 2 107 1 107 2 108 1 108 2 109 1
+ 109 2 110 1 110 2 111 1 111 2 112 1 112 2 113 1 113 2 114 1
+ 114 2 115 1 115 2 116 1 116 2 117 1 117 2     ISPV(I,J)
+   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+   0.0   0.0  -1.0   0.0  -1.0   0.0  -1.0   0.0  -1.0   0.0
+  -1.0   0.0  -1.0   0.0  -1.0   0.0  -1.0   0.0  -1.0   0.0
+  -1.0   0.0  -1.0   0.0  -1.0   0.0  -1.0     VSPV(I)
+  0|NSSV
+  1.0    1.0E8|AMU,PENLTY
+  0.0    0.0    0.0|F0, FX, FY
+  1.0    0.0    0.0|C0, CX, CY
+ 20     50      1      0|NTIME,NSTP,INTVL,INTIAL
+  0.1    0.5    0.25   1.0E-3|DT, ALFA, GAMA, EPSLN'''),step=14)+r'''
+
+The next example deals with plane elasticity problem of Examples 11.7.2 and 11.7.3.''')
+line(1185 if 'ISSV' in row(1185) else 1186,lambda s:'{\\small '+s+'}')
+edit(706,('}(1, J)','}(I, J)'),('}(1) =','}(I) ='))
+beam=''' 2   9   1   0|IELTYP,NPE,MESH,NPRNT
+ 4   1|NX, NY
+ 0.0   2.5   2.5   2.5   2.5|X0, DX(I)
+ 0.0   2.0|Y0, DY(I)
+ 4|NSPV
+ 9 1   18 1   18 2   27 1|ISPV
+'''
+elas=''' 1|LNSTRS
+30.0E06  30.0E06  0.25  12.0E06  1.0|E1,E2,ANU12,G12,THKNS
+'''
+block(1193,1196,box('4.11',title(1193),data('''Example 13.4.6: Natural vibration of a beam by plane elasticity
+ 2   0   2   1|ITYPE,IGRAD,ITEM,NEIGN
+10   0|NVALU,NVCTR
+'''+beam+elas+''' 8.8255E-03   0.0   0.0|C0, CX, CY
+
+Example 13.4.6: Transient analysis of a beam by plane elasticity
+ 2   1   2   0|ITYPE,IGRAD,ITEM,NEIGN
+'''+beam+''' 0.0   0.0    0.0    0.0|VSPV
+ 3|NSSV
+ 1 2   10 2   19 2|ISSV
+-50.0 -200.0 -50.0|VSSV
+'''+elas+''' 0.0    0.0    0.0|F0, FX, FY
+ 8.8255E-03    0.0   0.0|C0, CX, CY
+20     21      1     0|NTIME,NSTP,INTVL,INTIAL
+ 0.25E-03      0.5   0.5   1.0E-3|DT,ALFA,GAMA,EPSLN'''),step=12.4)+r'''
+
+The next two examples are concerned with plate bending problems (see Chapter~12).
+
+\examplehead{13.4.7}{(Bending of a Plate)}
+Consider bending of a square plate under uniformly distributed load. The $1\times1$ mesh of Hermite elements and $4\times4$ mesh of nine-node elements are used to model the square plate. Only rectangular elements are allowed:
+
+\topic{\emph{Classical Plate Theory (CPT)} (ITYPE = 4 or 5)}
+\[\text{ITYPE}=5\ \text{(conforming element)},\quad \text{IGRAD}=1\]''')
+block(1205,1207,box('4.12',title(1205),data('''Example 13.4.7: Bending of a simply-supported plate (SDT)
+ 3    1    0    0|ITYPE,IGRAD,ITEM,NEIGN
+ 1    4    1    0|IEL, NPE, MESH, NPRNT
+ 4    4|NX, NY
+ 0.0  1.25  1.25  1.25  1.25|X0, DX(I)
+ 0.0  1.25  1.25  1.25  1.25|Y0, DY(I)
+27|NSPV
+  1 2   1 3   2 3   3 3   4 3   5 1   5 3   6 2  10 1
+ 10 3  11 2  15 1  15 3  16 2  20 1  20 3  21 1  21 2
+ 22 1  22 2  23 1  23 2  24 1  24 2  25 1  25 2  25 3
+  0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+  0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+  0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+ 0|NSSV
+ 1.0E7 1.0E7 0.25 0.4E7 0.4E7 0.4E7 1.0|E1,E2,ANU12,G12, etc.
+ 1.0   0.0   0.0|F0, FX, FY
+
+Example 13.4.7: Bending of a simply-supported plate [CPT(C)]
+ 5    1    0    0|ITYPE,IGRAD,ITEM,NEIGN
+ 1    4    1    0|IEL, NPE, MESH, NPRNT
+ 1    1|NX, NY
+ 0.0  5.0|X0, DX(I)
+ 0.0  5.0|Y0, DY(I)
+12|NSPV
+  1 2   1 3   2 1   2 3   3 1   3 2   4 1   4 2
+ 4 3   1 4   2 4   3 4|ISPV(I,J)
+
+  0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+ 0.0   0.0   0.0   0.0|VSPV(I)
+
+ 0|NSSV
+ 1.0E7 1.0E7 0.25 0.4E7 0.4E7 0.4E7 1.0|E1,E2,ANU12,G12, etc.
+ 1.0   0.0   0.0|F0, FX, FY'''),step=11.45))
+edit(709,('textsuperscript{2}','textsuperscript{3}'))
+block(1214,1216,box('4.13',r'The input data to program \textbf{FEM2D} for transient analysis of a clamped, circular, isotropic plate under uniform load.',data('''Example 13.4.8: Transient analysis of a circular plate (SDT)
+ 3    1    2    0|ITYPE,IGRAD,ITEM,NEIGN
+ 2    9    0    0|IEL, NPE, MESH, NPRNT
+ 5   29|NEM, NNM
+ 1    5    7    9    2    6    8    4    3|NOD(1,I), I=1,NPE
+ 5   15   17    7   10   16   12    6   11|NOD(2,I), I=1,NPE
+ 9    7   17   19    8   12   18   14   13|NOD(3,I), I=1,NPE
+15   25   27   17   20   26   22   16   21|NOD(4,I), I=1,NPE
+19   17   27   29   18   22   28   24   23|NOD(5,I), I=1,NPE
+  0.0000    0.0000   16.5000    0.0000   11.6673   11.6673
+  0.0000   16.5      33.0       0.0      30.488    12.6286
+ 23.3345   23.3345   12.6286   30.488     0.0      33.0
+ 49.5       0.0      45.732    18.9428   35.0      35.0
+ 18.9428   45.732     0.0      49.5      66.0       0.0
+ 60.976    25.2571   46.669    46.669    25.2571   60.976
+  0.0      66.0      83.0       0.0      76.682    31.7627
+ 58.6898   58.6898   31.7627   76.682     0.0      83.0
+100.0       0.0      92.388    38.2683   70.7107   70.7107
+ 38.2683   92.388     0.0     100.0         GLXY(I,J)
+27|NSPV
+  1 2    1 3    2 3    4 2    5 3    9 2   10 3   14 2   15 3
+ 19 2   20 3   24 2   25 1   25 2   25 3   26 1   26 2   26 3
+ 27 1   27 2   27 3   28 1   28 2   28 3   29 1   29 2   29 3
+  0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0
+  0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0
+  0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0
+ 0|NSSV
+  1.0E2 1.0E2 0.3 0.3845E2 0.3845E2 0.3845E2 20.0  E1,E2, etc.
+ 1.0    0.0    0.0|F0, FX, FY
+10.0    0.0    0.0|C0, CX, CY
+200   201     10   0|NTIME,NSTP,INTVL,INTIAL
+ 2.5    0.5    0.5    1.0E-03|DT, ALFA, GAMA, EPSLN''',45),step=11.2)+r'''
+\section{Summary}
+A description of finite element computer program \textbf{FEM2D} and its application to problems discussed in Chapters~8--12 have been presented. The program can be used to analyze two-dimensional field problems and problems of plane elasticity, two-dimensional flows of viscous incompressible fluids, and plate bending. It allows static, eigenvalue, and time-dependent analyses. Linear and quadratic, and triangular and rectangular elements can be used. The program \textbf{FEM2D} is a true reflection of the theory presented in Chapters~8--12, and it can be extended to analyze other field problems with appropriate modifications.''')
+pages[710]='\\clearpage\n'+pages[710]
+for j in (7,8):
+ edit(710,(r'\bookfig{13.5.'+str(j)+'}',r'\hypertarget{fig.13.4.'+str(j)+r'}{}\bookfig{13.5.'+str(j)+'}'))
+pages[710]+='\\clearpage\n'
 for i in list(pages):
- if i>700:del pages[i]
+ if i>710:del pages[i]
 from finalize import finish
 finish()
