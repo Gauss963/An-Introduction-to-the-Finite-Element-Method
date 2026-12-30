@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small,inner sep=1.8pt]
+\foreach \x/\y/\k in {1.35/-.42/x,1.05/1.06/y,0/1.55/z}
+ \draw[axis](-4.1,-1.45)--++(\x,\y) node[anchor={atan2(-\y+.001,-\x+.001)}]{$\k$};
+\draw[thin,Guide](-3.84,-1.53)--++(0,.28)--++(-.26,.08)--++(.18,.18)--++(0,-.28);
+\draw[profile,fill=Light](-1.91,0) .. controls (-2.28,3) and (1.98,2.51) .. (1.58,1.56)
+ .. controls (1.15,.54) and (2.06,.38) .. (2,-.41)
+ .. controls (1.87,-1.9) and (.75,-2.23) .. (-.11,-2.23)
+ .. controls (-.96,-2.23) and (-1.84,-.61) .. cycle;
+\fill[BodyBlue!20](-1.9,0) .. controls (-2.24,2.97) and (1.96,2.48) .. (1.57,1.56)
+ .. controls (1.24,.72) and (1.71,.48) .. (1.91,0) -- cycle;
+\draw[dashed,FieldTeal,fill=FieldTeal!17] (0,0)ellipse(1.92 and .56);
+\draw[FieldTeal,thick,fill=white](.34,1.77)--(.97,1.98)--(1.21,1.4)--(.55,1.2)--cycle;
+\draw[thin] (.47,1.7)--(-.11,2.37)node[above]{$\dd s$};
+\foreach \x/\y/\k in {1.34/-.28/x,.75/.68/y,0/1.18/z}
+ \draw[Guide](.82,1.6)--++(\x,\y) node[anchor={atan2(-\y,-\x+.001)}]{$n_\k$};
+\draw[load,thick](.82,1.6)--(1.4,2.82)node[above]{$\hat{\mathbf n}$};
+\draw[Guide](.52,-.76)--(2.39,.54)node[right]{Domain $\Omega$};
+\draw[Guide](1.71,-1.07) .. controls (2.79,-.96) and (.9,-2.44) .. (2.43,-1.41)node[right]{Surface $\Gamma$};
+\foreach \x/\y/\s in {-.24/-1.56/.47,6/-.87/1.63}{
+\begin{scope}[shift={(\x,\y)},scale=\s,draw=BodyBlue]
+\draw[fill=white](0,0)rectangle(1,1);
+\draw[fill=BodyBlue!30](1,0)--(1.33,.33)--(1.33,1.33)--(1,1)--cycle;
+\draw[fill=Light](0,1)--(.33,1.33)--(1.33,1.33)--(1,1)--cycle;
+\end{scope}}
+\draw[FieldTeal,fill=FieldTeal!14,thick](6,1.47)--++(1.63,0)--++(.54,.54)--++(-1.63,0)--cycle
+ (8.4,-.87)--++(.54,.54)--++(0,1.63)--++(-.54,-.54)--cycle;
+\draw[Guide](7.68,1.74)--(8.07,2.45)node[above,xshift=-1.25cm]{Parts of the boundary $\Gamma_e$}--(8.64,.67);
+\node at (7.49,-1.43){A six-face 3-D finite element $\Omega_e$};
+\end{tikzpicture}

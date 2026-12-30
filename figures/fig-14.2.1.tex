@@ -1,0 +1,40 @@
+\begin{tikzpicture}[font=\scriptsize,inner sep=1.6pt]
+\node at (-3.35,4.25){(a)};
+\draw[profile](-1.65,0)rectangle(1.65,3.3);
+\draw[FieldTeal,thick,fill=Light](0,1.65)rectangle(1.65,3.3);
+\draw[axis] (0,1.65)--(2.26,1.65)node[right]{$x$};
+\draw[axis] (0,1.65)--(0,4)node[above]{$y$};
+\draw[measure](-1.92,0)--node[left]{$2a$}(-1.92,3.3);
+\draw[measure](-1.65,-.32)--node[below]{$2a$}(1.65,-.32);
+\draw[Guide](-1.65,1.37)to[out=208,in=90](-2.8,-.48) node[below]{$u=0$} (-.52,0)to[out=-105,in=-5](-2.34,-.7);
+\foreach \x in {1.65,10.7}{
+ \draw[Guide] (\x-1.12,3.3)to[out=100,in=190](\x+.08,3.98)node[right,ForceRed]{$u=0$} (\x,2.17)to[out=35,in=-60](\x+.5,3.82);}
+\begin{scope}[xshift=7.4cm]
+\draw[FieldTeal,thick,fill=Light](0,0)rectangle(3.3,3.3);
+\draw[axis](0,3.3)--(0,4.08)node[above]{$y$};
+\draw[axis](3.3,0)--(4,0)node[right]{$x$};
+\draw[measure](-.32,0)--node[fill=white]{$a$}(-.32,3.3);
+\draw[measure](0,-.34)--node[below]{$a$}(3.3,-.34);
+\draw[Guide](0,2.15)--(-.85,1.45)node[left]{$\dfrac{\partial u}{\partial n}=-\dfrac{\partial u}{\partial x}=0$};
+\draw[Guide](2.39,0)--(3.08,-.95)node[below]{$\dfrac{\partial u}{\partial n}=-\dfrac{\partial u}{\partial y}=0$};
+\node[align=center,Guide](sym) at (-1.93,-.48){Lines of\\symmetry};
+\draw[Guide] (sym) to[out=70,in=204](0,1.1) (sym)to[out=-10,in=-100](.83,0);
+\end{scope}
+\draw[ForceRed,-Stealth,very thick] (.77,2.41)to[out=21,in=168](7.95,2.58);
+\node at (-3.35,-2.16){(b)};
+\foreach \x/\n in {0/2,7.9/4}{
+\begin{scope}[shift={(\x,-6.44)}]
+\draw[profile,fill=Light](-1.65,0)rectangle(1.65,3.3);
+\draw[axis](-1.65,3.3)--++(0,.73)node[above]{$y$};
+\draw[axis](1.65,0)--++(.72,0)node[right]{$x$};
+\foreach \i in {0,...,\n}{
+ \draw[mesh]({-1.65+\i*3.3/\n},0)--++(0,3.3)(-1.65,{\i*3.3/\n})--++(3.3,0);}
+\foreach \i in {0,...,\n}\foreach \j in {0,...,\n}
+ \node[joint] at ({-1.65+\i*3.3/\n},{\j*3.3/\n}){};
+\draw[Guide](.86,3.3)--(.37,3.8)node[above,ForceRed]{$u=\dfrac{\partial u}{\partial x}=0$};
+\draw[Guide](-.96,0)--(-.52,-.5)node[below]{$\dfrac{\partial u}{\partial y}=0,\quad \dfrac{\partial^2u}{\partial x\partial y}=0$};
+\draw[Guide](-1.65,2.1)--(-2.18,2.32)node[left,align=right]{$\dfrac{\partial u}{\partial x}=0$\\[5pt]$\dfrac{\partial^2u}{\partial x\partial y}=0$};
+\draw[Guide](1.65,1.95)--(2.06,2.32)node[right,align=left,ForceRed]{$u=0$\\[3pt]$\dfrac{\partial u}{\partial y}=0$};
+\node at (2.94,.72){$\n\times\n$ mesh};
+\end{scope}}
+\end{tikzpicture}
