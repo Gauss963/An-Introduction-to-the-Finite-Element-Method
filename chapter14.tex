@@ -1,0 +1,96 @@
+% Source PDF 717
+\chapter{Prelude to Advanced Topics}
+\origpage{711}%
+\section{Introduction}
+
+The introduction to the finite element method presented in the preceding chapters is sufficient to provide the essential background for the development of finite element models and the associated computer programs for most linear boundary, initial, and eigenvalue problems in one and two dimensions. The background should also help one to intelligently use commercially available finite element software. However, there are many additional ideas that deserve some attention. In this chapter, we discuss some immediate extensions of the material presented in Chapters 8 through 12. These include alternative finite element models, finite element models of three-dimensional problems, finite element analysis of nonlinear problems, and errors in finite element analysis. The discussions presented here are brief and they are only meant to give some idea of the applicability of the finite element method to these advanced topics. The reader interested in a detailed treatment of any of these topics should consult the books listed at the end of the chapter.
+
+\section{Alternative Finite Element Models}
+
+\subsection{Introductory Comments}
+
+The finite element models presented in Chapters 3 through 12 were based on \emph{weak formulations} of governing differential equations. These models can be termed the \emph{Ritz finite element models} or \emph{weak-form finite element models}. The phrase “Galerkin finite element models” is used in the literature often to mean the weak-form (Ritz) models. A truly Galerkin finite element model is based on weighted integral statements and not on weak forms. This distinction is made here to differentiate between Galerkin’s method and the Ritz method. In most cases, especially when the governing differential equations contain derivatives of even order, weak forms (which always include the natural boundary conditions) can be developed using the three-step procedure. In some cases, the governing equations may be recast in an alternative form that facilitates the use of lower-order ($C^0$) interpolations. In this section, we discuss a couple of such formulations and demonstrate the use of the weighted residual methods of Section~2.5.5 to develop alternative finite element models. More specifically, we shall study the following formulations:
+% Source PDF 718
+\origpage{712}%
+\begin{enumerate}
+\item Weighted residual formulations
+
+\item Mixed formulations
+\end{enumerate}
+
+While specific sets of equations are chosen to illustrate the basic ideas behind the two formulations, the ideas are applicable to other field equations and to two- and three-dimensional problems.
+
+\subsection{Weighted Residual Finite Element Models}
+
+In a weak formulation, integration by parts is used to introduce the secondary variables (i.e., natural boundary conditions) into the integral form. On the other hand, weighted residual methods are based on a weighted integral statement of a given differential equation and no integration by parts is employed. They are the natural and only choice for first-order equations, which do not admit a weak formulation. For second- and higher-order equations, we have a choice between the weak formulation and the weighted residual formulation to construct finite element models that will be different from each other. We begin with the description of weighted residual finite element models of a first-order differential equation in one dimension.
+
+\topic{First-Order Equation in One Dimension}
+Consider the first-order equation
+\[a\frac{\dd u}{\dd x} + cu = f \quad \text{for } 0 < x < L\tag{14.2.1}\]
+where $a$, $c$, and $f$ are given functions of $x$. An example of a situation in which the above equation arises is given by Newton's law of cooling of a body with temperature $u$ in an environment at temperature $u_0$:
+\[\frac{\dd u}{\dd x} + k(u - u_0) = 0\]
+which is the same as (14.2.1) with $c = k$, $a = 1$, and $f = ku_0$.
+
+When $u$ is approximated by an $n$-parameter approximation
+\[u(x) \approx u_h^e(x) = \sum_{j=1}^n u_j^e \psi_j^e(x)\tag{14.2.2}\]
+we need $n$ algebraic equations to solve for the parameters $u_j^e$. The $n$ equations are provided by $n$ different (i.e., linearly independent) choices of the weight function $w$ in the weighted residual statement
+\[0 = \int_{x_a}^{x_b} w R_e \dd x, \quad R_e = \left( a \frac{\dd u_h^e}{\dd x} + cu_h^e - f \right)\tag{14.2.3}\]
+where $R_e$ is the error, called the \emph{residual}, in the approximation of the differential equation. Different choices of $w$ dictate different methods.
+
+Since the equation under consideration is first-order, there is no advantage in transferring the derivative to the weight function $w$. Note that there are no “flux” terms in (14.2.3). An examination of the weighted integral statement (14.2.3) shows that the minimum differentiability on the approximation functions $\psi_j$ is the same as in the original differential
+% Source PDF 719
+\origpage{713}%
+equation. In the present case, $\psi_j$ should be once-differentiable with respect to $x$. Consequently, the Lagrange family of interpolation functions (i.e., $C^0$ approximations) are admissible.
+
+The only requirements on the weight function $w$ are that it (a) be integrable in the sense that (14.2.3) can be evaluated and (b) belong to a linearly independent set $\{w_i\}_{i=1}^n$ so that the resulting algebraic equations are solvable. The $i$th algebraic equation is obtained by replacing $w$ in (14.2.3) with $w_i$. Different choices for the set $\{w_i\}$ have been suggested, and the resulting models bear the names of the original scientists who suggested them. The best-known choices for $w_i$ are given below.
+\begin{enumerate}
+\item Petrov--Galerkin method: $w_i = \phi_i$ and $\phi_i \neq \psi_i$
+
+\item Bubnov--Galerkin method: $w_i = \psi_i$
+
+\item Collocation method: $w_i = \delta(x - x_i)$, the Dirac delta function\hfill (14.2.4)
+
+\item Subdomain method: $w_i = \delta_{ij}$ (i.e., $w_i = 1$ in the $i$th subdomain)
+
+\item Least-squares method: $w_i = A(\psi_i)$, where $A$ is the operator in the differential equation $Au = f$
+\end{enumerate}
+
+Although the least-squares method is listed as a member of weighted residual methods, it is based on the idea of minimizing the error ($R_e$) introduced in the approximation of an equation. The finite element models of (14.2.1), based on various methods, are discussed next.
+
+\emph{The Petrov--Galerkin Model.} Substitute (14.2.3) for $u$ and $w = \phi_i$ into (14.2.2) to obtain
+\[0 = \sum_{j=1}^n K_{ij} u_j - f_i \quad \text{or} \quad [K^e]\{u^e\} = \{f^e\}\tag{14.2.5a}\]
+where
+\[K_{ij}^e = \int_{x_a}^{x_b} \left( a \phi_i^e \frac{\dd \psi_j^e}{\dd x} + c \phi_i^e \psi_j^e \right) \dd x, \quad f_i^e = \int_{x_a}^{x_b} \phi_i^e f \dd x\tag{14.2.5b}\]
+\emph{The Bubnov--Galerkin Model.} Here we substitute $w = \psi_i^e$ into (14.2.3) to obtain the finite element model
+\[[K^e]\{u^e\} = \{f^e\}\tag{14.2.6a}\]
+where
+\[K_{ij}^e = \int_{x_a}^{x_b} \left( a \psi_i^e \frac{\dd \psi_j^e}{\dd x} + c \psi_i^e \psi_j^e \right) \dd x, \quad f_i^e = \int_{x_a}^{x_b} \psi_i^e f \dd x\tag{14.2.6b}\]
+\emph{Collocation Model.} In this case, we take $w = \delta(x - x_i)$, the Dirac delta function. The collocation points $x_i$ can be chosen arbitrarily, usually as the quadrature points in $\Omega_e = [x_a, x_b]$. We have
+\[K_{ij}^e = a(x_i) \frac{\dd \psi_j^e}{\dd x}(x_i) + c(x_i) \psi_j^e(x_i), \quad f_i^e = f(x_i)\tag{14.2.7}\]
+\emph{Subdomain Model.} In this model the element domain $\Omega_e$ is subdivided further into $n$ subdomains. The weight function for the $i$th subdomain $\Omega_i^e$ is unity over the subdomain
+% Source PDF 720
+\origpage{714}%
+and zero outside it
+\[w(x) = \begin{cases} 1 & \text{for } x \in \Omega_i^e \\ 0 & \text{for } x \notin \Omega_i^e \end{cases}\tag{14.2.8}\]
+We obtain
+\[K_{ij}^e = \int_{\Omega_i^e} \left( a \frac{\dd \psi_j^e}{\dd x} + c\psi_j^e \right) \dd x, \quad f_i^e = \int_{\Omega_i^e} f \dd x\tag{14.2.9}\]
+\emph{Least-Squares Model.} The weight function in this case is $w \equiv A(\psi_i) = a(\dd \psi_i^e/\dd x) + c\psi_i^e$. Consequently, we have
+\[K_{ij}^e = \int_{x_a}^{x_b} \left( a \frac{\dd \psi_i^e}{\dd x} + c\psi_i^e \right) \left( a \frac{\dd \psi_j^e}{\dd x} + c\psi_j^e \right) \dd x\tag{14.2.10a}\]
+\[f_i^e = \int_{x_a}^{x_b} \left( a \frac{\dd \psi_i^e}{\dd x} + c\psi_i^e \right) f \dd x\tag{14.2.10b}\]
+Note that only the least-squares method gives a symmetric coefficient matrix. This is a strong point (in addition to the fact that it actually minimizes the error $R_e$) of the least-squares method over other methods.
+
+\examplehead{14.2.1}{}
+Here, we solve Eq. (14.2.1) with the boundary condition $u(0) = 1$ and data $a = 1, c = 2, f = 1$, and $L = 1$. We shall use two linear elements in the domain.
+
+For the Bubnov--Galerkin model, we have
+\[[K^e] = \frac{1}{2} \begin{bmatrix} -1 & 1 \\ -1 & 1 \end{bmatrix} + \frac{h_e}{3} \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}, \quad \{f^e\} = \frac{h_e}{2} \begin{Bmatrix} 1 \\ 1 \end{Bmatrix}\tag{14.2.11}\]
+The assembled equations (here, assembly is required only to reduce the number of equations to the number of unknowns) are given by
+\[\left( \frac{1}{2} \begin{bmatrix} -1 & 1 & 0 \\ -1 & 0 & 1 \\ 0 & -1 & 1 \end{bmatrix} + \frac{1}{6} \begin{bmatrix} 2 & 1 & 0 \\ 1 & 4 & 1 \\ 0 & 1 & 2 \end{bmatrix} \right) \begin{Bmatrix} U_1 \\ U_2 \\ U_3 \end{Bmatrix} = \frac{1}{4} \begin{Bmatrix} 1 \\ 2 \\ 1 \end{Bmatrix}\tag{14.2.12}\]
+Using the boundary condition, $U_1 = 1$, we obtain the following condensed equations:
+\[\frac{1}{6} \begin{bmatrix} 4 & 4 \\ -2 & 5 \end{bmatrix} \begin{Bmatrix} U_2 \\ U_3 \end{Bmatrix} = \frac{1}{6} \begin{Bmatrix} 5 \\ 1.5 \end{Bmatrix}\tag{14.2.13}\]
+The solution is $U_2 = 0.6786$ and $U_3 = 0.5714$. The exact solution of the problem is
+\[u(x) = u(0)\e^{-(c/a)x} - \frac{f}{c}(1 - \e^{-(c/a)x}) = \e^{-2x} - \frac{1}{2}(1 - \e^{-2x})\tag{14.2.14}\]
+The exact values of $u$ at $x = \frac{1}{2}$ and $1$ are 0.6389 and 0.5677, respectively.
+
+For the collocation model, we choose $x_1 = \frac{1}{3}h_e$ and $x_2 = \frac{2}{3}h_e$, and obtain
+\[[K^e] = \frac{1}{h_e} \begin{bmatrix} -1 & 1 \\ -1 & 1 \end{bmatrix} + \frac{2}{3} \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}, \quad \{f^e\} = \begin{Bmatrix} 1 \\ 1 \end{Bmatrix}\tag{14.2.15}\]

@@ -63,14 +63,14 @@ def plots():
 \draw[Guide] (0,65)--(-24,51)node[left,Ink]{$\phi_x=0$}
  (42,0)--(30,-28)node[below,Ink]{$\phi_y=0$}
  (55:102)--(99,101)node[right,Ink]{$w=\phi_x=\phi_y=0$};
-\node[align=left,anchor=west] at (109,-53){$E=100$ psi, $\nu=0.3$,\\[3pt]$\rho=10\ \mathrm{slugs/in.^3}$,\\[3pt]$R=100$ in., $h=20$ in.,\\[3pt]$q_0=1$ psi, $\Delta t=2.5$ s,\\[3pt]$\alpha=0.5,\ \gamma=0.5$};''']
+\node[align=left,anchor=west] at (112,-55){$E=100$ psi, $\nu=0.3$,\\[3pt]$\rho=10\ \mathrm{slugs/in.^3}$,\\[3pt]$R=100$ in., $h=20$ in.,\\[3pt]$q_0=1$ psi, $\Delta t=2.5$ s,\\[3pt]$\alpha=0.5,\ \gamma=0.5$};''']
     for j,(x,y) in enumerate(points,1):a.append(r'\coordinate (p%d) at (%.5f,%.5f);'%(j,x,y))
     for path in [[5,6,7,8,9],[15,16,17,18,19],[7,12,17,22,27]]:
         a.append(r'\draw[mesh] '+'--'.join('(p%d)'%i for i in path)+';')
     for j in range(1,30):
         a.append(r'\node[dot] at (p%d){};'%j)
-        pos={1:'below left',3:'below left=1pt',7:'below left=1pt',11:'below left=1pt',17:'left=2pt,yshift=-2pt',21:'below=1.5pt',22:'right=1.5pt',23:'left=1.5pt',26:'above right=5pt',27:'above right=5pt',28:'above right=5pt',29:'above left'}
-        if j in [2,5,10,15,20,25]:pos[j]='below=2pt' if j!=25 else 'above right=2pt'
+        pos={1:'below left=1.4pt',3:'below left=1pt',7:'left=1.8pt,yshift=-1pt',11:'below left=1pt',17:'left=2pt,yshift=1pt',21:'below=1.5pt',22:'right=1.5pt',23:'left=1.5pt',26:'above right=5pt',27:'above right=5pt',28:'above right=5pt',29:'above left'}
+        if j in [2,5,10,15,20,25]:pos[j]='below=2pt' if j!=25 else 'below right=3pt'
         if j in [4,9,14,19,24]:pos[j]='left=2pt'
         if j in pos:a.append(r'\node[%s,font=\scriptsize] at (p%d){%d};'%(pos[j],j,j))
     a.append(r'\end{tikzpicture}')
