@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light](0,-2)--(0,2)--(3.5,2)--(3.5,.54)--(5.9,.54)--(5.9,-.54)--(3.5,-.54)--(3.5,-2)--cycle;
+\draw[axis](0,0)--(0,2.94)node[left]{$y$};
+\draw[axis,dash dot](0,0)--(6.69,0)node[right]{$x$};
+\draw[measure](0,2.34)--node[above]{$L_1$}(3.5,2.34);
+\draw[measure](3.5,1.1)--node[above]{$L_2$}(5.9,1.1);
+\draw[measure](-.47,0)--node[left]{$R_1$}(-.47,2);
+\draw[measure](6.21,0)--(6.21,.54);
+\draw[Guide] (6.21,.27)--(6.57,.97)node[above]{$R_2$}
+ (0,0)--(-.66,0) (0,2)--(-.66,2) (3.5,2)--(3.5,2.65)
+ (5.9,.54)--(5.9,1.33) (5.9,.54)--(6.37,.54);
+\begin{scope}[xshift=7.66cm,yshift=1.34cm]
+\draw[profile,fill=Light](0,0)--(6.72,0)--(6.72,-.65)--(4,-.65)--(4,-2.19)--(0,-2.19)--cycle;
+\foreach \y in {.23,.43,.54,.65}\draw[mesh](0,-\y)--(6.72,-\y);
+\foreach \y in {.78,.9,1.23,1.64,1.89,2.05}\draw[mesh](0,-\y)--(4,-\y);
+\foreach \x in {1.6,2.8,3.55,3.75,3.9,4}\draw[mesh](\x,0)--(\x,-2.19);
+\foreach \x in {4.15,4.37,4.88,5.65}\draw[mesh](\x,0)--(\x,-.65);
+\draw[Guide](0,-.48)--(-.4,.38)node[above,draw=Guide,align=left,Ink]{$v_x=v_x(y)$\\$v_y=0$}
+ (1.1,0)--(1.63,.49)node[right,Ink]{Line of symmetry}
+ (3.42,-2.19)--(2.86,-2.75)node[left,Ink]{$v_x=v_y=0$}
+ (4.47,-.65)--(4.97,-1.29)node[right,Ink]{$v_x=v_y=0$}
+ (4,-1.76)--(4.91,-1.32);
+\end{scope}
+\end{tikzpicture}

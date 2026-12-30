@@ -1045,8 +1045,11 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 ]
 (figures/fig-13.5.7) (figures/fig-13.5.8) [38
 
-] [39]) (part-13.aux)
+] [39
+
+] (figures/fig-P13.18)
+[40] [41] (figures/fig-P13.45) [42] [43]) [44] (part-13.aux)
 Package rerunfilecheck Info: File `part-13.out' has not changed.
-(rerunfilecheck)             Checksum: 1BB3CAFC74C0C60FBB2503CDE04B4419;1743.
+(rerunfilecheck)             Checksum: 4DCF08A5D52203EB0B77D515F7E7FA68;2081.
  )
-Output written on part-13.xdv (39 pages, 1648972 bytes).
+Output written on part-13.xdv (44 pages, 1819632 bytes).

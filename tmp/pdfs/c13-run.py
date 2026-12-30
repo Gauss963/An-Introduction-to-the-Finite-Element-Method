@@ -552,7 +552,22 @@ pages[710]='\\clearpage\n'+pages[710]
 for j in (7,8):
  edit(710,(r'\bookfig{13.5.'+str(j)+'}',r'\hypertarget{fig.13.4.'+str(j)+r'}{}\bookfig{13.5.'+str(j)+'}'))
 pages[710]+='\\clearpage\n'
+for i in range(711,716):
+ def probs(s):
+  if i==711:s=s.replace(r'\begin{enumerate}','').replace(r'\end{enumerate}','')
+  s=re.sub(r'(?m)^(?:\\item )?(13\.\d+(?:--13\.\d+)?) ',r'\\problem{\1} ',s)
+  s=re.sub(r'(?m)^Figure P(13\.\d+)$',r'\\bookfig{P\1}{}',s)
+  return s
+ page(i,probs)
+edit(713,('v_i','v_x'))
+for i in [715,716]:
+ page(i,lambda s:s.replace(r'\begin{enumerate}',r'\begin{enumerate}[resume]').replace(r'\topic{Fluid Mechanics}'+'\n'+r'\begin{enumerate}[resume]',r'\topic{Fluid Mechanics}'+'\n'+r'\begin{enumerate}').replace('Bathé','Bathe'))
+edit(715,(r'\topic{Fluid Mechanics}',r'\begingroup\small\topic{Fluid Mechanics}'))
+pages[716]+='\\endgroup\n'
+edit(712,(r'\rho_s c_p',r'\rho\,c_p'))
+edit(714,('$(a) 2','(a) $2'),('$(b) 4','(b) $4'))
+page(710,lambda s:re.sub(r'\\hypertarget\{fig.13.4.(\d)\}\{\}\\bookfig\{13.5.\d\}\{(.+?)\}\n',r'\\begin{figure}[H]\\centering\\hypertarget{fig.13.4.\1}{}\\input{figures/fig-13.5.\1}\\figcap{13.5.\1}{\2}\\end{figure}\n',s))
 for i in list(pages):
- if i>710:del pages[i]
+ if i>716:del pages[i]
 from finalize import finish
 finish()

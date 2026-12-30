@@ -1426,7 +1426,221 @@ A description of finite element computer program \textbf{FEM2D} and its applicat
 \clearpage
 % Source PDF 710
 \origpage{704}%
-\hypertarget{fig.13.4.7}{}\bookfig{13.5.7}{The geometry, boundary conditions, and finite element mesh of the clamped circular plate of Example 13.4.8.}
+\begin{figure}[H]\centering\hypertarget{fig.13.4.7}{}\input{figures/fig-13.5.7}\figcap{13.5.7}{The geometry, boundary conditions, and finite element mesh of the clamped circular plate of Example 13.4.8.}\end{figure}
 
-\hypertarget{fig.13.4.8}{}\bookfig{13.5.8}{Center deflection and stress versus time for the clamped circular plate of Example 13.4.8.}
+\begin{figure}[H]\centering\hypertarget{fig.13.4.8}{}\input{figures/fig-13.5.8}\figcap{13.5.8}{Center deflection and stress versus time for the clamped circular plate of Example 13.4.8.}\end{figure}
 \clearpage
+% Source PDF 711
+\origpage{705}%
+\backsection{Problems}
+
+Note that most of the problems may be analyzed using \textbf{FEM2D}. The results obtained from the program should be evaluated for their accuracy in the light of analytical solutions for qualitative understanding of the solutions of the problems. New problems can be generated from those given here by changing the problem data, mesh, type of element, etc. For time-dependent problems, the time step (whose order of magnitude is given by the critical time step) and number of time steps should be chosen such that the solution pattern is established or a steady state is reached. When specific material properties are not given, use values such that the solution can be interpreted as the nondimensional solution of the problem.
+
+\topic{General Field Problems (Chapter 8)}
+\problem{13.1} Investigate the convergence of solutions to Problem 8.18 using $2 \times 2$, $4 \times 4$, and $8 \times 8$ meshes of linear triangular elements, and compare the results (in graphical or tabular form) with the analytical solution.
+
+\problem{13.2} Repeat Problem 13.1 with rectangular elements.
+
+\problem{13.3} Repeat Problem 13.1 for the case $u_0(x) = 1$ (see Problem 8.19 for the analytical solution).
+
+\problem{13.4} Repeat Problem 13.3 with rectangular elements.
+
+\problem{13.5} Investigate the convergence of the solution to Problem 8.23 using $2 \times 2$, $4 \times 4$, and $8 \times 8$ meshes of linear triangular elements and equivalent meshes of quadratic triangular elements. \emph{Answer:} For a $4 \times 4$ mesh of quadratic triangles, the values of $u(x, 0.125)$ at nodes 11 through 17 are 0.1145, 0.1977, 0.2829, 0.3787, 0.4880, 0.6111, and 0.7436.
+
+\problem{13.6} Repeat Problem 13.5 using rectangular elements. \emph{Answer:} For a $4 \times 4$ mesh of quadratic rectangles, the values of $u(x, 0.125)$ at nodes 11 through 17 are 0.1165, 0.1982, 0.2834, 0.3789, 0.4884, 0.6114, and 0.7449.
+
+\problem{13.7} Analyze the axisymmetric problem in Problem 8.26 using $4 \times 1$ and $8 \times 1$ linear rectangular elements, and compare the solution with the exact solution. \emph{Answer:} For a $8 \times 1$ mesh the values at $r = 0$, 0.005, 0.01, 0.015 and 0.02 are: $U_1 = 150.53$, $U_3 = 147.05$, $U_5 = 137.59$, and $U_7 = 121.91$. The exact values are $T_1 = 150.0$, $T_2 = 146.875$, $T_3 = 137.50$, and $T_4 = 121.875$.
+
+\problem{13.8} Analyze the axisymmetric problem in Problem 8.27 using $4 \times 4$ and $8 \times 8$ meshes of linear rectangular elements.
+
+\problem{13.9} Analyze Problem 8.18 for eigenvalues (take $c = 1.0$), using a $4 \times 4$ uniform mesh of triangular elements. Calculate the critical time step for a parabolic equation. \emph{Answer:} $\Delta t_{\text{cri}} = 2.172 \times 10^{-3}$.
+
+\problem{13.10} Analyze Problem 8.18 using a $4 \times 4$ mesh of triangles for transient response. Assume zero initial conditions. Use $\alpha = 0.5$ and $\Delta t = 0.001$. Investigate the stability of the solution when $\alpha = 0.0$ and $\Delta t = 0.0025$. The number of time steps should be such that the solution reaches its peak value or a steady state.
+
+\problem{13.11} Analyze Problem 8.23 for transient response (take $c = 1.0$) using a $4 \times 4$ mesh of linear rectangular elements and a $2 \times 2$ mesh of nine-node quadratic rectangular elements. Assume zero initial conditions. Investigate the stability and accuracy of the Crank--Nicolson scheme ($\alpha = 0.5$) and the forward difference scheme ($\alpha = 0$).
+
+\problem{13.12} Repeat Problem 13.11 for the axisymmetric problem in Fig.~P8.27. Assume zero initial conditions.
+
+% Source PDF 712
+\origpage{706}%
+\topic{Heat Transfer (Chapter 8)}
+\problem{13.13} Analyze the heat transfer problem in Problem 8.28 using an $8 \times 16$ mesh of linear triangular elements and an equivalent mesh of linear rectangular elements.
+
+\problem{13.14} Analyze the heat transfer problem in Fig.~P8.29.
+
+\problem{13.15} Analyze Problem 8.30 for nodal temperatures and heat flow across the boundaries. Use the following data: $k = 30 \text{ W}/(\text{m} \cdot ^\circ\text{C})$, $\beta = 60 \text{ W}/(\text{m}^2 \cdot ^\circ\text{C})$, $T_\infty = 0^\circ\text{C}$, $T_0 = 100^\circ\text{C}$, $q_0 = 2 \times 10^5 \text{ W}/\text{m}^2$, $g_0 = 10^7 \text{ W}/\text{m}^3$, and $a = 1 \text{ cm}$.
+
+\problem{13.16} Repeat Problem 13.15 with an equivalent mesh of triangular elements.
+
+\problem{13.17} Analyze Problem 8.35 for nodal temperature and heat flows across the boundary. Take $k = 5 \text{ W}/(\text{m} \cdot ^\circ\text{C})$.
+
+\problem{13.18} Consider heat transfer in a rectangular domain with a central heated circular cylinder (see Fig.~P13.18 for the geometry). Analyze the problem using the mesh of linear quadrilateral elements shown in Fig.~13.4.2(b).
+
+\bookfig{P13.18}{}
+
+\problem{13.19} Analyze the heat transfer problem in Fig.~P8.31 with (a) $2 \times 2$ and (b) $4 \times 4$ meshes of linear rectangular elements.
+
+\problem{13.20} Repeat Problem 13.19 with triangular elements.
+
+\problem{13.21} Analyze the problem in Fig.~P8.32 with (a) $3 \times 3$, and (b) $6 \times 6$ meshes of linear rectangular elements. Take $k = 10 \text{ W}/(\text{m} \cdot ^\circ\text{C})$.
+
+\problem{13.22} Repeat Problem 13.21 with linear triangular elements.
+
+\problem{13.23} Analyze the heat transfer problem in Fig.~P8.34 with a $4 \times 4$ mesh of linear rectangular elements and an equivalent mesh of quadratic (nine-node) elements. Take $a = 1 \text{ cm}$, $T_0 = 100^\circ\text{C}$, and $k = 3 \text{ W}/(\text{m} \cdot ^\circ\text{C})$.
+
+\problem{13.24} Analyze the problem in Fig.~P8.35 for transient response using (a) $\alpha = 0$ and (b) $\alpha = 0.5$. Use $c = \rho\,c_p = 1.0$.
+
+\problem{13.25} Analyze the axisymmetric problem in Fig.~P8.26 using the Crank--Nicolson method. Use an $8 \times 1$ mesh of linear rectangular elements. Use $c = \rho c_p = 3.6 \times 10^6 \text{ J}/(\text{m}^3 \cdot \text{K})$.
+
+\topic{Groundwater and Inviscid Flows (Chapter 8)}
+\problem{13.26} Analyze the groundwater flow in Problem 8.38 using the mesh of linear quadrilateral elements in Fig.~8.3.8 (remove the diagonal lines to obtain the mesh of quadrilateral elements).
+% Source PDF 713
+\origpage{707}%
+\problem{13.27} Repeat Problem 13.26 with the mesh of linear triangular elements shown in Fig.~8.3.8.
+
+\problem{13.28} Analyze Problem 8.39 with an $8 \times 4$ mesh of (a) linear triangular elements and (b) linear quadrilateral elements.
+
+\problem{13.29} Repeat Problem 8.39 with a $4 \times 2$ mesh of (a) quadratic triangular elements and (b) quadratic (nine-node) quadrilateral elements.
+
+\problem{13.30} Analyze Problem 8.37 using linear rectangular elements and an equivalent mesh of quadratic rectangular elements. Use an $8 \times 6$ mesh in the first rectangle and an $8 \times 4$ mesh in the second. The meshes should be refined in the horizontal direction to have smaller elements around the sheet pile.
+
+\problem{13.31} Analyze the flow around a cylinder of elliptical cross section (see Fig.~P8.41). Use the symmetry and an appropriate mesh of linear triangular elements. Use the stream function approach.
+
+\problem{13.32} Repeat Problem 13.31 using the velocity potential formulation.
+
+\topic{Membrane and Torsion Problems (Chapter 8)}
+\problem{13.33} Analyze the torsion of a member of circular cross section (see Fig.~P8.43) for the state of shear stress distribution. Investigate the accuracy with mesh refinements (by subdividing the mesh in Fig.~P8.43 with horizontal and vertical lines).
+
+\problem{13.34} Analyze the torsion problem in Fig.~P8.45.
+
+\problem{13.35} Analyze the hollow-cross-section torsion problem in Fig.~P8.46 using a mesh of (a) linear triangular elements in an octant and (b) linear rectangular elements in a quadrant. The meshes should be nodewise equivalent.
+
+\problem{13.36} Analyze the rectangular membrane problem in Fig.~P8.48 with $4 \times 4$ and $8 \times 8$ meshes of linear rectangular elements in the computational domain. Take $a_{11} = a_{22} = 1$ and $f_0 = 1$.
+
+\problem{13.37} Repeat Problem 13.36 with equivalent meshes of quadratic elements.
+
+\problem{13.38} Determine the eigenvalues of the rectangular membrane in Fig.~P8.48 using a $4 \times 4$ mesh of linear rectangular elements in the half-domain. Use $c = 1.0$.
+
+\problem{13.39} Determine the eigenvalues of the circular membrane problem in Fig.~P8.49 with a mesh of four quadratic triangular elements. Use $c = 1.0$.
+
+\problem{13.40} Determine the transient response of the problem in Fig.~P8.49 (see Problem 13.39). Assume zero initial conditions, $c = 1$ and $f_0 = 1$. Use $\alpha = \gamma = 0.5$ and $\Delta t = 0.05$, and plot the center deflection versus time $t$ for $t = 0$ to $t = 2.4$.
+
+\topic{Viscous Incompressible Fluids (Chapter 10)}
+\problem{13.41} Analyze the viscous flow problem in Problem 10.8 using an $8 \times 8$ mesh of linear rectangular elements. Plot the horizontal velocity $u(0.5, y)$ versus $y$, and the pressure along the top surface of the cavity. Investigate the effect of the penalty parameter on the solution (see Fig.~P10.8).
+
+\problem{13.42} Repeat Problem 13.41 with nine-node quadratic elements.
+
+\problem{13.43} Analyze the slider bearing problem of Example~10.6.2 to investigate the effect of the penalty parameter on the velocity and pressure fields. Use an $8 \times 8$ mesh of linear rectangular elements.
+
+\problem{13.44} Repeat Problem 13.43 with nine-node quadratic elements.
+
+\problem{13.45} Analyze the problem of a viscous incompressible fluid being squeezed through a 4:1 contraction, as shown in Fig.~P13.45. Take $L_1 = 10$, $L = 6$, $R_1 = 4$, and $R_2 = 1$, and linear quadrilateral elements. The inlet velocity $v_x(y)$ is the fully developed solution of the flow between parallel plates. Plot the velocity $v_x(x, y)$ and pressure along the horizontal centerline.
+% Source PDF 714
+\origpage{708}%
+\bookfig{P13.45}{}
+
+\problem{13.46} Analyze the cavity problem in Problem 13.41 for its transient solution. Use $\rho = 1.0$, zero initial conditions, penalty parameter $\gamma = 10^8$, time parameter $\alpha = 0.5$, and a time step of $\Delta t = 0.005$ to capture the evolution of $v_x(0.5, y)$ with time.
+
+\problem{13.47} Analyze the slider bearing problem of Example~10.6.2 for its transient solution. Use $\rho = 20$, zero initial conditions, $\gamma = 10^8$, $\alpha = 0.5$, and a time step of $10^{-4}$.
+
+\topic{Plane Elasticity (Chapter 11)}
+\problem{13.48} Analyze the plane elasticity problem in Fig.~P11.7 using $10 \times 4$ mesh of linear rectangular elements. Evaluate the results (i.e., displacements and stresses) qualitatively. Use the plane stress assumption.
+
+\problem{13.49} Repeat Problem 13.48 using triangular elements.
+
+\problem{13.50--13.59} Analyze the plane elasticity problems shown in Figs.~P11.1--11.3 and P10.10--P10.16 using suitable meshes of triangular or rectangular elements (the instructor should specify the element type and mesh).
+
+\problem{13.60} Analyze the plane elasticity problem in Fig.~P11.7 for natural frequencies. Use a density of $\rho = 0.0088 \text{ kg/cm}^3$.
+
+\problem{13.61} Repeat Problem 13.60 with triangular elements.
+
+\problem{13.62} Analyze the plane elasticity problem in Fig.~P11.7 for the transient response. Use $\alpha = \frac{1}{2}$, $\gamma = \frac{1}{2}$, and $\Delta t = 10^{-5}$. Assume zero initial conditions.
+
+\problem{13.63--13.66} Analyze Problems 13.50--13.53 for transient response. Use $\alpha = \frac{1}{2}$, $\gamma = \frac{1}{2}$, and $\Delta t \approx \Delta t_{cri}$.
+
+\topic{Plate Bending (Chapter 12)}
+\problem{13.67} Analyze the plate problem in Fig.~P12.2 using (a) $2 \times 4$ and (b) $4 \times 8$ meshes of CPT(N) elements in the half-plate, and compare the maximum deflections and stresses. Use $E = 10^7 \text{ psi}$, $\nu = 0.25$, $h = 0.25 \text{ in.}$, and $q_0 = 10 \text{ lb/in.}^2$.
+
+\problem{13.68} Repeat Problem 13.67 with a CPT(C) element.
+
+\problem{13.69} Repeat Problem 13.67 with an $4 \times 8$ mesh of linear plate elements and a $2 \times 4$ mesh of nine-node quadratic plate elements based on the first-order plate theory.
+
+\problem{13.70--13.72} Analyze the plate bending problems shown in Figs.~P12.3, P12.4 and P12.8 with the CPT (C) elements. Use the meshes shown in the figures, and take $E = 10^7 \text{ psi}$, $\nu = 0.25$, $h = 0.25 \text{ in.}$, and $q_0 = 10 \text{ lb/in.}^2$.
+% Source PDF 715
+\origpage{709}%
+\problem{13.73--13.75} Repeat Problems 13.70--13.72 using SDT and meshes shown in Figs.~P12.3, P12.4, and P12.8.
+
+\problem{13.76} Analyze the annular plate in Fig.~P12.5 using a four element mesh of CPT(C) elements. Use $E = 10^7$ psi, $\nu = 0.25$, $a = 10$ in., $b = 5$ in., $h = 0.25$ in., and $Q_0 = 1$ lb/in.
+
+\problem{13.77} Repeat Problem 13.76 with four-node SDT elements.
+
+\problem{13.78} Analyze the plate problem in Fig.~P12.2 for its transient response. Use a mesh of $2 \times 4$ CPT(N) elements and $E = 10^7$ psi, $\nu = 0.25$, $\rho = 1$ lb/in.\textsuperscript{3}, $h = 0.25$ in., $q_0 = 10$ lb/in., $\Delta t = 0.05$, and $\alpha = \gamma = 0.5$.
+
+\problem{13.79} Repeat Problem 13.78 using $2 \times 4$ mesh of four-node SDT elements.
+
+\problem{13.80} Determine the transient response of the annular plate in Fig.~P12.5 using four SDT elements, $\Delta t = 0.05$, $\rho = 1.0$, and $\alpha = \gamma = 0.5$. Plot the deflection at node 1 as a function of time for at least two periods.
+
+\backsection{References for Additional Reading}
+
+\begingroup\small\topic{Fluid Mechanics}
+\begin{enumerate}
+\item Bird, R. B., Stewart, W. E., and Lightfoot, E. N., \emph{Transport Phenomena}, John Wiley, New York, 1960.
+
+\item Gresho, P. M. and Sani, R. L., \emph{Incompressible Flow and the Finite Element Method}, John Wiley, West Sussex, UK, 2000.
+
+\item Schlichting, H., \emph{Boundary-Layer Theory} (translated by Kestin, J.), 7th ed., McGraw-Hill, New York, 1979.
+
+\item Verruijt, A., \emph{Theory of Groundwater Flow}; Gordon and Breach, New York, 1970.
+
+\item White, F. M., \emph{Fluid Mechanics}, 4th ed., McGraw-Hill, New York, 1999.
+\end{enumerate}
+
+\topic{Heat Transfer}
+\begin{enumerate}[resume]
+\item Carslaw, H. S. and Jaeger, J. C., \emph{Conduction of Heat in Solids}, Oxford University Press, Oxford, 1959.
+
+\item Holloman, J. P., \emph{Heat Transfer}, 7th ed., McGraw-Hill, New York, 1990.
+
+\item Kreith, F. and Bohn, M. S., \emph{Principles of Heat Transfer}, 5th ed., West Publishing Co., St. Paul, MN 1993.
+
+\item Myers, G. E., \emph{Analytical Methods in Conduction Heat Transfer}; McGraw-Hill, New York, 1972.
+
+\item Özisik, M. N., \emph{Heat Conduction}, 2nd ed., John Wiley, New York, 1993.
+\end{enumerate}
+
+\topic{Elasticity}
+\begin{enumerate}[resume]
+\item Budynas, R. G., \emph{Advanced Strength and Applied Stress Analysis}, 2nd ed., McGraw-Hill, New York, 1999.
+
+\item Harris, C. M. and Crede, C. E., \emph{Shock and Vibration Handbook}, vol. 1, McGraw-Hill, New York, 1961.
+
+\item Slaughter, W. S., \emph{The Linearized Theory of Elasticity}, Birkhäuser, Boston, MA, 2002.
+
+\item Ugrual, A. C. and Fenster, S. K., \emph{Advanced Strength and Applied Elasticity}, Prentice-Hall, Upper Saddle River, NJ, 1995.
+
+\item Volterra, E. and Gaines, J. H., \emph{Advanced Strength of Materials}, Prentice-Hall, Englewood Cliffs, NJ, 1971.
+\end{enumerate}
+
+\topic{Plates}
+\begin{enumerate}[resume]
+\item Reddy, J. N., \emph{Theory and Analysis of Elastic Plates}, Taylor and Francis, Philadelphia, PA, 1999.
+
+\item Reddy, J. N., \emph{Energy Principles and Variational Methods in Applied Mechanics}, 2nd ed., John Wiley, New York, 2002.
+\end{enumerate}
+% Source PDF 716
+\origpage{710}%
+\begin{enumerate}[resume]
+\item Reddy, J. N., \emph{Mechanics of Laminates Composite Plates and Shells: Theory and Analysis}, 2nd ed., CRC Press, Boca Raton, FL, 2004.
+\item Szilard, R., \emph{Theories and Applications of Plate Analysis}, John Wiley, New York, 2004.
+\item Timoshenko, S. and Woinowsky-Krieger, S., \emph{Theory of Plates and Shells}, 2nd ed., McGraw-Hill, New York, 1959.
+\end{enumerate}
+
+\topic{Computer Implementation}
+\begin{enumerate}[resume]
+\item Akay, H. U., Willhite, P. G., and Didandeh, H., “UCODE2, Version 87.1,” Computational Fluid Dynamics Laboratory, Department of Mechanical Engineering, Indiana University-Purdue University at Indianapolis (IUPUI), Indianapolis, 1987.
+\item Bathe, K. J., \emph{Finite Element Procedures}, Prentice Hall, Englewood Cliffs, NJ, 1996.
+\item Burnett, D. S., \emph{Finite Element Analysis}, Addison-Wesley, Reading, MA, 1987.
+\item Chandrupatla, T. R. and Belegundu, A. D., \emph{Introduction to Finite Elements in Engineering}, 3rd ed., Prentice Hall, Upper Saddle River, NJ, 2002.
+\item Zienkiewicz, O. C. and Taylor, R. L., \emph{The Finite Element Method}, 4th ed., vol. 1 \emph{Basic Formulation and Linear Problems}, McGraw-Hill, London, UK, 1989.
+\end{enumerate}
+\endgroup
