@@ -6,8 +6,8 @@
 \draw[mesh] (0,2)--(4,2) (2,0)--(2,4) (0,0)--(2,2) (2,0)--(4,2) (0,2)--(2,4);
 \draw[axis] (4,0)--(5.21,0) node[right]{$x$};
 \draw[axis] (0,4)--(0,5.33) node[left]{$y$};
-\foreach \x/\y/\i/\pos in {0/0/1/below,2/0/2/below,4/0/3/below,0/2/4/left,2/2/5/{above left},4/2/6/{below right},0/4/7/{above right},2/4/8/{above left}}
-{\node[dot] at (\x,\y){};\ifnum\i=4\node[left] at (-.28,2){4};\else\node[\pos] at (\x,\y){\i};\fi}
+\foreach \x/\y/\i/\pos in {0/0/1/below,2/0/2/below,4/0/3/below,0/2/4/left,2/2/5/{above left},4/2/6/below,0/4/7/{above right},2/4/8/{above left}}
+{\node[dot] at (\x,\y){};\ifnum\i=6\node at (4.21,1.37){6};\else\ifnum\i=4\node[left] at (-.28,2){4};\else\node[\pos] at (\x,\y){\i};\fi\fi}
 \foreach \i/\x/\y in {1/1.31/.67,2/.62/1.36,3/3.31/.67,4/2.64/1.35,5/1.36/2.64,6/.62/3.33,7/2.63/2.62}
 \node[member,minimum size=13pt] at (\x,\y){\i};
 \node[above right] at (2,2){1};\node at (3.44,2.2){2};\node at (2.2,3.49){3};
@@ -20,7 +20,7 @@
 \foreach \s in {.2,.4,...,1}\draw[load] ({2+2.63*\s},{4-1.37*\s})--({2+2*\s},{4-2*\s});
 \draw[axis] (4.96,2.96)--++(-.56,.56) node[above]{$s$};
 \draw[measure] (4.3,1.7)--(4.93,2.33);
-\draw[Guide] (4.68,2.58)--(5.06,2.2) (4.63,2.03)--(5.73,2.63) node[right,Ink]{$p_0$};
+\draw[Guide] (4.68,2.58)--(5.06,2.2) (4.61,2.07)--(5.73,2.63) node[right,Ink]{$p_0$};
 
 \node at (1.61,5.14){(a)};
 \begin{scope}[shift={(.25,-2.65)}]
@@ -41,8 +41,8 @@
 \draw[mesh] (0,2)--(4,2) (2,0)--(2,4) (0,0)--(2,2) (2,0)--(4,2) (0,2)--(2,4);
 \draw[axis] (4,0)--(5.21,0) node[right]{$x$};
 \draw[axis] (0,4)--(0,5.33) node[left]{$y$};
-\foreach \x/\y/\i/\pos in {0/0/1/below,2/0/2/below,4/0/3/below,0/2/4/left,2/2/5/{above left},4/2/6/{below right},0/4/7/{above right},2/4/8/{above left}}
-{\node[dot] at (\x,\y){};\ifnum\i=4\node[left] at (-.28,2){4};\else\node[\pos] at (\x,\y){\i};\fi}
+\foreach \x/\y/\i/\pos in {0/0/1/below,2/0/2/below,4/0/3/below,0/2/4/left,2/2/5/{above left},4/2/6/below,0/4/7/{above right},2/4/8/{above left}}
+{\node[dot] at (\x,\y){};\ifnum\i=6\node at (4.21,1.37){6};\else\ifnum\i=4\node[left] at (-.28,2){4};\else\node[\pos] at (\x,\y){\i};\fi\fi}
 \foreach \i/\x/\y in {1/1.31/.67,2/.62/1.36,3/3.31/.67,4/2.64/1.35,5/1.36/2.64,6/.62/3.33,7/2.63/2.62}
 \node[member,minimum size=13pt] at (\x,\y){\i};
 \node[above right] at (2,2){1};\node at (3.44,2.2){2};\node at (2.2,3.49){3};
@@ -55,7 +55,7 @@
 \foreach \s in {.2,.4,...,1}\draw[load] ({2+2*\s},{4-2*\s})--({2+2.36*\s},{4-.94*\s});
 \draw[Guide] (4,2)--++(71.25:2.29);
 \draw[measure] (5.18,3.18) arc (45:71.25:1.669) node[midway,above right]{$\beta$};
-\draw[measure] (4.36,1.93)--(4.72,2.99) node[midway,right]{$p_0$};
+\draw[measure] (4.66,2.03)--(5.02,3.09) node[midway,right]{$p_0$};
 
 \node at (1.61,5.14){(b)};
 \begin{scope}[shift={(.25,-2.65)}]
@@ -70,7 +70,7 @@
 \draw[Guide] (2.77,1.96)--(2.77,0)--(1.96,1.7) (2.77,0)--(4.19,0) (2.77,0)--(3.86,1.09);
 \draw[measure] (3.96,0) arc (0:45:1.19) node[midway,left]{$\theta$};
 \draw[measure] (2.77,1.59) arc (90:115.46:1.59) node[midway,above]{$\beta$};
-\draw[measure] (3.14,.19)--(2.64,1.24) node[right]{$p_0$};
+\draw[measure] (3.5,.33)--(3,1.38) node[right]{$p_0$};
 \draw[load] (5.8,0)--(5.18,1.25) node[above left]{$t(s)$};
 \draw[axis,dashed] (5.8,0)--(5.8,1.25) node[above right]{$t_n$};
 \draw[axis,dashed] (5.8,0)--(5.18,0) node[left]{$t_s$};

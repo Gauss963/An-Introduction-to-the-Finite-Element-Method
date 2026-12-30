@@ -116,7 +116,6 @@ The first term in Eq. (11.3.1) corresponds to the virtual strain energy stored i
 
 % Source PDF 620
 \origpage{613}%
-
 thickness coordinate, $z$. Hence,
 \[\begin{gathered} 0 = \int_{\Omega_e} h_e [\sigma_{xx} \delta \varepsilon_{xx} + \sigma_{yy} \delta \varepsilon_{yy} + 2\sigma_{xy} \delta \varepsilon_{xy} + \rho(\ddot{u}_x \delta u_x + \ddot{u}_y \delta u_y)] \dd x \dd y \\ - \int_{\Omega_e} (f_x \delta u_x + f_y \delta u_y) \dd x \dd y - \oint_{\Gamma_e} (t_x \delta u_x + t_y \delta u_y) \dd s \end{gathered}\tag{11.3.3}\]
 wherein, now, $f_x$ and $f_y$ are body forces per unit area and $t_x$ and $t_y$ are boundary forces per unit length. When the stresses are expressed in terms of strains through Eq. (11.2.15a) and strains in terms of displacements by Eq. (11.2.14a), Eq. (11.3.3) takes the form associated with minimizing the total potential energy, $\delta \Pi_e = 0$.
@@ -232,8 +231,6 @@ where the subscripts $n$ and $s$ refer to normal and tangential directions, resp
 +\int_{\Gamma^e_{31}} h_e\Psi^T\begin{Bmatrix}t_n\\t_s\end{Bmatrix}\dd s
 \end{aligned}\tag{11.5.7a}\]
 The first and third integrals cannot be evaluated because we do not know $t_n$ and $t_s$ on these sides of the element. However, because of internal stress equilibrium, contributions of these integrals cancel with like contributions from the neighboring elements (elements 4 and 5) in the assembled force vector of the structure. Thus, we must compute only the integral over side
-
-\bookfig{11.5.1}{Plane elasticity problem with (a) traction normal to the boundary and (b) traction in an arbitrary direction.}
 % Source PDF 627
 \origpage{620}%
 2--3 of the element. We have (for $e = 7$)
@@ -248,6 +245,8 @@ Next, consider the case in which the tractions are oriented at an angle $\beta$,
 \[t_n = t(s) \cos \beta, \quad t_s = t(s) \sin \beta\tag{11.5.9}\]
 and repeat the procedure described above.
 
+\bookfig{11.5.1}{Plane elasticity problem with (a) traction normal to the boundary and (b) traction in an arbitrary direction.}
+
 The same procedure applies to linear quadrilateral elements. In general, the loads due to specified boundary stresses can be computed using an appropriate local coordinate system and one-dimensional interpolation functions. When higher-order elements are involved, the corresponding order of one-dimensional interpolation functions must be used.
 
 \section{Assembly of Finite Element Equations}
@@ -255,9 +254,9 @@ The same procedure applies to linear quadrilateral elements. In general, the loa
 The assembly procedure for problems with many degrees of freedom is the same as that used for a single degree of freedom problem (see Section~8.2), except that the procedure should be applied to both degrees of freedom at each node. For example, consider the plane
 % Source PDF 628
 \origpage{621}%
-\bookfig{11.6.1}{Plane elasticity problem with global degrees of freedom.}
-
 elastic structure and the finite element mesh used in Fig.~11.6.1(a). There are eight nodes in the mesh; hence, the total size of the assembled stiffness matrix will be $16 \times 16$, and the force vector will be $16 \times 1$. The first two rows and columns of the global stiffness matrix, for example, correspond to the global degrees (1, 2) of freedom at global node 1, which has contributions from nodes 2 and 3 of elements 1 and 2, respectively, as indicated in Fig.~11.6.1(b). Thus, the contributions to global coefficients $K_{IJ}$ ($I, J = 1, 2$) come from $K_{ij}^1$ ($i, j = 3, 4$) and $K_{ij}^2$ ($i, j = 5, 6$).
+
+\bookfig{11.6.1}{Plane elasticity problem with global degrees of freedom.}
 
 For instance, the global stiffness matrix coefficients $K_{11}$, $K_{12}$, $K_{13}$, $K_{15}$, $K_{22}$, $K_{33}$, and $K_{34}$ are known in terms of the element coefficients as follows:
 \[\begin{aligned} K_{11} &= K_{55}^1 + K_{33}^2, \quad K_{22} = K_{66}^1 + K_{44}^2, \quad K_{12} = K_{56}^1 + K_{34}^2, \quad K_{13} = K_{51}^1 \\ K_{33} &= K_{11}^1 + K_{55}^3 + K_{33}^4, \quad K_{34} = K_{12}^1 + K_{56}^3 + K_{34}^4, \quad K_{15} = 0 \end{aligned}\tag{11.6.1}\]
@@ -294,3 +293,86 @@ The specified global degrees of freedom for the problem are
 The known forces are
 \[F_3 = F_3^1 = \frac{p_0 b h}{2}, \quad F_4 = F_4^1 = 0, \quad F_7 = F_5^1 + F_3^2 = \frac{p_0 b h}{2}, \quad F_8 = F_6^1 + F_4^2 = 0\tag{11.7.2}\]
 \bookfig{11.7.1}{Geometry and finite element mesh of a plane elasticity problem by the CST elements.}
+% Source PDF 630
+\origpage{623}%
+\begin{table}[htbp]
+\centering\tabcap{11.7.1}{Correspondence between the global and element nodes of the mesh shown in Fig.~11.7.1.}
+\renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{clcl}
+\toprule
+\multicolumn{2}{c}{Nodal correspondence}&\multicolumn{2}{c}{Stiffness correspondence}\\
+\cmidrule(lr){1-2}\cmidrule(lr){3-4}
+Global Node (DOF) & Local Node (DOF) & Global & Local \\
+\midrule
+\multirow{3}{*}{1 (1, 2)} & 1 of element 1 (1, 2)&$K_{11}$&$K_{11}^1+K_{11}^2$ \\
+&&$K_{22}$&$K_{22}^1+K_{22}^2$ \\
+& 1 of element 2 (1, 2)&$K_{12}$&$K_{12}^1+K_{12}^2$ \\
+\midrule\multirow{3}{*}{2 (3, 4)}&&$K_{33}$&$K_{33}^1$ \\
+& 2 of element 1 (3, 4)&$K_{44}$&$K_{44}^1$ \\
+&&$K_{34}$&$K_{34}^1$ \\
+\midrule\multirow{3}{*}{3 (5, 6)}&&$K_{55}$&$K_{55}^2$ \\
+&3 of element 2 (5, 6)&$K_{66}$&$K_{66}^2$ \\
+&&$K_{56}$&$K_{56}^2$ \\
+\midrule\multirow{3}{*}{4 (7, 8)}&2 of element 2 (3, 4)&$K_{77}$&$K_{55}^1+K_{33}^2$ \\
+&&$K_{88}$&$K_{66}^1+K_{44}^2$ \\
+&3 of element 1 (5, 6)&$K_{78}$&$K_{56}^1+K_{34}^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first two rows and columns and the last two rows and columns of the assembled $[K]$ can be deleted (since the specified boundary conditions are homogeneous) to obtain the following condensed equations.
+{\renewcommand{\arraystretch}{1.5}
+\[\begin{bmatrix}
+ K_{33}^1 & K_{34}^1 & K_{35}^1 & K_{36}^1\\
+ K_{43}^1 & K_{44}^1 & K_{45}^1 & K_{46}^1\\
+ K_{53}^1 & K_{54}^1 & K_{55}^1+K_{33}^2 & K_{56}^1+K_{34}^2\\
+ K_{63}^1 & K_{64}^1 & K_{65}^1+K_{43}^2 & K_{66}^1+K_{44}^2
+\end{bmatrix}
+\begin{Bmatrix}U_3\\U_4\\U_7\\U_8\end{Bmatrix}
+=\begin{Bmatrix}\frac{p_0 b h}{2}\\0\\\frac{p_0 b h}{2}\\0\end{Bmatrix}\tag{11.7.3}\]}
+or (using $a = 120$ in., $b = 160$ in., $h = 0.036$ in., $\nu = 0.25$, $E = 30 \times 10^6$ psi, and $p_0 = 10$ lb/in.)
+\[10^4 \begin{bmatrix} 93.0 & -36.0 & -16.2 & 14.4 \\ -36.0 & 72.0 & 21.6 & -43.2 \\ -16.2 & 21.6 & 93.0 & 0.0 \\ 14.4 & -43.2 & 0.0 & 72.0 \end{bmatrix} \begin{Bmatrix} U_3 \\ U_4 \\ U_7 \\ U_8 \end{Bmatrix} = \begin{Bmatrix} 800.0 \\ 0.0 \\ 800.0 \\ 0.0 \end{Bmatrix}\tag{11.7.4}\]
+Inverting the matrix, we obtain
+\[\begin{aligned}\begin{Bmatrix} U_3 \\ U_4 \\ U_7 \\ U_8 \end{Bmatrix} &= \frac{10^{-6}}{3} \begin{bmatrix} 4.07 & 2.34 & 0.17 & 0.59 \\ 2.24 & 8.65 & -1.60 & 4.72 \\ 0.17 & -1.60 & 3.63 & -0.99 \\ 0.59 & 4.72 & -0.99 & 6.88 \end{bmatrix} \begin{Bmatrix} 800.0 \\ 0.0 \\ 800.0 \\ 0.0 \end{Bmatrix} \\ &= 10^{-4} \begin{Bmatrix} 11.291 \\ 1.964 \\ 10.113 \\ -1.080 \end{Bmatrix} \text{ in}\end{aligned}\tag{11.7.5}\]
+% Source PDF 631
+\origpage{624}%
+\begin{table}[htbp]
+\centering\tabcap{11.7.2}{Finite element results for a thin plate (plane stress assumption) using various meshes of triangular and rectangular elements and material properties.\textsuperscript{1}}
+\renewcommand{\arraystretch}{1.18}\small
+\begin{tabular}{clrrrr}
+\toprule
+Mesh & Material & \shortstack{$U_3$\\$(\times10^{-4})$}&\shortstack{$U_4$\\$(\times10^{-4})$}&\shortstack{$U_7$\\$(\times10^{-4})$}&\shortstack{$U_8$\\$(\times10^{-4})$} \\
+\midrule
+$1\times1$ & Isotropic: & $11.291$ & $1.964$ & $10.113$ & $-1.080$ \\
+ & $E=30\times10^6$ psi & $10.853$ & $2.326$ & $10.853$ & $-2.326$ \\
+ & $\nu=0.25$ &&&& \\
+ & $G=E/[2(1+\nu)]$ &&&& \\
+\midrule $1\times1$ & Orthotropic: &&&& \\
+ & $E_1=31\times10^6$ psi&&&& \\
+ & $E_2=2.7\times10^6$ psi&$10.767$&$1.666$&$10.651$&$-1.579$ \\
+ & $G_{12}=0.75\times10^6$ psi&$10.728$&$2.675$&$10.728$&$-2.675$ \\
+ & $\nu_{12}=0.28$&&&& \\
+\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{.96\linewidth}\footnotesize \textsuperscript{1}For each mesh, the first row corresponds to triangular elements and the second row to one rectangular element.\end{minipage}
+\end{table}
+
+Table~11.7.2 contains the finite element solutions (deflections and stresses) for the displacements at the points (120, 0) and (120, 160) of isotropic and orthotropic plates for the meshes shown. The results were obtained using the computer code \textbf{FEM2D}. Note that the finite element solutions (e.g., displacements) obtained with two-element meshes do not yield symmetric results (i.e., $U_3 = U_7$ and $U_4 = -U_8$). This is because of the lack of symmetry of the meshes used. As the mesh is refined, even with unsymmetric meshes, the solution will become symmetric about $y = b/2$ line within a certain degree of accuracy.
+
+\begin{table}[htbp]
+\centering\tabcap{11.7.3}{Deflections and stresses in an isotropic plate subjected to uniform edge load (Example~11.7.1).}
+\renewcommand{\arraystretch}{1.5}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccccc}
+\toprule
+& Mesh &\shortstack{$u_x(120,0)$\\$(\times10^{-4})$}&\shortstack{$u_y(120,0)$\\$(\times10^{-4})$}&$\sigma_{xx}$&$\sigma_{yy}$&$\sigma_{xy}$ \\
+\midrule
+\multirow{6}{*}{Triangles} & $1\times1$ & 11.291 & 1.964 & \shortstack{285.9\\(80, 53.33)$^1$} & \shortstack{67.42\\(40, 106.7)} & \shortstack{10.80\\(80, 53.33)} \\
+ & $2\times2$ & 11.372 & 2.175 & \shortstack{294.1\\(40, 26.67)} & \shortstack{69.36\\(20, 53.33)} & \shortstack{23.20\\(40, 26.67)} \\
+ & $4\times4$ & 11.284 & 2.126 & \shortstack{306.2\\(20, 13.33)} & \shortstack{69.59\\(10, 26.67)} & \shortstack{35.93\\(20, 13.33)} \\
+ & $16\times16$ & 11.179 & 2.014 & \shortstack{372.5\\(5, 3.33)} & \shortstack{75.39\\(2.5, 6.67)} & \shortstack{58.90\\(5, 3.33)} \\
+\midrule\multirow{6}{*}{Rectangles} & $1\times1$ & 10.853 & 2.326 & \shortstack{277.8\\(60, 80)} & \shortstack{25.84\\(60, 80)} & \shortstack{0.0\\(60, 80)} \\
+ & $2\times2$ & 11.372 & 2.175 & \shortstack{29418\\(40, 26.67)} & \shortstack{69.36\\(20, 53.33)} & \shortstack{23.20\\(40, 26.67)} \\
+ & $4\times4$ & 11.150 & 2.009 & \shortstack{288.1\\(15, 20)} & \shortstack{64.77\\(45, 20)} & \shortstack{27.73\\(15, 20)} \\
+ & $16\times16$ & 11.166 & 1.992 & \shortstack{339.5\\(3.75, 5)} & \shortstack{61.2\\(3.75, 75)} & \shortstack{53.14\\(3.75, 5)} \\
+\bottomrule
+\end{tabular}\par\smallskip\begin{minipage}{.96\linewidth}\footnotesize \textsuperscript{1}Location of the stress.\end{minipage}
+\end{table}

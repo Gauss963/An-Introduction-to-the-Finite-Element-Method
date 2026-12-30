@@ -18,8 +18,8 @@
 \else
 \draw[load] (p\i)--++(1.24,0) node[right]{$u_x^\i$};
 \fi
-\ifnum\i=1
-\draw[load] (p\i)--++(0,1.29) node[left]{$u_y^\i$};
+\ifnum\i=1\ifnum\n=4 \def\ys{west}\else\def\ys{east}\fi
+\draw[load] (p\i)--++(0,1.29) node[anchor=\ys]{$u_y^\i$};
 \else
 \draw[load] (p\i)--++(0,1.29) node[above left]{$u_y^\i$};
 \fi
