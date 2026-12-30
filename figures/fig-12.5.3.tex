@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\scriptsize]
+\draw[guide] (-3.535,-2.5) rectangle (3.535,2.5);
+\draw[profile,fill=Light] (0,0) rectangle (3.535,2.5);
+\fill[ForceRed!19] (0,0) rectangle (1,1);
+\foreach \x in {.5,1,2.2675}\draw[mesh] (\x,0)--(\x,2.5);
+\foreach \y in {.5,1,1.75}\draw[mesh] (0,\y)--(3.535,\y);
+\foreach \x in {1,1.63375,2.2675}\foreach \y in {1,1.375,1.75}\node[joint,inner sep=1.25pt] at (\x,\y){};
+\draw[guide] (3.43,0)--(3.43,2.4)--(0,2.4);
+\draw[axis] (0,0)--(4.88,0)node[right]{$x$};
+\draw[axis] (0,0)--(0,3.42)node[above]{$y$};
+\draw[guide] (1,0)--(1,-1)--(-1,-1)--(-1,1)--(0,1);
+\draw[measure] (-1.48,-1)--node[fill=white]{$c$}(-1.48,1);
+\draw[measure] (-1,-1.33)--node[fill=white]{$c$}(1,-1.33);
+\draw[measure] (-3.535,-2.99)--node[fill=white]{$a$}(3.535,-2.99);
+\draw[measure] (-4.08,-2.5)--node[fill=white]{$b=1$}(-4.08,2.5);
+\draw[profile,pattern=dots,pattern color=Guide] (-5.56,-2.5) rectangle (-5.26,2.5);
+\foreach \y in {-2.5,2.5}{
+ \path[support] (-4.94,\y-.31) rectangle (-4.66,\y+.31);
+ \draw (-5.26,\y)--(-4.94,\y+.2)--(-4.94,\y-.2)--cycle;}
+\draw[ForceRed] (-6.51,-1)--(-6.51,1);
+\foreach \i in {-3,...,3}\draw[load] (-6.51,\i/3)--(-5.56,\i/3);
+\draw[axis] (-6.45,2.86)node[left]{$h$}--(-6.19,3.1)--(-5.56,3.1);
+\draw[axis] (-4.66,3.1)--(-5.26,3.1);
+\draw[axis] (0,1.64)to[bend left=16](-1.05,3.06)node[left]{$\left.\begin{aligned} M_{xy}&=0\\ \phi_x&=0\end{aligned}\right\}$};
+\draw[Guide] (1.43,2.5)--(1.89,2.93)node[above]{$M_{yy}=w=\phi_x=0$};
+\draw[Guide] (3.535,1.1)--(4.03,1.59)node[right]{$\left\{\begin{aligned} M_{xx}&=0\\w=\phi_y&=0\end{aligned}\right.$};
+\draw[axis] (2.53,0)to[bend right=36](4.15,-1.2)node[right]{$\left\{\begin{aligned} M_{xy}&=0\\\phi_y&=0\end{aligned}\right.$};
+\node at (0,-3.66){$a/b=\sqrt2,\quad c/b=0.4,\quad \nu=0.3,\quad \rho=1.0$};
+\end{tikzpicture}

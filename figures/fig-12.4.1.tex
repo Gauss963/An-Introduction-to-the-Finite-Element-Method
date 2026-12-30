@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\small]
+\draw[profile,fill=Light] (0,0) rectangle (5.6,-3.6);
+\draw[ForceRed] (-.89,0)--(-.89,-3.6) (6.49,0)--(6.49,-3.6) (0,.89)--(5.6,.89) (0,-4.49)--(5.6,-4.49);
+\foreach \i in {0,...,14}{
+ \draw[load] (.4*\i,.89)--(.4*\i,0);
+ \draw[load] (.4*\i,-4.49)--(.4*\i,-3.6);}
+\foreach \i in {0,...,10}{
+ \draw[load] (-.89,-.36*\i)--(0,-.36*\i);
+ \draw[load] (6.49,-.36*\i)--(5.6,-.36*\i);}
+\node[ForceRed,left] at (-.89,-1.8){$\bar N_{xx}$};
+\node[ForceRed,right] at (6.49,-1.8){$\bar N_{xx}$};
+\node[ForceRed,above] at (2.8,.89){$\bar N_{yy}$};
+\node[ForceRed,below] at (2.8,-4.49){$\bar N_{yy}$};
+\draw[axis] (6.5,0)--(7.44,0)node[right]{$x$};
+\draw[axis] (0,-4.49)--(0,-5.13)node[below]{$y$};
+\draw[measure] (0,-2.79)--node[fill=Light]{$a$}(5.6,-2.79);
+\draw[measure] (1.22,0)--node[fill=Light]{$b$}(1.22,-3.6);
+\end{tikzpicture}
