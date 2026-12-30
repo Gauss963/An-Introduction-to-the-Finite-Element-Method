@@ -165,7 +165,18 @@ for a,b in [(632,633),(634,634)]:
   pages[a]=pages[a].replace(ls[397],'').rstrip()+'\n'
  i=pages[b].index('\n\n',pages[b].index('}%\n'))
  pages[b]=pages[b][:i]+'\n\n'+t+pages[b][i:]
+edit(636,(r'\section{Summary}',r'\clearpage\section{Summary}'),(r'F_3^x',r'F_7^x'),(r'p_1+p_0}{12}$ and',r'p_1+p_0}{72}$ and'),('Answer for Problem 11.1:',r'\emph{Answer for Problem 11.1:}'))
+edit(637,('11.4-11.6','11.4--11.6'),(' Answer:',r' \emph{Answer:}'))
+line(530,vectors)
+edit(638,('11.14.}', '11.14}'),('}^x','}^y'),('11.11: $','11.11:} $'),('kN.}','kN.'))
+edit(640,('Engelwood','Engelwood'),('Reddy, J. N. and Rasmussen','Reddy, J. N. and Rasmussen'),(r'\begin{enumerate}',r'\small\begin{enumerate}'))
+for i in range(636,641):
+ page(i,lambda s:re.sub(r'^(?:\\textbf\{)?Figure (P11\.\d+)\}?$',r'\\bookfig{\1}{}',s,flags=re.M).replace(r'\textbf{11.',r'\problem{11.'))
+edit(640,(r'\small\begin{enumerate}',r'\begingroup\small\begin{enumerate}'),(r'\end{enumerate}',r'\end{enumerate}\endgroup'))
+for i in range(636,641):
+ page(i,lambda s:re.sub(r'\\bookfig\{(P11\.\d+)\}\{\}',r'\\begin{figure}[H]\\centering\\input{figures/fig-\1}\\figcap{\1}{}\\end{figure}',s))
+edit(640,(r'\small\begin{enumerate}',r'\small\begin{enumerate}[itemsep=1pt]'))
 for i in list(pages):
- if i>635:del pages[i]
+ if i>640:del pages[i]
 from finalize import finish
 finish()

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\scriptsize,x=1cm,y=1.32cm]
+\node[align=left] at (2.95,2.7){Plane stress\qquad $E=3\times10^7$ N/cm$^2$, $\nu=0.3$\\
+ \hspace*{22mm}$h=1$ cm, $M_0=600$ N-cm};
+\path[support] (-.53,-.08) rectangle (-.2,2.1);
+\draw[Ink,thick] (-.2,-.08)--(-.2,2.1);
+\draw[profile,fill=Light] (0,0) rectangle (6,2);
+\foreach \x in {.25,.51,.85,1.28,1.84,2.44,3.15,3.95,4.9}\draw[mesh] (\x,0)--(\x,2);
+\foreach \y in {.5,1,1.5}\draw[mesh] (0,\y)--(6,\y);
+\foreach \i in {0,...,4}{
+ \draw[Ink] (-.1,.5*\i) circle[radius=1mm];
+ \node[right] at (6,.5*\i){\the\numexpr11*\i+11\relax};}
+\draw[Guide] (0,0)--(-.52,-.61)node[left]{1};
+\node[above] at (.1,2){45};
+\draw[measure] (-1,0)--node[fill=white]{2 cm}(-1,2);
+\draw[measure] (0,-.35)--node[fill=white]{6 cm}(6,-.35);
+\draw[load,thick] (6.61,1.72) arc[start angle=90,end angle=-90,x radius=.65,y radius=.72]node[below right]{$M_0$};
+\draw[profile,pattern=dots,pattern color=Guide] (8,0) rectangle (8.34,2);
+\draw[axis] (7.33,-.34)--(8,-.34);
+\draw[axis] (9.32,.05)node[above]{$h$}--(8.95,-.34)--(8.34,-.34);
+\end{tikzpicture}

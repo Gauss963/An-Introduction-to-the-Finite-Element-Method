@@ -467,3 +467,92 @@ Figure 11.7.3 contains plots of the tip deflection $u_y(0, 0, t)$ versus time as
 \bookfig{11.7.3}{Stability of the finite element solutions predicted by two different time integration schemes (Example 11.7.3). The $4 \times 2$ mesh of linear rectangular elements is used.}
 
 \bookfig{11.7.4}{Tip deflection versus times, as predicted by various meshes of rectangular elements: L4, $4 \times 2$ mesh of linear elements; L8, $8 \times 2$ mesh of linear elements; Q2, $2 \times 1$ mesh of nine-node quadratic elements; and Q4, $4 \times 1$ mesh of nine-node quadratic elements.}
+% Source PDF 636
+\origpage{629}%
+\clearpage\section{Summary}
+
+In this chapter equations of the plane elasticity (i.e., two-dimensional problems of elasticity) are introduced and their finite element models are formulated. The plane strain and plane stress problems, which differ only in the use of constitutive relations, are discussed. The governing equations are expressed in terms of the displacements, and their weak form and finite element model are developed in two alternative ways:
+\begin{enumerate}
+\item The vector/matrix formulation ($\mathbf{B}^T\mathbf{C}\mathbf{B}$) using the principle virtual displacements, which is most common in finite element books on solid and structural mechanics and
+
+\item The weak-form formulation, which is used throughout the book.
+\end{enumerate}
+
+Triangular and rectangular elements are developed. The eigenvalue and time-dependent problems of plane elasticity are also discussed. Several numerical examples are presented to illustrate the evaluation of element stiffness matrices and load vectors.
+
+\backsection{Problems}
+
+\problem{11.1--11.3} Compute the contribution of the boundary forces to the global force DOF in the plane elasticity problems given in Figs.~P11.1--P11.3. Give nonzero forces for at least two global nodes. \emph{Answer for Problem 11.1:} $F_7^x = \frac{17p_1+p_0}{72}$ and $F_{14}^x = \frac{5p_1+p_0}{12}$.
+
+\begin{figure}[H]\centering\input{figures/fig-P11.1}\figcap{P11.1}{}\end{figure}
+
+\begin{figure}[H]\centering\input{figures/fig-P11.2}\figcap{P11.2}{}\end{figure}
+% Source PDF 637
+\origpage{630}%
+\begin{figure}[H]\centering\input{figures/fig-P11.3}\figcap{P11.3}{}\end{figure}
+
+\problem{11.4--11.6} Give the connectivity matrices and the specified primary degrees of freedom for the plane elasticity problems given in Figs.~P11.1--P11.3. Give only the first three rows of the connectivity matrix.
+
+\problem{11.7} Consider the cantilevered beam of length 6 cm, height 2 cm, thickness 1 cm, and material properties $E = 3 \times 10^7$ N/cm\textsuperscript{2} and $\nu = 0.3$, and subjected to a bending moment of 600 N-cm at the free end, (as shown in P11.7). Replace the moment by an equivalent distributed force at $x = 6$ cm, and model the domain by a nonuniform $10 \times 4$ mesh of linear rectangular elements. Identify the special displacements and global forces. \emph{Answer:} $F_{11}^x = -187.5$ N and $F_{22}^x = -225$ N.
+
+\begin{figure}[H]\centering\input{figures/fig-P11.7}\figcap{P11.7}{}\end{figure}
+
+\problem{11.8} Consider the (“transition”) element shown in Fig.~P11.8. Define the generalized displacement vector of the element by
+\[\{u\} = \{u_1, v_1, \Theta_1, u_2, v_2, u_3, v_3\}^T\]
+and represent the displacement components $u$ and $v$ by
+\[u = \psi_1 u_1 + \psi_2 u_2 + \psi_3 u_3 + \frac{b}{2} \eta \psi_1 \theta_1, \quad v = \psi_1 v_1 + \psi_2 v_2 + \psi_3 v_3\]
+where $\psi_1$ is the interpolation function for the beam, and $\psi_2$ and $\psi_3$ are the interpolation functions for nodes 2 and 3:
+\[\psi_1 = \frac{1}{2}(1 - \xi), \quad \psi_2 = \frac{1}{4}(1 + \xi)(1 - \eta), \quad \psi_3 = \frac{1}{4}(1 + \xi)(1 + \eta)\]
+Derive the stiffness matrix for the element.
+% Source PDF 638
+\origpage{631}%
+\begin{figure}[H]\centering\input{figures/fig-P11.8}\figcap{P11.8}{}\end{figure}
+
+\problem{11.9} Consider a square, isotropic, elastic body of thickness $h$ shown in Fig.~P11.9. Suppose that the displacements are approximated by
+\[u_x(x, y) = (1 - x)yu_x^1 + x(1 - y)u_x^2, \quad u_y(x, y) = 0\]
+Assuming that the body is in a plane state of stress, derive the $2 \times 2$ stiffness matrix for the unit square
+\[[K] \begin{Bmatrix} u_x^1 \\ u_x^2 \end{Bmatrix} = \begin{Bmatrix} F_1 \\ F_2 \end{Bmatrix}\]
+\begin{figure}[H]\centering\input{figures/fig-P11.9}\figcap{P11.9}{}\end{figure}
+
+\problem{11.10--11.14} For the plane elasticity problems shown in Figs.~P11.10--11.14, give the boundary DOF and compute the contribution of the specified forces to the nodes. \emph{Answer for Problem 11.11:} $F_{37}^y = -37.5$ kN and $F_{38}^y = -75$ kN.
+
+\begin{figure}[H]\centering\input{figures/fig-P11.10}\figcap{P11.10}{}\end{figure}
+% Source PDF 639
+\origpage{632}%
+\begin{figure}[H]\centering\input{figures/fig-P11.11}\figcap{P11.11}{}\end{figure}
+
+\begin{figure}[H]\centering\input{figures/fig-P11.12}\figcap{P11.12}{}\end{figure}
+
+\begin{figure}[H]\centering\input{figures/fig-P11.13}\figcap{P11.13}{}\end{figure}
+% Source PDF 640
+\origpage{633}%
+\begin{figure}[H]\centering\input{figures/fig-P11.14}\figcap{P11.14}{}\end{figure}
+
+\backsection{References for Additional Reading}
+\begingroup\small\begin{enumerate}[itemsep=1pt]
+\item Barlow, J., “Optimal Stress Locations in Finite Element Models,” \emph{Int. Journal for Numerical Methods in Engineering}, \textbf{10}, 243--251, 1976.
+
+\item Barlow, J., “More on Optimal Stress Points---Reduced Integration Element Distortions and Error Estimation,” \emph{Int. Journal for Numerical Methods in Engineering}, \textbf{28}, 1487--1504, 1989.
+
+\item Budynas, R. G., \emph{Advanced Strength and Applied Stress Analysis}, 2nd ed., McGraw-Hill, New York, 1999.
+
+\item Reddy, J. N. and Rasmussen, M. L., \emph{Advanced Engineering Analysis}, John Wiley, New York, 1982.
+
+\item Reddy, J. N., \emph{Energy and Variational Methods in Applied Mechanics}, (with an Introduction to the Finite Element Method), John Wiley, New York, 1984.
+
+\item Reddy, J. N., \emph{Energy Principles and Variational Methods in Applied Mechanics}, 2nd ed., John Wiley, New York, 2002.
+
+\item Rektorys, K., \emph{Variational Methods in Mathematics, Science and Engineering}, D. Reidel Publishing, Boston, MA, 1980.
+
+\item Rektorys, K., \emph{The Method of Discretization in Time}, D. Reidel Publishing, Boston, MA, 1982.
+
+\item Shames, I. H., and Dym, C. L., \emph{Energy and Finite Element Methods in Structural Mechanics}, Taylor and Francis, Philadelphia, PA, 1995.
+
+\item Slaughter, W. S., \emph{The Linearized Theory of Elasticity}, Birkhäuser, Boston, MA, 2002.
+
+\item Timoshenko, S. P. and Goodier, J. N., \emph{Theory of Elasticity}, 3rd ed., McGraw-Hill, New York, 1970.
+
+\item Ugural, A. C. and Fenster, S. K., \emph{Advanced Strength and Applied Elasticity}, Prentice Hall, Upper Saddle River, NJ, 1995.
+
+\item Volterra, E. and Gaines, J. H., \emph{Advanced Strength of Materials}, Prentice-Hall, Engelwood Cliffs, NJ, 1971.
+\end{enumerate}\endgroup

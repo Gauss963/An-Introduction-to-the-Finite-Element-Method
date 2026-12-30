@@ -1,0 +1,111 @@
+% Source PDF 641
+\chapter{Bending of Elastic Plates}
+\origpage{635}%
+\section{Introduction}
+
+The term “plate” refers to solid bodies that are bounded by two parallel planes whose lateral dimensions are large compared with the separation between them (i.e., thickness of the plate), as shown in Fig.~12.1.1. In most cases, the thickness is no greater than one-tenth of the smallest in-plane dimension. Geometrically, plate problems are similar to the plane stress problems considered in Chapter~11 except that plates are also subjected to transverse loads (i.e., loads perpendicular to the plane of the plate) that cause bending about axes in the plane of the plate. In other words, a plate is a two-dimensional analog of a beam (see Chapter~5). Because of the smallness of the thickness dimension, it is often not necessary to model plates using three-dimensional elasticity theory. Simple two-dimensional theories that account for the kinematics of bending deformation of thin bodies subjected to transverse loads have been developed, and they are known as \emph{plate theories}. An overview of plate theories can be found in Reddy (1999, 2002, 2004a).
+
+Governing equations of displacement-based plate theories are derived using the principle of virtual displacements [see Reddy (1999, 2002)]. As we shall see shortly (and has already been shown in Chapter~11), the principle of virtual displacements directly yields the weak forms of the governing equations. The starting point in the development of the governing equations of a plate theory is to choose a displacement field. Typically, the displacement components are selected in the form of a linear combination of unknown functions and powers of the thickness coordinate $z$ so that certain kinematics (i.e., geometry of deformation) of the plate are represented. For example, if $u_i(x, y, z, t)$ is the $i$th displacement component in the plate, it is expanded in the form
+\[u_i(x, y, z, t) = \sum_{k=0}^N (z)^k u_i^{(k)}(x, y, t)\tag{12.1.1}\]
+where $u_i^{(k)}$ are functions of $(x, y)$ that are to be determined, $(x, y)$ are the in-plane coordinates, $z$ is the thickness coordinate, and $t$ denotes time.
+
+The principle of virtual displacements or Hamilton's principle [see Reddy (1999, 2002)] requires
+\[0 = \int_{t_1}^{t_2} [\delta K - (\delta U + \delta V)] \dd t\tag{12.1.2}\]
+% Source PDF 642
+\origpage{636}%
+\bookfig{12.1.1}{A plate structure subjected to external applied loads.}
+
+where $\delta U$, $\delta V$, and $\delta K$ denote the virtual strain energy, virtual work done by external applied forces, and virtual kinetic energy, respectively (see Section~2.3.6). These quantities are expressed in terms of actual stresses and virtual strains, which depend on the assumed displacement functions, $u_i^{(k)}$, and their variations. For plate structures, the integration over the domain of the plate is represented as the (tensor) product of integration over the plane of the plate and integration over the thickness of the plate (volume integral = integral over the plane $\times$ integral over the thickness). This is possible because of the explicit nature of the assumed displacement field (12.1.1) in the thickness coordinate. Thus, we can write
+\[\int_V (\cdot) \dd V = \int_{-\frac{h}{2}}^{\frac{h}{2}} \int_{\Omega_0} (\cdot) \dd \Omega \dd z\tag{12.1.3}\]
+where $h$ denotes the total thickness of the plate and $\Omega$ denotes the undeformed midplane of the plate, which is assumed to coincide with the $xy$ plane. Since all undetermined variables are explicit functions of the thickness coordinate, integration over the plate thickness is carried out explicitly, reducing the problem to a two-dimensional one. Consequently, the governing equations associated with the assumed expansion in Eq. (12.1.1) consist of differential equations involving the dependent variables $u_i^{(k)}(x, y, t)$ and thickness-averaged stress resultants, $R_{ij}^{(m)}$:
+\[R_{ij}^{(m)} = \int_{-\frac{h}{2}}^{\frac{h}{2}} (z)^m \sigma_{ij} \dd z\tag{12.1.4}\]
+% Source PDF 643
+\origpage{637}%
+The resultants can be written in terms of $u_i^{(k)}$ with the help of the assumed constitutive equations (stress-strain relations) and strain-displacement relations. More complete development of this procedure can be found in the textbooks by Reddy (1999, 2002, 2004a).
+
+The two most commonly used displacement-based plate theories are the \emph{classical plate theory} (CPT) and \emph{first-order shear deformation theory} (SDT). CPT is an extension of the Euler--Bernoulli beam theory (see Section~5.2) from one dimension to two dimensions and is also known as the \emph{Kirchhoff plate theory}. SDT is an extension of the Timoshenko beam theory (see Section~5.3) and is often known as the \emph{Hencky--Mindlin plate theory}. A review of these plate theories and other refined plate theories can be found in Reddy (1999, 2004a). In this study, we shall review the governing equations and develop the finite element models of only the CPT and SDT.
+
+For a linear theory based on infinitesimal strains and orthotropic material properties, the in-plane displacements $(u_x, u_y)$ are uncoupled from the transverse deflection $u_z = w$. The in-plane displacements $(u_x, u_y)$ are governed by the plane elasticity equations discussed in Chapter~11. If there are no in-plane forces, the in-plane displacements will be zero. Hence, we discuss only the equations governing the bending deformation and the associated finite element models.
+
+\section{Classical Plate Theory}
+
+\subsection{Displacement Field}
+
+The CPT is based on the assumptions that a straight line perpendicular to the plane of the plate is (1) inextensible, (2) remains straight, and (3) rotates such that it remains perpendicular to the tangent to the deformed surface [see Fig.~12.2.1(a)]. These assumptions are equivalent to specifying
+\[\varepsilon_{zz} = 0, \quad \varepsilon_{yz} = 0, \quad \varepsilon_{xz} = 0\tag{12.2.1}\]
+The following assumed displacement field satisfies the assumptions
+\[\begin{aligned} u_1(x, y, z, t) &= u_x(x, y, t) - z \frac{\partial w}{\partial x} \\ u_2(x, y, z, t) &= u_y(x, y, t) - z \frac{\partial w}{\partial y} \\ u_3(x, y, z, t) &= u_z(x, y, t) \equiv w(x, y, t)\end{aligned}\tag{12.2.2}\]
+where $(u_1, u_2, u_3)$ denote the total displacements of the point $(x, y, z)$ along the $x$, $y$, and $z$ directions, respectively, and $(u_x, u_y, u_z)$ represent displacements of a point on the midplane $(x, y, 0)$ at time $t$.
+
+The linear bending strains (due to the displacement $w$ only) in (12.2.2) are (virtual strains are also listed)
+{\renewcommand{\arraystretch}{1.85}\[\left\{ \begin{array}{c} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \end{array} \right\} = -z \left\{ \begin{array}{c} \frac{\partial^2 w}{\partial x^2} \\ \frac{\partial^2 w}{\partial y^2} \\ 2 \frac{\partial^2 w}{\partial x \partial y} \end{array} \right\}, \quad \left\{ \begin{array}{c} \delta \varepsilon_{xx} \\ \delta \varepsilon_{yy} \\ 2\delta \varepsilon_{xy} \end{array} \right\} = -z \left\{ \begin{array}{c} \frac{\partial^2 \delta w}{\partial x^2} \\ \frac{\partial^2 \delta w}{\partial y^2} \\ 2 \frac{\partial^2 \delta w}{\partial x \partial y} \end{array} \right\}\tag{12.2.3}\]}
+and $\varepsilon_{xz} = 0$, $\varepsilon_{yz} = 0$, and $\varepsilon_{zz} = 0$.
+% Source PDF 644
+\origpage{638}%
+\bookfig{12.2.1}{(a) Undeformed and deformed geometries of an edge in CPT. (b) Bending moments and shear forces on a plate element.}
+
+\subsection{Virtual Work Statement}
+
+The principle of virtual displacements (12.1.2) applied to a plate finite element occupying a volume $V_e$ and whose midplane is $\Omega_e$ takes the form [Reddy (1999, 2002)]
+\[\begin{aligned}
+ 0 = \int_{V_e} & \left[ \rho z^2 \left( \frac{\partial \delta w}{\partial x} \frac{\partial^3 w}{\partial x \partial t^2} + \frac{\partial \delta w}{\partial y} \frac{\partial^3 w}{\partial y \partial t^2} \right) + \rho \delta w \frac{\partial^2 w}{\partial t^2} \right. \\
+ & \left. + \delta \varepsilon_{xx} \sigma_{xx} + \delta \varepsilon_{yy} \sigma_{yy} + 2 \delta \varepsilon_{xy} \sigma_{xy} \right] \dd V \\
+ & - \int_{\Omega_e} q \delta w \, \dd x \, \dd y - \oint_{\Gamma_e} \left( -M_{nn} \frac{\partial \delta w}{\partial n} + V_n \delta w \right) \dd s
+ \end{aligned} \tag{12.2.4}\]
+% Source PDF 645
+\origpage{639}%
+The first three terms in (12.2.4) represent the virtual work done by the inertial forces in the three coordinate directions, while the remaining terms in the volume integral represent the virtual strain energy stored in the plate. The last two integrals, one defined on the midplane $\Omega_e$ and the other on the boundary $\Gamma_e$, denote the virtual work done by the transversely distributed load $q$, edge bending moment $M_{nn}$ and shear force $V_n$ [see Fig.~12.2.1(b)]. Since $V_e = \Omega_e \times (-\frac{h_e}{2}, \frac{h_e}{2})$ and the integrand is separable into functions of $x$ and $y$ alone and functions of $z$
+\[F(x, y, z) = g(x, y) f(z)\tag{12.2.5}\]
+we can carry out integration with respect to $z$ (through thickness) explicitly.
+
+Substitution of (12.2.3) for virtual displacements and strains into (12.2.4) and integrating with respect to $z$, we obtain
+\[\begin{aligned} 0 &= \int_{\Omega_e} \left( I_0 \delta w \frac{\partial^2 w}{\partial t^2} + I_2 \frac{\partial \delta w}{\partial x} \frac{\partial^3 w}{\partial x \partial t^2} + I_2 \frac{\partial \delta w}{\partial y} \frac{\partial^3 w}{\partial y \partial t^2} \right. \\ &\quad \left. - M_{xx} \frac{\partial^2 \delta w}{\partial x^2} - M_{yy} \frac{\partial^2 \delta w}{\partial y^2} - 2M_{xy} \frac{\partial^2 \delta w}{\partial x \partial y} - q \delta w \right) \dd x \dd y \\ &\quad - \oint_{\Gamma_e} \left( -M_{nn} \frac{\partial \delta w}{\partial n} + V_n \delta w \right) \dd s \end{aligned}\tag{12.2.6}\]
+where $(M_{xx}, M_{yy}, M_{xy})$ are the bending moments [see Fig.~12.2.1(b)],
+\[\begin{aligned} M_{xx} &= \int_{-h/2}^{h/2} \sigma_{xx} z \dd z = - \left( D_{11} \frac{\partial^2 w}{\partial x^2} + D_{12} \frac{\partial^2 w}{\partial y^2} \right) \\ M_{yy} &= \int_{-h/2}^{h/2} \sigma_{yy} z \dd z = - \left( D_{12} \frac{\partial^2 w}{\partial x^2} + D_{22} \frac{\partial^2 w}{\partial y^2} \right) \\ M_{xy} &= \int_{-h/2}^{h/2} \sigma_{xy} z \dd z = -2D_{66} \frac{\partial^2 w}{\partial x \partial y} \end{aligned}\tag{12.2.7}\]
+$I_0$ and $I_2$ are the mass moments of inertia (the rotatory inertia $I_2$ is neglected often)
+\[I_0 = \int_{-h/2}^{h/2} \rho \dd z = \rho h, \quad I_2 = \int_{-h/2}^{h/2} \rho z^2 \dd z = \frac{1}{12} \rho h^3\tag{12.2.8a}\]
+and $D_{ij}$ are the plate material stiffnesses
+\[\begin{aligned} D_{11} &= \frac{E_1 h^3}{12(1 - \nu_{12} \nu_{21})}, & D_{22} &= \frac{E_2 h^3}{12(1 - \nu_{12} \nu_{21})} \\ D_{12} &= \frac{\nu_{12} E_2 h^3}{12(1 - \nu_{12} \nu_{21})}, & D_{66} &= \frac{G_{12} h^3}{12} \end{aligned}\tag{12.2.8b}\]
+where the plane-stress reduced constitutive equations (11.2.11) are used in arriving at the expressions (12.2.7); $M_{nn}$ and $M_{ns}$ denote the normal and twisting moments, respectively, on an edge with unit normal vector $\hat{\mathbf n}$, and $V_n$ is the shear force. The moment $M_{nn}$ and
+% Source PDF 646
+\origpage{640}%
+shear force $V_n$ on an edge with unit normal $\hat{\mathbf n}$ can be related to moments $M_{xx}$, $M_{yy}$, and $M_{xy}$ on edges $x = \text{constant}$ and $y = \text{constant}$ by [see Reddy (2000)]
+\[M_{nn} = M_{xx}n_x^2 + M_{yy}n_y^2 + 2M_{xy}n_xn_y, \quad V_n = \hat{Q}_n + \frac{\partial M_{ns}}{\partial s}\]
+\[\hat{Q}_n = Q_x n_x + Q_y n_y + I_2 \left( \frac{\partial^3 w}{\partial x \partial t^2} n_x + \frac{\partial^3 w}{\partial y \partial t^2} n_y \right)\tag{12.2.9a}\]
+\[M_{ns} = (M_{yy} - M_{xx})n_x n_y + M_{xy} (n_x^2 - n_y^2)\]
+\[Q_x = \frac{\partial M_{xx}}{\partial x} + \frac{\partial M_{xy}}{\partial y}, \quad Q_y = \frac{\partial M_{xy}}{\partial x} + \frac{\partial M_{yy}}{\partial y}\tag{12.2.9b}\]
+where $(n_x, n_y)$ are the direction cosines of the unit normal, $\hat{\mathbf n} = n_x \hat{\mathbf i} + n_y \hat{\mathbf j}$, on the boundary $\Gamma_e$.
+
+Substituting (12.2.7) into (12.2.6) yields the following weak form of the problem:
+\[\begin{gathered} 0 = \int_{\Omega_e} \left[ I_0 \delta w \frac{\partial^2 w}{\partial t^2} + I_2 \frac{\partial \delta w}{\partial x} \frac{\partial^3 w}{\partial x \partial t^2} + I_2 \frac{\partial \delta w}{\partial y} \frac{\partial^3 w}{\partial y \partial t^2} + 4D_{66} \frac{\partial^2 w}{\partial x \partial y} \frac{\partial^2 \delta w}{\partial x \partial y} \right. \\ \left. + \left( D_{11} \frac{\partial^2 w}{\partial x^2} + D_{12} \frac{\partial^2 w}{\partial y^2} \right) \frac{\partial^2 \delta w}{\partial x^2} + \left( D_{12} \frac{\partial^2 w}{\partial x^2} + D_{22} \frac{\partial^2 w}{\partial y^2} \right) \frac{\partial^2 \delta w}{\partial y^2} \right. \\ \left. - \delta w q \right] \dd x \dd y - \oint_{\Gamma_e} \left( -M_{nn} \frac{\partial \delta w}{\partial n} + V_n \delta w \right) \dd s \end{gathered}\tag{12.2.10}\]
+The differential equation [i.e., the Euler--Lagrange equation resulting from (12.2.10)] governing $w$ is
+\[\begin{gathered} \frac{\partial^2}{\partial x^2} \left( D_{11} \frac{\partial^2 w}{\partial x^2} + D_{12} \frac{\partial^2 w}{\partial y^2} \right) + \frac{\partial^2}{\partial y^2} \left( D_{12} \frac{\partial^2 w}{\partial x^2} + D_{22} \frac{\partial^2 w}{\partial y^2} \right) \\ + 2 \frac{\partial^2}{\partial x \partial y} \left( 2D_{66} \frac{\partial^2 w}{\partial x \partial y} \right) = q - I_0 \frac{\partial^2 w}{\partial t^2} + I_2 \frac{\partial^2}{\partial t^2} \left( \frac{\partial^2 w}{\partial x^2} + \frac{\partial^2 w}{\partial y^2} \right) \end{gathered}\tag{12.2.11}\]
+Note that the expressions in parentheses in the first three terms are the bending moments $-M_{xx}$, $-M_{yy}$, and $-M_{xy}$, respectively [see (12.2.7)]. The boundary conditions for the CPT are given below:
+\[\text{clamped: } w = 0, \quad \frac{\partial w}{\partial n} = 0\]
+\[\text{simply supported: } w = 0, \quad M_{nn} = 0\tag{12.2.12}\]
+\[\text{free: } V_n = 0, \quad M_{nn} = 0\]
+We do not need Eq. (12.2.11) but only the weak form (12.2.10) to develop the finite element model. Alternatively, we can construct the weak form of the governing equation (12.2.11) using the usual procedure. We obtain
+\[\begin{gathered} 0 = \int_{\Omega_e} \left[ \frac{\partial^2 v}{\partial x^2} \left( D_{11} \frac{\partial^2 w}{\partial x^2} + D_{12} \frac{\partial^2 w}{\partial y^2} \right) + \frac{\partial^2 v}{\partial y^2} \left( D_{12} \frac{\partial^2 w}{\partial x^2} + D_{22} \frac{\partial^2 w}{\partial y^2} \right) \right. \\ \left. + 4D_{66} \frac{\partial^2 v}{\partial x \partial y} \frac{\partial^2 w}{\partial x \partial y} - vq + I_0 v \frac{\partial^2 w}{\partial t^2} + I_2 \left( \frac{\partial v}{\partial x} \frac{\partial^3 w}{\partial x \partial t^2} + \frac{\partial v}{\partial y} \frac{\partial^3 w}{\partial y \partial t^2} \right) \right] \dd x \dd y \end{gathered}\]
+% Source PDF 647
+\origpage{641}%
+\[\begin{aligned}
+& -\oint_{\Gamma_e} v \left[ \left( \frac{\partial M_{xx}}{\partial x} + \frac{\partial M_{xy}}{\partial y} \right) n_x + \left( \frac{\partial M_{xy}}{\partial x} + \frac{\partial M_{yy}}{\partial y} \right) n_y \right. \\
+& \quad \left. + I_2 \left( \frac{\partial^3 w}{\partial x \partial t^2} n_x + \frac{\partial^3 w}{\partial y \partial t^2} n_y \right) \right] \dd s \\
+& \quad + \oint_{\Gamma_e} \left[ \frac{\partial v}{\partial x} (M_{xx} n_x + M_{xy} n_y) + \frac{\partial v}{\partial y} (M_{xy} n_x + M_{yy} n_y) \right] \dd s
+\end{aligned} \tag{12.2.13}\]
+where $v$ denotes the weight function, which can be interpreted as the first variation, $\delta w = v$. Next, we convert the derivatives of $w$ with respect to the rectangular coordinates $(x, y)$ to those with respect to the local (normal and tangential) coordinates $(n, s)$. We use the identities
+\[\frac{\partial}{\partial x} = n_x \frac{\partial}{\partial n} - n_y \frac{\partial}{\partial s}, \quad \frac{\partial}{\partial y} = n_x \frac{\partial}{\partial s} + n_y \frac{\partial}{\partial n} \tag{12.2.14}\]
+and the definitions (12.2.9) to rewrite the boundary integrals of (12.2.13) as
+\[-\oint_{\Gamma_e} v \hat{Q}_n \dd s + \oint_{\Gamma_e} \left( \frac{\partial v}{\partial n} M_{nn} + \frac{\partial v}{\partial s} M_{ns} \right) \dd s\]
+The second term in the second integral is integrated by parts to yield the expression
+\[-\oint_{\Gamma_e} \left[ v \left( \hat{Q}_n + \frac{\partial M_{ns}}{\partial s} \right) - \frac{\partial v}{\partial n} M_{nn} \right] \dd s \tag{12.2.15}\]
+The expression in parenthesis $(\cdot)$ is denoted by $V_n$, and its specification is known as the \emph{Kirchhoff free-edge condition}. We have made the assumption that $[v M_{ns}]_s = 0$, which holds only when the boundary is smooth. It is clear that the weak form in (12.2.13), with the boundary integrals replaced by (12.2.15), is the same as that in (12.2.10).
+
+The weak form (12.2.10) can be expressed in vector form as ($\mathbf{w} = w$ and $\delta \mathbf{w} = \delta w$)
+\[\begin{aligned}
+0 &= \int_{\Omega_e} [I_0(\delta \mathbf{w})^T \ddot{\mathbf{w}} + I_2(\mathbf{D}_1 \delta \mathbf{w})^T (\mathbf{D}_1 \ddot{\mathbf{w}}) + (\mathbf{D}_2 \delta \mathbf{w})^T \mathbf{C} (\mathbf{D}_2 \mathbf{w}) - (\delta \mathbf{w})^T q] \dd \mathbf{x} \\
+&\quad - \oint_{\Gamma_e} [-(\delta \mathbf{w}_{,n})^T M_{nn} + (\delta \mathbf{w})^T V_n] \dd s
+\end{aligned} \tag{12.2.16}\]
+where $\mathbf{w}_{,n} = (\partial \mathbf{w} / \partial n)$ and
+{\renewcommand{\arraystretch}{1.85}\[\mathbf{D}_1 = \left\{ \begin{array}{c}\frac{\partial}{\partial x}\\ \frac{\partial}{\partial y}\end{array} \right\}, \quad \mathbf{D}_2 = \left\{ \begin{array}{c} \frac{\partial^2}{\partial x^2} \\ \frac{\partial^2}{\partial y^2} \\ 2 \frac{\partial^2}{\partial x \partial y} \end{array} \right\}, \quad \mathbf{C} = \begin{bmatrix} D_{11} & D_{12} & 0 \\ D_{12} & D_{22} & 0 \\ 0 & 0 & D_{66} \end{bmatrix} \tag{12.2.17}\]}
+This completes the development of the CPT and its variational (or weak) form. Next, we develop the finite element model based on Eqs. (12.2.10) and (12.2.16).

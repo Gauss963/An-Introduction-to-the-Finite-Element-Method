@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\scriptsize,x=.78cm,y=.94cm]
+\path[support] (-.6,-.3) rectangle (0,2.35);
+\draw[profile,fill=Light] (0,0)--(12,0)--(12,2)--(0,2)--cycle;
+\draw[mesh] (4,0)--(4,2) (8,0)--(8,2);
+\draw[Ink,very thick] (0,-.3)--(0,2.35);
+\foreach \i in {0,...,6}{
+ \node[dot] at (2*\i,0){};
+ \ifnum\i=6\node[below left,inner sep=2pt] at (12,0){7};
+ \else\node[above right,inner sep=2pt] at (2*\i,0){\the\numexpr\i+1\relax};\fi
+ \ifnum\i<7\node[dot] at (2*\i,2){};
+ \node[above,xshift=4pt] at (2*\i,2){\the\numexpr\i+12\relax};\fi}
+\foreach \i in {0,1,2}{
+ \node[dot] at (4*\i,1){};
+ \node[right] at (4*\i,1){\the\numexpr\i+8\relax};
+ \node[member] at (2+4*\i,1){\the\numexpr\i+1\relax};
+ \draw[measure] (4*\i,-.48)--node[fill=white]{4 cm}(4*\i+4,-.48);}
+\draw[measure] (-1.1,0)--node[fill=white]{2 cm}(-1.1,2);
+\node at (.05,3.48){Plane stress};
+\node at (6,3.48){$E_1=E_2=69$ GPa, $\nu=0.333$, $G=26$ GPa, $h=1$ cm};
+\draw[profile,pattern=dots,pattern color=Guide] (13.43,0) rectangle (13.68,2);
+\draw[axis] (12.85,2.62)node[left]{$h$}--(13.43,2.62);
+\draw[axis] (14.31,2.62)--(13.68,2.62);
+\draw[Guide] (13.43,2.05)--(13.43,2.85) (13.68,2.05)--(13.68,2.85);
+\node[dot] at (12,1){};\node[left] at (12,1){11};
+\foreach \i in {1,2,3}\draw[load,thick] (12.25,.6667*\i)--++(0,-.61);
+\draw[Guide] (12.25,.53)--(13.05,-.37)node[below]{$3$ kN/cm$^2$};
+\end{tikzpicture}

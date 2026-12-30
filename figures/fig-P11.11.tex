@@ -1,0 +1,35 @@
+\begin{tikzpicture}[font=\scriptsize,inner sep=1.4pt]
+\draw[profile,fill=Light] (0,0) rectangle (4.45,2.65);
+\draw[guide] (0,1.325)--(2.225,1.325)--(2.225,2.65);
+\draw[profile,fill=white] (2.225,1.325) ellipse (.91 and .52);
+\draw[Guide] (1.87,1.82)--(1.35,2.92)node[above]{2.5 in. $\times$ 1.5 in.};
+\draw[measure] (0,.44)--node[fill=Light]{15 in.}(4.45,.44);
+\draw[measure] (3.92,0)--node[fill=Light]{8 in.}(3.92,2.65);
+\foreach \a/\b in {-.71/0,5.16/4.45}{
+ \draw[ForceRed] (\a,0)--(\a,2.65);
+ \foreach \i in {0,...,6}\draw[load] (\a,2.65*\i/6)--(\b,2.65*\i/6);}
+\draw[Guide] (5.16,1.08)--(5.98,1.56)node[fill=white]{$p_0$}--(6.85,1.08);
+\node[align=left] at (2.25,-1){Plane stress\quad $E=3\times10^7$ psi, $\nu=0.3$\\
+ \hspace*{18mm}$h=1$ in., $p_0=200$ lb/ft.};
+\node at (2.25,-1.82){(a)};
+\begin{scope}[shift={(7.5,-.46)}]
+\begin{scope}
+\clip (0,0)--(2.08,0) arc[start angle=180,end angle=100,x radius=2.13,y radius=1.422]--(3.84,3.35)--(0,3.35)--cycle;
+\fill[Light] (0,0) rectangle (3.84,3.35);
+\foreach \x in {.52,1.04,1.56,2.2,2.78,3.31}\draw[mesh] (\x,0)--(\x,3.35);
+\foreach \y in {.51,1.05,1.84,2.6}\draw[mesh] (0,\y)--(3.84,\y);
+\end{scope}
+\draw[profile] (0,0)--(2.08,0) arc[start angle=180,end angle=100,x radius=2.13,y radius=1.422]--(3.84,3.35)--(0,3.35)--cycle;
+\foreach \x in {1.04,1.56}\foreach \y in {1.05,1.84}\node[dot] at (\x,\y){};
+\draw[ForceRed] (-.65,0)--(-.65,3.35);
+\foreach \i in {0,...,6}\draw[load] (-.65,3.35*\i/6)--(0,3.35*\i/6);
+\foreach \i in {1,...,5}\node[below] at ({(\i-1)*.52},0){\i};
+\foreach \i/\y in {6/.51,11/1.05,19/1.84,27/2.6,35/2.95}\node[anchor=south west,inner sep=1pt] at (0,\y){\i};
+\foreach \i/\y in {42/3.35,34/2.6,26/1.84,18/1.4}\node[right] at (3.84,\y){\i};
+\foreach \i/\x/\y in {10/2.2/.51,16/2.78/1.05,17/3.31/1.28}\node[above left,inner sep=1pt] at (\x,\y){\i};
+\draw[Guide] (.65,0)--(1.3,-.65)node[below]{Line of symmetry};
+\draw[Guide] (3.84,1.99)--(4.49,2.48)node[right,align=left]{Line of\\symmetry};
+\node[align=left] at (3.81,.36){Quadrant of\\the domain};
+\node at (1.92,-1.36){(b)};
+\end{scope}
+\end{tikzpicture}

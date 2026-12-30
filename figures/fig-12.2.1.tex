@@ -1,0 +1,72 @@
+\begin{tikzpicture}[font=\small]
+\begin{scope}[shift={(-2.7,1.15)},scale=.9]
+\draw[profile,fill=BodyBlue!27] (0,0)--(3,-.55)--(7,1.13)--(7,1.5)--(3,-.18)--(0,.37)--cycle;
+\draw[profile] (3,-.55)--(3,-.18);
+\draw[profile,fill=Light] (0,.37)--(4,2.05)--(7,1.5)--(3,-.18)--cycle;
+\draw[guide] (0,0)--(4,1.68)--(7,1.13) (4,1.68)--(4,2.05);
+\draw[FieldTeal,fill=FieldTeal!22] (3.88,.19)--(3.06,.34)--(3.49,.52)--(4.31,.37)--(4.31,0)--(3.88,-.18)--cycle;
+\draw[FieldTeal] (3.88,.19)--(4.31,.37) (3.06,.34)--(3.06,-.03)--(3.88,-.18);
+\draw[guide] (1.95,.01)--(3.59,.7)--(4.83,.47);
+\draw[axis] (1.6,-.1)--(-.73,-1.08)node[left]{$y$};
+\draw[axis] (3.59,-.36)--(3.59,-1.52)node[left]{$z$};
+\draw[axis] (5.09,.56)--(7.56,.1)node[right]{$x$};
+\draw[BodyBlue,fill=BodyBlue!18] (4.33,.05)..controls(5.54,-.38) and (6.25,-1.32)..(5.74,-1.65)--(5.87,-1.68)--(5.27,-1.83)--(5.18,-1.49)--(5.33,-1.57)..controls(5.72,-1.46) and (5.7,-.55)..cycle;
+\end{scope}
+\node at (-4.45,-.8){(a)};
+\begin{scope}[shift={(0,-2.08)}]
+\draw[axis] (-1.67,0)--(-2.15,0)--(-2.26,-.17)--(-2.35,.25)--(-2.43,0)--(-3,0)--(-3,-1.89)node[left]{$z$};
+\draw[profile,fill=Light] (0,.8)--(-1.67,.8)decorate[decoration={zigzag,amplitude=.54mm,segment length=2mm}]{--(-1.67,-.8)}--(0,-.8)--cycle;
+\draw[guide] (-1.67,0)--(0,0) (3.72,1.66)--(3.72,-3.54) (.99,-1.62)--(5.65,-1.62);
+\draw[axis] (0,0)node[dot]{}--(.86,0)node[below]{$x$};
+\draw[axis] (0,1.19)--node[fill=white]{$u_x$}(3.72,1.19);
+\draw[Guide] (0,.99)--(0,1.4) (1.16,0)--(1.68,0);
+\draw[axis] (1.41,0)--node[fill=white]{$w$}(1.41,-1.62);
+\begin{scope}[shift={(3.72,-1.62)}]
+\draw[guide] (0,0)--(130:2.2);
+\draw[Ink] (0,0)--(40:1.73);
+\draw[load] (1.16,0) arc[start angle=0,end angle=40,radius=1.16];
+\node[ForceRed] at (1.86,.53){$-\dfrac{\partial w}{\partial x}$};
+\draw[load] (0,1.08) arc[start angle=90,end angle=130,radius=1.08];
+\node[ForceRed] at (-.59,1.54){$-\dfrac{\partial w}{\partial x}$};
+\begin{scope}[rotate=40]
+\draw[profile,fill=FieldTeal!12] (0,.8)..controls(-.54,.8) and (-1.2,.75)..(-1.69,.61)decorate[decoration={zigzag,amplitude=.54mm,segment length=2mm}]{--(-1.34,-.95)}..controls(-.99,-.87) and (-.5,-.8)..(0,-.8)--cycle;
+\draw[guide] (0,0)node[dot]{}..controls(-.51,0) and (-1.12,-.06)..(-1.51,-.17);
+\end{scope}
+\end{scope}
+\end{scope}
+\node at (-4.45,-7.12){(b)};
+\begin{scope}[shift={(0,-8.37)},font=\scriptsize]
+\draw[profile,fill=BodyBlue!27] (-3,-1.63)--(3.91,.42)--(3.91,.75)--(-3,-1.3)--cycle;
+\draw[profile,fill=Light] (-3,-1.3)--(-.66,.75)--(3.91,.75)--cycle;
+\draw[guide] (-3,-1.63)--(-.66,.42)--(3.91,.42) (-.66,.42)--(-.66,.75);
+\draw[axis] (-3.06,-1.65)--(-4.06,-2.54)node[below]{$y$};
+\draw[axis] (-.66,-1.01)--(-.66,-2.33)node[left]{$z$};
+\draw[axis] (4,.58)--(5.39,.58)node[below]{$x$};
+\begin{scope}[shift={(-1.82,-.43)}]
+\draw[load] (0,0)--(-2.01,0)node[left]{$N_{xx}$};
+\draw[load] (0,0)--(.71,.62);
+\draw[Guide] (.42,.37)--(-1.02,-.57)node[left]{$N_{xy}$};
+\draw[load] (0,0)--(0,2.13)node[left]{$Q_x$};
+\draw[FieldTeal,fill=FieldTeal!13,-Stealth] (-1,0)..controls(-1,.83) and (-.8,1)..(0,1);
+\node[FieldTeal] at (-1.26,1){$M_{xx}$};
+\draw[FieldTeal,-Stealth] (.71,.62)..controls(.71,1.48) and (.55,1.45)..(0,1)node[above right,yshift=9pt]{$M_{xy}$};
+\end{scope}
+\begin{scope}[shift={(1.17,.58)}]
+\draw[load] (0,0)--(-.82,0)node[above left]{$N_{xy}$};
+\draw[load] (0,0)--(1.79,1.57)node[right]{$N_{yy}$};
+\draw[load] (0,0)--(0,2.06)node[left]{$Q_y$};
+\draw[FieldTeal,fill=FieldTeal!14,-Stealth] (1.03,.91)..controls(1.02,1.78) and (.68,1.71)..(0,1.13);
+\draw[FieldTeal,-Stealth] (0,1.13)..controls(.91,1.13) and (1.05,.8)..(1.05,0)node[above right]{$M_{xy}$};
+\node[FieldTeal] at (.76,1.91){$M_{yy}$};
+\end{scope}
+\begin{scope}[shift={(.37,-.47)}]
+\draw[load] (0,0)--(0,-1.63)node[right]{$Q_n$};
+\draw[load] (0,0)--(1.76,-1.26)node[right]{$N_{nn}$};
+\draw[load] (0,0)--(-1.59,-.47)node[below left]{$N_{ns}$};
+\draw[FieldTeal,fill=FieldTeal!16,-Stealth] (.91,-.65)..controls(.88,.43) and (.74,.76)..(0,1);
+\node[FieldTeal] at (1.31,-.13){$M_{nn}$};
+\draw[FieldTeal,-Stealth] (-.87,-.25)..controls(-.87,.62) and (-.65,.79)..(0,1);
+\draw[Guide] (-.81,.49)--(-.42,-.89)node[below]{$M_{ns}$};
+\end{scope}
+\end{scope}
+\end{tikzpicture}
