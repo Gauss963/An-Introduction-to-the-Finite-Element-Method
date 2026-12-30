@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\scriptsize,inner sep=2pt]
+\draw[profile,thin] (-2,3.18) rectangle (2,3.34);
+\foreach \s in {-1,1}{
+ \path[pattern=dots,pattern color=Guide] (.57*\s,3.18) rectangle (2*\s,3.34);
+\draw[ForceRed] (.57*\s,4.15)--(2*\s,4.15);
+ \foreach \i in {0,...,3}\draw[load] ({(.57+1.43*\i/3)*\s},3.34)--++(0,.81);}
+\node[ForceRed,above] at (1.18,4.15){$q_0$};
+\draw[profile,fill=Light] (-2,-2) rectangle (2,2);
+\foreach \s in {-1,1}\draw[guide] (1.91*\s,-2)--(1.91*\s,2);
+\draw[axis] (0,0)--(3.36,0)node[right]{$x$};
+\draw[axis] (0,0)--(0,2.99)node[left]{$y$};
+\foreach \s in {-1,1}{
+\draw[measure] (2.56,0)--node[fill=white]{$a$}(2.56,2*\s);
+\draw[measure] (0,2.43)--node[fill=white]{$a$}(2*\s,2.43);}
+\draw[profile,fill=white] (0,0) circle(.57);
+\draw[axis] (0,0)--(207:.57)node[below right,inner sep=1pt]{$b$};
+\draw[Ink] (.57,0)--(0,0)--(0,.57);
+\draw[mesh] (.403,.403)--(2,2) (1.28,0)--(1.24,1.24)--(0,1.28);
+\foreach \i/\x/\y/\side in {1/.57/0/below right,2/1.28/0/below,3/2/0/below right,4/.403/.403/below left,5/1.24/1.24/above,6/2/2/above right,7/0/.57/left,8/0/1.28/left,9/0/2/above left}{
+ \node[dot] at (\x,\y){};\node[\side] at (\x,\y){\i};}
+\node[align=center,below] at (0,-2.24){Simply supported at $y=\pm a/2$\\and under uniform load};
+\end{tikzpicture}

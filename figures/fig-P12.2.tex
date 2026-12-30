@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\scriptsize]
+\path[support] (3.14,3.09) rectangle (8.94,3.39);
+\draw[profile,fill=BodyBlue!25] (0,-.25)--(5.8,-.25)--(8.94,2.84)--(8.94,3.09)--(5.8,0)--(0,0)--cycle;
+\draw[profile,fill=Light] (0,0)--(5.8,0)--(8.94,3.09)--(3.14,3.09)--cycle;
+\draw[profile] (5.8,0)--(5.8,-.25);
+\draw[Guide] (3.14,3.2)--(2.14,3.53)node[left]{Fixed end};
+\draw[guide] (.11,0)--(3.15,2.98)--(8.88,2.98);
+\draw[mesh] (1.5,1.49)--(4.55,1.49) (1.45,0)--(4.6,3);
+\draw[axis,dashed] (6.04,2.98)--(2.9,-.115)--(1.83,-1.17)node[below]{$y$};
+\draw[axis,dashed] (6.04,2.98)--(6.04,1.64)node[right]{$z$};
+\draw[axis] (8.94,2.98)--(10.34,2.98)node[right]{$x$};
+\foreach \j in {0,1,2}\foreach \i in {0,1,2}{
+ \node[dot] at ({3.14-1.57*\j+1.45*\i},{2.98-1.49*\j}){};
+ \pgfmathtruncatemacro{\k}{1+\i+3*\j}
+ \ifnum\j=0\node[below right] at (3.14+1.45*\i,2.98){\k};
+ \else\ifnum\j=1\node[above left] at (1.57+1.45*\i,1.49){\k};
+ \else\node[below,inner sep=1pt] at (1.45*\i,-.25){\k};\fi\fi}
+\draw[ForceRed] (0,1.18)node[left]{$q_0$}--(5.8,1.18);
+\foreach \i in {0,...,7}\draw[load] (5.8*\i/7,1.18)--(5.8*\i/7,0);
+\foreach \i in {0,1}\draw[measure] (-.45+2.9*\i,-.88)--node[fill=white]{5 in.}(2.45+2.9*\i,-.88);
+\draw[measure] (6.66,-.2)--node[fill=white]{10 in.}(9.8,2.89);
+\end{tikzpicture}
