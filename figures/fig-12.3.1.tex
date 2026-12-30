@@ -1,0 +1,38 @@
+\begin{tikzpicture}[font=\small]
+\begin{scope}[shift={(-2.7,1.15)},scale=.9]
+\draw[profile,fill=BodyBlue!27] (0,0)--(3,-.55)--(7,1.13)--(7,1.5)--(3,-.18)--(0,.37)--cycle;
+\draw[profile] (3,-.55)--(3,-.18);
+\draw[profile,fill=Light] (0,.37)--(4,2.05)--(7,1.5)--(3,-.18)--cycle;
+\draw[guide] (0,0)--(4,1.68)--(7,1.13) (4,1.68)--(4,2.05);
+\draw[FieldTeal,fill=FieldTeal!22] (3.88,.19)--(3.06,.34)--(3.49,.52)--(4.31,.37)--(4.31,0)--(3.88,-.18)--cycle;
+\draw[FieldTeal] (3.88,.19)--(4.31,.37) (3.06,.34)--(3.06,-.03)--(3.88,-.18);
+\draw[guide] (1.95,.01)--(3.59,.7)--(4.83,.47);
+\draw[axis] (1.6,-.1)--(-.73,-1.08)node[left]{$y$};
+\draw[axis] (3.59,-.36)--(3.59,-1.52)node[left]{$z$};
+\draw[axis] (5.09,.56)--(7.56,.1)node[right]{$x$};
+\draw[BodyBlue,fill=BodyBlue!18] (4.33,.05)..controls(5.54,-.38) and (6.25,-1.32)..(5.74,-1.65)--(5.87,-1.68)--(5.27,-1.83)--(5.18,-1.49)--(5.33,-1.57)..controls(5.72,-1.46) and (5.7,-.55)..cycle;
+\end{scope}
+\begin{scope}[shift={(0,-2.29)}]
+\draw[axis] (-1.67,0)--(-2.15,0)--(-2.26,-.17)--(-2.35,.25)--(-2.43,0)--(-3,0)--(-3,-1.89)node[left]{$z$};
+\draw[profile,fill=Light] (0,.8)--(-1.67,.8)decorate[decoration={zigzag,amplitude=.54mm,segment length=2mm}]{--(-1.67,-.8)}--(0,-.8)--cycle;
+\draw[guide] (-1.67,0)--(0,0) (3.73,1.24)--(3.73,-3.54) (.57,-1.62)--(5.65,-1.62) (0,-.87)--(0,-3.54);
+\draw[axis] (0,0)node[dot]{}--(1.13,0)node[below]{$x$};
+\draw[axis] (0,-3.37)--node[fill=white]{$u_x$}(3.73,-3.37);
+\draw[axis] (.54,0)--node[fill=white]{$w$}(.54,-1.62);
+\begin{scope}[shift={(3.73,-1.62)}]
+\draw[guide] (0,0)--(135:3.1);
+\draw[Ink] (0,0)--(120:2.83) (0,0)--(30:1.73);
+\draw[Ink,rotate=30] (0,.22)--(.22,.22)--(.22,0);
+\draw[load] (1.36,0) arc[start angle=0,end angle=30,radius=1.36];
+\node[right,ForceRed] at (1.41,.41){$-\dfrac{\partial w}{\partial x}$};
+\draw[load] (0,1.22) arc[start angle=90,end angle=120,radius=1.22];
+\draw[ForceRed] (-.31,1.16) to[bend right=22] (.63,1.34)node[right]{$-\dfrac{\partial w}{\partial x}$};
+\draw[load] (0,1.77) arc[start angle=90,end angle=135,radius=1.77];
+\node[ForceRed] at (-.63,2.02){$\phi_x$};
+\draw[ForceRed,Stealth-Stealth] (120:2.61)--node[above left]{$\gamma_{xz}$}(135:2.61);
+\draw[profile,fill=FieldTeal!12] (-.62,.62)..controls(-.95,.45) and (-1.28,.34)..(-1.62,.27)decorate[decoration={zigzag,amplitude=.54mm,segment length=2mm}]{--(-1.18,-1.22)}..controls(-.57,-1.12) and (.22,-.86)..(.62,-.62)--cycle;
+\draw[guide] (0,0)node[dot]{}..controls(-.41,-.235) and (-1.12,-.46)..(-1.4,-.5);
+\draw[Ink,dotted] (-.5,.866)--(.42,-.727);
+\end{scope}
+\end{scope}
+\end{tikzpicture}

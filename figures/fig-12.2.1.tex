@@ -27,7 +27,7 @@
 \draw[load] (1.16,0) arc[start angle=0,end angle=40,radius=1.16];
 \node[ForceRed] at (1.86,.53){$-\dfrac{\partial w}{\partial x}$};
 \draw[load] (0,1.08) arc[start angle=90,end angle=130,radius=1.08];
-\node[ForceRed] at (-.59,1.54){$-\dfrac{\partial w}{\partial x}$};
+\node[ForceRed] at (-.63,1.62){$-\dfrac{\partial w}{\partial x}$};
 \begin{scope}[rotate=40]
 \draw[profile,fill=FieldTeal!12] (0,.8)..controls(-.54,.8) and (-1.2,.75)..(-1.69,.61)decorate[decoration={zigzag,amplitude=.54mm,segment length=2mm}]{--(-1.34,-.95)}..controls(-.99,-.87) and (-.5,-.8)..(0,-.8)--cycle;
 \draw[guide] (0,0)node[dot]{}..controls(-.51,0) and (-1.12,-.06)..(-1.51,-.17);
@@ -45,24 +45,24 @@
 \begin{scope}[shift={(-1.82,-.43)}]
 \draw[load] (0,0)--(-2.01,0)node[left]{$N_{xx}$};
 \draw[load] (0,0)--(.71,.62);
-\draw[Guide] (.42,.37)--(-1.02,-.57)node[left]{$N_{xy}$};
+\draw[Guide] (.42,.37)--(-1.23,-.49)node[left]{$N_{xy}$};
 \draw[load] (0,0)--(0,2.13)node[left]{$Q_x$};
 \draw[FieldTeal,fill=FieldTeal!13,-Stealth] (-1,0)..controls(-1,.83) and (-.8,1)..(0,1);
 \node[FieldTeal] at (-1.26,1){$M_{xx}$};
 \draw[FieldTeal,-Stealth] (.71,.62)..controls(.71,1.48) and (.55,1.45)..(0,1)node[above right,yshift=9pt]{$M_{xy}$};
 \end{scope}
 \begin{scope}[shift={(1.17,.58)}]
-\draw[load] (0,0)--(-.82,0)node[above left]{$N_{xy}$};
+\draw[load] (0,0)--(-.82,0)node[above left,yshift=5pt]{$N_{xy}$};
 \draw[load] (0,0)--(1.79,1.57)node[right]{$N_{yy}$};
 \draw[load] (0,0)--(0,2.06)node[left]{$Q_y$};
 \draw[FieldTeal,fill=FieldTeal!14,-Stealth] (1.03,.91)..controls(1.02,1.78) and (.68,1.71)..(0,1.13);
-\draw[FieldTeal,-Stealth] (0,1.13)..controls(.91,1.13) and (1.05,.8)..(1.05,0)node[above right]{$M_{xy}$};
+\draw[FieldTeal,-Stealth] (0,1.13)..controls(.91,1.13) and (1.05,.8)..(1.05,0)node[above right,yshift=5pt]{$M_{xy}$};
 \node[FieldTeal] at (.76,1.91){$M_{yy}$};
 \end{scope}
 \begin{scope}[shift={(.37,-.47)}]
 \draw[load] (0,0)--(0,-1.63)node[right]{$Q_n$};
 \draw[load] (0,0)--(1.76,-1.26)node[right]{$N_{nn}$};
-\draw[load] (0,0)--(-1.59,-.47)node[below left]{$N_{ns}$};
+\draw[load] (0,0)--(-1.59,-.47)node[below left,yshift=-6pt]{$N_{ns}$};
 \draw[FieldTeal,fill=FieldTeal!16,-Stealth] (.91,-.65)..controls(.88,.43) and (.74,.76)..(0,1);
 \node[FieldTeal] at (1.31,-.13){$M_{nn}$};
 \draw[FieldTeal,-Stealth] (-.87,-.25)..controls(-.87,.62) and (-.65,.79)..(0,1);

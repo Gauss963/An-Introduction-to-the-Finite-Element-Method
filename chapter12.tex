@@ -109,3 +109,89 @@ The weak form (12.2.10) can be expressed in vector form as ($\mathbf{w} = w$ and
 where $\mathbf{w}_{,n} = (\partial \mathbf{w} / \partial n)$ and
 {\renewcommand{\arraystretch}{1.85}\[\mathbf{D}_1 = \left\{ \begin{array}{c}\frac{\partial}{\partial x}\\ \frac{\partial}{\partial y}\end{array} \right\}, \quad \mathbf{D}_2 = \left\{ \begin{array}{c} \frac{\partial^2}{\partial x^2} \\ \frac{\partial^2}{\partial y^2} \\ 2 \frac{\partial^2}{\partial x \partial y} \end{array} \right\}, \quad \mathbf{C} = \begin{bmatrix} D_{11} & D_{12} & 0 \\ D_{12} & D_{22} & 0 \\ 0 & 0 & D_{66} \end{bmatrix} \tag{12.2.17}\]}
 This completes the development of the CPT and its variational (or weak) form. Next, we develop the finite element model based on Eqs. (12.2.10) and (12.2.16).
+% Source PDF 648
+\origpage{642}%
+\subsection{Finite Element Model}
+
+An examination of the boundary terms in the weak form (12.2.10) suggests that the essential boundary conditions involve specifying the transverse deflection $w$ and the normal derivative of $w$, which constitute the primary variables of the problem (like in the Euler--Bernoulli beam model). Hence, the finite element interpolation of $w$ must be such that $w$ and $\partial w / \partial n$ are continuous across the interelement boundaries in CPT elements. Note that $\partial / \partial n$ and $\partial / \partial s$ are related to the global derivatives $\partial / \partial x$ and $\partial / \partial y$ by the relations [the inverse of those in (12.2.14)]
+\[\frac{\partial}{\partial n} = n_x \frac{\partial}{\partial x} + n_y \frac{\partial}{\partial y}, \quad \frac{\partial}{\partial s} = n_x \frac{\partial}{\partial y} - n_y \frac{\partial}{\partial x}\tag{12.2.18}\]
+Thus, the primary variables at the nodes of a rectangular element with sides parallel to the $x$ and $y$ axes should be
+\[w, \quad \frac{\partial w}{\partial x}, \quad \frac{\partial w}{\partial y}\]
+Finite elements that require continuity of $w$ and its first derivatives are called $C^1$ elements.
+
+Towards developing the CPT finite element model, we assume that $w$ is interpolated over a typical element $\Omega_e$ by expressions of the form
+\[w(x, y, t) = \sum_{j=1}^n \Delta_j(t) \varphi_j(x, y)\tag{12.2.19a}\]
+or
+\[\mathbf{w} = \Phi^T \Delta, \quad \Phi^T = \{\varphi_1 \varphi_2 \cdots \varphi_n\}\tag{12.2.19b}\]
+where $\Delta_j$ denote the nodal values of $w$ and its derivatives, and $\varphi_j(x, y)$ are the Hermite interpolation functions (see Table~9.2.1). The nature of the interpolation functions $\varphi_j$ will be discussed in the sequel. Substitution of (12.2.19a) for $w$ and $\delta w = \varphi_i$ ($i = 1, 2, \dots, n$) into (12.2.10) gives the finite element model
+\[[M^e]\{\ddot{\Delta}^e\} + [K^e]\{\Delta^e\} = \{F^e\} + \{Q^e\}\tag{12.2.20}\]
+where
+\[\begin{aligned} M_{ij}^e &= \int_{\Omega_e} \left[ I_0 \varphi_i \varphi_j + I_2 \left( \frac{\partial \varphi_i}{\partial x} \frac{\partial \varphi_j}{\partial x} + \frac{\partial \varphi_i}{\partial y} \frac{\partial \varphi_j}{\partial y} \right) \right] \dd x \dd y \\ K_{ij}^e &= \int_{\Omega_e} \left[ D_{11} \frac{\partial^2 \varphi_i}{\partial x^2} \frac{\partial^2 \varphi_j}{\partial x^2} + D_{12} \left( \frac{\partial^2 \varphi_i}{\partial x^2} \frac{\partial^2 \varphi_j}{\partial y^2} + \frac{\partial^2 \varphi_i}{\partial y^2} \frac{\partial^2 \varphi_j}{\partial x^2} \right) \right. \\ &\quad \left. + D_{22} \frac{\partial^2 \varphi_i}{\partial y^2} \frac{\partial^2 \varphi_j}{\partial y^2} + 4D_{66} \frac{\partial^2 \varphi_i}{\partial x \partial y} \frac{\partial^2 \varphi_j}{\partial x \partial y} \right] \dd x \dd y \\ F_i^e &= \int_{\Omega_e} q \varphi_i \dd x \dd y, \quad Q_i^e = \oint_{\Gamma_e} \left( -M_{nn} \frac{\partial \varphi_i}{\partial n} + V_n \varphi_i \right) \dd s \end{aligned}\tag{12.2.21}\]
+The vector form of the finite element model is obtained by substituting (12.2.19b) into Eq. (12.2.16) and setting the coefficient of $\delta \Delta^T$ to zero:
+\[\mathbf{M}^e \ddot{\Delta}^e + \mathbf{K}^e \Delta^e = \mathbf{F}^e + \mathbf{Q}^e\tag{12.2.22}\]
+% Source PDF 649
+\origpage{643}%
+where [see Eq. (12.2.17) for the definitions of $\mathbf{D}_1$, $\mathbf{D}_2$, and $\mathbf{C}$]
+{\renewcommand{\arraystretch}{1.95}\[\begin{aligned}\mathbf{M}^e &= \int_{\Omega_e} (I_0 \Phi \Phi^T + I_2 \mathbf{B}_1^T \mathbf{B}_1) \dd \mathbf{x} \\ \mathbf{K}^e &= \int_{\Omega_e} \mathbf{B}_2^T \mathbf{C} \mathbf{B}_2 \dd \mathbf{x}, \quad \mathbf{F}^e = \int_{\Omega_e} \Phi q \dd \mathbf{x} \\ \mathbf{Q}^e &= \oint_{\Gamma_e} (-\Phi_{,n} M_n + \Phi V_n) \dd s \\ \mathbf{B}_1 &= \mathbf{D}_1 \Phi^T = \begin{bmatrix} \frac{\partial \varphi_1}{\partial x} & \frac{\partial \varphi_2}{\partial x} & \cdots & \frac{\partial \varphi_n}{\partial x} \\ \frac{\partial \varphi_1}{\partial y} & \frac{\partial \varphi_2}{\partial y} & \cdots & \frac{\partial \varphi_n}{\partial y} \end{bmatrix}_{(2 \times n)} \\ \mathbf{B}_2 &= \mathbf{D}_2 \Phi^T = \begin{bmatrix} \frac{\partial^2 \varphi_1}{\partial x^2} & \frac{\partial^2 \varphi_2}{\partial x^2} & \cdots & \frac{\partial^2 \varphi_n}{\partial x^2} \\ \frac{\partial^2 \varphi_1}{\partial y^2} & \frac{\partial^2 \varphi_2}{\partial y^2} & \cdots & \frac{\partial^2 \varphi_n}{\partial y^2} \\ 2 \frac{\partial^2 \varphi_1}{\partial x \partial y} & 2 \frac{\partial^2 \varphi_2}{\partial x \partial y} & \cdots & 2 \frac{\partial^2 \varphi_n}{\partial x \partial y} \end{bmatrix}_{(3 \times n)}\end{aligned}\tag{12.2.23}\]}
+\subsection{Plate Bending Elements}
+
+A number of $C^1$ rectangular and triangular plate bending elements with $(w, \partial w / \partial x, \partial w / \partial y)$ or with $(w, \partial w / \partial x, \partial w / \partial y, \partial^2 w / \partial x \partial y)$ as the degrees of freedom at each node exist in the literature. A rectangular element with four nodes, with $(w, \partial w / \partial x, \partial w / \partial y)$ at each node, requires the 12-term ($n = 12$) polynomial approximation of $w$
+\[\begin{aligned}w &= a_1 + a_2 x + a_3 y + a_4 x y + a_5 x^2 + a_6 y^2 + a_7 x^2 y \\ &\quad + a_8 x y^2 + a_9 x^3 + a_{10} y^3 + a_{11} x^3 y + a_{12} x y^3\end{aligned}\tag{12.2.24}\]
+The polynomial is \emph{not} a complete fourth-order polynomial; it is a complete third-order polynomial. For a three-node triangular element with $(w, \partial w / \partial x, \partial w / \partial y)$ at each node, the following nine-term ($n = 9$) polynomial is selected
+\[w = a_1 + a_2 x + a_3 y + a_4 x y + a_5 x^2 + a_6 y^2 + a_7 (x^2 y + x y^2) + a_8 x^3 + a_9 y^3\tag{12.2.25}\]
+This is an incomplete third-order polynomial because $x^2 y$ and $y^2 x$ do not vary independently.
+
+Some comments are in order on the interelement continuity of $w$ and $\partial w / \partial n$ for the four-node rectangular element ($n = 12$) and three-node triangular element ($n = 9$). We note from (12.2.24) that $w$ varies as a cubic along any line $x = \text{constant}$ or $y = \text{constant}$. Along a given side, there are two nodes and two values ($w$ and its normal derivative) per node to define the cubic variation uniquely. Hence, $w$ is uniquely defined along the element boundary and is continuous along interelement boundaries. The normal derivative, say, $\partial w / \partial x$ on a line $x = \text{constant}$, also varies as a cubic function of $y$ along the side. Since only two values of $\partial w / \partial x$ are available on the side, the cubic variation cannot be uniquely defined and the normal slope continuity is not satisfied. In addition, $\partial^2 w / \partial x \partial y$ is not single-valued at the corner points of the element. Elements that violate any of the continuity conditions are known as
+% Source PDF 650
+\origpage{644}%
+\bookfig{12.2.2}{A nonconforming triangular element with three degrees of freedom ($w$, $\partial w/\partial x$, $\partial w/\partial y$) per node.}
+
+\emph{nonconforming elements.} Thus, the four-node rectangular element with $w$ represented by (12.2.24) is a nonconforming element. Despite this deficiency, the element is known to give good results. A similar discussion leads to the conclusion that the three-node triangular element is nonconforming. In addition, the triangular element is found to have convergence problems and singular behavior for certain meshes.
+
+\topic{Triangular Elements}
+An effective nonconforming triangular element (the BCIZ triangle) was developed by Bazeley, Cheung, Irons, and Zienkiewicz (1965), and it consists of three degrees of freedom ($w$, $-\partial w/\partial y$, $\partial w/\partial x$) at the three vertex nodes (see Fig.~12.2.2). The interpolation functions for the triangular element can be expressed in terms of the area coordinates as
+{\renewcommand{\arraystretch}{1.4}\[\left\{ \begin{array}{c} \varphi_1 \\ \varphi_2 \\ \varphi_3 \\ \varphi_4 \\ \varphi_5 \\ \varphi_6 \\ \varphi_7 \\ \varphi_8 \\ \varphi_9 \end{array} \right\} = \left\{ \begin{array}{c} L_1 + L_1^2 L_2 + L_1^2 L_3 - L_1 L_2^2 - L_1 L_3^2 \\ x_{31}(L_3 L_1^2 - 0.5 L_{123}) - x_{12}(L_1^2 L_2 + 0.5 L_{123}) \\ y_{31}(L_3 L_1^2 + 0.5 L_{123}) - y_{12}(L_1^2 L_2 + 0.5 L_{123}) \\ L_2 + L_2^2 L_3 + L_2^2 L_1 - L_2 L_3^2 - L_2 L_1^2 \\ x_{12}(L_1 L_2^2 - 0.5 L_{123}) - x_{23}(L_2^2 L_3 + 0.5 L_{123}) \\ y_{12}(L_1 L_2^2 + 0.5 L_{123}) - y_{23}(L_2^2 L_3 + 0.5 L_{123}) \\ L_3 + L_3^2 L_1 + L_3^2 L_2 - L_3 L_1^2 - L_3 L_2^2 \\ x_{23}(L_2 L_3^2 - 0.5 L_{123}) - x_{31}(L_3^2 L_1 + 0.5 L_{123}) \\ y_{23}(L_2 L_3^2 + 0.5 L_{123}) - y_{31}(L_3^2 L_1 + 0.5 L_{123}) \end{array} \right\}\tag{12.2.26}\]}
+where $L_{123} = L_1 L_2 L_3$, $x_{ij} = x_i - x_j$, and $y_{ij} = y_i - y_j$, ($x_i, y_i$) being the global coordinates of the $i$th node.
+
+A conforming triangular element due to Clough and Tocher (1965) is an assemblage of three triangles as shown in Fig.~12.2.3 [Clough and Felippa (1968) developed a quadrilateral element by dividing it into four triangles and each triangle divided into three subtriangles]. The normal slope continuity is enforced at the midside nodes between the subtriangles. In the $i$th subtriangle, the transverse deflection is represented by the polynomial
+\[\begin{aligned}w^i(x, y) &= a_1^i + a_2^i \xi + a_3^i \eta + a_4^i \xi^2 + a_5^i \xi \eta + a_6^i \eta^2 \\ &\quad+ a_7^i \xi^3 + a_8^i \xi \eta^2 + a_9^i \eta \xi^2 + a_{10}^i \eta^3\end{aligned}\tag{12.2.27}\]
+% Source PDF 651
+\origpage{645}%
+\bookfig{12.2.3}{A conforming triangular element with three degrees of freedom.}
+
+where ($i = 1, 2, 3$) and ($\xi, \eta$) are the local coordinates, as shown in the Fig.~12.2.3. The thirty coefficients are reduced to nine, three ($w, \partial w/\partial x, \partial w/\partial y$) at each vertex of the triangle, by equating the variables from the vertices of each subtriangle at the common points and normal slope between the midside points of the subtriangles.
+
+\topic{Rectangular Elements}
+A nonconforming rectangular element with 12 degrees of freedom [see Eq. (12.2.24)] with $w, \partial w/\partial x$, and $\partial w/\partial y$ as the nodal variables [see Fig.~12.2.4(a)] is based on the work of Melosh (1963) and Zienkiewicz and Cheung (1964). The normal slope varies cubically along an edge whereas there are only two values of $\partial w/\partial n$ available on the edge. Therefore, the cubic polynomial for the normal derivative of $w$ is not the same on the edge common to two elements. The interpolation functions for this element can be expressed compactly as
+\[\begin{aligned} \varphi_i^e &= g_{i1} \quad (i = 1, 4, 7, 10); \quad \varphi_i^e = g_{i2} \quad (i = 2, 5, 8, 11) \\ \varphi_i^e &= g_{i3} \quad (i = 3, 6, 9, 12) \end{aligned}\tag{12.2.28a}\]
+where
+\[\begin{aligned} g_{i1} &= \frac{1}{8}(1 + \xi_0)(1 + \eta_0)(2 + \xi_0 + \eta_0 - \xi^2 - \eta^2) \\ g_{i2} &= \frac{1}{8}\xi_i(\xi_0 - 1)(1 + \eta_0)(1 + \xi_0)^2 \\ g_{i3} &= \frac{1}{8}\eta_i(\eta_0 - 1)(1 + \xi_0)(1 + \eta_0)^2 \\ \xi &= (x - x_c)/a, \quad \eta = (y - y_c)/b, \quad \xi_0 = \xi \xi_i, \quad \eta_0 = \eta \eta_i \end{aligned}\tag{12.2.28b}\]
+$2a$ and $2b$ are the sides of the rectangle, and $(x_c, y_c)$ are the global coordinates of the center of the rectangle. We denote this element as the CPT(N) element.
+
+A conforming rectangular element with $w, \partial w/\partial x, \partial w/\partial y$, and $\partial^2 w/\partial x \partial y$ as the nodal variables (a total of 16 degrees of freedom) was developed by Bogner, Fox, and Schmidt (1965). The interpolation functions (obtained from the tensor products of the one-dimensional Hermite cubic polynomials) for this element [see Fig.~12.2.4(b) and Table~9.2.1]
+% Source PDF 652
+\origpage{646}%
+\bookfig{12.2.4}{(a) A nonconforming rectangular element with three degrees of freedom ($w$, $\partial w / \partial x$, $\partial w / \partial y$) per node. (b) A conforming rectangular element with four degrees of freedom ($w$, $\partial w / \partial x$, $\partial w / \partial y$, $\partial^2 w / \partial x \partial y$) per node.}
+
+are
+\[\begin{aligned} \varphi_i^e &= g_{i1} \quad (i = 1, 5, 9, 13); & \varphi_i^e &= g_{i2} \quad (i = 2, 6, 10, 14) \\ \varphi_i^e &= g_{i3} \quad (i = 3, 7, 11, 15); & \varphi_i^e &= g_{i4} \quad (i = 4, 8, 12, 16) \end{aligned}\tag{12.2.29a}\]
+where
+\[\begin{aligned} g_{i1} &= \frac{1}{16} (\xi + \xi_i)^2 (\xi_0 - 2) (\eta + \eta_i)^2 (\eta_0 - 2) \\ g_{i2} &= \frac{1}{16} \xi_i (\xi + \xi_i)^2 (1 - \xi_0) (\eta + \eta_i)^2 (\eta_0 - 2) \\ g_{i3} &= \frac{1}{16} \eta_i (\xi + \xi_i)^2 (\xi_0 - 2) (\eta + \eta_i)^2 (1 - \eta_0) \\ g_{i4} &= \frac{1}{16} \xi_i \eta_i (\xi + \xi_i)^2 (1 - \xi_0) (\eta + \eta_i)^2 (1 - \eta_0) \end{aligned}\tag{12.2.29b}\]
+This element is denoted as CPT(C).
+
+\section{Shear Deformation Plate Theory}
+
+\subsection{Displacement Field}
+
+In the SDT, we relax the normality assumption of CPT, i.e., transverse normals may rotate without remaining normal to the midplane (see Fig.~12.3.1). SDT is based on the
+% Source PDF 653
+\origpage{647}%
+\bookfig{12.3.1}{Undeformed and deformed geometries of an edge in SDT.}
+
+displacement field
+\[\begin{aligned} u_1(x, y, z, t) &= u_x(x, y, t) + z\phi_x(x, y, t) \\ u_2(x, y, z, t) &= u_y(x, y, t) + z\phi_y(x, y, t) \\ u_3(x, y, z, t) &= u_z(x, y, t) \equiv w(x, y, t) \end{aligned}\tag{12.3.1}\]
+where $(u_x, u_y, u_z = w)$ are the displacements of a point on the midplane in the $(x, y, z)$ coordinate directions, and $\phi_x$ and $\phi_y$ are rotations of the transverse normal about the $y$ and $-x$ axes, respectively. Since $(u_x, u_y)$ are uncoupled from $(w, \phi_x, \phi_y)$, we develop the equations governing $(w, \phi_x, \phi_y)$.
+
+The bending strains associated with (12.3.1) are
+{\renewcommand{\arraystretch}{1.85}\[\left\{ \begin{array}{c} \varepsilon_{xx} \\ \varepsilon_{yy} \\ 2\varepsilon_{xy} \\ 2\varepsilon_{xz} \\ 2\varepsilon_{yz} \end{array} \right\} = \left\{ \begin{array}{c} z\frac{\partial \phi_x}{\partial x} \\ z\frac{\partial \phi_y}{\partial y} \\ z \left( \frac{\partial \phi_x}{\partial y} + \frac{\partial \phi_y}{\partial x} \right) \\ \phi_x + \frac{\partial w}{\partial x}\\ \phi_y + \frac{\partial w}{\partial y} \end{array} \right\}, \quad \left\{ \begin{array}{c} \delta \varepsilon_{xx} \\ \delta \varepsilon_{yy} \\ 2\delta \varepsilon_{xy} \\ 2\delta \varepsilon_{xz} \\ 2\delta \varepsilon_{yz} \end{array} \right\} = \left\{ \begin{array}{c} z\frac{\partial \delta \phi_x}{\partial x} \\ z\frac{\partial \delta \phi_y}{\partial y} \\ z \left( \frac{\partial \delta \phi_x}{\partial y} + \frac{\partial \delta \phi_y}{\partial x} \right) \\ \delta \phi_x + \frac{\partial \delta w}{\partial x} \\ \delta \phi_y + \frac{\partial \delta w}{\partial y} \end{array} \right\}\tag{12.3.2}\]}
+Note that the transverse shear strains are nonzero and $\varepsilon_{zz} = 0$.
