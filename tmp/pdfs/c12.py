@@ -103,3 +103,26 @@ for i in range(662,668):
  page(i,lambda s:s.replace('$v =',r'$\nu =').replace(' v^2',r' \nu^2').replace('v_{',r'\nu_{'))
 edit(668,('M}_{ty}','M}_{yy}'))
 edit(669,(r'\textbf{12.',r'\problem{12.'),(r'\section{Summary}',r'\clearpage\section{Summary}'))
+edit(659,(r'\epsilon',r'\varepsilon'))
+edit(666,(r'\gamma_{zz}',r'\gamma_{yz}'),(r'\begin{table}[htbp]',r'\begin{table}[H]'),(r'\quad G_{12}',r'\; G_{12}'))
+edit(667,(r'\begin{table}[htbp]',r'\begin{table}[H]'))
+edit(668,(r'\bookfig',r'\clearpage\bookfig'))
+def pair12(a,b):
+ return r'''\begin{figure}[H]\centering
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.%d}\figcap{P12.%d}{}
+\end{minipage}\hfill
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.%d}\figcap{P12.%d}{}
+\end{minipage}
+\end{figure}'''%(a,a,b,b)
+block(569,583,r'\clearpage\bookfig{P12.2}{}'+'\n'+pair12(3,4)+'\n'+pair12(5,6))
+block(586,592,pair12(7,8)+'\n'+pair12(9,10))
+line(601,'')
+line(607,'')
+edit(671,(r'\begin{enumerate}',r'\begingroup\small\begin{enumerate}'),('Engineering}, 21','Engineering}, \\textbf{21}'),('Computations}, 7','Computations}, \\textbf{7}'))
+edit(672,(r'\end{enumerate}',r'\end{enumerate}\endgroup'))
+page(672,lambda s:re.sub(r'(?<=[ ,])(\d+)-(\d+),',r'\1--\2,',s))
+edit(669,(r'\clearpage\section{Summary}',r'\section{Summary}'))
+edit(670,(r'\clearpage\bookfig',r'\bookfig'))
+edit(672,('Vol. 4, Frederick','Vol. 4, Frederick'))

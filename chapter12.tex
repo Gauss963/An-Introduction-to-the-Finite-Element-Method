@@ -271,7 +271,7 @@ The transverse shear strains (i.e., terms involving $A_{44}$ and $A_{55}$) in th
 \bookfig{12.3.2}{Linear and quadratic rectangular elements for SDT with three degrees of freedom ($w, \phi_x, \phi_y$) per node.}
 % Source PDF 659
 \origpage{653}%
-is large (i.e., when the plate becomes thin, say $a/h \geq 50$). For thin plates, the transverse shear strains $2\epsilon_{xz} = \gamma_{xz} = \phi_x + \partial w/\partial x$ and $2\epsilon_{yz} = \gamma_{yz} = \phi_y + \partial w/\partial y$ are negligible, and consequently the element stiffness matrix becomes stiff and yields erroneous results for the generalized displacements ($w_i$, $S_i^x$, $S_i^y$). This phenomenon is known as \emph{shear locking}, and it can be interpreted as being caused by the inclusion of the following constraints into the variational form [see Reddy (1980) and Averill and Reddy (1990)]:
+is large (i.e., when the plate becomes thin, say $a/h \geq 50$). For thin plates, the transverse shear strains $2\varepsilon_{xz} = \gamma_{xz} = \phi_x + \partial w/\partial x$ and $2\varepsilon_{yz} = \gamma_{yz} = \phi_y + \partial w/\partial y$ are negligible, and consequently the element stiffness matrix becomes stiff and yields erroneous results for the generalized displacements ($w_i$, $S_i^x$, $S_i^y$). This phenomenon is known as \emph{shear locking}, and it can be interpreted as being caused by the inclusion of the following constraints into the variational form [see Reddy (1980) and Averill and Reddy (1990)]:
 \[\phi_x + \frac{\partial w}{\partial x} = 0, \quad \phi_y + \frac{\partial w}{\partial y} = 0\tag{12.3.21}\]
 The energy due to transverse shear strains in the total potential energy of SDT is given by
 \[\frac{1}{2} \int_{\Omega_e} \left[ A_{44} \left( \phi_y + \frac{\partial w}{\partial y} \right)^2 + A_{55} \left( \phi_x + \frac{\partial w}{\partial x} \right)^2 \right] \dd x \dd y\tag{12.3.22}\]
@@ -444,10 +444,10 @@ The next example deals with a simply supported orthotropic plate under a uniform
 
 \examplehead{12.5.3}{}
 Here we consider an orthotropic square plate with the following material (graphite-epoxy) properties ($\nu_{21} = \nu_{12}E_2/E_1$; Mpsi = $10^6$ psi):
-\[E_1 = 31.8 \text{ Mpsi}, \quad E_2 = 1.02 \text{ Mpsi}, \quad \nu_{12} = 0.31, \quad G_{12} = G_{23} = G_{13} = 0.96 \text{ Mpsi}\tag{12.5.7}\]
+\[E_1 = 31.8 \text{ Mpsi}, \quad E_2 = 1.02 \text{ Mpsi}, \quad \nu_{12} = 0.31, \; G_{12} = G_{23} = G_{13} = 0.96 \text{ Mpsi}\tag{12.5.7}\]
 The nondimensionalized center deflection $\bar{w}$ and normal stress $\bar{\sigma}_{xx}$ obtained using the conforming CPT(C) element and the SDT element are compared in Table~12.5.3.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering\tabcap{12.5.3}{Comparison of the center deflection [$\bar{w} = w \times 10^3(H/q_0a^4)$] and normal stress [$\bar{\sigma}_{xx} = \sigma_{xx} \times 10(h^2/q_0a^2)$] of a graphite-epoxy, simply supported square plate under a uniform transverse load (Example~12.5.3).}
 \renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{12pt}
 \begin{tabular}{cccc}
@@ -476,10 +476,10 @@ The next example deals with natural vibration of the plate of Example~12.5.1.
 \examplehead{12.5.4}{}
 Consider the simply supported, isotropic, square plate of Example~12.5.1. We wish to determine the natural frequencies of the plate. Once again, a quadrant of the plate is used as the computational domain to obtain the first few symmetric natural frequencies. To obtain all the frequencies (i.e., symmetric as well as antisymmetric), we must use the full plate model. The geometric boundary conditions used are shown in Fig.~12.5.1.
 
-The natural frequencies of the simply supported plate, obtained using various meshes of CPT and SDT elements, are presented in Table~12.5.4. It is clear that CPT overpredicts the natural frequencies for the side-to-thickness ratio of $a/h = 10$ (i.e., thick plate) when compared to SDT. The difference is attributed to the inclusion of transverse shear strains, $\gamma_{xz}$ and $\gamma_{zz}$, in SDT. In other words, the normality assumption (or neglecting transverse shear strains) in CPT amounts to overestimating the stiffness of the plate.
+The natural frequencies of the simply supported plate, obtained using various meshes of CPT and SDT elements, are presented in Table~12.5.4. It is clear that CPT overpredicts the natural frequencies for the side-to-thickness ratio of $a/h = 10$ (i.e., thick plate) when compared to SDT. The difference is attributed to the inclusion of transverse shear strains, $\gamma_{xz}$ and $\gamma_{yz}$, in SDT. In other words, the normality assumption (or neglecting transverse shear strains) in CPT amounts to overestimating the stiffness of the plate.
 % Source PDF 667
 \origpage{661}%
-\begin{table}[htbp]
+\begin{table}[H]
 \centering\tabcap{12.5.4}{The first three symmetric vibrational frequencies ($\bar{\omega} \times 10^{-2}$)\textsuperscript{1} of an isotropic, simply supported square plate obtained using CPT and SDT ($a/h = 10$).}
 \renewcommand{\arraystretch}{1.18}\small\setlength{\tabcolsep}{13pt}
 \begin{tabular}{ccccc}
@@ -511,7 +511,7 @@ Consider an isotropic ($\nu = 0.3$, $\rho = 1.0$), simply supported, rectangular
 \bookfig{12.5.3}{Domain, boundary conditions, and finite element mesh for the bending of a rectangular plate under a suddenly applied pulse loading at the central square area.}
 % Source PDF 668
 \origpage{662}%
-\bookfig{12.5.4}{Comparison of the finite element solution with the analytical solution for a simply supported rectangular isotropic plate under a suddenly applied pulse loading at the central square area. (a) Deflection $\bar{w}$ versus time $t$. (b) Center bending moment $\bar{M}_{yy}$ versus time $t$.}
+\clearpage\bookfig{12.5.4}{Comparison of the finite element solution with the analytical solution for a simply supported rectangular isotropic plate under a suddenly applied pulse loading at the central square area. (a) Deflection $\bar{w}$ versus time $t$. (b) Center bending moment $\bar{M}_{yy}$ versus time $t$.}
 % Source PDF 669
 \origpage{663}%
 \[a/b = \sqrt{2}, \quad \Delta t = 0.01\]
@@ -520,7 +520,7 @@ and $H(t)$ is the Heaviside unit step function. The geometry and boundary condit
 
 The center deflection and bending moments of the present linear analysis are compared with the analytical thick- and thin-plate solutions of Reismann and Lee (1969) in Fig.~12.5.4. We note significant difference between the solutions of the two theories. The present finite element solutions for the center deflection and bending moment are in excellent agreement with the thick-plate solution of Reismann and Lee (1969). Since the bending moment in the finite element method is calculated at the Gauss points, it is not expected to match exactly with the analytical solution at the center of the plate.
 
-\clearpage\section{Summary}
+\section{Summary}
 
 Finite element models of the CPT and SDT have been developed in this chapter. $C^1$ continuity of the transverse deflection $w$ (i.e., the deflection and its derivatives are continuous between elements) is required in CPT, whereas $C^0$ continuity (i.e., only the variables are continuous between elements) of the generalized displacements $(w, \phi_x, \phi_y)$ is required in SDT. Triangular and rectangular elements with $C^1$ continuity have been discussed. Two four-node rectangular elements, one with $(w, \partial w/\partial x, \partial w/\partial y)$ and another with $(w, \partial w/\partial x, \partial w/\partial y, \partial^2 w/\partial x \partial y)$ as degrees of freedom, have been presented for CPT. The first one is a nonconforming element that does not satisfy continuity of the normal derivative along element sides, and the second is a conforming element. Linear and quadratic rectangular elements of SDT have been developed. They require selective evaluation of the stiffness coefficients. The bending stiffness coefficients are evaluated using full integration, and the transverse shear stiffness coefficients are evaluated using reduced integration to avoid the shear locking that occurs when these elements are used to model thin plates. Finite element equations of vibration, stability, and static and dynamic responses have been developed and numerical results are presented.
 
@@ -529,3 +529,87 @@ Finite element models of the CPT and SDT have been developed in this chapter. $C
 \problem{12.1} Investigate the displacement and slope compatibility of the nonconforming rectangular element CPT(N). \emph{Hint:} Use the edge connecting nodes 1 and 2 and check if the displacement $w$ and slopes $\partial w/\partial x$ and $\partial w/\partial y$ are continuous.
 
 \problem{12.2--12.10} For the plate bending problems (CPT and SDT) given in Figs.~P12.2--P12.10, give the specified primary and secondary degrees of freedom and their values for the meshes shown. The dashed lines in the figures indicate simply supported boundary conditions. You are required to give values of the loads for at least a couple of representative loads.
+% Source PDF 670
+\origpage{664}%
+\bookfig{P12.2}{}
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.3}\figcap{P12.3}{}
+\end{minipage}\hfill
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.4}\figcap{P12.4}{}
+\end{minipage}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.5}\figcap{P12.5}{}
+\end{minipage}\hfill
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.6}\figcap{P12.6}{}
+\end{minipage}
+\end{figure}
+% Source PDF 671
+\origpage{665}%
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.7}\figcap{P12.7}{}
+\end{minipage}\hfill
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.8}\figcap{P12.8}{}
+\end{minipage}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.9}\figcap{P12.9}{}
+\end{minipage}\hfill
+\begin{minipage}[b]{.489\linewidth}\centering
+\input{figures/fig-P12.10}\figcap{P12.10}{}
+\end{minipage}
+\end{figure}
+
+\backsection{References for Additional Reading}
+\begingroup\small\begin{enumerate}
+\item Averill, R. C. and Reddy, J. N., “On the Behavior of Plate Elements Based on the First-Order Shear Deformation Theory,” \emph{Engineering Computations}, \textbf{7}(1), 57--74, 1990.
+
+\item Bathe, K. J. and Dvorkin, E. N., “A Four-Node Plate Bending Element Based on Mindlin/Reissner Plate Theory and a Mixed Interpolation,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{21}, 367--383, 1985.
+
+\item Bazeley, G. P., Cheung, Y. K., Irons, B. M., and Zienkiewicz, O. C., “Triangular Elements in Plate Bending---Conforming and Non-Conforming Solutions,” \emph{Proceedings of the First Conference on Matrix Methods in}
+
+% Source PDF 672
+\origpage{666}%
+\emph{Structural Mechanics}, AFFDL-TR-66-80, Air Force Institute of Technology, Wright-Patterson Air Force Base, Ohio, 547--576, 1965.
+
+\item Belytschko, T., Tsay, C. S., and Liu, W. K., “Stabilization Matrix for the Bilinear Mindlin Plate Element,” \emph{Computer Methods in Applied Mechanics and Engineering}, \textbf{29}, 313--327, 1981.
+
+\item Bogner, F. K., Fox, R. L., and Schmidt, Jr. L. A., “The Generation of Inter-Element-Compatible Stiffness and Mass Matrices by the Use of Interpolation Formulas,” \emph{Proceedings of the First Conference on Matrix Methods in Structural Mechanics}, AFFDL-TR-66-80, Air Force Institute of Technology, Wright-Patterson Air Force Base, Ohio, 397--443, 1965.
+
+\item Clough, R. W. and Felippa, C. A., “A Refined Quadrilateral Element for Analysis of Plate Bending,” \emph{Proceedings of the Second Conference on Matrix Methods in Structural Mechanics}, Air Force Institute of Technology, Wright-Patterson Air Force Base, Ohio, 399--440, 1968.
+
+\item Clough, R. W. and Tocher, J. L., “Finite Element Stiffness Matrices for Analysis of Plate Bending,” \emph{Proceedings of the First Conference on Matrix Methods in Structural Mechanics}, AFFDL-TR-66-80, Air Force Institute of Technology, Wright-Patterson Air Force Base, Ohio, 515--545, 1965.
+
+\item Hughes, T. J. R., Taylor, R. L., and Kanoknukulchai, W., “A Simple and Efficient Finite Element for Plate Bending,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{11}, 1529--1543, 1977.
+
+\item Hughes, T. J. R., Cohen, M., and Haroun, M., “Reduced and Selective Integration Techniques in the Finite Element Analysis of Plates,” \emph{Nuclear Engineering and Design}, \textbf{46}, 203--222, 1978.
+
+\item Melosh, R. J., “Basis of Derivation of Matrices for the Direct Stiffness Method,” \emph{AIAA Journal}, \textbf{1}, 1631--1637, 1963.
+
+\item Reddy, J. N., “A Penalty Plate-Bending Element for the Analysis of Laminated Anisotropic Composite Plates,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{15}(8), 1187--1206, 1980.
+
+\item Reddy, J. N., “On the Solutions to Forced Motions of Rectangular Composite Plates,” \emph{Journal of Applied Mechanics}, \textbf{49}, 403--408, 1982.
+
+\item Reddy, J. N., \emph{Theory and Analysis of Elastic Plates}, Taylor and Francis, Philadelphia, PA, 1999.
+
+\item Reddy, J. N., \emph{Energy Principles and Variational Methods in Applied Mechanics}, 2nd ed., John Wiley, New York, 2002.
+
+\item Reddy, J. N., \emph{Mechanics of Laminates Composite Plates and Shells: Theory and Analysis}, CRC Press, 2nd ed., Boca Raton, FL, 2004a.
+
+\item Reddy, J. N., \emph{An Introduction to Nonlinear Finite Element Analysis}, Oxford University Press, Oxford, UK, 2004b.
+
+\item Reismann, H. and Lee, Y., “Forced Motions of Rectangular Plates,” in \emph{Developments in Theoretical and Applied Mechanics}, Vol. 4, Frederick, D. (ed.), Pergamon Press, New York, pp. 3--18, 1969.
+
+\item Tsay, C. S. and Reddy, J. N., “Bending, Stability, and Free Vibration of Thin Orthotropic Plates by Simplified Mixed Finite Elements,” \emph{Journal of Sound and Vibration}, \textbf{59}, 307--311, 1978.
+
+\item Zienkiewicz, O. C. and Cheung, Y. K., “The Finite Element Method for Analysis of Elastic Isotropic and Orthotropic Slabs,” \emph{Proceeding of the Institute of Civil Engineers}, London, \textbf{28}, 471--488, 1964.
+
+\item Zienkiewicz, O. C., Taylor, R. L., and Too, J. M., “Reduced Integration Technique in General Analysis of Plates and Shells,” \emph{International Journal for Numerical Methods in Engineering}, \textbf{3}, 275--290, 1971.
+\end{enumerate}\endgroup

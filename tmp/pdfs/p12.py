@@ -84,3 +84,63 @@ for n in (5,6,9):
 '''
  cap={5:r'Simply supported at $r=a$\\and under line load at $r=b$',6:r'Simply supported at $r=a$\\and under uniform load',9:r'Simply supported at $y=\pm a/2$\\and under uniform load'}
  save(n,a+r'\node[align=center,below] at (0,-2.24){'+cap[n]+'};')
+save(7,load(3.24,5.25)+r'''
+\path[support] (0,-.3) rectangle (4,0) (1.24,4.36) rectangle (5.24,4.66);
+\draw[profile,fill=Light] (0,0)--(4,0)--(5.24,4.36)--(1.24,4.36)--cycle;
+\draw[guide] (.1,0)--(1.34,4.36) (3.9,0)--(5.14,4.36);
+\draw[axis] (0,0)--(6.38,0)node[right]{$x$};
+\draw[axis] (0,0)--(0,3.45)node[above]{$y$};
+\foreach \i in {1,2,3}\draw[mesh] (\i,0)--++(1.24,4.36) (.31*\i,1.09*\i)--++(4,0);
+\foreach \i in {0,...,4}{
+ \foreach \j in {0,...,4}\node[dot] at (\i+.31*\j,1.09*\j){};
+ \ifnum\i>1\node[left] at (.31*\i,1.09*\i){\the\numexpr5*\i+1\relax};\fi
+ \ifnum\i>0\node[right] at (4+.31*\i,1.09*\i){\the\numexpr5*\i+5\relax};\fi}
+\foreach \i in {0,1,4}\node[above right,xshift=3pt] at (\i,0){\the\numexpr\i+1\relax};
+\draw[measure] (1.24,4.91)--node[fill=white]{$a$}(5.24,4.91);
+\draw[measure] (5.88,0)--node[fill=white]{$b$}(5.88,4.36);
+\node[align=center,below] at (2.62,-.49){Simply supported along the slant edge\\and under uniform load};
+''')
+save(8,load(0,2.87)+r'''
+\path[support] (-2.49,-1.76) rectangle (-2.2,1.76) (2.2,-1.76) rectangle (2.49,1.76);
+\draw[profile,fill=Light] (-2.2,-1.65) rectangle (2.2,1.65);
+\foreach \s in {-1,1}\draw[guide] (-2.2,1.56*\s)--(2.2,1.56*\s);
+\foreach \i in {0,1}\draw[mesh] (1.1*\i,0)--(1.1*\i,1.65) (0,.825*\i)--(2.2,.825*\i);
+\foreach \j in {0,1,2}\foreach \i in {0,1,2}{
+ \node[dot] at (1.1*\i,.825*\j){};
+ \pgfmathtruncatemacro{\n}{1+\i+3*\j}
+ \ifnum\n=9\node[above right] at (2.2,1.65){9};
+ \else\ifnum\j=1\node[above left] at (1.1*\i,.825*\j){\n};
+ \else\node[below left] at (1.1*\i,.825*\j){\n};\fi\fi}
+\draw[measure] (-2.2,2.12)--node[fill=white]{$a=20$ in.}(2.2,2.12);
+\draw[measure] (3.03,-1.65)--node[right]{$b=15$ in.}(3.03,1.65);
+\node[below,align=center] at (0,-2){$E_1=30\times10^6$ psi, $E_2=0.75\times10^6$ psi\\
+$\nu_{12}=0.25,\;G_{12}=0.375\times10^6$ psi\\
+$h=2$ in., $q_0=100$ lb/in.};
+''')
+save(10,r'''
+\draw[profile,thin] (-2.6,2.93) rectangle (2.6,3.09);
+\foreach \s in {-1,1}{
+ \path[pattern=dots,pattern color=Guide] (.78*\s,2.93) rectangle (2.6*\s,3.09);
+ \draw[ForceRed] (.78*\s,3.79)--(2.6*\s,3.79);
+ \foreach \i in {0,...,4}\draw[load] ({(.78+.455*\i)*\s},3.09)--++(0,.7);}
+\node[ForceRed,above] at (-1.68,3.79){$q_0$};
+\path[support] (-2.91,-1.64) rectangle (-2.6,1.64);
+\draw[profile,fill=Light] (-2.6,-1.56) rectangle (2.6,1.56);
+\draw[profile,fill=white] (-.78,-.52) rectangle (.78,.52);
+\draw[measure] (-3.26,-1.56)--node[fill=white]{24 cm}(-3.26,1.56);
+\draw[measure] (-2.6,-1.93)--node[fill=white]{40 cm}(2.6,-1.93);
+\draw[measure] (-2.6,-.97)--node[fill=Light]{20 cm}(0,-.97);
+\draw[measure] (1.33,-1.56)--node[fill=Light]{12 cm}(1.33,0);
+\foreach \s in {-1,1}\draw[mesh] (.78*\s,0)--(2.6*\s,0) (1.69*\s,0)--(1.69*\s,1.56) (.78*\s,.52)--(.78*\s,1.56);
+\draw[mesh] (-2.6,.52)--(2.6,.52) (-2.6,1.04)--(2.6,1.04) (0,.52)--(0,1.56);
+\foreach \x in {-2.6,-1.69,-.78,0,.78,1.69,2.6}\foreach \y in {.52,1.04,1.56}\node[dot,inner sep=1.2pt] at (\x,\y){};
+\foreach \x/\i in {-2.6/1,-1.69/2,-.78/3,.78/4,1.69/5,2.6/6}{
+ \node[dot,inner sep=1.2pt] at (\x,0){};
+ \ifnum\i=3\node[below left] at (\x,0){3};\else\node[below right] at (\x,0){\i};\fi}
+\foreach \x/\i in {-2.6/7,-1.69/8,-.78/9,0/10,.78/11,1.69/12}
+ \node[above right] at (\x,.52){\i};
+\foreach \y/\i in {.52/13,1.04/20,1.56/27}\node[right] at (2.6,\y){\i};
+\node[above right] at (-2.6,1.04){14};\node[above right] at (-2.6,1.56){21};
+\draw[Guide] (.53,.52)--(.64,2.04)node[above]{12 cm $\times$ 8 cm hole};
+\node[align=center,below] at (0,-2.26){Under uniform load\\$E=200$ GPa, $\nu=0.3$\\$h=1$ cm, $q_0=60$ kN/m$^2$};
+''')

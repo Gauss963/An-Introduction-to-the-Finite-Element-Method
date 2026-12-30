@@ -13,10 +13,10 @@
 \draw[measure] (2.56,0)--node[fill=white]{$a$}(2.56,2*\s);
 \draw[measure] (0,2.43)--node[fill=white]{$a$}(2*\s,2.43);}
 \draw[profile,fill=white] (0,0) circle(.57);
-\draw[axis] (0,0)--(207:.57)node[below right,inner sep=1pt]{$b$};
+\draw[axis] (0,0)--(207:.57);\node at (-.13,-.322){$b$};
 \draw[Ink] (.57,0)--(0,0)--(0,.57);
 \draw[mesh] (.403,.403)--(2,2) (1.28,0)--(1.24,1.24)--(0,1.28);
-\foreach \i/\x/\y/\side in {1/.57/0/below right,2/1.28/0/below,3/2/0/below right,4/.403/.403/below left,5/1.24/1.24/above,6/2/2/above right,7/0/.57/left,8/0/1.28/left,9/0/2/above left}{
+\foreach \i/\x/\y/\side in {1/.57/0/below right,2/1.28/0/below,3/2/0/below right,4/.403/.403/below left,5/1.24/1.24/above left,6/2/2/above right,7/0/.57/above left,8/0/1.28/left,9/0/2/above left}{
  \node[dot] at (\x,\y){};\node[\side] at (\x,\y){\i};}
 \node[align=center,below] at (0,-2.24){Simply supported at $y=\pm a/2$\\and under uniform load};
 \end{tikzpicture}

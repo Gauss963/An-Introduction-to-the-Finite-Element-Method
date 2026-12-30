@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\scriptsize,inner sep=2pt]
+\begin{scope}[shift={(3.24,5.25)}]
+\draw[profile,pattern=dots,pattern color=Guide] (-2,0) rectangle (2,.14);
+\draw[ForceRed] (-2,.89)--(2,.89);
+\foreach \i in {-4,...,4}\draw[load] (.5*\i,.14)--(.5*\i,.89);
+\draw[Guide] (-.27,.89)--(.12,1.26)node[right]{$q(x,y)=q_0$};
+\end{scope}
+
+\path[support] (0,-.3) rectangle (4,0) (1.24,4.36) rectangle (5.24,4.66);
+\draw[profile,fill=Light] (0,0)--(4,0)--(5.24,4.36)--(1.24,4.36)--cycle;
+\draw[guide] (.1,0)--(1.34,4.36) (3.9,0)--(5.14,4.36);
+\draw[axis] (0,0)--(6.38,0)node[right]{$x$};
+\draw[axis] (0,0)--(0,3.45)node[above]{$y$};
+\foreach \i in {1,2,3}\draw[mesh] (\i,0)--++(1.24,4.36) (.31*\i,1.09*\i)--++(4,0);
+\foreach \i in {0,...,4}{
+ \foreach \j in {0,...,4}\node[dot] at (\i+.31*\j,1.09*\j){};
+ \ifnum\i>1\node[left] at (.31*\i,1.09*\i){\the\numexpr5*\i+1\relax};\fi
+ \ifnum\i>0\node[right] at (4+.31*\i,1.09*\i){\the\numexpr5*\i+5\relax};\fi}
+\foreach \i in {0,1,4}\node[above right,xshift=3pt] at (\i,0){\the\numexpr\i+1\relax};
+\draw[measure] (1.24,4.91)--node[fill=white]{$a$}(5.24,4.91);
+\draw[measure] (5.88,0)--node[fill=white]{$b$}(5.88,4.36);
+\node[align=center,below] at (2.62,-.49){Simply supported along the slant edge\\and under uniform load};
+\end{tikzpicture}
