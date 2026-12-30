@@ -233,7 +233,41 @@ block(969,1011,cont(4,'''    SOLUTION:
 '''+outdata(996,1010,'%s  %s  %s  %s  %s  %8s')))
 edit(696,('k_y = k_x','k_x = k_y'),('12.5 \\text{ W/(m}^2','12.5 \\text{ W/(m}'))
 block(1019,1027,r'\begin{center}\small'+ '\n'+r'\\[4pt] '.join('{}'+row(n).replace('BETA(D)','BETA(I)')for n in range(1019,1028,2))+'\n'+r'\end{center}')
+edit(697,('q_t','q_x'),('Fig 13','Fig.~13'))
+block(1034,1093,box('4.5',title(1034),'''Example 13.4.2: Convective heat transfer in a square region
+ 0    1    0    0                              ITYPE,IGRAD,ITEM,NEIGN
+ 1    4    1    0                              IELTYP,NPE,MESH,NPRNT
+ 8    8                                        NX,NY
+ 0.0  0.125  0.125  0.125  0.125  0.125  0.125
+      0.125  0.125                             X0,DX(I)
+ 0.0  0.125  0.125  0.125  0.125  0.125  0.125
+      0.125  0.125                             Y0,DY(I)
+
+ 17                                            NSPV
+  1 1   10 1   19 1   28 1   37 1   46 1   55 1   64 1   73 1
+ 74 1   75 1   76 1   77 1   78 1   79 1   80 1   81 1       ISPV(I,J)
+100.0  100.0  100.0  100.0  100.0  100.0  100.0  100.0  500.0
+500.0  500.0  500.0  500.0  500.0  500.0  500.0  500.0       VSPV(I)
+ 0                                             NSSV
+
+ 12.5    0.0    0.0                            A10, A1X, A1Y
+ 12.5    0.0    0.0                            A20, A2X, A2Y
+  0.0                                          A00
+
+  1                                            ICONV
+ 16                                            NBE; IBN, BETA, TINF
+  1 10.0  100.0    2 10.0  100.0    3 10.0  100.0    4 10.0  100.0
+  5 10.0  100.0    6 10.0  100.0    7 10.0  100.0    8 10.0  100.0
+  8 10.0  100.0   16 10.0  100.0   24 10.0  100.0   32 10.0  100.0
+ 40 10.0  100.0   48 10.0  100.0   56 10.0  100.0   64 10.0  100.0
+  1 2   1 2   1 2   1 2   1 2   1 2   1 2   1 2   2 3   2 3
+  2 3   2 3   2 3   2 3   2 3   2 3                          INOD(I,J)
+
+  0.0    0.0    0.0                            F0, FX, FY''',step=12.6))
+for n,k in [(1103,'r'),(1104,'z')]:line(n,lambda t:t.replace('k_+','k_'+k))
+edit(700,(r'\text{ \cdot }',r'\cdot '))
+for i in (698,699,700):pages[i]='\\clearpage\n'+pages[i]
 for i in list(pages):
- if i>696:del pages[i]
+ if i>700:del pages[i]
 from finalize import finish
 finish()

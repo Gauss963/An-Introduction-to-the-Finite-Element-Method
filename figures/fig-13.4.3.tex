@@ -25,7 +25,7 @@
  \foreach \x in {0,1,2}\foreach \y in {0,1,2}{
  \pgfmathtruncatemacro{\id}{3*\y+\x+1}
  \def\side{above left}\ifnum\x=2\def\side{above right}\fi\ifnum\y=0\def\side{below}\fi
- \node[joint,label={[\side,font=\scriptsize]\id}] at (2*\x,2*\y){};
+ \node[joint] at (2*\x,2*\y){};\node[\side,font=\scriptsize,outer sep=2pt] at (2*\x,2*\y){\id};
  }
  \node at (2,-1.53){\ifnum\p=0(a)\else(b)\fi};
  \end{scope}}

@@ -908,3 +908,81 @@ The input variables associated with convective boundary conditions are:
 \begin{center}\small
 {}ICONV = 1, NBE = 16 (for an $8 \times 8$ mesh of linear rectangular elements)\\[4pt] {}[IBN(I), BETA(I), TINF(I)] = [1, 10.0, 100.0; 2, 10.0, 100.0, ...]\\[4pt] {}[INOD(I, J)] = [1, 2; 1, 2; ...]\\[4pt] {}A10 = 12.5, A1X = 0.0, A1Y = 0.0, A20 = 12.5,\\[4pt] {}A2X = 0.0, A2Y = 0.0, A00 = 0.0
 \end{center}
+% Source PDF 697
+\origpage{691}%
+Box 13.4.5 contains the input data for the $8 \times 8$ mesh of linear rectangular elements. The output for this problem is not included here, but the results are included in the form of figures. Plots of temperature variations and heat flow
+\[q_x = -k_x \frac{\partial T}{\partial x}, \quad q_y = -k_y \frac{\partial T}{\partial y}\]
+along the boundaries are shown in Fig.~13.4.4 and 13.4.5, respectively. Note that $q_x$ is linear in $x$ and constant in $y$, and $q_y$ is linear in $y$ and constant in $x$ (for constant $k_x$ and $k_y$). A nonuniform mesh with smaller elements in the high-gradient region gives more accurate results:
+\[\{DY(I)\} = \{DX(I)\} = (0.25, 0.125, 0.125, 0.125, 0.125, 0.125, 0.0625, 0.0625)\]
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\small\raggedright \hypertarget{box.13.4.5}{}\textcolor{BodyBlue}{\bfseries Box~13.4.5}\enspace The input data to program \textbf{FEM2D} for the convective heat transfer problem of Example~13.4.2.\par
+{\color{BodyBlue}\rule{\linewidth}{.65pt}}
+
+\fontsize{10}{12.6}\selectfont
+\begin{verbatim}
+Example 13.4.2: Convective heat transfer in a square region
+ 0    1    0    0                              ITYPE,IGRAD,ITEM,NEIGN
+ 1    4    1    0                              IELTYP,NPE,MESH,NPRNT
+ 8    8                                        NX,NY
+ 0.0  0.125  0.125  0.125  0.125  0.125  0.125
+      0.125  0.125                             X0,DX(I)
+ 0.0  0.125  0.125  0.125  0.125  0.125  0.125
+      0.125  0.125                             Y0,DY(I)
+
+ 17                                            NSPV
+  1 1   10 1   19 1   28 1   37 1   46 1   55 1   64 1   73 1
+ 74 1   75 1   76 1   77 1   78 1   79 1   80 1   81 1       ISPV(I,J)
+100.0  100.0  100.0  100.0  100.0  100.0  100.0  100.0  500.0
+500.0  500.0  500.0  500.0  500.0  500.0  500.0  500.0       VSPV(I)
+ 0                                             NSSV
+
+ 12.5    0.0    0.0                            A10, A1X, A1Y
+ 12.5    0.0    0.0                            A20, A2X, A2Y
+  0.0                                          A00
+
+  1                                            ICONV
+ 16                                            NBE; IBN, BETA, TINF
+  1 10.0  100.0    2 10.0  100.0    3 10.0  100.0    4 10.0  100.0
+  5 10.0  100.0    6 10.0  100.0    7 10.0  100.0    8 10.0  100.0
+  8 10.0  100.0   16 10.0  100.0   24 10.0  100.0   32 10.0  100.0
+ 40 10.0  100.0   48 10.0  100.0   56 10.0  100.0   64 10.0  100.0
+  1 2   1 2   1 2   1 2   1 2   1 2   1 2   1 2   2 3   2 3
+  2 3   2 3   2 3   2 3   2 3   2 3                          INOD(I,J)
+
+  0.0    0.0    0.0                            F0, FX, FY
+\end{verbatim}
+\vspace{-.6\baselineskip}{\color{Guide}\rule{\linewidth}{.35pt}}
+\end{minipage}\par
+\clearpage
+% Source PDF 698
+\origpage{692}%
+\bookfig{13.4.4}{Temperature variations along the boundaries (a) $y = 0$ and (b) $x = 1$ for the convective heat transfer problem of Example 13.4.2: $4Q9$, $4 \times 4$ mesh of nine-node quadrilateral elements; $8Q4$, $8 \times 8$ mesh of four-node quadrilateral elements.}
+\clearpage
+% Source PDF 699
+\origpage{693}%
+\bookfig{13.4.5}{Variations of the heat flow along the (a) vertical ($x_0 = 0.9472$ and $x_0 = 0.9375$) and (b) horizontal ($y_0 = 0.05283$ and $y_0 = 0.0625$) boundaries (at the Gauss points nearest to the boundaries). See Fig. 13.4.4 for the explanation of the notation 4Q9 and 8Q4.}
+\clearpage
+% Source PDF 700
+\origpage{694}%
+The program can also be used to analyze axisymmetric problems. For example, consider a finite cylinder of radius $R_0 = 1$ m and length $L = 1$ m. The bottom and top of the cylinder are maintained at $T_0 = 100^\circ\text{C}$, while the surface is exposed to an ambient temperature $T_\infty = 100^\circ\text{C}$ ($\beta = 10\text{W/(m}^2\cdot ^\circ\text{C)}$). For this case, the governing differential equation is given by (8.5.11). The coefficients A10, A1X, A1Y, A20, A2X, A2Y, and A00 for \textbf{FEM2D} are
+\[\text{A}10 = 0.0, \quad \text{A}1\text{X} = 2\pi k_r, \quad \text{A}1\text{Y} = 0.0\]
+\[\text{A}20 = 0.0, \quad \text{A}2\text{X} = 2\pi k_z, \quad \text{A}2\text{Y} = 0.0\]
+\[\text{A}00 = 0.0\]
+The uniform heat generation $f_0$ (if not zero) is entered as
+\[\text{F}0 = 0.0, \quad \text{F}\text{X} = 2\pi f_0, \quad \text{F}\text{Y} = 0.0\]
+For a mesh of $m \times n$ mesh of linear elements, the number of elements with convective boundary will be $n$.
+
+\examplehead{13.4.3}{(Flow around a Circular Cylinder)}
+Consider the flow of an inviscid fluid around a cylinder. We shall use the stream function and velocity potential formulations to determine the velocity fields. Since the domain is not rectangular, we should use subroutine \textbf{MESH2DG} (i.e., set MESH = 2). We consider the mesh of 25 nodes and 32 triangular elements shown in Fig.~13.4.2. We have ITYPE = 0; IGRAD = 1 in the velocity potential formulation and IGRAD = 2 in the stream function formulation; ITEM = 0 and NEIGN = 0; IELTYP = 0 for triangles and IELTYP = 1 for quadrilaterals; and MESH = 2 and NPRNT = 0. The input for \textbf{MESH2DG} is given in Box 13.4.1 for triangular as well as quadrilateral elements. The partial input of the problem is given in Box 13.4.6.
+
+In the stream function formulation, we have NSPV = 13 and NSSV = 0; and in the velocity potential formulation, we have NSPV = 5 and NSSV = 3. The coefficients are
+\[\text{A}10 = 1.0, \quad \text{A}20 = 1.0, \quad \text{A}1\text{X} = 0.0, \quad \text{A}1\text{Y} = 0.0, \quad \text{A}2\text{X} = 0.0, \quad \text{A}2\text{Y} = 0.0\]
+\[\text{A}00 = 0.0, \quad \text{F}0 = 0.0, \quad \text{F}\text{X} = 0.0, \quad \text{F}\text{Y} = 0.0\]
+The partial input of the problem is given in Box 13.4.6 (see Box 13.4.1 for the mesh data). A detailed discussion of the numerical results is presented in Example~8.5.5.
+
+\examplehead{13.4.4}{(Eigenvalue and Transient Analysis)}
+We consider the eigenvalue and transient problems discussed in Examples 8.6.1 and 8.6.2. The governing differential equation is [see Eqs. (8.6.12a)--(8.6.12c)]
+\[\frac{\partial u}{\partial t} - \left( \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \right) = 1\]
+\[\frac{\partial u}{\partial x}(0, y, t) = 0, \quad \frac{\partial u}{\partial y}(x, 0, t) = 0, \quad u(x, 1, t) = 0, \quad u(1, y, t) = 0\]
+\[u(x, y, 0) = 0\]
